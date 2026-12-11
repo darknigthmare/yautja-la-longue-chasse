@@ -31,6 +31,7 @@ const bundle = await build({
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export { stepHuntPlasmaLock } from "./app/game/systems/huntPlasmaTargeting.ts";
     export * from "./app/game/producedArsenal.ts";
+    export * from "./app/game/hunterClanLeaderTentacleV265.ts";
     export * from "./app/game/modularWeapons.ts";
     export * from "./app/game/systems/modularWeaponMeleePose.ts";
     export { createHuntMeleeState } from "./app/game/systems/huntMeleeCombat.ts";
@@ -1240,5 +1241,63 @@ test("V264 Clan Leader socket choice preserves melee controls and cannot create 
       side === "right" ? m.CLAN_LEADER_TENTACLE_V264.rightReference : m.CLAN_LEADER_TENTACLE_V264.leftReference, model);
     const visual = m.producedArsenalVisualFor(appearance, "whip"); assert.equal(visual.muzzle, undefined);
     assert.equal(runtime.hunterWeaponProjectileOrigin(m.solveHunterRig({ pose: "idle", facing, phase: .42 }), "whip", .2, appearance), null);
+  }
+});
+
+test("V265 both upper-chest tentacles share exact DOM and Hunt matrices on eight bare anatomies", t => {
+  let cases = 0;
+  const c = m.CLAN_LEADER_TENTACLE_V265;
+  for (const body of ["classic", "elder", "super", "feral", "huntress", "young", "hornhead-life-and-death", "spiked-tail-kenner"])
+    for (const reference of [c.leftShoulderReference, c.rightShoulderReference])
+      for (const facing of [-1, 1]) for (const pose of ["idle", "walk", "climb"]) for (const phase of [.07, .42]) {
+        const f = fixture("whip", undefined, false, facing), original = m.defaultSave().appearance;
+        const anatomy = body.includes("-") ? m.applyHunterMorphologyProfileV185(original, body) : { ...original, bodyMorphId: body };
+        f.appearance = m.applyHunterOfficialVariantV181(anatomy, reference, c.modelId);
+        f.loadout.weaponIds = ["whip"]; f.state.player.activeWeaponSlot = 0; f.state.player.climbing = pose === "climb";
+        f.visual = m.producedArsenalVisualFor(f.appearance, "whip");
+        f.assets.hunterProducedArsenal = { [f.visual.id]: { id: f.visual.id, naturalWidth: f.visual.width, naturalHeight: f.visual.height } };
+        const kit = loadNativeParts(f), frame = m.solveHunterRig({ pose, phase, facing });
+        const target = m.retargetUserHunterRigFrame(f.appearance, frame), canvas = canvasRecorder();
+        if (f.appearance.userVariant) {
+          f.assets.hunterUserVariants = Object.fromEntries(m.userHunterVariantParts(f.appearance).map(part => [part.id, { id: part.id }]));
+          assert.equal(runtime.drawUserHunterInHunt(canvas.context, f.state, f.loadout, f.appearance, f.assets, frame, 1, false), true);
+        } else runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, target, f.appearance);
+        const draws = canvas.draws.filter(draw => kit.parts.some(part => part.src === draw.image.id));
+        assert.equal(draws.length, 7); assert.equal(canvas.draws.some(draw => draw.image.id === f.visual.id), false);
+        const markup = previewMarkup(f, { rigFrame: target, pose, phase, facing, showArmor: false,
+          showNativeArmor: false, showGauntlet: false, maskWorn: false, mountedCarry: pose === "climb" });
+        assert.match(markup, /data-modular-model="clan-leader-tentacle-neca"[^>]*z-index:35/);
+        for (const part of kit.parts) {
+          const dom = domSourceMatrix(markup, `produced-weapon-whip-${part.id}`, { id: part.src,
+            width: part.sourceRect.width, height: part.sourceRect.height });
+          matrixClose(dom, draws.find(draw => draw.image.id === part.src).matrix, .0005, `${body}:${reference}:${pose}:${facing}:${part.id}`);
+        }
+        const root = kit.parts.find(part => part.parentId === null);
+        const matrix = m.multiplyAffine(draws.find(draw => draw.image.id === root.src).matrix,
+          { a: 1, b: 0, c: 0, d: 1, e: -root.sourceRect.x, f: -root.sourceRect.y });
+        const mount = m.clanLeaderShoulderMountV265(f.appearance, f.visual, target);
+        pointClose(point(matrix, f.visual.pivot), mount.socket, 1e-8, "the rendered connector follows its collar socket");
+        assert.equal(runtime.hunterWeaponProjectileOrigin(target, "whip", .2, f.appearance), null);
+        cases++;
+      }
+  t.diagnostic(`${cases} exact Hunt/DOM assemblies, seven part matrices per case, both explicit shoulders, no armor required by the DOM attachment`);
+});
+
+test("V265 Hunt keeps a complete source fallback and never borrows cannon or wrist aiming", () => {
+  const c = m.CLAN_LEADER_TENTACLE_V265;
+  for (const reference of [c.leftShoulderReference, c.rightShoulderReference]) {
+    const f = fixture("whip", c.modelId, true, 1, -.8);
+    f.appearance = m.applyHunterOfficialVariantV181(f.appearance, reference, c.modelId);
+    f.visual = m.producedArsenalVisualFor(f.appearance, "whip");
+    const frame = m.solveHunterRig({ pose: "idle", phase: .42, facing: 1, aimAngle: -.8, wristAimAngle: -.8 });
+    const mount = m.clanLeaderShoulderMountV265(f.appearance, f.visual, frame), canvas = canvasRecorder();
+    runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+    const draws = canvas.draws.filter(draw => draw.image.id === c.visualId); assert.equal(draws.length, 1);
+    const expected = m.multiplyAffine(m.relativeBoneMatrix(frame, bind, "torso"),
+      m.multiplyAffine(mount.registration, m.producedArsenalRigPlacement(f.visual).sourceToRig));
+    matrixClose(draws[0].matrix, expected);
+    const differentAim = canvasRecorder(); f.state.player.aimAngle = 1.1;
+    runtime.drawHunterHandWeapon(differentAim.context, f.state, f.loadout, f.assets, frame, f.appearance);
+    matrixClose(differentAim.draws.find(draw => draw.image.id === c.visualId).matrix, expected);
   }
 });

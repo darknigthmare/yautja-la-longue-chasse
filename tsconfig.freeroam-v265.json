@@ -1,0 +1,35 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": []
+  },
+  "include": [],
+  "files": [
+    "node_modules/next/types/global.d.ts",
+    "types/clan-war-v120-css.d.ts",
+    "app/game/HomeworldOpenWorldV225.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/MobilityGarage.tsx",
+    "app/game/UtilityAvailabilityV265.tsx",
+    "app/game/homeworldTraversalAvatarV246.ts",
+    "app/game/homeworldTraversalRendererV231.ts",
+    "app/game/hunterClanLeaderTentacleV265.ts",
+    "app/game/hunterMountedCarry.ts",
+    "app/game/hunterOfficialArsenalLinksV251.ts",
+    "app/game/hunterOfficialArsenalReferencesV265.ts",
+    "app/game/producedArsenal.ts",
+    "app/game/save.ts",
+    "app/game/systems/homeworldCanopyCarryEquipmentV265.ts",
+    "app/game/systems/homeworldCanopyCarryGuidanceV265.ts",
+    "app/game/systems/homeworldNavigationCacheV263.ts",
+    "app/game/systems/homeworldOpenWorldV225.ts",
+    "app/game/systems/homeworldTraversalCheckpointV236.ts",
+    "app/game/systems/homeworldTraversalNavigationIntentV239.ts",
+    "app/game/types.ts",
+    "tests/browser/canopy-equipment-v265.fixture.tsx",
+    "tests/browser/clan-leader-shoulder-v265.fixture.tsx",
+    "tests/browser/utility-availability-v265.fixture.tsx"
+  ]
+}

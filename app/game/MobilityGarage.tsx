@@ -15,6 +15,8 @@ import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
 import CanopyFlightSchoolV262 from './CanopyFlightSchoolV262';
 import UtilityCrewWorkshopV263 from './UtilityCrewWorkshopV263';
+import UtilityAvailabilityV265, { type UtilityAvailabilityModelV265 } from './UtilityAvailabilityV265';
+import { canopyCarryEquipmentV265 } from './systems/homeworldCanopyCarryEquipmentV265';
 import {CANOPY_TRAINING_V262,canopyTrainingOfferV262} from './systems/mobility/canopyTrainingV262';
 import HomeworldOpenWorldV225, { type OpenTravelCommitResultV229, type OpenWorldExitV225 } from './HomeworldOpenWorldV225';
 import type { HomeworldWildsV229 } from './systems/homeworldWildsV229';
@@ -65,6 +67,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
  const [selected,setSelected]=useState(FORGE_DELIVERY_MODEL),[filter,setFilter]=useState('all'),[message,setMessage]=useState(''),[buildPlan,setBuildPlan]=useState('scout');
  const [selectedChassisV21,setSelectedChassisV21]=useState<string|null>(null);
  const ledger=useMemo(()=>save.mobilityV1??createMobilityLedger(save.createdAt),[save.mobilityV1,save.createdAt]);
+ const canopyEquipment=useMemo(()=>canopyCarryEquipmentV265(save.appearance,save.loadout.weaponIds),[save.appearance,save.loadout.weaponIds]);
  const reportTravel=(exit:OpenWorldExitV225):OpenTravelCommitResultV229=>{
   if(!travel||!openWorld)return {status:'write-refused',message:'Le départ de cette traversée n’est plus disponible.'};
   return openWorld.onWildsReport(exit,travel);
@@ -128,7 +131,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   if(!openWorld?.onTraversalReturnV236){setTravel(departure);return;}
   const existing=readTraversalCheckpointV236();setPendingTraversal(existing);
   if(existing.observed!==null||existing.failure){setMessage('Reprends ou abandonne explicitement le relevé existant avant de partir.');return;}
-  const baseline=createTraversalBaselineV236(save,selection,{canopyFlightVersion:264,canopyCarryVersion:262,rulesVersion:2,companionMotionVersion:246,roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241,huntsVersion:242,huntContentVersion:243,questVersion:245});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
+  const baseline=createTraversalBaselineV236(save,selection,{canopyEquipmentVersionV265:265,canopyFlightVersion:264,canopyCarryVersion:262,rulesVersion:2,companionMotionVersion:246,roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241,huntsVersion:242,huntContentVersion:243,questVersion:245});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
   const checkpoint=newTraversalCheckpointV236(baseline,departure.runId,crypto.randomUUID());
   const result=writeTraversalCheckpointV236(checkpoint,null);if(!result.persisted){setMessage('Le départ n’a pas pu être enregistré. Aucun relevé existant n’a été remplacé.');refreshCheckpoint();return;}
   checkpointRef.current=checkpoint;setTravel({...departure,baseline:checkpoint.baseline,resume:resumeTraversalCheckpointV236(checkpoint)});setMessage('Traversée enregistrée.');
@@ -228,7 +231,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
     onCommand={utilityCommand} onClose={line=>{setUtilityWorkshop(null);setMessage(line);}}/>
   : canopySchool ? <CanopyFlightSchoolV262 save={save} suspended={suspended||pendingTraversal.observed!==null||!!pendingTraversal.failure}
     onCommand={onCommand} onClose={line=>{setCanopySchool(false);setSelected(CANOPY_TRAINING_V262.modelId);setTravelPick(CANOPY_TRAINING_V262.modelId);setMessage(line);}}/>
-  : travel&&openWorld ? <HomeworldOpenWorldV225 key={travel.resume?.runId??travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
+  : travel&&openWorld ? <HomeworldOpenWorldV225 canopyEquipmentVersionV265={265} key={travel.resume?.runId??travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
      companionArtV251={save.houndsV147?.hounds}
      playerVisualV246={{appearance:save.appearance,armorId:save.loadout.armorId,weaponIds:save.loadout.weaponIds,gearIds:save.loadout.gearIds,gauntletVariantId:save.gauntletV134?.equippedId}}
      immersive knownDiscoveries={openWorld.wilds?.discovered} runId={travel.runId} resume={travel.resume}
@@ -279,6 +282,12 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
      <p>Les pistes inhabituelles ouvrent aussi les histoires des régions et des profondeurs. Examine avec E, consulte leur suite dans J et décide sur le terrain. Le retour vivant au clan conserve les actes et les choix ; certaines histoires se prolongent en plusieurs chapitres jusque dans les terres élites.</p>
      {choices.length===0?<p>Aucun engin en état (25 %, et 10 d’énergie sauf pour le Canopy) ni monture à 50 de lien.</p>:<>
       <select aria-label="Engin ou monture" value={pick?.id} onChange={e=>setTravelPick(e.target.value)} disabled={!allowed}>{choices.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select>
+      {pick?.id==='canopy_glider'&&!pick.isMount&&<div data-canopy-equipment-v265={canopyEquipment.blocked?'blocked':'clear'} aria-label="Préparation du portage du Canopy">
+       <strong>{canopyEquipment.blocked?'Portage à pied indisponible':'Dos libre pour porter le Canopy'}</strong>
+       {canopyEquipment.blockers.length>0&&<><ul>{canopyEquipment.blockers.map(item=><li key={item.kind+':'+item.id}>{item.label}</li>)}</ul><p>Retire ces équipements à l’établi avant le départ pour pouvoir porter le Canopy. Le départ en harnais reste possible.</p></>}
+       {canopyEquipment.rememberedReferences.length>0&&<p>Références conservées : {canopyEquipment.rememberedReferences.map(item=>item.label).join(', ')}. Ces références seules n’équipent pas ton dos.</p>}
+       <p>Une fois porté, le Canopy demande un passage large et dégagé. Pose-le à l’extérieur avant d’entrer dans un bâtiment ou une grotte.</p>
+      </div>}
       <select aria-label="Convoi" value={travelConvoy} onChange={e=>setTravelConvoy(e.target.value)} disabled={!allowed}><option value="">Sans convoi</option>{OPEN_CONVOYS_V225.map(c=><option key={c.id} value={c.id}>{c.label} · {c.kg} kg</option>)}</select>
       <button disabled={!allowed||!pick||!!(openWorld.onTraversalReturnV236&&pendingTraversal.observed!==null)} onClick={()=>pick&&launchTraversal({modelId:pick.id,isMount:pick.isMount,convoy:(travelConvoy||undefined) as OpenConvoyIdV225|undefined})}>Partir</button></>}
     </section>;})()}
@@ -374,7 +383,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
      <p>{model.role}</p>
      <dl className={styles.metrics}><div><dt>Vitesse de piste</dt><dd>{stats.speed.toFixed(1)} u/s</dd></div><div><dt>Accélération</dt><dd>{stats.acceleration.toFixed(1)} u/s²</dd></div><div><dt>Charge utile</dt><dd>{stats.capacity.toFixed(0)} kg</dd></div><div><dt>Résistance aux chocs</dt><dd>{(stats.collisionResistance*100).toFixed(0)} %</dd></div></dl>
      <p className={styles.hint}>Valeurs originales d’équilibrage de la piste, pas des mesures canoniques. Les capacités annoncées dans la bible ne sont pas toutes jouables.</p>
-     <section><h4>Obtention et disponibilité</h4><p>{model.acquisition}</p>{model.shopEnabled?<><p>Commande : <strong>{model.purchasePrice} marques</strong> · permis et rang Blooded requis.</p>{!owned&&purchaseRequirements.length>0&&<ul>{purchaseRequirements.map(requirement=><li key={requirement}>{requirement}</li>)}</ul>}<button disabled={!canBuy} onClick={()=>order({type:'buy',modelId:model.id,expectedCost:model.purchasePrice!})}>{baseChassis?'Premier exemplaire déjà acquis':`Confirmer l’achat · ${model.purchasePrice} marques`}</button>
+     {(model.id==='mobile_forge'||model.id==='grand_trophy_hauler')?<UtilityAvailabilityV265 modelId={model.id} disabled={!paidAllowed||pendingTraversal.observed!==null||!!pendingTraversal.failure} onOpen={()=>openUtilityWorkshop(model.id as UtilityAvailabilityModelV265)}/>:<section><h4>Obtention et disponibilité</h4><p>{model.acquisition}</p>{model.shopEnabled?<><p>Commande : <strong>{model.purchasePrice} marques</strong> · permis et rang Blooded requis.</p>{!owned&&purchaseRequirements.length>0&&<ul>{purchaseRequirements.map(requirement=><li key={requirement}>{requirement}</li>)}</ul>}<button disabled={!canBuy} onClick={()=>order({type:'buy',modelId:model.id,expectedCost:model.purchasePrice!})}>{baseChassis?'Premier exemplaire déjà acquis':`Confirmer l’achat · ${model.purchasePrice} marques`}</button>
        {baseChassis&&model.kind==='machine'&&<div data-mobility-add-chassis-v21>
          <p>Un nouveau châssis est un achat complet au tarif du modèle, non une copie de la récompense ni un modèle gratuit.</p>
          <button type="button" disabled={!canBuyExtra}
@@ -382,7 +391,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
              if(result?.accepted)setSelectedChassisV21(result.state?.chassisV21?.entries.at(-1)?.chassisIdV21??null);}}>
            Acheter un autre exemplaire · {model.purchasePrice} Marques
          </button>
-       </div>}</>:<p className={styles.tag}>{model.id==='kha_rha'?'Confiance requise avant recrutement ou adoption.':'Ce modèle s’obtient par la voie indiquée ci-dessus.'}</p>}</section>
+       </div>}</>:<p className={styles.tag}>{model.id==='kha_rha'?'Confiance requise avant recrutement ou adoption.':'Ce modèle s’obtient par la voie indiquée ci-dessus.'}</p>}</section>}
      {model.id===CANOPY_TRAINING_V262.modelId&&<section className={styles.notice} data-canopy-acquisition-v262={owned?'owned':canopyOffer.eligible?'ready':'locked'}>
        <h4>Leçon des courants et remise du Canopy</h4>
        <p>Prérequis : accès adulte aux Forges, rang Blooded, marque de pilote et chasse régionale de la Jungle des Piliers réussie avec la Double mandibule du Traqueur rapportée.</p>

@@ -3,6 +3,8 @@
 import { canopyFlightEnabledV262, canopyAirborneV262, canopyGroundClearanceV262, canopyLaunchActionV262, canopyLaunchSitesV262 } from './systems/homeworldCanopyFlightV262';
 import { canopyCarryActionV262, canopyIsCarriedV262 } from './systems/homeworldCanopyCarryV262';
 import { canopyCarryBackBlockedV262 } from './systems/homeworldCanopyCarryEquipmentV262';
+import { canopyCarryEquipmentV265 } from './systems/homeworldCanopyCarryEquipmentV265';
+import { canopyCarryGuidanceV265 } from './systems/homeworldCanopyCarryGuidanceV265';
 import { CANOPY_TRAINING_V262, canopyTrainingInputV262 } from './systems/mobility/canopyTrainingV262';
 import { needsCompanionResumeV251 } from './systems/homeworldCompanionResumeV251';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
@@ -90,7 +92,7 @@ interface PendingOpenWorldExitV225 { regionId: HomeworldRegionIdV68 | null; exit
  * V225 · Traversée du monde natal : conduite ou monte libre de la capitale aux dix régions, sentiers de
  * frontière, convois réels, chien et recrues qui suivent. Les portes ouvrent la région par onEnterRegion.
  */
-export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState, knownDiscoveries = EMPTY_DISCOVERIES, immersive = false, runId, resume: restored, onCheckpoint, huntsSetupV242, huntContentSetupV243, questSetupV244, questSetupV245, playerVisualV246, companionArtV251, canopyTrainingV262 = false }: {
+export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState, knownDiscoveries = EMPTY_DISCOVERIES, immersive = false, runId, resume: restored, onCheckpoint, huntsSetupV242, huntContentSetupV243, questSetupV244, questSetupV245, playerVisualV246, companionArtV251, canopyTrainingV262 = false, canopyEquipmentVersionV265 }: {
   net?: boolean; mountBond?: number; modelId: string; isMount?: boolean; levels?: MobilityLevels; energy?: number; condition?: number; companions: OpenCompanionV225[];
   convoy?: OpenConvoyIdV225; expeditions: Readonly<Record<string, unknown>>; suspended?: boolean;
   onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean | OpenTravelCommitResultV229; onExit: (exit: OpenWorldExitV225) => boolean | void | OpenTravelCommitResultV229;
@@ -106,6 +108,8 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   companionArtV251?: TraversalViewV231['companionArtV251'];
   /** Explicit lesson-only input boundary; ordinary departures retain every control. */
   canopyTrainingV262?: boolean;
+  /** Explicit new-departure policy; restored records retain their original equipment check. */
+  canopyEquipmentVersionV265?: 265;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLElement>(null);
@@ -128,14 +132,19 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const recoveryOpen = checkpointFailed || returnFailed;
   const showMap = mapOpen && !recoveryOpen;
   const dialogOpen = menuOpen || mapOpen || recoveryOpen;
+  const newEquipmentPolicyV265 = !restored && !initialState && canopyEquipmentVersionV265 === 265 && modelId === 'canopy_glider' && !isMount;
   const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { canopyFlightVersion: 264, canopyCarryVersion: 262,
-    canopyCarryBackBlockedV262: playerVisualV246 ? canopyCarryBackBlockedV262(playerVisualV246.appearance, playerVisualV246.weaponIds) : false, isMount, energy, condition, companions, convoy, expeditions, net, mountBond, rulesVersion: 2, companionMotionVersion: 246, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241,
+    canopyCarryBackBlockedV262: playerVisualV246 ? newEquipmentPolicyV265
+      ? canopyCarryEquipmentV265(playerVisualV246.appearance, playerVisualV246.weaponIds).blocked
+      : canopyCarryBackBlockedV262(playerVisualV246.appearance, playerVisualV246.weaponIds) : false, isMount, energy, condition, companions, convoy, expeditions, net, mountBond, rulesVersion: 2, companionMotionVersion: 246, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241,
     ...(huntsSetupV242 ? { huntsVersion: 242, huntsSetupV242 } : {}),
     ...(huntsSetupV242 && huntContentSetupV243 ? { huntContentVersion: 243, huntContentSetupV243 } : {}),
     ...(huntsSetupV242 && questSetupV245 ? { questVersion: 245, questSetupV245 } : huntsSetupV242 && questSetupV244 ? { questVersion: 244, questSetupV244 } : {}) }));
   const [intent, setIntent] = useState<TraversalNavigationIntentV239>(() => {
     const saved = restored?.navigationV239;
-    const target = saved?.target?.transportId ? parkedTransportWaypointV238(initial) ?? saved.interrupted : saved?.target ?? null;
+    const pickup = saved?.target?.canopyPickupV265 && initial.mobilityV238?.parked ? canopyCarryActionV262(initial).point : null;
+    const target = saved?.target?.canopyPickupV265 ? pickup ? { ...saved.target, ...pickup } : null
+      : saved?.target?.transportId ? parkedTransportWaypointV238(initial) ?? saved.interrupted : saved?.target ?? null;
     return cloneTraversalNavigationIntentV239({ version: 239, target,
       interrupted: target?.transportId ? saved?.interrupted ?? null : null });
   });
@@ -211,6 +220,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     ...(initial.traversalMobilityVersion === 238 ? { traversalMobilityVersion: 238 as const } : {}),
     ...((initial.canopyFlightVersion === 262 || initial.canopyFlightVersion === 263 || initial.canopyFlightVersion === 264) ? { canopyFlightVersion: initial.canopyFlightVersion } : {}),
     ...(initial.canopyCarryVersion === 262 ? { canopyCarryVersion: 262 as const,
+      ...(newEquipmentPolicyV265 ? { canopyEquipmentVersionV265: 265 as const } : {}),
       canopyCarryBackBlockedV262: !!initial.canopyCarryV262?.backBlocked } : {}),
     ...(initial.instancesVersion === 241 ? { instancesVersion: 241 as const } : {}),
     ...(initial.huntsVersion === 242 && initial.huntsV242 ? { huntsVersion: 242 as const, huntsSetupV242: initial.huntsV242.progression } : {}),
@@ -222,15 +232,15 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const discoveries = useMemo(() => [...new Set([...knownDiscoveries, ...hud.discovered])], [knownDiscoveries, hud.discovered]);
   const knowledge = useMemo(() => explorationKnowledgeV240(hud, knownDiscoveries), [hud, knownDiscoveries]);
   const [navigationCache, setNavigationCache] = useState(() =>
-    advanceNavigationCacheV263(EMPTY_NAVIGATION_CACHE_V263, initial, intent.target, !!activeInstanceZoneV241(initial)));
+    advanceNavigationCacheV263(EMPTY_NAVIGATION_CACHE_V263, initial, intent.target, !!activeInstanceZoneV241(initial), setup.canopyEquipmentVersionV265));
   const navigationCacheRef = useRef(navigationCache);
   const navigation = navigationCache.route;
   const updateNavigation = useCallback((state: OpenWorldStateV225, target: TraversalWaypointV231 | null) => {
-    const next = advanceNavigationCacheV263(navigationCacheRef.current, state, target, !!activeInstanceZoneV241(state));
+    const next = advanceNavigationCacheV263(navigationCacheRef.current, state, target, !!activeInstanceZoneV241(state), setup.canopyEquipmentVersionV265);
     if (next !== navigationCacheRef.current) {
       navigationCacheRef.current = next; setNavigationCache(next);
     }
-  }, []);
+  }, [setup.canopyEquipmentVersionV265]);
   const routeProgress = useMemo(() => navigation && (navigation.status === 'ready' || navigation.status === 'arrived')
     ? navigationProgress(navigation, hud) : null, [navigation, hud]);
   const summary = useCallback((s: OpenWorldStateV225): OpenWorldExitV225 => {
@@ -521,6 +531,10 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
           intentRef.current = nextIntent; setIntent(nextIntent);
           updateNavigation(r.state, nextIntent.target);
         }
+        if (intentRef.current.target?.canopyPickupV265 && !r.state.mobilityV238?.parked) {
+          const nextIntent = { version: 239 as const, target: null, interrupted: null };
+          intentRef.current = nextIntent; setIntent(nextIntent); updateNavigation(r.state, null);
+        }
         const nextZone = activeInstanceZoneV241(r.state);
         if (previousZoneId !== (nextZone?.id ?? null)) {
           const nextIntent = nextZone ? { zoneId: nextZone.id, target: null } : null;
@@ -633,6 +647,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const roadNetworkEnabled = hud.roadNetworkVersion === 237;
   const mobilityAction = traversalMobilityActionV238(hud);
   const canopyCarryAction = canopyCarryActionV262(hud);
+  const canopyCarryGuidance = canopyCarryGuidanceV265(hud, setup.canopyEquipmentVersionV265);
   const canopyFlightEnabled = canopyFlightEnabledV262(hud) && !activeZone;
   const canopyAirborne = canopyAirborneV262(hud);
   const canopyLaunchAction = canopyLaunchActionV262(hud);
@@ -656,7 +671,10 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const regionalPassages = useMemo(() => roadNetworkEnabled ? roadNetworkRoutesV237().filter(road => road.regions.includes(selectedRegion)
     && (road.role === 'shortcut' || road.role === 'natural-corridor')) : [], [roadNetworkEnabled, selectedRegion]);
   const routeMessage = routeStatus === 'ready' ? routeProgress?.nextLabel ?? navigation?.nextLabel
-    : routeStatus === 'arrived' ? transferStage ? mobilityAction.reason ?? 'Dépose atteinte · arrête-toi puis utilise F pour continuer à pied'
+    : routeStatus === 'arrived' ? waypoint?.canopyPickupV265
+      ? canopyCarryAction.reason ?? (canopyCarryAction.action === 'lift' ? `Point de portage atteint · utilise « ${canopyCarryAction.label} ».`
+        : canopyCarryAction.action === 'cancel' ? `Manipulation en cours · « ${canopyCarryAction.label} » permet de l’interrompre.` : 'Le Canopy n’est plus à ce point de portage.')
+      : transferStage ? mobilityAction.reason ?? 'Dépose atteinte · arrête-toi puis utilise F pour continuer à pied'
       : waypoint?.transportId ? 'Transport retrouvé · approche puis utilise F' : 'Destination atteinte · approche puis utilise E'
     : routeStatus === 'off-network' ? routeProgress?.nextLabel || (roadNetworkEnabled ? 'Rejoins un passage cartographié compatible avec ton déplacement pour retrouver le guidage.' : 'Rejoins une route ou une approche dégagée pour retrouver le guidage.')
     : navigation?.message ?? 'Recherche des passages…';
@@ -686,6 +704,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     data-traversal-mobility-version={hud.traversalMobilityVersion ?? ''} data-transport-parked={!!parked}
     data-transport-parked-x={parked?.x ?? ''} data-transport-parked-y={parked?.y ?? ''}
     data-transport-energy={traversalTransportResourcesV238(hud).energy} data-transport-condition={traversalTransportResourcesV238(hud).condition}
+    data-canopy-equipment-version={setup.canopyEquipmentVersionV265 ?? ""}
     data-canopy-flight-version={hud.canopyFlightVersion ?? ""}
     data-canopy-flight-v262={hud.canopyFlightV262?.phase ?? ""}
     data-canopy-altitude-v262={canopyGroundClearanceV262(hud).toFixed(2)}
@@ -752,10 +771,11 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
         <span>{def?.name ?? modelId} · {Math.round(Math.hypot(parked.x - hud.x, parked.y - hud.y))} u à vol d’oiseau</span>
         <button type="button" disabled={suspended} onClick={() => { chooseWaypoint(transportWaypoint); canvasRef.current?.focus({ preventScroll: true }); }} aria-pressed={!!waypoint?.transportId}>Retrouver mon transport</button>
         {canopyCarryAction.point && <button type="button" data-open-world-control="canopy-pickup-route-v262" disabled={suspended}
-          onClick={() => { chooseWaypoint({ ...canopyCarryAction.point!, label: 'Point de portage du Canopy' }); canvasRef.current?.focus({ preventScroll: true }); }}>
+          onClick={() => { chooseWaypoint({ ...canopyCarryAction.point!, label: 'Point de portage du Canopy', ...(setup.canopyEquipmentVersionV265 === 265 ? { canopyPickupV265: true as const } : {}) }); canvasRef.current?.focus({ preventScroll: true }); }}>
           Rejoindre le point de portage
         </button>}
       </div>}
+      {canopyCarryGuidance && <p className={styles.mobilityHint} role="status" data-canopy-carry-guidance-v265>{canopyCarryGuidance.message}</p>}
       {activeZone && <div className={styles.roadReadout}><span>{activeZone.kind === 'cave' ? `Galerie souterraine · niveau ${activeZone.level}` : activeZone.kind === 'elite-wilds' ? 'Territoire élite · grande chasse' : 'Accueil du clan'}</span>
         {activeZone.kind === 'elite-wilds' ? <small>{eliteRoadAtV242(eliteZoneV242(activeZone.id)!, hud)?.label ?? 'Hors des pistes · terrain naturel'}</small>
           : (parked || companions.length > 0) && <small>Transport et compagnons attendent à la surface.</small>}
@@ -767,9 +787,14 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
       </div>}
       {canopyFlightEnabled && <div className={styles.roadReadout} aria-label="Vol du Canopy">
         <span>{canopyAirborne ? `${hud.canopyFlightV262?.phase === 'stalled' ? 'Décrochage' : 'Plané'} · ${Math.round(canopyGroundClearanceV262(hud))} u au-dessus du sol · ${Math.round(hud.canopyFlightV262!.airspeed)} u/s`
-          : canopyLaunchAction.reason ?? 'Hauteur et trajectoire dégagées : lancement possible.'}</span>
+          : setup.canopyEquipmentVersionV265 === 265 && hud.mode === 'foot' && parked
+            ? 'Canopy stationné · retrouve le harnais pour remonter, ou son point de reprise pour le porter.'
+            : canopyLaunchAction.reason ?? 'Hauteur et trajectoire dégagées : lancement possible.'}</span>
         <small>{canopyAirborne ? 'Avancer : piquer · Reculer : arrondir · Frein : ralentir · Énergie inchangée. Évite l’eau, les failles et les obstacles à l’atterrissage.'
-          : hud.canopyFlightVersion === 263 || hud.canopyFlightVersion === 264
+          : setup.canopyEquipmentVersionV265 === 265 && hud.mode === 'foot'
+            ? canopyIsCarriedV262(hud) ? 'Pour voler, pose le Canopy dans un passage dégagé puis reprends le harnais depuis son point d’accès.'
+              : 'Pour avancer à pied, utilise « Porter le Canopy au dos » au point de reprise.'
+            : hud.canopyFlightVersion === 263 || hud.canopyFlightVersion === 264
             ? 'Au sol, gauche/droite orientent le harnais. Pour avancer, descends puis porte-le ; le Canopy prend le vent depuis une hauteur.'
             : 'Le Canopy prend le vent depuis une hauteur ; il ne décolle pas d’un sol plat.'}</small>
         {canopyAirborne && hud.canopyFlightV262?.currentId && <strong>Courant ascendant</strong>}

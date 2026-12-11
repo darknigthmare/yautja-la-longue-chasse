@@ -7,7 +7,10 @@ import { hunterOfficialArsenalReferenceLinksV260, type HunterOfficialArsenalRefe
 import { hunterOfficialCityReferenceLinksV262 } from "./hunterOfficialCityReferenceV262";
 import { hunterOfficialArsenalReferenceLinksV263 } from "./hunterOfficialArsenalReferencesV263";
 import { hunterOfficialArsenalReferenceLinksV264 } from "./hunterOfficialArsenalReferencesV264";
-import { CLAN_LEADER_TENTACLE_V264, applyClanLeaderTentacleSelectionV264,
+import { hunterOfficialArsenalReferenceLinksV265 } from "./hunterOfficialArsenalReferencesV265";
+import { CLAN_LEADER_TENTACLE_V265, applyClanLeaderTentacleSelectionV265,
+  normalizeClanLeaderTentacleMountV265 } from "./hunterClanLeaderTentacleV265";
+import { CLAN_LEADER_TENTACLE_V264,
   normalizeClanLeaderTentacleMountV264 } from "./hunterClanLeaderTentacleV264";
 
 export interface HunterOfficialArsenalLinkV251 {
@@ -39,9 +42,13 @@ for (const link of hunterOfficialEquipmentArsenalLinksV258()) {
   byReference.set(link.referenceId, Object.freeze([...(byReference.get(link.referenceId) ?? []), Object.freeze(link)]));
 }
 for (const link of [...hunterOfficialArsenalReferenceLinksV260(), ...hunterOfficialCityReferenceLinksV262(),
-  ...hunterOfficialArsenalReferenceLinksV263(), ...hunterOfficialArsenalReferenceLinksV264()]) {
+  ...hunterOfficialArsenalReferenceLinksV263(), ...hunterOfficialArsenalReferenceLinksV264(), ...hunterOfficialArsenalReferenceLinksV265()]) {
   // An exact source link owns the reference if a future catalogue adds it.
-  if (!byReference.has(link.referenceId)) byReference.set(link.referenceId, Object.freeze([Object.freeze(link)]));
+  // Keep the historical V264 register intact; only its current display note evolves.
+  const current = link.referenceId === CLAN_LEADER_TENTACLE_V264.rightReference
+    ? { ...link, sourceLinkV260: { ...link.sourceLinkV260,
+      note: "Le même tentacule NECA peut être monté au poignet droit. Ce choix remplace ses trois autres montages ; les sept pièces, leur échelle et l’équipement acquis restent identiques. Les fixations au haut du plastron sont disponibles depuis V265, sans reconstitution des logements d’armure absents du master. Adaptation de placement 2D, fidélité 1:1 non certifiée." } } : link;
+  if (!byReference.has(link.referenceId)) byReference.set(link.referenceId, Object.freeze([Object.freeze(current)]));
 }
 const EMPTY: readonly HunterOfficialArsenalLinkV251[] = Object.freeze([]);
 
@@ -53,6 +60,11 @@ export function hunterOfficialArsenalLinksV251(referenceId: unknown): readonly H
 export function hunterOfficialArsenalSelectedV251(appearance: HunterAppearance, link: HunterOfficialArsenalLinkV251): boolean {
   if (appearance.producedArsenalSelections?.[link.entry.binding.id] !== link.entry.id) return false;
   if (link.entry.id !== CLAN_LEADER_TENTACLE_V264.modelId) return true;
+  const shoulder = normalizeClanLeaderTentacleMountV265(appearance.clanLeaderTentacleMountV265, appearance);
+  if (shoulder) return link.referenceId === (shoulder === "shoulder-left"
+    ? CLAN_LEADER_TENTACLE_V265.leftShoulderReference : CLAN_LEADER_TENTACLE_V265.rightShoulderReference);
+  if (link.referenceId === CLAN_LEADER_TENTACLE_V265.leftShoulderReference
+    || link.referenceId === CLAN_LEADER_TENTACLE_V265.rightShoulderReference) return false;
   const right = normalizeClanLeaderTentacleMountV264(appearance.clanLeaderTentacleMountV264, appearance) === "right";
   return link.referenceId === CLAN_LEADER_TENTACLE_V264.rightReference ? right : !right;
 }
@@ -66,7 +78,7 @@ export function applyHunterOfficialArsenalV251(
 ): HunterAppearance {
   const link = hunterOfficialArsenalLinksV251(reference.id).find(item => item.entry.id === modelId);
   if (!link) return appearance;
-  return applyClanLeaderTentacleSelectionV264({
+  return applyClanLeaderTentacleSelectionV265({
     ...appearance,
     presetId: "custom",
     officialSelectionsV181: { ...appearance.officialSelectionsV181, [reference.slot]: reference.id },

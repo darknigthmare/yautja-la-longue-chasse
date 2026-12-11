@@ -2,6 +2,8 @@
 
 11 décembre 2026 · suite de V263 · PR en brouillon #318.
 
+Suite disponible : [continuation V265](freeroam-modular-suite-v265.md). Le présent document conserve les résultats et limites propres au lot V264.
+
 Cette suite corrige le portage du Canopy sur les petites anatomies et raccorde
 le montage droit du tentacule Clan Leader existant. Les personnages, le planeur
 et les sept pièces de l'arme conservent leurs sources graphiques. Les images

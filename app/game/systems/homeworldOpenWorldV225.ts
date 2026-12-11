@@ -909,7 +909,7 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
 
 // ——— V227 · Sauvegarde de la traversée : ordres compressés, rejoués par le registre ———
 export interface OpenTravelHoundOrderV227 { tick: number; order: HoundOrderIdV147 }
-export interface OpenTravelSetupV227 { canopyFlightVersion?: 262 | 263 | 264; canopyCarryVersion?: 262; canopyCarryBackBlockedV262?: boolean; worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244 | 245; questSetupV244?: RegionalQuestSetupV244; questSetupV245?: RegionalQuestSetupV245; companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number; rulesVersion?: 2; companionMotionVersion?: 246; houndOrders?: OpenTravelHoundOrderV227[] }
+export interface OpenTravelSetupV227 { canopyEquipmentVersionV265?: 265; canopyFlightVersion?: 262 | 263 | 264; canopyCarryVersion?: 262; canopyCarryBackBlockedV262?: boolean; worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244 | 245; questSetupV244?: RegionalQuestSetupV244; questSetupV245?: RegionalQuestSetupV245; companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number; rulesVersion?: 2; companionMotionVersion?: 246; houndOrders?: OpenTravelHoundOrderV227[] }
 /** [throttle, steer, flags (1 frein, 2 poussée, 4 agir; bits 3–5 ordre chien), nombre de pas].
  * Existing 0–7 flags are unchanged. Codes 1–4 in bits 3–5 mean recall/track/drive/attack.
  * Bit 6 (64) is the V238 mobility action; bits 7–9 hold V242 combat commands.
@@ -1009,6 +1009,7 @@ export function validTravelSetupV227(v: unknown): v is OpenTravelSetupV227 {
   return (o.canopyFlightVersion === undefined || ((o.canopyFlightVersion === 262 || o.canopyFlightVersion === 263 || o.canopyFlightVersion === 264) && traversalMobilityEnabledV238(o))) &&
     (o.canopyCarryVersion === undefined ? o.canopyCarryBackBlockedV262 === undefined
     : o.canopyCarryVersion === 262 && traversalMobilityEnabledV238(o) && typeof o.canopyCarryBackBlockedV262 === "boolean") &&
+    (o.canopyEquipmentVersionV265 === undefined || o.canopyEquipmentVersionV265 === 265 && o.canopyCarryVersion === 262) &&
     (o.companionMotionVersion === undefined || o.companionMotionVersion === 246) &&
     (o.worldVersion === undefined || o.worldVersion === 225 || o.worldVersion === 231) &&
     (o.explorationVersion === undefined || (o.explorationVersion === 232 && o.worldVersion === 231)) &&

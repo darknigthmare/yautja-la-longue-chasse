@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "version": 265,
+  "status": "PASS",
+  "baseCommit": "f3f7a7cf7d554cc02b07d36b3c4dc004b64c0cf3",
+  "baseRemoteCommit": "63dd376a02a784eefd58dfce7c7b18b4c092b4e9",
+  "destination": {
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "pr": 318,
+    "branch": "fix/modular-characters-recovery-v258-20261210",
+    "mergeOrDeploymentRequested": false
+  },
+  "implemented": [
+    "Two exclusive Clan Leader upper-chest placements of the same existing tentacle",
+    "Versioned Canopy dorsal preflight, typed pickup destination and carry guidance",
+    "Forge and Hauler card availability with direct access to actual counter services"
+  ],
+  "tests": {
+    "distinct": 145,
+    "pass": 145,
+    "fail": 0,
+    "retainedFromCombinedPass": 142,
+    "finalTargetedRetests": 3,
+    "canopyAndCheckpoint": 56,
+    "arsenal": 86,
+    "utilityRights": 3,
+    "receipt": "production/freeroam-continuation-v265/verification/unit-tests-verification.json"
+  },
+  "typescript": {
+    "graphFiles": 1716,
+    "changedProductionFilesCovered": 20,
+    "diagnostics": 0,
+    "receipt": "production/freeroam-continuation-v265/verification/typescript-verification.json"
+  },
+  "eslint": {
+    "files": 38,
+    "errors": 0,
+    "warnings": 0,
+    "receipt": "production/freeroam-continuation-v265/verification/eslint-verification.json"
+  },
+  "browser": {
+    "canopyChecks": 5,
+    "utilityAndPreflightChecks": 7,
+    "clanLeaderConfirmationsAndReloads": 18,
+    "clanLeaderViews": 96,
+    "anatomies": 8,
+    "retainedCaptures": 25,
+    "receipts": {
+      "canopy": "production/freeroam-continuation-v265/canopy-equipment/ui/latest-report.json",
+      "clanLeader": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/latest-report.json",
+      "utility": "production/freeroam-continuation-v265/utility-availability/browser.json"
+    }
+  },
+  "catalogue": {
+    "references": 408,
+    "modelEntries": 236,
+    "arsenalLinkedReferences": 72,
+    "referencesWithoutConnectedArt": 220,
+    "newGameplayArtAssets": 0,
+    "newPhysicalModelIdentities": 0
+  },
+  "sourceReconciliation": "production/freeroam-continuation-v265/verification/source-reconciliation.json",
+  "artisticLimits": {
+    "humanCertifiedOneToOne": false,
+    "sourceArtStatus": "generated-unvalidated / not-certified-1-to-1",
+    "placement": "working-placement",
+    "absentClanCollarReceivers": true,
+    "observation": "Small ochre marks near the raised Young forearm in climb remain recorded for follow-up; origin not established."
+  },
+  "limits": [
+    "Utility acquisition and mobile Forge/Hauler work are not delivered.",
+    "Canopy collision remains conservative and pedestrian guidance is not a certified carried-footprint route.",
+    "One real capital threshold is replay-tested, not every interior.",
+    "Scoped compiler graph and isolated production component recipes, not a full Next build or whole-campaign benchmark."
+  ]
+}

@@ -1,5 +1,6 @@
 "use client";
 import { producedArsenalWristOwnerV264 } from "./hunterClanLeaderTentacleV264";
+import { clanLeaderShoulderMountV265 } from "./hunterClanLeaderTentacleV265";
 import { createBadBloodNativeHuntV3, nativePredationAppearanceV3, nativePredationTargetV3,
   type NativePredationTargetIdV3, type NativePredationStrikeV3, type NativePredationPersistenceV3,
   type NativePredationResultV3 } from "./systems/badBloodNativeV3";
@@ -6379,21 +6380,22 @@ function drawHunterHandWeapon(
   const produced = appearance ? producedArsenalVisualFor(appearance, weaponId,
     compact ? weaponId === "whip" ? "coiled" : "folded" : "default") : null;
   if (produced) {
+    const shoulderTentacle = clanLeaderShoulderMountV265(appearance ?? {}, produced, frame);
     const shoulder=produced.registration.anchor==='shoulder-cannon';
     const wrist=produced.registration.anchor==='wrist-gauntlet';
-    const bone=shoulder?'casterCannon':wrist?producedArsenalWristOwnerV264(produced):'handFront';
+    const bone=shoulderTentacle?.renderBone ?? (shoulder?'casterCannon':wrist?producedArsenalWristOwnerV264(produced):'handFront');
     const thrownOut = weaponProjectileInFlight && weaponId === "smart-disc" || handAmmo === 0 &&
       (weaponId === "combistick" || weaponId === "shuriken" || weaponId === "grappling-hook" ||
         handProfile.thrownAmmoCapacity !== null);
     if (!thrownOut || shoulder) {
-      const registration = wrist && produced.muzzle
+      const registration = shoulderTentacle?.registration ?? (wrist && produced.muzzle
         ? producedArsenalWristCannonRegistration(produced, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, bone),
           appearance?.userVariant && normalizeUserHunterVariant(appearance.userVariant) ? "classic" : appearance?.bodyMorphId ?? "classic",
           loadout.weaponIds[state.player.activeWeaponSlot] === weaponId ? wristCannonAimAngle(state) : undefined)
         : !shoulder&&!wrist&&(hunterWeaponUsesHandAim(weaponId) || handProfile.rangedPrimary) && state.player.aiming
         ? producedArsenalAimRegistration(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "handFront"),
             state.player.aimAngle, produced.registration.rigPivot)
-        : undefined;
+        : undefined);
       const meleeProfile = state.player.melee.profile;
       const attacksThisModel = meleeProfile?.weaponId === weaponId &&
         (!meleeProfile.modelId || meleeProfile.modelId === modularWeaponKit(produced.id)?.modelId);
@@ -6893,8 +6895,10 @@ function drawUserHunterInHunt(
   for (const layer of scabbard?.layers ?? []) add(layer.z,
     () => { drawGoldenAngelScabbardLayerV252(context, layer, assets.hunterProducedArsenal[layer.visual.id]); });
   if (!handsBusy && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
-    add(selectedHandWeapon(loadout, player.activeWeaponSlot) === "whip"
-      && producedArsenalVisualFor(appearance, "whip")?.registration.wristSide === "right" ? 31 : 49,
+    add((selectedHandWeapon(loadout, player.activeWeaponSlot) === "whip"
+      ? clanLeaderShoulderMountV265(appearance, producedArsenalVisualFor(appearance, "whip"), frame)?.z : undefined)
+      ?? (selectedHandWeapon(loadout, player.activeWeaponSlot) === "whip"
+        && producedArsenalVisualFor(appearance, "whip")?.registration.wristSide === "right" ? 31 : 49),
     () => drawHunterHandWeapon(context, state, loadout, assets, frame, appearance));
   add(53, () => drawHunterBeltLoadout(context, assets, frame, loadout, appearance));
   add(48, () => drawHunterWristCannon(context, state, loadout, assets, frame, appearance));
@@ -7112,6 +7116,8 @@ function drawHunterLayeredParts(
   const carry = currentHuntCarcassCarryV278(state, player, !!assets.flayedHumanV270);
   const scabbard = goldenAngelScabbardV252(appearance, loadout.weaponIds, frame,
     { activeWeaponId: loadout.weaponIds[player.activeWeaponSlot], handsOccupied: !!(fieldWork || medicomp || suspension || carry) });
+  const shoulderTentacleV265 = selectedHandWeapon(loadout, player.activeWeaponSlot) === "whip"
+    ? clanLeaderShoulderMountV265(appearance, producedArsenalVisualFor(appearance, "whip"), frame) : null;
   const handWeaponBehindV264 = selectedHandWeapon(loadout, player.activeWeaponSlot) === "whip"
     && producedArsenalVisualFor(appearance, "whip")?.registration.wristSide === "right";
   const atomicBodyReady = HUNTER_BODY_PART_IDS.every(
@@ -7330,6 +7336,9 @@ function drawHunterLayeredParts(
   drawRegisteredLayer(context, assets.hunterArmor.shoulder, frame, "armFrontUpper", shoulderPlate);
   for (const plate of frontLegPlates) drawRegisteredLayer(context, plate.image, frame, plate.bone, plate.options);
 
+  // The collar connector sits over the chest, below head/front limbs; one draw only.
+  if (shoulderTentacleV265 && !fieldWork && !medicomp && !suspension && !carry)
+    drawHunterHandWeapon(context, state, loadout, assets, frame, appearance);
   if (atomicBodyReady) {
     drawAtomicBodyPart(context, assets, frame, appearance, "head",
       player.maskOn && assets.hunterMask ? assets.hunterCoveredHead : null,
@@ -7344,7 +7353,7 @@ function drawHunterLayeredParts(
 
   // L'arme secondaire suit la main avant. La main est redessinée ensuite
   // pour que la poignée reste réellement prise dans les doigts.
-  if ((!handWeaponBehindV264 || !atomicBodyReady) && !fieldWork && !medicomp && !suspension && !carry && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
+  if (!shoulderTentacleV265 && (!handWeaponBehindV264 || !atomicBodyReady) && !fieldWork && !medicomp && !suspension && !carry && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
     drawHunterHandWeapon(context, state, loadout, assets, frame, appearance);
   if (atomicBodyReady) {
     drawAtomicBodyPart(context, assets, frame, appearance, "hand-front");

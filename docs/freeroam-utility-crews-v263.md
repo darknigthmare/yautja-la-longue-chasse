@@ -1,5 +1,10 @@
 # V263 — artisans de la Forge et opérateurs du Hauler
 
+La [suite V265 sur la disponibilité](freeroam-utility-availability-v265.md)
+raccorde l’accès aux mêmes postes depuis leurs fiches au Garage et précise
+les acquisitions encore à venir. Les sources et reçus V263 ci-dessous gardent
+leur portée historique.
+
 Ce lot donne une présence, des gestes coordonnés et une interaction utilisable à
 deux artisans de la Forge mobile et à deux opérateurs du Grand Trophy Hauler,
 depuis le **comptoir physique du garage**. La Forge utilise les opérations

@@ -37,11 +37,11 @@ test("V264 connects one exact NECA wrist socket and adds no physical model or ar
   assert.equal(links[0].entry.artStatus, "generated-unvalidated"); assert.equal(links[0].entry.canonicalFidelity, "not-certified-1-to-1");
   assert.equal(api.PRODUCED_ARSENAL.length, 236);
   assert.deepEqual(api.hunterCustomizationCoverageTotalsV258(), { referenceCount: 408, runtimeModuleCount: 72,
-    modularReferenceCount: 6, arsenalReferenceCount: 70, accessoryReferenceCount: 5, tintStudyCount: 13,
-    materialStudyCount: 15, referenceOnlyCount: 227, producedStudyCount: 5, missingArtCount: 222 });
+    modularReferenceCount: 6, arsenalReferenceCount: 72, accessoryReferenceCount: 5, tintStudyCount: 13,
+    materialStudyCount: 15, referenceOnlyCount: 225, producedStudyCount: 5, missingArtCount: 220 });
   for (const id of ["v182-clan-epaule-gauche-clan-leader-tentacules-fixables-a-l-epaule-gauche",
     "v182-clan-epaule-droite-clan-leader-tentacules-fixables-a-l-epaule-droite"])
-    assert.deepEqual(api.hunterOfficialArsenalLinksV251(id), [], "a wrist adapter does not complete absent shoulder attachments");
+    assert.equal(links.some(link => link.referenceId === id), false, "the historical V264 wrist adapter itself does not provide shoulder attachments");
 });
 
 test("V264 left/right choices persist exclusively and preserve old saves, unrelated references and inventory", () => {

@@ -7,6 +7,7 @@ import { planTraversalMultimodalV239, type TraversalMultimodalRouteV239 } from '
 import { advanceInstanceAwareTraversalV242, planInstanceAwareTraversalV242 } from './homeworldInstanceAwareNavigationV242';
 import { advanceTraversalTransportRouteV238 } from './homeworldTraversalTransportGuidanceV238';
 import { canopyPassiveTravelV263 } from './homeworldCanopyGroundV263';
+import { canopyIsCarriedV262 } from './homeworldCanopyCarryModelV262';
 
 export type TraversalNavigationV263 = TraversalRouteV236 | TraversalMultimodalRouteV239;
 export const isCurrentNavigationV263 = (route: TraversalNavigationV263): route is TraversalMultimodalRouteV239 =>
@@ -24,10 +25,14 @@ export const EMPTY_NAVIGATION_CACHE_V263: NavigationCacheV263 = Object.freeze({ 
  * mode or resource eligibility change invalidates immediately, including while
  * the map is paused. No effect-driven state update or render-time ref mutation. */
 export function advanceNavigationCacheV263(cache: NavigationCacheV263, state: OpenWorldStateV225,
-  target: TraversalWaypointV231 | null, inInstance: boolean): NavigationCacheV263 {
+  target: TraversalWaypointV231 | null, inInstance: boolean, canopyEquipmentVersionV265?: 265): NavigationCacheV263 {
   if (!target || state.worldVersion !== 231 || inInstance) return EMPTY_NAVIGATION_CACHE_V263;
   const passiveCanopy = canopyPassiveTravelV263(state) && state.mode === 'vehicle';
-  const key = `${state.roadNetworkVersion ?? 236}:${state.mode}:${target.siteId ?? `${target.x}:${target.y}`}:${!!state.convoy?.loaded && !state.convoy.delivered}:${state.condition > 0}:${state.energy > 0}:${state.health > 0}${passiveCanopy ? ':canopy263:' + state.canopyFlightV262?.phase : ''}`;
+  // V265 invalidates the advisory route on pickup/placement. Planning remains
+  // pedestrian; the caller separately explains the carried footprint's limits.
+  // Four-argument historical callers keep their exact previous cache keys.
+  const carryKey = canopyEquipmentVersionV265 === 265 ? ':carry265:' + Number(canopyIsCarriedV262(state)) : '';
+  const key = `${state.roadNetworkVersion ?? 236}:${state.mode}:${target.siteId ?? `${target.x}:${target.y}`}:${!!state.convoy?.loaded && !state.convoy.delivered}:${state.condition > 0}:${state.energy > 0}:${state.health > 0}${passiveCanopy ? ':canopy263:' + state.canopyFlightV262?.phase : ''}${carryKey}`;
   const previous = cache.origin, route = cache.route;
   const changed = !previous || previous.key !== key;
   const moved = previous && Math.hypot(previous.x - state.x, previous.y - state.y) > 80;

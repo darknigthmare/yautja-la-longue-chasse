@@ -1,0 +1,1002 @@
+TAP version 13
+# Subtest: only an explicit V265 departure removes the false blocker from an unproduced dorsal reference
+ok 1 - only an explicit V265 departure removes the false blocker from an unproduced dorsal reference
+  ---
+  duration_ms: 3.555958
+  type: 'test'
+  ...
+# Subtest: explicit backpack selection remains blocking in the recorded departure
+ok 2 - explicit backpack selection remains blocking in the recorded departure
+  ---
+  duration_ms: 1481.725948
+  type: 'test'
+  ...
+# Subtest: the setup codec accepts only supported policy with an existing recorded carry decision
+ok 3 - the setup codec accepts only supported policy with an existing recorded carry decision
+  ---
+  duration_ms: 0.858731
+  type: 'test'
+  ...
+# Subtest: recorded policy survives a real checkpoint serialization and leaves the physical state schema unchanged
+ok 4 - recorded policy survives a real checkpoint serialization and leaves the physical state schema unchanged
+  ---
+  duration_ms: 65.431073
+  type: 'test'
+  ...
+# Subtest: an old record keeps its historical blocker after reload and is never silently upgraded
+ok 5 - an old record keeps its historical blocker after reload and is never silently upgraded
+  ---
+  duration_ms: 23.198178
+  type: 'test'
+  ...
+# Subtest: a newly occupied back invalidates continuation against the campaign, but never rewrites the saved replay
+ok 6 - a newly occupied back invalidates continuation against the campaign, but never rewrites the saved replay
+  ---
+  duration_ms: 17.843945
+  type: 'test'
+  ...
+# Subtest: an unrelated remembered reference remains compatible while forged recorded eligibility is rejected against the campaign
+ok 7 - an unrelated remembered reference remains compatible while forged recorded eligibility is rejected against the campaign
+  ---
+  duration_ms: 0.678371
+  type: 'test'
+  ...
+# Subtest: the explicit pickup intent survives cloning, serialization and resume without becoming an interaction command
+ok 8 - the explicit pickup intent survives cloning, serialization and resume without becoming an interaction command
+  ---
+  duration_ms: 18.574785
+  type: 'test'
+  ...
+# Subtest: pickup guidance rejects unknown values, mixed targets and incompatible departure policies
+ok 9 - pickup guidance rejects unknown values, mixed targets and incompatible departure policies
+  ---
+  duration_ms: 0.697048
+  type: 'test'
+  ...
+# Subtest: a retained Jungle Hunter dorsal reference has no active pack and no longer blocks V265
+ok 10 - a retained Jungle Hunter dorsal reference has no active pack and no longer blocks V265
+  ---
+  duration_ms: 3.314665
+  type: 'test'
+  ...
+# Subtest: isolated dorsal references never become invented equipment; the connected Feral selection is the exception
+ok 11 - isolated dorsal references never become invented equipment; the connected Feral selection is the exception
+  ---
+  duration_ms: 0.839873
+  type: 'test'
+  ...
+# 14 retained references plus the connected Feral backpack
+# Subtest: all four explicitly selected V180 packs remain reserved with their real catalogue names
+ok 12 - all four explicitly selected V180 packs remain reserved with their real catalogue names
+  ---
+  duration_ms: 0.218769
+  type: 'test'
+  ...
+# Subtest: malformed V180 pack ids are discarded by the real appearance normalizer before either departure policy
+ok 13 - malformed V180 pack ids are discarded by the real appearance normalizer before either departure policy
+  ---
+  duration_ms: 1.107015
+  type: 'test'
+  ...
+# Subtest: selected modular backpacks block; actual removal releases only that module without deleting its reference
+ok 14 - selected modular backpacks block; actual removal releases only that module without deleting its reference
+  ---
+  duration_ms: 200.574248
+  type: 'test'
+  ...
+# 19 actual modular backpacks
+# Subtest: the connected Feral source replaces the displayed modular pack without double counting or mutation
+ok 15 - the connected Feral source replaces the displayed modular pack without double counting or mutation
+  ---
+  duration_ms: 0.815376
+  type: 'test'
+  ...
+# Subtest: a remembered sword does not equip its sheath; the equipped Golden Angel assembly blocks exactly once
+ok 16 - a remembered sword does not equip its sheath; the equipped Golden Angel assembly blocks exactly once
+  ---
+  duration_ms: 0.469767
+  type: 'test'
+  ...
+# Subtest: real dorsal bows block, compact hip weapons stay available, and duplicate loadout entries add no duplicate reason
+ok 17 - real dorsal bows block, compact hip weapons stay available, and duplicate loadout entries add no duplicate reason
+  ---
+  duration_ms: 0.595726
+  type: 'test'
+  ...
+# Subtest: both explicit Clan Leader shoulder sockets keep their one attachment without inventing a second dorsal weapon
+ok 18 - both explicit Clan Leader shoulder sockets keep their one attachment without inventing a second dorsal weapon
+  ---
+  duration_ms: 0.53176
+  type: 'test'
+  ...
+# Subtest: a dorsal blocker and unrelated archive references coexist without modifying saved appearance or weapons
+ok 19 - a dorsal blocker and unrelated archive references coexist without modifying saved appearance or weapons
+  ---
+  duration_ms: 0.375284
+  type: 'test'
+  ...
+# Subtest: only opted-in V265 guidance reports the carried footprint restriction
+ok 20 - only opted-in V265 guidance reports the carried footprint restriction
+  ---
+  duration_ms: 1484.636388
+  type: 'test'
+  ...
+# Subtest: V265 pickup and placement invalidate advisory guidance; all historical four-argument cache behavior stays unchanged
+ok 21 - V265 pickup and placement invalidate advisory guidance; all historical four-argument cache behavior stays unchanged
+  ---
+  duration_ms: 168.596197
+  type: 'test'
+  ...
+# Subtest: recorded walking reaches a real threshold, refuses the carried pack, then places, enters, exits and retrieves the same resource
+ok 22 - recorded walking reaches a real threshold, refuses the carried pack, then places, enters, exits and retrieves the same resource
+  ---
+  duration_ms: 1941.010451
+  type: 'test'
+  ...
+# {"entranceId":"capital-clan-heart","ticksFromDeparture":1387,"observedTicks":1029,"compressedSegments":485,"exteriorDistance":1002.3484543883299,"interiorDistance":288.03333333333546,"largestLocalStep":2.1666666666684087,"transitions":[{"tick":1087,"from":null,"to":"capital-clan-heart-hall"},{"tick":1312,"from":"capital-clan-heart-hall","to":null}],"replayBeforeEntry":true,"replayAfterRetrieval":true,"physicalStateMatchesHistorical":true}
+# Subtest: the six frozen V262/V263/V264 carry, flight and presentation sources remain byte-identical
+ok 23 - the six frozen V262/V263/V264 carry, flight and presentation sources remain byte-identical
+  ---
+  duration_ms: 2.876771
+  type: 'test'
+  ...
+# Subtest: four fixed V262 / V238 simulations retain the complete pre-edit state hash, including resources and ownership
+ok 24 - four fixed V262 / V238 simulations retain the complete pre-edit state hash, including resources and ownership
+  ---
+  duration_ms: 2714.993348
+  type: 'test'
+  ...
+# Subtest: V263 throttle and boost cannot drive a grounded Canopy, spend energy, create heat or increment distance
+ok 25 - V263 throttle and boost cannot drive a grounded Canopy, spend energy, create heat or increment distance
+  ---
+  duration_ms: 367.083288
+  type: 'test'
+  ...
+# Subtest: a pilot can orient without battery; full-wing pivot sweep refuses an obstruction without moving or causing artificial wear
+ok 26 - a pilot can orient without battery; full-wing pivot sweep refuses an obstruction without moving or causing artificial wear
+  ---
+  duration_ms: 38.989183
+  type: 'test'
+  ...
+# Subtest: dismounting restores real pedestrian motion while the parked glider retains its resources
+ok 27 - dismounting restores real pedestrian motion while the parked glider retains its resources
+  ---
+  duration_ms: 32.883259
+  type: 'test'
+  ...
+# Subtest: the same real terrace launches and lands V263 at zero energy; post-landing boost cannot turn it into a ground vehicle
+ok 28 - the same real terrace launches and lands V263 at zero energy; post-landing boost cannot turn it into a ground vehicle
+  ---
+  duration_ms: 1177.700446
+  type: 'test'
+  ...
+# Subtest: V263 is explicit in compressed recording and replay; unsupported versions and old launch-bit injection remain rejected
+ok 29 - V263 is explicit in compressed recording and replay; unsupported versions and old launch-bit injection remain rejected
+  ---
+  duration_ms: 78.995079
+  type: 'test'
+  ...
+# Subtest: real departure, checkpoint and ledger accept an empty reserve only for the opted-in passive Canopy
+ok 30 - real departure, checkpoint and ledger accept an empty reserve only for the opted-in passive Canopy
+  ---
+  duration_ms: 55.583699
+  type: 'test'
+  ...
+# Subtest: guidance is immediately available on selection and cached until destination, mode, eligibility or off-road threshold changes
+ok 31 - guidance is immediately available on selection and cached until destination, mode, eligibility or off-road threshold changes
+  ---
+  duration_ms: 86.720004
+  type: 'test'
+  ...
+# Subtest: mounted V263 guidance explains carrying or flight instead of drawing a fictitious driving route
+ok 32 - mounted V263 guidance explains carrying or flight instead of drawing a fictitious driving route
+  ---
+  duration_ms: 32.11329
+  type: 'test'
+  ...
+# Subtest: four complete V263 states still match the hashes captured before V264 edits
+ok 33 - four complete V263 states still match the hashes captured before V264 edits
+  ---
+  duration_ms: 2788.65941
+  type: 'test'
+  ...
+# Subtest: V264 changes presentation selection only: ground, flight, ownership and interrupted carrying retain V263 physics
+ok 34 - V264 changes presentation selection only: ground, flight, ownership and interrupted carrying retain V263 physics
+  ---
+  duration_ms: 1614.453231
+  type: 'test'
+  ...
+# Subtest: only the explicit supported Canopy revisions enable flight input; future and incompatible contexts remain invalid
+ok 35 - only the explicit supported Canopy revisions enable flight input; future and incompatible contexts remain invalid
+  ---
+  duration_ms: 30.71144
+  type: 'test'
+  ...
+# Subtest: the V264 departure and checkpoint preserve an exhausted owned glider, its carry stream and a fresh lease
+ok 36 - the V264 departure and checkpoint preserve an exhausted owned glider, its carry stream and a fresh lease
+  ---
+  duration_ms: 181.445037
+  type: 'test'
+  ...
+# Subtest: returning the replayed V264 trip updates the same owned hull without adding an item, charge or reward
+ok 37 - returning the replayed V264 trip updates the same owned hull without adding an item, charge or reward
+  ---
+  duration_ms: 190.178602
+  type: 'test'
+  ...
+# Subtest: an old V263 checkpoint is not upgraded and a forged V264 checkpoint on another model is refused
+ok 38 - an old V263 checkpoint is not upgraded and a forged V264 checkpoint on another model is refused
+  ---
+  duration_ms: 32.907713
+  type: 'test'
+  ...
+# Subtest: V265 connects two exact shoulder references to the original item and seven parts
+ok 39 - V265 connects two exact shoulder references to the original item and seven parts
+  ---
+  duration_ms: 4.370493
+  type: 'test'
+  ...
+# Subtest: V265 all sixteen transitions select one socket, preserve unrelated references and survive reload
+ok 40 - V265 all sixteen transitions select one socket, preserve unrelated references and survive reload
+  ---
+  duration_ms: 23.749548
+  type: 'test'
+  ...
+# Subtest: V265 old desired shoulder references never migrate; invalid and conflicting markers fail closed
+ok 41 - V265 old desired shoulder references never migrate; invalid and conflicting markers fail closed
+  ---
+  duration_ms: 6.367687
+  type: 'test'
+  ...
+# Subtest: V265 source edition, side, geometry and original registration are mandatory
+ok 42 - V265 source edition, side, geometry and original registration are mandatory
+  ---
+  duration_ms: 0.828406
+  type: 'test'
+  ...
+# Subtest: V265 sockets follow the retargeted torso, ignore arm rotation, and preserve native source scale on eight bodies
+ok 43 - V265 sockets follow the retargeted torso, ignore arm rotation, and preserve native source scale on eight bodies
+  ---
+  duration_ms: 893.012466
+  type: 'test'
+  ...
+# 192 actual traversal registrations across two sockets, eight anatomies, three poses, two facings and two phases
+# Subtest: V265 shoulder selection grants no weapon, bypasses no capacity gate and is invisible when unequipped
+ok 44 - V265 shoulder selection grants no weapon, bypasses no capacity gate and is invisible when unequipped
+  ---
+  duration_ms: 2.251302
+  type: 'test'
+  ...
+# Subtest: V265 both shoulders draw seven parts or one complete master, in exactly one mounted pass
+ok 45 - V265 both shoulders draw seven parts or one complete master, in exactly one mounted pass
+  ---
+  duration_ms: 4534.611237
+  type: 'test'
+  ...
+# Subtest: V264 connects one exact NECA wrist socket and adds no physical model or art asset
+ok 46 - V264 connects one exact NECA wrist socket and adds no physical model or art asset
+  ---
+  duration_ms: 5.377946
+  type: 'test'
+  ...
+# Subtest: V264 left/right choices persist exclusively and preserve old saves, unrelated references and inventory
+ok 47 - V264 left/right choices persist exclusively and preserve old saves, unrelated references and inventory
+  ---
+  duration_ms: 9.993155
+  type: 'test'
+  ...
+# Subtest: V264 invalid mounts, incorrect sources, foreign models and conflicting references fail closed
+ok 48 - V264 invalid mounts, incorrect sources, foreign models and conflicting references fail closed
+  ---
+  duration_ms: 3.764561
+  type: 'test'
+  ...
+# Subtest: V264 a socket choice does not grant the whip, change its cost, or bypass capacity
+ok 49 - V264 a socket choice does not grant the whip, change its cost, or bypass capacity
+  ---
+  duration_ms: 0.474012
+  type: 'test'
+  ...
+# Subtest: V264 rigid socket adaptation preserves scale, source handedness and old left attachments on eight anatomies
+ok 50 - V264 rigid socket adaptation preserves scale, source handedness and old left attachments on eight anatomies
+  ---
+  duration_ms: 416.321901
+  type: 'test'
+  ...
+# 96 actual traversal layer registrations, same source scale, no reflected master, no unequipped or dorsal duplicate
+# Subtest: V264 uses all seven existing native parts with unchanged bytes and dimensions
+ok 51 - V264 uses all seven existing native parts with unchanged bytes and dimensions
+  ---
+  duration_ms: 144.26772
+  type: 'test'
+  ...
+# Subtest: V264 real traversal painter draws a complete kit or the complete master when a part is unavailable
+ok 52 - V264 real traversal painter draws a complete kit or the complete master when a part is unavailable
+  ---
+  duration_ms: 1933.14824
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: interruption and replay preserve the exact state and continued inputs
+ok 53 - V236 checkpoint: interruption and replay preserve the exact state and continued inputs
+  ---
+  duration_ms: 1218.874693
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: resume changes the lease, keeps reward identity and rejects the old tab
+ok 54 - V236 checkpoint: resume changes the lease, keeps reward identity and rejects the old tab
+  ---
+  duration_ms: 0.989276
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: failed storage retains the previous confirmed record and a retry is safe
+ok 55 - V236 checkpoint: failed storage retains the previous confirmed record and a retry is safe
+  ---
+  duration_ms: 0.562955
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: successful write with failed readback reconciles the exact attempt without overwriting a newer lease
+ok 56 - V236 checkpoint: successful write with failed readback reconciles the exact attempt without overwriting a newer lease
+  ---
+  duration_ms: 0.663016
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: corrupt, future, foreign and occupied records are never silently replaced
+ok 57 - V236 checkpoint: corrupt, future, foreign and occupied records are never silently replaced
+  ---
+  duration_ms: 0.488934
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: malformed commands, excessive duration, altered history and transfer writes are refused
+ok 58 - V236 checkpoint: malformed commands, excessive duration, altered history and transfer writes are refused
+  ---
+  duration_ms: 0.386921
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: changed vehicle, campaign owner or expedition inputs cannot resume against a new baseline
+ok 59 - V236 checkpoint: changed vehicle, campaign owner or expedition inputs cannot resume against a new baseline
+  ---
+  duration_ms: 2.111101
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: reward and vehicle wear form one pure save update, accepted only once
+ok 60 - V236 checkpoint: reward and vehicle wear form one pure save update, accepted only once
+  ---
+  duration_ms: 136.168663
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: no-tick departure awards nothing, legacy setup and arbitrary snapshots are rejected
+ok 61 - V236 checkpoint: no-tick departure awards nothing, legacy setup and arbitrary snapshots are rejected
+  ---
+  duration_ms: 0.383907
+  type: 'test'
+  ...
+# Subtest: V239 validation: only bounded coherent guidance is accepted, without cached routes or gameplay snapshots
+ok 62 - V239 validation: only bounded coherent guidance is accepted, without cached routes or gameplay snapshots
+  ---
+  duration_ms: 2.237187
+  type: 'test'
+  ...
+# Subtest: V239 cloning: live marker metadata is projected to persisted fields and resumed targets never alias the stored record
+ok 63 - V239 cloning: live marker metadata is projected to persisted fields and resumed targets never alias the stored record
+  ---
+  duration_ms: 1071.757535
+  type: 'test'
+  ...
+# Subtest: V239 Garage: choosing and clearing a destination during pause persists without recording any simulation tick
+ok 64 - V239 Garage: choosing and clearing a destination during pause persists without recording any simulation tick
+  ---
+  duration_ms: 29.50827
+  type: 'test'
+  ...
+# Subtest: V239 Garage: an older caller preserves guidance, and unchanged navigation performs no redundant write
+ok 65 - V239 Garage: an older caller preserves guidance, and unchanged navigation performs no redundant write
+  ---
+  duration_ms: 8.128853
+  type: 'test'
+  ...
+# Subtest: V239 Garage: quota failure retains the exact cloned navigation attempt and retry does not regenerate its timestamp
+ok 66 - V239 Garage: quota failure retains the exact cloned navigation attempt and retry does not regenerate its timestamp
+  ---
+  duration_ms: 8.397487
+  type: 'test'
+  ...
+# Subtest: V239 Garage: ambiguous successful write is reconciled byte-for-byte before accepting the next paused selection
+ok 67 - V239 Garage: ambiguous successful write is reconciled byte-for-byte before accepting the next paused selection
+  ---
+  duration_ms: 6.309658
+  type: 'test'
+  ...
+# Subtest: V239 ownership: a stale tab cannot replace another lease navigation and claiming cannot change its intent in the same write
+ok 68 - V239 ownership: a stale tab cannot replace another lease navigation and claiming cannot change its intent in the same write
+  ---
+  duration_ms: 5.389387
+  type: 'test'
+  ...
+# Subtest: V239 compatibility: historical absent metadata stays absent; malformed or future guidance never overwrites a checkpoint
+ok 69 - V239 compatibility: historical absent metadata stays absent; malformed or future guidance never overwrites a checkpoint
+  ---
+  duration_ms: 20.841626
+  type: 'test'
+  ...
+# Subtest: V239 authority: navigation never changes a replayed pose, discovery, transport wear or settlement reward
+ok 70 - V239 authority: navigation never changes a replayed pose, discovery, transport wear or settlement reward
+  ---
+  duration_ms: 428.819649
+  type: 'test'
+  ...
+# Subtest: V265 counter availability never grants, sells or loans mobile_forge
+not ok 71 - V265 counter availability never grants, sells or loans mobile_forge
+  ---
+  duration_ms: 3.915363
+  type: 'test'
+  location: '/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/homeworld-utility-availability-v265.test.mjs:42:9'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + null
+    - {
+    -   active: null,
+    -   circulationPermit: true,
+    -   lastReport: null,
+    -   nextRunId: 1,
+    -   owned: [],
+    -   ownerCreatedAt: '2026-12-11T00:00:00.000Z',
+    -   recoveryCount: 0,
+    -   recoveryDebt: 0,
+    -   repairCount: 0,
+    -   revision: 0,
+    -   spentMarks: 0,
+    -   trainingReward: null,
+    -   version: 1
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    version: 1
+    ownerCreatedAt: '2026-12-11T00:00:00.000Z'
+    revision: 0
+    circulationPermit: true
+    owned:
+    active: ~
+    nextRunId: 1
+    lastReport: ~
+    spentMarks: 0
+    repairCount: 0
+    recoveryDebt: 0
+    recoveryCount: 0
+    trainingReward: ~
+  actual: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/homeworld-utility-availability-v265.test.mjs:49:16)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/homeworld-utility-availability-v265.test.mjs:42:3
+  ...
+# Subtest: V265 counter availability never grants, sells or loans grand_trophy_hauler
+not ok 72 - V265 counter availability never grants, sells or loans grand_trophy_hauler
+  ---
+  duration_ms: 0.520843
+  type: 'test'
+  location: '/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/homeworld-utility-availability-v265.test.mjs:42:9'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + null
+    - {
+    -   active: null,
+    -   circulationPermit: true,
+    -   lastReport: null,
+    -   nextRunId: 1,
+    -   owned: [],
+    -   ownerCreatedAt: '2026-12-11T00:00:00.000Z',
+    -   recoveryCount: 0,
+    -   recoveryDebt: 0,
+    -   repairCount: 0,
+    -   revision: 0,
+    -   spentMarks: 0,
+    -   trainingReward: null,
+    -   version: 1
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    version: 1
+    ownerCreatedAt: '2026-12-11T00:00:00.000Z'
+    revision: 0
+    circulationPermit: true
+    owned:
+    active: ~
+    nextRunId: 1
+    lastReport: ~
+    spentMarks: 0
+    repairCount: 0
+    recoveryDebt: 0
+    recoveryCount: 0
+    trainingReward: ~
+  actual: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/homeworld-utility-availability-v265.test.mjs:49:16)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+    run (node:internal/test_runner/harness:398:12)
+    test (node:internal/test_runner/harness:407:12)
+    file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/homeworld-utility-availability-v265.test.mjs:42:9
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: V265 utility entry cannot start either manipulation without its source scene
+ok 73 - V265 utility entry cannot start either manipulation without its source scene
+  ---
+  duration_ms: 1.010118
+  type: 'test'
+  ...
+# Subtest: nine historical source records expose eight exact existing models without replacing their provenance
+ok 74 - nine historical source records expose eight exact existing models without replacing their provenance
+  ---
+  duration_ms: 1.999214
+  type: 'test'
+  ...
+# Subtest: the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes
+ok 75 - the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes
+  ---
+  duration_ms: 22.323425
+  type: 'test'
+  ...
+# Subtest: reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition
+ok 76 - reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition
+  ---
+  duration_ms: 0.680362
+  type: 'test'
+  ...
+# Subtest: duplicate or stale source registrations fail closed without borrowing a similarly named model
+ok 77 - duplicate or stale source registrations fail closed without borrowing a similarly named model
+  ---
+  duration_ms: 0.335003
+  type: 'test'
+  ...
+# Subtest: the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha
+ok 78 - the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha
+  ---
+  duration_ms: 2008.267826
+  type: 'test'
+  ...
+# Subtest: current coverage retains V260 links, the V261 study and the V262 City source link without completing absent views
+ok 79 - current coverage retains V260 links, the V261 study and the V262 City source link without completing absent views
+  ---
+  duration_ms: 4.059911
+  type: 'test'
+  ...
+# Subtest: ten exact catalogue references reuse their historical source, edition, bytes and placement
+ok 80 - ten exact catalogue references reuse their historical source, edition, bytes and placement
+  ---
+  duration_ms: 2.157897
+  type: 'test'
+  ...
+# Subtest: all ten actual catalogue selections survive normalization on three anatomies without granting equipment
+ok 81 - all ten actual catalogue selections survive normalization on three anatomies without granting equipment
+  ---
+  duration_ms: 26.482556
+  type: 'test'
+  ...
+# Subtest: appearance links keep the real family acquisition and Badlands era gates
+ok 82 - appearance links keep the real family acquisition and Badlands era gates
+  ---
+  duration_ms: 1.491347
+  type: 'test'
+  ...
+# Subtest: incorrect source, placement, side or duplicate registrations fail closed
+ok 83 - incorrect source, placement, side or duplicate registrations fail closed
+  ---
+  duration_ms: 1.968373
+  type: 'test'
+  ...
+# Subtest: unsupported editions, missing sides and incomplete pairs remain open
+ok 84 - unsupported editions, missing sides and incomplete pairs remain open
+  ---
+  duration_ms: 0.315913
+  type: 'test'
+  ...
+# Subtest: all reused masters and native pieces preserve their real pixels and dimensions
+ok 85 - all reused masters and native pieces preserve their real pixels and dimensions
+  ---
+  duration_ms: 3575.163944
+  type: 'test'
+  ...
+# 44 unchanged master/part assets, including both Dek poses
+# Subtest: coverage adds ten links and zero physical models; Cleopatra is explicitly an appearance
+ok 86 - coverage adds ten links and zero physical models; Cleopatra is explicitly an appearance
+  ---
+  duration_ms: 5.538901
+  type: 'test'
+  ...
+# Subtest: 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+ok 87 - 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+  ---
+  duration_ms: 1057.622434
+  type: 'test'
+  ...
+# Subtest: every linked model survives save normalization with the existing body, inventory and loadout intact
+ok 88 - every linked model survives save normalization with the existing body, inventory and loadout intact
+  ---
+  duration_ms: 51.919891
+  type: 'test'
+  ...
+# Subtest: Warrior's axe and flail remain explicit alternatives and can restore a changed model
+ok 89 - Warrior's axe and flail remain explicit alternatives and can restore a changed model
+  ---
+  duration_ms: 0.389866
+  type: 'test'
+  ...
+# Subtest: a source-only action and invalid cross-source models never choose a first matching weapon
+ok 90 - a source-only action and invalid cross-source models never choose a first matching weapon
+  ---
+  duration_ms: 0.305329
+  type: 'test'
+  ...
+# Subtest: an unregistered sheath is not promoted by its role alone
+ok 91 - an unregistered sheath is not promoted by its role alone
+  ---
+  duration_ms: 0.209114
+  type: 'test'
+  ...
+# Subtest: the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+ok 92 - the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+  ---
+  duration_ms: 2.544903
+  type: 'test'
+  ...
+# Subtest: the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+ok 93 - the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+  ---
+  duration_ms: 56.866138
+  type: 'test'
+  ...
+# Subtest: folded and deployed references share one model without forcing its pose or adding duplicate inventory
+ok 94 - folded and deployed references share one model without forcing its pose or adding duplicate inventory
+  ---
+  duration_ms: 0.488494
+  type: 'test'
+  ...
+# Subtest: selecting a locked family's art does not bypass the existing campaign equip gate
+ok 95 - selecting a locked family's art does not bypass the existing campaign equip gate
+  ---
+  duration_ms: 0.331047
+  type: 'test'
+  ...
+# Subtest: coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+ok 96 - coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+  ---
+  duration_ms: 4.224607
+  type: 'test'
+  ...
+# Subtest: native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+ok 97 - native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+  ---
+  duration_ms: 24.347741
+  type: 'test'
+  ...
+# Subtest: the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+ok 98 - the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+  ---
+  duration_ms: 491.653711
+  type: 'test'
+  ...
+# 23 installed native models, including every historical firearm and grapple
+# Subtest: each produced rifle fires from its visible native launch point across aim, facing and body scale
+ok 99 - each produced rifle fires from its visible native launch point across aim, facing and body scale
+  ---
+  duration_ms: 68.566128
+  type: 'test'
+  ...
+# 18 installed firearms tested across aim, facing and body scale
+# Subtest: City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces
+ok 100 - City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces
+  ---
+  duration_ms: 404.655326
+  type: 'test'
+  ...
+# 108 actual DOM/Canvas poses across three morphologies, both facings, three aims and two scales
+# Subtest: City V261's short mounting shoe and visible aperture agree in actual DOM, Canvas and targeting
+ok 101 - City V261's short mounting shoe and visible aperture agree in actual DOM, Canvas and targeting
+  ---
+  duration_ms: 444.871775
+  type: 'test'
+  ...
+# 108 actual City V261 DOM/Canvas poses with one complete short mount and no generic duplicate
+# Subtest: each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+ok 102 - each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+  ---
+  duration_ms: 21.390746
+  type: 'test'
+  ...
+# 42 native shoulder cannons with authored muzzles
+# Subtest: complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+ok 103 - complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+  ---
+  duration_ms: 6848.34355
+  type: 'test'
+  ...
+# 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+# Subtest: the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+ok 104 - the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+  ---
+  duration_ms: 228.775871
+  type: 'test'
+  ...
+# 32 complete cannon painter cases, including 2 equipment collections and 26 collection equipment layers; all native body segments retained
+# Subtest: only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+ok 105 - only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+  ---
+  duration_ms: 391.515009
+  type: 'test'
+  ...
+# Subtest: Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+ok 106 - Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+  ---
+  duration_ms: 126.469408
+  type: 'test'
+  ...
+# Subtest: native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+ok 107 - native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+  ---
+  duration_ms: 152.152878
+  type: 'test'
+  ...
+# Subtest: compact modular cannon aiming and real climb shots use the moving barrel
+ok 108 - compact modular cannon aiming and real climb shots use the moving barrel
+  ---
+  duration_ms: 26.979662
+  type: 'test'
+  ...
+# 64 compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction
+# Subtest: a worn custom biomask acquires the real caster lock even if the historical mask was absent
+ok 109 - a worn custom biomask acquires the real caster lock even if the historical mask was absent
+  ---
+  duration_ms: 1.126632
+  type: 'test'
+  ...
+# Subtest: the grappling hook still launches from the rendered hand
+ok 110 - the grappling hook still launches from the rendered hand
+  ---
+  duration_ms: 0.697397
+  type: 'test'
+  ...
+# Subtest: rifle targeting agrees with the native muzzle rendered after the aim update
+ok 111 - rifle targeting agrees with the native muzzle rendered after the aim update
+  ---
+  duration_ms: 9.028029
+  type: 'test'
+  ...
+# Subtest: a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change
+ok 112 - a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change
+  ---
+  duration_ms: 76.246768
+  type: 'test'
+  ...
+# 320 final trajectories; maximum pointer-ray error 0.00022784913893729582 px (scout-long-range-blaster-neca:from1:to-1:range90:y30)
+# Subtest: the authored legacy bow aim convention remains unchanged in both renderers
+ok 113 - the authored legacy bow aim convention remains unchanged in both renderers
+  ---
+  duration_ms: 18.092073
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+ok 114 - the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+  ---
+  duration_ms: 61.209422
+  type: 'test'
+  ...
+# Subtest: City PHG's single wrist-launcher master shares its real DOM, Canvas and projectile aperture after catalogue selection
+ok 115 - City PHG's single wrist-launcher master shares its real DOM, Canvas and projectile aperture after catalogue selection
+  ---
+  duration_ms: 144.358987
+  type: 'test'
+  ...
+# 36 actual City PHG wrist-launcher DOM/Canvas/projectile configurations; native and modular bodies
+# Subtest: wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+ok 116 - wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+  ---
+  duration_ms: 0.676416
+  type: 'test'
+  ...
+# Subtest: the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+ok 117 - the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+  ---
+  duration_ms: 13.0568
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly
+ok 118 - the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly
+  ---
+  duration_ms: 46.675022
+  type: 'test'
+  ...
+# Subtest: the installed recon drone assembly preserves every native part and its whole-master fallback
+ok 119 - the installed recon drone assembly preserves every native part and its whole-master fallback
+  ---
+  duration_ms: 0.810257
+  type: 'test'
+  ...
+# Subtest: the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown
+ok 120 - the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown
+  ---
+  duration_ms: 2.751733
+  type: 'test'
+  ...
+# Subtest: the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting
+ok 121 - the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting
+  ---
+  duration_ms: 13.384213
+  type: 'test'
+  ...
+# Subtest: a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact
+ok 122 - a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact
+  ---
+  duration_ms: 0.873642
+  type: 'test'
+  ...
+# Subtest: Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle
+ok 123 - Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle
+  ---
+  duration_ms: 0.955255
+  type: 'test'
+  ...
+# Subtest: V263 Anubis catalogue choice fires from its visible native aperture after save reload
+ok 124 - V263 Anubis catalogue choice fires from its visible native aperture after save reload
+  ---
+  duration_ms: 153.944574
+  type: 'test'
+  ...
+# 36 actual catalogue/reload/DOM/Canvas/projectile cases across three anatomies, two poses and both facings
+# Subtest: V263 selected Viper sides and Clan Leader wrist retain their actual modular Hunt attachment
+ok 125 - V263 selected Viper sides and Clan Leader wrist retain their actual modular Hunt attachment
+  ---
+  duration_ms: 129.302154
+  type: 'test'
+  ...
+# 12 real modular Hunt/DOM assemblies with a source-specific forearm owner
+# Subtest: V264 Clan Leader right wrist stays anatomical on eight bodies in idle, walk and climb in both facings
+ok 126 - V264 Clan Leader right wrist stays anatomical on eight bodies in idle, walk and climb in both facings
+  ---
+  duration_ms: 609.157021
+  type: 'test'
+  ...
+# 96 actual DOM/Canvas assemblies; every source pivot follows the right anatomical forearm
+# Subtest: V264 Clan Leader socket choice preserves melee controls and cannot create a front-arm projectile
+ok 127 - V264 Clan Leader socket choice preserves melee controls and cannot create a front-arm projectile
+  ---
+  duration_ms: 1.703739
+  type: 'test'
+  ...
+# Subtest: V265 both upper-chest tentacles share exact DOM and Hunt matrices on eight bare anatomies
+ok 128 - V265 both upper-chest tentacles share exact DOM and Hunt matrices on eight bare anatomies
+  ---
+  duration_ms: 722.630931
+  type: 'test'
+  ...
+# 192 exact Hunt/DOM assemblies, seven part matrices per case, both explicit shoulders, no armor required by the DOM attachment
+# Subtest: V265 Hunt keeps a complete source fallback and never borrows cannon or wrist aiming
+ok 129 - V265 Hunt keeps a complete source fallback and never borrows cannon or wrist aiming
+  ---
+  duration_ms: 0.622986
+  type: 'test'
+  ...
+# Subtest: legacy appearances stay additive and malformed produced references disappear
+ok 130 - legacy appearances stay additive and malformed produced references disappear
+  ---
+  duration_ms: 9.575142
+  type: 'test'
+  ...
+# Subtest: an earlier-sorting new model does not change the default art of an existing saved heavy weapon
+ok 131 - an earlier-sorting new model does not change the default art of an existing saved heavy weapon
+  ---
+  duration_ms: 1.293734
+  type: 'test'
+  ...
+# Subtest: a reduced catalogue retains explicit choices and falls back within the correct family
+ok 132 - a reduced catalogue retains explicit choices and falls back within the correct family
+  ---
+  duration_ms: 0.420782
+  type: 'test'
+  ...
+# Subtest: LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload
+ok 133 - LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload
+  ---
+  duration_ms: 9.905307
+  type: 'test'
+  ...
+# Subtest: every model selection survives the real campaign serializer and reload
+ok 134 - every model selection survives the real campaign serializer and reload
+  ---
+  duration_ms: 187.916198
+  type: 'test'
+  ...
+# Subtest: LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload
+ok 135 - LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload
+  ---
+  duration_ms: 8.012184
+  type: 'test'
+  ...
+# Subtest: LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload
+ok 136 - LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload
+  ---
+  duration_ms: 6.110978
+  type: 'test'
+  ...
+# Subtest: existing campaign evidence unlocks new families; a cosmetic choice grants nothing
+ok 137 - existing campaign evidence unlocks new families; a cosmetic choice grants nothing
+  ---
+  duration_ms: 0.834573
+  type: 'test'
+  ...
+# Subtest: failed durable writes report failure even when a selection reducer succeeded
+ok 138 - failed durable writes report failure even when a selection reducer succeeded
+  ---
+  duration_ms: 0.730757
+  type: 'test'
+  ...
+# Subtest: the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped
+ok 139 - the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped
+  ---
+  duration_ms: 0.696035
+  type: 'test'
+  ...
+# Subtest: anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit
+ok 140 - anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit
+  ---
+  duration_ms: 20.207002
+  type: 'test'
+  ...
+# Subtest: both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms
+ok 141 - both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms
+  ---
+  duration_ms: 222.224195
+  type: 'test'
+  ...
+# 64 equipped cases; standard and native variant bodies, four poses, two facings, retracted/deployed
+# Subtest: complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters
+ok 142 - complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters
+  ---
+  duration_ms: 252.863076
+  type: 'test'
+  ...
+# 128 equipped caster cases, 384 part matrices; both body painters, both facings, four poses, two aim angles
+# Subtest: inspection shows each model's actions and computed upgrade values, including distinct Viper wrists
+ok 143 - inspection shows each model's actions and computed upgrade values, including distinct Viper wrists
+  ---
+  duration_ms: 13.021819
+  type: 'test'
+  ...
+# Subtest: support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions
+ok 144 - support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions
+  ---
+  duration_ms: 10.074393
+  type: 'test'
+  ...
+# Subtest: V265 native collar tentacles draw once over the torso and below the head/front limbs
+ok 145 - V265 native collar tentacles draw once over the torso and below the head/front limbs
+  ---
+  duration_ms: 19.673189
+  type: 'test'
+  ...
+1..145
+# tests 145
+# suites 0
+# pass 143
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 77406.760488

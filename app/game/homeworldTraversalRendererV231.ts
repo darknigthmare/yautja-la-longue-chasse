@@ -67,7 +67,7 @@ import { paintQuestWorldMarkersV245, paintQuestMapMarkersV245 } from './homeworl
 import { enqueueHuntsV242, type HuntRenderStatsV242 } from './homeworldHuntRendererV242';
 export { traversalInstanceWaypointAtMapV241, type TraversalInstanceViewV241, type TraversalInstanceWaypointV241 } from './homeworldInstanceRendererV241';
 
-export interface TraversalWaypointV231 extends Vec { label: string; siteId?: string; transportId?: string }
+export interface TraversalWaypointV231 extends Vec { label: string; siteId?: string; transportId?: string; canopyPickupV265?: true }
 export interface TraversalTransferV239 extends Vec { label: string; footRoute: readonly Vec[] }
 export interface TraversalExplorationViewV240 {
   knowledge: ExplorationKnowledgeV240;
