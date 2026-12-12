@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "status": "PLANNED_RECIPE_49_AWAITING_RESPONSIVE_PREFLIGHT_AND_RUNTIME_REFREEZE",
+  "plannedStaticPresentationCount": 49,
+  "groups": [
+    {
+      "id": "gallery-classic",
+      "cases": [
+        "weapon:wristblades",
+        "model:wolf-plasma-pistol-avpr",
+        "weapon:rifle",
+        "model:emissary-neca-rifle",
+        "model:fugitive-lab-rifle-neca",
+        "weapon:combistick",
+        "weapon:sword",
+        "weapon:smart-disc",
+        "weapon:yautja-bow",
+        "gear:netgun",
+        "gear:motion-sensor",
+        "gear:wolf-trace-syringe",
+        "gear:wolf-cleaner",
+        "weapon:wrist-gauntlet",
+        "weapon:plasma-caster",
+        "model:jungle-plasmacaster",
+        "model:city-plasma-caster"
+      ],
+      "families": [
+        "classic"
+      ],
+      "formats": [
+        "desktop"
+      ],
+      "actions": [
+        "idle"
+      ],
+      "aims": [
+        "rest"
+      ],
+      "state": "default",
+      "plannedPresentations": 17
+    },
+    {
+      "id": "gallery-anatomies",
+      "cases": [
+        "weapon:sword",
+        "weapon:yautja-bow",
+        "gear:netgun"
+      ],
+      "families": [
+        "avp",
+        "feral"
+      ],
+      "formats": [
+        "desktop"
+      ],
+      "actions": [
+        "idle"
+      ],
+      "aims": [
+        "rest"
+      ],
+      "state": "default",
+      "plannedPresentations": 6
+    },
+    {
+      "id": "gallery-portrait",
+      "cases": [
+        "model:wolf-plasma-pistol-avpr",
+        "weapon:rifle",
+        "weapon:combistick",
+        "weapon:plasma-caster",
+        "model:emissary-neca-rifle"
+      ],
+      "families": [
+        "classic"
+      ],
+      "formats": [
+        "portrait-short",
+        "portrait-tall"
+      ],
+      "actions": [
+        "idle"
+      ],
+      "aims": [
+        "rest"
+      ],
+      "state": "default",
+      "plannedPresentations": 10
+    },
+    {
+      "id": "gallery-offset",
+      "cases": [
+        "model:wolf-plasma-pistol-avpr"
+      ],
+      "families": [
+        "classic"
+      ],
+      "formats": [
+        "desktop",
+        "portrait-short"
+      ],
+      "actions": [
+        "idle"
+      ],
+      "aims": [
+        "manual"
+      ],
+      "state": "default",
+      "plannedPresentations": 2
+    },
+    {
+      "id": "gallery-released",
+      "cases": [
+        "weapon:combistick",
+        "weapon:smart-disc"
+      ],
+      "families": [
+        "classic"
+      ],
+      "formats": [
+        "desktop"
+      ],
+      "actions": [
+        "released"
+      ],
+      "aims": [
+        "rest"
+      ],
+      "state": "default",
+      "plannedPresentations": 2
+    },
+    {
+      "id": "gallery-bow-charge",
+      "cases": [
+        "weapon:yautja-bow"
+      ],
+      "families": [
+        "classic"
+      ],
+      "formats": [
+        "desktop"
+      ],
+      "actions": [
+        "charge"
+      ],
+      "aims": [
+        "rest"
+      ],
+      "state": "default",
+      "plannedPresentations": 1
+    },
+    {
+      "id": "gallery-folded",
+      "cases": [
+        "weapon:wristblades",
+        "weapon:combistick"
+      ],
+      "families": [
+        "classic"
+      ],
+      "formats": [
+        "desktop"
+      ],
+      "actions": [
+        "idle"
+      ],
+      "aims": [
+        "rest"
+      ],
+      "state": "folded",
+      "plannedPresentations": 2
+    },
+    {
+      "id": "gallery-rifle-attack",
+      "cases": [
+        "weapon:rifle",
+        "model:emissary-neca-rifle",
+        "model:wolf-plasma-pistol-avpr"
+      ],
+      "families": [
+        "classic"
+      ],
+      "formats": [
+        "desktop",
+        "portrait-short",
+        "portrait-tall"
+      ],
+      "actions": [
+        "attack"
+      ],
+      "aims": [
+        "rest"
+      ],
+      "state": "default",
+      "plannedPresentations": 9,
+      "attackField": 0.5
+    }
+  ],
+  "actualHosts": [
+    {
+      "id": "native-mobile",
+      "host": "native",
+      "mode": "mobile",
+      "viewport": "desktop"
+    },
+    {
+      "id": "native-fixed-portrait",
+      "host": "native",
+      "mode": "fixed",
+      "viewport": "portrait"
+    },
+    {
+      "id": "isles",
+      "host": "isles",
+      "mode": "mobile-then-fixed-native-inputs",
+      "viewport": "portrait"
+    }
+  ],
+  "limits": [
+    "Selected source studies only; no all-model catalogue qualification.",
+    "Static action values are illustrative renderer states, not native game actions.",
+    "Final counts follow actual completed reports and unique PNG hashes.",
+    "Canon rear/dorsal POV art and all-model canonical grip mapping remain unmet."
+  ],
+  "frozenArtInventory": {
+    "manifest": "production/fps-grips-20261210/generated-assets.json",
+    "pngCount": 14,
+    "initialAtlasCount": 12,
+    "initialUniqueCellCount": 96,
+    "newIsolatedSources": [
+      "classic Emissary support",
+      "classic Broken Tusk support"
+    ],
+    "requiredActualDraws": [
+      "Both exact-profile left-hand source files must appear in the corresponding classic rifle draw paths; mere preload is insufficient."
+    ],
+    "note": "Final observed cell/source counts are derived from the final frozen manifest and registry."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "baselineCommit": "f92ec49e",
+  "generatedAt": "2026-12-10T19:03:29.314Z",
+  "sourceSha256": {
+    "app/game/fps/huntFirstPersonV1.ts": "7f5f3b4f7832dd2cabf961b295d7aa786f2c58255a8755e313eddbcde10a330a",
+    "tests/hunt-first-person-v1.test.mjs": "47e112d940015643014eb6baae4f31d71a7dc59d0254045ce0baf93a842b03c5"
+  },
+  "scope": "Final face shading revision of the native corridor helper. All faces reuse palette.ground; original readability shadows use black alpha24% front,42% sides,64% underside; top has no shadow overlay. These colours do not identify a canonical material.",
+  "checks": [
+    {
+      "command": "node --experimental-strip-types tests/hunt-first-person-v1.test.mjs",
+      "exitCode": 0,
+      "tests": 23,
+      "passed": 23,
+      "log": "unit.log"
+    },
+    {
+      "command": "npx eslint app/game/fps/huntFirstPersonV1.ts tests/hunt-first-person-v1.test.mjs",
+      "exitCode": 0,
+      "log": "lint.log"
+    },
+    {
+      "command": "git diff --check -- app/game/fps/huntFirstPersonV1.ts tests/hunt-first-person-v1.test.mjs",
+      "exitCode": 0
+    }
+  ],
+  "limits": [
+    "Production painter tested with three explicitly declared native palette variants; browser/artistic review is separate.",
+    "No gameplay, collision, host UI, save or settlement edits."
+  ]
+}

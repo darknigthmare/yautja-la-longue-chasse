@@ -386,6 +386,7 @@ import {
   HUNTER_PRESETS,
   appearanceForPreset,
   hunterFilmPlatePath,
+  hunterPresetSelection,
   loadoutForPreset,
   playableKitForPreset,
   type HunterLorePresetId,
@@ -6902,8 +6903,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     (presetId: HunterLorePresetId) => {
       const preset = HUNTER_PRESETS.find((entry) => entry.id === presetId);
       if (!preset) return;
-      const appearance = preserveBiomaskFitsV1(save.appearance, appearanceForPreset(presetId));
-      const loadout = loadoutForPreset(presetId);
+      const { appearance, loadout } = hunterPresetSelection(presetId,
+        preserveBiomaskFitsV1(save.appearance, appearanceForPreset(presetId)), save);
 
       setSelectedCatalogueEntryId(null);
       const persisted = persist({
@@ -6950,6 +6951,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       });
       const referencePresetId = referencePresetForCatalogueEntry(entry);
       const referencePreset = HUNTER_PRESET_BY_ID[referencePresetId];
+      // Reconstructed appearances borrow a visual reference only. They are not
+      // the named hunter selected by the preset branch above.
       const referenceLoadout = loadoutForPreset(referencePresetId);
       const persisted = persist({
         ...save,
@@ -7506,7 +7509,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       ? null
       : HUNTER_PRESET_BY_ID[save.appearance.presetId];
   const activeHunterKit = activeHunterPreset
-    ? playableKitForPreset(activeHunterPreset.id)
+    ? playableKitForPreset(activeHunterPreset.id, save.inventory.unlockedWeaponIds)
     : null;
   const pitPersonalV147 = useMemo(() => pitPersonalFighterV147(save), [save]);
   const trophyRecords = useMemo(

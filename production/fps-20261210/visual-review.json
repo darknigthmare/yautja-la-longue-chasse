@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-10T17:55:11.544Z",
+  "status": "LIMITED_VISIBLE_SURFACES_REVIEWED",
+  "selectedCaptureCount": 9,
+  "images": [
+    {
+      "note": "Actual WebGL scene, readable biomask data, peripheral partial caster and visible hands. This PNG alone does not attest a projectile in flight.",
+      "file": "production/fps-20261210/selected/isles-desktop-shot.png",
+      "original": "production/fps-20261210/isles-final/desktop-mobile-actual-shot.png",
+      "sha256": "d11dfa90c03e91d3e187f6463fd064ea84e0858982c864ce21fa6eff3f8f19c2",
+      "bytes": 371622,
+      "reviewer": "/root/fps_browser_qa",
+      "review": "Personally visually inspected exact final PNG; visible surfaces only."
+    },
+    {
+      "note": "390px portrait: low hands remain visible, offset reticle and look controls readable. Hidden caster fastening is not qualified.",
+      "file": "production/fps-20261210/selected/isles-portrait-fixed.png",
+      "original": "production/fps-20261210/isles-final/portrait-fixed-reticle.png",
+      "sha256": "33d57cff2aaefb9b8e2ade7b4cd80c088495f8bd050adbcda3a3dc31eefb60f0",
+      "bytes": 143945,
+      "reviewer": "/root/fps_browser_qa",
+      "review": "Personally visually inspected exact final PNG; visible surfaces only."
+    },
+    {
+      "note": "Canvas biomask panels removed by the real mask action; external DOM commands and state disclosure remain available.",
+      "file": "production/fps-20261210/selected/isles-desktop-mask-off.png",
+      "original": "production/fps-20261210/isles-final/desktop-mask-off.png",
+      "sha256": "4c9af6ea61534e1d622ed2275cf39e4f3cdd4cca97dbc607b4f9125f946b2188",
+      "bytes": 354479,
+      "reviewer": "/root/fps_browser_qa",
+      "review": "Personally visually inspected exact final PNG; visible surfaces only."
+    },
+    {
+      "note": "Actual Amengi host: entire perspective canvas fits the viewport. Objective message covers part of the palms; those covered pixels are not qualified.",
+      "file": "production/fps-20261210/selected/campaign-portrait-mobile.png",
+      "original": "production/fps-20261210/native-campaign-final/mobile-viewport.png",
+      "sha256": "881ef90ee724e4a8f0671d3e9dddcbdda01153bf2c953fc18e1d5561b935c3fe",
+      "bytes": 321414,
+      "reviewer": "/root/fps_browser_qa",
+      "review": "Personally visually inspected exact final PNG; visible surfaces only."
+    },
+    {
+      "note": "Raw canvas sampled during a real native active wristblades strike. Device and forearm now share scale, tips reach beyond visible fingers, and visible cuff/arm continuity is preserved.",
+      "file": "production/fps-20261210/selected/campaign-portrait-blades-active.png",
+      "original": "production/fps-20261210/native-campaign-final/blades-active-canvas.png",
+      "sha256": "6a0eaf3c8f8a4ff808f4b84a9620f0afc922cf561714e915d6bc7b5b84612200",
+      "bytes": 425017,
+      "reviewer": "/root/fps_browser_qa",
+      "review": "Personally visually inspected exact final PNG; visible surfaces only."
+    },
+    {
+      "note": "Native fixed presentation and disabled turn command visible. Immutability is established by state assertions, not by this single image.",
+      "file": "production/fps-20261210/selected/campaign-portrait-fixed.png",
+      "original": "production/fps-20261210/native-campaign-final/fixed-viewport.png",
+      "sha256": "6d36fd0416adb29e4d133a49ba98e6c5c4359e61bd0f76f330327004c67ea45d",
+      "bytes": 320376,
+      "reviewer": "/root/fps_browser_qa",
+      "review": "Personally visually inspected exact final PNG; visible surfaces only."
+    },
+    {
+      "note": "Real Cinder host with projected native geometry and authored background. Distant RELEVE labels are grouped in depth at spawn; their visual differentiation and global platform texturing are not qualified.",
+      "file": "production/fps-20261210/selected/clan-desktop-mobile.png",
+      "original": "production/fps-20261210/native-clan-final/mobile-viewport.png",
+      "sha256": "617d807580a1bd01b9edd33ee254ee7a9ecce4899cb5b71a028f14d816e0c248",
+      "bytes": 1071082,
+      "reviewer": "/root/fps_browser_qa",
+      "review": "Personally visually inspected exact final PNG; visible surfaces only."
+    },
+    {
+      "note": "Real active native strike in the clan host. Visible hand/cuff/forearm continuity and shared device scale inspected; no film or anatomical 1:1 certification.",
+      "file": "production/fps-20261210/selected/clan-desktop-blades-active.png",
+      "original": "production/fps-20261210/native-clan-final/blades-active-canvas.png",
+      "sha256": "34acfb2e6af5877f4d4e19d3ae0c994db1514f90e7d7b77da559eea603d85367",
+      "bytes": 1186852,
+      "reviewer": "/root/fps_browser_qa",
+      "review": "Personally visually inspected exact final PNG; visible surfaces only."
+    },
+    {
+      "note": "Native fixed presentation in the real clan host. Source geometry and callbacks remain native; no objective completion is claimed.",
+      "file": "production/fps-20261210/selected/clan-desktop-fixed.png",
+      "original": "production/fps-20261210/native-clan-final/fixed-viewport.png",
+      "sha256": "0cba1577fb72fdbff42b586464ee55adf28edf75b802deb347142ca5cbfcef47",
+      "bytes": 1033932,
+      "reviewer": "/root/fps_browser_qa",
+      "review": "Personally visually inspected exact final PNG; visible surfaces only."
+    }
+  ],
+  "phaseEvidence": [
+    {
+      "host": "campaign",
+      "file": "production/fps-20261210/native-campaign-final/blades-active-canvas.png",
+      "elapsed": 2.166666666666664,
+      "phase": "active",
+      "actionSequence": 1,
+      "weaponId": "wristblades",
+      "viewportFile": "production/fps-20261210/native-campaign-final/blades-later-viewport.png",
+      "viewportActiveInterval": false,
+      "componentFile": "production/fps-20261210/native-campaign-final/blades-later-component.png",
+      "componentActiveInterval": false,
+      "scope": "Only the raw canvas is the active strike witness. Later screenshots are not called active when either surrounding state sample is outside that interval."
+    },
+    {
+      "host": "clan",
+      "file": "production/fps-20261210/native-clan-final/blades-active-canvas.png",
+      "elapsed": 3.3333333333333264,
+      "phase": "active",
+      "actionSequence": 1,
+      "weaponId": "wristblades",
+      "viewportFile": "production/fps-20261210/native-clan-final/blades-later-viewport.png",
+      "viewportActiveInterval": false,
+      "componentFile": "production/fps-20261210/native-clan-final/blades-later-component.png",
+      "componentActiveInterval": false,
+      "scope": "Only the raw canvas is the active strike witness. Later screenshots are not called active when either surrounding state sample is outside that interval."
+    }
+  ],
+  "independentReview": [
+    {
+      "reviewer": "/root/fps_view",
+      "files": [
+        "production/fps-20261210/native-campaign-final/blades-active-canvas.png",
+        "production/fps-20261210/native-campaign-final/mobile-viewport.png"
+      ],
+      "finding": "Shared device/arm scale now agrees; housing remains at wrist and tips reach visible finger region. Visible forearm/hand continuity preserved. Hidden areas and cinematic proportions are not certified."
+    },
+    {
+      "reviewer": "/root",
+      "files": [
+        "production/fps-20261210/native-campaign-final/blades-active-canvas.png"
+      ],
+      "finding": "Final real active frame reviewed: coherent device/forearm scale, tips beyond fingers, visible continuous mounting. No additional correction requested; remains a 2D study, not 1:1."
+    }
+  ],
+  "limitations": [
+    "Art source atlases remain declared generated-unvalidated. These observations do not validate every weapon, every pose, hidden mounting, cinematic anatomy or franchise 1:1 fidelity.",
+    "The Isles low-poly scene and Native Canvas2D passage have different representations; a native background and projected geometry do not make Native Hunt a full 3D world.",
+    "Several distant Cinder RELEVE labels are grouped in depth at spawn. Platform material fidelity and full visual differentiation of those markers were not qualified.",
+    "Only the named images were individually reviewed; all raw captures remain available. No screenshot is substituted for the causal state assertions."
+  ]
+}

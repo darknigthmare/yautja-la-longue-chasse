@@ -1,0 +1,789 @@
+{
+  "browser": "154.0.8037.57",
+  "fixture": true,
+  "results": [
+    {
+      "id": "AME-P01",
+      "roster": "AME-P01",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "clear",
+        "intensity": 0,
+        "health": 100,
+        "maxHealth": 100,
+        "contact": null,
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        },
+        {
+          "mode": "mobile",
+          "step": 1,
+          "cells": [
+            1,
+            4,
+            7
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.7583333333333333
+        },
+        {
+          "mode": "mobile",
+          "step": 2,
+          "cells": [
+            2,
+            5,
+            8
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "AME-P01.webp",
+      "sha256": "c0e75a0ceb29c3bdc8eb234df1046584ca8f30d2898c8a9aa81d95d95f38091d"
+    },
+    {
+      "id": "AME-P02",
+      "roster": "AME-P02",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "clear",
+        "intensity": 0,
+        "health": 100,
+        "maxHealth": 100,
+        "contact": null,
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        },
+        {
+          "mode": "mobile",
+          "step": 1,
+          "cells": [
+            1,
+            4,
+            7
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.7583333333333333
+        },
+        {
+          "mode": "mobile",
+          "step": 2,
+          "cells": [
+            2,
+            5,
+            8
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "AME-P02.webp",
+      "sha256": "523a8f4355a2bfc579bab4fd1ee3843c4b4838c00354ad6af42e344febe5e658"
+    },
+    {
+      "id": "AME-P03",
+      "roster": "AME-P03",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "clear",
+        "intensity": 0,
+        "health": 100,
+        "maxHealth": 100,
+        "contact": null,
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        },
+        {
+          "mode": "mobile",
+          "step": 1,
+          "cells": [
+            1,
+            4,
+            7
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.7583333333333333
+        },
+        {
+          "mode": "mobile",
+          "step": 2,
+          "cells": [
+            2,
+            5,
+            8
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "AME-P03.webp",
+      "sha256": "dd86a8be709642bfd565b973b33e6f29ad108894dfc768a9fd867f4c4e478b90"
+    },
+    {
+      "id": "AME-P06",
+      "roster": "AME-P06",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "clear",
+        "intensity": 0,
+        "health": 100,
+        "maxHealth": 100,
+        "contact": null,
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        },
+        {
+          "mode": "mobile",
+          "step": 1,
+          "cells": [
+            1,
+            4,
+            7
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.7583333333333333
+        },
+        {
+          "mode": "mobile",
+          "step": 2,
+          "cells": [
+            2,
+            5,
+            8
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "AME-P06.webp",
+      "sha256": "6982d76758293b59758117d18fd8f93091af9075d36fc83be67058bb38fefc98"
+    },
+    {
+      "id": "common--colonial-patrol",
+      "roster": "common--colonial-patrol",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "clear",
+        "intensity": 0,
+        "health": 100,
+        "maxHealth": 100,
+        "contact": null,
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        },
+        {
+          "mode": "mobile",
+          "step": 1,
+          "cells": [
+            1,
+            4,
+            7
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.7583333333333333
+        },
+        {
+          "mode": "mobile",
+          "step": 2,
+          "cells": [
+            2,
+            5,
+            8
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "common--colonial-patrol.webp",
+      "sha256": "3788f9cddfdabdc1db7ee08e25bcd8a3323906709fd25824b62696987435eccc"
+    },
+    {
+      "id": "mains-pluie",
+      "roster": "common--colonial-patrol",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "rain",
+        "intensity": 1,
+        "health": 34,
+        "maxHealth": 100,
+        "contact": {
+          "fluid": "xenomorph",
+          "strength": 1
+        },
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "mains-pluie.webp",
+      "sha256": "56af8039282e5fb83a11b241f82846d8e52ef446f2cc06a67d9e025f6d36aefb"
+    },
+    {
+      "id": "mains-neige",
+      "roster": "common--colonial-patrol",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "snow",
+        "intensity": 1,
+        "health": 60,
+        "maxHealth": 100,
+        "contact": {
+          "fluid": "human",
+          "strength": 1
+        },
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "mains-neige.webp",
+      "sha256": "9aa3352d5d26edf6eaa79503f08eff2badebc67518f509a123833c645309adde"
+    },
+    {
+      "id": "mains-sable",
+      "roster": "common--colonial-patrol",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "dust",
+        "intensity": 1,
+        "health": 45,
+        "maxHealth": 100,
+        "contact": {
+          "fluid": "alien",
+          "strength": 1
+        },
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "mains-sable.webp",
+      "sha256": "a337ddf7ec761ea2e9fd774802cc081021abea2f1a92032ed16810974e5475d1"
+    },
+    {
+      "id": "mains-cendres",
+      "roster": "common--colonial-patrol",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "ash",
+        "intensity": 1,
+        "health": 20,
+        "maxHealth": 100,
+        "contact": {
+          "fluid": "yautja",
+          "strength": 1
+        },
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "mains-cendres.webp",
+      "sha256": "26e00c1c6885806361ddcb7e29a6aa882193fd3cc3f0a0075d2203f1146a6a13"
+    },
+    {
+      "id": "mains-brume",
+      "roster": "common--colonial-patrol",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "fog",
+        "intensity": 1,
+        "health": 85,
+        "maxHealth": 100,
+        "contact": {
+          "fluid": "synthetic",
+          "strength": 1
+        },
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "mains-brume.webp",
+      "sha256": "02dbe0e2f3fc55034d4c1d37e9993802e658cfa2c6a3626ac36c44e69836bb74"
+    },
+    {
+      "id": "mains-filtre",
+      "roster": "common--colonial-patrol",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "rain",
+        "intensity": 1,
+        "health": 34,
+        "maxHealth": 100,
+        "contact": {
+          "fluid": "xenomorph",
+          "strength": 1
+        },
+        "reducedMotion": false,
+        "reducedGore": true
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "mains-filtre.webp",
+      "sha256": "9273b72c65ea6907b9abec8be631d1b25447103bcc836bf7ea3d803836cb010f"
+    },
+    {
+      "id": "common--spore-tick",
+      "roster": "common--spore-tick",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "clear",
+        "intensity": 0,
+        "health": 100,
+        "maxHealth": 100,
+        "contact": null,
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        },
+        {
+          "mode": "mobile",
+          "step": 1,
+          "cells": [
+            1,
+            4,
+            7
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.725
+        },
+        {
+          "mode": "mobile",
+          "step": 2,
+          "cells": [
+            2,
+            5,
+            8
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "common--spore-tick.webp",
+      "sha256": "f3c4c8fcebdf3c54d8120ea2643a245c42aa432cc0c0a76568472e03255176ac"
+    },
+    {
+      "id": "common--wandering-xeno-drone",
+      "roster": "common--wandering-xeno-drone",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "clear",
+        "intensity": 0,
+        "health": 100,
+        "maxHealth": 100,
+        "contact": null,
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        },
+        {
+          "mode": "mobile",
+          "step": 1,
+          "cells": [
+            1,
+            4,
+            7
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        },
+        {
+          "mode": "mobile",
+          "step": 2,
+          "cells": [
+            2,
+            5,
+            8
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "common--wandering-xeno-drone.webp",
+      "sha256": "21a1ef383cc7e47c91eed59d07ae5ef1fdaab1bb6c38f42508c6b9e4d1544cf7"
+    },
+    {
+      "id": "xeno-drone",
+      "roster": "xeno-drone",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "clear",
+        "intensity": 0,
+        "health": 100,
+        "maxHealth": 100,
+        "contact": null,
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        },
+        {
+          "mode": "mobile",
+          "step": 1,
+          "cells": [
+            1,
+            4,
+            7
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.6416666666666666
+        },
+        {
+          "mode": "mobile",
+          "step": 2,
+          "cells": [
+            2,
+            5,
+            8
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "xeno-drone.webp",
+      "sha256": "f264a735248952fd3b8ab4b44144a69fc154b14efdd333fbee329879d1b85599"
+    },
+    {
+      "id": "xeno-praetorian",
+      "roster": "xeno-praetorian",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "surface": {
+        "weather": "clear",
+        "intensity": 0,
+        "health": 100,
+        "maxHealth": 100,
+        "contact": null,
+        "reducedMotion": false,
+        "reducedGore": false
+      },
+      "views": [
+        {
+          "mode": "fixed",
+          "step": 0,
+          "cells": [
+            0,
+            3,
+            6
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        },
+        {
+          "mode": "mobile",
+          "step": 1,
+          "cells": [
+            1,
+            4,
+            7
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.7583333333333333
+        },
+        {
+          "mode": "mobile",
+          "step": 2,
+          "cells": [
+            2,
+            5,
+            8
+          ],
+          "positions": [
+            0,
+            -94.72,
+            94.72
+          ],
+          "seconds": 3.625
+        }
+      ],
+      "file": "xeno-praetorian.webp",
+      "sha256": "f05647fc866740883129cf0b3b6e58d766c6914e61facc13119936911b197db3"
+    }
+  ]
+}

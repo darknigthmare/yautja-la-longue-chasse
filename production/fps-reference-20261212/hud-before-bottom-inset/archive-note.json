@@ -1,0 +1,4 @@
+{
+  "archivedAt": "2026-12-12T08:53:02.398452+00:00",
+  "reason": "Nineteen HUD tests and initial rail geometry before host bottom UI reservation; final pixel review found footer/announcement occlusion, requiring insetBottom. These are historical source checks only."
+}

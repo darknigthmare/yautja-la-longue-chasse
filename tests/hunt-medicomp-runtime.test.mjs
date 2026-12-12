@@ -11,7 +11,7 @@ const bundle = await build({
   stdin: {
     contents: `${source}
 export { makeGameState, stepGame, hurtPlayer, snapshot, captureCheckpoint, restoreCheckpoint,
-  serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint };
+  serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, nativeHuntFpsFrameV1, createEmptyHunterAssetBank };
 export { defaultSave } from "./save";
 export { MISSION_BY_ID } from "./data";
 export { DEFAULT_HUNT_ACCESSIBILITY_V112 } from "./systems/huntAccessibilityV112";
@@ -47,7 +47,7 @@ function fixture() {
     gamepadDialogActions: [], pointerScreen: null,
   };
   const f = {
-    state, mission, input,
+    state, mission, input, save,
     tick(frames = 1) {
       for (let frame = 0; frame < frames; frame += 1) {
         runtime.stepGame(f.state, mission, save.loadout, save.inventory, save.appearance,
@@ -61,6 +61,38 @@ function fixture() {
   };
   return f;
 }
+
+test("the actual FPS frame presents finite native healing progress and clears the tools on interruption", () => {
+  const f = fixture();
+  const assets = runtime.createEmptyHunterAssetBank();
+  const context = new Proxy({ canvas: { width: 640, height: 480 } }, {
+    get: (target, key) => key in target ? target[key] : () => {},
+  });
+  const medical = () => runtime.nativeHuntFpsFrameV1(context, f.state, f.mission,
+    f.save.loadout, f.save.appearance, assets, { mode: "mobile", pointer: null }, false, 1).hands.medicalAction;
+  const checkProgress = (phase) => {
+    const action = medical();
+    assert.ok(action);
+    assert.equal(action.kind, "medicomp");
+    assert.equal(action.phase, phase);
+    assert.ok(Number.isFinite(action.progress), "the host must never publish NaN to the foreground selector");
+    assert.ok(action.progress > 0 && action.progress < 1);
+  };
+  assert.equal(medical(), null);
+  f.press("heal");
+  f.tick(6);
+  checkProgress("prepare");
+  assert.equal(f.state.player.medicomps, 1, "presentation does not consume preparation's native charge");
+  const health = f.state.player.health;
+  f.tick(40);
+  checkProgress("apply");
+  assert.equal(f.state.player.medicomps, 0, "the native transition owns the charge debit");
+  assert.equal(f.state.player.health, health, "the foreground never heals before the native action completes");
+  f.input.keyboardHeld.add("right");
+  f.tick();
+  assert.equal(f.state.player.medicompTreatment.interrupted, true);
+  assert.equal(medical(), null, "interrupted treatment releases the medical presentation immediately");
+});
 
 test("movement preserves preparation and performs the command without consuming a charge", () => {
   const f = fixture();

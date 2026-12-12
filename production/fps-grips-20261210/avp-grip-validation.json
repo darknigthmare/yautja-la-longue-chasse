@@ -1,0 +1,666 @@
+{
+  "schema": 1,
+  "status": "source-measurements-pass; visual-gameplay-review-pending",
+  "jsonSha256": "b499623c222777ef4d0f8bb6dec14bdd71d5e252b2c4db5b7b4cbeb47e8015fc",
+  "sources": 4,
+  "cells": 32,
+  "checks": [
+    {
+      "id": "avp-a-r0-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 8,
+          "opaquePixels": 7541
+        },
+        {
+          "vertices": 7,
+          "opaquePixels": 3534
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-a-r0-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        2
+      ],
+      "foreground": [
+        {
+          "vertices": 8,
+          "opaquePixels": 6835
+        },
+        {
+          "vertices": 7,
+          "opaquePixels": 3526
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-a-r1-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 8,
+          "opaquePixels": 4656
+        },
+        {
+          "vertices": 7,
+          "opaquePixels": 2538
+        }
+      ],
+      "channel": {
+        "anchorDistancePixels": 0.1028991510855053,
+        "widthPx": 30,
+        "uncertaintyPx": 6
+      }
+    },
+    {
+      "id": "avp-a-r1-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 8,
+          "opaquePixels": 4704
+        },
+        {
+          "vertices": 7,
+          "opaquePixels": 2487
+        }
+      ],
+      "channel": {
+        "anchorDistancePixels": 0.1028991510855053,
+        "widthPx": 30,
+        "uncertaintyPx": 6
+      }
+    },
+    {
+      "id": "avp-a-r2-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 6,
+          "opaquePixels": 2749
+        },
+        {
+          "vertices": 5,
+          "opaquePixels": 944
+        },
+        {
+          "vertices": 5,
+          "opaquePixels": 1294
+        },
+        {
+          "vertices": 6,
+          "opaquePixels": 1777
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-a-r2-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 6,
+          "opaquePixels": 2770
+        },
+        {
+          "vertices": 5,
+          "opaquePixels": 1135
+        },
+        {
+          "vertices": 5,
+          "opaquePixels": 1290
+        },
+        {
+          "vertices": 6,
+          "opaquePixels": 1875
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-a-r3-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 9,
+          "opaquePixels": 7749
+        },
+        {
+          "vertices": 7,
+          "opaquePixels": 3984
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-a-r3-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        2
+      ],
+      "foreground": [
+        {
+          "vertices": 9,
+          "opaquePixels": 7242
+        },
+        {
+          "vertices": 7,
+          "opaquePixels": 4219
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-b-r0-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 11,
+          "opaquePixels": 15013
+        },
+        {
+          "vertices": 6,
+          "opaquePixels": 2235
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-b-r0-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 11,
+          "opaquePixels": 14845
+        },
+        {
+          "vertices": 6,
+          "opaquePixels": 2280
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-b-r1-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        2
+      ],
+      "foreground": [
+        {
+          "vertices": 7,
+          "opaquePixels": 2653
+        },
+        {
+          "vertices": 8,
+          "opaquePixels": 6768
+        }
+      ],
+      "channel": {
+        "anchorDistancePixels": 0.13504613716116468,
+        "widthPx": 26,
+        "uncertaintyPx": 6
+      }
+    },
+    {
+      "id": "avp-b-r1-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 7,
+          "opaquePixels": 2684
+        },
+        {
+          "vertices": 8,
+          "opaquePixels": 6753
+        }
+      ],
+      "channel": {
+        "anchorDistancePixels": 0.6548155334056435,
+        "widthPx": 26,
+        "uncertaintyPx": 6
+      }
+    },
+    {
+      "id": "avp-b-r2-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 10,
+          "opaquePixels": 6411
+        },
+        {
+          "vertices": 9,
+          "opaquePixels": 4016
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-b-r2-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 10,
+          "opaquePixels": 6309
+        },
+        {
+          "vertices": 9,
+          "opaquePixels": 3994
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-b-r3-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 7,
+          "opaquePixels": 2946
+        },
+        {
+          "vertices": 8,
+          "opaquePixels": 6296
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-b-r3-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 7,
+          "opaquePixels": 3141
+        },
+        {
+          "vertices": 8,
+          "opaquePixels": 6457
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-c-r0-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 10,
+          "opaquePixels": 6802
+        },
+        {
+          "vertices": 9,
+          "opaquePixels": 4340
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-c-r0-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        2
+      ],
+      "foreground": [
+        {
+          "vertices": 10,
+          "opaquePixels": 6968
+        },
+        {
+          "vertices": 9,
+          "opaquePixels": 4118
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-c-r1-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        3,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 10,
+          "opaquePixels": 7066
+        },
+        {
+          "vertices": 8,
+          "opaquePixels": 4722
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-c-r1-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        2
+      ],
+      "foreground": [
+        {
+          "vertices": 10,
+          "opaquePixels": 7208
+        },
+        {
+          "vertices": 8,
+          "opaquePixels": 4814
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-c-r2-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 10,
+          "opaquePixels": 5425
+        },
+        {
+          "vertices": 8,
+          "opaquePixels": 5468
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-c-r2-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        2
+      ],
+      "foreground": [
+        {
+          "vertices": 10,
+          "opaquePixels": 5449
+        },
+        {
+          "vertices": 8,
+          "opaquePixels": 5468
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-c-r3-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 7,
+          "opaquePixels": 2660
+        },
+        {
+          "vertices": 5,
+          "opaquePixels": 616
+        },
+        {
+          "vertices": 5,
+          "opaquePixels": 1093
+        },
+        {
+          "vertices": 6,
+          "opaquePixels": 2206
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-c-r3-right",
+      "wristAlpha": 254,
+      "exitAlpha": [
+        1,
+        2
+      ],
+      "foreground": [
+        {
+          "vertices": 7,
+          "opaquePixels": 2126
+        },
+        {
+          "vertices": 5,
+          "opaquePixels": 501
+        },
+        {
+          "vertices": 5,
+          "opaquePixels": 993
+        },
+        {
+          "vertices": 6,
+          "opaquePixels": 2227
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-d-r0-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 10,
+          "opaquePixels": 4980
+        },
+        {
+          "vertices": 9,
+          "opaquePixels": 4739
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-d-r0-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        23
+      ],
+      "foreground": [
+        {
+          "vertices": 10,
+          "opaquePixels": 5111
+        },
+        {
+          "vertices": 9,
+          "opaquePixels": 4702
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-d-r1-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 9,
+          "opaquePixels": 6307
+        },
+        {
+          "vertices": 9,
+          "opaquePixels": 4313
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-d-r1-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 9,
+          "opaquePixels": 5905
+        },
+        {
+          "vertices": 9,
+          "opaquePixels": 4907
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-d-r2-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        1
+      ],
+      "foreground": [
+        {
+          "vertices": 11,
+          "opaquePixels": 8706
+        },
+        {
+          "vertices": 7,
+          "opaquePixels": 4242
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-d-r2-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        2
+      ],
+      "foreground": [
+        {
+          "vertices": 7,
+          "opaquePixels": 4124
+        },
+        {
+          "vertices": 8,
+          "opaquePixels": 2049
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-d-r3-left",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        1,
+        2
+      ],
+      "foreground": [
+        {
+          "vertices": 12,
+          "opaquePixels": 9180
+        },
+        {
+          "vertices": 9,
+          "opaquePixels": 4517
+        }
+      ],
+      "channel": null
+    },
+    {
+      "id": "avp-d-r3-right",
+      "wristAlpha": 253,
+      "exitAlpha": [
+        2,
+        2
+      ],
+      "foreground": [
+        {
+          "vertices": 12,
+          "opaquePixels": 9428
+        },
+        {
+          "vertices": 9,
+          "opaquePixels": 4483
+        }
+      ],
+      "channel": null
+    }
+  ],
+  "limits": "PNG identity, alpha witnesses, coordinate bounds and nonempty finger masks do not certify anatomy, grip composition in game, or franchise1:1."
+}

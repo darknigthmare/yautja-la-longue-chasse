@@ -1,0 +1,5287 @@
+{
+  "schema": 1,
+  "family": "feral",
+  "status": "generated-unvalidated; source geometry inspected; composition review pending",
+  "coordinateSpace": "absolute untouched source-image pixels",
+  "measurementMethod": "Each original Feral sheet viewed independently. Contact/wrist/foreground estimates were read on those images; source cuts and alpha witnesses computed on native RGBA. No image edited. Source image poses do not prove any weapon or trigger exists.",
+  "uncertaintyPx": 5,
+  "sources": [
+    {
+      "src": "/game/assets/fps/grips-v2/feral-a.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "ced7f40d3e04bbb57d95c94ea8dc996ab9c82f471c9831b4d1fd44fbe8412342",
+      "componentPolicy": "alpha>=8 connected component at the independently inspected opaque wrist; reject neighbouring row fingertips when measuring forearm cut",
+      "largeComponents": [
+        {
+          "id": 1,
+          "minX": 75,
+          "minY": 12,
+          "maxX": 377,
+          "maxY": 382,
+          "pixels": 53173
+        },
+        {
+          "id": 2,
+          "minX": 647,
+          "minY": 12,
+          "maxX": 949,
+          "maxY": 382,
+          "pixels": 53830
+        },
+        {
+          "id": 13,
+          "minX": 71,
+          "minY": 401,
+          "maxX": 408,
+          "maxY": 764,
+          "pixels": 49789
+        },
+        {
+          "id": 14,
+          "minX": 611,
+          "minY": 401,
+          "maxX": 952,
+          "maxY": 764,
+          "pixels": 51211
+        },
+        {
+          "id": 22,
+          "minX": 599,
+          "minY": 783,
+          "maxX": 951,
+          "maxY": 1150,
+          "pixels": 58663
+        },
+        {
+          "id": 23,
+          "minX": 71,
+          "minY": 784,
+          "maxX": 423,
+          "maxY": 1150,
+          "pixels": 58411
+        },
+        {
+          "id": 40,
+          "minX": 73,
+          "minY": 1166,
+          "maxX": 410,
+          "maxY": 1527,
+          "pixels": 59598
+        },
+        {
+          "id": 41,
+          "minX": 612,
+          "minY": 1168,
+          "maxX": 951,
+          "maxY": 1527,
+          "pixels": 60223
+        }
+      ],
+      "cells": [
+        {
+          "side": "left",
+          "row": 0,
+          "col": 0,
+          "role": "precision-c-wrap",
+          "requestedRole": "pistol-trigger",
+          "sourceGesture": "precision-c-wrap",
+          "pose": "grip",
+          "crop": [
+            0,
+            0,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 1,
+            "minX": 75,
+            "minY": 12,
+            "maxX": 377,
+            "maxY": 382,
+            "pixels": 53173
+          },
+          "grip": [
+            336,
+            101
+          ],
+          "wrist": [
+            248,
+            194
+          ],
+          "exit": [
+            [
+              77,
+              379
+            ],
+            [
+              240,
+              379
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                262,
+                20
+              ],
+              [
+                347,
+                17
+              ],
+              [
+                373,
+                45
+              ],
+              [
+                341,
+                65
+              ],
+              [
+                332,
+                120
+              ],
+              [
+                312,
+                146
+              ],
+              [
+                286,
+                138
+              ],
+              [
+                299,
+                104
+              ],
+              [
+                293,
+                72
+              ],
+              [
+                257,
+                59
+              ]
+            ],
+            [
+              [
+                291,
+                149
+              ],
+              [
+                327,
+                133
+              ],
+              [
+                355,
+                107
+              ],
+              [
+                374,
+                105
+              ],
+              [
+                379,
+                128
+              ],
+              [
+                362,
+                158
+              ],
+              [
+                333,
+                180
+              ],
+              [
+                298,
+                179
+              ]
+            ]
+          ],
+          "gripAlpha": 0,
+          "wristAlpha": 252,
+          "exitAlpha": [
+            243,
+            220
+          ],
+          "exitRowAudit": {
+            "y": 379,
+            "sourceLastCoreRow": 380,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 77,
+              "max": 240,
+              "count": 164
+            },
+            "alpha8": {
+              "min": 75,
+              "max": 241,
+              "count": 167
+            },
+            "alpha1": {
+              "min": 69,
+              "max": 501,
+              "count": 207
+            }
+          },
+          "note": "Actual thumb/index C opening and three inner curled fingers. No gun or trigger is drawn; narrower C-wrap role aliases require composition review.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                303,
+                48
+              ],
+              "alpha": 251,
+              "opaquePixels": 5360
+            },
+            {
+              "point": [
+                320,
+                149
+              ],
+              "alpha": 252,
+              "opaquePixels": 3410
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 0,
+          "col": 1,
+          "role": "precision-c-wrap",
+          "requestedRole": "pistol-trigger",
+          "sourceGesture": "precision-c-wrap",
+          "pose": "grip",
+          "crop": [
+            512,
+            0,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 2,
+            "minX": 647,
+            "minY": 12,
+            "maxX": 949,
+            "maxY": 382,
+            "pixels": 53830
+          },
+          "grip": [
+            690,
+            101
+          ],
+          "wrist": [
+            780,
+            194
+          ],
+          "exit": [
+            [
+              787,
+              379
+            ],
+            [
+              946,
+              379
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                728,
+                20
+              ],
+              [
+                670,
+                18
+              ],
+              [
+                635,
+                40
+              ],
+              [
+                638,
+                61
+              ],
+              [
+                681,
+                66
+              ],
+              [
+                690,
+                115
+              ],
+              [
+                711,
+                147
+              ],
+              [
+                744,
+                141
+              ],
+              [
+                730,
+                93
+              ],
+              [
+                735,
+                67
+              ],
+              [
+                769,
+                60
+              ]
+            ],
+            [
+              [
+                735,
+                149
+              ],
+              [
+                698,
+                135
+              ],
+              [
+                667,
+                112
+              ],
+              [
+                644,
+                106
+              ],
+              [
+                639,
+                129
+              ],
+              [
+                653,
+                157
+              ],
+              [
+                681,
+                180
+              ],
+              [
+                723,
+                179
+              ]
+            ]
+          ],
+          "gripAlpha": 0,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            213,
+            232
+          ],
+          "exitRowAudit": {
+            "y": 379,
+            "sourceLastCoreRow": 380,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 787,
+              "max": 946,
+              "count": 160
+            },
+            "alpha8": {
+              "min": 786,
+              "max": 947,
+              "count": 162
+            },
+            "alpha1": {
+              "min": 747,
+              "max": 959,
+              "count": 175
+            }
+          },
+          "note": "Actual thumb/index C opening and three inner curled fingers. No gun or trigger is drawn; narrower C-wrap role aliases require composition review.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                659,
+                57
+              ],
+              "alpha": 243,
+              "opaquePixels": 5081
+            },
+            {
+              "point": [
+                690,
+                150
+              ],
+              "alpha": 252,
+              "opaquePixels": 3308
+            }
+          ]
+        },
+        {
+          "side": "left",
+          "row": 1,
+          "col": 0,
+          "role": "angled-wrap-index-extended",
+          "requestedRole": "rifle-trigger",
+          "sourceGesture": "angled-wrap-index-extended",
+          "pose": "grip",
+          "crop": [
+            0,
+            384,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 13,
+            "minX": 71,
+            "minY": 401,
+            "maxX": 408,
+            "maxY": 764,
+            "pixels": 49789
+          },
+          "grip": [
+            322,
+            521
+          ],
+          "wrist": [
+            247,
+            561
+          ],
+          "exit": [
+            [
+              75,
+              760
+            ],
+            [
+              238,
+              760
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                258,
+                440
+              ],
+              [
+                299,
+                411
+              ],
+              [
+                350,
+                403
+              ],
+              [
+                399,
+                415
+              ],
+              [
+                407,
+                433
+              ],
+              [
+                372,
+                442
+              ],
+              [
+                337,
+                436
+              ],
+              [
+                305,
+                453
+              ]
+            ],
+            [
+              [
+                270,
+                480
+              ],
+              [
+                330,
+                474
+              ],
+              [
+                362,
+                497
+              ],
+              [
+                350,
+                550
+              ],
+              [
+                320,
+                585
+              ],
+              [
+                294,
+                565
+              ],
+              [
+                297,
+                521
+              ],
+              [
+                270,
+                517
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            213,
+            240
+          ],
+          "exitRowAudit": {
+            "y": 760,
+            "sourceLastCoreRow": 761,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 75,
+              "max": 238,
+              "count": 164
+            },
+            "alpha8": {
+              "min": 74,
+              "max": 239,
+              "count": 166
+            },
+            "alpha1": {
+              "min": 65,
+              "max": 445,
+              "count": 260
+            }
+          },
+          "note": "Index points forward while the other digits curl around an angled palm channel; the image contains no visible weapon trigger.",
+          "gripChannel": {
+            "axis": [
+              [
+                338,
+                485
+              ],
+              [
+                306,
+                555
+              ]
+            ],
+            "widthPx": 28,
+            "uncertaintyPx": 5,
+            "note": "Visible angled palm/curled-digit channel, from upper index side toward heel; not a transparent cutout."
+          },
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                338,
+                426
+              ],
+              "alpha": 252,
+              "opaquePixels": 2756
+            },
+            {
+              "point": [
+                293,
+                508
+              ],
+              "alpha": 253,
+              "opaquePixels": 5181
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 1,
+          "col": 1,
+          "role": "angled-wrap-index-extended",
+          "requestedRole": "rifle-trigger",
+          "sourceGesture": "angled-wrap-index-extended",
+          "pose": "grip",
+          "crop": [
+            512,
+            384,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 14,
+            "minX": 611,
+            "minY": 401,
+            "maxX": 952,
+            "maxY": 764,
+            "pixels": 51211
+          },
+          "grip": [
+            701,
+            521
+          ],
+          "wrist": [
+            781,
+            561
+          ],
+          "exit": [
+            [
+              789,
+              760
+            ],
+            [
+              948,
+              760
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                772,
+                441
+              ],
+              [
+                733,
+                411
+              ],
+              [
+                685,
+                403
+              ],
+              [
+                635,
+                415
+              ],
+              [
+                617,
+                432
+              ],
+              [
+                657,
+                444
+              ],
+              [
+                691,
+                436
+              ],
+              [
+                724,
+                455
+              ]
+            ],
+            [
+              [
+                760,
+                481
+              ],
+              [
+                702,
+                475
+              ],
+              [
+                670,
+                497
+              ],
+              [
+                682,
+                550
+              ],
+              [
+                713,
+                585
+              ],
+              [
+                737,
+                566
+              ],
+              [
+                734,
+                522
+              ],
+              [
+                760,
+                518
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            211,
+            240
+          ],
+          "exitRowAudit": {
+            "y": 760,
+            "sourceLastCoreRow": 761,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 789,
+              "max": 948,
+              "count": 160
+            },
+            "alpha8": {
+              "min": 787,
+              "max": 950,
+              "count": 164
+            },
+            "alpha1": {
+              "min": 575,
+              "max": 959,
+              "count": 219
+            }
+          },
+          "note": "Index points forward while the other digits curl around an angled palm channel; the image contains no visible weapon trigger.",
+          "gripChannel": {
+            "axis": [
+              [
+                685,
+                485
+              ],
+              [
+                717,
+                555
+              ]
+            ],
+            "widthPx": 28,
+            "uncertaintyPx": 5,
+            "note": "Visible angled palm/curled-digit channel, from upper index side toward heel; not a transparent cutout."
+          },
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                711,
+                427
+              ],
+              "alpha": 251,
+              "opaquePixels": 2670
+            },
+            {
+              "point": [
+                674,
+                513
+              ],
+              "alpha": 250,
+              "opaquePixels": 5729
+            }
+          ]
+        },
+        {
+          "side": "left",
+          "row": 2,
+          "col": 0,
+          "role": "underhand-open-cradle",
+          "requestedRole": "rifle-support",
+          "sourceGesture": "underhand-open-cradle",
+          "pose": "open",
+          "crop": [
+            0,
+            768,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 23,
+            "minX": 71,
+            "minY": 784,
+            "maxX": 423,
+            "maxY": 1150,
+            "pixels": 58411
+          },
+          "grip": [
+            294,
+            906
+          ],
+          "wrist": [
+            249,
+            954
+          ],
+          "exit": [
+            [
+              74,
+              1148
+            ],
+            [
+              252,
+              1148
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                246,
+                805
+              ],
+              [
+                271,
+                795
+              ],
+              [
+                305,
+                816
+              ],
+              [
+                332,
+                808
+              ],
+              [
+                357,
+                803
+              ],
+              [
+                393,
+                813
+              ],
+              [
+                418,
+                851
+              ],
+              [
+                410,
+                884
+              ],
+              [
+                377,
+                896
+              ],
+              [
+                363,
+                875
+              ],
+              [
+                331,
+                882
+              ],
+              [
+                308,
+                880
+              ],
+              [
+                283,
+                871
+              ],
+              [
+                263,
+                852
+              ]
+            ],
+            [
+              [
+                202,
+                820
+              ],
+              [
+                220,
+                803
+              ],
+              [
+                245,
+                821
+              ],
+              [
+                253,
+                857
+              ],
+              [
+                274,
+                880
+              ],
+              [
+                260,
+                908
+              ],
+              [
+                229,
+                898
+              ],
+              [
+                208,
+                865
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            239,
+            240
+          ],
+          "exitRowAudit": {
+            "y": 1148,
+            "sourceLastCoreRow": 1149,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 74,
+              "max": 252,
+              "count": 179
+            },
+            "alpha8": {
+              "min": 72,
+              "max": 253,
+              "count": 182
+            },
+            "alpha1": {
+              "min": 65,
+              "max": 256,
+              "count": 192
+            }
+          },
+          "note": "Supinated open support palm, distinct from the dorsal trigger pose. Distal curled fingertips and thumb can overlap a supported item.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                404,
+                852
+              ],
+              "alpha": 252,
+              "opaquePixels": 6640
+            },
+            {
+              "point": [
+                209,
+                864
+              ],
+              "alpha": 252,
+              "opaquePixels": 3709
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 2,
+          "col": 1,
+          "role": "underhand-open-cradle",
+          "requestedRole": "rifle-support",
+          "sourceGesture": "underhand-open-cradle",
+          "pose": "open",
+          "crop": [
+            512,
+            768,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 22,
+            "minX": 599,
+            "minY": 783,
+            "maxX": 951,
+            "maxY": 1150,
+            "pixels": 58663
+          },
+          "grip": [
+            732,
+            906
+          ],
+          "wrist": [
+            776,
+            954
+          ],
+          "exit": [
+            [
+              774,
+              1148
+            ],
+            [
+              949,
+              1148
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                786,
+                806
+              ],
+              [
+                762,
+                796
+              ],
+              [
+                730,
+                816
+              ],
+              [
+                703,
+                808
+              ],
+              [
+                678,
+                803
+              ],
+              [
+                642,
+                813
+              ],
+              [
+                615,
+                852
+              ],
+              [
+                623,
+                885
+              ],
+              [
+                656,
+                897
+              ],
+              [
+                670,
+                876
+              ],
+              [
+                702,
+                883
+              ],
+              [
+                725,
+                881
+              ],
+              [
+                751,
+                872
+              ],
+              [
+                771,
+                853
+              ]
+            ],
+            [
+              [
+                832,
+                821
+              ],
+              [
+                815,
+                803
+              ],
+              [
+                791,
+                821
+              ],
+              [
+                784,
+                857
+              ],
+              [
+                763,
+                881
+              ],
+              [
+                776,
+                908
+              ],
+              [
+                806,
+                898
+              ],
+              [
+                827,
+                865
+              ]
+            ]
+          ],
+          "gripAlpha": 252,
+          "wristAlpha": 252,
+          "exitAlpha": [
+            205,
+            224
+          ],
+          "exitRowAudit": {
+            "y": 1148,
+            "sourceLastCoreRow": 1149,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 774,
+              "max": 949,
+              "count": 176
+            },
+            "alpha8": {
+              "min": 773,
+              "max": 950,
+              "count": 178
+            },
+            "alpha1": {
+              "min": 765,
+              "max": 959,
+              "count": 194
+            }
+          },
+          "note": "Supinated open support palm, distinct from the dorsal trigger pose. Distal curled fingertips and thumb can overlap a supported item.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                727,
+                854
+              ],
+              "alpha": 252,
+              "opaquePixels": 6341
+            },
+            {
+              "point": [
+                813,
+                862
+              ],
+              "alpha": 253,
+              "opaquePixels": 3729
+            }
+          ]
+        },
+        {
+          "side": "left",
+          "row": 3,
+          "col": 0,
+          "role": "transverse-closed-wrap",
+          "requestedRole": "shaft-forward",
+          "sourceGesture": "transverse-closed-wrap",
+          "pose": "fist",
+          "crop": [
+            0,
+            1152,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 40,
+            "minX": 73,
+            "minY": 1166,
+            "maxX": 410,
+            "maxY": 1527,
+            "pixels": 59598
+          },
+          "grip": [
+            349,
+            1250
+          ],
+          "wrist": [
+            249,
+            1320
+          ],
+          "exit": [
+            [
+              76,
+              1524
+            ],
+            [
+              249,
+              1524
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                245,
+                1184
+              ],
+              [
+                307,
+                1170
+              ],
+              [
+                352,
+                1189
+              ],
+              [
+                390,
+                1210
+              ],
+              [
+                401,
+                1245
+              ],
+              [
+                392,
+                1274
+              ],
+              [
+                355,
+                1288
+              ],
+              [
+                315,
+                1270
+              ],
+              [
+                280,
+                1247
+              ]
+            ],
+            [
+              [
+                267,
+                1240
+              ],
+              [
+                294,
+                1218
+              ],
+              [
+                321,
+                1239
+              ],
+              [
+                348,
+                1250
+              ],
+              [
+                333,
+                1283
+              ],
+              [
+                290,
+                1294
+              ],
+              [
+                263,
+                1270
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            224,
+            242
+          ],
+          "exitRowAudit": {
+            "y": 1524,
+            "sourceLastCoreRow": 1525,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 76,
+              "max": 249,
+              "count": 174
+            },
+            "alpha8": {
+              "min": 74,
+              "max": 251,
+              "count": 178
+            },
+            "alpha1": {
+              "min": 67,
+              "max": 329,
+              "count": 188
+            }
+          },
+          "note": "Closed transverse knuckle mass. A stock/shaft or braced-wrist alias reuses this measured source cell; it is not another image.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                353,
+                1225
+              ],
+              "alpha": 252,
+              "opaquePixels": 11244
+            },
+            {
+              "point": [
+                336,
+                1258
+              ],
+              "alpha": 253,
+              "opaquePixels": 4039
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 3,
+          "col": 1,
+          "role": "transverse-closed-wrap",
+          "requestedRole": "shaft-forward",
+          "sourceGesture": "transverse-closed-wrap",
+          "pose": "fist",
+          "crop": [
+            512,
+            1152,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 41,
+            "minX": 612,
+            "minY": 1168,
+            "maxX": 951,
+            "maxY": 1527,
+            "pixels": 60223
+          },
+          "grip": [
+            674,
+            1250
+          ],
+          "wrist": [
+            777,
+            1320
+          ],
+          "exit": [
+            [
+              776,
+              1524
+            ],
+            [
+              949,
+              1524
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                780,
+                1184
+              ],
+              [
+                721,
+                1170
+              ],
+              [
+                676,
+                1189
+              ],
+              [
+                638,
+                1210
+              ],
+              [
+                625,
+                1246
+              ],
+              [
+                634,
+                1275
+              ],
+              [
+                671,
+                1289
+              ],
+              [
+                712,
+                1271
+              ],
+              [
+                747,
+                1247
+              ]
+            ],
+            [
+              [
+                758,
+                1240
+              ],
+              [
+                731,
+                1218
+              ],
+              [
+                704,
+                1239
+              ],
+              [
+                677,
+                1251
+              ],
+              [
+                692,
+                1284
+              ],
+              [
+                735,
+                1294
+              ],
+              [
+                762,
+                1270
+              ]
+            ]
+          ],
+          "gripAlpha": 252,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            247,
+            246
+          ],
+          "exitRowAudit": {
+            "y": 1524,
+            "sourceLastCoreRow": 1525,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 776,
+              "max": 949,
+              "count": 174
+            },
+            "alpha8": {
+              "min": 775,
+              "max": 951,
+              "count": 177
+            },
+            "alpha1": {
+              "min": 773,
+              "max": 953,
+              "count": 179
+            }
+          },
+          "note": "Closed transverse knuckle mass. A stock/shaft or braced-wrist alias reuses this measured source cell; it is not another image.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                742,
+                1226
+              ],
+              "alpha": 252,
+              "opaquePixels": 11311
+            },
+            {
+              "point": [
+                693,
+                1259
+              ],
+              "alpha": 253,
+              "opaquePixels": 4069
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/feral-b.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "ff503b8318a764ea7499c01db8e6d5725db8e6204595e8024dd85c74f4de60c2",
+      "componentPolicy": "alpha>=8 connected component at the independently inspected opaque wrist; reject neighbouring row fingertips when measuring forearm cut",
+      "largeComponents": [
+        {
+          "id": 1,
+          "minX": 65,
+          "minY": 11,
+          "maxX": 449,
+          "maxY": 380,
+          "pixels": 60603
+        },
+        {
+          "id": 2,
+          "minX": 575,
+          "minY": 12,
+          "maxX": 961,
+          "maxY": 380,
+          "pixels": 62161
+        },
+        {
+          "id": 9,
+          "minX": 67,
+          "minY": 400,
+          "maxX": 396,
+          "maxY": 765,
+          "pixels": 58745
+        },
+        {
+          "id": 10,
+          "minX": 627,
+          "minY": 400,
+          "maxX": 958,
+          "maxY": 765,
+          "pixels": 60194
+        },
+        {
+          "id": 16,
+          "minX": 48,
+          "minY": 781,
+          "maxX": 427,
+          "maxY": 1151,
+          "pixels": 60858
+        },
+        {
+          "id": 17,
+          "minX": 597,
+          "minY": 781,
+          "maxX": 986,
+          "maxY": 1151,
+          "pixels": 63415
+        },
+        {
+          "id": 28,
+          "minX": 643,
+          "minY": 1163,
+          "maxX": 957,
+          "maxY": 1528,
+          "pixels": 54789
+        },
+        {
+          "id": 29,
+          "minX": 72,
+          "minY": 1164,
+          "maxX": 380,
+          "maxY": 1528,
+          "pixels": 53654
+        }
+      ],
+      "cells": [
+        {
+          "side": "left",
+          "row": 0,
+          "col": 0,
+          "role": "shaft-rear",
+          "requestedRole": "shaft-rear",
+          "sourceGesture": "shaft-rear",
+          "pose": "grip",
+          "crop": [
+            0,
+            0,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 1,
+            "minX": 65,
+            "minY": 11,
+            "maxX": 449,
+            "maxY": 380,
+            "pixels": 60603
+          },
+          "grip": [
+            359,
+            109
+          ],
+          "wrist": [
+            247,
+            193
+          ],
+          "exit": [
+            [
+              67,
+              377
+            ],
+            [
+              225,
+              377
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                226,
+                29
+              ],
+              [
+                284,
+                18
+              ],
+              [
+                342,
+                24
+              ],
+              [
+                396,
+                48
+              ],
+              [
+                420,
+                70
+              ],
+              [
+                405,
+                94
+              ],
+              [
+                370,
+                91
+              ],
+              [
+                339,
+                78
+              ],
+              [
+                316,
+                93
+              ],
+              [
+                306,
+                124
+              ],
+              [
+                281,
+                136
+              ],
+              [
+                254,
+                115
+              ]
+            ],
+            [
+              [
+                287,
+                135
+              ],
+              [
+                320,
+                129
+              ],
+              [
+                357,
+                106
+              ],
+              [
+                391,
+                84
+              ],
+              [
+                417,
+                89
+              ],
+              [
+                419,
+                116
+              ],
+              [
+                389,
+                144
+              ],
+              [
+                349,
+                169
+              ],
+              [
+                306,
+                175
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            243,
+            240
+          ],
+          "exitRowAudit": {
+            "y": 377,
+            "sourceLastCoreRow": 378,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 67,
+              "max": 225,
+              "count": 159
+            },
+            "alpha8": {
+              "min": 66,
+              "max": 226,
+              "count": 161
+            },
+            "alpha1": {
+              "min": 0,
+              "max": 281,
+              "count": 184
+            }
+          },
+          "note": "Rear shaft wrap with thumb opposing curled digits; no shaft exists in the source image.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                267,
+                66
+              ],
+              "alpha": 253,
+              "opaquePixels": 12348
+            },
+            {
+              "point": [
+                321,
+                133
+              ],
+              "alpha": 253,
+              "opaquePixels": 5402
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 0,
+          "col": 1,
+          "role": "shaft-rear",
+          "requestedRole": "shaft-rear",
+          "sourceGesture": "shaft-rear",
+          "pose": "grip",
+          "crop": [
+            512,
+            0,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 2,
+            "minX": 575,
+            "minY": 12,
+            "maxX": 961,
+            "maxY": 380,
+            "pixels": 62161
+          },
+          "grip": [
+            664,
+            109
+          ],
+          "wrist": [
+            779,
+            193
+          ],
+          "exit": [
+            [
+              800,
+              377
+            ],
+            [
+              959,
+              377
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                803,
+                29
+              ],
+              [
+                744,
+                18
+              ],
+              [
+                687,
+                24
+              ],
+              [
+                633,
+                48
+              ],
+              [
+                609,
+                70
+              ],
+              [
+                624,
+                94
+              ],
+              [
+                659,
+                91
+              ],
+              [
+                690,
+                78
+              ],
+              [
+                713,
+                93
+              ],
+              [
+                723,
+                124
+              ],
+              [
+                748,
+                136
+              ],
+              [
+                775,
+                115
+              ]
+            ],
+            [
+              [
+                742,
+                135
+              ],
+              [
+                709,
+                129
+              ],
+              [
+                672,
+                106
+              ],
+              [
+                638,
+                84
+              ],
+              [
+                612,
+                89
+              ],
+              [
+                610,
+                116
+              ],
+              [
+                640,
+                144
+              ],
+              [
+                680,
+                169
+              ],
+              [
+                723,
+                175
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            237,
+            240
+          ],
+          "exitRowAudit": {
+            "y": 377,
+            "sourceLastCoreRow": 378,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 800,
+              "max": 959,
+              "count": 160
+            },
+            "alpha8": {
+              "min": 798,
+              "max": 960,
+              "count": 163
+            },
+            "alpha1": {
+              "min": 583,
+              "max": 962,
+              "count": 171
+            }
+          },
+          "note": "Rear shaft wrap with thumb opposing curled digits; no shaft exists in the source image.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                644,
+                66
+              ],
+              "alpha": 251,
+              "opaquePixels": 12335
+            },
+            {
+              "point": [
+                706,
+                133
+              ],
+              "alpha": 253,
+              "opaquePixels": 5633
+            }
+          ]
+        },
+        {
+          "side": "left",
+          "row": 1,
+          "col": 0,
+          "role": "blade-hilt",
+          "requestedRole": "blade-hilt",
+          "sourceGesture": "blade-hilt",
+          "pose": "grip",
+          "crop": [
+            0,
+            384,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 9,
+            "minX": 67,
+            "minY": 400,
+            "maxX": 396,
+            "maxY": 765,
+            "pixels": 58745
+          },
+          "grip": [
+            320,
+            532
+          ],
+          "wrist": [
+            247,
+            591
+          ],
+          "exit": [
+            [
+              69,
+              763
+            ],
+            [
+              244,
+              763
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                294,
+                452
+              ],
+              [
+                343,
+                438
+              ],
+              [
+                376,
+                466
+              ],
+              [
+                391,
+                495
+              ],
+              [
+                388,
+                565
+              ],
+              [
+                366,
+                593
+              ],
+              [
+                322,
+                588
+              ],
+              [
+                300,
+                570
+              ]
+            ],
+            [
+              [
+                246,
+                439
+              ],
+              [
+                284,
+                423
+              ],
+              [
+                311,
+                438
+              ],
+              [
+                319,
+                470
+              ],
+              [
+                292,
+                510
+              ],
+              [
+                268,
+                514
+              ],
+              [
+                247,
+                484
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            240,
+            201
+          ],
+          "exitRowAudit": {
+            "y": 763,
+            "sourceLastCoreRow": 764,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 69,
+              "max": 244,
+              "count": 176
+            },
+            "alpha8": {
+              "min": 67,
+              "max": 244,
+              "count": 178
+            },
+            "alpha1": {
+              "min": 65,
+              "max": 477,
+              "count": 238
+            }
+          },
+          "note": "Vertical hilt wrap: four folded fingers and opposing thumb, with the wrist continuous below. No blade or guard is painted in.",
+          "gripChannel": {
+            "axis": [
+              [
+                316,
+                480
+              ],
+              [
+                324,
+                582
+              ]
+            ],
+            "widthPx": 30,
+            "uncertaintyPx": 5,
+            "note": "Visible near-vertical hilt channel between opposing thumb and folded digits; grip remains the independently measured palm anchor."
+          },
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                327,
+                516
+              ],
+              "alpha": 253,
+              "opaquePixels": 11996
+            },
+            {
+              "point": [
+                248,
+                468
+              ],
+              "alpha": 252,
+              "opaquePixels": 4600
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 1,
+          "col": 1,
+          "role": "blade-hilt",
+          "requestedRole": "blade-hilt",
+          "sourceGesture": "blade-hilt",
+          "pose": "grip",
+          "crop": [
+            512,
+            384,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 10,
+            "minX": 627,
+            "minY": 400,
+            "maxX": 958,
+            "maxY": 765,
+            "pixels": 60194
+          },
+          "grip": [
+            704,
+            532
+          ],
+          "wrist": [
+            779,
+            591
+          ],
+          "exit": [
+            [
+              779,
+              763
+            ],
+            [
+              957,
+              763
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                735,
+                452
+              ],
+              [
+                686,
+                438
+              ],
+              [
+                653,
+                466
+              ],
+              [
+                638,
+                495
+              ],
+              [
+                641,
+                565
+              ],
+              [
+                663,
+                593
+              ],
+              [
+                707,
+                588
+              ],
+              [
+                729,
+                570
+              ]
+            ],
+            [
+              [
+                783,
+                439
+              ],
+              [
+                745,
+                423
+              ],
+              [
+                718,
+                438
+              ],
+              [
+                710,
+                470
+              ],
+              [
+                737,
+                510
+              ],
+              [
+                761,
+                514
+              ],
+              [
+                782,
+                484
+              ]
+            ]
+          ],
+          "gripAlpha": 252,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            230,
+            242
+          ],
+          "exitRowAudit": {
+            "y": 763,
+            "sourceLastCoreRow": 764,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 779,
+              "max": 957,
+              "count": 179
+            },
+            "alpha8": {
+              "min": 778,
+              "max": 958,
+              "count": 181
+            },
+            "alpha1": {
+              "min": 770,
+              "max": 961,
+              "count": 190
+            }
+          },
+          "note": "Vertical hilt wrap: four folded fingers and opposing thumb, with the wrist continuous below. No blade or guard is painted in.",
+          "gripChannel": {
+            "axis": [
+              [
+                708,
+                480
+              ],
+              [
+                700,
+                582
+              ]
+            ],
+            "widthPx": 30,
+            "uncertaintyPx": 5,
+            "note": "Visible near-vertical hilt channel between opposing thumb and folded digits; grip remains the independently measured palm anchor."
+          },
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                710,
+                516
+              ],
+              "alpha": 252,
+              "opaquePixels": 12150
+            },
+            {
+              "point": [
+                770,
+                469
+              ],
+              "alpha": 252,
+              "opaquePixels": 4337
+            }
+          ]
+        },
+        {
+          "side": "left",
+          "row": 2,
+          "col": 0,
+          "role": "disc-rim",
+          "requestedRole": "disc-rim",
+          "sourceGesture": "disc-rim",
+          "pose": "pinch",
+          "crop": [
+            0,
+            768,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 16,
+            "minX": 48,
+            "minY": 781,
+            "maxX": 427,
+            "maxY": 1151,
+            "pixels": 60858
+          },
+          "grip": [
+            357,
+            855
+          ],
+          "wrist": [
+            248,
+            975
+          ],
+          "exit": [
+            [
+              49,
+              1149
+            ],
+            [
+              216,
+              1149
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                236,
+                799
+              ],
+              [
+                291,
+                784
+              ],
+              [
+                342,
+                794
+              ],
+              [
+                393,
+                812
+              ],
+              [
+                421,
+                831
+              ],
+              [
+                415,
+                847
+              ],
+              [
+                380,
+                845
+              ],
+              [
+                349,
+                824
+              ],
+              [
+                308,
+                820
+              ],
+              [
+                279,
+                843
+              ],
+              [
+                267,
+                873
+              ],
+              [
+                248,
+                862
+              ]
+            ],
+            [
+              [
+                288,
+                886
+              ],
+              [
+                324,
+                881
+              ],
+              [
+                359,
+                860
+              ],
+              [
+                389,
+                851
+              ],
+              [
+                409,
+                862
+              ],
+              [
+                398,
+                886
+              ],
+              [
+                367,
+                907
+              ],
+              [
+                324,
+                927
+              ],
+              [
+                292,
+                915
+              ]
+            ]
+          ],
+          "gripAlpha": 1,
+          "wristAlpha": 252,
+          "exitAlpha": [
+            254,
+            249
+          ],
+          "exitRowAudit": {
+            "y": 1149,
+            "sourceLastCoreRow": 1150,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 49,
+              "max": 216,
+              "count": 168
+            },
+            "alpha8": {
+              "min": 48,
+              "max": 217,
+              "count": 170
+            },
+            "alpha1": {
+              "min": 45,
+              "max": 309,
+              "count": 188
+            }
+          },
+          "note": "Thumb and index form an open rim pinch. The opening and the source state are distinct from a full closed fist.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                391,
+                817
+              ],
+              "alpha": 252,
+              "opaquePixels": 5998
+            },
+            {
+              "point": [
+                332,
+                890
+              ],
+              "alpha": 253,
+              "opaquePixels": 4730
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 2,
+          "col": 1,
+          "role": "disc-rim",
+          "requestedRole": "disc-rim",
+          "sourceGesture": "disc-rim",
+          "pose": "pinch",
+          "crop": [
+            512,
+            768,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 17,
+            "minX": 597,
+            "minY": 781,
+            "maxX": 986,
+            "maxY": 1151,
+            "pixels": 63415
+          },
+          "grip": [
+            665,
+            855
+          ],
+          "wrist": [
+            776,
+            975
+          ],
+          "exit": [
+            [
+              807,
+              1149
+            ],
+            [
+              982,
+              1149
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                793,
+                799
+              ],
+              [
+                738,
+                784
+              ],
+              [
+                687,
+                794
+              ],
+              [
+                636,
+                812
+              ],
+              [
+                608,
+                831
+              ],
+              [
+                614,
+                847
+              ],
+              [
+                649,
+                845
+              ],
+              [
+                680,
+                824
+              ],
+              [
+                721,
+                820
+              ],
+              [
+                750,
+                843
+              ],
+              [
+                762,
+                873
+              ],
+              [
+                781,
+                862
+              ]
+            ],
+            [
+              [
+                741,
+                886
+              ],
+              [
+                705,
+                881
+              ],
+              [
+                670,
+                860
+              ],
+              [
+                640,
+                851
+              ],
+              [
+                620,
+                862
+              ],
+              [
+                631,
+                886
+              ],
+              [
+                662,
+                907
+              ],
+              [
+                705,
+                927
+              ],
+              [
+                737,
+                915
+              ]
+            ]
+          ],
+          "gripAlpha": 1,
+          "wristAlpha": 252,
+          "exitAlpha": [
+            240,
+            238
+          ],
+          "exitRowAudit": {
+            "y": 1149,
+            "sourceLastCoreRow": 1150,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 807,
+              "max": 982,
+              "count": 176
+            },
+            "alpha8": {
+              "min": 806,
+              "max": 984,
+              "count": 179
+            },
+            "alpha1": {
+              "min": 713,
+              "max": 993,
+              "count": 202
+            }
+          },
+          "note": "Thumb and index form an open rim pinch. The opening and the source state are distinct from a full closed fist.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                663,
+                818
+              ],
+              "alpha": 252,
+              "opaquePixels": 5938
+            },
+            {
+              "point": [
+                702,
+                890
+              ],
+              "alpha": 253,
+              "opaquePixels": 4689
+            }
+          ]
+        },
+        {
+          "side": "left",
+          "row": 3,
+          "col": 0,
+          "role": "bow-grip",
+          "requestedRole": "bow-grip",
+          "sourceGesture": "bow-grip",
+          "pose": "grip",
+          "crop": [
+            0,
+            1152,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 29,
+            "minX": 72,
+            "minY": 1164,
+            "maxX": 380,
+            "maxY": 1528,
+            "pixels": 53654
+          },
+          "grip": [
+            322,
+            1283
+          ],
+          "wrist": [
+            249,
+            1372
+          ],
+          "exit": [
+            [
+              74,
+              1525
+            ],
+            [
+              249,
+              1525
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                299,
+                1213
+              ],
+              [
+                337,
+                1206
+              ],
+              [
+                365,
+                1238
+              ],
+              [
+                375,
+                1273
+              ],
+              [
+                369,
+                1333
+              ],
+              [
+                351,
+                1354
+              ],
+              [
+                313,
+                1344
+              ],
+              [
+                295,
+                1311
+              ]
+            ],
+            [
+              [
+                265,
+                1197
+              ],
+              [
+                293,
+                1177
+              ],
+              [
+                321,
+                1185
+              ],
+              [
+                334,
+                1210
+              ],
+              [
+                316,
+                1238
+              ],
+              [
+                290,
+                1255
+              ],
+              [
+                269,
+                1234
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            231,
+            242
+          ],
+          "exitRowAudit": {
+            "y": 1525,
+            "sourceLastCoreRow": 1526,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 74,
+              "max": 249,
+              "count": 176
+            },
+            "alpha8": {
+              "min": 72,
+              "max": 251,
+              "count": 180
+            },
+            "alpha1": {
+              "min": 63,
+              "max": 255,
+              "count": 191
+            }
+          },
+          "note": "Narrow vertical handle grip with a strong opposing thumb. A complete bow/string interaction still needs the actual composed arrow and string contacts.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                370,
+                1280
+              ],
+              "alpha": 251,
+              "opaquePixels": 9266
+            },
+            {
+              "point": [
+                325,
+                1213
+              ],
+              "alpha": 253,
+              "opaquePixels": 3409
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 3,
+          "col": 1,
+          "role": "bow-grip",
+          "requestedRole": "bow-grip",
+          "sourceGesture": "bow-grip",
+          "pose": "grip",
+          "crop": [
+            512,
+            1152,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 28,
+            "minX": 643,
+            "minY": 1163,
+            "maxX": 957,
+            "maxY": 1528,
+            "pixels": 54789
+          },
+          "grip": [
+            702,
+            1283
+          ],
+          "wrist": [
+            779,
+            1372
+          ],
+          "exit": [
+            [
+              774,
+              1525
+            ],
+            [
+              955,
+              1525
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                730,
+                1213
+              ],
+              [
+                692,
+                1206
+              ],
+              [
+                664,
+                1238
+              ],
+              [
+                654,
+                1273
+              ],
+              [
+                660,
+                1333
+              ],
+              [
+                678,
+                1354
+              ],
+              [
+                716,
+                1344
+              ],
+              [
+                734,
+                1311
+              ]
+            ],
+            [
+              [
+                764,
+                1197
+              ],
+              [
+                736,
+                1177
+              ],
+              [
+                708,
+                1185
+              ],
+              [
+                695,
+                1210
+              ],
+              [
+                713,
+                1238
+              ],
+              [
+                739,
+                1255
+              ],
+              [
+                760,
+                1234
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            212,
+            238
+          ],
+          "exitRowAudit": {
+            "y": 1525,
+            "sourceLastCoreRow": 1526,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 774,
+              "max": 955,
+              "count": 182
+            },
+            "alpha8": {
+              "min": 773,
+              "max": 957,
+              "count": 185
+            },
+            "alpha1": {
+              "min": 561,
+              "max": 959,
+              "count": 205
+            }
+          },
+          "note": "Narrow vertical handle grip with a strong opposing thumb. A complete bow/string interaction still needs the actual composed arrow and string contacts.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                711,
+                1280
+              ],
+              "alpha": 253,
+              "opaquePixels": 9361
+            },
+            {
+              "point": [
+                742,
+                1214
+              ],
+              "alpha": 252,
+              "opaquePixels": 3187
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/feral-c.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "30363f0caeb097bc22857925ecd760e072f3fabc2420494e0913eedce302c88f",
+      "componentPolicy": "alpha>=8 connected component at the independently inspected opaque wrist; reject neighbouring row fingertips when measuring forearm cut",
+      "largeComponents": [
+        {
+          "id": 1,
+          "minX": 69,
+          "minY": 15,
+          "maxX": 465,
+          "maxY": 380,
+          "pixels": 60467
+        },
+        {
+          "id": 2,
+          "minX": 559,
+          "minY": 15,
+          "maxX": 956,
+          "maxY": 380,
+          "pixels": 61464
+        },
+        {
+          "id": 15,
+          "minX": 576,
+          "minY": 402,
+          "maxX": 968,
+          "maxY": 734,
+          "pixels": 59580
+        },
+        {
+          "id": 16,
+          "minX": 56,
+          "minY": 403,
+          "maxX": 448,
+          "maxY": 734,
+          "pixels": 58874
+        },
+        {
+          "id": 22,
+          "minX": 70,
+          "minY": 762,
+          "maxX": 405,
+          "maxY": 1146,
+          "pixels": 59692
+        },
+        {
+          "id": 23,
+          "minX": 618,
+          "minY": 762,
+          "maxX": 955,
+          "maxY": 1146,
+          "pixels": 60750
+        },
+        {
+          "id": 30,
+          "minX": 71,
+          "minY": 1165,
+          "maxX": 429,
+          "maxY": 1526,
+          "pixels": 56455
+        },
+        {
+          "id": 31,
+          "minX": 596,
+          "minY": 1165,
+          "maxX": 953,
+          "maxY": 1526,
+          "pixels": 57329
+        }
+      ],
+      "cells": [
+        {
+          "side": "left",
+          "row": 0,
+          "col": 0,
+          "role": "bow-string",
+          "requestedRole": "bow-string",
+          "sourceGesture": "bow-string",
+          "pose": "pinch",
+          "crop": [
+            0,
+            0,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 1,
+            "minX": 69,
+            "minY": 15,
+            "maxX": 465,
+            "maxY": 380,
+            "pixels": 60467
+          },
+          "grip": [
+            391,
+            120
+          ],
+          "wrist": [
+            247,
+            194
+          ],
+          "exit": [
+            [
+              76,
+              376
+            ],
+            [
+              232,
+              376
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                252,
+                34
+              ],
+              [
+                299,
+                17
+              ],
+              [
+                350,
+                20
+              ],
+              [
+                405,
+                43
+              ],
+              [
+                445,
+                70
+              ],
+              [
+                463,
+                95
+              ],
+              [
+                444,
+                104
+              ],
+              [
+                410,
+                85
+              ],
+              [
+                370,
+                70
+              ],
+              [
+                334,
+                67
+              ],
+              [
+                315,
+                91
+              ],
+              [
+                285,
+                98
+              ]
+            ],
+            [
+              [
+                291,
+                135
+              ],
+              [
+                331,
+                126
+              ],
+              [
+                367,
+                126
+              ],
+              [
+                386,
+                137
+              ],
+              [
+                391,
+                159
+              ],
+              [
+                364,
+                183
+              ],
+              [
+                321,
+                184
+              ],
+              [
+                294,
+                163
+              ]
+            ]
+          ],
+          "gripAlpha": 0,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            208,
+            219
+          ],
+          "exitRowAudit": {
+            "y": 376,
+            "sourceLastCoreRow": 377,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 76,
+              "max": 232,
+              "count": 157
+            },
+            "alpha8": {
+              "min": 75,
+              "max": 233,
+              "count": 159
+            },
+            "alpha1": {
+              "min": 65,
+              "max": 504,
+              "count": 192
+            }
+          },
+          "note": "Several long fingers and an opposing thumb create a draw/pinch study. No string is actually painted; source finger arrangement, not a label, governs the usable contact.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                294,
+                53
+              ],
+              "alpha": 253,
+              "opaquePixels": 7951
+            },
+            {
+              "point": [
+                367,
+                157
+              ],
+              "alpha": 253,
+              "opaquePixels": 3766
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 0,
+          "col": 1,
+          "role": "bow-string",
+          "requestedRole": "bow-string",
+          "sourceGesture": "bow-string",
+          "pose": "pinch",
+          "crop": [
+            512,
+            0,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 2,
+            "minX": 559,
+            "minY": 15,
+            "maxX": 956,
+            "maxY": 380,
+            "pixels": 61464
+          },
+          "grip": [
+            631,
+            120
+          ],
+          "wrist": [
+            779,
+            194
+          ],
+          "exit": [
+            [
+              795,
+              376
+            ],
+            [
+              949,
+              376
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                777,
+                34
+              ],
+              [
+                730,
+                17
+              ],
+              [
+                679,
+                20
+              ],
+              [
+                624,
+                43
+              ],
+              [
+                584,
+                70
+              ],
+              [
+                566,
+                95
+              ],
+              [
+                585,
+                104
+              ],
+              [
+                619,
+                85
+              ],
+              [
+                659,
+                70
+              ],
+              [
+                695,
+                67
+              ],
+              [
+                714,
+                91
+              ],
+              [
+                744,
+                98
+              ]
+            ],
+            [
+              [
+                738,
+                135
+              ],
+              [
+                698,
+                126
+              ],
+              [
+                662,
+                126
+              ],
+              [
+                643,
+                137
+              ],
+              [
+                638,
+                159
+              ],
+              [
+                665,
+                183
+              ],
+              [
+                708,
+                184
+              ],
+              [
+                735,
+                163
+              ]
+            ]
+          ],
+          "gripAlpha": 0,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            245,
+            236
+          ],
+          "exitRowAudit": {
+            "y": 376,
+            "sourceLastCoreRow": 377,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 795,
+              "max": 949,
+              "count": 155
+            },
+            "alpha8": {
+              "min": 794,
+              "max": 951,
+              "count": 158
+            },
+            "alpha1": {
+              "min": 791,
+              "max": 959,
+              "count": 169
+            }
+          },
+          "note": "Several long fingers and an opposing thumb create a draw/pinch study. No string is actually painted; source finger arrangement, not a label, governs the usable contact.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                750,
+                53
+              ],
+              "alpha": 252,
+              "opaquePixels": 7997
+            },
+            {
+              "point": [
+                689,
+                157
+              ],
+              "alpha": 252,
+              "opaquePixels": 3824
+            }
+          ]
+        },
+        {
+          "side": "left",
+          "row": 1,
+          "col": 0,
+          "role": "whip-handle",
+          "requestedRole": "whip-handle",
+          "sourceGesture": "whip-handle",
+          "pose": "grip",
+          "crop": [
+            0,
+            384,
+            512,
+            376
+          ],
+          "bodyComponent": {
+            "id": 16,
+            "minX": 56,
+            "minY": 403,
+            "maxX": 448,
+            "maxY": 734,
+            "pixels": 58874
+          },
+          "grip": [
+            352,
+            509
+          ],
+          "wrist": [
+            245,
+            553
+          ],
+          "exit": [
+            [
+              60,
+              732
+            ],
+            [
+              221,
+              732
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                272,
+                427
+              ],
+              [
+                307,
+                410
+              ],
+              [
+                362,
+                405
+              ],
+              [
+                410,
+                423
+              ],
+              [
+                443,
+                451
+              ],
+              [
+                438,
+                473
+              ],
+              [
+                399,
+                454
+              ],
+              [
+                369,
+                445
+              ],
+              [
+                333,
+                453
+              ],
+              [
+                311,
+                474
+              ],
+              [
+                288,
+                471
+              ]
+            ],
+            [
+              [
+                282,
+                483
+              ],
+              [
+                317,
+                477
+              ],
+              [
+                355,
+                485
+              ],
+              [
+                384,
+                498
+              ],
+              [
+                383,
+                523
+              ],
+              [
+                357,
+                544
+              ],
+              [
+                321,
+                548
+              ],
+              [
+                293,
+                531
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            224,
+            224
+          ],
+          "exitRowAudit": {
+            "y": 732,
+            "sourceLastCoreRow": 733,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 60,
+              "max": 221,
+              "count": 162
+            },
+            "alpha8": {
+              "min": 59,
+              "max": 222,
+              "count": 164
+            },
+            "alpha1": {
+              "min": 51,
+              "max": 471,
+              "count": 184
+            }
+          },
+          "note": "Angled thumb-index handle channel with curled remaining fingers, distinct from the open palm cradle.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                414,
+                436
+              ],
+              "alpha": 252,
+              "opaquePixels": 6584
+            },
+            {
+              "point": [
+                376,
+                510
+              ],
+              "alpha": 253,
+              "opaquePixels": 5386
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 1,
+          "col": 1,
+          "role": "whip-handle",
+          "requestedRole": "whip-handle",
+          "sourceGesture": "whip-handle",
+          "pose": "grip",
+          "crop": [
+            512,
+            384,
+            512,
+            376
+          ],
+          "bodyComponent": {
+            "id": 15,
+            "minX": 576,
+            "minY": 402,
+            "maxX": 968,
+            "maxY": 734,
+            "pixels": 59580
+          },
+          "grip": [
+            672,
+            509
+          ],
+          "wrist": [
+            780,
+            553
+          ],
+          "exit": [
+            [
+              803,
+              732
+            ],
+            [
+              966,
+              732
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                757,
+                427
+              ],
+              [
+                722,
+                410
+              ],
+              [
+                667,
+                405
+              ],
+              [
+                619,
+                423
+              ],
+              [
+                586,
+                451
+              ],
+              [
+                591,
+                473
+              ],
+              [
+                630,
+                454
+              ],
+              [
+                660,
+                445
+              ],
+              [
+                696,
+                453
+              ],
+              [
+                718,
+                474
+              ],
+              [
+                741,
+                471
+              ]
+            ],
+            [
+              [
+                747,
+                483
+              ],
+              [
+                712,
+                477
+              ],
+              [
+                674,
+                485
+              ],
+              [
+                645,
+                498
+              ],
+              [
+                646,
+                523
+              ],
+              [
+                672,
+                544
+              ],
+              [
+                708,
+                548
+              ],
+              [
+                736,
+                531
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            232,
+            208
+          ],
+          "exitRowAudit": {
+            "y": 732,
+            "sourceLastCoreRow": 733,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 803,
+              "max": 966,
+              "count": 164
+            },
+            "alpha8": {
+              "min": 802,
+              "max": 967,
+              "count": 166
+            },
+            "alpha1": {
+              "min": 800,
+              "max": 969,
+              "count": 168
+            }
+          },
+          "note": "Angled thumb-index handle channel with curled remaining fingers, distinct from the open palm cradle.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                729,
+                436
+              ],
+              "alpha": 253,
+              "opaquePixels": 6464
+            },
+            {
+              "point": [
+                735,
+                510
+              ],
+              "alpha": 252,
+              "opaquePixels": 5392
+            }
+          ]
+        },
+        {
+          "side": "left",
+          "row": 2,
+          "col": 0,
+          "role": "hook-handle",
+          "requestedRole": "hook-handle",
+          "sourceGesture": "hook-handle",
+          "pose": "grip",
+          "crop": [
+            0,
+            760,
+            512,
+            392
+          ],
+          "bodyComponent": {
+            "id": 22,
+            "minX": 70,
+            "minY": 762,
+            "maxX": 405,
+            "maxY": 1146,
+            "pixels": 59692
+          },
+          "grip": [
+            319,
+            866
+          ],
+          "wrist": [
+            248,
+            966
+          ],
+          "exit": [
+            [
+              75,
+              1142
+            ],
+            [
+              243,
+              1142
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                279,
+                796
+              ],
+              [
+                317,
+                783
+              ],
+              [
+                356,
+                792
+              ],
+              [
+                384,
+                817
+              ],
+              [
+                401,
+                845
+              ],
+              [
+                389,
+                859
+              ],
+              [
+                365,
+                843
+              ],
+              [
+                342,
+                829
+              ],
+              [
+                318,
+                833
+              ],
+              [
+                299,
+                851
+              ]
+            ],
+            [
+              [
+                300,
+                858
+              ],
+              [
+                344,
+                849
+              ],
+              [
+                378,
+                867
+              ],
+              [
+                382,
+                910
+              ],
+              [
+                363,
+                936
+              ],
+              [
+                326,
+                950
+              ],
+              [
+                302,
+                926
+              ],
+              [
+                291,
+                894
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            245,
+            230
+          ],
+          "exitRowAudit": {
+            "y": 1142,
+            "sourceLastCoreRow": 1143,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 75,
+              "max": 243,
+              "count": 169
+            },
+            "alpha8": {
+              "min": 74,
+              "max": 244,
+              "count": 171
+            },
+            "alpha1": {
+              "min": 71,
+              "max": 481,
+              "count": 207
+            }
+          },
+          "note": "Palm-oriented handle wrap with index hook and lower curled digits. The hook object is a separately resolved source.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                312,
+                810
+              ],
+              "alpha": 252,
+              "opaquePixels": 3483
+            },
+            {
+              "point": [
+                311,
+                896
+              ],
+              "alpha": 253,
+              "opaquePixels": 6797
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 2,
+          "col": 1,
+          "role": "hook-handle",
+          "requestedRole": "hook-handle",
+          "sourceGesture": "hook-handle",
+          "pose": "grip",
+          "crop": [
+            512,
+            760,
+            512,
+            392
+          ],
+          "bodyComponent": {
+            "id": 23,
+            "minX": 618,
+            "minY": 762,
+            "maxX": 955,
+            "maxY": 1146,
+            "pixels": 60750
+          },
+          "grip": [
+            704,
+            866
+          ],
+          "wrist": [
+            778,
+            966
+          ],
+          "exit": [
+            [
+              780,
+              1142
+            ],
+            [
+              948,
+              1142
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                750,
+                796
+              ],
+              [
+                712,
+                783
+              ],
+              [
+                673,
+                792
+              ],
+              [
+                645,
+                817
+              ],
+              [
+                628,
+                845
+              ],
+              [
+                640,
+                859
+              ],
+              [
+                664,
+                843
+              ],
+              [
+                687,
+                829
+              ],
+              [
+                711,
+                833
+              ],
+              [
+                730,
+                851
+              ]
+            ],
+            [
+              [
+                729,
+                858
+              ],
+              [
+                685,
+                849
+              ],
+              [
+                651,
+                867
+              ],
+              [
+                647,
+                910
+              ],
+              [
+                666,
+                936
+              ],
+              [
+                703,
+                950
+              ],
+              [
+                727,
+                926
+              ],
+              [
+                738,
+                894
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            227,
+            235
+          ],
+          "exitRowAudit": {
+            "y": 1142,
+            "sourceLastCoreRow": 1143,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 780,
+              "max": 948,
+              "count": 169
+            },
+            "alpha8": {
+              "min": 778,
+              "max": 950,
+              "count": 173
+            },
+            "alpha1": {
+              "min": 632,
+              "max": 958,
+              "count": 192
+            }
+          },
+          "note": "Palm-oriented handle wrap with index hook and lower curled digits. The hook object is a separately resolved source.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                703,
+                811
+              ],
+              "alpha": 250,
+              "opaquePixels": 3637
+            },
+            {
+              "point": [
+                654,
+                896
+              ],
+              "alpha": 253,
+              "opaquePixels": 6775
+            }
+          ]
+        },
+        {
+          "side": "left",
+          "row": 3,
+          "col": 0,
+          "role": "palm-device",
+          "requestedRole": "palm-device",
+          "sourceGesture": "palm-device",
+          "pose": "open",
+          "crop": [
+            0,
+            1152,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 30,
+            "minX": 71,
+            "minY": 1165,
+            "maxX": 429,
+            "maxY": 1526,
+            "pixels": 56455
+          },
+          "grip": [
+            285,
+            1310
+          ],
+          "wrist": [
+            245,
+            1357
+          ],
+          "exit": [
+            [
+              80,
+              1524
+            ],
+            [
+              243,
+              1524
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                335,
+                1258
+              ],
+              [
+                365,
+                1243
+              ],
+              [
+                390,
+                1239
+              ],
+              [
+                417,
+                1258
+              ],
+              [
+                426,
+                1289
+              ],
+              [
+                415,
+                1313
+              ],
+              [
+                388,
+                1330
+              ],
+              [
+                361,
+                1314
+              ],
+              [
+                344,
+                1291
+              ]
+            ],
+            [
+              [
+                225,
+                1194
+              ],
+              [
+                249,
+                1178
+              ],
+              [
+                278,
+                1190
+              ],
+              [
+                293,
+                1214
+              ],
+              [
+                284,
+                1240
+              ],
+              [
+                260,
+                1261
+              ],
+              [
+                239,
+                1250
+              ],
+              [
+                225,
+                1223
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            238,
+            240
+          ],
+          "exitRowAudit": {
+            "y": 1524,
+            "sourceLastCoreRow": 1525,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 80,
+              "max": 243,
+              "count": 164
+            },
+            "alpha8": {
+              "min": 79,
+              "max": 244,
+              "count": 166
+            },
+            "alpha1": {
+              "min": 67,
+              "max": 247,
+              "count": 180
+            }
+          },
+          "note": "Supinated small-device cradle; only opposing thumb and distal curled fingertips are foreground, not the whole wrist.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                403,
+                1283
+              ],
+              "alpha": 253,
+              "opaquePixels": 4965
+            },
+            {
+              "point": [
+                245,
+                1216
+              ],
+              "alpha": 253,
+              "opaquePixels": 2886
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 3,
+          "col": 1,
+          "role": "palm-device",
+          "requestedRole": "palm-device",
+          "sourceGesture": "palm-device",
+          "pose": "open",
+          "crop": [
+            512,
+            1152,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 31,
+            "minX": 596,
+            "minY": 1165,
+            "maxX": 953,
+            "maxY": 1526,
+            "pixels": 57329
+          },
+          "grip": [
+            739,
+            1310
+          ],
+          "wrist": [
+            780,
+            1357
+          ],
+          "exit": [
+            [
+              780,
+              1524
+            ],
+            [
+              946,
+              1524
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                694,
+                1258
+              ],
+              [
+                664,
+                1243
+              ],
+              [
+                639,
+                1239
+              ],
+              [
+                612,
+                1258
+              ],
+              [
+                603,
+                1289
+              ],
+              [
+                614,
+                1313
+              ],
+              [
+                641,
+                1330
+              ],
+              [
+                668,
+                1314
+              ],
+              [
+                685,
+                1291
+              ]
+            ],
+            [
+              [
+                804,
+                1194
+              ],
+              [
+                780,
+                1178
+              ],
+              [
+                751,
+                1190
+              ],
+              [
+                736,
+                1214
+              ],
+              [
+                745,
+                1240
+              ],
+              [
+                769,
+                1261
+              ],
+              [
+                790,
+                1250
+              ],
+              [
+                804,
+                1223
+              ]
+            ]
+          ],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            238,
+            248
+          ],
+          "exitRowAudit": {
+            "y": 1524,
+            "sourceLastCoreRow": 1525,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 780,
+              "max": 946,
+              "count": 167
+            },
+            "alpha8": {
+              "min": 779,
+              "max": 948,
+              "count": 170
+            },
+            "alpha1": {
+              "min": 776,
+              "max": 951,
+              "count": 176
+            }
+          },
+          "note": "Supinated small-device cradle; only opposing thumb and distal curled fingertips are foreground, not the whole wrist.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                645,
+                1284
+              ],
+              "alpha": 253,
+              "opaquePixels": 5003
+            },
+            {
+              "point": [
+                786,
+                1218
+              ],
+              "alpha": 252,
+              "opaquePixels": 2893
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/feral-d.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "746d071c4a15bed797139001f68de17cc81e8fb8841c73138e1af3d0bd609978",
+      "componentPolicy": "alpha>=8 connected component at the independently inspected opaque wrist; reject neighbouring row fingertips when measuring forearm cut",
+      "largeComponents": [
+        {
+          "id": 1,
+          "minX": 75,
+          "minY": 8,
+          "maxX": 404,
+          "maxY": 382,
+          "pixels": 59203
+        },
+        {
+          "id": 2,
+          "minX": 620,
+          "minY": 8,
+          "maxX": 952,
+          "maxY": 382,
+          "pixels": 61013
+        },
+        {
+          "id": 9,
+          "minX": 75,
+          "minY": 393,
+          "maxX": 411,
+          "maxY": 766,
+          "pixels": 56352
+        },
+        {
+          "id": 10,
+          "minX": 609,
+          "minY": 393,
+          "maxX": 952,
+          "maxY": 766,
+          "pixels": 59258
+        },
+        {
+          "id": 30,
+          "minX": 74,
+          "minY": 780,
+          "maxX": 426,
+          "maxY": 1149,
+          "pixels": 55001
+        },
+        {
+          "id": 31,
+          "minX": 609,
+          "minY": 815,
+          "maxX": 1000,
+          "maxY": 1149,
+          "pixels": 74788
+        },
+        {
+          "id": 44,
+          "minX": 75,
+          "minY": 1167,
+          "maxX": 439,
+          "maxY": 1535,
+          "pixels": 58747
+        },
+        {
+          "id": 45,
+          "minX": 584,
+          "minY": 1169,
+          "maxX": 952,
+          "maxY": 1534,
+          "pixels": 60256
+        }
+      ],
+      "cells": [
+        {
+          "side": "left",
+          "row": 0,
+          "col": 0,
+          "role": "fine-thumb-index-pinch",
+          "requestedRole": "syringe-pinch",
+          "sourceGesture": "fine-thumb-index-pinch",
+          "pose": "pinch",
+          "crop": [
+            0,
+            0,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 1,
+            "minX": 75,
+            "minY": 8,
+            "maxX": 404,
+            "maxY": 382,
+            "pixels": 59203
+          },
+          "grip": [
+            361,
+            91
+          ],
+          "wrist": [
+            247,
+            195
+          ],
+          "exit": [
+            [
+              78,
+              379
+            ],
+            [
+              240,
+              379
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                267,
+                30
+              ],
+              [
+                306,
+                13
+              ],
+              [
+                349,
+                17
+              ],
+              [
+                384,
+                37
+              ],
+              [
+                404,
+                61
+              ],
+              [
+                390,
+                73
+              ],
+              [
+                365,
+                57
+              ],
+              [
+                336,
+                49
+              ],
+              [
+                315,
+                66
+              ],
+              [
+                293,
+                78
+              ]
+            ],
+            [
+              [
+                291,
+                115
+              ],
+              [
+                323,
+                107
+              ],
+              [
+                355,
+                92
+              ],
+              [
+                383,
+                80
+              ],
+              [
+                400,
+                91
+              ],
+              [
+                393,
+                118
+              ],
+              [
+                371,
+                139
+              ],
+              [
+                334,
+                157
+              ],
+              [
+                304,
+                147
+              ]
+            ]
+          ],
+          "gripAlpha": 1,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            237,
+            234
+          ],
+          "exitRowAudit": {
+            "y": 379,
+            "sourceLastCoreRow": 380,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 78,
+              "max": 240,
+              "count": 163
+            },
+            "alpha8": {
+              "min": 77,
+              "max": 241,
+              "count": 165
+            },
+            "alpha1": {
+              "min": 75,
+              "max": 473,
+              "count": 196
+            }
+          },
+          "note": "Fine thumb/index aperture, not a complete syringe or plunger animation.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                345,
+                41
+              ],
+              "alpha": 253,
+              "opaquePixels": 4317
+            },
+            {
+              "point": [
+                386,
+                122
+              ],
+              "alpha": 251,
+              "opaquePixels": 4110
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 0,
+          "col": 1,
+          "role": "fine-thumb-index-pinch",
+          "requestedRole": "syringe-pinch",
+          "sourceGesture": "fine-thumb-index-pinch",
+          "pose": "pinch",
+          "crop": [
+            512,
+            0,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 2,
+            "minX": 620,
+            "minY": 8,
+            "maxX": 952,
+            "maxY": 382,
+            "pixels": 61013
+          },
+          "grip": [
+            662,
+            91
+          ],
+          "wrist": [
+            780,
+            195
+          ],
+          "exit": [
+            [
+              786,
+              379
+            ],
+            [
+              948,
+              379
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                762,
+                30
+              ],
+              [
+                723,
+                13
+              ],
+              [
+                680,
+                17
+              ],
+              [
+                645,
+                37
+              ],
+              [
+                625,
+                61
+              ],
+              [
+                639,
+                73
+              ],
+              [
+                664,
+                57
+              ],
+              [
+                693,
+                49
+              ],
+              [
+                714,
+                66
+              ],
+              [
+                736,
+                78
+              ]
+            ],
+            [
+              [
+                738,
+                115
+              ],
+              [
+                706,
+                107
+              ],
+              [
+                674,
+                92
+              ],
+              [
+                646,
+                80
+              ],
+              [
+                629,
+                91
+              ],
+              [
+                636,
+                118
+              ],
+              [
+                658,
+                139
+              ],
+              [
+                695,
+                157
+              ],
+              [
+                725,
+                147
+              ]
+            ]
+          ],
+          "gripAlpha": 1,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            224,
+            214
+          ],
+          "exitRowAudit": {
+            "y": 379,
+            "sourceLastCoreRow": 380,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 786,
+              "max": 948,
+              "count": 163
+            },
+            "alpha8": {
+              "min": 785,
+              "max": 949,
+              "count": 165
+            },
+            "alpha1": {
+              "min": 577,
+              "max": 959,
+              "count": 217
+            }
+          },
+          "note": "Fine thumb/index aperture, not a complete syringe or plunger animation.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                727,
+                41
+              ],
+              "alpha": 253,
+              "opaquePixels": 4287
+            },
+            {
+              "point": [
+                665,
+                123
+              ],
+              "alpha": 252,
+              "opaquePixels": 4039
+            }
+          ]
+        },
+        {
+          "side": "left",
+          "row": 1,
+          "col": 0,
+          "role": "large-cylinder-c-wrap",
+          "requestedRole": "canister-grip",
+          "sourceGesture": "large-cylinder-c-wrap",
+          "pose": "grip",
+          "crop": [
+            0,
+            384,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 9,
+            "minX": 75,
+            "minY": 393,
+            "maxX": 411,
+            "maxY": 766,
+            "pixels": 56352
+          },
+          "grip": [
+            336,
+            481
+          ],
+          "wrist": [
+            247,
+            566
+          ],
+          "exit": [
+            [
+              78,
+              763
+            ],
+            [
+              240,
+              763
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                269,
+                421
+              ],
+              [
+                306,
+                400
+              ],
+              [
+                345,
+                406
+              ],
+              [
+                367,
+                425
+              ],
+              [
+                374,
+                448
+              ],
+              [
+                351,
+                458
+              ],
+              [
+                324,
+                445
+              ],
+              [
+                303,
+                456
+              ],
+              [
+                290,
+                484
+              ],
+              [
+                271,
+                481
+              ]
+            ],
+            [
+              [
+                279,
+                516
+              ],
+              [
+                318,
+                512
+              ],
+              [
+                356,
+                509
+              ],
+              [
+                390,
+                511
+              ],
+              [
+                411,
+                528
+              ],
+              [
+                403,
+                549
+              ],
+              [
+                371,
+                564
+              ],
+              [
+                329,
+                578
+              ],
+              [
+                291,
+                562
+              ]
+            ]
+          ],
+          "gripAlpha": 252,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            230,
+            247
+          ],
+          "exitRowAudit": {
+            "y": 763,
+            "sourceLastCoreRow": 764,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 78,
+              "max": 240,
+              "count": 163
+            },
+            "alpha8": {
+              "min": 77,
+              "max": 241,
+              "count": 165
+            },
+            "alpha1": {
+              "min": 65,
+              "max": 461,
+              "count": 207
+            }
+          },
+          "note": "Wide C-shaped cylinder wrap. A large empty contact channel is visible between thumb and curled fingers.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                330,
+                435
+              ],
+              "alpha": 252,
+              "opaquePixels": 4862
+            },
+            {
+              "point": [
+                380,
+                543
+              ],
+              "alpha": 252,
+              "opaquePixels": 4806
+            }
+          ]
+        },
+        {
+          "side": "right",
+          "row": 1,
+          "col": 1,
+          "role": "large-cylinder-c-wrap",
+          "requestedRole": "canister-grip",
+          "sourceGesture": "large-cylinder-c-wrap",
+          "pose": "grip",
+          "crop": [
+            512,
+            384,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 10,
+            "minX": 609,
+            "minY": 393,
+            "maxX": 952,
+            "maxY": 766,
+            "pixels": 59258
+          },
+          "grip": [
+            689,
+            481
+          ],
+          "wrist": [
+            780,
+            566
+          ],
+          "exit": [
+            [
+              786,
+              763
+            ],
+            [
+              947,
+              763
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                760,
+                421
+              ],
+              [
+                723,
+                400
+              ],
+              [
+                684,
+                406
+              ],
+              [
+                662,
+                425
+              ],
+              [
+                655,
+                448
+              ],
+              [
+                678,
+                458
+              ],
+              [
+                705,
+                445
+              ],
+              [
+                726,
+                456
+              ],
+              [
+                739,
+                484
+              ],
+              [
+                758,
+                481
+              ]
+            ],
+            [
+              [
+                750,
+                516
+              ],
+              [
+                711,
+                512
+              ],
+              [
+                673,
+                509
+              ],
+              [
+                639,
+                511
+              ],
+              [
+                618,
+                528
+              ],
+              [
+                626,
+                549
+              ],
+              [
+                658,
+                564
+              ],
+              [
+                700,
+                578
+              ],
+              [
+                738,
+                562
+              ]
+            ]
+          ],
+          "gripAlpha": 241,
+          "wristAlpha": 252,
+          "exitAlpha": [
+            243,
+            249
+          ],
+          "exitRowAudit": {
+            "y": 763,
+            "sourceLastCoreRow": 764,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 786,
+              "max": 947,
+              "count": 162
+            },
+            "alpha8": {
+              "min": 785,
+              "max": 948,
+              "count": 164
+            },
+            "alpha1": {
+              "min": 715,
+              "max": 953,
+              "count": 174
+            }
+          },
+          "note": "Wide C-shaped cylinder wrap. A large empty contact channel is visible between thumb and curled fingers.",
+          "foregroundOpaqueWitnesses": [
+            {
+              "point": [
+                713,
+                435
+              ],
+              "alpha": 253,
+              "opaquePixels": 4985
+            },
+            {
+              "point": [
+                716,
+                545
+              ],
+              "alpha": 252,
+              "opaquePixels": 4721
+            }
+          ]
+        },
+        {
+          "side": "left",
+          "row": 2,
+          "col": 0,
+          "role": "wrist-control",
+          "requestedRole": "wrist-control",
+          "sourceGesture": "wrist-control",
+          "pose": "open",
+          "crop": [
+            0,
+            768,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 30,
+            "minX": 74,
+            "minY": 780,
+            "maxX": 426,
+            "maxY": 1149,
+            "pixels": 55001
+          },
+          "grip": [
+            307,
+            886
+          ],
+          "wrist": [
+            247,
+            961
+          ],
+          "exit": [
+            [
+              78,
+              1147
+            ],
+            [
+              240,
+              1147
+            ]
+          ],
+          "foreground": [],
+          "gripAlpha": 252,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            236,
+            240
+          ],
+          "exitRowAudit": {
+            "y": 1147,
+            "sourceLastCoreRow": 1148,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 78,
+              "max": 240,
+              "count": 163
+            },
+            "alpha8": {
+              "min": 77,
+              "max": 241,
+              "count": 165
+            },
+            "alpha1": {
+              "min": 75,
+              "max": 455,
+              "count": 174
+            }
+          },
+          "note": "Left dorsal receiver hand and right flexed pointing hand are intentionally asymmetric. Right grip is in the palm, with interactionTip recorded separately to avoid scaling the forearm from the fingertip.",
+          "foregroundOpaqueWitnesses": []
+        },
+        {
+          "side": "right",
+          "row": 2,
+          "col": 1,
+          "role": "wrist-control",
+          "requestedRole": "wrist-control",
+          "sourceGesture": "wrist-control",
+          "pose": "open",
+          "crop": [
+            512,
+            768,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 31,
+            "minX": 609,
+            "minY": 815,
+            "maxX": 1000,
+            "maxY": 1149,
+            "pixels": 74788
+          },
+          "grip": [
+            712,
+            948
+          ],
+          "wrist": [
+            818,
+            873
+          ],
+          "exit": [
+            [
+              853,
+              1147
+            ],
+            [
+              998,
+              1147
+            ]
+          ],
+          "foreground": [],
+          "interactionTip": [
+            622,
+            1094
+          ],
+          "gripAlpha": 252,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            243,
+            232
+          ],
+          "exitRowAudit": {
+            "y": 1147,
+            "sourceLastCoreRow": 1148,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 853,
+              "max": 998,
+              "count": 146
+            },
+            "alpha8": {
+              "min": 852,
+              "max": 999,
+              "count": 148
+            },
+            "alpha1": {
+              "min": 585,
+              "max": 1002,
+              "count": 163
+            }
+          },
+          "note": "Left dorsal receiver hand and right flexed pointing hand are intentionally asymmetric. Right grip is in the palm, with interactionTip recorded separately to avoid scaling the forearm from the fingertip.",
+          "foregroundOpaqueWitnesses": [],
+          "interactionTipAlpha": 250
+        },
+        {
+          "side": "left",
+          "row": 3,
+          "col": 0,
+          "role": "mounted-relaxed",
+          "requestedRole": "mounted-relaxed",
+          "sourceGesture": "mounted-relaxed",
+          "pose": "open",
+          "crop": [
+            0,
+            1152,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 44,
+            "minX": 75,
+            "minY": 1167,
+            "maxX": 439,
+            "maxY": 1535,
+            "pixels": 58747
+          },
+          "grip": [
+            338,
+            1245
+          ],
+          "wrist": [
+            245,
+            1328
+          ],
+          "exit": [
+            [
+              79,
+              1529
+            ],
+            [
+              241,
+              1529
+            ]
+          ],
+          "foreground": [],
+          "gripAlpha": 253,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            225,
+            233
+          ],
+          "exitRowAudit": {
+            "y": 1529,
+            "sourceLastCoreRow": 1530,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 79,
+              "max": 241,
+              "count": 163
+            },
+            "alpha8": {
+              "min": 78,
+              "max": 242,
+              "count": 165
+            },
+            "alpha1": {
+              "min": 75,
+              "max": 244,
+              "count": 169
+            }
+          },
+          "note": "Relaxed curved fingers with no held object. No arbitrary foreground palm mask is added.",
+          "foregroundOpaqueWitnesses": []
+        },
+        {
+          "side": "right",
+          "row": 3,
+          "col": 1,
+          "role": "mounted-relaxed",
+          "requestedRole": "mounted-relaxed",
+          "sourceGesture": "mounted-relaxed",
+          "pose": "open",
+          "crop": [
+            512,
+            1152,
+            512,
+            384
+          ],
+          "bodyComponent": {
+            "id": 45,
+            "minX": 584,
+            "minY": 1169,
+            "maxX": 952,
+            "maxY": 1534,
+            "pixels": 60256
+          },
+          "grip": [
+            683,
+            1245
+          ],
+          "wrist": [
+            781,
+            1328
+          ],
+          "exit": [
+            [
+              785,
+              1529
+            ],
+            [
+              947,
+              1529
+            ]
+          ],
+          "foreground": [],
+          "gripAlpha": 252,
+          "wristAlpha": 253,
+          "exitAlpha": [
+            229,
+            227
+          ],
+          "exitRowAudit": {
+            "y": 1529,
+            "sourceLastCoreRow": 1530,
+            "policy": "One row before the final core row so a tapered antialias cap does not truncate the complete forearm cross-section; keep renderer padding.",
+            "alpha200": {
+              "min": 785,
+              "max": 947,
+              "count": 163
+            },
+            "alpha8": {
+              "min": 784,
+              "max": 948,
+              "count": 165
+            },
+            "alpha1": {
+              "min": 782,
+              "max": 951,
+              "count": 169
+            }
+          },
+          "note": "Relaxed curved fingers with no held object. No arbitrary foreground palm mask is added.",
+          "foregroundOpaqueWitnesses": []
+        }
+      ]
+    }
+  ],
+  "problems": [],
+  "sourceCount": 4,
+  "cellCount": 32,
+  "recordedAt": "2026-12-10T23:01:33.821Z"
+}

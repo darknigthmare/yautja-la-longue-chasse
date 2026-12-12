@@ -315,14 +315,33 @@ function canSee(state: FreeHuntStateV1, map: IslesMapV1, rules: FreeHuntRulesV1,
 
 /** Line of sight on the tile columns; bushes hide what is below their cover. */
 export function lineOfSightFreeV1(map: IslesMapV1, from: {x: number; y: number; z: number}, to: {x: number; y: number; z: number}, bushCover: number): boolean {
-  const steps = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.z - from.z) / 0.5));
-  for (let i = 1; i < steps; i++) {
-    const k = i / steps, x = from.x + (to.x - from.x) * k, y = from.y + (to.y - from.y) * k, z = from.z + (to.z - from.z) * k;
-    const [tx, tz] = tileAtV1(map, x, z);
-    const top = kindAtV1(map, tx, tz) === "bush" ? heightAtV1(map, tx, tz) + bushCover : heightAtV1(map, tx, tz);
-    if (y < top) return false;
+  const tile = map.tileMeters, dx = to.x - from.x, dy = to.y - from.y, dz = to.z - from.z;
+  if (![from.x, from.y, from.z, to.x, to.y, to.z, dx, dy, dz, tile].every(Number.isFinite) || tile <= 0) return false;
+  const topAt = (x: number, z: number) => heightAtV1(map, x, z) + (kindAtV1(map, x, z) === "bush" ? bushCover : 0);
+  let [tx, tz] = tileAtV1(map, from.x, from.z), start = 0;
+  const stepX = Math.sign(dx), stepZ = Math.sign(dz);
+  const deltaX = dx === 0 ? Infinity : tile / Math.abs(dx), deltaZ = dz === 0 ? Infinity : tile / Math.abs(dz);
+  let nextX = dx === 0 ? Infinity : ((tx + (stepX > 0 ? 1 : 0)) * tile - from.x) / dx;
+  let nextZ = dz === 0 ? Infinity : ((tz + (stepZ > 0 ? 1 : 0)) * tile - from.z) / dz;
+  const crossings = Math.ceil(Math.abs(dx) / tile) + Math.ceil(Math.abs(dz) / tile) + 3;
+  // Every crossed column owns a continuous interval of this same 3D segment.
+  // Checking its lowest ray height also catches vertical shots and brief corner
+  // crossings; an X/Z-only sampling interval misses both short FPS rays and bullets.
+  for (let i = 0; i < crossings && start < 1; i++) {
+    const end = Math.min(1, nextX, nextZ);
+    if (end > start) {
+      const low = Math.min(from.y + dy * start, end === 1 ? to.y : from.y + dy * end);
+      if (low + 1e-8 < topAt(tx, tz)) return false;
+    }
+    if (end === 1) break;
+    if (nextX <= end) { tx += stepX; nextX += deltaX; }
+    if (nextZ <= end) { tz += stepZ; nextZ += deltaZ; }
+    start = end;
   }
-  return true;
+  // The destination may be exactly on a boundary and belong to the next solid
+  // column. Keep surface contact legal, but never accept an endpoint below it.
+  const [endX, endZ] = tileAtV1(map, to.x, to.z);
+  return to.y + 1e-8 >= topAt(endX, endZ);
 }
 
 function raiseAlert(state: FreeHuntStateV1, rules: FreeHuntRulesV1, world: FreeHuntWorldV1, x: number, z: number, reason: string, force = false) {

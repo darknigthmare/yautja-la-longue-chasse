@@ -1,0 +1,17 @@
+scripts/qa-fps-followup-20261210.mjs
+scripts/qa-fps-followup-harness-20261210.mjs
+scripts/qa-fps-followup-materialize-20261210.mjs
+tests/hunt-fps-followup-control.test.mjs
+tests/isles-boss-hit-feedback-v1.test.mjs
+tests/isles-equipment-bleeding-v1.test.mjs
+app/game/HuntCanvas.tsx
+app/game/IslesModeV1.tsx
+app/game/fps/fpsBiomaskHudV1.ts
+app/game/fps/huntFirstPersonV1.ts
+app/game/isles/islesBossV1.ts
+app/game/isles/islesEquipmentV268.ts
+app/game/isles/islesFpsControlsV1.ts
+tests/fps-biomask-hud-v1.test.mjs
+tests/hunt-first-person-v1.test.mjs
+tests/isles-fps-controls-v1.test.mjs
+[BABEL] Note: The code generator has deoptimised the styling of /workspace/yautja-fps-latest/app/game/HuntCanvas.tsx as it exceeds the max of 500KB.

@@ -1,0 +1,446 @@
+{
+  "schema": 1,
+  "family": "classic",
+  "status": "generated-unvalidated",
+  "depiction": "original-study-not-certified-1to1",
+  "measurementScope": "single manually viewed source; exact Broken Tusk model left vertical foregrip only; not composed/artistically validated",
+  "sources": [
+    {
+      "src": "/game/assets/fps/grips-v2/classic-broken-tusk-support.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "2c0f44d049591287e2f0779f10af102d473cf279657b3ac5bda5535ad855b77f",
+      "cells": [
+        {
+          "side": "left",
+          "row": 0,
+          "role": "vertical-foregrip",
+          "roles": [
+            "vertical-foregrip"
+          ],
+          "pose": "grip",
+          "modelId": "broken-tusk-rifle-neca",
+          "profileId": "weapon:rifle:broken-tusk-rifle-neca:two-vertical-grips",
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "grip": [
+            554,
+            304
+          ],
+          "wrist": [
+            452,
+            440
+          ],
+          "exit": [
+            [
+              387,
+              1535
+            ],
+            [
+              659,
+              1535
+            ]
+          ],
+          "gripChannel": {
+            "axis": [
+              [
+                550,
+                178
+              ],
+              [
+                557,
+                402
+              ]
+            ],
+            "widthPx": 34,
+            "uncertaintyPx": 6
+          },
+          "foreground": [
+            [
+              [
+                489,
+                151
+              ],
+              [
+                504,
+                113
+              ],
+              [
+                526,
+                86
+              ],
+              [
+                552,
+                77
+              ],
+              [
+                600,
+                80
+              ],
+              [
+                647,
+                93
+              ],
+              [
+                646,
+                103
+              ],
+              [
+                632,
+                115
+              ],
+              [
+                594,
+                120
+              ],
+              [
+                571,
+                135
+              ],
+              [
+                554,
+                160
+              ],
+              [
+                537,
+                191
+              ],
+              [
+                514,
+                202
+              ],
+              [
+                493,
+                187
+              ]
+            ],
+            [
+              [
+                575,
+                163
+              ],
+              [
+                596,
+                137
+              ],
+              [
+                626,
+                129
+              ],
+              [
+                653,
+                136
+              ],
+              [
+                676,
+                148
+              ],
+              [
+                686,
+                169
+              ],
+              [
+                682,
+                190
+              ],
+              [
+                670,
+                207
+              ],
+              [
+                643,
+                219
+              ],
+              [
+                607,
+                230
+              ],
+              [
+                555,
+                232
+              ],
+              [
+                550,
+                219
+              ],
+              [
+                566,
+                198
+              ],
+              [
+                576,
+                181
+              ]
+            ],
+            [
+              [
+                596,
+                232
+              ],
+              [
+                634,
+                218
+              ],
+              [
+                668,
+                221
+              ],
+              [
+                692,
+                235
+              ],
+              [
+                702,
+                256
+              ],
+              [
+                695,
+                276
+              ],
+              [
+                678,
+                291
+              ],
+              [
+                647,
+                302
+              ],
+              [
+                608,
+                309
+              ],
+              [
+                551,
+                302
+              ],
+              [
+                546,
+                287
+              ],
+              [
+                561,
+                270
+              ],
+              [
+                582,
+                259
+              ]
+            ],
+            [
+              [
+                605,
+                307
+              ],
+              [
+                649,
+                293
+              ],
+              [
+                678,
+                293
+              ],
+              [
+                697,
+                308
+              ],
+              [
+                704,
+                331
+              ],
+              [
+                694,
+                351
+              ],
+              [
+                671,
+                364
+              ],
+              [
+                644,
+                370
+              ],
+              [
+                605,
+                365
+              ],
+              [
+                553,
+                350
+              ],
+              [
+                547,
+                339
+              ],
+              [
+                565,
+                323
+              ],
+              [
+                584,
+                318
+              ]
+            ],
+            [
+              [
+                605,
+                367
+              ],
+              [
+                643,
+                353
+              ],
+              [
+                670,
+                355
+              ],
+              [
+                691,
+                368
+              ],
+              [
+                695,
+                389
+              ],
+              [
+                682,
+                406
+              ],
+              [
+                662,
+                416
+              ],
+              [
+                634,
+                418
+              ],
+              [
+                601,
+                408
+              ],
+              [
+                568,
+                398
+              ],
+              [
+                562,
+                383
+              ],
+              [
+                576,
+                371
+              ]
+            ]
+          ],
+          "note": "Long vertical left forearm. Thumb arches above a near-vertical handle corridor; four opposite curled fingers/claws wrap its right side. Grip is an overlay contact on opaque palm, not an invented transparent hole. Foreground contains only thumb and four finger surfaces. Bottom exit spans the entire perceptible alpha16 cut at source boundary; uniform scale/real composed fit still require review.",
+          "observedRole": "near-vertical open-cylinder wrap with long forearm",
+          "requestedRole": "left vertical-foregrip on Broken Tusk rifle only",
+          "witness": {
+            "grip": {
+              "point": [
+                554,
+                304
+              ],
+              "alpha": 252
+            },
+            "wrist": {
+              "point": [
+                452,
+                440
+              ],
+              "alpha": 252
+            },
+            "channelOpening": {
+              "point": [
+                550,
+                180
+              ],
+              "alpha": 0
+            },
+            "exit": {
+              "alphaThreshold": 16,
+              "y": 1535,
+              "minX": 387,
+              "maxX": 659,
+              "allThresholdPixelsCovered": true,
+              "endpointAlpha": [
+                28,
+                126
+              ],
+              "opaqueInteriorWitness": [
+                520,
+                1535
+              ],
+              "opaqueInteriorAlpha": 252
+            },
+            "foreground": [
+              {
+                "polygon": 0,
+                "opaquePixels": 8839,
+                "witness": {
+                  "point": [
+                    585,
+                    80
+                  ],
+                  "alpha": 254
+                }
+              },
+              {
+                "polygon": 1,
+                "opaquePixels": 9075,
+                "witness": {
+                  "point": [
+                    684,
+                    169
+                  ],
+                  "alpha": 254
+                }
+              },
+              {
+                "polygon": 2,
+                "opaquePixels": 9404,
+                "witness": {
+                  "point": [
+                    632,
+                    219
+                  ],
+                  "alpha": 253
+                }
+              },
+              {
+                "polygon": 3,
+                "opaquePixels": 8120,
+                "witness": {
+                  "point": [
+                    649,
+                    293
+                  ],
+                  "alpha": 253
+                }
+              },
+              {
+                "polygon": 4,
+                "opaquePixels": 5939,
+                "witness": {
+                  "point": [
+                    692,
+                    381
+                  ],
+                  "alpha": 254
+                }
+              }
+            ]
+          },
+          "family": "classic",
+          "sourceCellId": "classic-broken-tusk-support-left",
+          "profileIds": [
+            "weapon:rifle:broken-tusk-rifle-neca:two-vertical-grips"
+          ]
+        }
+      ]
+    }
+  ]
+}

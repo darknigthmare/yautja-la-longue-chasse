@@ -148,6 +148,10 @@
 .pauseOverlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;background:#07110ee8;color:#eff4e8;z-index:45;padding:1.5rem;text-align:center}
 .pauseOverlay h2{font-size:clamp(1.3rem,3vw,2rem);margin:0}
 .pauseOverlay button{padding:.75rem 1.2rem;background:#d1e9ab;color:#162219;border:1px solid #e3f1cd;border-radius:4px;font:inherit}
+.fpsOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.presentationControls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.presentationControls button[aria-pressed=true]{outline:2px solid #ff7259;outline-offset:3px}
+.nativeDetails>summary{display:none}
 @media (pointer:coarse),(max-width:760px){.touchMove{display:flex}.fieldControls{max-width:100%;max-height:124px;overflow:auto;gap:.25rem}.fieldControls button{min-height:40px}.touchMove button{min-width:42px;min-height:42px}.keys{display:none}}
 
 @media(max-width:720px){.status{max-height:24svh;width:min(200px,55vw)}.team{max-height:16svh}.footer{max-height:35svh;overflow:auto}.prompts{max-height:12svh;overflow:auto}.fieldControls{max-height:98px;margin:.2rem 0}.touchMove{position:sticky;bottom:0;background:#0b100de8;padding:.15rem 0}}
@@ -155,3 +159,272 @@
 .fieldPanel{position:absolute;z-index:20;right:12px;top:64px;bottom:140px;width:min(470px,calc(100% - 24px));box-sizing:border-box;overflow:auto;padding:16px;border:1px solid #6b826b;border-radius:8px;background:#0c1816f5;color:#e5efdd;box-shadow:0 12px 40px #0008;overscroll-behavior:contain}
 .fieldPanel header{display:flex;align-items:center;justify-content:space-between;gap:12px}.fieldPanel h2{font-size:1.15rem;margin:0}.fieldPanel h3{margin:1rem 0 .4rem;color:#c5dfa9}.fieldPanel p{line-height:1.45}.fieldPanel ul{padding-left:1rem}.fieldPanel li{margin:.4rem 0}.fieldPanel button{padding:.45rem .6rem;font-size:.8rem}.fieldPanel button:disabled{opacity:.42;cursor:not-allowed}.panelButtons{display:flex;flex-wrap:wrap;gap:.35rem}.riteButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.riteButtons div{display:grid;gap:.25rem}.riteButtons small{font-size:.72rem;color:#b9c9b5}.fieldPanel meter{display:block;width:100%;margin:.4rem 0}.fieldPanel details{margin-top:.7rem}.play[data-isles-photo=true] .fieldPanel{display:none}
 @media(max-width:720px){.fieldPanel{top:12px;bottom:12px;right:12px;width:calc(100% - 24px);z-index:30}.fieldPanel button{min-height:40px}.riteButtons{grid-template-columns:1fr 1fr}}
+
+/* The two scene layers share a track. The control bars never cover their pixels. */
+.play[data-isles-presentation^=fps][data-isles-photo=false] {
+  --fps-row: 2;
+  --fps-target: 42px;
+  --fps-gap: 5px;
+  --fps-edge: #415049;
+  --fps-accent: #ffd29f;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #0c1515;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.play[data-isles-presentation^=fps][data-isles-photo=false] :is(.canvas, .fpsOverlay) {
+  grid-column: 1 / -1;
+  grid-row: var(--fps-row);
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.play[data-isles-presentation^=fps] .canvas { cursor: crosshair }
+.play[data-isles-presentation^=fps] .labels { display: none }
+.play[data-isles-presentation^=fps] .mapOverlay { z-index: 31 }
+.play[data-isles-presentation^=fps] .outcome { z-index: 35; overflow: auto; place-content: safe center }
+.play[data-isles-presentation^=fps] .pauseOverlay { overflow: auto; justify-content: safe center }
+.play[data-isles-presentation^=fps] .topbar,
+.fpsLookControls, .fpsNativeDetails, .fpsObjectiveDetails {
+  box-sizing: border-box;
+  position: relative;
+  inset: auto;
+  margin: 0;
+  grid-row: 1;
+  align-self: center;
+  padding: 5px;
+  display: flex;
+  gap: var(--fps-gap);
+  align-items: center;
+  font-size: 12px;
+}
+.play[data-isles-presentation^=fps] .topbar {
+  grid-column: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  pointer-events: auto;
+}
+.play[data-isles-presentation^=fps] .topbar > * { flex: none }
+.play[data-isles-presentation^=fps] .topbar .chip {
+  border: none;
+  background: transparent;
+  color: #b4cabb;
+  padding: 0 5px;
+}
+.play[data-isles-presentation^=fps] .topbar .quit {
+  min-width: var(--fps-target);
+  padding-inline: 7px !important;
+}
+.play[data-isles-presentation^=fps] .topbar [data-isles-camera] {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--fps-accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fpsLookControls { grid-column: 2; justify-content: center }
+.fpsNativeDetails, .fpsObjectiveDetails { z-index: 9; padding-left: 0 }
+.fpsNativeDetails > summary span, .fpsObjectiveDetails > summary span { margin-left: .3em }
+.fpsNativeDetails { grid-column: 3 }
+.fpsObjectiveDetails { grid-column: 4 }
+.play[data-isles-presentation^=fps] :is(.fpsNativeDetails, .fpsObjectiveDetails) > aside {
+  position: absolute;
+  inset: 100% 5px auto auto;
+  margin: 0;
+  max-height: 48svh;
+  width: min(320px, 72vw);
+  overflow: auto;
+  box-sizing: border-box;
+  font-size: 12px;
+  background: #0c1816f7;
+  border-color: var(--fps-edge);
+}
+.play[data-isles-presentation^=fps] .footer {
+  grid-column: 1 / -1;
+  grid-row: -2 / -1;
+  position: relative;
+  inset: auto;
+  z-index: 7;
+  margin: 0;
+  box-sizing: border-box;
+  min-width: 0;
+  max-height: none;
+  overflow: visible;
+  gap: 0;
+  padding: 5px 6px;
+  border-top: 1px solid var(--fps-edge);
+  background: #0c1515;
+}
+.play[data-isles-presentation^=fps] .prompts,
+.fpsNotice {
+  margin: 0;
+  max-height: min(10svh, 52px);
+  overflow: auto;
+  pointer-events: auto;
+  scrollbar-width: thin;
+  max-width: none;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.fpsNotice { color: var(--fps-accent); padding: 1px 5px 5px }
+.fpsDock {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(95px, 320px) repeat(3, minmax(56px, 86px)) var(--fps-target) minmax(52px, 76px);
+  justify-content: center;
+  gap: var(--fps-gap);
+  align-items: stretch;
+  min-width: 0;
+  pointer-events: auto;
+  font-size: 12px;
+}
+.fpsDock .touchMove { grid-column: 1; position: static; gap: var(--fps-gap); padding: 0; background: none }
+.play[data-isles-presentation=fps-fixed] .fpsDock .touchMove { display: none }
+.fpsSelector { grid-column: 2; min-width: 0; display: grid }
+.fpsDock > [data-isles-action=KeyE] { grid-column: 3 }
+.fpsDock > [data-isles-action=KeyK] { grid-column: 4 }
+.fpsDock > [data-isles-action=KeyF] { grid-column: 5 }
+.fpsDock > [data-isles-action=KeyU] { grid-column: 6 }
+.fpsMore { grid-column: 7 }
+.fpsDock > * { grid-row: 1 }
+.play[data-isles-presentation^=fps] :is(.topbar, .fpsDock, .fpsLookControls) button,
+.play[data-isles-presentation^=fps] :is(.fpsNativeDetails, .fpsObjectiveDetails, .fpsDock) summary,
+.fpsSelector select {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--fps-target);
+  min-width: 0;
+  margin: 0;
+  padding: 3px 9px;
+  border: 1px solid var(--fps-edge);
+  border-radius: 5px;
+  background: linear-gradient(#1b2b29, #14221f);
+  color: #eef4ed;
+  cursor: pointer;
+  font: 600 12px/1.1 system-ui, sans-serif;
+  touch-action: manipulation;
+  user-select: none;
+}
+.play[data-isles-presentation^=fps] :is(.fpsDock, .fpsLookControls) button { touch-action: none }
+.play[data-isles-presentation^=fps] :is(.fpsLookControls [data-isles-look], .touchMove button, .fpsDock > [data-isles-action=KeyU]) {
+  width: var(--fps-target);
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 500;
+  padding: 0;
+}
+.play[data-isles-presentation^=fps] .fpsDock > [data-isles-action=KeyF] {
+  color: #fff3e1;
+  border-color: #db9761;
+  background: linear-gradient(#754730, #533122);
+}
+.play[data-isles-presentation^=fps] :is(.fpsNativeDetails, .fpsObjectiveDetails, .fpsDock) summary { list-style: none }
+.play[data-isles-presentation^=fps] details:not([open]) > :not(summary) { display: none }
+.play[data-isles-presentation^=fps] summary::-webkit-details-marker { display: none }
+.play[data-isles-presentation^=fps] summary::after {
+  content: "";
+  margin-left: 6px;
+  width: 5px;
+  height: 5px;
+  border: solid var(--fps-accent);
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.play[data-isles-presentation^=fps] details[open] > summary::after { transform: translateY(2px) rotate(225deg) }
+.play[data-isles-presentation^=fps] :is(.topbar, .fpsDock, .fpsLookControls) button:active:not(:disabled),
+.play[data-isles-presentation^=fps] details[open] > summary {
+  border-color: var(--fps-accent);
+  color: var(--fps-accent);
+  background: #35281e;
+}
+.play[data-isles-presentation^=fps] :is(summary, select):focus-visible {
+  outline: 2px solid #ffb547;
+  outline-offset: -2px;
+}
+.fpsSelector select {
+  display: block;
+  width: 100%;
+  border-color: #76624f;
+  color: var(--fps-accent);
+  text-overflow: ellipsis;
+  background: #16231f;
+  color-scheme: dark;
+}
+.fpsPalette {
+  position: absolute;
+  inset: auto 0 calc(100% + 6px) auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 6px;
+  padding: 10px;
+  width: min(100%, 460px);
+  max-height: 60svh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  border: 1px solid #6c8065;
+  border-radius: 6px;
+  background: #0c1816fa;
+  box-shadow: 0 -8px 26px #0006;
+}
+.play[data-isles-presentation^=fps] .fpsPalette > button { padding: 4px; overflow-wrap: anywhere }
+.fpsPalette > :is(details, .keys) { grid-column: 1 / -1 }
+.fpsPalette details[open] { display: grid; grid-template-columns: 1fr 1fr; gap: 5px }
+.fpsPalette details summary { grid-column: 1 / -1 }
+.play[data-isles-photo=true] :is(.fpsOverlay, .fpsLookControls, .fpsNativeDetails, .fpsObjectiveDetails, .fpsNotice) { display:none }
+@media (max-width: 1150px) {
+  .fpsNativeDetails > summary span, .fpsObjectiveDetails > summary span { display: none }
+}
+@media (max-width: 790px) {
+  .play[data-isles-presentation^=fps][data-isles-photo=false] { --fps-gap: 4px }
+  .play[data-isles-presentation^=fps] .fpsLookControls button { padding-inline: 5px }
+  .play[data-isles-presentation^=fps] .topbar [data-isles-camera] > span { display: none }
+}
+@media (min-width: 565px) and (max-width: 650px) and (orientation: landscape) {
+  .play[data-isles-presentation^=fps][data-isles-photo=false] {
+    --fps-target: 40px;
+    --fps-gap: 3px;
+  }
+  .fpsDock { grid-template-columns: auto minmax(78px, 1fr) repeat(3, 50px) var(--fps-target) 50px }
+  .play[data-isles-presentation^=fps] .fpsDock :is(button, summary) { padding-inline: 1px }
+}
+@media (max-width: 564px), (max-width: 760px) and (orientation: portrait) {
+  .play[data-isles-presentation^=fps][data-isles-photo=false] {
+    --fps-row: 3;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    --fps-target: 44px;
+  }
+  .play[data-isles-presentation^=fps] .topbar { grid-column: 1 / 3 }
+  .fpsLookControls { grid-row: 2; grid-column: 1 / -1; padding-top: 0 }
+  .fpsDock { grid-template-columns: repeat(3, var(--fps-target)) repeat(3, minmax(0, 1fr)) }
+  .play[data-isles-presentation=fps-mobile] .fpsDock .touchMove { display: contents }
+  .fpsDock .touchMove [data-isles-move=ShiftLeft] { grid-area: 1 / 1 }
+  .fpsDock .touchMove [data-isles-move=KeyW] { grid-area: 1 / 2 }
+  .fpsDock .touchMove [data-isles-move=KeyA] { grid-area: 2 / 1 }
+  .fpsDock .touchMove [data-isles-move=KeyS] { grid-area: 2 / 2 }
+  .fpsDock .touchMove [data-isles-move=KeyD] { grid-area: 2 / 3 }
+  .fpsDock > [data-isles-action=KeyU] { grid-area: 1 / 3 }
+  .fpsSelector { grid-area: 1 / 4 / 2 / 6 }
+  .fpsMore { grid-area: 1 / 6 }
+  .fpsDock > [data-isles-action=KeyE] { grid-area: 2 / 4 }
+  .fpsDock > [data-isles-action=KeyK] { grid-area: 2 / 5 }
+  .fpsDock > [data-isles-action=KeyF] { grid-area: 2 / 6 }
+  .play[data-isles-presentation=fps-fixed] .fpsDock { grid-template-columns: var(--fps-target) repeat(3, minmax(0, 1fr)) }
+  .play[data-isles-presentation=fps-fixed] .fpsSelector { grid-area: 1 / 2 / 2 / 4 }
+  .play[data-isles-presentation=fps-fixed] .fpsMore { grid-area: 1 / 4 }
+  .play[data-isles-presentation=fps-fixed] .fpsDock > [data-isles-action=KeyU] { grid-area: 1 / 1 }
+  .play[data-isles-presentation=fps-fixed] .fpsDock > [data-isles-action=KeyE] { grid-area: 2 / 1 / 3 / 3 }
+  .play[data-isles-presentation=fps-fixed] .fpsDock > [data-isles-action=KeyK] { grid-area: 2 / 3 }
+  .play[data-isles-presentation=fps-fixed] .fpsDock > [data-isles-action=KeyF] { grid-area: 2 / 4 }
+  .play[data-isles-presentation^=fps] .fpsDock :is(button, summary) { padding-inline: 2px }
+  .fpsNativeDetails > .status { max-width: calc(100vw - 106px) }
+}
+@media (max-width: 355px) {
+  .play[data-isles-presentation^=fps][data-isles-photo=false] { --fps-target: 40px }
+}

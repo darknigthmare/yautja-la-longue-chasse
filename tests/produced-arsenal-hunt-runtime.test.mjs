@@ -61,7 +61,8 @@ const names = [
   "playerMelee", "playerMeleeTechnique", "updatePlayerMeleeCombat", "playerWeapon", "updateAimState",
   "restoreProjectileAmmo", "settleRecoverableProjectile", "applyProducedWeaponImpactControl", "updateProjectiles",
   "fireHuntNetV275", "applyHuntNetCaptureV275", "drawHuntNetMeshV275",
-  "nearestActiveEnemy", "trapPositionForEffect", "revealWithinEffect", "activateGearSlot", "updateHuntTraps",
+  "nearestActiveEnemy", "trapPositionForEffect", "revealWithinEffect", "nativeFpsGearReceiptsV1",
+  "activateGearSlotResolvedV1", "activateGearSlot", "updateHuntTraps",
   "nativeFieldGadgetContextV1", "updateFieldGadgetsV1", "huntScoutWorldV1", "selectedHuntScoutKindV1", "issueHuntScoutCommandV1",
   "clearHuntScoutTargetV4", "refreshHuntScoutTargetV4",
   "updateReconDrone", "updatePlayerWeaponMechanics", "interruptPlayerWeapons", "hurtPlayer", "trophyExtractionProtected",
@@ -83,7 +84,7 @@ const overlaps = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b
 function nativeRuntime(options = {}) {
   const messages = [], sounds = [], hits = [], draws = [], rigAimAngles = [];
   const context = {
-    ...m, clamp, overlaps, HUNTER_BIND_FRAME: bindFrame, VIEW_HEIGHT: 720, ACHERON_VACUUM_MISSION: "special-vacuum",
+    ...m, nativeFpsRangedGestureV1: new WeakMap(), clamp, overlaps, HUNTER_BIND_FRAME: bindFrame, VIEW_HEIGHT: 720, ACHERON_VACUUM_MISSION: "special-vacuum",
     distance: (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
     forceDecloak: state => { state.player.cloaked = false; },
     announce: (_state, message) => messages.push(message),
@@ -110,7 +111,7 @@ function nativeRuntime(options = {}) {
     applyAffine: (ctx, matrix) => ctx.transform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f),
   };
   const runtime = runInNewContext(`${nativeCode}\n({${names.join(",")}});`, context);
-  return { ...runtime, messages, sounds, hits, draws, rigAimAngles };
+  return { ...runtime, messages, sounds, hits, draws, rigAimAngles, releases: context.nativeFpsRangedGestureV1 };
 }
 
 function fixture(weaponId = "rifle") {
@@ -239,7 +240,10 @@ test("both produced net launchers use the real gear charges, cooldown and prey r
     const stats = m.effectiveGearStats("netgun", 0, "hunter");
     const weaponAmmo = [...state.player.weaponAmmo];
     const initialCharges = state.arsenal.slots[slot].charges;
+    assert.equal(runtime.nativeFpsGearReceiptsV1.has(state), false);
     runtime.activateGearSlot(state, slot);
+    const gesture = runtime.nativeFpsGearReceiptsV1.get(state);
+    assert.deepEqual(plain(gesture), { id: "netgun", slot, at: state.elapsed });
     assert.equal(state.arsenal.slots[slot].charges, initialCharges - 1, id);
     assert.equal(state.arsenal.slots[slot].cooldownRemainingSeconds, stats.cooldownSeconds, id);
     assert.equal(state.arsenal.activeEffects.length, 0, id);
@@ -249,6 +253,7 @@ test("both produced net launchers use the real gear charges, cooldown and prey r
     assert.equal(target.restrainedUntil, 0, "capture requires physical contact after launch");
     runtime.activateGearSlot(state, slot);
     assert.equal(state.arsenal.slots[slot].charges, initialCharges - 1, "cooldown prevents a second charge");
+    assert.equal(runtime.nativeFpsGearReceiptsV1.get(state), gesture, "a rejected gesture does not replay the FPS pose");
     assert.equal(state.projectiles.length, 1, "cooldown prevents a second net");
     runtime.updateProjectiles(state, f.mission, 0.4);
     assert.ok(target.restrainedUntil > state.elapsed, id);
@@ -434,7 +439,11 @@ test("LOT16 PHG bow keeps its charge and the handheld caster fires immediately t
       assert.equal(f.state.player.weaponAmmo[1], initialAmmo - attack.ammoCost);
       assert.equal(f.state.player.weaponCooldown, attack.cooldownSeconds);
       assert.equal(f.state.player.weaponChargeSeconds, 0);
+      const release = runtime.releases.get(f.state);
+      assert.equal(release?.modelId, weaponId === "yautja-bow" ? id : undefined);
+      if (weaponId === "yautja-bow") assert.equal(release.at, f.state.elapsed);
       runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+      assert.equal(runtime.releases.get(f.state), release, "a refused shot does not restart the hand animation");
       assert.equal(f.state.projectiles.length, 1, "cooldown prevents a second free shot");
       f.state.enemies = weaponId === "yautja-bow"
         ? [prey("lot16-near", shot.x + facing * 45 - 5, shot.y - 10),
@@ -910,8 +919,8 @@ test("the delivered Feral gauntlet marks only its two nearest visible in-cone ta
   assert.equal(f.state.player.weaponMechanics.models[modelId].heat, 0);
   assert.equal(f.state.player.weaponMechanics.shieldRemainingSeconds, 0);
   for (const enemy of f.state.enemies) {
-    const { scanned, ...after } = plain(enemy), { scanned: previousScan, ...previous } = before.get(enemy.id);
-    assert.deepEqual(after, previous, `${enemy.id}: targeting changes no damage, restraint, telegraph or velocity`);
+    const expected = { ...before.get(enemy.id), scanned: enemy === nearest || enemy === second };
+    assert.deepEqual(plain(enemy), expected, `${enemy.id}: targeting changes no damage, restraint, telegraph or velocity`);
   }
   runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
   assert.equal(f.state.player.energy, 88.1, "another request during cooldown cannot spend energy again");

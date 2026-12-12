@@ -1,0 +1,18 @@
+{
+  "archivedAt": "2026-12-11T00:10:43.821308+00:00",
+  "qualification": "NOT_FINAL",
+  "reason": "All source/type/lint checks and356regressions passed with no drift. Browser then rejected Wolf manual(.72,.39): source-plane mouth distance exceeds visible placement radius. A constant model-specific physical pose is being evaluated; new source must be requalified.",
+  "files": [
+    "source-build.log",
+    "source-build-result.json",
+    "typegen.log",
+    "typegen-result.json",
+    "typecheck.log",
+    "typecheck-result.json",
+    "lint.log",
+    "lint-result.json",
+    "regressions.log",
+    "regressions-result.json",
+    "regressions-command.txt"
+  ]
+}

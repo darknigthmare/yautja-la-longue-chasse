@@ -6,6 +6,23 @@
   padding: 10px 0;
 }
 
+.firstPersonCanvasV1 { height: min(72svh, 760px) !important; aspect-ratio: auto !important; object-fit: fill; }
+.firstPersonNativePanelsV1 { border: 1px solid #769e8e66; border-radius: 6px; background: #101f18; }
+.firstPersonNativePanelsV1 > summary { min-height: 44px; padding: 7px 12px; color: #d7e5d9; cursor: pointer; }
+.firstPersonNativePanelsV1 > summary > span { margin-right: 10px; font-size: 11px; color: #b7c9be; }
+.firstPersonNativePanelsV1 > summary > strong { font-size: 12px; overflow-wrap: anywhere; }
+.firstPersonNativePanelsV1 > summary:focus-visible { outline: 2px solid #f0dfb8; outline-offset: 2px; }
+.firstPersonChoiceV1 { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 14px; margin: 12px 0; border: 1px solid #769e8e66; border-radius: 8px; }
+.firstPersonChoiceV1 legend { padding: 0 7px; color: #e6dfc2; }
+.firstPersonChoiceV1 label { display: flex; align-items: center; gap: 7px; min-height: 36px; }
+.firstPersonChoiceV1 p { flex-basis: 100%; margin: 0; color: #b7c9be; font-size: 13px; line-height: 1.5; }
+.firstPersonEncounterV1 { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-block: 1px solid #769e8e44; padding: 10px 0; }
+.firstPersonEncounterV1 div { flex: 1 1 240px; color: #f0dfb8; }
+.firstPersonEncounterV1 button { min-height: 44px; padding: 7px 14px; color: #f0dfb8; background: #16271f; border: 1px solid #769e8e88; border-radius: 6px; }
+.firstPersonEncounterV1 button:disabled { opacity: .6; }
+.firstPersonPassageToolsV1 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; color: #b7c9be; font-size: 12px; }
+.firstPersonPassageToolsV1 button { min-height: 40px; padding: 7px 14px; color: #f0dfb8; background: #16271f; border: 1px solid #769e8e88; border-radius: 6px; }
+
 .actionControls { min-width: 0; }
 .quickControls, .secondaryControls { display: flex; flex-wrap: wrap; gap: 7px; }
 .quickControls { justify-content: flex-end; }
@@ -173,3 +190,13 @@
 .shotLocked { display:block; font-size:.72rem; font-weight:600; line-height:1.15; color:#ffcbad; }
 
 .actionButton[data-weapon-control] > kbd { justify-self:start; }
+
+.firstPersonPassageToolsV1 label { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.firstPersonPassageToolsV1 select { max-width: min(230px, 60vw); min-height: 40px; padding: 6px; color: #f0dfb8; background: #16271f; border: 1px solid #769e8e88; border-radius: 6px; }
+
+.fpsMaskEchoV1 { position: absolute; inset: 0; color: #ffe2c8; background: #10080a; isolation: isolate; text-shadow: 0 2px 6px black; }
+.fpsMaskEchoV1 canvas { position: absolute; width: 100%; height: 100%; inset: 0; z-index: -1; }
+.fpsMaskEchoV1 h2 { text-align: center; margin: 0; padding: 5svh 12px 0; font-size: clamp(14px, 2.4svh, 22px); letter-spacing: .05em; }
+.fpsMaskEchoV1 > div { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: center; padding: 24px max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, #090305de); }
+.fpsMaskEchoV1 p { margin: 0; text-align: center; font-size: 13px; line-height: 1.4; }
+.fpsMaskEchoV1 button { min-height: 44px; padding: 8px 18px; border: 1px solid #e8ab77; border-radius: 6px; color: inherit; background: #221512f0; }

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-12T08:30:06.177853+00:00",
+  "scope": "Read-only harness review; no source edits, browser run or build. Parent was notified directly before any repair.",
+  "sourceSha256": {
+    "scripts/qa-fps-reference-20261212.mjs": "fcd142c39328f0d667c74db1b92a2598b35ce939afb93823a42f9eb96350ae80",
+    "scripts/qa-fps-reference-harness-20261212.mjs": "c2f51fcf27af1df9173f152375796fe33f61ebf8268eec09d85bebe9868af500",
+    "tests/browser/fps-reference-20261212.fixture.tsx": "9c60b13b2606116c52ac49a61bb71a6d5e3d530c89ac1fa6ea1ed92f1b586b90",
+    "app/game/fps/fpsReferenceViewmodelsV1.ts": "a5ecdfbeb24bdea5f23ee3637482ff1b31f8d6259d22aeb62830bd94c92c6062",
+    "app/game/fps/fpsHandsV1.ts": "4812ace62c6a512dc8370790822eaf7d0e9acf86bdd8aad0f1eb6fc5a9cb4067",
+    "app/game/isles/islesEquipmentV268.ts": "da7067e46aa024dceea0144ac5685d79ba90f02f72f468bb6179a3506c879419",
+    "app/game/IslesModeV1.tsx": "30a39733b98812b72599f85305204022572ebda3ffe0f7fabb957a6ac132d216",
+    "app/game/HuntCanvas.tsx": "195aebb59759a18586b020a032ff1a64875342058a490e8ab8675d34233fb34f"
+  },
+  "findings": [
+    {
+      "id": "isles-charge-input",
+      "severity": "blocking-runtime",
+      "statusAtAudit": "reported-version-changed",
+      "path": "scripts/qa-fps-reference-20261212.mjs:129",
+      "observation": "The Isles charge witness holds KeyK only before requiring chargeSeconds>0. KeyK sets aiming; native islesEquipment starts and advances charge from firePressed/fireHeld KeyF.",
+      "evidence": [
+        "app/game/IslesModeV1.tsx:1032",
+        "app/game/IslesModeV1.tsx:1096",
+        "app/game/isles/islesEquipmentV268.ts:254"
+      ],
+      "repair": "Hold KeyF while aiming, sample owned charge/HUD, then release KeyF to trigger native shot. Verify accepted emission using native sequence/projectile/receipt plus debit, not rail reset alone."
+    },
+    {
+      "id": "native-pause-charge-wording",
+      "severity": "proof-claim",
+      "statusAtAudit": "present",
+      "path": "scripts/qa-fps-reference-20261212.mjs:95",
+      "observation": "Pause interrupts native weapons and clears charge. Comparing paused charge to itself can pass0/0 and does not establish a preserved active charge.",
+      "evidence": [
+        "app/game/HuntCanvas.tsx:17760",
+        "app/game/HuntCanvas.tsx:17955"
+      ],
+      "repair": "Assert pause time frozen plus owner/HUD cleared0, or restrict wording to observed unchanged paused value."
+    },
+    {
+      "id": "identity-equality-scope",
+      "severity": "scope-note",
+      "statusAtAudit": "present",
+      "path": "scripts/qa-fps-reference-20261212.mjs:30",
+      "observation": "Foreground sourceVisualIds are copied from selection.visualIds in layout. Equality with resolved visual IDs verifies API lineage only; it is not independent proof of exact physical artwork for every model.",
+      "repair": "Keep the existing bounded-study and no-catalogue/no1:1 qualifications; do not promote this assertion into artistic identity certification."
+    }
+  ],
+  "positiveObservations": [
+    "Complete baked sprite pixel metric is explicitly scoped to whole foreground including hands and equipment, not isolated weapon pixels.",
+    "Gallery requires actual production paint receipt, actual drawImage source+crop, visible pixel difference and identical-frame control zero.",
+    "Native observer is read-only and records draw-time elapsed; no charge, health or inventory writes were found.",
+    "Static charge/healing samples are clearly separated from accepted native actions.",
+    "Final eligibility rejects source/asset drift and unattested images; preflights remain separately labelled.",
+    "goalSatisfied remains false and generated art remains unvalidated."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-12-12T08:26:45.186537+00:00",
+  "owner": "reference_hosts",
+  "files": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/IslesModeV1.tsx",
+    "app/game/fps/fpsHandsDiagnosticsV1.ts"
+  ],
+  "sourceSha256AfterChecks": {
+    "app/game/HuntCanvas.tsx": "195aebb59759a18586b020a032ff1a64875342058a490e8ab8675d34233fb34f",
+    "app/game/IslesModeV1.tsx": "30a39733b98812b72599f85305204022572ebda3ffe0f7fabb957a6ac132d216",
+    "app/game/fps/fpsHandsDiagnosticsV1.ts": "de89a8751148e81ed2a0976f7ce1188b9022d3f08760ad6d5feb73ca49bc6743"
+  },
+  "scope": "Read-only FPS presentation plumbing and QA snapshots; no gameplay, healing costs, health mutation or action timers changed. Parent must execute global/UI qualification after all render/assets are frozen.",
+  "contracts": {
+    "huntMedicalAction": "Validated sampleMedicompV270 active treatment; prepare/application mapped to prepare/apply; progress from remainingSeconds/native phase duration. Interrupted or invalid treatment omitted.",
+    "islesMedicalAction": "Active finite healRemaining; apply progress1-healRemaining/2; native 2second owner retained.",
+    "plasmaCharge": "Explicit chargeWeapon plasma-caster only for selected plasma weapon with no held gear; charge is existing native ratio.",
+    "qaHud": "hudFrame exact cloned current HUD, separate hudChargeBar helper result; native resource/medical timers also exposed.",
+    "qaForeground": "Projected composite draw plan including source identity, quad, measured hand cuts, bore and transform. drawPlanOnly:true; actual drawImage witness required."
+  },
+  "checks": {
+    "lint": {
+      "exitCode": 0,
+      "command": "node_modules/.bin/eslint app/game/HuntCanvas.tsx app/game/IslesModeV1.tsx app/game/fps/fpsHandsDiagnosticsV1.ts",
+      "log": "hosts-lint.log",
+      "sha256": "1420533e51456aa46ff74a64a63271d0615b32b2d429d0ac772f4a97b3cb5548"
+    },
+    "tests": {
+      "exitCode": 0,
+      "command": "node --experimental-strip-types --test --test-reporter=tap --test-concurrency=1 tests/hunt-medicomp-runtime.test.mjs tests/medicomp-presentation-v270.test.mjs tests/isles-equipment-models-v1.test.mjs tests/fps-targeting-host-v1.test.mjs tests/hunt-fps-followup-control.test.mjs",
+      "counts": {
+        "tests": 39,
+        "suites": 0,
+        "pass": 39,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "hosts-tests.log",
+      "sha256": "bafc722cf5f5d050404ecaa1f2e47322158f485ad4cb9deb45354b9cd00774a5"
+    },
+    "diffCheck": {
+      "exitCode": 0,
+      "scope": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/IslesModeV1.tsx",
+        "app/game/fps/fpsHandsDiagnosticsV1.ts"
+      ]
+    }
+  },
+  "limitations": [
+    "These owner/host checks do not qualify final generated artwork, all viewports or native GUI interactions.",
+    "Other renderer/assets files remained in development during these targeted checks; no whole-source freeze or no-drift claim is made."
+  ]
+}

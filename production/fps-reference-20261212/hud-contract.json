@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-12T08:53:36.883924+00:00",
+  "sourceBaseCommit": "304340431fb143bdad4a5c0a8c1d98c317162744",
+  "status": "HUD_SOURCE_AND_TARGETED_TESTS_PASS_BOTTOM_INSET_HOST_PLUMBING_AND_BROWSER_PENDING",
+  "sourceSha256": {
+    "app/game/fps/fpsBiomaskHudV1.ts": "15d09d50d5a885065032829ab694cff838cc7156634f92e60331a0056df059b0",
+    "tests/fps-biomask-hud-v1.test.mjs": "0537ffd98b4e105a96e73be72e1548c8376cc0a5af306e62c44706f964ed394d",
+    "production/fps-reference-20261212/hud-tests.log": "d5d98e3d8dc46b8e2bbb84e2b74dd3f24056a4954b3672e4cc82394137226cdd",
+    "production/fps-reference-20261212/hud-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "frameContract": {
+    "selector": "chargeWeapon: plasma-caster (explicit host identity)",
+    "value": "charge: native normalized ratio already resolved by host; no additional timer",
+    "zero": "empty rail visible",
+    "nullOrNonFinite": "no rail",
+    "hidden": "no explicit cannon channel, unworn biomask, jammed biomask",
+    "full": "charge 100% only; no ready, lock, ammo, energy or sensor entitlement",
+    "insetBottom": "Optional physical backing-store bottom UI reservation. Default0 preserves rail geometry. Finite values clamp0..height; invalid/negative values act as0. Only rail moves upward; omit it if its glow would enter upper readouts."
+  },
+  "placement": "Open lower centre shifted above host insetBottom; purple accent #b3a0ff, thin rail and eight intervals. Reticle and all upper readouts retain positions and values.",
+  "exports": [
+    "fpsBiomaskHudChargeBarV1",
+    "drawFpsBiomaskHudV1"
+  ],
+  "hostPlumbingRequired": [
+    {
+      "file": "app/game/HuntCanvas.tsx",
+      "site": "native FPS hud near charge field",
+      "expression": "chargeWeapon: !gearId && weapon.id === plasma-caster ? plasma-caster : undefined",
+      "valueOwner": "p.weaponChargeSeconds through weaponModelChargeRatio; no gear channel"
+    },
+    {
+      "file": "app/game/IslesModeV1.tsx",
+      "site": "fpsHud near charge field",
+      "expression": "chargeWeapon: !heldGear && hudWeapon === plasma-caster ? plasma-caster : undefined",
+      "valueOwner": "equipment.chargeSeconds through weaponModelChargeRatio"
+    }
+  ],
+  "checks": {
+    "tests": {
+      "command": "node --experimental-strip-types --test --test-reporter=tap tests/fps-biomask-hud-v1.test.mjs",
+      "exitCode": 0,
+      "counts": {
+        "tests": 21,
+        "pass": 21,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "lint": {
+      "command": "node_modules/.bin/eslint app/game/fps/fpsBiomaskHudV1.ts tests/fps-biomask-hud-v1.test.mjs",
+      "exitCode": 0
+    }
+  },
+  "scope": "Read-only HUD and deterministic painter tests. Actual input hold/pause/release behavior still requires parent host browser recipe. No canonical translation or 1:1 franchise certification.",
+  "references": [
+    {
+      "kind": "user supplied screenshots",
+      "observation": "wrist-computer cannon command and purple lower charge marks; visual composition reference only"
+    },
+    {
+      "kind": "pinned engine guide read",
+      "url": "https://raw.githubusercontent.com/gamedev-skills/awesome-gamedev-agent-skills/19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9/router/references/custom-engines.md"
+    }
+  ],
+  "historicalHudProof": "production/fps-reference-20261212/hud-before-bottom-inset/",
+  "hostBottomPlumbingRequired": [
+    "Isles footer and dropdown live bounds converted from CSS pixels to backing-store reservation",
+    "Native announcement/footer strip reservation measured by host"
+  ]
+}

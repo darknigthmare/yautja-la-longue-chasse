@@ -1,0 +1,22 @@
+{
+  "command": "npm --ignore-scripts run build",
+  "startedAt": "2026-12-10T19:09:31.633Z",
+  "finishedAt": "2026-12-10T19:11:22.385Z",
+  "exitCode": 0,
+  "signal": null,
+  "sourceSha256": {
+    "package.json": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370",
+    "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+    "next.config.ts": "be5bc895f6c2a839dbf502cdcc8741fbf23236ab65b06dfba9183105791b7b88",
+    "vite.config.ts": "efa1e0279d76b88f8609c63aaf39558bd043d1897c8b856a897d4de0a8b956ff",
+    "app/game/HuntCanvas.tsx": "3a2826e856211b4f1c01c030288e998f2ae17dec97d50fd416aa2436e8eabcd0",
+    "app/game/IslesModeV1.tsx": "68a1b229eb23f4679be5fdd4d6582d6469b0487395c0e87bb2c2fcba913753c0",
+    "app/game/fps/fpsBiomaskHudV1.ts": "3c49c0d96133863f038547dc9637d95ac163e20a098d575e550dd66b1e625c87",
+    "app/game/fps/huntFirstPersonV1.ts": "7f5f3b4f7832dd2cabf961b295d7aa786f2c58255a8755e313eddbcde10a330a",
+    "app/game/isles/islesBossV1.ts": "f719d76b4810f41d25b563992b67cdc396a46fb10058335fee0e367281ac23fc",
+    "app/game/isles/islesEquipmentV268.ts": "6db394e336c9e29ad26343bf4bfcd384ad761749fd5930c2b95b064f89b43a61",
+    "app/game/isles/islesFpsControlsV1.ts": "81bfb2b3f898f52d184f20bebe638a974c33a2076c0ffdf3b44f70ccb0996f61"
+  },
+  "changedInputs": [],
+  "scope": "vinext source compiler; prebuild DLC/audio/biome generation omitted in partial checkout"
+}

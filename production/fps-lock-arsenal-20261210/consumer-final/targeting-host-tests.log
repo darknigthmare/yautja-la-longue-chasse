@@ -1,0 +1,17 @@
+✔ the Isles FPS ray acquires only its real visible body with the unchanged native acquisition clock (4.511554ms)
+✔ Isles targeting resets on actual ray loss, range, body state, disabled optics or a true 3D obstruction (2.144382ms)
+✔ manual FPS netgun uses its supplied ray body while the original gear path retains nearest facing selection (3.317074ms)
+✔ manual netgun never falls back to another body on a missed, blocked, dead or out-of-range ray receipt (1.612417ms)
+✔ Wolf tools can enter the Isles loadout but refuse unsupported chemistry without spending charges (1.147379ms)
+✔ the actual Hunt host shares its native acquisition and firing centre with HUD and the visible caster bore (3492.26566ms)
+✔ native manual shots keep their real bore direction while the laser and acquisition remain off (12.717548ms)
+✔ native gear uses the real manual net ray and advances its successful gesture only on simulation time (63.025867ms)
+✔ the actual native primary action uses held FPS gear while the classic primary keeps its weapon (13.249698ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3822.301078

@@ -1,0 +1,518 @@
+{
+  "schema": 1,
+  "baseCommit": "304340431fb143bdad4a5c0a8c1d98c317162744",
+  "scope": "20 produced firearm/netgun default source images plus legacy netgun, inspected independently. Coordinates are source-image contacts, not physical/canonical dimensions. Null means no attested contact; family never manufactures a trigger or a support socket.",
+  "models": [
+    {
+      "modelId": "broken-tusk-rifle-neca",
+      "equipmentId": "rifle",
+      "sourceVisualId": "broken-tusk-rifle-neca",
+      "source": "/assets/produced-arsenal/broken-tusk-rifle-neca.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab",
+      "shape": "two-vertical-grips",
+      "primary": [
+        315,
+        435
+      ],
+      "support": [
+        724,
+        468
+      ],
+      "trigger": null,
+      "uncertaintyPx": 18,
+      "alpha": {
+        "primary": 253,
+        "support": 252,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Two separate vertical handles visible under receiver; neither is a conventional horizontal fore-end."
+    },
+    {
+      "modelId": "emissary-neca-rifle",
+      "equipmentId": "rifle",
+      "sourceVisualId": "emissary1-rifle-packout-view-neca",
+      "source": "/assets/produced-arsenal/emissary1-rifle-packout-view-neca.png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
+      "shape": "pistol-plus-vertical-foregrip",
+      "primary": [
+        530,
+        1327
+      ],
+      "support": [
+        246,
+        918
+      ],
+      "trigger": null,
+      "uncertaintyPx": 18,
+      "alpha": {
+        "primary": 253,
+        "support": 253,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Primary pistol handle and separate forward vertical handle. Trigger opening visible; no exact trigger-contact coordinate asserted."
+    },
+    {
+      "modelId": "emissary2-neca-rifle-view",
+      "equipmentId": "rifle",
+      "sourceVisualId": "emissary2-rifle-packout-view-neca",
+      "source": "/assets/produced-arsenal/emissary2-rifle-packout-view-neca.png",
+      "width": 968,
+      "height": 1624,
+      "sha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
+      "shape": "pistol-plus-vertical-foregrip",
+      "primary": [
+        390,
+        1233
+      ],
+      "support": [
+        675,
+        846
+      ],
+      "trigger": null,
+      "uncertaintyPx": 18,
+      "alpha": {
+        "primary": 252,
+        "support": 253,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Independently inspected opposite packout face; do not mirror the other asset blindly."
+    },
+    {
+      "modelId": "fugitive-lab-rifle-neca",
+      "equipmentId": "rifle",
+      "sourceVisualId": "fugitive-lab-rifle-neca",
+      "source": "/assets/produced-arsenal/fugitive-lab-rifle-neca.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "78d91fec7d6d06aeaa31daff530c8f21dedbac3375c7378bc2d9aa46d08b86d4",
+      "shape": "pistol-plus-angled-foregrip",
+      "primary": [
+        1335,
+        550
+      ],
+      "support": [
+        590,
+        470
+      ],
+      "trigger": [
+        1185,
+        474
+      ],
+      "uncertaintyPx": 18,
+      "alpha": {
+        "primary": 253,
+        "support": 253,
+        "trigger": 252
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Rear pistol grip, visible curved trigger and triangular angled foregrip; front hand must follow the slope."
+    },
+    {
+      "modelId": "user-series03-sun-crown-dual-pistols-weapon-1",
+      "equipmentId": "rifle",
+      "sourceVisualId": "user-series03-sun-crown-dual-pistols-weapon-1",
+      "source": "/assets/produced-arsenal/user-series03-sun-crown-dual-pistols-weapon-1.png",
+      "width": 190,
+      "height": 110,
+      "sha256": "6e58095b2b45f5724abe32fb98369a8232ca8bf06b02d6e25c71600b110924d3",
+      "shape": "pistol-trigger",
+      "primary": [
+        41.8,
+        77
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 4,
+      "alpha": {
+        "primary": 255,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Small actual pistol source, points right; individual source, not evidence of a paired model. Trigger opening visible but contact too small for a precise assertion."
+    },
+    {
+      "modelId": "user-series03-sun-crown-dual-pistols-weapon-2",
+      "equipmentId": "rifle",
+      "sourceVisualId": "user-series03-sun-crown-dual-pistols-weapon-2",
+      "source": "/assets/produced-arsenal/user-series03-sun-crown-dual-pistols-weapon-2.png",
+      "width": 186,
+      "height": 110,
+      "sha256": "f66c39229329c60a92778115fcd781f7dc7ade24d5bfc9b929fb70ccdc1fa77e",
+      "shape": "pistol-trigger",
+      "primary": [
+        148.8,
+        77
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 4,
+      "alpha": {
+        "primary": 255,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Small actual pistol source, points left; individually inspected, not an automatically flipped copy."
+    },
+    {
+      "modelId": "scout-long-range-blaster-neca",
+      "equipmentId": "rifle",
+      "sourceVisualId": "scout-long-range-blaster-neca",
+      "source": "/assets/produced-arsenal/scout-long-range-blaster-neca.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "e9f07ab435dd9002e959eb456fb5699426bdf4b2c8e7629975658d0e72a039dd",
+      "shape": "thumbhole-plus-vertical-foregrip",
+      "primary": [
+        470,
+        394
+      ],
+      "support": [
+        1080,
+        515
+      ],
+      "trigger": null,
+      "uncertaintyPx": 24,
+      "alpha": {
+        "primary": 253,
+        "support": 253,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Rear thumbhole/frame and forward vertical handle visible. No conventional pistol-grip neck or exact trigger inferred."
+    },
+    {
+      "modelId": "blade-fighter-wing-gun-a-neca",
+      "equipmentId": "rifle",
+      "sourceVisualId": "blade-fighter-wing-gun-a-neca",
+      "source": "/assets/produced-arsenal/blade-fighter-wing-gun-a-neca.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "83c48dc3644b01bc6c7a889ee988da23f61f6f37b2bb5babf48367cf2b6ff095",
+      "shape": "no-attested-hand-grip",
+      "primary": null,
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 0,
+      "alpha": {
+        "primary": null,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "shape-inspected-contact-unresolved",
+      "note": "Vehicle wing gun source shows lower mounting/frame rail but no unambiguous hand grip or trigger. Catalogue pivot is not proof of a handheld handle."
+    },
+    {
+      "modelId": "renegade-rifle-neca",
+      "equipmentId": "rifle",
+      "sourceVisualId": "renegade-rifle-neca",
+      "source": "/assets/produced-arsenal/renegade-rifle-neca.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "5d413fc85ebbc1b768365b1d80c7bc5ffe705d0b2d20587e0e743afeb1c0f6eb",
+      "shape": "organic-pistol-open-guard",
+      "primary": [
+        277,
+        611
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 20,
+      "alpha": {
+        "primary": 252,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Rear ribbed grip and curved trigger visible; giant lower frame is an open guard, not a source-attested foregrip. Exact control contact remains null: an initially considered centre fell in transparent guard opening, not on the trigger."
+    },
+    {
+      "modelId": "ahab-engineer-gun",
+      "equipmentId": "energy-rifle",
+      "sourceVisualId": "ahab-engineer-gun",
+      "source": "/assets/produced-arsenal/ahab-engineer-gun.png",
+      "width": 887,
+      "height": 1774,
+      "sha256": "520e92df60f37b95c99c3e83ca6de3b7caf76dcbb99b709c689f456c52fa12c7",
+      "shape": "organic-loop-grip",
+      "primary": [
+        365,
+        1440
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 24,
+      "alpha": {
+        "primary": 253,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Lower curved organic grip is visible. Left protruding upper body might support a hand, but no second contact is asserted from this single illustration."
+    },
+    {
+      "modelId": "user-ref06-polearm-partner-weapon-2",
+      "equipmentId": "energy-rifle",
+      "sourceVisualId": "user-ref06-polearm-partner-weapon-2",
+      "source": "/assets/produced-arsenal/user-ref06-polearm-partner-weapon-2.png",
+      "width": 275,
+      "height": 142,
+      "sha256": "37f79c0567b012fa9b649029c5afba5df73360bce2712ffbc2a7ccb6b6f45ada",
+      "shape": "pistol-trigger",
+      "primary": [
+        225.5,
+        110.76
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 5,
+      "alpha": {
+        "primary": 255,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Distinct small black pistol with guard; despite energy-rifle family there is no two-hand rifle foregrip."
+    },
+    {
+      "modelId": "handheld-plasma-caster-phg",
+      "equipmentId": "energy-rifle",
+      "sourceVisualId": "handheld-plasma-caster-phg",
+      "source": "/assets/produced-arsenal/handheld-plasma-caster-phg.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "be28be68edff0e5699d7e2a3ecd7df916b895c3bd8d46b127530df8433ad5948",
+      "shape": "curved-pistol-grip",
+      "primary": [
+        360,
+        1120
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 24,
+      "alpha": {
+        "primary": 253,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Curved primary grip in deep frame opening; do not attach a second hand to the emitter by family alone."
+    },
+    {
+      "modelId": "anubis-eye-of-ra-phg",
+      "equipmentId": "energy-rifle",
+      "sourceVisualId": "anubis-eye-of-ra-phg",
+      "source": "/assets/produced-arsenal/anubis-eye-of-ra-phg.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "c62501467cdd01ff1ebbdfd820acbdbd9c89584f517bdf3f0e0edbe5de1b1a94",
+      "shape": "pistol-trigger",
+      "primary": [
+        587,
+        678
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 22,
+      "alpha": {
+        "primary": 253,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Pistol-shaped handle with large trigger opening; no source-attested foregrip."
+    },
+    {
+      "modelId": "wolf-plasma-pistol-avpr",
+      "equipmentId": "energy-rifle",
+      "sourceVisualId": "wolf-plasma-pistol-avpr",
+      "source": "/assets/produced-arsenal/wolf-plasma-pistol-avpr.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "db044473d493e97a9ba8e85becd049ba6dcff5373d12220d5b4c4472daa76199",
+      "shape": "pistol-open-guard",
+      "primary": [
+        262,
+        636
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 22,
+      "alpha": {
+        "primary": 253,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Textured rear grip is left of open guard. Metadata point303,625 lies nearer inner edge; grip centre shifted onto textured mass."
+    },
+    {
+      "modelId": "feral-spear-gun-neca",
+      "equipmentId": "spear-gun",
+      "sourceVisualId": "feral-spear-gun-neca-r2",
+      "source": "/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
+      "shape": "axial-shaft-grip",
+      "primary": [
+        561,
+        1050
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 18,
+      "alpha": {
+        "primary": 253,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Top-facing narrow source: rear longitudinal shaft/handle, three rails ahead. No pistol trigger or second handle visible."
+    },
+    {
+      "modelId": "scarface-spear-gun",
+      "equipmentId": "spear-gun",
+      "sourceVisualId": "scarface-spear-gun-r2",
+      "source": "/assets/produced-arsenal/scarface-spear-gun-r2.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "aef25ca777ea609a05c44edfb39bccac94e3a089e798c4e4f3aa3d865ed0031b",
+      "shape": "transverse-handle",
+      "primary": [
+        565,
+        1070
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 20,
+      "alpha": {
+        "primary": 253,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Horizontal transverse cross-handle spans two large branches. Do not replace it with a vertical pistol grip."
+    },
+    {
+      "modelId": "user-observations-bone-crown-weapon-4",
+      "equipmentId": "spear-gun",
+      "sourceVisualId": "user-observations-bone-crown-weapon-4",
+      "source": "/assets/produced-arsenal/user-observations-bone-crown-weapon-4.png",
+      "width": 165,
+      "height": 109,
+      "sha256": "7929a88dc5d3f2fd1fd7a4777f5a03779900108113ecf27fcc9dc288a89162da",
+      "shape": "curved-wrap-uncertain",
+      "primary": [
+        19,
+        46
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 5,
+      "alpha": {
+        "primary": 255,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "C-shaped metal branches with leather-wrapped rear at left; not a firearm trigger despite spear-gun balance family. Metadata41.25,67.58 does not mark this wrapped grasp mass."
+    },
+    {
+      "modelId": "feral-crossbolt-gun-phg",
+      "equipmentId": "spear-gun",
+      "sourceVisualId": "feral-crossbolt-gun-phg",
+      "source": "/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
+      "shape": "longitudinal-rear-wrap",
+      "primary": [
+        300,
+        400
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 24,
+      "alpha": {
+        "primary": 253,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Broad rear axial handle/frame. No actual pistol trigger or discrete forward grip unambiguously drawn."
+    },
+    {
+      "modelId": "city-net-launcher",
+      "equipmentId": "netgun",
+      "sourceVisualId": "city-net-launcher-r2",
+      "source": "/assets/produced-arsenal/city-net-launcher-r2.png",
+      "width": 1961,
+      "height": 802,
+      "sha256": "dceffdc7902fa8603afdf9b168dfd9cec89e81789b06ec6823016609cf0e13c8",
+      "shape": "short-tab-underbody",
+      "primary": [
+        1250,
+        615
+      ],
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 25,
+      "alpha": {
+        "primary": 252,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "inspected-image-plane-approximation",
+      "note": "Short underside tab visible; no conventional full pistol handle or trigger drawn. Proposed hand fit remains a working study."
+    },
+    {
+      "modelId": "net-gun-phg",
+      "equipmentId": "netgun",
+      "sourceVisualId": "net-gun-phg",
+      "source": "/assets/produced-arsenal/net-gun-phg.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "811b1de87eec14b3e34dc4a4f88e94499983bc6924a23e56abd7a97feeacf5f4",
+      "shape": "cylinder-cradle",
+      "primary": null,
+      "support": null,
+      "trigger": null,
+      "uncertaintyPx": 0,
+      "alpha": {
+        "primary": null,
+        "support": null,
+        "trigger": null
+      },
+      "confidence": "shape-inspected-contact-unresolved",
+      "note": "Canister-shaped source without any separate handle or trigger. Any wrap/cradle is an original grip study, not an attested control socket."
+    }
+  ],
+  "legacy": {
+    "modelId": null,
+    "equipmentId": "netgun",
+    "sourceVisualId": "legacy-netgun",
+    "source": "/game/assets/v3/actors/yautja/hunter/gear/registered/netgun.webp",
+    "width": 256,
+    "height": 384,
+    "shape": "compact-pistol-grip",
+    "primary": [
+      103,
+      218
+    ],
+    "support": null,
+    "trigger": null,
+    "uncertaintyPx": 3,
+    "confidence": "inspected-low-resolution-image",
+    "note": "Small native L-shaped launcher with real separate handle. No exact trigger coordinate asserted at this resolution.",
+    "sha256": "bfa774c3256b06a24def682a4bf9a85334288e7b06595960b0eec1a1e28b0bac"
+  }
+}

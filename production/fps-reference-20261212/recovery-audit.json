@@ -1,0 +1,366 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-12T08:10:51.162731+00:00",
+  "workspace": "/workspace/yautja-fps-latest",
+  "branch": "feature/fps-continuation-20261210",
+  "head": "304340431fb143bdad4a5c0a8c1d98c317162744",
+  "manifest": "production/fps-grips-20261210/generated-assets.json",
+  "manifestSha256": "7a2c7332b0382ec3ffffb98e06e277e1c92ffdd1dc48bcd4c8d8471e067a3a4e",
+  "manifestUnchangedDuringAudit": true,
+  "manifestEntryCount": 14,
+  "publicPngCount": 14,
+  "publicPngNames": [
+    "avp-a.png",
+    "avp-b.png",
+    "avp-c.png",
+    "avp-d.png",
+    "classic-a.png",
+    "classic-b.png",
+    "classic-broken-tusk-support.png",
+    "classic-c.png",
+    "classic-d.png",
+    "classic-emissary-support.png",
+    "feral-a.png",
+    "feral-b.png",
+    "feral-c.png",
+    "feral-d.png"
+  ],
+  "allPublicMatch": true,
+  "allRawAvailable": true,
+  "allByteIdenticalToRaw": true,
+  "entries": [
+    {
+      "src": "/game/assets/fps/grips-v2/classic-a.png",
+      "expectedSha256": "1d0da52246e0328991e0086b214a9428d302f8ffce0ff26ffeb417311d6e8018",
+      "expectedBytes": 2112243,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "1d0da52246e0328991e0086b214a9428d302f8ffce0ff26ffeb417311d6e8018",
+      "actualBytes": 2112243,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-9f1ddb1b-f4f6-43c5-9abc-e7b6b3e442e8.png",
+      "rawExists": true,
+      "rawSha256": "1d0da52246e0328991e0086b214a9428d302f8ffce0ff26ffeb417311d6e8018",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/classic-b.png",
+      "expectedSha256": "d2f9ca9c8dea4510f37a8e30b24a8b505444da9be5f16440a4c513b1622dbfe3",
+      "expectedBytes": 2271943,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "d2f9ca9c8dea4510f37a8e30b24a8b505444da9be5f16440a4c513b1622dbfe3",
+      "actualBytes": 2271943,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-c6ada921-f345-4422-9e0a-28b4ca8427f0.png",
+      "rawExists": true,
+      "rawSha256": "d2f9ca9c8dea4510f37a8e30b24a8b505444da9be5f16440a4c513b1622dbfe3",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/classic-c.png",
+      "expectedSha256": "c1d71c87f0f6e71bcf22ff923fb230ebd92e058be6c2c55f03b3ea5468af9507",
+      "expectedBytes": 2262950,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "c1d71c87f0f6e71bcf22ff923fb230ebd92e058be6c2c55f03b3ea5468af9507",
+      "actualBytes": 2262950,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-ab208edb-87ed-44c3-b8f5-2706cc28dae4.png",
+      "rawExists": true,
+      "rawSha256": "c1d71c87f0f6e71bcf22ff923fb230ebd92e058be6c2c55f03b3ea5468af9507",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/classic-d.png",
+      "expectedSha256": "8063fc0f45b2c7f3d233a7e33192ac1363ece4ae7904f9b314474517da20435e",
+      "expectedBytes": 2241031,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "8063fc0f45b2c7f3d233a7e33192ac1363ece4ae7904f9b314474517da20435e",
+      "actualBytes": 2241031,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-53fd66e1-5df0-42d0-beca-bcbfec350be3.png",
+      "rawExists": true,
+      "rawSha256": "8063fc0f45b2c7f3d233a7e33192ac1363ece4ae7904f9b314474517da20435e",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/avp-a.png",
+      "expectedSha256": "05ea7e536a708ad7a31354e09e00e85ef2837ca21e04e72e492c4a47097159a5",
+      "expectedBytes": 2230495,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "05ea7e536a708ad7a31354e09e00e85ef2837ca21e04e72e492c4a47097159a5",
+      "actualBytes": 2230495,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-2aa2f9f6-468e-4be9-8069-5c87432bb8e4.png",
+      "rawExists": true,
+      "rawSha256": "05ea7e536a708ad7a31354e09e00e85ef2837ca21e04e72e492c4a47097159a5",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/avp-b.png",
+      "expectedSha256": "7a5fc5c5ab264372cc945cfd14f2e91936851c7edfffbee377c9d55f7c2dd70f",
+      "expectedBytes": 2333028,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "7a5fc5c5ab264372cc945cfd14f2e91936851c7edfffbee377c9d55f7c2dd70f",
+      "actualBytes": 2333028,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-7939daf6-7fa3-4353-b8c9-f88a4e42220a.png",
+      "rawExists": true,
+      "rawSha256": "7a5fc5c5ab264372cc945cfd14f2e91936851c7edfffbee377c9d55f7c2dd70f",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/avp-c.png",
+      "expectedSha256": "83536d74a31aaa89ec4bfe62f2bae25b2a9f8cb6fdfff5f00c9f189e5c8f2d2c",
+      "expectedBytes": 2320013,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "83536d74a31aaa89ec4bfe62f2bae25b2a9f8cb6fdfff5f00c9f189e5c8f2d2c",
+      "actualBytes": 2320013,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-ec055f40-360f-49d3-a31c-ca461dfcfe37.png",
+      "rawExists": true,
+      "rawSha256": "83536d74a31aaa89ec4bfe62f2bae25b2a9f8cb6fdfff5f00c9f189e5c8f2d2c",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/avp-d.png",
+      "expectedSha256": "c59499501120cb2a8df79c2b91be2070a5754d0f1fb7dae2a1bebaafc230f390",
+      "expectedBytes": 2371549,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "c59499501120cb2a8df79c2b91be2070a5754d0f1fb7dae2a1bebaafc230f390",
+      "actualBytes": 2371549,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-8a57b58e-b157-4e53-a5af-d5e44ac28a58.png",
+      "rawExists": true,
+      "rawSha256": "c59499501120cb2a8df79c2b91be2070a5754d0f1fb7dae2a1bebaafc230f390",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/feral-a.png",
+      "expectedSha256": "ced7f40d3e04bbb57d95c94ea8dc996ab9c82f471c9831b4d1fd44fbe8412342",
+      "expectedBytes": 2192807,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "ced7f40d3e04bbb57d95c94ea8dc996ab9c82f471c9831b4d1fd44fbe8412342",
+      "actualBytes": 2192807,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-7e1b88a4-4892-4f68-89c5-e640456e4dc9.png",
+      "rawExists": true,
+      "rawSha256": "ced7f40d3e04bbb57d95c94ea8dc996ab9c82f471c9831b4d1fd44fbe8412342",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/feral-b.png",
+      "expectedSha256": "ff503b8318a764ea7499c01db8e6d5725db8e6204595e8024dd85c74f4de60c2",
+      "expectedBytes": 2293097,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "ff503b8318a764ea7499c01db8e6d5725db8e6204595e8024dd85c74f4de60c2",
+      "actualBytes": 2293097,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-b0a9c720-bec0-4cca-87fa-6301c9fb9f38.png",
+      "rawExists": true,
+      "rawSha256": "ff503b8318a764ea7499c01db8e6d5725db8e6204595e8024dd85c74f4de60c2",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/feral-c.png",
+      "expectedSha256": "30363f0caeb097bc22857925ecd760e072f3fabc2420494e0913eedce302c88f",
+      "expectedBytes": 2274981,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "30363f0caeb097bc22857925ecd760e072f3fabc2420494e0913eedce302c88f",
+      "actualBytes": 2274981,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-2679ac24-a9dd-405b-8fe1-30e3d59b3b37.png",
+      "rawExists": true,
+      "rawSha256": "30363f0caeb097bc22857925ecd760e072f3fabc2420494e0913eedce302c88f",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/feral-d.png",
+      "expectedSha256": "746d071c4a15bed797139001f68de17cc81e8fb8841c73138e1af3d0bd609978",
+      "expectedBytes": 2250162,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "746d071c4a15bed797139001f68de17cc81e8fb8841c73138e1af3d0bd609978",
+      "actualBytes": 2250162,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-7258ed02-6017-4cc8-a12e-16bdb243e7c4.png",
+      "rawExists": true,
+      "rawSha256": "746d071c4a15bed797139001f68de17cc81e8fb8841c73138e1af3d0bd609978",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/classic-emissary-support.png",
+      "expectedSha256": "b46f0765bb784b9cd136285aff862d51bc20b59b53f6df846988eb952daa129c",
+      "expectedBytes": 1806891,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "b46f0765bb784b9cd136285aff862d51bc20b59b53f6df846988eb952daa129c",
+      "actualBytes": 1806891,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-6cd6312e-e4b2-48f9-9b01-a437009ab6d7.png",
+      "rawExists": true,
+      "rawSha256": "b46f0765bb784b9cd136285aff862d51bc20b59b53f6df846988eb952daa129c",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/classic-broken-tusk-support.png",
+      "expectedSha256": "2c0f44d049591287e2f0779f10af102d473cf279657b3ac5bda5535ad855b77f",
+      "expectedBytes": 1689328,
+      "expectedDimensions": [
+        1024,
+        1536
+      ],
+      "publicExists": true,
+      "actualSha256": "2c0f44d049591287e2f0779f10af102d473cf279657b3ac5bda5535ad855b77f",
+      "actualBytes": 1689328,
+      "actualDimensions": [
+        1024,
+        1536
+      ],
+      "publicMatches": true,
+      "originalGenerationPath": "/workspace/generated_images/exec-2b49d380-a528-4c60-a94e-761b962b1d04.png",
+      "rawExists": true,
+      "rawSha256": "2c0f44d049591287e2f0779f10af102d473cf279657b3ac5bda5535ad855b77f",
+      "rawMatches": true,
+      "publicByteIdenticalToRaw": true
+    }
+  ],
+  "gitStatusAtAudit": [
+    " M app/game/HuntCanvas.tsx",
+    " M app/game/IslesModeV1.tsx",
+    " M app/game/fps/fpsHandAssetsV1.ts",
+    " M app/game/fps/fpsHandsV1.ts",
+    " M docs/MODE_FPS_YAUTJA.md",
+    " M tests/fps-hands-v1.test.mjs",
+    "?? app/game/data/fpsGripHandArtV1.json",
+    "?? app/game/fps/fpsCannonRigidSourceV1.ts",
+    "?? app/game/fps/fpsGripHandArtRegistrationsV1.ts",
+    "?? app/game/fps/fpsGripProfilesV1.ts",
+    "?? app/game/fps/fpsHandsDiagnosticsV1.ts",
+    "?? docs/gameplay/fps-grips-20261210.md",
+    "?? production/fps-grips-20261210/",
+    "?? public/game/assets/fps/grips-v2/",
+    "?? scripts/qa-fps-grips-20261210.mjs",
+    "?? scripts/qa-fps-grips-contact-sheet-20261210.mjs",
+    "?? scripts/qa-fps-grips-harness-20261210.mjs",
+    "?? scripts/qa-fps-grips-materialize-20261210.mjs",
+    "?? tests/browser/fps-grips-20261210.fixture.tsx",
+    "?? tests/fps-cannon-rigid-source-v1.test.mjs",
+    "?? tests/fps-grip-art-v1.test.mjs",
+    "?? tests/fps-grip-profiles-v1.test.mjs"
+  ],
+  "scope": "Read-only source recovery and identity checks. No new gameplay, image fidelity, browser qualification or build is claimed."
+}

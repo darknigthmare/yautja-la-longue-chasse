@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-12-10T23:54:44.641Z",
+  "counts": {
+    "nativeWeaponFamilies": 20,
+    "nativeGearFamilies": 6,
+    "producedModelProfiles": 235,
+    "sourceCells": 98,
+    "sourceAtlases": 12,
+    "roleSideEntries": 158,
+    "roles": 26,
+    "handheldDefaults": 114,
+    "mountedDefaults": 121,
+    "defaultPrimaryContactsInspected": 19,
+    "defaultPrimaryContactsNativeOnly": 93,
+    "defaultPrimaryContactsMissing": 2,
+    "defaultSupportContactsInspected": 6,
+    "handleChannelSourceCells": 14,
+    "initialAtlasSourceCells": 96,
+    "isolatedProfileSprites": 2,
+    "sourcePngs": 14
+  },
+  "tests": {
+    "command": "node --test tests/fps-grip-profiles-v1.test.mjs tests/fps-grip-art-v1.test.mjs",
+    "cases": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "log": "hand-registry-tests.log"
+  },
+  "lint": {
+    "exitCode": 0,
+    "log": "hand-registry-lint.log"
+  },
+  "sourceSha256": {
+    "app/game/fps/fpsGripProfilesV1.ts": "ad018ec8a445994688e2287807d28c339cdfe9150109099105206d165f2cf607",
+    "app/game/fps/fpsHandAssetsV1.ts": "7700313a0be968168c10a8fbe4dcf24a764f87be750ba96126eb0a642ee2e488",
+    "app/game/fps/fpsGripHandArtRegistrationsV1.ts": "d4de99f33f46e30444b103b59df524afb359a88c1255031ab3b6a1abebe81d16",
+    "app/game/data/fpsGripHandArtV1.json": "a346a9be90436bc28e0ae6880e6b77479fcf65e52a8e5138944ec2072423e051",
+    "tests/fps-grip-profiles-v1.test.mjs": "73cfed38d4b463b927e4e942f7c991a5652f6b08fb49718545acf2c1d68da1ca",
+    "tests/fps-grip-art-v1.test.mjs": "7d4fb28dc43e860a1bfc8c971d203507923e0d6fbbb7dd0d03d7110e379bfe10"
+  },
+  "scope": "Pure closed profiles plus native raster source/metadata validation. Initial 96 atlas cells remain separate from two new profile-bound long support sprites. No gameplay state changes, no source art editing, no global build/TSC, no franchise 1:1 or complete-grip composition certification. Fugitive support remains source-plane/WIP; no speculative coupling registered.",
+  "profileSpecificAdditions": [
+    {
+      "sourceCellId": "classic-emissary-support-left",
+      "src": "/game/assets/fps/grips-v2/classic-emissary-support.png",
+      "sourceSha256": "b46f0765bb784b9cd136285aff862d51bc20b59b53f6df846988eb952daa129c",
+      "profileIds": [
+        "weapon:rifle:emissary-neca-rifle:pistol-rear-and-vertical-forward-grip"
+      ],
+      "role": "vertical-foregrip",
+      "family": "classic",
+      "side": "left",
+      "measurementFile": "production/fps-grips-20261210/classic-emissary-support-measurements.json",
+      "status": "generated-unvalidated"
+    },
+    {
+      "sourceCellId": "classic-broken-tusk-support-left",
+      "src": "/game/assets/fps/grips-v2/classic-broken-tusk-support.png",
+      "sourceSha256": "2c0f44d049591287e2f0779f10af102d473cf279657b3ac5bda5535ad855b77f",
+      "profileIds": [
+        "weapon:rifle:broken-tusk-rifle-neca:two-vertical-grips"
+      ],
+      "role": "vertical-foregrip",
+      "family": "classic",
+      "side": "left",
+      "measurementFile": "production/fps-grips-20261210/classic-broken-tusk-support-measurements.json",
+      "status": "generated-unvalidated"
+    }
+  ],
+  "rejectedStudies": {
+    "directory": "production/fps-grips-20261210/rejected-hands",
+    "activeCountsExcludeArchive": true,
+    "note": "The first Emissary support source and measurements were archived unchanged after its composed forearm cut failed. The active replacement has independently inspected contacts, masks and bottom/right source-edge cuts."
+  },
+  "visibleCutCorner": {
+    "sourceCellId": "classic-emissary-support-left",
+    "point": [
+      1023,
+      1535
+    ],
+    "alpha": 246,
+    "purpose": "Actual connecting vertex of the bottom/right L-shaped source cut, included alongside both exit extremes after every renderer transform. No other corner inferred."
+  }
+}

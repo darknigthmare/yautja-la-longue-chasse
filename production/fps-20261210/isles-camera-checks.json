@@ -1,0 +1,50 @@
+{
+  "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "scope": "Real production Three scene graphs, cameras, material uniforms and ownership. GPU calls and model-network I/O are test doubles; no browser pixel or physical GPU-performance claim.",
+  "camera": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/isles-first-person-v1.test.mjs tests/isles-first-person-scene-v1.test.mjs tests/isles-vision-render-v272.test.mjs",
+    "exitCode": 0,
+    "tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "log": "isles-camera-tests.log"
+  },
+  "resources": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/isles-render-resources-v270.test.mjs",
+    "exitCode": 0,
+    "tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "log": "isles-render-resources-v270.log",
+    "fixtureCorrection": "Only getContext().isContextLost() and initTexture() were added to RendererStub. Main already invoked both APIs; all assertions in the18 pre-existing tests remain intact."
+  },
+  "lint": {
+    "exitCode": 0,
+    "files": [
+      "app/game/isles/islesSceneV1.ts",
+      "app/game/isles/islesFirstPersonV1.ts",
+      "tests/isles-first-person-v1.test.mjs",
+      "tests/isles-first-person-scene-v1.test.mjs",
+      "tests/isles-render-resources-v270.test.mjs"
+    ]
+  },
+  "helperTypecheck": {
+    "command": "./node_modules/.bin/tsc --noEmit --target es2017 --module esnext --moduleResolution bundler --strict --skipLibCheck app/game/isles/islesFirstPersonV1.ts",
+    "exitCode": 0,
+    "scope": "Pure camera helper; global scene/application typecheck remains with the parent verification."
+  },
+  "sourceHashes": {
+    "app/game/isles/islesSceneV1.ts": "f5015c6a72e0c501fee38ae1c06120df734596ae2bd0c7f7cb7043bf1cbf50f7",
+    "app/game/isles/islesFirstPersonV1.ts": "ceaba9b26060d35517cfd50871c9e32f805aac4a8acacfb942e229747fcc8578",
+    "tests/isles-first-person-v1.test.mjs": "ff4d9836f22b6709318d5a5b7947690f521157a74cf649828bc063a6e667613b",
+    "tests/isles-first-person-scene-v1.test.mjs": "2680960b54e98d0099cc6e9860fbde8c85671e7164df5ddbaf70fead028b7ac5",
+    "tests/isles-vision-render-v272.test.mjs": "33f505136a95f2e8ce405a247aafe7f2602f4e28fa50bdba0e2ef654f0f15c13",
+    "tests/isles-render-resources-v270.test.mjs": "b345c67a19cc7e32259f9518be2c9c9d6720b6746c022761db56fd8385ec9636"
+  },
+  "logs": {
+    "isles-camera-tests.log": "1dfd2551a349e8bec369a7e276a86ba8e5ae707feeb7d23fd0d6dc82ae1343ec",
+    "isles-render-resources-v270.log": "cf1c86375e2072df31352d00e6822f5c55f5e48ab618e589aa99bcb19a9ca06d"
+  }
+}

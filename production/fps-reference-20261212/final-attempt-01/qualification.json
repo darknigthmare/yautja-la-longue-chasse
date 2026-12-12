@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-12T08:44:46.778Z",
+  "status": "PASS_TARGETED_REFERENCE_INPUTS_ARTISTIC_REVIEW_SEPARATE",
+  "goalSatisfied": false,
+  "jobs": [
+    {
+      "id": "gallery-core",
+      "host": "gallery",
+      "command": {
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "args": [
+          "scripts/qa-fps-reference-20261212.mjs"
+        ],
+        "envOverrides": {
+          "FPS_REFERENCE_FAMILIES": "classic,avp,feral",
+          "FPS_REFERENCE_FORMATS": "reference-4x3,desktop,portrait-tall",
+          "FPS_REFERENCE_HOST": "gallery",
+          "FPS_REFERENCE_OUTPUT": "production/fps-reference-20261212/final/gallery-core"
+        }
+      },
+      "exitCode": 0,
+      "signal": null,
+      "report": "production/fps-reference-20261212/final/gallery-core/browser-report.json",
+      "reportSha256": "180008331d60024b76556245a32af5c0153dc90936340aec934f08366373cbd4",
+      "checks": 45,
+      "expectedChecks": 45,
+      "captures": 45,
+      "pass": true
+    },
+    {
+      "id": "gallery-folded",
+      "host": "gallery",
+      "command": {
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "args": [
+          "scripts/qa-fps-reference-20261212.mjs"
+        ],
+        "envOverrides": {
+          "FPS_REFERENCE_FAMILIES": "classic,avp,feral",
+          "FPS_REFERENCE_FORMATS": "reference-4x3",
+          "FPS_REFERENCE_CASES": "[{\"key\":\"weapon:wristblades\",\"action\":\"idle\",\"state\":\"folded\",\"mode\":null}]",
+          "FPS_REFERENCE_HOST": "gallery",
+          "FPS_REFERENCE_OUTPUT": "production/fps-reference-20261212/final/gallery-folded"
+        }
+      },
+      "exitCode": 0,
+      "signal": null,
+      "report": "production/fps-reference-20261212/final/gallery-folded/browser-report.json",
+      "reportSha256": "5549b9b4c59d6565f1f52ab887de4034c1950eddc72116318434b2f7703eb12a",
+      "checks": 3,
+      "expectedChecks": 3,
+      "captures": 3,
+      "pass": true
+    },
+    {
+      "id": "gallery-legacy",
+      "host": "gallery",
+      "command": {
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "args": [
+          "scripts/qa-fps-reference-20261212.mjs"
+        ],
+        "envOverrides": {
+          "FPS_REFERENCE_FAMILIES": "classic",
+          "FPS_REFERENCE_FORMATS": "reference-4x3",
+          "FPS_REFERENCE_CASES": "[{\"key\":\"weapon:combistick\",\"action\":\"idle\",\"state\":\"default\",\"mode\":null,\"requireNativeItem\":true},{\"key\":\"weapon:sword\",\"action\":\"idle\",\"state\":\"default\",\"mode\":null,\"requireNativeItem\":true},{\"key\":\"weapon:smart-disc\",\"action\":\"idle\",\"state\":\"default\",\"mode\":null,\"requireNativeItem\":true},{\"key\":\"gear:netgun\",\"action\":\"idle\",\"state\":\"default\",\"mode\":null,\"requireNativeItem\":true}]",
+          "FPS_REFERENCE_HOST": "gallery",
+          "FPS_REFERENCE_OUTPUT": "production/fps-reference-20261212/final/gallery-legacy"
+        }
+      },
+      "exitCode": 0,
+      "signal": null,
+      "report": "production/fps-reference-20261212/final/gallery-legacy/browser-report.json",
+      "reportSha256": "703b33df96e27e6a9eab320f7fe9cf56ce270658d71cac28d664cc20b585b319",
+      "checks": 4,
+      "expectedChecks": 4,
+      "captures": 4,
+      "pass": true
+    },
+    {
+      "id": "native-mobile",
+      "host": "native",
+      "command": {
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "args": [
+          "scripts/qa-fps-reference-20261212.mjs"
+        ],
+        "envOverrides": {
+          "FPS_REFERENCE_MODE": "mobile",
+          "FPS_REFERENCE_HOST": "native",
+          "FPS_REFERENCE_OUTPUT": "production/fps-reference-20261212/final/native-mobile"
+        }
+      },
+      "exitCode": 0,
+      "signal": null,
+      "report": "production/fps-reference-20261212/final/native-mobile/browser-report.json",
+      "reportSha256": "a79c84a3042cf5cd0ccec8685a3ef0185cd807db9926a71fc330d67c1917ea99",
+      "checks": 7,
+      "expectedChecks": 7,
+      "captures": 4,
+      "pass": true
+    },
+    {
+      "id": "native-fixed-portrait",
+      "host": "native",
+      "command": {
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "args": [
+          "scripts/qa-fps-reference-20261212.mjs"
+        ],
+        "envOverrides": {
+          "FPS_REFERENCE_MODE": "fixed",
+          "FPS_REFERENCE_VIEWPORT": "portrait",
+          "FPS_REFERENCE_HOST": "native",
+          "FPS_REFERENCE_OUTPUT": "production/fps-reference-20261212/final/native-fixed-portrait"
+        }
+      },
+      "exitCode": 0,
+      "signal": null,
+      "report": "production/fps-reference-20261212/final/native-fixed-portrait/browser-report.json",
+      "reportSha256": "9a4961fb99087abf17c7dc8385f3495476cb450ec66279983d194580daa703e1",
+      "checks": 5,
+      "expectedChecks": 5,
+      "captures": 2,
+      "pass": true
+    },
+    {
+      "id": "isles",
+      "host": "isles",
+      "command": {
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "args": [
+          "scripts/qa-fps-reference-20261212.mjs"
+        ],
+        "envOverrides": {
+          "FPS_REFERENCE_HOST": "isles",
+          "FPS_REFERENCE_OUTPUT": "production/fps-reference-20261212/final/isles"
+        }
+      },
+      "exitCode": 0,
+      "signal": null,
+      "report": "production/fps-reference-20261212/final/isles/browser-report.json",
+      "reportSha256": "6656301e50f9316ab2586158c6b288383140a93b76e84e7b437e07f1442e6eea",
+      "checks": 3,
+      "expectedChecks": 3,
+      "captures": 2,
+      "pass": true
+    }
+  ],
+  "scope": "52 static reference/native-fallback presentations and15 actual input checks in3 hosted routes. Not campaign completion, all235models or franchise1:1 certification.",
+  "finishedAt": "2026-12-12T08:46:51.509Z",
+  "technicalPass": true,
+  "staticPresentations": 52,
+  "actualInputChecks": 15
+}

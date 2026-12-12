@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import {spawn,execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+
+const dir='production/fps-reference-20261212';
+const previous=fs.readFileSync('production/fps-lock-arsenal-20261210/regressions-command.txt','utf8').trim().split(/\s+/).filter(p=>p.startsWith('tests/'));
+const tests=[...new Set([...previous,'tests/hunt-medicomp-runtime.test.mjs','tests/medicomp-presentation-v270.test.mjs',...fs.readdirSync('tests').filter(p=>/^fps-.*\.test\.mjs$/.test(p)).map(p=>'tests/'+p)])].sort();
+const changed=execFileSync('git',['ls-files','-m','-o','--exclude-standard'],{encoding:'utf8'}).trim().split('\n');
+const files=[...new Set(['package.json','package-lock.json',...changed.filter(p=>/^(app|tests|scripts)\/.*\.(ts|tsx|css|json|mjs)$/.test(p)),...tests,...['production/fps-grips-20261210/generated-assets.json',`${dir}/generated-assets.json`].flatMap(file=>JSON.parse(fs.readFileSync(file)).entries.map(entry=>'public'+entry.src))])].sort();
+const hashes=()=>Object.fromEntries(files.map(p=>[p,createHash('sha256').update(fs.readFileSync(p)).digest('hex')]));
+const before=hashes(),startedAt=new Date().toISOString();
+const args=['--experimental-strip-types','--test','--test-reporter=tap','--test-concurrency=1',...tests];
+const command=['node',...args].join(' ');
+fs.writeFileSync(`${dir}/regressions-command.txt`,command+'\n');
+const fd=fs.openSync(`${dir}/regressions.log`,'w');
+const child=spawn('node',args,{stdio:['ignore',fd,fd]});
+const result=await new Promise((resolve,reject)=>{child.on('error',reject);child.on('exit',(exitCode,signal)=>resolve({exitCode,signal}));});
+fs.closeSync(fd);
+const after=hashes(),changedInputs=files.filter(p=>before[p]!==after[p]);
+const log=fs.readFileSync(`${dir}/regressions.log`,'utf8');
+const counts=Object.fromEntries([...log.matchAll(/^(?:#|ℹ) (tests|suites|pass|fail|cancelled|skipped|todo) (\d+)$/gm)].map(m=>[m[1],Number(m[2])]));
+const record={command,startedAt,finishedAt:new Date().toISOString(),...result,counts,testFiles:tests,sourceSha256:before,changedInputs,scope:'Existing targeted FPS/Hunt/Isles regression selection plus all current fps-*.test.mjs; no claim of whole repository suite'};
+fs.writeFileSync(`${dir}/regressions-result.json`,JSON.stringify(record,null,2)+'\n');
+console.log(JSON.stringify({...result,counts,changedInputs}));
+if(result.exitCode!==0||changedInputs.length||!counts.tests)process.exitCode=1;

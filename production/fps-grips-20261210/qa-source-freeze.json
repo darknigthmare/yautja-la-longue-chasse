@@ -1,0 +1,13 @@
+{
+  "schema": 7,
+  "status": "QA_SOURCES_READY_FOR_RUNTIME_FREEZE",
+  "files": {
+    "scripts/qa-fps-grips-20261210.mjs": "4ae84e3fb09c4fcbac32c168288670511b06b9f4db5a12c8773c1903f268d5f8",
+    "scripts/qa-fps-grips-harness-20261210.mjs": "1b1b6a4d5f4266330aa5644dc17102cf1800dc02142b64cd536a1baa9d59621e",
+    "scripts/qa-fps-grips-materialize-20261210.mjs": "bd2f98d83b08fce21a1791a704c76a3eab82938b7ff3d487ed832cb3e0718f9d",
+    "scripts/qa-fps-grips-contact-sheet-20261210.mjs": "d36c65219ca1c28d5bf950dd0f9514d0a8bd5f6a019079cb229771c7d4160cda",
+    "tests/browser/fps-grips-20261210.fixture.tsx": "af6e22319f948a8c4adc562b714c9348d97849c0e0b1b3d9836dd9cb7fcd620f"
+  },
+  "qualification": "Final input/art freeze is separate and must include production modules and generated-art attestation.",
+  "note": "Complete source-cut vertices at8px, coupled targetBeyond and explicit unresolved framing rejection; final action0.5 metadata."
+}

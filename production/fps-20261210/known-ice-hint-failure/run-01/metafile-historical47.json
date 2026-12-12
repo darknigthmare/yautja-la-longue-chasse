@@ -1,0 +1,257 @@
+{
+  "inputs": {
+    "app/game/systems/explorationProgress.ts": {
+      "bytes": 8106,
+      "imports": [],
+      "format": "esm"
+    },
+    "app/game/systems/expansionExplorationRegions.ts": {
+      "bytes": 32609,
+      "imports": [
+        {
+          "path": "app/game/systems/explorationProgress.ts",
+          "kind": "import-statement",
+          "original": "./explorationProgress"
+        }
+      ],
+      "format": "esm"
+    },
+    "app/game/systems/huntLevelCoherenceV157.ts": {
+      "bytes": 6967,
+      "imports": [],
+      "format": "esm"
+    },
+    "app/game/systems/platformCollision.ts": {
+      "bytes": 9706,
+      "imports": [],
+      "format": "esm"
+    },
+    "app/game/systems/canopyTraversalV112.ts": {
+      "bytes": 13284,
+      "imports": [
+        {
+          "path": "app/game/systems/platformCollision.ts",
+          "kind": "import-statement",
+          "original": "./platformCollision"
+        }
+      ],
+      "format": "esm"
+    },
+    "app/game/systems/oserisLevelDesign.ts": {
+      "bytes": 10561,
+      "imports": [],
+      "format": "esm"
+    },
+    "app/game/systems/metroidvaniaPilot.ts": {
+      "bytes": 9770,
+      "imports": [
+        {
+          "path": "app/game/systems/explorationProgress.ts",
+          "kind": "import-statement",
+          "original": "./explorationProgress"
+        },
+        {
+          "path": "app/game/systems/oserisLevelDesign.ts",
+          "kind": "import-statement",
+          "original": "./oserisLevelDesign"
+        },
+        {
+          "path": "app/game/systems/oserisLevelDesign.ts",
+          "kind": "import-statement",
+          "original": "./oserisLevelDesign"
+        }
+      ],
+      "format": "esm"
+    },
+    "app/game/systems/iceExplorationRegion.ts": {
+      "bytes": 11145,
+      "imports": [
+        {
+          "path": "app/game/systems/explorationProgress.ts",
+          "kind": "import-statement",
+          "original": "./explorationProgress"
+        }
+      ],
+      "format": "esm"
+    },
+    "app/game/systems/explorationRegions.ts": {
+      "bytes": 3706,
+      "imports": [
+        {
+          "path": "app/game/systems/huntLevelCoherenceV157.ts",
+          "kind": "import-statement",
+          "original": "./huntLevelCoherenceV157"
+        },
+        {
+          "path": "app/game/systems/canopyTraversalV112.ts",
+          "kind": "import-statement",
+          "original": "./canopyTraversalV112"
+        },
+        {
+          "path": "app/game/systems/explorationProgress.ts",
+          "kind": "import-statement",
+          "original": "./explorationProgress"
+        },
+        {
+          "path": "app/game/systems/metroidvaniaPilot.ts",
+          "kind": "import-statement",
+          "original": "./metroidvaniaPilot"
+        },
+        {
+          "path": "app/game/systems/iceExplorationRegion.ts",
+          "kind": "import-statement",
+          "original": "./iceExplorationRegion"
+        },
+        {
+          "path": "app/game/systems/expansionExplorationRegions.ts",
+          "kind": "import-statement",
+          "original": "./expansionExplorationRegions"
+        }
+      ],
+      "format": "esm"
+    },
+    "app/game/systems/huntExpansionLayoutsV157.ts": {
+      "bytes": 21597,
+      "imports": [],
+      "format": "esm"
+    },
+    "app/game/worldScreens.ts": {
+      "bytes": 37207,
+      "imports": [],
+      "format": "esm"
+    },
+    "app/game/systems/worldBlueprints.ts": {
+      "bytes": 69196,
+      "imports": [
+        {
+          "path": "app/game/systems/canopyTraversalV112.ts",
+          "kind": "import-statement",
+          "original": "./canopyTraversalV112"
+        },
+        {
+          "path": "app/game/systems/huntLevelCoherenceV157.ts",
+          "kind": "import-statement",
+          "original": "./huntLevelCoherenceV157"
+        },
+        {
+          "path": "app/game/systems/huntExpansionLayoutsV157.ts",
+          "kind": "import-statement",
+          "original": "./huntExpansionLayoutsV157"
+        },
+        {
+          "path": "app/game/worldScreens.ts",
+          "kind": "import-statement",
+          "original": "../worldScreens"
+        }
+      ],
+      "format": "esm"
+    },
+    "ice-hint-proof-entry.ts": {
+      "bytes": 434,
+      "imports": [
+        {
+          "path": "app/game/systems/expansionExplorationRegions.ts",
+          "kind": "import-statement",
+          "original": "./app/game/systems/expansionExplorationRegions"
+        },
+        {
+          "path": "app/game/systems/explorationProgress.ts",
+          "kind": "import-statement",
+          "original": "./app/game/systems/explorationProgress"
+        },
+        {
+          "path": "app/game/systems/explorationRegions.ts",
+          "kind": "import-statement",
+          "original": "./app/game/systems/explorationRegions"
+        },
+        {
+          "path": "app/game/systems/worldBlueprints.ts",
+          "kind": "import-statement",
+          "original": "./app/game/systems/worldBlueprints"
+        },
+        {
+          "path": "app/game/systems/iceExplorationRegion.ts",
+          "kind": "import-statement",
+          "original": "./app/game/systems/iceExplorationRegion"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "stdin.js": {
+      "imports": [],
+      "exports": [
+        "EXPANSION_EXPLORATION_MISSION_IDS",
+        "EXPANSION_EXPLORATION_SPECS",
+        "ICE_THERMAL_RETURN_BRIDGE",
+        "ICE_THERMAL_RETURN_GATE",
+        "ICE_THERMAL_RETURN_GATE_ID",
+        "ICE_THERMAL_RETURN_ROUTE_ID",
+        "applyExpansionExplorationWorld",
+        "applyExplorationWorld",
+        "defaultExplorationProgress",
+        "discoverExpansionRegionRooms",
+        "discoverExplorationRooms",
+        "expansionExplorationSpec",
+        "expansionRegionClimbables",
+        "expansionRegionHazards",
+        "expansionRegionHint",
+        "expansionRegionMapSnapshot",
+        "expansionRegionPlatforms",
+        "expansionRegionRoomAt",
+        "explorationBonuses",
+        "explorationForMission",
+        "explorationRegionHint",
+        "interactWithExpansionRegion",
+        "interactWithExplorationRegion",
+        "isExpansionExplorationMission",
+        "isExplorationMission",
+        "mergeExplorationProgress",
+        "normalizeExplorationProgress",
+        "validateWorldBlueprint",
+        "worldBlueprintFor"
+      ],
+      "entryPoint": "ice-hint-proof-entry.ts",
+      "inputs": {
+        "app/game/systems/explorationProgress.ts": {
+          "bytesInOutput": 6567
+        },
+        "app/game/systems/expansionExplorationRegions.ts": {
+          "bytesInOutput": 28437
+        },
+        "ice-hint-proof-entry.ts": {
+          "bytesInOutput": 0
+        },
+        "app/game/systems/huntLevelCoherenceV157.ts": {
+          "bytesInOutput": 4696
+        },
+        "app/game/systems/canopyTraversalV112.ts": {
+          "bytesInOutput": 3530
+        },
+        "app/game/systems/oserisLevelDesign.ts": {
+          "bytesInOutput": 8560
+        },
+        "app/game/systems/metroidvaniaPilot.ts": {
+          "bytesInOutput": 7274
+        },
+        "app/game/systems/iceExplorationRegion.ts": {
+          "bytesInOutput": 9078
+        },
+        "app/game/systems/explorationRegions.ts": {
+          "bytesInOutput": 2457
+        },
+        "app/game/systems/huntExpansionLayoutsV157.ts": {
+          "bytesInOutput": 17774
+        },
+        "app/game/worldScreens.ts": {
+          "bytesInOutput": 25942
+        },
+        "app/game/systems/worldBlueprints.ts": {
+          "bytesInOutput": 49788
+        }
+      },
+      "bytes": 165413
+    }
+  }
+}

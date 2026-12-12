@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "verifiedAt": "2026-12-12T09:12:03.080558+00:00",
+  "sourceReport": "production/fps-reference-20261212/final/gallery-core/browser-report.json",
+  "sourceReportSha256": "95b47213239dbba4692af6242ee2187599d34eb2c4b948c3daf8a95546d179b9",
+  "qualification": "production/fps-reference-20261212/final/qualification.json",
+  "scope": "Three derived4:3 overviews produced from15 unmodified captures of the corrected52+15 recipe. Sources, raw pixels, tests and reports were not changed. Charged viewport rereading is limited to the two listed current images.",
+  "sheets": [
+    {
+      "family": "classic",
+      "image": "production/fps-reference-20261212/final/previews/classic-4x3/reference-compositions.png",
+      "imageSha256": "da893806423168e8a327373f7d7843a14bd8ac6622d6beb2fd5ddb54a3e41a2e",
+      "contactSheet": "production/fps-reference-20261212/final/previews/classic-4x3/contact-sheet.json",
+      "contactSheetSha256": "6a46f7fe178843bf0be9aa06089bc3adda00267830efa413122962def74c07d0",
+      "selection": "production/fps-reference-20261212/final/preview-selections/classic-4x3/browser-report.json",
+      "selectionSha256": "b44836075a148b207de91d741a75328827562fa6abcebf2bcb501c8a76dbb3fe",
+      "rawSources": 5
+    },
+    {
+      "family": "avp",
+      "image": "production/fps-reference-20261212/final/previews/avp-4x3/reference-compositions.png",
+      "imageSha256": "15097eb73e0db92a4f82401c5200ffa22eceedc718967cf642ecd9fe0c9bb556",
+      "contactSheet": "production/fps-reference-20261212/final/previews/avp-4x3/contact-sheet.json",
+      "contactSheetSha256": "b06679057ebe4a5a8397245dd8ea6fb97441f39a8ab993c697ef6877d6d89d5f",
+      "selection": "production/fps-reference-20261212/final/preview-selections/avp-4x3/browser-report.json",
+      "selectionSha256": "bf773d52d523284e9681134200dc826c6dce263e5c5eb32c2b24831885ae25f5",
+      "rawSources": 5
+    },
+    {
+      "family": "feral",
+      "image": "production/fps-reference-20261212/final/previews/feral-4x3/reference-compositions.png",
+      "imageSha256": "8475d55299c06fb7b625652760092a58734e810cc32b61eedec3643aed59be8a",
+      "contactSheet": "production/fps-reference-20261212/final/previews/feral-4x3/contact-sheet.json",
+      "contactSheetSha256": "edd1d709b97d39a16e4435c35746acd2f005cffd00818219aa9d0695550ad3a0",
+      "selection": "production/fps-reference-20261212/final/preview-selections/feral-4x3/browser-report.json",
+      "selectionSha256": "ae012c3a7d024b31bc293a6cace5af223c7938dcbefdb3df060f0849bfa15935",
+      "rawSources": 5
+    }
+  ],
+  "chargedViewportsViewed": [
+    {
+      "file": "production/fps-reference-20261212/final/native-mobile/native-computer-charging-viewport.png",
+      "sha256": "3a5fe540630860c560a559e7b64c66df18847edacdb1c2b84885cba2c7e60c55",
+      "inkCoverage": 1,
+      "domCollisions": [],
+      "measuredInsetBottomPixels": 63,
+      "review": "Viewed latest actual viewport. Full charge rail is visible above the native announcement or touch footer; computer/connected hands remain visible. Bounded view review, not universal glow or franchise1:1 certification."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/isles/isles-computer-charging-viewport.png",
+      "sha256": "c2f5441a099a76ad561e2e7a7e3f602ec66ce702712e003019156b0fea2e149d",
+      "inkCoverage": 1,
+      "domCollisions": [],
+      "measuredInsetBottomPixels": 116.5,
+      "review": "Viewed latest actual viewport. Full charge rail is visible above the native announcement or touch footer; computer/connected hands remain visible. Bounded view review, not universal glow or franchise1:1 certification."
+    }
+  ]
+}

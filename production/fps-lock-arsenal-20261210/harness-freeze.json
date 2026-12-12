@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-10T20:31:21.353Z",
+  "scope": "Six new QA source files frozen before final qualification; previous scripts remain unchanged.",
+  "files": {
+    "scripts/qa-fps-lock-arsenal-20261210.mjs": "f1ff2e5d71b9b0468eddc879f47015ef637de3c79aa212d04181cc84c0e33ca7",
+    "scripts/qa-fps-lock-arsenal-harness-20261210.mjs": "87adb7089150641ddce30b0d16afc3ad2de0240a98d5a6ccb7676ee57d4c1dd6",
+    "scripts/qa-fps-lock-arsenal-materialize-20261210.mjs": "bfb1cdb496ced5b6748b428df2b4b36763439f765654e65d87ec56350ca91380",
+    "scripts/qa-fps-lock-arsenal-contact-sheet-20261210.mjs": "5b50f40acda6424afba8e6f0a03a2b9b2d1a514178d104d831ca53da90a3e470",
+    "tests/browser/fps-lock-native-20261210.fixture.tsx": "d3c08cd6e9be4cc4384f6d1e9906477424911bd5552538f503b220006dd15c50",
+    "tests/browser/fps-lock-arsenal-gallery-20261210.fixture.tsx": "4d501afb7d36f409c087fa4122f6d1f8090e25739c837625bd47632754b489e5"
+  }
+}

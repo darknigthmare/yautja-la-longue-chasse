@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "scope": "Five exact native source views, inspected after request for handle/channel alignment; approximate pixel geometry only, not canonical certification.",
+  "sources": [
+    {
+      "sourceVisualId": "wolf-plasma-pistol-avpr",
+      "src": "/assets/produced-arsenal/wolf-plasma-pistol-avpr.png",
+      "sha256": "db044473d493e97a9ba8e85becd049ba6dcff5373d12220d5b4c4472daa76199",
+      "width": 1536,
+      "height": 1024,
+      "primary": {
+        "axis": [
+          [
+            305,
+            493
+          ],
+          [
+            222,
+            773
+          ]
+        ],
+        "widthPx": 90
+      },
+      "support": null,
+      "uncertaintyPx": 12,
+      "evidence": "direct-image-plane-working-measurement",
+      "axisOrder": "neck/working-end to heel/pommel; not a physical dimension",
+      "note": "Image inspected directly. Width is an approximate section of the actual grip, not its trigger guard or the entire hand."
+    },
+    {
+      "sourceVisualId": "golden-angel-sword-r2",
+      "src": "/assets/produced-arsenal/golden-angel-sword-r2.png",
+      "sha256": "35c3e806d1bd8b396fca5a08de547ca2e5f4f2aee2b8b7d22a99a8f5f6d81b27",
+      "width": 1024,
+      "height": 1536,
+      "primary": {
+        "axis": [
+          [
+            744,
+            351
+          ],
+          [
+            851,
+            146
+          ]
+        ],
+        "widthPx": 52
+      },
+      "support": null,
+      "uncertaintyPx": 10,
+      "evidence": "direct-image-plane-working-measurement",
+      "axisOrder": "neck/working-end to heel/pommel; not a physical dimension",
+      "note": "Image inspected directly. Width is an approximate section of the actual grip, not its trigger guard or the entire hand."
+    },
+    {
+      "sourceVisualId": "broken-tusk-rifle-neca",
+      "src": "/assets/produced-arsenal/broken-tusk-rifle-neca.png",
+      "sha256": "93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab",
+      "width": 1536,
+      "height": 1024,
+      "primary": {
+        "axis": [
+          [
+            338,
+            365
+          ],
+          [
+            295,
+            505
+          ]
+        ],
+        "widthPx": 95
+      },
+      "support": {
+        "axis": [
+          [
+            725,
+            417
+          ],
+          [
+            720,
+            539
+          ]
+        ],
+        "widthPx": 79
+      },
+      "uncertaintyPx": 15,
+      "evidence": "direct-image-plane-working-measurement",
+      "axisOrder": "neck/working-end to heel/pommel; not a physical dimension",
+      "note": "Image inspected directly. Width is an approximate section of the actual grip, not its trigger guard or the entire hand."
+    },
+    {
+      "sourceVisualId": "emissary1-rifle-packout-view-neca",
+      "src": "/assets/produced-arsenal/emissary1-rifle-packout-view-neca.png",
+      "sha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
+      "width": 887,
+      "height": 1774,
+      "primary": {
+        "axis": [
+          [
+            485,
+            1297
+          ],
+          [
+            579,
+            1345
+          ]
+        ],
+        "widthPx": 52
+      },
+      "support": {
+        "axis": [
+          [
+            246,
+            859
+          ],
+          [
+            246,
+            979
+          ]
+        ],
+        "widthPx": 47
+      },
+      "uncertaintyPx": 14,
+      "evidence": "direct-image-plane-working-measurement",
+      "axisOrder": "neck/working-end to heel/pommel; not a physical dimension",
+      "note": "Image inspected directly. Width is an approximate section of the actual grip, not its trigger guard or the entire hand."
+    },
+    {
+      "sourceVisualId": "emissary2-rifle-packout-view-neca",
+      "src": "/assets/produced-arsenal/emissary2-rifle-packout-view-neca.png",
+      "sha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
+      "width": 968,
+      "height": 1624,
+      "primary": {
+        "axis": [
+          [
+            435,
+            1204
+          ],
+          [
+            352,
+            1263
+          ]
+        ],
+        "widthPx": 50
+      },
+      "support": {
+        "axis": [
+          [
+            675,
+            795
+          ],
+          [
+            675,
+            896
+          ]
+        ],
+        "widthPx": 41
+      },
+      "uncertaintyPx": 14,
+      "evidence": "direct-image-plane-working-measurement",
+      "axisOrder": "neck/working-end to heel/pommel; not a physical dimension",
+      "note": "Image inspected directly. Width is an approximate section of the actual grip, not its trigger guard or the entire hand."
+    }
+  ]
+}

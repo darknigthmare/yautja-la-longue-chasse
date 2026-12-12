@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "derived-technical-contact-sheet",
+  "file": "production/fps-reference-20261212/final/previews/feral-4x3/reference-compositions.png",
+  "sha256": "8475d55299c06fb7b625652760092a58734e810cc32b61eedec3643aed59be8a",
+  "sourceReport": "production/fps-reference-20261212/final/preview-selections/feral-4x3/browser-report.json",
+  "sourceReportSha256": "ae012c3a7d024b31bc293a6cace5af223c7938dcbefdb3df060f0849bfa15935",
+  "generator": "scripts/qa-fps-reference-contact-sheet-20261212.mjs",
+  "generatorSha256": "cb10796244502c76b8f429c4ef3d4982464f00d317a4ad86920db128a5b8185d",
+  "sources": [
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-feral-reference-4x3-rest-idle-default.png",
+      "sha256": "ce2db961def397c3460fee7c8952a052e6a3a840c10f3cbcc121906739c15a67",
+      "selected": "weapon:rifle",
+      "family": "feral",
+      "requestedState": "default",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-feral-reference-4x3-rest-idle-default.png",
+      "sha256": "5ec6135355522dce2b0cf7fca5fceb1ae2644ae83cfb229271c0e3efd724f498",
+      "selected": "weapon:plasma-caster",
+      "family": "feral",
+      "requestedState": "default",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-feral-reference-4x3-rest-charge-default.png",
+      "sha256": "8090988b1d51aa83fd48da52ac7909d8b8beb7171f8547c595d5542bb58a3f14",
+      "selected": "weapon:plasma-caster",
+      "family": "feral",
+      "requestedState": "default",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-idle-extended.png",
+      "sha256": "50775214e4839dad1924c1927209e3b96556872515ace9f3429531821a31e402",
+      "selected": "weapon:wristblades",
+      "family": "feral",
+      "requestedState": "extended",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-heal-extended.png",
+      "sha256": "94b11ebdde1385b253c3adbf741806b1e19dcd37c56ef213676f90021122a03a",
+      "selected": "weapon:wristblades",
+      "family": "feral",
+      "requestedState": "extended",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    }
+  ],
+  "scope": "Unmodified raw captures resized without aspect-ratio distortion in a labelled comparison sheet. Not new game art, played attacks, ownership, or artistic certification."
+}

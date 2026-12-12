@@ -35,7 +35,35 @@ const ticks=(state,input,seconds)=>{
   return all;
 };
 
-for(const weapon of G.WEAPONS) test(`equipped ${weapon.id} reaches a real target with its shared weapon identity`,()=>{
+// Melee with a support item selected invokes the shared wristblades. Its
+// separate primary action is covered by the model-aware equipment suite.
+const supportIds = new Set(['wrist-gauntlet','wrist-shield','articulated-arm','recon-drone']);
+for(const id of supportIds) test(`melee with ${id} uses the native wristblades without activating the support item`,()=>{
+  assert.ok(G.WEAPONS.some(weapon=>weapon.id===id));
+  const loadout=kit(id),state=G.createIslesEquipmentV268(loadout),input=base(loadout);
+  const ammo={...state.ammo},charges={...state.charges};
+  input.targets[0].z=11.2;
+  const first=G.stepIslesEquipmentV268(state,{...input,melee:true});
+  assert.equal(state.melee.profile.weaponId,'wristblades');
+  assert.equal(state.stamina,state.maxStamina-state.weapons.wristblades.staminaCost);
+  const results=[first,...ticks(state,input,1.5)];
+  const hits=results.flatMap(step=>step.hits);
+  assert.equal(hits.length,1);
+  assert.ok(hits[0].melee&&hits[0].weapon==='wristblades'&&hits[0].targetId==='prey'&&hits[0].amount>0);
+  assert.deepEqual(results.flatMap(step=>step.fired),[]);
+  assert.deepEqual(results.flatMap(step=>step.events),['slash','hit']);
+  assert.equal(state.energy,state.maxEnergy);
+  assert.equal(state.cooldowns[id],undefined);
+  assert.equal(state.chargeWeapon,null);
+  assert.equal(state.weaponMechanics,undefined);
+  assert.deepEqual(state.ammo,ammo);
+  assert.deepEqual(state.charges,charges);
+  assert.deepEqual(state.projectiles,[]);
+  assert.deepEqual(state.gadgets,[]);
+  assert.deepEqual(state.marks,{});
+});
+
+for(const weapon of G.WEAPONS.filter(weapon=>!supportIds.has(weapon.id))) test(`equipped ${weapon.id} reaches a real target with its shared weapon identity`,()=>{
   const loadout=kit(weapon.id),state=G.createIslesEquipmentV268(loadout),input=base(loadout);
   const results=[];
   if(weapon.projectileSpeedPx<=0){
