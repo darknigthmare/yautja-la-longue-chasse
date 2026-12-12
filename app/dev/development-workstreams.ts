@@ -2,11 +2,11 @@ import type { DevRecentFilter } from "./recent-additions";
 import { devSearchMatches } from "./search";
 
 export const DEV_WORKSTREAM_REVIEW = {
-  "date": "2026-12-11",
-  "reviewedAt": "2026-12-11T00:55:40Z",
-  "timeLabel": "1 h 55 (Paris)",
-  "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
-  "catalogueCommit": "534ca152eb6f1a067e9d03fe0c24c110b846577e"
+  "date": "2026-12-12",
+  "reviewedAt": "2026-12-12T10:31:00Z",
+  "timeLabel": "11 h 31 (Paris)",
+  "baseCommit": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+  "catalogueCommit": "b4d823e22afa80134b1e4e5758f94f4acac0135e"
 } as const;
 
 export interface DevDevelopmentWorkstream {
@@ -39,14 +39,14 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "voix",
       "reprise"
     ],
-    "commit": "46db4615390d97f63d8e542d63cd950cbb0260ea",
+    "commit": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
     "status": "composed",
-    "scope": "Ce premier raccord est présent dans le candidat consulté. Les paquets locaux conservent leur observation et sa date, puis leur réception et leur accusé distincts. La reprise utilise les deux décodeurs natifs. Les cinq points SYS17 ciblés restent partiels : un seul saut, 64 paquets par sortie, aucun réseau général ni clôture d’AUD-07."
+    "scope": "Le rapport peut être relayé quatre fois dans le groupe. Chaque envoi occupe 0,8 seconde de simulation. La pause et la reprise conservent les acquittements. Les cinq points SYS17 et AUD-07 restent en cours."
   },
   {
     "id": "field-tool-service-v1",
-    "title": "Forge · Service du Flaying Tool",
-    "summary": "Confier le même outil au poste, conserver les gestes commencés et reprendre le renfort après trois gestes confirmés.",
+    "title": "Forge · Dépôt et remise au même poste",
+    "summary": "Retrouver la commande du Flaying Tool au marché, aux Forges ou sur le vaisseau personnel sélectionné.",
     "keywords": [
       "Flaying",
       "Tool",
@@ -58,16 +58,25 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "suspension",
       "reprise",
       "remise",
-      "AUD-08"
+      "AUD-08",
+      "V2",
+      "poste",
+      "physique",
+      "Homeworld",
+      "coque",
+      "vaisseau personnel",
+      "ancienne commande",
+      "prise en charge"
     ],
-    "commit": "a48e3ad1453c6bbf4b63c7c9b65d82f09d2e692d",
+    "commit": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02",
     "status": "composed",
-    "scope": "Ce lot est présent dans le candidat consulté. Le dépôt paie une fois deux matières, conserve trois gestes et attend la remise du même outil. Le vrai writer protège la commande, son propriétaire et les écritures rejouées. Les recettes, le renfort et ce service sont des règles originales du jeu ; AUD-08 reste ouvert."
+    "scope": "Les trois gestes et la remise exigent le poste du dépôt. Une ancienne commande sans poste peut y être reprise explicitement, sans payer une seconde fois. Le vaisseau de clan et les écrans distants restent exclus. AUD-08 reste ouvert.",
+    "pullRequest": 326
   },
   {
     "id": "arsenal-reference-links-v264",
-    "title": "Arsenal · Raccords exacts V264 et V265",
-    "summary": "Retrouver Anubis et Ahab, puis sept raccords supplémentaires : drone Witch, boucliers Lasershot et Kwei, gantelets Viper droit et gauche, disque Cleopatra et tentacule Clan Leader.",
+    "title": "Arsenal · Références V264 à V266",
+    "summary": "Retrouver Anubis et Ahab, les sept raccords V265 et le choix du poignet pour le tentacule Clan Leader.",
     "keywords": [
       "V264",
       "Anubis",
@@ -94,12 +103,20 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "gauche",
       "disque",
       "Smart Disc",
-      "tentacule"
+      "tentacule",
+      "V266",
+      "poignet",
+      "exclusif",
+      "chargement",
+      "chaîne",
+      "complète",
+      "sept",
+      "occlusion"
     ],
-    "commit": "81031fed1b67b2c51f25f69ed5bf0413f417c9ba",
+    "commit": "67a26f2a5497ce3f5a810d02876358d5f003a810",
     "status": "composed",
-    "scope": "Les deux lots sont présents dans le candidat consulté. V264 conserve Anubis Eye of Ra et Ahab à trois lames ; V265 ajoute sept références sans dupliquer les précédentes. La PR #325 a été fusionnée dans la branche de continuation le 11 décembre 2026. Les modèles, masters et montages gardent leur édition et leur côté. Exalted reste ouvert faute de preuve d’une paire complète. Aucun PNG, déblocage ou statut artistique n’est promu ; les recettes isolées ne qualifient pas la campagne ni les occlusions avec l’armure.",
-    "pullRequest": 325
+    "scope": "Le montage droit passe derrière le torse et remplace le gauche. Pendant le chargement, l’image entière attend les sept pièces. La paire Exalted, les deux épaules et la revue artistique restent ouvertes. Les masters V265 de la PR #325 sont conservés.",
+    "pullRequest": 327
   },
   {
     "id": "residence-forge-visible",
@@ -163,8 +180,8 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
   },
   {
     "id": "biomask-lifecycle",
-    "title": "Biomask · Dégâts, réseau et campagne V3",
-    "summary": "La V3 prolonge le cycle du masque par les impacts humains des Îles, sa présentation réseau et les retours des hôtes spécialisés.",
+    "title": "Biomask · Pose et contact au sol V4",
+    "summary": "Retrait, coque déposée, impacts et reprise suivent la même pièce. Les gestes physiques sont audibles à distance dans les Îles.",
     "keywords": [
       "masque",
       "biomasque",
@@ -180,15 +197,15 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "V2",
       "V3"
     ],
-    "commit": "8a535b4829800832c3a04e0e927c7f541200b87d",
+    "commit": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
     "pullRequest": 319,
-    "status": "open",
-    "scope": "Le candidat consulté reprend la V2 au jalon 338ffbe9. Cette suite V3 reste dans la PR ouverte ; ses contacts, son réseau et ses retours spécialisés ne sont pas déclarés intégrés. L’atelier accessible plus haut utilise le compositeur déjà présent. La fidélité visuelle et sonore garde sa revue propre."
+    "status": "composed",
+    "scope": "Le masque au sol garde son identité et sa propre intégrité. La reprise des anciennes archives ambiguës demande une confirmation. Le laboratoire autonome reste distinct de la campagne et du réseau."
   },
   {
     "id": "biomask-bare-anatomy",
     "title": "Biomasks · Comparaison sans armure",
-    "summary": "L’atelier anatomique isole les quinze pièces du corps et le masque, corrige la reprise des images et les limites des réglages de taille.",
+    "summary": "Comparer les quinze pièces du corps et le masque, les images rechargées et les limites de taille des ajustements.",
     "keywords": [
       "masque",
       "biomasque",
@@ -203,13 +220,13 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
     ],
     "commit": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd",
     "pullRequest": 316,
-    "status": "draft",
-    "scope": "Le candidat consulté contient ce jalon ; la PR reste en brouillon et non fusionnée dans main. Jeune et Chasseuse réutilisent encore la tête Classique ; les équipements peints dans une pièce anatomique restent visibles. Les réglages et poses ne sont pas tous qualifiés."
+    "status": "composed",
+    "scope": "Les pièces anatomiques peuvent conserver des protections peintes. Les réglages personnels restent propres à la tête, au masque et au gabarit. La revue de toutes les poses reste ouverte."
   },
   {
     "id": "modular-v262",
-    "title": "Personnage modulaire · Conduite et Canopy V262",
-    "summary": "La continuation étend les poses de conduite, les appuis mobiles, les prises Canopy et les raccords de l’arsenal.",
+    "title": "Personnage modulaire · Conduite et Canopy V266",
+    "summary": "Retrouver les poses de conduite, les appuis, le portage du harnais et le guidage tenant compte de son encombrement.",
     "keywords": [
       "modulaire",
       "animation",
@@ -223,17 +240,19 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "V261",
       "V262",
       "Canopy",
-      "conduite"
+      "conduite",
+      "V266",
+      "harnais"
     ],
-    "commit": "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+    "commit": "f69c3aee22d9f8ff9bc044614dd1a27c61b278ff",
     "pullRequest": 318,
-    "status": "draft",
-    "scope": "Le candidat consulté reprend la V260 au jalon 16084af4. Les deux commits suivants restent sur cette branche en brouillon. Les appuis et les sources sont suivis par modèle ; ce suivi ne qualifie pas toutes les silhouettes ni toutes les combinaisons d’équipement et de pose."
+    "status": "composed",
+    "scope": "Le tracé vérifie le passage du corps et du Canopy. Un refus ne supprime pas la destination. Le jeu ne choisit pas de détour automatique. Les autres poses conservent leurs vérifications propres."
   },
   {
     "id": "trophies-v282",
-    "title": "Trophées · Anatomies et victoires V282",
-    "summary": "Le chantier ajoute des profils anatomiques par type de proie et des poses de victoire qui peuvent être interrompues.",
+    "title": "Trophées · Anatomies V282 et conservation V288",
+    "summary": "Suivre les pièces par donneur et retrouver les contacts de prélèvement, le contour des dents et leur conservation.",
     "keywords": [
       "gore",
       "anatomie",
@@ -246,15 +265,15 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "rugissement",
       "V282"
     ],
-    "commit": "f8e21b0206c604a9e4165e7f98dea7a1080e1186",
+    "commit": "4c31caa92b05a2168562d6d2577de329d94585b1",
     "pullRequest": 317,
-    "status": "draft",
-    "scope": "Le candidat consulté contient ce jalon et ses corrections communes de prélèvement. La PR reste en brouillon et non fusionnée dans main. Les variantes d’anatomie et les sources de chaque proie restent à relire avant validation artistique."
+    "status": "composed",
+    "scope": "La dent du Hell-Hound reprend les pixels de la mâchoire. Les vues brutes et préparées gardent une seule identité par prise. Les conditions de collecte et la revue artistique restent distinctes."
   },
   {
     "id": "life-paths-v9",
-    "title": "Parcours de vie · Recherche de Saal et succession V10",
-    "summary": "La branche poursuit l’enquête, la mémoire et la succession par la recherche spatiale de Saal.",
+    "title": "Parcours de vie · Le signal de Saal V10",
+    "summary": "Poursuivre la recherche du prototype OR-7 dans le système Oseris avec le même chasseur et le même navire.",
     "keywords": [
       "enfance",
       "naissance",
@@ -275,15 +294,15 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "spatial",
       "mémoire"
     ],
-    "commit": "c442d2d31b25d524d18fec97f795254a6fa7a916",
+    "commit": "6ca7b965a291f98d40f6da19bf171826146d69cb",
     "pullRequest": 315,
-    "status": "draft",
-    "scope": "Le candidat consulté reprend la V5 au jalon c44faab3. Cette suite V10 reste dans la PR en brouillon ; sa recherche spatiale, sa mémoire et sa succession ne sont pas déclarées intégrées. Les accès de campagne du catalogue gardent leurs conditions normales et les preuves de branche leur périmètre propre."
+    "status": "composed",
+    "scope": "Le rapport, la position du navire et les relevés conditionnent cette étape. Les mesures d’un contact mobile sont à reprendre après retrait. Le rapport achevé ne verse pas de nouvelle récompense."
   },
   {
     "id": "phg-v284",
-    "title": "Arsenal PHG · Voix et équipements actifs V284",
-    "summary": "Les suites PHG prolongent les voix continues, les dispositifs physiques et les effets ou statuts d’équipement des Îles.",
+    "title": "Arsenal PHG · Voix et pigments V285",
+    "summary": "Comparer les clics articulés, les effets de recul et les pigments des équipements.",
     "keywords": [
       "PHG",
       "piège",
@@ -300,17 +319,19 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "V283",
       "V284",
       "capteur",
-      "Crossbolt"
+      "Crossbolt",
+      "V285",
+      "clics"
     ],
-    "commit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+    "commit": "d3555d1ccb81f62170ff89967845527291d1f248",
     "pullRequest": 312,
-    "status": "draft",
-    "scope": "Le candidat consulté reprend la V281 au jalon e719cf69. Les quatre commits suivants restent dans la PR en brouillon. Les recettes locales, la qualification générale et la revue artistique gardent leur portée propre ; les essais PHG du catalogue ne sont pas présentés comme une intégration V284."
+    "status": "composed",
+    "scope": "Les accents synthétiques du clic suivent le visage. Les enregistrements sans repères de performance gardent une courbe générique. Les voix de contrats restent soumises à acquisition."
   },
   {
     "id": "reserve-continuation-v6",
-    "title": "Réserve · Chasseur et faunes animées V6",
-    "summary": "La suite raccorde le chasseur modulaire, améliore la lecture des captifs et ajoute les animations des faunes de la Réserve.",
+    "title": "Réserve · Capture et faune native V9",
+    "summary": "Suivre les captifs, les largages et les huit espèces issues des Isles dans une réserve de test.",
     "keywords": [
       "réserve",
       "parachutes",
@@ -326,17 +347,18 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "stase",
       "mobilité",
       "faune",
-      "modulaire"
+      "modulaire",
+      "V9"
     ],
-    "commit": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+    "commit": "3727c5731766a7e4d6f0da9663222e33427b782d",
     "pullRequest": 314,
-    "status": "open",
-    "scope": "Le candidat consulté reprend la V5 au jalon 08ac600f. Les deux commits suivants restent dans cette PR ouverte. L’essai Réserve disponible plus haut utilise la composition consultée ; les nouveaux visuels V6 et leurs animations conservent leurs propres preuves."
+    "status": "composed",
+    "scope": "Les espèces des Isles ont des vues fixes, les cycles complets restent à produire. Le registre de test se réinitialise à chaque nouvel essai."
   },
   {
     "id": "planetary-v1",
-    "title": "Planètes · Orbites, régions et camps durables",
-    "summary": "La branche développe les orbites persistantes, 120 régions et des camps durables pour les reconnaissances.",
+    "title": "Planètes · Orbites, régions et réserve de Medicomp",
+    "summary": "Explorer les orbites, les rencontres régionales et le dépôt médical de chaque camp établi.",
     "keywords": [
       "planète",
       "lune",
@@ -353,15 +375,15 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "régions",
       "camp durable"
     ],
-    "commit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+    "commit": "996d823b2fe581a4d63eeafd552324fe46b87220",
     "pullRequest": 322,
-    "status": "draft",
-    "scope": "Cette PR en brouillon part de main et n’appartient pas au candidat consulté. Ses régions, camps persistants et reconnaissances restent sur leur branche dédiée ; leurs fiches ne deviennent pas implicitement des campagnes complètes, des boutiques ou des intérieurs. Les preuves de branche ne qualifient pas le candidat consulté."
+    "status": "composed",
+    "scope": "La reconnaissance garde le camp et ses six places communes de ravitaillement. Le dépôt de Medicomp est local à la région. La visite ne crée aucun crédit de soin à bord."
   },
   {
     "id": "fps-native-v1",
     "title": "Vues FPS · Mobile et poste d’affût",
-    "summary": "La branche poursuit les vues FPS des chasses natives et des Îles avec le canon, l’acquisition réelle et l’arsenal natif.",
+    "summary": "Comparer les trois vues en pause dans une chasse compatible. Les Îles utilisent leur propre caméra.",
     "keywords": [
       "FPS",
       "première personne",
@@ -377,27 +399,134 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
     ],
     "commit": "304340431fb143bdad4a5c0a8c1d98c317162744",
     "pullRequest": 323,
-    "status": "draft",
-    "scope": "Cette PR en brouillon part de main et n’appartient pas au candidat consulté. Ses vues et son acquisition restent sur cette branche ; leurs essais bornés ne prouvent ni une victoire complète ni une fidélité artistique 1:1. Les accès existants du catalogue conservent le code réellement composé."
+    "status": "composed",
+    "scope": "L’axe natif et la projection en perspective conservent la simulation. Les captures en première personne ne valident pas une campagne complète ni toute la gestuelle."
   },
   {
     "id": "integration-resume",
-    "title": "Intégration · Chasse, clinique et sauvegardes",
-    "summary": "Le jalon H réunit les quatre premières continuations : audience ajournable, forge visible au foyer, références V263 et catalogue de développement.",
+    "title": "Bible · Huit premières continuations",
+    "summary": "Revoir l’audience, le foyer, les références V263 à V265, le catalogue, la radio et le service initial de l’outil.",
     "keywords": [
-      "intégration",
-      "fusion",
-      "clinique",
-      "prothèse",
-      "sauvegarde",
-      "rendu",
-      "récupération",
-      "qualification"
+      "Bible",
+      "continuation",
+      "catalogue",
+      "V263",
+      "V264",
+      "V265",
+      "V1"
     ],
-    "commit": "a7fc0084ca74bf8974ec9629da40019b8034bb28",
+    "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
     "pullRequest": 321,
     "status": "composed",
-    "scope": "Ce jalon est présent dans le candidat consulté. La PR #321 contient ces quatre lots et leur inventaire admis ; elle reste distincte de main au relevé. Les corrections et suites ajoutées au candidat consulté gardent des preuves identifiées par leur vraie source. Les autres suites de PR affichées ici ne sont pas déclarées intégrées."
+    "scope": "Le jalon de la PR #321 contient huit lots. Les postes physiques et le poignet droit ont ensuite rejoint la composition commune par deux sources distinctes. Les résultats d’un jalon ne qualifient pas les changements ultérieurs."
+  },
+  {
+    "id": "reserve-sectors",
+    "title": "Réserve · Secteurs et établi",
+    "summary": "Essayer les grands secteurs et le largage en 2D.",
+    "keywords": [
+      "secteur",
+      "largage",
+      "2D",
+      "établi"
+    ],
+    "commit": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
+    "pullRequest": 324,
+    "status": "composed",
+    "scope": "Les corrections communes touchent aussi les anatomies et l’établi. Les essais de Réserve gardent leurs propres données temporaires."
+  },
+  {
+    "id": "clinical-integration",
+    "title": "Intégration · Clinique et sauvegardes",
+    "summary": "Relire le dossier clinique et contrôler les bras et jambes dans les scènes natives.",
+    "keywords": [
+      "clinique",
+      "soins",
+      "reconstruction",
+      "prothèse",
+      "bras",
+      "jambe"
+    ],
+    "commit": "b4d823e22afa80134b1e4e5758f94f4acac0135e",
+    "pullRequest": 328,
+    "status": "composed",
+    "scope": "La reconstruction se déroule au poste de traitement du vaisseau ou au pavillon du clan. L’inspection et la traversée suivent le dossier enregistré. Le relevé n’atteste ni la fusion ni la validation artistique."
+  },
+  {
+    "id": "skinner-earth",
+    "title": "Skinner · Vues V3 et contrat terrestre",
+    "summary": "Retrouver le couvre-bouche cousu, les configurations modulaires et le réseau électrique de New York.",
+    "keywords": [
+      "Skinner",
+      "couvre-bouche",
+      "coutures",
+      "New York",
+      "électricité",
+      "Spider-Man"
+    ],
+    "commit": "c893a24a729e3b0fe0020b0af147af84bd232dea",
+    "pullRequest": 329,
+    "status": "composed",
+    "scope": "Le passage manuel des portes et les circuits du quartier appartiennent au contrat. Les vues statiques supplémentaires restent des références."
+  },
+  {
+    "id": "biomask-followup",
+    "title": "Biomask · Suite physique V6",
+    "summary": "Suivre la suite des contacts, de la récupération et des échanges réseau.",
+    "keywords": [
+      "V6",
+      "coque",
+      "réseau"
+    ],
+    "commit": "8614c588ea7833916acb2eb244baea0817f4e8e7",
+    "pullRequest": 319,
+    "status": "open",
+    "scope": "Le jalon V4 a son propre accès dans le catalogue. Le lien ci-dessous suit une révision distincte de la branche."
+  },
+  {
+    "id": "fps-followup",
+    "title": "FPS · Apparence des mains et ordinateur de poignet",
+    "summary": "Consulter le travail de cadrage sur les prises en main et le poignet.",
+    "keywords": [
+      "mains",
+      "ordinateur",
+      "poignet"
+    ],
+    "commit": "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8",
+    "pullRequest": 323,
+    "status": "draft",
+    "scope": "Le parcours Vey correspond au premier jalon. Les variantes plus récentes restent rattachées à cette révision."
+  },
+  {
+    "id": "wolf-articulation",
+    "title": "Atelier · Articulation Wolf V2",
+    "summary": "Suivre la branche dédiée au double montage et aux articulations.",
+    "keywords": [
+      "Wolf",
+      "plasmacaster",
+      "double",
+      "articulations"
+    ],
+    "commit": "6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f",
+    "pullRequest": 330,
+    "status": "open",
+    "scope": "Le jalon est consultable sur GitHub. Le catalogue ne propose pas de session propre à cette branche."
+  },
+  {
+    "id": "shared-appearance",
+    "title": "Jungle Hunter · Apparence partagée V6",
+    "summary": "Consulter les finitions, les pigments et le suivi des raccords morphologiques.",
+    "keywords": [
+      "Jungle Hunter",
+      "apparence",
+      "skins",
+      "V6",
+      "morphologie"
+    ],
+    "commit": "3f132911b587346c148174a20d2a79a1cf47dc45",
+    "pullRequest": 331,
+    "status": "draft",
+    "scope": "Le jalon garde ses preuves propres. L’atelier existant ne vaut pas vérification des dix-sept cadrages de cette révision."
   }
 ];
 
@@ -412,5 +541,5 @@ export function devWorkstreamPullRequestUrl(item: DevDevelopmentWorkstream) {
 export function filterDevDevelopmentWorkstreams(query: string, access: DevRecentFilter = "all") {
   if (access !== "all" && access !== "development") return [];
   return DEV_DEVELOPMENT_WORKSTREAMS.filter(item => devSearchMatches(query,
-    [item.id, item.title, item.summary, ...item.keywords, item.scope].join(" ")));
+    [item.id, item.title, item.summary, ...item.keywords, item.scope, item.pullRequest ? `PR #${item.pullRequest}` : ""].join(" ")));
 }

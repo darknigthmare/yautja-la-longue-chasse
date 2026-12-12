@@ -63,8 +63,8 @@ try {
   // Each added access retains the exact commit where its own document exists.
   // Fetch only missing commit/tree metadata; never materialize document bodies.
   const documents = [...new Set(expectedEntries.map(item => item.source))].sort();
-  assert.equal(expectedEntries.length, 38);
-  assert.equal(documents.length, 38, "Every access keeps its distinct production document");
+  assert.equal(expectedEntries.length, 48);
+  assert.equal(documents.length, 48, "Every access keeps its distinct production document");
   const byCommit = new Map();
   for (const item of expectedEntries) {
     const commit = item.sourceCommit ?? review.catalogueCommit;
@@ -154,16 +154,17 @@ try {
   await page.evaluate(() => { localStorage.setItem("catalogue-proof", "campaign-kept"); sessionStorage.setItem("catalogue-proof", "session-kept"); });
   await page.goto(baseUrl + "/dev");
   await page.locator('[data-dev-travel][data-dev-interactive="true"]').waitFor();
-  assert.equal(await page.locator("[data-dev-recent-card]").count(), 38);
-  assert.equal(await page.locator("[data-dev-workstream]").count(), 16);
-  report.checks.push("38 available entries and 16 dated source or composed checkpoints");
-  for (const id of ["amengi-campaigns", "arsenal-articulated", "hunt-support-facilities", "companion-departure", "predator-1987", "planetary-reconnaissance", "planetary-encounters-v4"]) {
+  assert.equal(await page.locator("[data-dev-recent-card]").count(), 48);
+  assert.equal(await page.locator("[data-dev-workstream]").count(), 23);
+  report.checks.push("48 available entries and 23 dated source or composed checkpoints");
+  for (const id of ["amengi-campaigns", "arsenal-articulated", "hunt-support-facilities", "companion-departure", "predator-1987", "planetary-reconnaissance", "planetary-encounters-v4",
+    "planetary-medicomp", "pack-justice", "pit-career", "life-saal", "trophy-conservation", "canopy-guidance", "regional-watch", "ocular-relay", "prosthetics"]) {
     const card = page.locator(`[data-dev-recent-card="${id}"]`);
     assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
     assert.equal(await card.locator('a[href="/"]').count(), 1);
     assert.equal(await card.locator("[data-dev-recent-launch]").count(), 0);
   }
-  report.checks.push("Six composed campaign guides keep their real menu access and never launch a temporary fixture");
+  report.checks.push("Sixteen composed campaign guides keep their real menu access and never launch a temporary fixture");
 
   const cycleLab = page.locator('[data-dev-recent-card="biomask-cycle-lab"]');
   assert.equal(await cycleLab.locator('[data-access="lab"]').count(), 1);
@@ -188,7 +189,7 @@ try {
     .evaluateAll(elements => elements.map(element => element.getAttribute("href")).sort());
   assert.deepEqual(sourceLinks, expectedEntries.map(item =>
     `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${item.sourceCommit ?? review.catalogueCommit}/${item.source}`).sort());
-  report.checks.push("All 38 rendered source links resolve at their exact source commit");
+  report.checks.push("All 48 rendered source links resolve at their exact source commit");
   for (const id of ["contact-radio-v1", "field-tool-service-v1"]) {
     const card = page.locator('[data-dev-recent-card="' + id + '"]');
     assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
@@ -202,13 +203,13 @@ try {
   assert.equal(await continuedReferences.locator('[data-dev-recent-launch="dev-hunter-appearance"]').count(), 1);
   await continuedReferences.locator("summary").click();
   assert.match(await continuedReferences.locator("details").innerText(), /Exalted reste une référence seule/);
-  assert.equal(await continuedReferences.locator('a[href$="/docs/official-arsenal-reference-links-v265.md"]').getAttribute("href"),
-    `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${review.catalogueCommit}/docs/official-arsenal-reference-links-v265.md`);
+  assert.equal(await continuedReferences.locator('a[href$="/docs/clan-leader-right-wrist-v266.md"]').getAttribute("href"),
+    `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${review.catalogueCommit}/docs/clan-leader-right-wrist-v266.md`);
   const continuedCheckpoint = page.locator('[data-dev-workstream="arsenal-reference-links-v264"]');
   assert.equal(await continuedCheckpoint.locator("[data-dev-workstream-link]").getAttribute("href"),
-    "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/81031fed1b67b2c51f25f69ed5bf0413f417c9ba");
+    "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/67a26f2a5497ce3f5a810d02876358d5f003a810");
   assert.equal(await continuedCheckpoint.locator("[data-dev-workstream-pr]").getAttribute("href"),
-    "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/325");
+    "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/327");
   for (const query of ["V265 Witch", "V265 Lasershot", "V265 Viper droit", "V265 Viper gauche",
     "V265 Kwei", "V265 Cleopatra", "V265 Clan Leader"]) {
     await page.locator("[data-dev-recent-search]").fill(query);
@@ -217,13 +218,61 @@ try {
     assert.equal(await continuedReferences.locator('[data-dev-recent-launch="dev-hunter-appearance"]').count(), 1);
   }
   await page.locator("[data-dev-recent-search]").fill("");
-  report.checks.push("Radio and deposited-tool routes keep campaign access; the existing appearance entry discovers all seven V265 references beside V264, with their pinned source and Exalted open");
-
+  for (const [query, access, id, source] of [
+    ["Flaying poste V2", "campaign", "field-tool-service-v1", "docs/gameplay/field-tool-post-v2.md"],
+    ["V266 poignet droit", "session", "arsenal-reference-links-v264", "docs/clan-leader-right-wrist-v266.md"],
+  ]) {
+    await page.locator("[data-dev-recent-search]").fill(query);
+    await page.locator("[data-dev-recent-access]").selectOption(access);
+    const card = page.locator('[data-dev-recent-card="' + id + '"]');
+    assert.equal(await page.locator("[data-dev-recent-card]").count(), 1);
+    assert.equal(await page.locator("[data-dev-workstream]").count(), 0);
+    assert.equal(await card.locator('[data-access="' + access + '"]').count(), 1);
+    assert.equal(await card.locator('a[href$="/' + source + '"]').getAttribute("href"),
+      `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${review.catalogueCommit}/${source}`);
+    await page.locator("[data-dev-recent-access]").selectOption(access === "campaign" ? "session" : "campaign");
+    assert.equal(await page.locator("[data-dev-recent-card]").count(), 0);
+    assert.equal(await page.locator("[data-dev-workstream]").count(), 0);
+    await page.locator("[data-dev-recent-access]").selectOption("all");
+    assert.equal(await page.locator("[data-dev-recent-card]").count(), 1);
+    assert.equal(await page.locator("[data-dev-workstream]").count(), 1);
+  }
+  for (const query of ["Flaying V266", "V266 vaisseau personnel"]) {
+    await page.locator("[data-dev-recent-search]").fill(query);
+    assert.equal(await page.locator("[data-dev-recent-card]").count(), 0);
+    assert.equal(await page.locator("[data-dev-workstream]").count(), 0);
+  }
+  await page.locator("[data-dev-recent-search]").fill("");
+  report.checks.push("V2 posts and V266 wrist preserve their campaign and temporary scopes, reference guides and negative filters");
 
   await page.locator("[data-dev-recent-additions] h2").scrollIntoViewIfNeeded();
   await page.locator('[data-dev-recent-card="contact-radio-v1"]').evaluate(element => element.scrollIntoView({ block: "start" }));
   await page.screenshot({ path: path.join(output, "catalogue-overview-desktop.png") });
   report.captures.push("catalogue-overview-desktop.png");
+
+  // Three cards target the same scene. Hold its actual lazy bundle during the
+  // first launch to test an immediate return without preparing a hunt fixture.
+  const sceneBundle = Object.entries(compilation.metafile.outputs).find(([, info]) => info.entryPoint === "app/dev/session.tsx");
+  assert.ok(sceneBundle);
+  const sceneUrl = baseUrl + "/" + path.basename(sceneBundle[0]);
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route(sceneUrl, async route => { await gate; await route.continue(); }, { times: 1 });
+  try {
+    await page.locator("[data-dev-recent-search]").fill("Vey");
+    await page.locator("[data-dev-recent-access]").selectOption("session");
+    assert.equal(await page.locator('[data-dev-recent-launch="mission-jungle-vey"]').count(), 2);
+    const origin = page.locator('[data-dev-recent-card="biomask-ground"] button[data-dev-recent-launch]');
+    await Promise.all([page.waitForRequest(sceneUrl), origin.click()]);
+    assert.equal(new URL(page.url()).searchParams.get("lieu"), "mission-jungle-vey");
+    await page.locator("[data-dev-back]").click();
+    await page.waitForFunction(() => document.activeElement?.closest("[data-dev-recent-card]")?.getAttribute("data-dev-recent-card") === "biomask-ground");
+    assert.equal(await origin.evaluate(button => button === document.activeElement), true);
+    assert.equal(await page.locator("[data-dev-recent-search]").inputValue(), "Vey");
+    assert.equal(await page.locator("[data-dev-recent-access]").inputValue(), "session");
+    assert.equal(new URL(page.url()).searchParams.has("lieu"), false);
+    report.checks.push("Returning during a scene load focuses the exact initiating card among duplicate destinations");
+  } finally { release(); }
 
   await page.locator("[data-dev-recent-search]").fill("Ahab photographies");
   await page.locator("[data-dev-recent-access]").selectOption("session");
@@ -247,24 +296,26 @@ try {
   await page.locator("[data-dev-recent-search]").fill("Trophées V282");
   assert.equal(await page.locator("[data-dev-recent-card]").count(), 0);
   assert.equal(await page.locator("[data-dev-workstream]").count(), 1);
-  assert.match(await page.locator("[data-dev-workstream-link]").getAttribute("href"), /\/commit\/f8e21b0206c604a9e4165e7f98dea7a1080e1186$/);
+  assert.match(await page.locator("[data-dev-workstream-link]").getAttribute("href"), /\/commit\/4c31caa92b05a2168562d6d2577de329d94585b1$/);
   report.checks.push("Branch filter offers a pinned GitHub link and no game launch");
 
-  await page.locator("[data-dev-recent-search]").fill("biomask pose");
+  await page.locator("[data-dev-recent-search]").fill("PR #319");
+  assert.equal(await page.locator("[data-dev-workstream]").count(), 2);
+  assert.match(await page.locator('[data-dev-workstream="biomask-followup"] [data-access="development"]').innerText(), /PR ouverte/);
   const lifecycle = page.locator('[data-dev-workstream="biomask-lifecycle"]');
   assert.equal(await lifecycle.count(), 1);
-  assert.match(await lifecycle.locator('[data-access="development"]').innerText(), /PR ouverte/);
+  assert.match(await lifecycle.locator('[data-access="development"]').innerText(), /Présent dans ce candidat/);
   await lifecycle.locator("summary").click();
   assert.match(await lifecycle.locator("[data-dev-workstream-pr]").getAttribute("href"), /\/pull\/319$/);
   await page.locator("[data-dev-recent-search]").fill("integration clinique");
-  const integration = page.locator('[data-dev-workstream="integration-resume"]');
+  const integration = page.locator('[data-dev-workstream="clinical-integration"]');
   assert.equal(await integration.count(), 1);
   assert.equal(await page.locator("[data-dev-recent-card]").count(), 0);
   assert.match(await integration.locator('[data-access="development"]').innerText(), /Présent dans ce candidat/);
   await integration.locator("summary").click();
-  assert.match(await integration.locator("[data-dev-workstream-pr]").getAttribute("href"), /\/pull\/321$/);
-  assert.match(await integration.locator("[data-dev-workstream-link]").getAttribute("href"), /\/commit\/a7fc0084ca74bf8974ec9629da40019b8034bb28$/);
-  report.checks.push("Open biomask PR and composed integration checkpoint retain distinct statuses and traceable PR links");
+  assert.match(await integration.locator("[data-dev-workstream-pr]").getAttribute("href"), /\/pull\/328$/);
+  assert.match(await integration.locator("[data-dev-workstream-link]").getAttribute("href"), /\/commit\/b4d823e22afa80134b1e4e5758f94f4acac0135e$/);
+  report.checks.push("Searching by PR separates the composed biomask checkpoint from its later branch and keeps the clinical source linked");
   await page.locator("[data-dev-recent-additions] h2").scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(output, "catalogue-desktop.png") });
   report.captures.push("catalogue-desktop.png");
@@ -276,8 +327,8 @@ try {
   await page.locator("[data-dev-recent-search]").fill("");
   await page.locator("[data-dev-recent-access]").selectOption("all");
   await page.locator("[data-dev-search]").fill("");
-  assert.equal(await page.locator("[data-dev-recent-card]").count(), 38);
-  assert.equal(await page.locator("[data-dev-workstream]").count(), 16);
+  assert.equal(await page.locator("[data-dev-recent-card]").count(), 48);
+  assert.equal(await page.locator("[data-dev-workstream]").count(), 23);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("[data-dev-recent-additions] h2").scrollIntoViewIfNeeded();
   const width = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
@@ -285,7 +336,7 @@ try {
   await page.locator('[data-dev-recent-card="contact-radio-v1"]').evaluate(element => element.scrollIntoView({ block: "start" }));
   await page.screenshot({ path: path.join(output, "catalogue-mobile.png") });
   report.captures.push("catalogue-mobile.png");
-  report.checks.push("390px full catalogue (38 entries and 16 checkpoints) has no horizontal overflow");
+  report.checks.push("390px full catalogue (48 entries and 23 checkpoints) has no horizontal overflow");
 
   const storage = await page.evaluate(() => ({ local: localStorage.getItem("catalogue-proof"), session: sessionStorage.getItem("catalogue-proof") }));
   assert.deepEqual(storage, { local: "campaign-kept", session: "session-kept" });

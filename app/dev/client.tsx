@@ -64,14 +64,14 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
     ? "Ce point d’arrivée est inconnu. Choisis un lieu dans la liste." : "");
   const [manualLink, setManualLink] = useState("");
   const catalogueHeading = useRef<HTMLHeadingElement>(null);
-  const lastLaunch = useRef<string | null>(null);
-  const lastLaunchFromRecent = useRef(false);
+  // Several catalogue cards open the same native scene. Keep the card that
+  // actually launched the session, even on a touch device that never focuses it.
+  const lastLaunch = useRef<{ id: string; cardId?: string } | null>(null);
 
-  const launch = (id: string) => {
+  const launch = (id: string, cardId?: string) => {
     const next = resolveDevDestination(id);
     if (!next) return;
-    lastLaunch.current = id;
-    lastLaunchFromRecent.current = document.activeElement?.hasAttribute("data-dev-recent-launch") ?? false;
+    if (!destination) lastLaunch.current = { id, cardId };
     setDestination(next);
     setEpoch(value => value + 1);
     setNotice("");
@@ -86,9 +86,12 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
     setManualLink("");
     window.history.replaceState(null, "", destinationUrl(null));
     requestAnimationFrame(() => {
-      const selector = lastLaunchFromRecent.current ? "[data-dev-recent-launch]" : "[data-dev-launch]";
-      const button = Array.from(document.querySelectorAll<HTMLButtonElement>(selector))
-        .find(element => (element.dataset.devRecentLaunch ?? element.dataset.devLaunch) === lastLaunch.current);
+      const origin = lastLaunch.current;
+      const button = origin?.cardId
+        ? Array.from(document.querySelectorAll<HTMLButtonElement>("[data-dev-recent-launch]"))
+          .find(element => element.closest<HTMLElement>("[data-dev-recent-card]")?.dataset.devRecentCard === origin.cardId)
+        : Array.from(document.querySelectorAll<HTMLButtonElement>("[data-dev-launch]"))
+          .find(element => element.dataset.devLaunch === origin?.id);
       (button ?? catalogueHeading.current)?.focus({ preventScroll: false });
     });
   }, []);

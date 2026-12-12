@@ -24,20 +24,267 @@ export interface DevRecentAddition {
   action: { destinationId: string; label: string } | { href: string; label: string };
 }
 
-/** Navigation reviewed on candidate 534ca152eb6f1a067e9d03fe0c24c110b846577e, compared with main 47e43fe35612d761af98f25980b3b424db43290c.
- * Later composed entries retain their own exact source commit when their document is absent from that historical candidate.
+/** The common source pin lives in DEV_WORKSTREAM_REVIEW. Keep a separate sourceCommit
+ * for branch-specific guides and the subsequent continuation.
  * Presence here describes an entry point, never a new production qualification. */
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
+    "id": "fps-native",
+    "title": "Vey · FPS mobile et poste d’affût",
+    "access": "session",
+    "summary": "Comparer trois vues pendant la même rencontre de chasse, sans relancer la mission.",
+    "keywords": [
+      "FPS",
+      "première personne",
+      "pause",
+      "caméra",
+      "affût",
+      "visée",
+      "mobile",
+      "2,5D"
+    ],
+    "steps": [
+      "Ouvre la pause sur Vey et passe de la vue habituelle au FPS mobile. Déplace-toi, puis rouvre la pause.",
+      "Choisis le poste d’affût au sol. Vérifie que le poste bloque la marche, puis reviens au mode mobile et à la vue initiale."
+    ],
+    "scope": "La vue en perspective garde les deux axes de la chasse native. Les Îles disposent de leur propre scène. Cette sortie temporaire ne fait pas progresser la campagne.",
+    "source": "docs/gameplay/fps-native-20261210.md",
+    "action": {
+      "destinationId": "mission-jungle-vey",
+      "label": "Comparer les vues sur Vey"
+    }
+  },
+  {
+    "id": "biomask-ground",
+    "title": "Biomask · Contact au sol",
+    "access": "session",
+    "summary": "Suivre un masque déposé, son état et sa récupération en chasse.",
+    "keywords": [
+      "coque",
+      "biomask",
+      "dépôt",
+      "sol",
+      "V4",
+      "impact",
+      "Vey"
+    ],
+    "steps": [
+      "Dans la chasse de Vey, retire puis dépose le masque. Éloigne-toi et observe la position de la coque.",
+      "En cas d’impact sur la coque, compare son intégrité à celle du porteur. Reviens au point de dépôt, reprends la pièce et vérifie que le sol est dégagé."
+    ],
+    "scope": "L’essai ne provoque aucun impact. Les sons à distance des Îles et la reprise d’une archive réelle demandent des contextes séparés.",
+    "source": "docs/gameplay/biomask-lifecycle-v4.md",
+    "action": {
+      "destinationId": "mission-jungle-vey",
+      "label": "Observer le masque sur Vey"
+    }
+  },
+  {
+    "id": "life-saal",
+    "title": "Parcours de vie · Le signal de Saal",
+    "access": "campaign",
+    "summary": "Recouper la signature du prototype OR-7 dans la ceinture de Saal, autour d’Oseris.",
+    "keywords": [
+      "Saal",
+      "Oseris",
+      "OR-7",
+      "relevé",
+      "prototype",
+      "Warp",
+      "V10"
+    ],
+    "steps": [
+      "Dans Chronique de campagne, ouvre Warp · expéditions temporelles. Termine Le relevé du prototype avec ce chasseur et cette coque.",
+      "Rejoins Oseris, hors trajet et hors amarrage. Lance la recherche dans Saal et relève les émissions du contact mobile depuis plusieurs points.",
+      "Reviens consulter le rapport. Après un retrait, compare les observations fixes conservées et les mesures mobiles à reprendre."
+    ],
+    "scope": "Le registre de navigation et le rapport OR-7 déterminent l’accès. Ouvrir la carte ne suffit pas pour arriver. Le contact ne révèle pas son pilote.",
+    "source": "docs/gameplay/life-paths-v10-20261210.md",
+    "action": {
+      "href": "/",
+      "label": "Rejoindre la chronique en campagne"
+    }
+  },
+  {
+    "id": "canopy-guidance",
+    "title": "Monde natal · Guidage avec le Canopy",
+    "access": "campaign",
+    "summary": "Comparer le tracé à pied et avec le harnais porté dans les passages étroits.",
+    "keywords": [
+      "harnais",
+      "Canopy",
+      "guidage",
+      "portage",
+      "sentier",
+      "V266"
+    ],
+    "steps": [
+      "Après acquisition du Canopy, pose-le à l’arrêt. À pied, rejoins le repère Portage, oriente-toi comme indiqué et choisis « Porter le Canopy au dos ».",
+      "Demande un guidage vers un seuil. Compare la ligne et la flèche avec puis sans le harnais, après l’avoir posé dans un espace libre."
+    ],
+    "scope": "Le contrôle peut refuser un tracé ou le signaler non vérifié. Il conserve la destination sans choisir automatiquement un détour ni poser le harnais.",
+    "source": "docs/canopy-navigation-v266.md",
+    "action": {
+      "href": "/",
+      "label": "Reprendre le portage en campagne"
+    }
+  },
+  {
+    "id": "trophy-conservation",
+    "title": "Trophées · Conservation des dents",
+    "access": "campaign",
+    "summary": "Retrouver la même pièce de la récolte au dépôt, puis dans les archives.",
+    "keywords": [
+      "V288",
+      "dent",
+      "Hell-Hound",
+      "Bad Blood",
+      "conservation",
+      "atelier",
+      "couronne",
+      "mâchoire"
+    ],
+    "steps": [
+      "Avec une prise admissible, compare les pièces proposées pour un Hell-Hound ou un Bad Blood. Observe le contact à la bouche lors de la récolte.",
+      "À l’atelier, suis la même dent pendant la préparation et le montage. Rouvre la réserve après sauvegarde pour vérifier sa conservation."
+    ],
+    "scope": "La présence d’une pièce dépend du donneur et des conditions de la chasse. Les contours utilisent les sources du jeu et restent soumis à la revue artistique.",
+    "source": "docs/CHANTIER_GORE_V288.md",
+    "sourceCommit": "4c31caa92b05a2168562d6d2577de329d94585b1",
+    "action": {
+      "href": "/",
+      "label": "Reprendre la campagne"
+    }
+  },
+  {
+    "id": "pit-career",
+    "title": "The Pit · Premier titre de carrière",
+    "access": "campaign",
+    "summary": "Enchaîner le duel, le relais et le champion depuis la cité ou le vaisseau.",
+    "keywords": [
+      "The Pit",
+      "arène",
+      "SYS14",
+      "carrière",
+      "relais",
+      "Gardien du seuil",
+      "champion"
+    ],
+    "steps": [
+      "Depuis le vaisseau ou la cité, ouvre The Pit, puis Carrière d’arène et Entrer dans l’arène. Remporte le duel.",
+      "Joue le relais contre trois adversaires avec les points de vie restants. Affronte le champion et relis le palmarès au retour."
+    ],
+    "scope": "La première victoire contre le champion donne le titre Gardien du seuil et dix points d’honneur une seule fois. La carrière utilise ta partie. L’atelier d’animation reste séparé.",
+    "source": "docs/pit/carriere-premier-titre-20261212.md",
+    "sourceCommit": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
+    "action": {
+      "href": "/",
+      "label": "Ouvrir la campagne pour entrer dans la fosse"
+    }
+  },
+  {
+    "id": "regional-watch",
+    "title": "Villages · Relève au poste ouest",
+    "access": "campaign",
+    "summary": "Observer le guetteur du clan après confirmation du rapport régional.",
+    "keywords": [
+      "guetteur",
+      "poste ouest",
+      "pisteur",
+      "village",
+      "veille",
+      "sentinelle"
+    ],
+    "steps": [
+      "Rejoins un village du monde natal et repère la sentinelle à l’ouest. Effectue les relevés régionaux.",
+      "Remets ton rapport au pisteur et attends sa confirmation. Reviens au poste ouest pour comparer la garde avec celle du premier passage."
+    ],
+    "scope": "La garde visible dépend du clan et de la remise du rapport. Un simple passage dans le village ne valide pas les relevés.",
+    "source": "docs/campagne/VEILLE_REGIONALE_20261212.md",
+    "sourceCommit": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
+    "action": {
+      "href": "/",
+      "label": "Reprendre la visite du village"
+    }
+  },
+  {
+    "id": "pack-justice",
+    "title": "Pantanal · Rappel et responsabilité",
+    "access": "campaign",
+    "summary": "Vérifier comment le tribunal distingue un ordre de l’Adjutant et la rupture de discipline d’un jeune.",
+    "keywords": [
+      "T-CT-P3",
+      "rappel",
+      "Unblooded",
+      "Adjutant",
+      "pack",
+      "responsabilité",
+      "tribunal",
+      "preuves",
+      "SYS06"
+    ],
+    "steps": [
+      "Sur Terre, choisis la sortie de pack T-CT-P3 au Pantanal. Avance deux fois puis attends la rupture de discipline.",
+      "Au premier tour, choisis « Rappeler Unblooded » pour remettre le jeune à couvert. Dégage ensuite le passage.",
+      "Dans un autre essai, laisse passer deux tours sans intervenir. Ouvre Justice, puis Tribunal et Comparaître. Compare le geste du jeune et l’ordre donné dans les preuves."
+    ],
+    "scope": "Ces essais suivent les conséquences de ta campagne. Le dossier distingue les responsabilités et ne prononce pas automatiquement une condamnation contre l’Adjutant.",
+    "source": "docs/campagne/approfondissement-systemique-20261207/SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md",
+    "sourceCommit": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
+    "action": {
+      "href": "/",
+      "label": "Ouvrir la campagne terrestre"
+    }
+  },
+  {
+    "id": "ocular-relay",
+    "title": "Clinique · Relais oculaire",
+    "access": "campaign",
+    "summary": "Vérifier le côté et l’état de l’œil sur le schéma de l’atelier de reconstruction.",
+    "keywords": [
+      "relais",
+      "oculaire",
+      "œil",
+      "oeil",
+      "soins",
+      "clinique",
+      "réparation"
+    ],
+    "steps": [
+      "Rejoins l’infirmerie de ton vaisseau personnel ou le soigneur du pavillon de clan. Ouvre l’atelier de reconstruction.",
+      "Compare les indications gauche et droite du dossier. Si une réparation du relais est proposée, vérifie la mise à jour du schéma après les soins."
+    ],
+    "scope": "Ce dessin d’atelier suit le dossier clinique de la campagne. Il ne pose aucun calque sur le visage en chasse ni à l’atelier d’apparence.",
+    "source": "docs/campagne/RELAIS_OCULAIRE_20261212.md",
+    "sourceCommit": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
+    "action": {
+      "href": "/",
+      "label": "Rejoindre l’atelier de reconstruction"
+    }
+  },
+  {
+    id: 'planetary-medicomp', title: 'Planètes · Réserve de Medicomp', access: 'campaign',
+    summary: 'Laisse une charge de ton équipement dans un camp établi, puis retrouve-la lors d’une autre visite pour alimenter ton Medicomp.',
+    keywords: ['planète', 'camp', 'Medicomp', 'soin', 'réserve médicale', 'dépôt', 'reprise'],
+    steps: ['Rejoins un camp établi dans une région de reconnaissance, vérifie l’abri puis ouvre le dépôt depuis la pause.',
+      'Dépose une charge de ton Medicomp porté. Le camp partage ses six places avec les doses de traçage et de dissolvant de Wolf.',
+      'Reprends une charge lorsque ton équipement a de la place, puis ferme le dépôt et utilise la commande Medicomp pour te soigner.',
+      'Lors d’un retour par l’autre voie, le dossier et le dépôt retrouvent la réserve de cette région.'],
+    scope: 'Réserve initialement vide, transferts d’une charge et soin existant avec préparation, application et interruption. La dotation habituelle de chaque nouvelle sortie reste attribuée selon l’armure et la difficulté ; aucun stock médical fini à bord n’est ajouté.',
+    source: 'docs/campagne/planetes-vivantes-20261210/RESERVE_MEDICALE_V1.md',
+    sourceCommit: "996d823b2fe581a4d63eeafd552324fe46b87220",
+    action: { href: '/', label: 'Reprendre la carte en campagne' },
+  },
+  {
     id: "spiderman-skinner-sprites", title: "Predator vs Spider-Man · Chasseurs et Skinner", access: "session",
-    summary: "La coiffe et la cape de Skinner assemblent plusieurs petites peaux de rats. Les revêtements de visage sont corrigés et la lame courbe rejoint l’arsenal du lot.",
-    keywords: ["Skinner", "Bad Blood", "Spider-Man", "rats", "cape", "tresse", "marque", "biomask", "peaux", "lame courbe"],
+    summary: "Skinner dispose d’un couvre-bouche en peaux de rats cousues, distinct de sa coiffe et de son mantelet. La tenue de rats laisse voir le filet et les sangles du torse.",
+    keywords: ["Skinner", "Bad Blood", "Spider-Man", "rats", "cape", "tresse", "marque", "biomask", "peaux", "lame courbe", "couvre-bouche", "coutures"],
     steps: ["Dans la personnalisation, choisis Chasseur 01, 02, 03 ou Skinner. Compare les pièces puis la tenue de rats.",
-      "Essaie la longue tresse, les marques et les revêtements de visage. Choisis ensuite l’une des six armes du lot, dont la lame courbe de main, dans l’arsenal.",
+      "Active ou retire séparément le couvre-bouche, la coiffe et le biomask. Le vêtement de visages reste un choix facultatif. Essaie ensuite l’une des six armes du lot dans l’arsenal.",
       "Compare les gestes et le réglage Gore réduit. La sélection des pièces reste enregistrée lorsque ce réglage les masque."],
-    scope: "Quatre identités, cinq configurations et 170 entrées modulaires. Les anciennes sélections sont conservées. Les revêtements de visage sont des adaptations sèches ; les parties cachées et la fidélité artistique restent à qualifier.",
-    source: "docs/campagne/SPIDERMAN_SKINNER_FIDELITE_V2.md",
-    sourceCommit: "5660c429a5a6b46d7b8f767a2421b8f85d2b2757",
+    scope: "Quatre identités, cinq configurations et 170 entrées modulaires. Le couvre-bouche suit la tête et conserve son identifiant ; les anciennes sélections restent enregistrées. Les coutures cachées et la fidélité artistique restent à qualifier.",
+    source: "docs/campagne/SPIDERMAN_SKINNER_FIDELITE_V3.md",
+    sourceCommit: "c893a24a729e3b0fe0020b0af147af84bd232dea",
     action: { destinationId: "dev-hunter-appearance", label: "Ouvrir les personnages modulaires" },
   },
   {
@@ -47,7 +294,7 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     steps: ["Dans le journal terrestre de ta campagne, choisis T-NY-SKINNER · Tanière de Skinner. Le contrat demande le rang Blooded.",
       "Approche une commande électrique et utilise la touche d’interaction affichée pour couper puis rétablir les appareils reliés.",
       "Essaie le passage manuel d’une porte hors tension. La reprise conserve les circuits coupés et les portes ouvertes manuellement."],
-    scope: "Adaptation jouable originale du comic. La ville, le vaisseau camouflé et les éléments de tanière ont leurs sprites ; deux demandes humaines graphiques restent non fournies et l’accessoire Yautja reste statique. La lame courbe initialement refusée est disponible.",
+    scope: "La reprise garde les circuits du quartier dans le point de sauvegarde terrestre. Les vues de référence du mantelet et des silhouettes ne sont pas des personnages jouables.",
     source: "docs/campagne/SPIDERMAN_SKINNER_TERRE_V1.md",
     sourceCommit: "112bc979b3a87de5b7ec384e0e5aa41f9b524c8a",
     action: { href: "/", label: "Ouvrir la campagne" },
@@ -134,6 +381,8 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     "keywords": [
       "radio",
       "SYS17",
+      "relais",
+      "acquittement",
       "AUD-07",
       "Vey",
       "contact",
@@ -145,11 +394,12 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     ],
     "steps": [
       "Depuis ta campagne, entre dans une chasse de Vey et approche un groupe humain réellement équipé.",
-      "Provoque une observation, romps le contact et observe la recherche vers la dernière information reçue ; un cri local indique son locuteur.",
+      "Provoque une observation et romps le contact. Si les relais sont à portée, observe les alliés éloignés rejoindre le dernier point connu.",
       "Suspends puis reprends cette même sortie pour vérifier qu’une réception déjà appliquée ne recommence pas la recherche."
     ],
-    "scope": "Ce premier raccord utilise la chasse native et son checkpoint. La radio exige un contact actuel, le même groupe et une liaison disponible ; elle ne relaie pas une mémoire radio. Le plafond de 64 paquets reste une limite du lot. Les deux postes d’AUD-07, les relais et les réserves de renforts restent ouverts.",
+    "scope": "Chaque envoi demande 0,8 seconde de simulation. Le groupe peut relayer quatre fois le rapport. La pause conserve les acquittements. Le test automatique à quatre postes du guide utilise une disposition préparée qui peut différer de ta chasse.",
     "source": "docs/hunt-contact-radio-sys17-v1-20261210.md",
+    "sourceCommit": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
     "action": {
       "href": "/",
       "label": "Observer les contacts radio en campagne"
@@ -157,9 +407,9 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   },
   {
     "id": "field-tool-service-v1",
-    "title": "Forge · Déposer et reprendre le Flaying Tool",
+    "title": "Forge · Dépôt du Flaying Tool au poste physique",
     "access": "campaign",
-    "summary": "Confier le même outil au poste, conserver les gestes commencés et reprendre le renfort après trois gestes confirmés.",
+    "summary": "Déposer le même outil à un poste réel, reprendre la commande au même poste et recevoir le renfort après les trois gestes confirmés.",
     "keywords": [
       "Flaying",
       "Tool",
@@ -171,15 +421,23 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "suspension",
       "reprise",
       "remise",
-      "AUD-08"
+      "AUD-08",
+      "V2",
+      "poste",
+      "physique",
+      "Homeworld",
+      "coque",
+      "vaisseau personnel",
+      "ancienne commande",
+      "prise en charge"
     ],
     "steps": [
       "Acquiers le Flaying Tool et conserve deux os secondaires, ou deux matériaux obtenus auprès d’un clan admis.",
-      "Au poste de forge admissible, dépose l’outil avec les deux matières affichées ; il reste possédé pendant le travail.",
-      "Effectue les trois gestes, suspends puis reprends sans nouveau paiement, et récupère l’outil au poste pour installer le renfort."
+      "Rejoins physiquement l’Échoppe d’équipement du marché, l’Atelier des parures aux Forges du Homeworld ou l’armurerie murale du vaisseau personnel possédé et sélectionné, puis dépose l’outil au poste avec les deux matières affichées.",
+      "Effectue les trois gestes, suspends puis reprends et récupère le même outil à ce poste. Pour une commande ancienne sans poste, choisis « Reprendre cette commande ici » au lieu réel sans repayer les matières."
     ],
-    "scope": "Ce parcours utilise ta campagne et ses matières. L’outil déposé reste possédé et ne doit pas être racheté ; il est indisponible au prélèvement jusqu’à sa remise. Le travail ne progresse pas pendant ton absence et une chasse engagée ou suspendue bloque ce service. L’identité et la récupération universelles des armes d’AUD-08 restent ouvertes.",
-    "source": "docs/gameplay/field-tool-service-v1-20261210.md",
+    "scope": "Ce parcours utilise la campagne, son poste réel et ses matières. L’outil déposé reste possédé mais indisponible au prélèvement ; le travail et la remise refusent un autre poste ou un écran distant. Une chasse engagée ou suspendue bloque le service et le travail ne progresse pas en ton absence. Le vaisseau de clan ne propose pas ce poste. AUD-08 reste ouvert : ce raccord ne crée pas de transport universel des armes ou des matières.",
+    "source": "docs/gameplay/field-tool-post-v2.md",
     "action": {
       "href": "/",
       "label": "Rejoindre le poste de forge en campagne"
@@ -187,9 +445,9 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   },
   {
     "id": "arsenal-reference-links-v264",
-    "title": "Arsenal · Références Anubis, Ahab et V265",
+    "title": "Arsenal · Anubis, Ahab et Clan Leader droit",
     "access": "session",
-    "summary": "Retrouver Anubis et Ahab, puis sept raccords supplémentaires : drone Witch, boucliers Lasershot et Kwei, gantelets Viper droit et gauche, disque Cleopatra et tentacule Clan Leader.",
+    "summary": "Retrouver Anubis, Ahab et les sept références V265, puis choisir le poignet gauche ou droit du même tentacule Clan Leader.",
     "keywords": [
       "V264",
       "Anubis",
@@ -216,18 +474,26 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "gauche",
       "disque",
       "Smart Disc",
-      "tentacule"
+      "tentacule",
+      "V266",
+      "poignet",
+      "exclusif",
+      "chargement",
+      "chaîne",
+      "complète",
+      "sept",
+      "occlusion"
     ],
     "steps": [
-      "Dans la personnalisation, ouvre Forge puis Catalogue des pièces ; Anubis Eye of Ra et Ahab à trois lames restent disponibles.",
-      "Recherche Witch, Lasershot, Viper, Kwei, Cleopatra ou Clan Leader pour retrouver les sept références supplémentaires V265.",
-      "Compare la fiche, le modèle existant et la source de la même édition, puis essaie et confirme l’apparence. Les gantelets Viper droit et gauche restent deux choix alternatifs."
+      "Dans la personnalisation, ouvre Forge puis Catalogue des pièces ; Anubis Eye of Ra, Ahab à trois lames et les sept références V265 restent disponibles.",
+      "Recherche Witch, Lasershot, Viper, Kwei, Cleopatra ou Clan Leader. Pour le tentacule Clan Leader, applique le poignet droit ou gauche et confirme l’apparence : choisir un côté retire seulement l’autre montage de ce même objet.",
+      "Compare le côté et le passage derrière le torse pour le droit. Pendant le chargement, le tentacule entier reste affiché jusqu’au décodage des sept pièces ; les deux fixations d’épaule restent sans adaptateur."
     ],
-    "scope": "Cet essai conserve ses changements en mémoire et n’accorde aucune arme ni statistique. Les raccords V264 et V265 utilisent les masters existants ; ils ne constituent pas une validation artistique. Exalted reste une référence seule : le master disponible ne prouve pas sa paire complète. La campagne et les occlusions avec l’armure gardent leur qualification propre.",
-    "source": "docs/official-arsenal-reference-links-v265.md",
+    "scope": "Cet essai conserve ses changements en mémoire et n’accorde aucune arme ni statistique. Les raccords V264 à V266 réutilisent les masters existants ; Clan Leader garde le poignet gauche par défaut et un seul montage de poignet à la fois. Exalted reste une référence seule dans ce raccord V264 : le master disponible ne prouve pas sa paire complète. Les contrôles de Forge et de poses préparées ne valent ni parcours complet de campagne ni validation artistique humaine 1:1.",
+    "source": "docs/clan-leader-right-wrist-v266.md",
     "action": {
       "destinationId": "dev-hunter-appearance",
-      "label": "Comparer les références V264 et V265"
+      "label": "Comparer V264, V265 et le poignet droit V266"
     }
   },
   {
@@ -416,15 +682,18 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "net gun",
       "Oni",
       "Trident",
-      "V275"
+      "V275",
+      "V285",
+      "clics",
+      "vocalisations"
     ],
     "steps": [
       "Ouvre l’armurerie de l’essai et choisis le piège ou le leurre dans les équipements disponibles.",
       "En chasse, ouvre le Wristcomp, choisis une voix disponible et règle son mode avant le déploiement.",
-      "Observe la chute, l’armement et l’émission depuis le dispositif ; compare une pause et une reprise."
+      "Observe la chute et l’émission depuis le dispositif. Pour la voix du chasseur, compare les accents du clic et le mouvement des mandibules avant et après une pause."
     ],
     "scope": "Les captures vocales de contrats restent verrouillées tant qu’elles ne sont pas acquises. La sélection des modèles conserve ses conditions normales.",
-    "source": "docs/gameplay/reprise-vocalisations-phg-v275-20261209.md",
+    "source": "docs/gameplay/reprise-vocalisations-phg-v285-20261211.md",
     "action": {
       "destinationId": "dev-field-support",
       "label": "Ouvrir l’essai d’équipement"
@@ -497,10 +766,10 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     "steps": [
       "Choisis un gabarit et un masque dans la personnalisation, puis ouvre Ajustement du biomask.",
       "Compare les valeurs et change de paire tête/masque pour vérifier l’indépendance des réglages.",
-      "Relis les états des pièces dans l’inventaire de production avant de conclure à leur fidélité."
+      "Compare le raccord Jungle puis City avec et sans armure. Vérifie le pivot et la profondeur sur les gabarits Jeune et Chasseuse."
     ],
-    "scope": "Le chantier de comparaison sans armure garde sa vérification dédiée. Cette fiche n’ajoute aucune validation de proportions ou de fidélité 1:1.",
-    "source": "docs/gameplay/reconciliation-biomasks-asset-audit-v24.md",
+    "scope": "Les clés de réglage restent distinctes, même lorsque la tête est partagée. Les protections peintes dans les pièces anatomiques restent visibles. Cet essai ne valide pas les proportions.",
+    "source": "docs/biomask-calibration-20261210.md",
     "action": {
       "destinationId": "dev-hunter-appearance",
       "label": "Ouvrir la personnalisation"
@@ -757,6 +1026,10 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "membre",
       "blessure",
       "Bionic",
+      "jambe",
+      "bras",
+      "clinique",
+      "réparation",
       "mécanique",
       "médecine",
       "réputation"
@@ -764,10 +1037,10 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     "steps": [
       "Rejoins le poste de soins de la maison de clan ou la station de traitement de l’infirmerie de ton vaisseau.",
       "Compare les modes de blessures et le devis : reconstruction médicale ou augmentation volontaire.",
-      "Relis le reçu, le solde et l’état du membre après retour à la partie."
+      "Relis le reçu et l’état du membre. Sur un dossier de jambe déjà traitée, compare les segments mécaniques en inspection puis en traversée. Vérifie la réparation gratuite en cas de détérioration."
     ],
-    "scope": "Les interventions utilisent la campagne. La défiance envers l’augmentation volontaire est une coutume locale du jeu ; les visuels de prothèses gardent leur statut de référence.",
-    "source": "docs/campagne/atelier-reconstruction-retour-v1-20261209.md",
+    "scope": "Cet accès ne provoque aucune blessure. Les soins essentiels sont gratuits. La réaction à l’augmentation volontaire est une coutume locale du jeu. Les pièces réemployées restent en attente de revue artistique.",
+    "source": "docs/campagne/atelier-reconstruction-jambes-v1-20261211.md",
     "action": {
       "href": "/",
       "label": "Rejoindre les soins en campagne"
