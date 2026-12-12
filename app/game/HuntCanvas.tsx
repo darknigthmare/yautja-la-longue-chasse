@@ -179,7 +179,7 @@ import {
   MISSIONS,
 } from "./data";
 import { cloakDisturbanceSecondsV1, cloakDisturbanceVisibilityV1, defenselessKillViolationV1,
-  isArmorBreakPillarV1, isDefenselessHumanV1, stepCloakDisturbanceV1 } from "./systems/huntCodeV1";
+  isArmorBreakPillarV1, isDefenselessHumanV1, isDefenselessViolationV147, stepCloakDisturbanceV1 } from "./systems/huntCodeV1";
 import { defaultSave } from "./save";
 import { getHuntFacePerformance, triggerHuntFaceCue, pulseHunterMask, transitionHunterCloak, sampleHunterCloak, sampleHuntFace, attachHuntVocalReceipt, clearHuntFacePerformance, setHuntFaceIntent, releaseHuntFaceVoice, bindHunterMask, clearHunterMask, sampleHunterMask, adoptHunterMaskFlash } from "./huntFacePerformance";
 import { trophyHuntVisualForDefinitionId } from "./trophyVisualRegistry";
@@ -4600,6 +4600,8 @@ function deserializeActiveHuntCheckpoint(
   }
 
   if (
+    !(checkpoint.honorEvents as JsonObject[]).every(event =>
+      event.maskRecordingV147 === undefined || isDefenselessViolationV147(event)) ||
     !(checkpoint.enemies as JsonObject[]).every(enemy =>
       typeof enemy.id === "string" && typeof enemy.alive === "boolean" &&
       typeof enemy.active === "boolean" && isValidSerializedHuntActor(enemy) &&
@@ -5410,10 +5412,13 @@ function addHonor(
   label: string,
   value: number,
   kind: HonorEvent["kind"],
+  maskRecordingV147?: boolean,
 ): void {
   if (state.badBloodNativeV3 || state.enforcerPursuitV5) return;
   if (state.honorEvents.some((event) => event.id === id)) return;
-  state.honorEvents.push({ id, label, value, kind });
+  const event: HonorEvent = { id, label, value, kind };
+  if (maskRecordingV147 !== undefined) event.maskRecordingV147 = maskRecordingV147;
+  state.honorEvents.push(event);
   state.honor += value;
 }
 
@@ -13360,8 +13365,11 @@ function damageEnemy(
     );
   } else if (defenselessKill) {
     const violation = defenselessKillViolationV1(enemy.id, HUNT_HONOR_CODE);
-    addHonor(state, violation.id, violation.label, violation.value, violation.kind);
-    announce(state, `${violation.label}. Ni honneur ni trophée ; l'acte sera jugé.`, 3);
+    // maskOn follows sensor disconnect and boot, even while the shell is still worn.
+    const recorded = state.player.maskOn === true;
+    addHonor(state, violation.id, violation.label, violation.value, violation.kind, recorded);
+    const evidence = recorded ? "Acte enregistré par le masque." : "Aucun relevé du masque.";
+    announce(state, `${violation.label}. Ni honneur ni trophée. ${evidence}`, 3);
   } else {
     const trophy = enemyTrophyGameplayForEnemyId(enemy.archetype);
     const enemyDefinition =

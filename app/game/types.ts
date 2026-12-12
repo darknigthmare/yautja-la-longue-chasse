@@ -681,6 +681,8 @@ export interface HonorEvent {
   label: string;
   value: number;
   kind: "honorable-kill" | "scan" | "objective" | "violation" | "duel";
+  /** Electronic recording at the time of this violation. Absent on legacy reports. */
+  maskRecordingV147?: boolean;
 }
 
 export interface TrophyClaim {

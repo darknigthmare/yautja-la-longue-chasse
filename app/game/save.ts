@@ -82,6 +82,7 @@ import {
   applyTribunalActionV147, effectiveRankV147, keepsTribunalDossierV147, normalizeHonorTribunalV147, recordInfractionV147,
   tribunalVersionStatusV147, type RecordInfractionInputV147, type TribunalActionResultV147, type TribunalActionV147,
 } from "./systems/honorTribunalV147";
+import { DEFENSELESS_INFRACTION_EVENT_PREFIX_V147, isDefenselessViolationV147 } from "./systems/huntCodeV1";
 import { isTribunalSaveSuccessorV147, tribunalEvidenceMatchesCampaignV147 } from "./systems/tribunalReparationSaveV147";
 import { defaultHomeworldProgress, normalizeHomeworldProgress } from "./systems/homeworld";
 import { triadCityHasNewTempleOrderM016, triadCityMatchesSaveM016, triadCityMatchesWriteM016 } from "./systems/homeworldTriadM016";
@@ -3653,17 +3654,16 @@ export function applyMissionResult(
   }, rawResult), rawResult), result);
 }
 
-/** Prefix of the hunt-code violation recorded when a defenceless human is killed (huntCodeV1). */
-const DEFENSELESS_INFRACTION_EVENT_PREFIX_V147 = "infraction:kill-defenseless-or-unworthy:";
-
 /**
  * Bible, « Les infractions » : tuer une proie sans défense mène au jugement du clan.
  * Only a worn mask supplies a tribunal recording. The honour penalty itself
  * is already in the result, regardless of the local evidence.
  */
 function withDefenselessInfractionsV147(next: SaveGame, result: MissionResult): SaveGame {
-  const events = result.honorEvents.filter(event => event.id.startsWith(DEFENSELESS_INFRACTION_EVENT_PREFIX_V147));
-  if (!events.length || !next.appearance.biomaskId) return next;
+  // Reports predating the per-target flag only have the old wardrobe fallback.
+  const events = result.honorEvents.filter(event => isDefenselessViolationV147(event) &&
+    (event.maskRecordingV147 === undefined ? !!next.appearance.biomaskId : event.maskRecordingV147));
+  if (!events.length) return next;
   let tribunal = next.tribunalV147 ?? null;
   const missionName = MISSION_BY_ID[result.missionId]?.title ?? result.missionId;
   for (const event of events) {

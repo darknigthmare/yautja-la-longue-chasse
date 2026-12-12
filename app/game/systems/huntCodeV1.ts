@@ -14,7 +14,20 @@
  * - The cloak no longer drops on attack: a blade strike or a shot of a listed
  *   ranged weapon (the shoulder cannon) makes it flicker for a short time.
  */
-import type { HuntHonorCodeDefinition, WeaponId } from "../types";
+import type { HonorEvent, HuntHonorCodeDefinition, WeaponId } from "../types";
+
+export const DEFENSELESS_INFRACTION_EVENT_PREFIX_V147 = "infraction:kill-defenseless-or-unworthy:";
+
+/** Shared by the native archive decoders and the tribunal report reader. */
+export function isDefenselessViolationV147(value: unknown): value is HonorEvent {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const event = value as Partial<HonorEvent>;
+  return event.kind === "violation" && typeof event.id === "string" &&
+    event.id.startsWith(DEFENSELESS_INFRACTION_EVENT_PREFIX_V147) &&
+    event.id.length > DEFENSELESS_INFRACTION_EVENT_PREFIX_V147.length &&
+    typeof event.label === "string" && Number.isFinite(event.value) &&
+    (event.maskRecordingV147 === undefined || typeof event.maskRecordingV147 === "boolean");
+}
 
 /** What the code needs to know of a target when it dies. */
 export interface HuntCodeTargetV1 {

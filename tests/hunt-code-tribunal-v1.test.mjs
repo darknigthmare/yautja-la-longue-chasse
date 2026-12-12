@@ -73,3 +73,60 @@ test("Hunt evidence requires the worn mask and deduplicates only the same target
   const later = applyMissionResult(first, {...huntResult([a]), completedAt:"2026-12-05T11:00:00.000Z"});
   assert.equal(later.tribunalV147.infractions.length, 3);
 });
+
+test("each infraction retains the sensor state at the instant of the act across a native resume", async () => {
+  const { biomaskHuntRuntimeV1: r, createBiomaskHuntFixtureV1: fixture } =
+    await import("./helpers/biomask-hunt-runtime-v1.mjs");
+  const f = fixture();
+  const infraction = id => {
+    const actor = r.makeEnemy(id, "rifle-soldier", mission.id, 500, f.state.world.width, 8, 8, 70, 1, 1);
+    actor.surrendered = true;
+    f.state.enemies.push(actor);
+    r.damageEnemy(f.state, f.mission, actor, actor.health, "melee");
+  };
+  assert.equal(f.state.player.maskOn, true);
+  infraction("witnessed");
+  assert.equal(f.command("remove"), true);
+  f.advance(.5);
+  assert.equal(r.hunterBiomaskWornV1(f.state.player), true);
+  assert.equal(f.state.player.maskOn, false, "disconnect precedes physical removal");
+  infraction("offline");
+  f.advance(1.5);
+  assert.equal(f.command("equip"), true);
+  f.advance(1.15);
+  f.advance(.3);
+  assert.equal(f.state.player.maskOn, true);
+
+  const snapshot = r.serializeActiveHuntCheckpoint(r.captureCheckpoint(f.state, "resume"), 0);
+  assert(snapshot);
+  const json = JSON.stringify(snapshot);
+  for (const decode of [r.decodeStoredCheckpoint, r.decodeCaptureCheckpoint]) {
+    const decoded = decode(json);
+    assert(decoded);
+    const events = Array.from(decoded.checkpoint.honorEvents);
+    assert.deepEqual(events.map(e => e.maskRecordingV147), [true, false]);
+    assert(events.every(e => e.kind === "violation" && e.value < 0));
+    assert.equal(events[0].value, events[1].value, "evidence must not affect the penalty");
+    const legacy = JSON.parse(json);
+    for (const event of legacy.checkpoint.honorEvents) delete event.maskRecordingV147;
+    legacy.checksum = r.activeHuntSnapshotChecksum(JSON.stringify(legacy.checkpoint));
+    assert(decode(JSON.stringify(legacy)));
+    for (const edit of [{ maskRecordingV147: "false" }, { maskRecordingV147: null },
+                        { kind: "scan" }, { id: "kill-armed" }, { value: "invalid" }, { label: 3 }]) {
+      const bad = JSON.parse(json);
+      Object.assign(bad.checkpoint.honorEvents[0], edit);
+      bad.checksum = r.activeHuntSnapshotChecksum(JSON.stringify(bad.checkpoint));
+      assert.equal(decode(JSON.stringify(bad)), null);
+    }
+  }
+  const resumed = r.restoreCheckpoint(fixture().state, r.decodeStoredCheckpoint(json).checkpoint, "resume");
+  const report = JSON.parse(JSON.stringify(r.resultFor(resumed, f.mission, "hunter", "failed")));
+  const save = defaultSave(owner);
+  for (const biomaskId of [save.appearance.biomaskId, null]) {
+    const current = { ...save, appearance: { ...save.appearance, biomaskId } };
+    const after = applyMissionResult(current, { ...report, completedAt });
+    assert.deepEqual(after.tribunalV147?.infractions.map(i => i.source.target), ["witnessed"]);
+  }
+  const malformed = { ...report.honorEvents[0], maskRecordingV147: "true" };
+  assert.equal(applyMissionResult(save, huntResult([malformed])).tribunalV147 ?? null, null);
+});

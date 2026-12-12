@@ -12,6 +12,7 @@ const bundle = await build({
 export { makeGameState, commandHunterBiomaskV1, updateHunterBiomaskV1, updatePlayer,
   updateProjectiles, hurtPlayer, captureCheckpoint, restoreCheckpoint, clonePlayerState,
   deserializeActiveHuntCheckpoint, serializeActiveHuntCheckpoint, playerScan,
+  makeEnemy, damageEnemy, resultFor, activeHuntSnapshotChecksum,
   companionPlayerState, hunterBiomaskWornV1, huntBiomaskVisionV1,
   hunterInitialMaskState, toggleHunterMask, updateAimState, drawHuntBiomaskObjectV1,
   solvePlayerRigFrame, hunterBiomaskAttachmentV1, createEmptyHunterAssetBank, hunterMaskFitV1,
@@ -23,6 +24,7 @@ export { createEnforcerPursuitHuntV5 } from "./systems/enforcerPursuitV5";
 export { createDropShipArrival, stepDropShip, DROP_SHIP_TIMING } from "./systems/trophyRitual";
 export { setSessionVisionMode, getSessionVisionMode } from "./visionMaterials";
 export { setBiomaskFitV1 } from "./biomaskFitProfilesV1";
+export const decodeCaptureCheckpoint = text => decodeHuntCaptureNativeCheckpointV2(JSON.parse(text));
 export const decodeStoredCheckpoint = text => deserializeActiveHuntCheckpoint(JSON.parse(text));`,
     resolveDir: fileURLToPath(new URL("../../app/game/", import.meta.url)), loader: "tsx" },
   bundle: true, write: false, format: "cjs", platform: "node", jsx: "automatic",

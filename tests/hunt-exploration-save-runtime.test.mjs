@@ -36,6 +36,7 @@ export {restoreFieldTrophyVictoryV282,reconcileHuntMimicryNoiseV281};
 export {createHuntContactRadioV1,cloneHuntContactRadioV1,restoreHuntContactRadioV1,contactRadioActorsV1};
 export {validEnforcerMarkerV5,ENFORCER_PURSUIT_LEVEL_ID_V5,ENFORCER_CONTACT_LOSS_SECONDS_V5};
 export * from "./systems/biomaskLifecycleV1";
+export {isDefenselessViolationV147} from "./systems/huntCodeV1";
 export {isValidSerializedWeaponBleed,updateWeaponBleeding};
 export {isValidSerializedWeaponAmmoV275,isValidSerializedWeaponBurnV275,isValidSerializedNetCaptureV275};
 export {isValidSerializedLaserMineNetwork,updateLaserMines,recoverPlayerLaserMine};

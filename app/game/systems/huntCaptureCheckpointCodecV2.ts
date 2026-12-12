@@ -4,6 +4,7 @@
 import type { EnemyKind, EnemyState, HuntPhase, MedicompTreatment, MissionCheckpointPayload, RestoredActiveHuntSnapshot } from "../HuntCanvas";
 import type { AiCoordinationGroup } from './huntSystems';
 import { restoreHuntContactRadioV1 } from "./huntContactRadioV1";
+import { isDefenselessViolationV147 } from "./huntCodeV1";
 import { isPlayerAnatomicalTraumaV1 } from "./playerProstheticsCombatV1";
 import { isBiomaskRuntimeConsistentV1 } from "./biomaskLifecycleV1";
 import { fieldSupplyReportFromArsenalV3, isFieldSupplyFlightV3 } from "./fieldSupplyV3";
@@ -577,6 +578,8 @@ function decodeNativeHuntCheckpoint(snapshot: JsonObject | null | undefined,
   }
 
   if (
+    !(checkpoint.honorEvents as JsonObject[]).every(event =>
+      event.maskRecordingV147 === undefined || isDefenselessViolationV147(event)) ||
     !(checkpoint.enemies as JsonObject[]).every(enemy =>
       typeof enemy.id === "string" && typeof enemy.alive === "boolean" &&
       typeof enemy.active === "boolean" && isValidSerializedHuntActor(enemy) &&
