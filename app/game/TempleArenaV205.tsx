@@ -4,7 +4,8 @@ import styles from "./TempleArenaV205.module.css";
 /**
  * V205 — R2-M017 : scène jouée des duels qualifiants du Temple (remplace la lecture « grille de cases »).
  * Pure présentation : positions et états viennent du moteur du rite (bloodedTempleV174), sans logique propre.
- * Acteurs : le chasseur, le pisteur (Saar), le garde (Vek), le Kainde Amedha. Les attaques sont annoncées
+ * Acteurs : le chasseur, le pisteur (Saar, aîné observateur
+ * de la cohorte selon la bible, pas un pair du chasseur), le garde (Vek), le Kainde Amedha. Les attaques sont annoncées
  * par la posture (charge : ramassé, lueur ; balayage : queue levée), comme dans la fiche de la bible.
  * Les sprites du rite sont référencés dans docs/art/v205-prompts-temple.md.
  */

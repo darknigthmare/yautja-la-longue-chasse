@@ -27,13 +27,13 @@ const look = (bodyMorphId: HunterAppearance["bodyMorphId"], skinId: HunterAppear
   headStyleId: "legacy-clan", biomaskId, dreadStyleId, dreadTintId: "obsidian", armorStyleId, armorTintId,
   trophyAdornmentId: "none", laserColorId: "amber" });
 export const NATIVE_PREDATION_TARGETS_V3: readonly NativePredationTargetV3[] = [
-  { id: "NBP-01", caseId: "predation-native01", name: "Tharak-Vel", clan: "Garde de Basalte", role: "Veilleur adulte des relais",
+  { id: "NBP-01", caseId: "predation-native01", name: "Tharak-Vel", clan: "Garde des Scories", role: "Veilleur adulte des relais",
     place: "Le relais des Trois Dalles", maxHealth: 420, damage: 19, moveSpeed: 155, material: "basalt", accent: "#d2a16a",
     appearance: look("young", "ochre-mottle", "clan-cuivre-remparts", "ringed", "city", "bronze"),
     backdrop: { variant: "ash-plain", palette: { sky: "#252127", far: "#423b3d", near: "#665346", accent: "#d2a16a" } },
     brief: "Tharak revient de la réparation des relais du col. Il garde ouverte la liaison de son masque avec son poste. Aucun duel, mandat ou guerre ne vous oppose. Tu peux traverser le secteur sans l’attaquer ; ton premier coup volontaire lui donnera un assaillant identifiable.",
     response: "Tharak transmet le coup au relais, déploie ses lames et reprend l’appui qui ferme ton approche." },
-  { id: "NBP-02", caseId: "predation-native02", name: "Sha-Rek", clan: "Sentinelles des Marées", role: "Porteuse adulte des haltes côtières",
+  { id: "NBP-02", caseId: "predation-native02", name: "Sha-Rek", clan: "Guetteurs du Ressac", role: "Porteuse adulte des haltes côtières",
     place: "La corniche du Goulet salé", maxHealth: 390, damage: 18, moveSpeed: 185, material: "sand", accent: "#8ab5b6",
     appearance: look("feral", "sand-mottle", "clan-os-grave", "feral", "feral", "bronze"),
     backdrop: { variant: "shore-cliffs", palette: { sky: "#243d48", far: "#4a6970", near: "#776c57", accent: "#8ab5b6" } },

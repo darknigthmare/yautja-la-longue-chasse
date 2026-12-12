@@ -136,7 +136,7 @@ test("danger follows its rhythm, removes safety margins and never awards a faile
 });
 
 test("96 turns end an outing; abandon and retry preserve failures without rewards or phantom deaths", () => {
-  let save = act(adult(), { type: "start", missionId: "EN-01" });
+  let save = act(adult("adjutant"), { type: "start", missionId: "EN-01" });
   const profile = clone(save.profile), statistics = clone(save.statistics);
   for (let i = 0; i < 96; i++) save = act(save, { type: "field", action: "wait" });
   assert.equal(life.getLifePathViewV1(save).active.run.phase, "failed");
@@ -152,7 +152,7 @@ test("96 turns end an outing; abandon and retry preserve failures without reward
 });
 
 test("Enforcer appointment, pursuit and return are earned sequentially and cannot be duplicated", () => {
-  const base = adult();
+  const base = adult("adjutant");
   assert.equal(order({ ...base, statistics: { ...base.statistics, missionsCompleted: 2 } }, { type: "start", missionId: "EN-01" }).ok, false);
   assert.equal(order(base, { type: "start", missionId: "EN-02" }).ok, false);
   let save = act(base, { type: "start", missionId: "EN-01" });
@@ -172,7 +172,7 @@ test("Enforcer appointment, pursuit and return are earned sequentially and canno
 });
 
 test("an open Enforcer panel rechecks authority on every move and debrief; safe withdrawal stays possible", () => {
-  const base = finish(adult(), "EN-01");
+  const base = finish(adult("adjutant"), "EN-01");
   const unfinished = act(base, { type: "start", missionId: "EN-02" });
   const accusation = judicialOrigin("investigator", "surrender");
   const suspended = { ...unfinished, justice: accusation };
@@ -192,7 +192,7 @@ test("an open Enforcer panel rechecks authority on every move and debrief; safe 
 });
 
 test("voluntary exile and established Bad Blood open distinct outings without inventing crimes", () => {
-  const base = adult();
+  const base = adult("adjutant");
   assert.equal(order(base, { type: "start", missionId: "BB-01" }).ok, false);
   assert.equal(order(base, { type: "start", missionId: "EX-01" }).ok, false);
   let exile = { ...base, justice: judicialOrigin("rupture") };
@@ -212,7 +212,7 @@ test("voluntary exile and established Bad Blood open distinct outings without in
 });
 
 test("career archives reject malformed history, foreign owners, future versions and invented completions", () => {
-  const save = finish(adult(), "EN-01"), state = save.lifePathsV1;
+  const save = finish(adult("adjutant"), "EN-01"), state = save.lifePathsV1;
   assert.equal(life.inspectLifePathsV1(undefined, OWNER).status, "absent");
   assert.equal(life.inspectLifePathsV1({ version: 2 }, OWNER).status, "future-version");
   const variants = [
@@ -231,7 +231,7 @@ test("career archives reject malformed history, foreign owners, future versions 
   const foreign = { ...save, createdAt: SEALED };
   assert.equal(order(foreign, { type: "start", missionId: "EN-02" }).ok, false);
   assert.equal(life.lifePathsSuccessorV1(save, { ...save, lifePathsV1: undefined }), false);
-  assert.equal(life.lifePathsSuccessorV1(adult(), save), false, "many earned steps cannot be smuggled into one transaction");
+  assert.equal(life.lifePathsSuccessorV1(adult("adjutant"), save), false, "many earned steps cannot be smuggled into one transaction");
   const round = saves.parseSaveImport(saves.exportSave(save));
   assert.ok(round.save, round.failure); assert.deepEqual(round.save.lifePathsV1, state);
   assert.equal(saves.parseSaveImport(JSON.stringify({ ...save, lifePathsV1: { version: 2 } })).failure, "future-version");
@@ -258,11 +258,13 @@ function trainCadet(save, id) {
 }
 
 test("each consenting cadet needs its own real training receipt; one apprentice cannot lend proof to the other", () => {
-  const missing = adult();
+  const missing = adult("elder");
   assert.equal(order(missing, { type: "start", missionId: "MS-01" }).ok, false);
   assert.equal(order({ ...missing, companionResidence: { members: [{ id: "cadet-sable", relation: "active" }] } },
     { type: "start", missionId: "MS-01" }).ok, false);
   let save = createCadetMentorQaCampaignV25();
+  assert.match(order(save, { type: "start", missionId: "MS-01" }).message, /rang Elder/, "the Bible opens mentorship at Elder");
+  save.profile = { ...save.profile, rankId: "elder", acquiredRankIdV166: "elder", honor: Math.max(12500, save.profile.honor) };
   assert.equal(order(save, { type: "start", missionId: "MS-01" }).ok, false, "recruitment alone is insufficient");
   save = trainCadet(save, "cadet-sable");
   assert.equal(order(save, { type: "start", missionId: "MC-01" }).ok, false);
@@ -279,7 +281,7 @@ test("each consenting cadet needs its own real training receipt; one apprentice 
 
   // The new personal circle is a separate course. Accepting it must not hide
   // the old MS/MC outings just played, or turn those outings into V2 lessons.
-  save.profile = { ...save.profile, rankId: "blooded", acquiredRankIdV166: "blooded", honor: Math.max(1500, save.profile.honor) };
+  save.profile = { ...save.profile, rankId: "elder", acquiredRankIdV166: "elder", honor: Math.max(12500, save.profile.honor) };
   const beforeAccord = clone(save);
   const enrolled = mentorship.actApprenticeMentorshipV2(save, { type: "enroll", id: "cadet-sable", style: "demonstrate", expectedRevision: 0 });
   assert.equal(enrolled.ok, true, enrolled.message);
@@ -472,4 +474,15 @@ test("the real save writer keeps career revisions atomic and a retired slot read
   assert.equal(moved.persisted, false);
   const adjusted = saves.writeSaveWithStatus({ ...retired.save, settings: { ...retired.save.settings, masterVolume: 0.1 } }, storage);
   assert.equal(adjusted.persisted, true, adjusted.failure);
+});
+
+test("the Bible's rank table gates Enforcer mandates at Adjutant and mentorship at Elder, without removing an office already served", () => {
+  const blooded = adult();
+  assert.match(order(blooded, { type: "start", missionId: "EN-01" }).message, /rang Adjutant/);
+  assert.equal(order(adult("adjutant"), { type: "start", missionId: "EN-01" }).ok, true);
+  const served = finish(adult("adjutant"), "EN-01");
+  const demoted = { ...served, profile: { ...served.profile, rankId: "blooded", acquiredRankIdV166: "blooded" } };
+  const next = order(demoted, { type: "start", missionId: "EN-02" });
+  assert.doesNotMatch(next.message ?? "", /rang Adjutant/, "a served mandate keeps the office open");
+  assert.match(order(adult("elite"), { type: "start", missionId: "MS-01" }).message, /rang Elder/);
 });

@@ -21,7 +21,7 @@ const terrainB = [{ x: 2, y: 1 }, { x: 4, y: 2 }, { x: 4, y: 3 }, { x: 6, y: 4 }
 const patrolA = [{ x: 6, y: 1 }, { x: 6, y: 2 }, { x: 5, y: 2 }, { x: 5, y: 1 }];
 const patrolB = [{ x: 5, y: 1 }, { x: 6, y: 1 }, { x: 6, y: 2 }, { x: 5, y: 2 }];
 export const PREDATION_TARGETS_V2: readonly PredationTargetV2[] = [
-  { id: "BP-01", caseId: "predation-bp01", name: "Khar-Zek", clan: "Garde de Basalte", role: "Veilleur adulte du relais",
+  { id: "BP-01", caseId: "predation-bp01", name: "Khar-Zek", clan: "Garde des Scories", role: "Veilleur adulte du relais",
     place: "Relais des Dalles brisées", health: 6, damage: 2, cadence: 2, patrol: patrolA, walls: terrainA, cover: [{ x: 2, y: 3 }, { x: 5, y: 4 }], accent: "#d39b66",
     brief: "Khar-Zek répare les balises qui ramènent les chasseurs au col. Aucun duel ni conflit ne vous oppose. Tu peux étudier son passage, l’attaquer délibérément ou repartir sans l’affronter.",
     reaction: "Khar-Zek se tourne vers la borne puis lève sa garde. Son masque a transmis l’agression et l’identité de l’assaillant." },
@@ -29,7 +29,7 @@ export const PREDATION_TARGETS_V2: readonly PredationTargetV2[] = [
     place: "Passage des Vents rouges", health: 7, damage: 2, cadence: 1, patrol: patrolB, walls: terrainB, cover: [{ x: 2, y: 4 }, { x: 5, y: 3 }], accent: "#d4b377",
     brief: "Tha-Ra vérifie le dernier passage avant le retour d’une caravane. Elle n’est ni ton ennemie ni une prise désignée. Sa course change rapidement ; son signal rejoint le relais de son clan.",
     reaction: "Tha-Ra signale ta position puis raccourcit ses appuis. Elle cherche à te tenir loin du trajet de la caravane." },
-  { id: "BP-03", caseId: "predation-bp03", name: "Rekh-Or", clan: "Garde de Basalte", role: "Vétéran adulte porteur des archives",
+  { id: "BP-03", caseId: "predation-bp03", name: "Rekh-Or", clan: "Garde des Scories", role: "Vétéran adulte porteur des archives",
     place: "Cour des Stèles muettes", health: 9, damage: 3, cadence: 3, patrol: patrolA, walls: terrainB, cover: [{ x: 1, y: 3 }, { x: 5, y: 4 }], accent: "#9ba6b7",
     brief: "Rekh-Or apporte à son clan les masques de deux chasseurs disparus. Il ne te défie pas. L’abattre pour ses pièces transforme cette rencontre en meurtre ; aucune de leurs chasses ne te sera attribuée.",
     reaction: "Rekh-Or écarte les masques de sa ligne de combat. Sa transmission identifie l’agression ; sa riposte protège le dépôt." },

@@ -154,6 +154,12 @@ function campaignClosed(save: SaveGame) {
 }
 function residenceOf(save: SaveGame) { return inspectCompanionResidence(save.companionResidence, save.createdAt).state; }
 const leadsClan = (save: SaveGame) => normalizeClanLeaderV212(save.clanLeaderV212, save.createdAt)?.leads === true;
+/** True when this save already holds a receipt or an engaged operation for the office. */
+function officeBegun(save: SaveGame, path: LifePathIdV1) {
+  const state = inspectLifePathsV1(save.lifePathsV1, save.createdAt).state;
+  return !!state && (state.completed.some(r => lifePathMissionV1(r.missionId)?.pathId === path) ||
+    (!!state.active && lifePathMissionV1(state.active.missionId)?.pathId === path));
+}
 function pathReasons(save: SaveGame, path: LifePathIdV1): string[] {
   const social = getHunterSocialStandingV1(save), rank = campaignRank(save), reasons: string[] = [];
   if (activeLifeActivitiesV2(save).some(activity => activity !== 'career')) reasons.push('Termine la séance ou la traque engagée avant une autre opération.');
@@ -164,6 +170,10 @@ function pathReasons(save: SaveGame, path: LifePathIdV1): string[] {
   if (path === 'bad-blood' && !social.badBlood) reasons.push('Aucune déclaration Bad Blood n’est établie. La carrière ne crée pas une faute.');
   if (path === 'exile' && social.exile === 'none') reasons.push('Aucun exil volontaire ni bannissement n’est inscrit.');
   if (['enforcer', 'mentor', 'adjutant', 'federation'].includes(path) && !social.clanOfficeAllowed) reasons.push(...social.reasons);
+  // Bible de campagne, table des rangs : mandats d'Enforcer au rang Adjutant, mentorat au rang Elder.
+  // Une fonction déjà exercée dans cette sauvegarde reste ouverte : le seuil ne retire aucun acquis.
+  if (path === 'enforcer' && !chronicleRankAtLeast(rank, 'adjutant') && !officeBegun(save, path)) reasons.push('Les mandats d’Enforcer s’ouvrent au rang Adjutant.');
+  if (path === 'mentor' && !chronicleRankAtLeast(rank, 'elder') && !officeBegun(save, path)) reasons.push('Le mentorat s’ouvre au rang Elder.');
   if (path === 'enforcer' && save.statistics.missionsCompleted < 3) reasons.push('Accomplis trois chasses avant l’épreuve du conseil.');
   if (path === 'mentor' && !residenceOf(save)?.members.some(m => ['cadet-sable', 'cadet-cendre'].includes(m.id) && m.relation === 'active') &&
       !inspectApprenticeMentorshipV2(save.apprenticeMentorshipV2, save.createdAt).state?.activeId)

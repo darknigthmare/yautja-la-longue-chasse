@@ -191,7 +191,7 @@ export default function FirstHuntSoloV70(props: FirstHuntSoloV70Props) {
     finally { busy.current = false; if (mounted.current) setSaving(false); }
   };
   const objective = state ? soloV70Objective(state) : null;
-  const spoken = state?.phase === "briefing" ? "Saar et Vek entrent avec toi. Les outils ouvrent la route ; seules des chasses réelles et le retour des trois achèveront le rite." : state?.phase === "debrief" ? state.depthsM017?.extension?.royal && state.depthsM017.extension.observations["royal-lock"]
+  const spoken = state?.phase === "briefing" ? "Vek entre avec toi ; Saar, l’aîné qui a instruit la cohorte, vous accompagne en observateur. Les outils ouvrent la route ; seules des chasses réelles et le retour de tous achèveront le rite." : state?.phase === "debrief" ? state.depthsM017?.extension?.royal && state.depthsM017.extension.observations["royal-lock"]
     ? (state.depthsM017.extension.rescue?.delivered
       ? "Saar a rejoint le refuge. Vous avez purgé le sas et franchi le seuil ensemble. Nomme les chasses qui restent."
       : "La loge de la reine captive est isolée, la conduite est purgée et le seuil a été franchi ensemble. Nomme les chasses qui restent.")

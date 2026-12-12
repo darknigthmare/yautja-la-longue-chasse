@@ -521,7 +521,7 @@
     },
     {
       "id": "clan-crags",
-      "name": "Veilleurs des Crêtes",
+      "name": "Guetteurs du Col",
       "kind": "childhood-background",
       "asset": "public/game/childhood/v2/clan-crags.webp",
       "format": "webp",

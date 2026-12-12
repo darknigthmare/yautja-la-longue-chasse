@@ -226,7 +226,11 @@ function closed(save: SaveGame) { return !!save.hardcoreV155?.death || !!save.bl
 function teachingReasons(save: SaveGame) {
   const reasons: string[] = [], standing = getHunterSocialStandingV1(save), rank = save.prologue ? getChronicleRank(save.prologue.chronicle) : save.profile.rankId;
   if (closed(save)) reasons.push('Cette vie de chasseur est close ; les apprentissages restent consultables.');
-  if (!chronicleRankAtLeast(rank, 'blooded')) reasons.push('Fais reconnaître ton rite Blooded avant de prendre un apprenti.');
+  // Bible de campagne, table des rangs : le mentorat s'ouvre au rang Elder.
+  // Un cercle déjà ouvert dans cette sauvegarde reste accessible : le seuil ne retire aucun acquis.
+  const begun = Object.keys(inspectApprenticeMentorshipV2(save.apprenticeMentorshipV2, save.createdAt).state?.records ?? {}).length > 0;
+  if (!chronicleRankAtLeast(rank, begun ? 'blooded' : 'elder')) reasons.push(begun
+    ? 'Fais reconnaître ton rite Blooded avant de prendre un apprenti.' : 'Le mentorat s’ouvre au rang Elder.');
   if (!standing.clanTrainingAllowed) reasons.push(...standing.reasons);
   if (save.lifePathsV1?.active || save.badBloodPredationV2?.active || save.badBloodNativeV3?.active || save.spaceRoutesV159?.trip || save.planetArrivalRun || save.reserveHuntV1?.active)
     reasons.push('Termine la sortie ou l’opération engagée avant de rejoindre le cercle.');

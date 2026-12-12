@@ -48,7 +48,7 @@ export function apprenticeNativeFixtureV3(load, options = {}) {
   }
   function fresh() {
     let save = saves.defaultSave(owner);
-    save.profile = { ...save.profile, rankId: 'blooded', acquiredRankIdV166: 'blooded', honor: 1500, clanMarks: 1400 };
+    save.profile = { ...save.profile, rankId: 'elder', acquiredRankIdV166: 'elder', honor: 12500, clanMarks: 1400 };
     // The real normalizer derives route access from the preceding hunt. Play
     // the prepared campaign results in order instead of forging availability.
     for (const mission of MISSIONS) save = saves.applyMissionResult(save, rawResult(mission.id));

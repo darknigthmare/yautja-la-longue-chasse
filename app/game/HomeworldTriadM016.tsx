@@ -49,7 +49,7 @@ export function HomeworldTriadJournalM016({ ledger, roomId, disabled, onGuide }:
             </li>
           ))}
         </ul>
-      ) : <p>Saar et Vek t’attendent dans la galerie. Parle au maître des terrasses.</p>}
+      ) : <p>Vek et l’aîné Saar, qui observera le passage, t’attendent dans la galerie. Parle au maître des terrasses.</p>}
     </section>
   );
 }
@@ -105,7 +105,7 @@ export function HomeworldTriadRosterM016({ roster, disabled, onChoose }: {
       <button type="button" disabled={disabled} aria-pressed={roster === "yena-tov"} data-homeworld-m016-roster-choice="yena-tov"
         onClick={() => onChoose("yena-tov")}>Retenir Yena et Tov</button>
       <button type="button" disabled={disabled} aria-pressed={roster !== "yena-tov"} data-homeworld-m016-roster-choice="historic"
-        onClick={() => onChoose("historic")}>Garder Saar et Vek</button>
+        onClick={() => onChoose("historic")}>Partir avec Vek, sous l’œil de Saar</button>
     </section>
   );
 }

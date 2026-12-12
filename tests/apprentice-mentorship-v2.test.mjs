@@ -13,7 +13,7 @@ const clone = value => JSON.parse(JSON.stringify(value));
 const profile = id => roster.apprenticeProfileV2(id);
 function adult() {
   const save = saves.defaultSave(OWNER);
-  save.profile = { ...save.profile, rankId: 'blooded', acquiredRankIdV166: 'blooded', honor: 1500 };
+  save.profile = { ...save.profile, rankId: 'elder', acquiredRankIdV166: 'elder', honor: 12500 };
   // Existing compatible adult fixture. Unlocking is not part of this test.
   for (const p of Object.values(save.missionProgress)) p.status = 'available';
   return save;
@@ -189,7 +189,7 @@ function trainOldCadet(save, id) {
 test('the two older cadets preserve real residence agreements and consume their own V23 proof', () => {
   assert.equal(order(adult(), { type: 'enroll', id: 'cadet-sable', style: 'question' }).ok, false);
   let save = createCadetMentorQaCampaignV25();
-  save.profile = { ...save.profile, rankId: 'blooded', acquiredRankIdV166: 'blooded', honor: Math.max(1500, save.profile.honor) };
+  save.profile = { ...save.profile, rankId: "elder", acquiredRankIdV166: "elder", honor: Math.max(12500, save.profile.honor) };
   save = enroll(save, 'cadet-sable');
   assert.equal(order(save, { type: 'start-lesson' }).ok, false);
   save = trainOldCadet(save, 'cadet-sable');

@@ -860,6 +860,10 @@ Noms yautja des régions validés le 6 novembre 2026. Aucun n'est un mot de la l
 
 Les noms yautja de ce tableau sont des propositions, à valider ; aucun n'est un mot de la langue canon.
 
+**Foyer et clan (décision du 12 décembre 2026).** Le foyer de naissance choisi à la création est un lieu d'éducation, pas un clan : il ne donne ni caste, ni allégeance, ni rang. Les six foyers du jeu sont les Veilleurs de la Canopée, les Gardiens des Falaises, la Garde de Basalte, les Guetteurs du Col, les Dépositaires du Seuil et les Sentinelles des Marées. Aucun foyer ne porte le nom d'un clan : le foyer du col s'appelait « Veilleurs des Crêtes », nom réservé au clan CL5, et devient les Guetteurs du Col. Les clans étrangers des voies de vie qui portaient un nom de foyer sont renommés : la Garde des Scories (alliée de la fédération FE-01, clan des cibles BP-01, BP-03 et NBP-01) et les Guetteurs du Ressac (clan de la cible NBP-02).
+
+**Seuils de fonction (même décision).** La table des rangs fait foi : les mandats d'Enforcer s'ouvrent au rang Adjutant et le mentorat au rang Elder. Une sauvegarde qui exerçait déjà la fonction la conserve. Saar, instructeur de la cohorte, accompagne le passage Young Blood en aîné observateur ; il n'est pas un pair du chasseur.
+
 ### Seuils d'honneur, ellipses, cités de départ (6 novembre 2026)
 
 **Seuils d'honneur — décision :** atteindre le seuil d'honneur débloque l'épreuve du rang ; seule l'épreuve réussie fait monter. L'honneur perdu (infractions, voir *Honneur, Bad Blood et Enforcer*) peut faire repasser sous le seuil : l'épreuve redevient verrouillée, le rang acquis reste.
