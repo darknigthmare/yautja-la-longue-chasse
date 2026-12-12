@@ -20,6 +20,8 @@ const stopOf = id => network.stops.find(stop => stop.id === id);
 const specOf = line => living.transports[line.kind];
 const vehicleAt = (id, time, net = network) => T.islesVehiclesAtV1(net, time).find(vehicle => vehicle.id === id);
 const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+/** The timetable is kept on the middle of the road; a road vehicle rides to the right of it (traffic keeps to the right). */
+const onLine = vehicle => T.islesVehicleLinePointV1(vehicle, T.ISLES_TRANSPORT_TUNING_V1.keepRightMeters);
 /** Stops a vehicle waits at during one round, after leaving the first one: the loop, or there and back. */
 const roundStops = line => line.loop ? [...line.stops.slice(1), line.stops[0]] : [...line.stops.slice(1), ...line.stops.slice(0, -1).reverse()];
 /** Position of a point in the frame of a vehicle (same convention as the module: yaw = atan2(dx, dz)). */
@@ -50,7 +52,7 @@ for (let i = 0; i * STEP <= span + 2; i++) {
     if (![vehicle.x, vehicle.y, vehicle.z, vehicle.yaw, vehicle.speed].every(Number.isFinite) || vehicle.stopped !== (vehicle.stopId !== null) || (vehicle.stopped && vehicle.speed !== 0)) track.bad++;
     if (vehicle.cls === 'mer' && vehicle.y !== 0) track.offSea++;
     if (last) {
-      const moved = flat(vehicle, last);
+      const moved = flat(onLine(vehicle), onLine(last));
       track.worstMove = Math.max(track.worstMove, moved - (max * STEP * 1.05 + 0.01));
       track.worstSpeedGap = Math.max(track.worstSpeedGap, moved - (Math.max(vehicle.speed, last.speed) * STEP + 0.01));
       track.worstAcceleration = Math.max(track.worstAcceleration, Math.abs(vehicle.speed - last.speed) / STEP);
@@ -59,7 +61,7 @@ for (let i = 0; i * STEP <= span + 2; i++) {
     if (vehicle.stopped) {
       if (!track.wait || track.wait.stopId !== vehicle.stopId) track.waits.push(track.wait = {stopId: vehicle.stopId, from: time, seconds: 0, complete: Boolean(last) && !last.stopped, drift: 0});
       track.wait.seconds += STEP;
-      track.wait.drift = Math.max(track.wait.drift, flat(vehicle, stopOf(vehicle.stopId)));
+      track.wait.drift = Math.max(track.wait.drift, flat(onLine(vehicle), stopOf(vehicle.stopId)));
     } else if (track.wait) { track.wait.left = true; track.wait = null; }
     track.last = vehicle;
   }
@@ -359,17 +361,36 @@ test('the path of a line can be replaced, and its timetable follows', () => {
   after.legs.forEach(leg => {
     const waiting = vehicleAt('B2#1', leg.depart + leg.travel + 1, changed), stop = stopOf(after.stopIds[leg.to]);
     assert.equal(waiting.stopId, stop.id);
-    assert.ok(flat(waiting, stop) < 0.01);
+    assert.ok(flat(onLine(waiting), stop) < 0.01);
   });
   const leg = after.legs[0], middle = vehicleAt('B2#1', leg.depart + leg.travel / 2, changed);
-  assert.ok(Math.abs(flat(middle, road[1])) < 1, 'le bus passe par le virage');
+  assert.ok(Math.abs(flat(onLine(middle), road[1])) < 1, 'le bus passe par le virage');
   let last = vehicleAt('B2#1', 0, changed);
   for (let time = STEP; time <= after.roundSeconds; time += STEP) {
     const now = vehicleAt('B2#1', time, changed);
-    assert.ok(flat(now, last) <= specOf(after).speed * STEP * 1.05 + 0.01);
+    assert.ok(flat(onLine(now), onLine(last)) <= specOf(after).speed * STEP * 1.05 + 0.01);
     assert.ok(Math.abs(Math.atan2(Math.sin(now.yaw - last.yaw), Math.cos(now.yaw - last.yaw))) < 0.6, 'pas de demi-tour instantané à ' + time + ' s');
     last = now;
   }
   assert.throws(() => T.withIslesLinePathV1(network, 'nulle-part', road), /nulle-part/);
   assert.throws(() => T.withIslesLinePathV1(network, 'B2', [road[0]]), /B2/);
+});
+
+test('traffic keeps to the right: a road vehicle rides beside the middle of its road, on the right of its heading; the others stay on their line', () => {
+  const right = T.ISLES_TRANSPORT_TUNING_V1.keepRightMeters;
+  assert.ok(right >= 1.5 && right <= 2, 'une demi-voie de 3 à 4 m');
+  let road = 0, forth = 0, back = 0;
+  for (const time of [0, 600, 1800, 3600, 5400]) for (const vehicle of T.islesVehiclesAtV1(network, time)) {
+    const point = onLine(vehicle), dx = vehicle.x - point.x, dz = vehicle.z - point.z;
+    if (vehicle.cls !== 'route') { assert.equal(Math.hypot(dx, dz), 0, vehicle.id); continue; }
+    road++;
+    assert.ok(Math.abs(Math.hypot(dx, dz) - right) < 1e-9, vehicle.id);
+    // To the right of the heading (sin, cos): the cross product of the heading and the offset is negative on this map.
+    const heading = vehicle.yaw - (vehicle.reverse ? Math.PI : 0);
+    assert.ok(Math.abs(dx - Math.cos(heading) * right) < 1e-9 && Math.abs(dz + Math.sin(heading) * right) < 1e-9, vehicle.id);
+    if (!vehicle.stopped) { if (Math.cos(heading) * dx - Math.sin(heading) * dz > 0) forth++; else back++; }
+  }
+  assert.ok(road > 4, road + ' véhicules routiers observés');
+  assert.equal(back, 0, 'aucun véhicule à gauche de son cap');
+  assert.ok(forth > 0);
 });

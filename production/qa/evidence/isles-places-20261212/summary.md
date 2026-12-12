@@ -186,3 +186,13 @@ et des rues, sans relevé sur une carte en ligne.
 
 La recette de capture gagne `--zoom N` (N appuis sur la touche de zoom). Avec `--shift`, plusieurs lieux dans un même
 lancement restent sur le deuxième lieu : cause non trouvée, contournée par un lancement par lieu.
+
+## Dixième passe — circulation : on roule à droite
+
+Les bus, cars et camions suivaient le milieu de leur route. Ils roulent maintenant à 1,75 m à droite de l'axe (une
+demi-voie de 3,5 m) et s'arrêtent le long de ce bord ; deux véhicules qui se croisent passent chacun de leur côté.
+L'horaire reste calculé sur l'axe de la route : arrêts, vitesses et accélérations sont inchangés. Trains, bateaux,
+avions et câbles restent sur leur ligne.
+
+Vérifié par test (`tests/isles-transport-v1.test.mjs`, 18 tests). Non vu à l'image : aucun bus n'a été capturé.
+Reste à faire pour la circulation : arrêt aux feux et aux passages piétons, piétons sur les trottoirs.
