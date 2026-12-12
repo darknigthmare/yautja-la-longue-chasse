@@ -1,51 +1,51 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-12T12:49:50Z",
-  "baseCommit": "290c2621609bcc09cc9ce3ddfad4791f76e68500",
-  "sourceCommit": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
-  "sourceTree": "15eae2bccc4aa8fc533eb4560364b2fa8247e7d2",
+  "admittedAtUtc": "2026-12-12T14:27:11Z",
+  "baseCommit": "dbc52b7e58f76213b06b17d4a7d3494953915f2c",
+  "sourceCommit": "1e6de52f55bd09998e2cdf5aeca743918fe9a369",
+  "sourceTree": "f2c5e0c4a0f4c5e4627411e5f10a44374e8569c1",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 8917,
-    "entryBytes": 3507618458,
-    "bytes": 1723077,
-    "sha256": "a4de0ff5f3c0619a14200955cd575729cb8f8f762439be587f966901fa70b00d",
-    "gitBlob": "e0e8bed51bb95df7bd6d5aaad97d5e169e8bc1bc"
+    "files": 8991,
+    "entryBytes": 3613729231,
+    "bytes": 1738677,
+    "sha256": "a27748ac2149cdd8c0a22e4139f89a0fec036ef61d6b5e14c5494e6538f9f70f",
+    "gitBlob": "1218b5b525b4c0368abeac4a9c0ad1560864f2ae"
   },
   "officialProduction": {
-    "workflowRunId": 48975562806,
-    "jobId": 150636097564,
-    "artifactId": 16617471827,
+    "workflowRunId": 48984701175,
+    "jobId": 150665383185,
+    "artifactId": 16620484975,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-be3427a7/generator-receipt-from-log.json",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-1e6de52f/generator-receipt-from-log.json",
     "currentCommittedInventoryAdmissionStep": "skipped in candidate-only source run"
   },
   "independentReview": "root-review.json",
   "independentReviewEvidence": {
-    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-be3427a7/independent-review.json",
-    "gitBlob": "a4207f29b0bfefda19ceae80738ce88d5c54a437",
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-1e6de52f/independent-review.json",
+    "gitBlob": "1ed012a426c4cec5a794428c3b18162b92d28682",
     "status": "PASS_INDEPENDENT_INCREMENTAL_RUNTIME_INVENTORY_REVIEW_NOT_ADMISSION"
   },
   "incrementalBase": {
-    "admittedSource": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
-    "inventoryGitBlob": "812dbc51a2cb33c4379c35217123ed51beac3ea8",
-    "changedRows": 44,
-    "unchangedRows": 8782,
-    "added": 91,
+    "admittedSource": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
+    "inventoryGitBlob": "e0e8bed51bb95df7bd6d5aaad97d5e169e8bc1bc",
+    "changedRows": 66,
+    "unchangedRows": 8851,
+    "added": 74,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-0132e151/",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-be3427a7/",
   "targetedGameplayEvidence": {
-    "sourceCommit": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
-    "workflowRunId": 48975551606,
-    "jobId": 150636064000,
+    "sourceCommit": "1e6de52f55bd09998e2cdf5aeca743918fe9a369",
+    "workflowRunId": 48984692554,
+    "jobId": 150665354850,
     "conclusion": "success",
     "runAttempt": 1,
-    "started": "2026-12-12T12:42:32Z",
-    "finished": "2026-12-12T13:03:26Z",
+    "started": "2026-12-12T14:19:07Z",
+    "finished": "2026-12-12T14:42:47Z",
     "steps": [
       {
         "name": "Set up job",
@@ -210,27 +210,27 @@
     ],
     "reportedNodeTotals": {
       "tests": {
-        "groups": 63,
-        "count": 1036
+        "groups": 77,
+        "count": 1193
       },
       "pass": {
-        "groups": 63,
-        "count": 1036
+        "groups": 77,
+        "count": 1193
       },
       "fail": {
-        "groups": 63,
+        "groups": 77,
         "count": 0
       },
       "cancelled": {
-        "groups": 63,
+        "groups": 77,
         "count": 0
       },
       "skipped": {
-        "groups": 63,
+        "groups": 77,
         "count": 0
       },
       "todo": {
-        "groups": 63,
+        "groups": 77,
         "count": 0
       }
     },
@@ -242,8 +242,10 @@
       "tests/conservation-persistence-ui-v112.test.mjs",
       "tests/corpse-discovery-v112.test.mjs",
       "tests/dev-travel-recent-additions-20261210.test.mjs",
+      "tests/dlc-build-inputs.test.mjs",
       "tests/earth-hunt-tribunal.test.mjs",
       "tests/earth-pack-outing.test.mjs",
+      "tests/exploration-map.test.mjs",
       "tests/field-tool-forge-v1.test.mjs",
       "tests/field-tool-post-v2.test.mjs",
       "tests/field-tool-purchase-ui-v111.test.mjs",
@@ -251,6 +253,7 @@
       "tests/field-tools-rites-v111.test.mjs",
       "tests/fps-biomask-hud-v1.test.mjs",
       "tests/fps-cannon-rigid-source-v1.test.mjs",
+      "tests/fps-enemy-facing-v1.test.mjs",
       "tests/fps-fallback-framing-v2.test.mjs",
       "tests/fps-field-v3.test.mjs",
       "tests/fps-grip-art-v1.test.mjs",
@@ -258,6 +261,7 @@
       "tests/fps-hands-v1.test.mjs",
       "tests/fps-hud-occlusion-v1.test.mjs",
       "tests/fps-hunt-ground-v1.test.mjs",
+      "tests/fps-hunt-passage-relief-v1.test.mjs",
       "tests/fps-isles-gear-pose-v1.test.mjs",
       "tests/fps-materials-v2.test.mjs",
       "tests/fps-portrait-sweep-v3.test.mjs",
@@ -265,12 +269,14 @@
       "tests/fps-reference-art-v1.test.mjs",
       "tests/fps-reference-framing-v2.test.mjs",
       "tests/fps-reference-viewmodels-v1.test.mjs",
+      "tests/fps-targeting-host-v1.test.mjs",
       "tests/fps-worn-fallback-v3.test.mjs",
       "tests/game-client-code-splitting.test.mjs",
       "tests/game-client-reserve-capture-v2.test.mjs",
       "tests/harvest-inventory-v112.test.mjs",
       "tests/homeworld-build5-origin-residence-integration.test.mjs",
       "tests/homeworld-regional-watch-v86.test.mjs",
+      "tests/homeworld-village-duty-v87.test.mjs",
       "tests/honor-sources-v169.test.mjs",
       "tests/honor-tribunal-v147.test.mjs",
       "tests/hunt-anatomy-native-v282.test.mjs",
@@ -280,6 +286,8 @@
       "tests/hunt-contact-radio-runtime-v1.test.mjs",
       "tests/hunt-contact-radio-v1.test.mjs",
       "tests/hunt-exploration-save-runtime.test.mjs",
+      "tests/hunt-first-person-v1.test.mjs",
+      "tests/hunt-fps-followup-control.test.mjs",
       "tests/hunt-harvest-runtime-v111.test.mjs",
       "tests/hunt-medicomp-runtime.test.mjs",
       "tests/hunt-projectile-runtime.test.mjs",
@@ -288,6 +296,7 @@
       "tests/hunt-tooth-work-contacts-v288.test.mjs",
       "tests/hunt-trophy-reference-clips-v288.test.mjs",
       "tests/hunt-trophy-teeth-art-v288.test.mjs",
+      "tests/hunt-wristcomp.test.mjs",
       "tests/hunter-caster-colors-lot14.test.mjs",
       "tests/hunter-clan-leader-right-v266.test.mjs",
       "tests/hunter-customization-v146.test.mjs",
@@ -299,7 +308,11 @@
       "tests/hunter-official-references-v265.test.mjs",
       "tests/hunter-palette-filters-v114.test.mjs",
       "tests/isles-equipment-models-v1.test.mjs",
+      "tests/isles-first-person-scene-v1.test.mjs",
       "tests/isles-parity-v268.test.mjs",
+      "tests/isles-render-resources-v270.test.mjs",
+      "tests/isles-shadow-reuse-v274.test.mjs",
+      "tests/isles-vision-render-v272.test.mjs",
       "tests/materialize-declared-runtime-inputs-v113.test.mjs",
       "tests/modular-export-calibration-v258.test.mjs",
       "tests/modular-weapon-catalogue-reuse.test.mjs",
@@ -318,6 +331,7 @@
       "tests/produced-arsenal-render.test.mjs",
       "tests/produced-arsenal-wrist-side.test.mjs",
       "tests/produced-bow-nocking-lot16.test.mjs",
+      "tests/regional-lifecycle-v94.test.mjs",
       "tests/reserve-tribunal-culture-v19.test.mjs",
       "tests/residence-forge-presentation-v1.test.mjs",
       "tests/residence-forge-v1.test.mjs",
@@ -342,19 +356,10 @@
     ],
     "workbookStep": "success",
     "qualificationTransferToPublishingHead": false,
-    "workbook": {
-      "result": "PASS_REPRODUCIBLE_BYTES",
-      "bytes": 227815,
-      "lots": 10,
-      "sourcePRs": 19,
-      "bibleTasks": 246,
-      "sheets": 4,
-      "sha256": "5b25c8a2bfe999f92d2167c8736e8038da8d48de3a8ef4fd6c3c98f2c41e5149"
-    },
-    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-be3427a7/targeted-evidence.json"
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-1e6de52f/targeted-evidence.json"
   },
-  "publicationChanges": "One out-of-inventory test fixture for the existing watcher lifecycle and QA evidence. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
-  "publicationBoundary": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-be3427a7/publication-boundary.json",
+  "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
+  "publicationBoundary": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-1e6de52f/publication-boundary.json",
   "globalQualification": {
     "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
     "allOpenPullRequestsIntegrated": false,
