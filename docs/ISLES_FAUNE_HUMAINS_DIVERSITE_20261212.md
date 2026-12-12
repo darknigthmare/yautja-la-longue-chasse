@@ -82,3 +82,15 @@ Demande du propriétaire : « plus de PNJ, faune, flore, détails, etc., cohére
 
 Preuves : `production/qa/evidence/isles-life-20261212/`.
 
+## Seconde passe du 12 décembre : faune commune et métiers
+
+Demande du propriétaire : « continue à ajouter des variétés de PNJ, d'animaux ».
+
+- **Dix-sept espèces** : chats errants, écureuils, lapins, canards, flamants roses, pélicans, macareux, chouette, toucans,
+  chauves-souris, iguanes, tatou, crabes, vaches, gnous, lynx, dauphins. Le détail (île, valeurs) est dans la
+  [fiche du monde vivant](campagne/ISLES_MONDE_VIVANT_20261128.md), tableau de la faune.
+- **Dix-huit métiers civils**, chacun rangé dans les lieux où on l'attend (école, plage, marina, église, ferme…).
+- Halcyon Cay reçoit trois espèces et non quatre : avec une de plus, les tortues ne sortaient plus au tirage dans les cellules
+  que vérifie `tests/isles-fauna-v1.test.mjs` ; l'iguane reste sur Ember.
+- Le lynx a le tempérament « chasseur » : la table de prédation n'accepte que les chasseurs et les meutes.
+

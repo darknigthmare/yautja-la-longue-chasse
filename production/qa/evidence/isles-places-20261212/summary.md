@@ -29,3 +29,10 @@ Story : ISLES-PLACES-20261212. Captures prises avec `node scripts/perf-isles-arc
 
 - En ville, la vue de dessus est presque toute occupée par les toits : la rue se lit mal.
 - Les ombres des immeubles assombrissent la chaussée au point de la confondre avec l'asphalte.
+
+## Seconde passe : 17 espèces et 18 métiers (même jour)
+
+- Tests : tous les `tests/isles-*.mjs` passent, sauf les trois fichiers absents de cette extraction.
+- Navigateur : le jeu charge avec les nouvelles données à Harvest Flats (2.7) et à l'autel de Verdant (9.1), sans erreur de page.
+- **Non vu à l'écran** : aucune des 17 espèces ni aucun des 18 métiers n'a été identifié sur une capture. La recette a cherché
+  une vache et un gnou près de ces deux lieux et n'en a trouvé aucun.
