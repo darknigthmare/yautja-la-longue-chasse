@@ -1,0 +1,193 @@
+{
+  "status": "passed",
+  "sourceCommitBefore": "d0029e98450a982659b99e319528736cbfd984e3",
+  "scope": "Exact extracted server callback over local HTTP, plus focused TypeScript narrowing of the two actual fixture expressions.",
+  "limitations": [
+    "No full browser scene is run.",
+    "The TypeScript probe projects the actual runId/encounterVersion declarations and union; it does not claim a full-project typecheck."
+  ],
+  "http": [
+    {
+      "phase": "before",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 404,
+      "bodyBytes": 13,
+      "contentType": null,
+      "passed": true
+    },
+    {
+      "phase": "before",
+      "method": "HEAD",
+      "path": "/favicon.ico",
+      "status": 404,
+      "bodyBytes": 0,
+      "contentType": null,
+      "passed": true
+    },
+    {
+      "phase": "before",
+      "method": "GET",
+      "path": "/favicon.ico?probe=1",
+      "status": 404,
+      "bodyBytes": 13,
+      "contentType": null,
+      "passed": true
+    },
+    {
+      "phase": "before",
+      "method": "GET",
+      "path": "/favicon.ico-other",
+      "status": 404,
+      "bodyBytes": 13,
+      "contentType": null,
+      "passed": true
+    },
+    {
+      "phase": "before",
+      "method": "GET",
+      "path": "/game/qa-missing-native-asset-favicon-probe.png",
+      "status": 404,
+      "bodyBytes": 13,
+      "contentType": null,
+      "passed": true
+    },
+    {
+      "phase": "before",
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "bodyBytes": 49,
+      "contentType": "text/html;charset=utf-8",
+      "passed": true
+    },
+    {
+      "phase": "after",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 204,
+      "bodyBytes": 0,
+      "contentType": null,
+      "passed": true
+    },
+    {
+      "phase": "after",
+      "method": "HEAD",
+      "path": "/favicon.ico",
+      "status": 204,
+      "bodyBytes": 0,
+      "contentType": null,
+      "passed": true
+    },
+    {
+      "phase": "after",
+      "method": "GET",
+      "path": "/favicon.ico?probe=1",
+      "status": 204,
+      "bodyBytes": 0,
+      "contentType": null,
+      "passed": true
+    },
+    {
+      "phase": "after",
+      "method": "GET",
+      "path": "/favicon.ico-other",
+      "status": 404,
+      "bodyBytes": 13,
+      "contentType": null,
+      "passed": true
+    },
+    {
+      "phase": "after",
+      "method": "GET",
+      "path": "/game/qa-missing-native-asset-favicon-probe.png",
+      "status": 404,
+      "bodyBytes": 13,
+      "contentType": null,
+      "passed": true
+    },
+    {
+      "phase": "after",
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "bodyBytes": 49,
+      "contentType": "text/html;charset=utf-8",
+      "passed": true
+    }
+  ],
+  "narrowing": [
+    {
+      "file": "tests/browser/planetary-camp-cargo-v1.fixture.tsx",
+      "phase": "before",
+      "diagnostics": [
+        {
+          "code": 2345,
+          "message": "Argument of type 'PlanetaryExpeditionActiveV3 | PlanetaryExpeditionActiveV4' is not assignable to parameter of type 'PlanetaryExpeditionActiveV3'.\n  Type 'PlanetaryExpeditionActiveV4' is not assignable to type 'PlanetaryExpeditionActiveV3'.\n    Types of property 'encounterVersion' are incompatible.\n      Type '4' is not assignable to type '3'."
+        }
+      ],
+      "expression": "active && 'encounterVersion' in active\n            ? validateHuntCustomLevelV1(buildPlanetaryExpeditionLevelV3(active)) : []",
+      "expected": "TS2345 reproduced",
+      "passed": true
+    },
+    {
+      "file": "tests/browser/planetary-camp-cargo-v1.fixture.tsx",
+      "phase": "after",
+      "diagnostics": [],
+      "expression": "active && 'encounterVersion' in active && active.encounterVersion === 3\n            ? validateHuntCustomLevelV1(buildPlanetaryExpeditionLevelV3(active)) : []",
+      "expected": "no diagnostic",
+      "passed": true
+    },
+    {
+      "file": "tests/browser/planetary-camp-reload-v1.fixture.tsx",
+      "phase": "before",
+      "diagnostics": [
+        {
+          "code": 2345,
+          "message": "Argument of type 'PlanetaryExpeditionActiveV3 | PlanetaryExpeditionActiveV4' is not assignable to parameter of type 'PlanetaryExpeditionActiveV3'.\n  Type 'PlanetaryExpeditionActiveV4' is not assignable to type 'PlanetaryExpeditionActiveV3'.\n    Types of property 'encounterVersion' are incompatible.\n      Type '4' is not assignable to type '3'."
+        }
+      ],
+      "expression": "active && 'encounterVersion' in active ? validateHuntCustomLevelV1(buildPlanetaryExpeditionLevelV3(active)) : []",
+      "expected": "TS2345 reproduced",
+      "passed": true
+    },
+    {
+      "file": "tests/browser/planetary-camp-reload-v1.fixture.tsx",
+      "phase": "after",
+      "diagnostics": [],
+      "expression": "active && 'encounterVersion' in active && active.encounterVersion === 3 ? validateHuntCustomLevelV1(buildPlanetaryExpeditionLevelV3(active)) : []",
+      "expected": "no diagnostic",
+      "passed": true
+    }
+  ],
+  "syntax": [
+    {
+      "file": "tests/browser/planetary-camp-cargo-v1.fixture.tsx",
+      "passed": true
+    },
+    {
+      "file": "tests/browser/planetary-camp-reload-v1.fixture.tsx",
+      "passed": true
+    }
+  ],
+  "files": [
+    {
+      "path": "scripts/qa-planetary-fauna-browser-v4.mjs",
+      "beforeSha256": "5e18755238e41502d73a44483af50b121f166006d67fb0ed2a479f53ba1c63da",
+      "afterSha256": "e2bef8d1b46de2e32182cc3fa9be4bcff813dc088804468a1b5030ffdef892b3",
+      "exactSingleEdit": true
+    },
+    {
+      "path": "tests/browser/planetary-camp-cargo-v1.fixture.tsx",
+      "beforeSha256": "a9de99adf7b380cc1afeb7ca02c7403c376cc587c0e4dcc138a498b862c92a32",
+      "afterSha256": "69c280c9e3cf45b41529fbf08b2f5d6b029a65cfcd870828abd2d5cd94ae38fa",
+      "exactSingleEdit": true
+    },
+    {
+      "path": "tests/browser/planetary-camp-reload-v1.fixture.tsx",
+      "beforeSha256": "fbb8ea15800178ddd667099428a33cf9d07d4896f208e3ea229b241a703fdcce",
+      "afterSha256": "4d0b71b1bb35c2f3be8b602b5c17ab37d7ec519665397e89ce1e76d1249e9631",
+      "exactSingleEdit": true
+    }
+  ]
+}

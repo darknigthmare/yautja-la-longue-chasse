@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "kind": "exact-source-targeted-qualification-metadata",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+  "sourceTree": "c4c8f2d6410715f42eb193e3ead2fcf3187bc4f5",
+  "applicationTree": "5864fb2226fc1603a926394d9a3f094cba5da8bb",
+  "scope": "Fresh Bible continuation qualification executed on corrected source 4cd0a926. This proof does not transfer 5a, I3 or the unqualified intermediate 87f2 results.",
+  "sourceCorrection": {
+    "basePublishingCommit": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+    "changedPaths": [
+      "tests/hunt-exploration-save-runtime.test.mjs",
+      ".github/workflows/bible-continuation-20261210.yml"
+    ],
+    "applicationChanged": false,
+    "assertionLinesUnchanged": true,
+    "testNamesUnchanged": true,
+    "description": "Expose four real HuntCanvas radio helpers to the legacy VM and create coherent native rites/discovery/radio fixtures for both jungle and ice. Add the existing eleven-case file to the real combined qualification group."
+  },
+  "bible": {
+    "runId": 48707573335,
+    "runAttempt": 1,
+    "jobId": 149722570045,
+    "event": "push",
+    "branch": "codex/bible-continuation-phase2-20261210",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48707573335",
+    "headSha": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "checkedOutSourceIdentity": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "conclusion": "success",
+    "completedAt": "2026-12-11T03:49:44Z",
+    "nodeMajor": 24,
+    "tests": {
+      "passed": 372,
+      "failed": 0,
+      "skipped": 0,
+      "groupPassedCounts": [
+        9,
+        129,
+        53,
+        147,
+        6,
+        10,
+        11,
+        7
+      ],
+      "radioDiscoveryCheckpointGroup": {
+        "passed": 53,
+        "radio": 19,
+        "corpseDiscovery": 22,
+        "biomaskCheckpoint": 1,
+        "explorationCheckpointVM": 11
+      },
+      "existingExplorationTests": {
+        "passed": 11,
+        "previousI3Failures": 9,
+        "previousI3Passes": 2,
+        "allElevenNamesObservedPassingInFreshLogs": true,
+        "names": [
+          "checkpoint captures detached discovery and saves/restores it through the real checksum schema",
+          "vertical camera position is derived from the hunter and never serialized",
+          "legacy checkpoints reveal only their actual room and foreign ids never enter the map",
+          "retry preserves knowledge found after the checkpoint without revealing skipped rooms",
+          "a newly entered sector is discovered before the checkpoint on the same simulation frame",
+          "checksum-valid but malformed combat snapshots are rejected before restoration",
+          "pilot acquisitions survive retry and resume without stacking the permanent energy bonus",
+          "legacy hunter embedded in a new floor returns safely to insertion with objectives intact",
+          "real jump handler grants one aerial pulse only and requires neutral after action locks",
+          "ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions",
+          "jump buffers and coyote timers never survive checkpoint roundtrip"
+        ]
+      }
+    },
+    "completeTypecheck": "success",
+    "strictLints": "success",
+    "standaloneRadioTypecheck": "success",
+    "trackedSourceDiff": "success",
+    "browserRecipes": [
+      {
+        "script": "scripts/qa-tribunal-adjournment-v147.mjs",
+        "conclusion": "success",
+        "checks": 8,
+        "captures": 8
+      },
+      {
+        "script": "scripts/qa-residence-forge-browser-20261210.mjs",
+        "conclusion": "success",
+        "checks": 2,
+        "viewports": [
+          1280,
+          390
+        ]
+      },
+      {
+        "script": "scripts/qa-dev-catalogue-browser-20261210.mjs",
+        "conclusion": "success",
+        "checks": 13,
+        "sourceDocuments": 34,
+        "missingAssets": 0,
+        "catalogueCommit": "534ca152eb6f1a067e9d03fe0c24c110b846577e"
+      },
+      {
+        "script": "scripts/qa-official-arsenal-v263.mjs",
+        "conclusion": "success",
+        "scenarios": 6,
+        "captures": 6
+      },
+      {
+        "script": "scripts/qa-hunt-contact-radio-v1.mjs",
+        "conclusion": "success",
+        "loggedPasses": 3
+      },
+      {
+        "script": "scripts/qa-field-tool-service-v1.mjs",
+        "conclusion": "success",
+        "countNotInferredFromSilentStdout": true
+      },
+      {
+        "script": "scripts/qa-official-arsenal-v264.mjs",
+        "conclusion": "success",
+        "scenarios": 4,
+        "captures": 8
+      },
+      {
+        "script": "scripts/qa-official-arsenal-v265.mjs",
+        "conclusion": "success",
+        "scenarios": 14,
+        "captures": 28
+      }
+    ],
+    "existingWorkbookOnSource": {
+      "result": "PASS_REPRODUCIBLE_BYTES",
+      "bytes": 220043,
+      "lots": 8,
+      "sourcePRs": 14,
+      "bibleTasks": 246,
+      "sheets": 4,
+      "sha256": "9a1b5c73a4b3033499ac9ee470e98bc931085038f8357d98980a3523dc095da3",
+      "scope": "The workbook already committed on source 4cd. A later publishing-head workbook requires its own fresh check."
+    },
+    "nativePortablePackage": {
+      "conclusion": "success",
+      "models": 62,
+      "kits": 63,
+      "views": 70,
+      "parts": 233,
+      "calibrationTests": 7
+    },
+    "artifact": {
+      "id": 16485316651,
+      "name": "bible-continuation-4cd0a9263d544f9c2226be2bee4a39a61612572f",
+      "bytes": 7682302,
+      "apiDigest": "sha256:1e905188c5a5c49dce02d4c66b13cb3afaa55f40beb6a337b2e29d9a960d47e6",
+      "expired": false,
+      "createdAt": "2026-12-11T03:49:39Z",
+      "expiresAt": "2027-01-10T03:49:37Z",
+      "workflowHeadSha": "4cd0a9263d544f9c2226be2bee4a39a61612572f"
+    }
+  },
+  "officialProducerBoundary": {
+    "runId": 48708418362,
+    "jobId": 149725335122,
+    "headSha": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "branch": "qualification/runtime-candidate-20261209-consolidation-25",
+    "candidateOnly": true,
+    "admissionNotConferredByThisProof": true,
+    "excludedByCandidateMode": [
+      "committed-current-inventory qualification",
+      "native Next production build",
+      "HTTP and equipment/support browser verification"
+    ],
+    "independentInventoryReviewRequired": true
+  },
+  "historicalI3NativeEvidence": {
+    "sourceCommit": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+    "gitBlob": "3ab88c2ca40bb3a9b13e9822a91fd7a7e41a9e0b",
+    "scope": "Historical I3 Next production, HTTP and bounded GameClient/support evidence. Not presented as execution on source 4cd or a later publishing head."
+  },
+  "limitations": {
+    "targetedTestsAndIsolatedBrowserRecipes": true,
+    "allRepositoryChecksCertified": false,
+    "mainReady": false,
+    "laterPublishingHeadCi": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "laterPublishingHeadNextBuild": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "fullCampaignQualified": false,
+    "humanArtReview": false,
+    "artisticFidelityCertified": false,
+    "screenshotsVisuallyReviewed": false,
+    "artifactDigestSource": "GitHub Actions API only",
+    "artifactZipContentsInspected": false,
+    "artifactZipCrcVerified": false,
+    "refsModifiedByThisEvidence": false,
+    "historicalAdmissionOrReceiptRewritten": false
+  }
+}

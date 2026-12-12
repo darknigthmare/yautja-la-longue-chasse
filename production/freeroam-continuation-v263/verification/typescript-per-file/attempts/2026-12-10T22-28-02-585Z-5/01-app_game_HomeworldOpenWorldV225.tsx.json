@@ -1,0 +1,13 @@
+{
+  "runner": "per-file-v263",
+  "runId": "2026-12-10T22-28-02-585Z-5",
+  "path": "app/game/HomeworldOpenWorldV225.tsx",
+  "status": "INCOMPLETE",
+  "startedAt": "2026-12-10T22:28:03.006Z",
+  "heapLimitMiB": 384,
+  "scope": "Strict syntactic and semantic diagnostics for every changed production TS/TSX file, one module per fresh process. Actual scoped project compiler options, real ambient declarations and all transitive source types; no stubs. Unchanged transitive source files are resolved but not all diagnosed. Not a full project build.",
+  "reason": "CHILD_SIGNAL",
+  "exitCode": null,
+  "signal": "SIGKILL",
+  "finishedAt": "2026-12-10T22:28:11.829Z"
+}

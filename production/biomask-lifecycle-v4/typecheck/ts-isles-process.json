@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=1300",
+    "scripts/typecheck-biomask-targets-v4.mjs",
+    "--report",
+    "production/biomask-lifecycle-v4/typecheck/ts-isles.json",
+    "app/game/IslesModeV1.tsx"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB"
+  },
+  "exitCode": 0,
+  "seconds": 9.973,
+  "maxRssKiB": 1421472,
+  "log": "production/biomask-lifecycle-v4/typecheck/ts-isles.log"
+}

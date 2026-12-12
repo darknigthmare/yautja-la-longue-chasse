@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "path": "app/game/hunterClanLeaderTentacleV264.ts",
+  "reason": "Explicit readonly string[] type for includes(string), correcting TS2345 only. No runtime branch, identifier, value or emitted byte changed.",
+  "beforeSourceSha256": "7785fa26a3934c6aa3ba35fe90bfa74b99f2f892aeb234230db138f7fbc6c492",
+  "afterSourceSha256": "a7f5a33fe8f9840039b36e10b24cd30dc3910a7dd905796cdf3c0d67d7ffd538",
+  "beforeJsSha256": "2fe580343472312506b7c744cdc82f0fe9861c17ce10ebe6d6f6c85c94821c4e",
+  "afterJsSha256": "2fe580343472312506b7c744cdc82f0fe9861c17ce10ebe6d6f6c85c94821c4e",
+  "emittedBytes": 2792,
+  "identicalEmittedJavaScript": true,
+  "compiler": "esbuild transform loader=ts target=es2022 minify=true",
+  "recordedAt": "2026-12-10T23:56:16.638Z"
+}

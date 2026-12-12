@@ -1,4 +1,5 @@
 import { isBoundedJsonValue, type JsonObject } from "./activeHuntSave";
+import { isBiomaskRuntimeConsistentV1 } from "./biomaskLifecycleV1";
 import type { ShipBoardingResultV1 } from "./shipBoardingV1";
 import { createIntegratedShipBoardingV14 } from "./shipBoardingLayoutV14";
 import { huntCustomLevelResumeIssueV1 } from "./huntCustomLevelV1";
@@ -117,6 +118,7 @@ export function inspectShipBoardingNativeResumeV13(raw: unknown,ownerCreatedAt: 
   if(authored.errors.length || authored.briefing.classFallback ||
       huntCustomLevelResumeIssueV1(cp.customLevelV1,authored.level) ||
       !validActor(cp.player,world.width,world.floorY,world.minY??0) || cp.player.health===0 ||
+      !isBiomaskRuntimeConsistentV1(cp.player.biomaskV1,cp.player.maskOn) ||
       !finite(cp.player.maxEnergy,1,1_000_000) || !finite(cp.player.energy,0,cp.player.maxEnergy) ||
       !int(cp.player.medicomps,0,100) ||
       !base.exitVitalsV2 || base.exitVitalsV2.maxHealth!==cp.player.maxHealth ||

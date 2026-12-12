@@ -5,9 +5,9 @@ import {fileURLToPath} from "node:url";
 import {
   solveHunterRig,relativeBoneMatrix,transformPoint,multiplyAffine,
 } from "../app/game/hunterRig.ts";
-import {HUNTER_GAUNTLET_HINGE,HUNTER_GAUNTLET_FIT_BY_MORPH} from "../app/game/hunterVisuals.ts";
+import {HUNTER_GAUNTLET_HINGE,HUNTER_GAUNTLET_FIT_BY_MORPH} from "./helpers/gauntlet-visual-runtime-v141.mjs";
 import {GAUNTLET_CATALOG_V132} from "../app/game/systems/clanWarGauntletCatalogV132.ts";
-import {gauntletRigSpriteV139} from "../app/game/systems/gauntletRigSpritesV139.ts";
+import {gauntletRigSpriteV139} from "./helpers/gauntlet-visual-runtime-v141.mjs";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const read=path=>readFileSync(root+path,"utf8");
 

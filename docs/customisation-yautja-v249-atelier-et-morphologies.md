@@ -1,5 +1,7 @@
 # V249 — Atelier partagé, profils de films et couverture réelle des pièces
 
+> Suite du 11 décembre 2026 : [corrections Réserve, anatomie et établi V264](reserve-anatomie-etabli-v264-20261211.md). Ce nouveau lot ajoute le corps Assassin dédié, corrige le visage Spiked, les raccords de peau et les masques, et complète les vues arrière et les choix visibles de l’établi. Les nombres et limites ci-dessous décrivent la livraison historique V249/V250.
+
 ## Objet du lot
 
 Ce lot part de la PR 252 (`e509330c`) et traite les choix de personnalisation qui existaient déjà dans les données ou dans d'autres panneaux, mais restaient difficiles à retrouver dans la forge. Le brouillon de `HunterPieceForgeV146` accueille désormais les réglages avancés, la collection modulaire et le catalogue des références. Confirmer enregistre l'ensemble ; annuler restaure l'apparence enregistrée.

@@ -1,0 +1,12 @@
+✔ every modular piece now has a separately identified source sample in its owning palette (33.423127ms)
+✔ extensions preserve every historical ID, representative triplet and anatomical mapping (8.266956ms)
+✔ additional pigments are unique valid swatches, separate from the saved three zones, with complete receipts (88.11373ms)
+✔ a supplementary source pigment can paint an unrelated piece and survives appearance normalization (2.355276ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2353.496583

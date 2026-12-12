@@ -1,0 +1,16 @@
+✔ native utility surfaces retain their master identity while new floor and mechanism sources remain explicit (315.761757ms)
+✔ all auxiliary pieces must be complete before a native footprint can change (0.778391ms)
+{"matrix":"starting-utility","model":"trophy_thief_sled","completedConfigurations":0}
+{"matrix":"starting-utility","model":"mobile_forge","completedConfigurations":1926}
+{"matrix":"starting-utility","model":"grand_trophy_hauler","completedConfigurations":3852}
+{"configurations":5778,"appearances":107,"maximumWorldDisplacementAtZoom1":18.779246698937328,"maximumContactError":0.000009591299992494103,"worst":{"trophy_thief_sled":{"actor":"young-balanced","contact":"footBack","movement":7.9339312843634,"heading":0,"speed":0,"zoom":1.8},"mobile_forge":{"actor":"young-lean","contact":"footBack","movement":18.779246698937328,"heading":0,"speed":0,"zoom":0.6},"grand_trophy_hauler":{"actor":"young-lean","contact":"footBack","movement":14.843007066250772,"heading":3.141592653589793,"speed":0,"zoom":0.6}}}
+✔ full bare-body matrix moves each physical utility plate rigidly to its own sole without changing anatomy or saves (138953.556365ms)
+✔ actual renderer replaces foot links with far and near articulated surface passes and preserves atomic fallbacks (632.734505ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 140045.267145

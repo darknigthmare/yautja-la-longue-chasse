@@ -1,0 +1,21 @@
+{
+  "commit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "scope": "Exact native Git bytes only; no generated or missing-image substitute.",
+  "files": [
+    {
+      "path": "public/game/hud/field/mask-off.webp",
+      "gitBlob": "774486ad4bb08ad450c60673f540b722e6823886",
+      "sha256": "1d80b773ff50139321e7fca944ddaa336a1593558be78e23d5c870075169d146",
+      "bytes": 5868,
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/game/hud/field/target-searching.webp",
+      "gitBlob": "83126fefb2cf0725d1e282821d406131802a117f",
+      "sha256": "c9ebac8fc51bdd322938778ee914ec5406a0d1a1cc2ceef613329fc58817ed91",
+      "bytes": 2824,
+      "transport": "raw-github-pinned-commit"
+    }
+  ]
+}

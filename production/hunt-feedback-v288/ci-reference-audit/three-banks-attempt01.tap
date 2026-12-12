@@ -1,0 +1,297 @@
+TAP version 13
+# node:internal/fs/promises:1345
+#   return new FileHandle(await PromisePrototypeThen(
+#                         ^
+# Error: ENOENT: no such file or directory, open '/workspace/scratch/d052a02814c0/yautja-gore/docs/hunt-mechanics-v112.json'
+#     at async open (node:internal/fs/promises:1345:25)
+#     at async Object.readFile (node:internal/fs/promises:2003:14)
+#     at async file:///workspace/scratch/d052a02814c0/yautja-gore/tests/hunt-catalogue-contract-v112.test.mjs:15:25 {
+#   errno: -2,
+#   code: 'ENOENT',
+#   syscall: 'open',
+#   path: '/workspace/scratch/d052a02814c0/yautja-gore/docs/hunt-mechanics-v112.json'
+# }
+# Node.js v24.24.0
+# Subtest: tests/hunt-catalogue-contract-v112.test.mjs
+not ok 1 - tests/hunt-catalogue-contract-v112.test.mjs
+  ---
+  duration_ms: 3528.907293
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunt-catalogue-contract-v112.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: preview and admission share live footing, climb and collision refusals for each physical action
+ok 2 - preview and admission share live footing, climb and collision refusals for each physical action
+  ---
+  duration_ms: 37.057017
+  type: 'test'
+  ...
+# Subtest: a changed worksite cancels a partly executed physical gesture without extraction or paid use
+ok 3 - a changed worksite cancels a partly executed physical gesture without extraction or paid use
+  ---
+  duration_ms: 18.33967
+  type: 'test'
+  ...
+# Subtest: preparation and extraction require free hands, while dropping remains possible at a blocked airborne worksite
+ok 4 - preparation and extraction require free hands, while dropping remains possible at a blocked airborne worksite
+  ---
+  duration_ms: 3.315812
+  type: 'test'
+  ...
+# Subtest: tool contact gates preparation and extraction without reducing analysis or transport reach
+ok 5 - tool contact gates preparation and extraction without reducing analysis or transport reach
+  ---
+  duration_ms: 14.336001
+  type: 'test'
+  ...
+# Subtest: tool preview and remaining operation time follow actual sharp, worn and blunt work duration
+ok 6 - tool preview and remaining operation time follow actual sharp, worn and blunt work duration
+  ---
+  duration_ms: 123.544349
+  type: 'test'
+  ...
+# Subtest: analysis and suspension timers never inherit the worn-tool multiplier or consume tool uses
+ok 7 - analysis and suspension timers never inherit the worn-tool multiplier or consume tool uses
+  ---
+  duration_ms: 10.031081
+  type: 'test'
+  ...
+# Subtest: every species part shares its catalogue work clock across preview, saved progress and actual completion
+ok 8 - every species part shares its catalogue work clock across preview, saved progress and actual completion
+  ---
+  duration_ms: 16138.06471
+  type: 'test'
+  ...
+# Subtest: finite anatomical stock is tied to irreversible source receipts and survives serialization
+ok 9 - finite anatomical stock is tied to irreversible source receipts and survives serialization
+  ---
+  duration_ms: 21.870987
+  type: 'test'
+  ...
+# Subtest: the actual menu exposes physical refusals, tool cost, stock and a named progress control
+ok 10 - the actual menu exposes physical refusals, tool cost, stock and a named progress control
+  ---
+  duration_ms: 32.993002
+  type: 'test'
+  ...
+# Subtest: the next-prey button lists reachable bodies and excludes erased, occluded or distant ones
+ok 11 - the next-prey button lists reachable bodies and excludes erased, occluded or distant ones
+  ---
+  duration_ms: 44.225943
+  type: 'test'
+  ...
+# Subtest: a carried weapon link requires removable equipment and an exact weapon owned by its source character
+ok 12 - a carried weapon link requires removable equipment and an exact weapon owned by its source character
+  ---
+  duration_ms: 6.311312
+  type: 'test'
+  ...
+# Subtest: incomplete anatomy, duplicate identities and wrong bone attachments cannot become selectable presets
+ok 13 - incomplete anatomy, duplicate identities and wrong bone attachments cannot become selectable presets
+  ---
+  duration_ms: 3.554581
+  type: 'test'
+  ...
+# Subtest: an accessory collection adds equipment without becoming a selectable body or admitting anatomy
+ok 14 - an accessory collection adds equipment without becoming a selectable body or admitting anatomy
+  ---
+  duration_ms: 4.565523
+  type: 'test'
+  ...
+# Subtest: an equipped accessory study and its arsenal links never become anatomy and reject invalid references
+ok 15 - an equipped accessory study and its arsenal links never become anatomy and reject invalid references
+  ---
+  duration_ms: 2.307644
+  type: 'test'
+  ...
+# Subtest: an independent mask survives the real campaign writer and removes only its equipment layer
+ok 16 - an independent mask survives the real campaign writer and removes only its equipment layer
+  ---
+  duration_ms: 76.996243
+  type: 'test'
+  ...
+# Subtest: mount study metadata is available to inspect without entering the biped layers
+ok 17 - mount study metadata is available to inspect without entering the biped layers
+  ---
+  duration_ms: 22.287062
+  type: 'test'
+  ...
+# Subtest: extra torso pieces and upper-arm armour detach and persist without replacing the other equipment
+ok 18 - extra torso pieces and upper-arm armour detach and persist without replacing the other equipment
+  ---
+  duration_ms: 15.944082
+  type: 'test'
+  ...
+# Subtest: a head crown follows the head and detaches independently from the mask, dreads and anatomy
+ok 19 - a head crown follows the head and detaches independently from the mask, dreads and anatomy
+  ---
+  duration_ms: 30.588309
+  type: 'test'
+  ...
+# Subtest: a tail follows the pelvis, survives saves and detaches without reducing the fifteen base anatomy segments
+ok 20 - a tail follows the pelvis, survives saves and detaches without reducing the fifteen base anatomy segments
+  ---
+  duration_ms: 24.794176
+  type: 'test'
+  ...
+# Subtest: facial tendrils follow the head and save independently from the mask, crown, dreads and torso
+ok 21 - facial tendrils follow the head and save independently from the mask, crown, dreads and torso
+  ---
+  duration_ms: 30.585064
+  type: 'test'
+  ...
+# Subtest: a visible shield and hand-held trophy follow their respective hands without changing the combat loadout
+ok 22 - a visible shield and hand-held trophy follow their respective hands without changing the combat loadout
+  ---
+  duration_ms: 58.48141
+  type: 'test'
+  ...
+# Subtest: whole-character selection preserves existing identity controls and weapon choices
+ok 23 - whole-character selection preserves existing identity controls and weapon choices
+  ---
+  duration_ms: 2.615678
+  type: 'test'
+  ...
+# Subtest: a replacement changes only its own slot; body removal and cross-slot injection are rejected
+ok 24 - a replacement changes only its own slot; body removal and cross-slot injection are rejected
+  ---
+  duration_ms: 0.860446
+  type: 'test'
+  ...
+# Subtest: real campaign normalizer and durable writer preserve complete selection and removed equipment
+ok 25 - real campaign normalizer and durable writer preserve complete selection and removed equipment
+  ---
+  duration_ms: 2.540836
+  type: 'test'
+  ...
+# Subtest: slot pigments and explicit original colours survive campaign save, wardrobe and outfit share code
+ok 26 - slot pigments and explicit original colours survive campaign save, wardrobe and outfit share code
+  ---
+  duration_ms: 4.831002
+  type: 'test'
+  ...
+# Subtest: actual appearance normalizer rejects injected slot colours and material finishes without erasing valid pigments
+ok 27 - actual appearance normalizer rejects injected slot colours and material finishes without erasing valid pigments
+  ---
+  duration_ms: 0.270637
+  type: 'test'
+  ...
+# Subtest: kneepads, gloves, dorsal support and loincloth remain independent removable equipment on their own joints
+ok 28 - kneepads, gloves, dorsal support and loincloth remain independent removable equipment on their own joints
+  ---
+  duration_ms: 7.412289
+  type: 'test'
+  ...
+# Subtest: source bind pose reconstructs exactly; retargeted weapon grip moves with the new hand
+ok 29 - source bind pose reconstructs exactly; retargeted weapon grip moves with the new hand
+  ---
+  duration_ms: 1.098614
+  type: 'test'
+  ...
+# Subtest: DOM and Canvas use identical parts, order, affine matrices and native placements through six poses
+ok 30 - DOM and Canvas use identical parts, order, affine matrices and native placements through six poses
+  ---
+  duration_ms: 84.024994
+  type: 'test'
+  ...
+# Subtest: the real Homeworld actor keeps the selected parts, removable mask and equipped native weapons
+ok 31 - the real Homeworld actor keeps the selected parts, removable mask and equipped native weapons
+  ---
+  duration_ms: 12.712999
+  type: 'test'
+  ...
+# Subtest: Homeworld ground placement uses the selected anatomy with one scale instead of the hidden legacy morph
+ok 32 - Homeworld ground placement uses the selected anatomy with one scale instead of the hidden legacy morph
+  ---
+  duration_ms: 1.152324
+  type: 'test'
+  ...
+# Subtest: the actual DOM retains a produced rifle and paired wristblades on a modular character
+ok 33 - the actual DOM retains a produced rifle and paired wristblades on a modular character
+  ---
+  duration_ms: 7.892361
+  type: 'test'
+  ...
+# Subtest: mask inspection removes only the independent mask, and the original source is available for comparison
+ok 34 - mask inspection removes only the independent mask, and the original source is available for comparison
+  ---
+  duration_ms: 14.947873
+  type: 'test'
+  ...
+# Subtest: the actual GameClient previews, mask controls and restored inspection state use the selected native mask
+ok 35 - the actual GameClient previews, mask controls and restored inspection state use the selected native mask
+  ---
+  duration_ms: 274.367122
+  type: 'test'
+  ...
+# Subtest: the actual GameClient confirmation wears a new native mask and removes it only after a successful appearance write
+ok 36 - the actual GameClient confirmation wears a new native mask and removes it only after a successful appearance write
+  ---
+  duration_ms: 20.387923
+  type: 'test'
+  ...
+# Subtest: a new hunt follows the selected mask even when the underlying historical hunter was unmasked
+ok 37 - a new hunt follows the selected mask even when the underlying historical hunter was unmasked
+  ---
+  duration_ms: 3.917357
+  type: 'test'
+  ...
+# Subtest: mission loads the equipped components only, rejects empty images and falls back without drawing partial anatomy
+ok 38 - mission loads the equipped components only, rejects empty images and falls back without drawing partial anatomy
+  ---
+  duration_ms: 2.885654
+  type: 'test'
+  ...
+# Subtest: the native carried-trophy guard frees custom hands only while its exact specimen remains in the bag
+not ok 39 - the native carried-trophy guard frees custom hands only while its exact specimen remains in the bag
+  ---
+  duration_ms: 0.716339
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/user-hunter-variants.test.mjs:657:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'find')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    currentHuntCarcassCarryV278 (evalmachine.<anonymous>:38:44)
+    Object.drawUserHunterInHunt (evalmachine.<anonymous>:70:19)
+    draw (file:///workspace/scratch/d052a02814c0/yautja-gore/tests/user-hunter-variants.test.mjs:669:26)
+    TestContext.<anonymous> (file:///workspace/scratch/d052a02814c0/yautja-gore/tests/user-hunter-variants.test.mjs:673:3)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: a failed component restores the legacy body and shot anchors together without rewriting the saved selection
+ok 40 - a failed component restores the legacy body and shot anchors together without rewriting the saved selection
+  ---
+  duration_ms: 0.981427
+  type: 'test'
+  ...
+# Subtest: produced firearm launch point uses the very same retargeted hand as the model
+ok 41 - produced firearm launch point uses the very same retargeted hand as the model
+  ---
+  duration_ms: 0.304087
+  type: 'test'
+  ...
+# Subtest: an underlying legacy body morph cannot shift the custom character's wrist weapons or muzzle
+ok 42 - an underlying legacy body morph cannot shift the custom character's wrist weapons or muzzle
+  ---
+  duration_ms: 17.457384
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 40
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26007.983078

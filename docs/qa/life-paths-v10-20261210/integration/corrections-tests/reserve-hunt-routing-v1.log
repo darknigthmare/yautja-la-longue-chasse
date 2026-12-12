@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: navigation réelle : le manifeste insertion possède la scène jusqu’à son archivage
+ok 1 - navigation réelle : le manifeste insertion possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 111.0184
+  type: 'test'
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste insertion
+ok 2 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste insertion
+  ---
+  duration_ms: 19.050063
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste hunt possède la scène jusqu’à son archivage
+ok 3 - navigation réelle : le manifeste hunt possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 46.01494
+  type: 'test'
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste hunt
+ok 4 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste hunt
+  ---
+  duration_ms: 12.633656
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste extraction possède la scène jusqu’à son archivage
+ok 5 - navigation réelle : le manifeste extraction possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 55.649169
+  type: 'test'
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste extraction
+ok 6 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste extraction
+  ---
+  duration_ms: 16.3787
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste returned possède la scène jusqu’à son archivage
+ok 7 - navigation réelle : le manifeste returned possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 79.302281
+  type: 'test'
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste returned
+ok 8 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste returned
+  ---
+  duration_ms: 12.722429
+  type: 'test'
+  ...
+# Subtest: navigation réelle : le manifeste incapacitated possède la scène jusqu’à son archivage
+ok 9 - navigation réelle : le manifeste incapacitated possède la scène jusqu’à son archivage
+  ---
+  duration_ms: 36.832747
+  type: 'test'
+  ...
+# Subtest: reprise réelle : une ancienne arrivée ne remplace pas le manifeste incapacitated
+ok 10 - reprise réelle : une ancienne arrivée ne remplace pas le manifeste incapacitated
+  ---
+  duration_ms: 12.234458
+  type: 'test'
+  ...
+# Subtest: navigation réelle : une capture attend sa confirmation avant tout changement de lieu
+ok 11 - navigation réelle : une capture attend sa confirmation avant tout changement de lieu
+  ---
+  duration_ms: 9.148823
+  type: 'test'
+  ...
+# Subtest: capture non confirmée et opération de vie conservent leurs deux protections de navigation
+ok 12 - capture non confirmée et opération de vie conservent leurs deux protections de navigation
+  ---
+  duration_ms: 8.616905
+  type: 'test'
+  ...
+# Subtest: le vrai bouton Vie ne démonte pas le dossier qui conserve une capture non confirmée
+ok 13 - le vrai bouton Vie ne démonte pas le dossier qui conserve une capture non confirmée
+  ---
+  duration_ms: 11.765735
+  type: 'test'
+  ...
+# Subtest: rendu de campagne réel : legacy sélectionne son moteur et conserve les ports de sortie
+ok 14 - rendu de campagne réel : legacy sélectionne son moteur et conserve les ports de sortie
+  ---
+  duration_ms: 11.350312
+  type: 'test'
+  ...
+# Subtest: rendu de campagne réel : hybrid sélectionne son moteur et conserve les ports de sortie
+ok 15 - rendu de campagne réel : hybrid sélectionne son moteur et conserve les ports de sortie
+  ---
+  duration_ms: 10.136864
+  type: 'test'
+  ...
+# Subtest: rendu de campagne réel : planning sélectionne son moteur et conserve les ports de sortie
+ok 16 - rendu de campagne réel : planning sélectionne son moteur et conserve les ports de sortie
+  ---
+  duration_ms: 7.854362
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1793.475399

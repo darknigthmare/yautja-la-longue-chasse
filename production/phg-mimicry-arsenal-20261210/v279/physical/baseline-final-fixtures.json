@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "/workspace/scratch/56ef028fbb44/v279-work/physical/baseline-final-fixtures.test.mjs"
+  ],
+  "cwd": "/workspace/scratch/56ef028fbb44/yautja-vocalisations",
+  "exitCode": 1,
+  "seconds": 3.48,
+  "sourceSha256": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+  "productionTestSha256": "80b8806557cec783e9d35d161905504ae6d2e7260729cfb9cd86d80dabd2f57e",
+  "harnessSha256": "9a78da98ef2fb7c3c037ac78cdb63fe2fa59496e1fe48a2773e3a790467b5837",
+  "logSha256": "5805f7e049aab1d9094f54724481882026bb87b9cef8a28c5faef5238d205e95",
+  "harnessChanges": "Only import/require roots and source input point at frozen V278 source. All ten test bodies/assertions are byte-identical to current V279 tests."
+}

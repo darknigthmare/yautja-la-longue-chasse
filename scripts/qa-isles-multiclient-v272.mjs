@@ -108,7 +108,11 @@ const server=createServer(async(req,res)=>{
   if(await audio.serve(req,res)||await native.serve(req,res))return;
   res.writeHead(404);res.end();
 });
-const relay=attachIslesRealtimeRelayV269(server);
+let interruptedSender=null,droppedPresentations=0;
+const relay=attachIslesRealtimeRelayV269(server,{dropPresentation(id){
+  if(interruptedSender===null||id!==interruptedSender)return false;
+  droppedPresentations++;return true;
+}});
 const report={schema:2,createdAt:new Date().toISOString(),scope:'Two complete production IslesMode scenes at 1100×800, default stream radius, actual native assets and actual local/remote vocal playback. Realtime loopback relay and real local WS server.',checks:[],captures:[],errors:[],warnings:[],sourceSha256:hashes,bundleSha256:sha(js.contents),
   crashes:[],contextEvents:[],processSamples:[],cleanups:[],
   arrangements:['Two explicit distinct equipped campaign fixtures exist before joining; no outcomes or equipment grants are injected during play.',
@@ -118,6 +122,7 @@ const report={schema:2,createdAt:new Date().toISOString(),scope:'Two complete pr
     'The isolated remote roar is checked before any local growl and ends naturally on both clients. Its received stop precedes a separately armed scenario with a second public roar and a public growl issued together; no stop or replay is injected.',
     'Each freshly mounted local WS scene receives an actual public canvas click to activate its audio through the normal gesture path; focus alone does not unlock the new GameAudio.',
     'Pulse observation latches telemetry after a completed production render without PNG encoding; captures are separate and timed. Every public transient after a capture waits for newly completed production renders.',
+    'Local pause keeps broadcasting a frozen pose. After observing the paused biomask and a fresh pose, only presentation packets from the paused player are dropped until the remote animation settles. The relay then resumes live forwarding without replay.',
     'The relay replays an actual earlier clock packet from the current eldest to verify backwards world-time correction; it never mutates simulation state.'],
   limitations:['Native avatars are depth-tested 2D modular CanvasTextures in the existing Three world.',
     'Both clients use the actual audio backend and receipt-driven native faces; this does not certify target speakers or franchise SFX fidelity.',
@@ -168,7 +173,7 @@ try{
   const [a,b]=pages;
   const settle=async()=>{const deadline=Date.now()+240000;while((pending.size||Date.now()-lastNative<800)&&Date.now()<deadline)await new Promise(ok=>setTimeout(ok,100));assert.deepEqual([...pending.values()],[]);};
   const state=page=>page.evaluate(()=>{const q=window.__islesV1;return{actor:q.actor(),vision:q.vision(),paused:q.paused(),seconds:q.seconds(),face:q.face(),mask:q.mask(),leap:q.leap(),stats:q.stats(),visuals:q.hunterVisuals(),peers:q.remotePresentation(),room:q.room(),localRoom:q.localRoom(),clock:q.roomClock(),field:q.fieldView(),equipment:q.equipment(),audio:q.remoteAudio(),timing:q.timing()};});
-  const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas').focus();};
+  const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();};
   const shot=async(page,name,nativeId)=>{const captured=await captureIslesPNGWithCostV272(page,nativeId);assert.ok(captured.image);const bytes=Buffer.from(captured.image.split(',')[1],'base64');assert.ok(bytes.length>1000);await writeFile(resolve(out,name+'.png'),bytes);const {image,...cost}=captured;report.captures.push({file:name+'.png',sha256:sha(bytes),...cost});captureNeedsUpdate=true;return bytes;};
   const join=async(page,name,code='K7M2QX')=>{
     await page.locator('[data-isles-room-name]').fill(name);await page.locator('[data-isles-room-code]').fill(code);await page.locator('[data-isles-room-join]').click();
@@ -256,8 +261,36 @@ try{
   const afterLeap=(await state(a)).actor;assert.ok(Math.hypot(afterLeap.x-beforeLeap.x,afterLeap.z-beforeLeap.z)>5);
   check('charged leap uses the shared native rig through realtime presentation',{from:beforeLeap,to:afterLeap});
   await key(a,'press','Escape');await a.waitForFunction(()=>window.__islesV1.paused());
-  await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.fresh===false);
-  assert.equal((await peerA()).pose,'idle');assert.equal((await peerA()).maskFlashAt,-100);check('stale peer animation settles without lens or cue replay');
+  // syncHunterVisualsV3 deliberately sends frozen frames during pause. First
+  // prove that contract, then exercise expiry through real transport loss.
+  const pausedSender=await state(a);
+  await b.waitForFunction(id=>window.__islesV1.remotePresentation().peers.some(({id:sender,view})=>
+    sender===id&&view?.fresh&&view.biomask?.snapshot.paused),pausedSender.room.id);
+  const initialReceipt=(await state(b)).peers.peers[0].view.receivedAt;
+  await b.waitForFunction(previous=>{
+    const view=window.__islesV1.remotePresentation().peers[0]?.view;
+    return view?.fresh&&view.receivedAt>previous&&view.biomask?.snapshot.paused;
+  },initialReceipt);
+  interruptedSender=pausedSender.room.id;
+  let expired;
+  try{
+    await b.waitForFunction(()=>{
+      const view=window.__islesV1.remotePresentation().peers[0]?.view;
+      const actor=window.__islesV1.hunterVisuals().find(v=>v.id.startsWith('remote:'));
+      return view?.fresh===false&&actor?.pose==='idle'&&actor.maskFlashAt===-100;
+    });
+    expired=(await state(b)).peers.peers[0].view;
+    assert.equal(expired.fresh,false);assert.ok(expired.ageMs>750);
+    assert.equal((await peerA()).pose,'idle');assert.equal((await peerA()).maskFlashAt,-100);
+    assert.ok(droppedPresentations>0,'the relay must observe and drop real paused presentation packets');
+  }finally{interruptedSender=null;}
+  await b.waitForFunction(receipt=>{
+    const view=window.__islesV1.remotePresentation().peers[0]?.view;
+    return view?.fresh&&view.receivedAt>receipt&&view.biomask?.snapshot.paused;
+  },expired.receivedAt);
+  assert.equal((await state(a)).seconds,pausedSender.seconds);
+  assert.equal((await peerA()).maskFlashAt,-100);
+  check('stale peer animation settles without lens or cue replay',{droppedPresentations,ageMs:expired.ageMs});
   const beforePausedVoice=(await state(a)).audio.started;await key(b,'press','Backslash');
   await b.waitForFunction(()=>window.__islesV1.face().cue==='roar'&&window.__islesV1.face().audioAge!==null);
   await focus(a);const resumedAt=await a.evaluate(()=>performance.now());
@@ -290,14 +323,27 @@ try{
     await page.waitForFunction(()=>window.__islesV1?.stats().hunterReady&&window.__islesV1.localRoom()?.status==='open',null,{timeout:240000});await focus(page);
     // The entry click precedes mounting GameAudio. Activate the new scene using
     // its public pointer gesture before asking it to receive a remote voice.
-    await page.locator('[data-isles-play-v1] > canvas').click();
+    await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').click();
   }
   await waitPeer(a);await waitPeer(b);await settle();
   check('real local WS service renders both native owned profiles through the same mode');
   await focus(a);await key(a,'down','KeyW');await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.pose==='run'));
   await key(a,'up','KeyW');await key(a,'press','KeyO');await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&!v.maskWorn));
-  await key(a,'press','KeyO');await key(a,'press','KeyL');await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt!==null);
-  await shot(b,'14-local-ws-native-peer',(await peerA()).id);check('local WS carries admitted motion, mask and transient lens state');
+  // Remote detachment precedes the end of the physical removal. A second O
+  // during that gesture is refused; lenses remain unavailable until re-equip boots.
+  await a.waitForFunction(()=>{const mask=window.__islesV1.biomask()?.mask;return mask?.location==='stowed'&&mask.operation===null;});
+  const stowedMask=await a.evaluate(()=>window.__islesV1.biomask());
+  await key(a,'press','KeyO');
+  await a.waitForFunction(()=>{const q=window.__islesV1,mask=q.biomask()?.mask;return mask?.location==='worn'&&mask.operation===null&&q.mask();});
+  await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.maskWorn));
+  const equippedMask=await a.evaluate(()=>window.__islesV1.biomask());
+  assert.equal(equippedMask.mask.maskId,stowedMask.mask.maskId);assert.equal(equippedMask.mask.condition,stowedMask.mask.condition);
+  // Let the real boot pulse expire on both clients so it cannot satisfy the
+  // following manual-flash assertion before KeyL is consumed.
+  await a.waitForFunction(()=>window.__islesV1.face().maskFlashAt<0);
+  await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt===null);
+  await key(a,'press','KeyL');await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt!==null);
+  await shot(b,'14-local-ws-native-peer',(await peerA()).id);check('local WS carries admitted motion, mask and transient lens state',{maskCycle:{stowed:stowedMask,equipped:equippedMask}});
   await audioReady(a);await audioReady(b);await key(a,'press','Backslash');await voiceActive(b,'roar');
   const localVoice=await state(b);assert.notEqual(localVoice.face.cue,'roar');assert.equal(localVoice.audio.active,1);
   check('real local WS voice playback drives the native observer face',{audio:localVoice.audio});

@@ -79,6 +79,9 @@ export function parseCompleteArchive(serialized: string): { archive: CompleteArc
   if (annex.activeHunt !== null && !activeHunt) return bad("invalid-sidecar");
   if (activeHunt && !activeCompatible(activeHunt, campaign)) return bad("incompatible-hunt");
   if (activeHunt) {
+    // Both scenes would claim this hunter after hydration. The interception
+    // owns its checkpoint in the campaign and cannot coexist with a hunt annex.
+    if (campaign.enforcerPursuitV5?.active) return bad("incompatible-hunt");
     const rescue = spaceRescuePlayerPresenceR1EE(campaign);
     if (activeSpaceRescuePresenceR1EF(campaign)?.interventionActive || rescue.activeTransfer || rescue.clanArrival ||
         spaceRescueRecoveryActiveR1EH(currentSpaceRescueRecoveryR1EH(campaign)))

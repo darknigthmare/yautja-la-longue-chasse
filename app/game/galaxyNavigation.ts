@@ -1,4 +1,5 @@
 import { MISSIONS } from "./data";
+import { projectPlanetarySystemV1, type PlanetaryOrbitalMotionV1 } from "./systems/planetaryOrbitV1";
 import {
   GALAXY_SECTOR_REGISTRY,
   GALAXY_SYSTEM_REGISTRY,
@@ -77,6 +78,13 @@ export interface GalaxyBodyNode {
   position: Readonly<{ x: number; y: number }>;
   /** Authored orbital ring and current angle used by the spatial renderer. */
   orbit: Readonly<GalaxyBodyOrbit>;
+  orbitalMotion?: Readonly<PlanetaryOrbitalMotionV1>;
+  authoredOrbit?: Readonly<GalaxyBodyOrbit>;
+  orbitCenter?: Readonly<{ x: number; y: number }>;
+  parentBodyId?: string | null;
+  localSolarPhase?: number;
+  seasonPhase?: number;
+  axialTiltDegrees?: number;
   accent: string;
   missions: readonly GalaxyMissionNode[];
 }
@@ -215,6 +223,7 @@ export function buildGalaxyNavigation(
   missions: readonly MissionDefinition[] = MISSIONS,
   registry: readonly GalaxySystemRegistryEntry[] = GALAXY_SYSTEM_REGISTRY,
   sectorRegistry: readonly GalaxySectorRegistryEntry[] = GALAXY_SECTOR_REGISTRY,
+  elapsedGameMs?: number,
 ): GalaxyNavigationTree {
   const registrySystemIds = new Set<string>();
   const registryBodyIds = new Set<string>();
@@ -339,7 +348,7 @@ export function buildGalaxyNavigation(
     sectorId: string,
     localPosition: Readonly<{ x: number; y: number }>,
   ): GalaxySystemNode => {
-    const bodies = system.bodies.map<GalaxyBodyNode>((mappedBody) => ({
+    const authoredBodies = system.bodies.map<GalaxyBodyNode>((mappedBody) => ({
       id: mappedBody.id,
       name: mappedBody.name,
       bodyKind: mappedBody.type,
@@ -352,6 +361,7 @@ export function buildGalaxyNavigation(
       hazard: mappedBody.hazard,
       position: mappedBody.position,
       orbit: mappedBody.orbit,
+      ...(mappedBody.orbitalMotion ? { orbitalMotion: mappedBody.orbitalMotion } : {}),
       accent: mappedBody.accent,
       missions: (mappedBody.missionPlanetName
         ? (missionsByPlanetName.get(mappedBody.missionPlanetName) ?? [])
@@ -360,6 +370,8 @@ export function buildGalaxyNavigation(
         .toSorted((a, b) => a.order - b.order)
         .map(toMissionNode),
     }));
+    const bodies = elapsedGameMs === undefined ? authoredBodies
+      : projectPlanetarySystemV1(authoredBodies, elapsedGameMs);
 
     return {
       id: system.id,
@@ -415,6 +427,16 @@ export function buildGalaxyNavigation(
 }
 
 export const GALAXY_NAVIGATION = buildGalaxyNavigation();
+
+/** Sample only positions and illumination: catalogue validation and mission
+ * joins remain at construction time, outside the presentation clock loop. */
+export function projectGalaxyNavigationV1(tree: GalaxyNavigationTree, elapsedGameMs: number): GalaxyNavigationTree {
+  const sectors = tree.sectors.map(sector => ({ ...sector, systems: sector.systems.map(system => {
+    const bodies = projectPlanetarySystemV1(system.bodies, elapsedGameMs);
+    return { ...system, bodies, planets: bodies.filter(body => body.bodyKind === 'planet') };
+  }) }));
+  return { ...tree, sectors, systems: sectors.flatMap(sector => sector.systems) };
+}
 
 export function createGalaxyNavigationState(): GalaxyNavigationState {
   return {

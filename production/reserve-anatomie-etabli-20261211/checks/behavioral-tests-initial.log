@@ -1,0 +1,603 @@
+✔ V21 wardrobe lists only supported existing-rig pigments, not weapons or biology (1.557854ms)
+✔ original cadets and heirs remain editable, named film hunters and guests stay source locked (0.205578ms)
+✔ composing a wardrobe preserves the source's morph, mask, head, weapon and combat identity (0.699048ms)
+✔ original palette and every separate companion can roundtrip independent stable receipts (0.237997ms)
+✔ V21 panel renders in SSR with explicit restrictions and actual hunt + quarters bindings (795.868427ms)
+✔ all six bodies retain their own anatomy, worn mask, registered armour and selected wrist computer (8.284262ms)
+✔ user cutouts and a removed mask survive free-roam and mounted selection without a native body substitute (38.527715ms)
+✔ transport art belongs to the selected identity; unsupported IDs never borrow Kha-rha or skimmer (0.375332ms)
+✔ seat and both feet stay attached across six bodies, builds, speeds and 16 transport headings (86.277979ms)
+✔ body, armour and grip layers belong to exactly one mounted depth pass (3.044141ms)
+✔ selected trophy adornments remain attached to the pelvis during traversal (1.400959ms)
+✔ reduced motion is deterministic and does not change the stored appearance (0.616754ms)
+✔ frontal Hornhead and Spiked heads own their facial landmarks and saved tusks reject unknown values (2.079916ms)
+✔ every tusk and mandible shape keeps facial triangles unfolded and the crop boundary fixed (613.351946ms)
+✔ shape choices change the actual mandibular surface while leaving the eyes and neck in place (8.125615ms)
+✔ a borrowed mask follows the actual head face socket through pose, reflection and body changes (462.551011ms)
+✔ the Hornhead red lenses meet its actual eyes and the Spiked lower respirator meets the mouth (43.079856ms)
+✔ skin tones produce the same head and body palette in native and modular renderers, preserving explicit overrides (3.471374ms)
+✔ every installed whole-body selection drops unrelated Assassin and PHG identities without changing native controls or equipment (13.153219ms)
+✔ the installed profile/body links survive matching reselection and reject cross-body identities (4.478244ms)
+✔ returning explicitly to native bodies removes source-bound profiles and Assassin reselection restores its dedicated kit (2.516122ms)
+✔ raw legacy saves repair only an admitted modular body and preserve all nonappearance campaign state through real persistence (13.580921ms)
+✔ invalid, missing and accessory-only preset IDs keep the legitimate native Assassin proportions (1.039869ms)
+✔ individual grafts preserve their source-bound base identity and measured parts through normalization (22.376607ms)
+✔ the real DOM world preview reports the effective modular proportions for a stale Assassin save (39.176604ms)
+✔ each actual PHG reference replaces the masking modular body and round-trips before a new modular selection (22.502476ms)
+✔ an explicit valid modular backpack takes over Feral while invalid choices and other slots preserve it (11.26617ms)
+✔ each original dread plate has independently tintable fibres, tips and ornaments (204.916243ms)
+✔ accent-only recolour preserves an installed material and the unpainted fibre grade (16.376903ms)
+✔ all preserved original heads remain available independently of body, and normalization persists their selection (18.757745ms)
+✔ collision profiles match every unchanged source bitmap (1.177825ms)
+✔ damped motion responds to running, settles after braking, survives long frames and freezes in pause (3.930419ms)
+✔ posed strands remain rooted and outside skull, neck and torso across all styles, morphs and facings (159.778686ms)
+✔ choosing a baseline Dread tint reveals it while preserving tips, rings, and unrelated channels (2.66278ms)
+✔ a baseline armour tint clears armour primaries and keeps component finishes and equipment (0.352468ms)
+✔ repicking a baseline skin tone clears the superficial colour while keeping the other layers (0.185909ms)
+✔ the wardrobe keeps authored palettes when only the silhouette or biomask changes (0.17998ms)
+✔ V186 adds Wasp and armored Lost as character or gear variants, never as hereditary species (1.54834ms)
+✔ V186 NECA Series11 parts keep two independently referenced equipment identities (0.439198ms)
+✔ V186 reference saves do not transform Wasp to a new rig or change actual weapons (2.506376ms)
+✔ V186 opt-in build comparison leaves game rig, hitboxes and legacy saves intact (0.461632ms)
+✔ customization now uses world proportions while the legacy V186 comparison API remains optional (6.74734ms)
+✔ V186 source profiles, 407 current source parts and 260 art-angle tasks retain unique IDs (2.00913ms)
+✔ each exposed base skin tone and its authored grade survive the campaign archive (1975.614443ms)
+✔ a base tone clears the three skin overrides while preserving the pattern, mask and equipment (0.604126ms)
+✔ the DOM consumes precisely the registered geometry and colours used by the Canvas pattern (7.889572ms)
+✔ direct anatomy entries choose the actual Hornhead, Spiked and Upgraded kits and survive the save codec (22.787594ms)
+✔ all workshop pigments persist while the legacy companion palette stays valid (10.083472ms)
+✔ common skin pigments reach every modular anatomy segment and preserve equipment pigments (2.387731ms)
+✔ four additional predlock arrangements retain texture identity, motion roots and persistence (4.502492ms)
+✔ ornaments follow their moving strands and native/modular choices without changing saved equipment (107.379511ms)
+✔ every integrated modular fighter uses the exact selected parts in THE PIT (1679.583395ms)
+✔ grafted parts, removed accessories and mask choice survive the Pit render plan (6.867731ms)
+✔ native morphology, bare head, armor silhouette and far-greave pigments use their actual campaign sources (2.706125ms)
+✔ selected arsenal suppresses only its own duplicate carried cannon and retains local color ownership (10.368217ms)
+✔ asset identity changes only for the selected geometry, source grading, or equipped model (0.787971ms)
+✔ personal plasma, cloak and wrist display keep independent light pigments (1.382521ms)
+✔ bank loading is atomic; a failed selected image is explicit and retryable (9.977762ms)
+✔ all modular rig matrices match the hunt adapter in both directions and combat states (6824.535457ms)
+✔ personal drawing paints the selected whole body and cannot replace J2 or mutate combat (1.679173ms)
+✔ all finisher phases retain the personal actor without changing choreography or the terminal state (7.146456ms)
+✔ UI waits for the selected complete bank, rejects obsolete promises and exposes a manual retry (2.789666ms)
+✔ V147 the Pit wears its own outfit, else the campaign look (2966.880765ms)
+✔ V147 outfit snapshots are normalised like any saved appearance (1.461109ms)
+✔ V147 the personal slot carries the campaign name and stays out of chronicle modes (0.534751ms)
+✔ V147 the name is shown on the live J1 slot only, never in a replay (0.232358ms)
+✔ V147 replays record the base fighter: no new id, validation unchanged (11.602356ms)
+✔ V147 every tinted rig layer maps to its customisable piece (2.772064ms)
+✔ V147 the personal slot draws each piece with its own colour (9.045055ms)
+✔ V147 wiring: Pit outfit from the save, personal draw limited to J1, roster art untouched (10.167937ms)
+✔ one frozen manifest contains the actual individuals, support roster and existing loadout, with each transport phase (8.018804ms)
+✔ zero, fifteen and sixty seconds show all stages and simulate exactly the same world when skipped (2186.359649ms)
+✔ held combat, motion and rescue controls cannot affect the descent or its handoff tick (283.522216ms)
+✔ wild fauna is already on the ground, legacy sessions keep their own clocks and opt-in is closed after launch (14.406301ms)
+✔ imports reject changed clocks, cargo, identities, locations and future deployment payloads (5.287121ms)
+✔ all four Reserve worlds use their actual scene anchors and valid collision ground at the handoff (280.290911ms)
+✔ a real admitted capture launches, reloads and retries the exact skip after quota/readback refusal without charging twice (452.95644ms)
+✔ four current territories preserve the four historical world identities and enlarge each real sector (1.141573ms)
+✔ Vharuun: connected thresholds, mount passages and physical paths between every entry (38.061ms)
+✔ Vharuun: art tops, useful cover and real canopy spans match the expanded physics (12.543853ms)
+✔ Avar’Kesh: connected thresholds, mount passages and physical paths between every entry (30.358063ms)
+✔ Avar’Kesh: art tops, useful cover and real canopy spans match the expanded physics (2.848299ms)
+✔ Khar-Duun: connected thresholds, mount passages and physical paths between every entry (30.829544ms)
+✔ Khar-Duun: art tops, useful cover and real canopy spans match the expanded physics (0.37124ms)
+✔ Iskhel: connected thresholds, mount passages and physical paths between every entry (24.666812ms)
+✔ Iskhel: art tops, useful cover and real canopy spans match the expanded physics (0.572153ms)
+✔ orbital release, freefall, canopy and arrival use the saved clock and replay without duplicate cargo (793.772831ms)
+✔ wild-fauna departures establish the ship before releasing the actual crew and cargo (10.52673ms)
+✔ native human and heavy frames have distinct body scales while proportions and foot anchors stay intact (0.884274ms)
+✔ 28 secteurs versionnés, 20 ajouts explicites et catalogue historique strictement conservé (2.724993ms)
+✖ vharuun-landing : appuis, arcs, couverts et ressources correspondent au terrain (2.379552ms)
+✖ vharuun-roots : appuis, arcs, couverts et ressources correspondent au terrain (0.88746ms)
+✖ vharuun-confluence : appuis, arcs, couverts et ressources correspondent au terrain (0.416849ms)
+✖ vharuun-canopy : appuis, arcs, couverts et ressources correspondent au terrain (0.399063ms)
+✖ vharuun-deep : appuis, arcs, couverts et ressources correspondent au terrain (0.51693ms)
+✖ avar-landing : appuis, arcs, couverts et ressources correspondent au terrain (0.343739ms)
+✖ avar-split-bough : appuis, arcs, couverts et ressources correspondent au terrain (0.347605ms)
+✖ avar-crowns : appuis, arcs, couverts et ressources correspondent au terrain (0.633076ms)
+✖ avar-vines : appuis, arcs, couverts et ressources correspondent au terrain (0.666806ms)
+✖ avar-nest : appuis, arcs, couverts et ressources correspondent au terrain (0.740027ms)
+✖ khar-landing : appuis, arcs, couverts et ressources correspondent au terrain (0.241334ms)
+✖ khar-scarp : appuis, arcs, couverts et ressources correspondent au terrain (0.163527ms)
+✖ khar-monolith : appuis, arcs, couverts et ressources correspondent au terrain (0.282597ms)
+✖ khar-mine : appuis, arcs, couverts et ressources correspondent au terrain (0.206562ms)
+✖ khar-cirque : appuis, arcs, couverts et ressources correspondent au terrain (0.215054ms)
+✖ iskhel-landing : appuis, arcs, couverts et ressources correspondent au terrain (0.354975ms)
+✖ iskhel-crevasse : appuis, arcs, couverts et ressources correspondent au terrain (0.199361ms)
+✖ iskhel-lake : appuis, arcs, couverts et ressources correspondent au terrain (0.365632ms)
+✖ iskhel-conduit : appuis, arcs, couverts et ressources correspondent au terrain (0.148454ms)
+✖ iskhel-pass : appuis, arcs, couverts et ressources correspondent au terrain (0.23885ms)
+✔ un trou peut être libre de collision sans constituer un appui ou un objectif d’esquive (0.403809ms)
+✔ la conversion au lancement conserve manifeste, charge, doctrine, équipement et identité sans modifier V1 (7.327515ms)
+✔ les nouvelles entrées sont bornées et les anciennes restent utilisables (0.722486ms)
+✔ la descente utilise z et laisse les coordonnées au sol intactes (12.938139ms)
+✔ la direction écran isométrique devient un vrai mouvement du sol, sans accélération diagonale (23.484914ms)
+✔ les 74 passages nécessitent leur proximité physique et conservent les mêmes acteurs (116.786717ms)
+✔ le passage étroit bloque une monture montée; la traversée large conserve son cavalier (16.350939ms)
+✔ le saut latéral monte sur les plateformes et ne se répète pas à touche maintenue (17.168403ms)
+✔ les fossés sont franchissables par le saut réel et les chutes reviennent au dernier appui avec blessure (11.835632ms)
+✔ en beat’em up, un adversaire sur une autre profondeur ne reçoit pas un coup de mêlée (15.664817ms)
+✔ les obstacles arrêtent les tirs et le chemin local contourne leurs empreintes (1.456169ms)
+✖ le pilote repart d’un sol légal après esquive et rejoint sa marge de navigation sans déplacer le checkpoint (13.961809ms)
+✖ le pilote approche et capture près du couvert sans imposer le centre de la proie comme destination (11.296361ms)
+✔ les alliés suivent les passages étroits physiquement et la monture rejoint le débouché par la route large (40.580432ms)
+✔ les proies continuent leur fuite hors écran, sans disparition avant la fenêtre du transport (116.184262ms)
+✔ Capture reste un maintien local; un changement de secteur ne respawn pas le captif (12.159478ms)
+✖ la capture habitat-v2 ne traverse pas un angle de racine et reprend du côté libre (30.734171ms)
+✔ esquive, scan et ordres consomment leur propre état et respectent les verrous d’équipement (22.432251ms)
+✔ le rappel attend les alliés encore en descente, puis les récupère au vrai point d’extraction (8.902843ms)
+✔ les snapshots, entrées et chemins persistés rejouent de manière déterministe après rechargement (29.600777ms)
+✔ validation refuse les scènes inconnues, acteurs fantômes, chemins non bornés et coordonnées incohérentes (10.259482ms)
+✔ les huit passages latéraux se traversent dans les deux sens avec les commandes de course et de saut (334.280498ms)
+✔ la tolérance de bord et le tampon de saut absorbent un appui légèrement tardif ou anticipé (17.510963ms)
+✔ une proie immobilisée ou un allié à terre poursuit sa chute sans état hp/statut incohérent (13.274284ms)
+✔ la touche contextuelle privilégie le caisson proche avant le portail et le rappel (11.631074ms)
+✔ Tenir conserve le point du groupe; Suivre le rejoint ensuite par déplacement continu (26.130961ms)
+✔ une capture sur une plateforme exige la bonne élévation et garde le caisson sur son appui (16.804161ms)
+✖ monter près d’un obstacle ou du bord ne crée jamais un corps large dans une zone interdite (18.046778ms)
+✔ le montage attend un appui stable commun au chasseur et à son animal (11.952297ms)
+✖ deux appuis libres autour d’un angle ne permettent pas de monter à travers le mur (9.313961ms)
+✔ registre initial vide et accès Élite + propriété explicite, sans prime automatique (7.245943ms)
+✔ la flotte vérifiée respecte la coque choisie après acquisition, sans remplacer le reçu moderne (10.927235ms)
+✔ achat unique, débit et reçu atomiques ; rejeu idempotent et falsification refusée (3.496856ms)
+✔ manifestes périmés et personnes inexistantes refusés au lancement (3.239991ms)
+✔ doctrine de clan, armement des proies et contrat Yautja sont distincts (6.641856ms)
+✔ capture non létale, retour, admission en stase et nouvelle chasse de la même identité (49.184346ms)
+✔ expédition de capture locale : aucun achat et création du seul vivant ramené (53.410848ms)
+✔ abattre reste irréversible, nouveau convoi finit avec une identité nouvelle (20.303043ms)
+✔ avance maximale conserve une fenêtre réelle pour intercepter la proie (112.403458ms)
+✔ absence de poursuite laisse une fuite réelle et ne restitue pas un mort ou évadé (82.606212ms)
+✔ paquetage sans équipement : pas de tir à distance ni camouflage prêtés (10.517971ms)
+✔ partenaire recruté et chien vivant uniquement ; déplacement continu et réservation (19.651034ms)
+✔ monture recrutée : lien requis, position selle réelle et fatigue au retour (20.072156ms)
+✔ imports malformés et versions futures refusés sans casser la lecture (2.741454ms)
+✔ le writer rejoue les entrées et rejette un faux résultat ou un lot surdimensionné (2.650647ms)
+✔ un captif ancien reste référencé au bilan après trente-deux pertes plus récentes (272.509152ms)
+✔ Vharuun : sept secteurs avec rythme, points physiques et identités stables (1.908624ms)
+✔ Vharuun : sorties réciproques, boucles et contournements montables (0.580811ms)
+✔ Vharuun : volumes bornés et approches praticables pour chaque gabarit (12.841998ms)
+✔ Avar’Kesh : sept secteurs avec rythme, points physiques et identités stables (0.268703ms)
+✔ Avar’Kesh : sorties réciproques, boucles et contournements montables (0.242223ms)
+✔ Avar’Kesh : volumes bornés et approches praticables pour chaque gabarit (6.155205ms)
+✔ Khar-Duun : sept secteurs avec rythme, points physiques et identités stables (0.219159ms)
+✔ Khar-Duun : sorties réciproques, boucles et contournements montables (0.189915ms)
+✔ Khar-Duun : volumes bornés et approches praticables pour chaque gabarit (9.331372ms)
+✔ Iskhel : sept secteurs avec rythme, points physiques et identités stables (0.374202ms)
+✔ Iskhel : sorties réciproques, boucles et contournements montables (0.23305ms)
+✔ Iskhel : volumes bornés et approches praticables pour chaque gabarit (6.411429ms)
+✔ la topologie et la géométrie des quatre réserves ne sont pas des recolorations (0.603636ms)
+✔ les projections partagent les mêmes pieds au sol et séparent réellement leurs axes (0.45325ms)
+✔ trous, paliers et ancrages d’art correspondent aux métriques du contrôleur (6298.09251ms)
+✔ les chemins de décor sont des ressources natives suivies dans le dépôt (55.257585ms)
+✔ la navigation réelle rejoint chaque entrée physique avec une enveloppe libre (69.471497ms)
+ℹ tests 173
+ℹ suites 0
+ℹ pass 148
+ℹ fail 25
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72245.346533
+
+✖ failing tests:
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ vharuun-landing : appuis, arcs, couverts et ressources correspondent au terrain (2.379552ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ vharuun-roots : appuis, arcs, couverts et ressources correspondent au terrain (0.88746ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ vharuun-confluence : appuis, arcs, couverts et ressources correspondent au terrain (0.416849ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ vharuun-canopy : appuis, arcs, couverts et ressources correspondent au terrain (0.399063ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ vharuun-deep : appuis, arcs, couverts et ressources correspondent au terrain (0.51693ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ avar-landing : appuis, arcs, couverts et ressources correspondent au terrain (0.343739ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ avar-split-bough : appuis, arcs, couverts et ressources correspondent au terrain (0.347605ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ avar-crowns : appuis, arcs, couverts et ressources correspondent au terrain (0.633076ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ avar-vines : appuis, arcs, couverts et ressources correspondent au terrain (0.666806ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ avar-nest : appuis, arcs, couverts et ressources correspondent au terrain (0.740027ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ khar-landing : appuis, arcs, couverts et ressources correspondent au terrain (0.241334ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/desert/plt/plt-sandstone-ledge-01-low-wide.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ khar-scarp : appuis, arcs, couverts et ressources correspondent au terrain (0.163527ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/desert/plt/plt-sandstone-ledge-01-low-wide.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ khar-monolith : appuis, arcs, couverts et ressources correspondent au terrain (0.282597ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/desert/plt/plt-sandstone-ledge-01-low-wide.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ khar-mine : appuis, arcs, couverts et ressources correspondent au terrain (0.206562ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/desert/plt/plt-sandstone-ledge-01-low-wide.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ khar-cirque : appuis, arcs, couverts et ressources correspondent au terrain (0.215054ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/desert/plt/plt-sandstone-ledge-01-low-wide.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ iskhel-landing : appuis, arcs, couverts et ressources correspondent au terrain (0.354975ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/ice/plt/plt-frozen-wreck-deck-01-low-wide.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ iskhel-crevasse : appuis, arcs, couverts et ressources correspondent au terrain (0.199361ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/ice/plt/plt-frozen-wreck-deck-01-low-wide.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ iskhel-lake : appuis, arcs, couverts et ressources correspondent au terrain (0.365632ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/ice/plt/plt-frozen-wreck-deck-01-low-wide.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ iskhel-conduit : appuis, arcs, couverts et ressources correspondent au terrain (0.148454ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/ice/plt/plt-frozen-wreck-deck-01-low-wide.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-habitat-worlds-v2.test.mjs:25:66
+✖ iskhel-pass : appuis, arcs, couverts et ressources correspondent au terrain (0.23885ms)
+  AssertionError [ERR_ASSERTION]: /game/assets/v19/biome-decor/ice/plt/plt-frozen-wreck-deck-01-low-wide.webp
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-habitat-worlds-v2.test.mjs:65:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/reserve-hunt-simulation-v2.test.mjs:178:1
+✖ le pilote repart d’un sol légal après esquive et rejoint sa marge de navigation sans déplacer le checkpoint (13.961809ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'mode')
+      at place (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-simulation-v2.test.mjs:45:39)
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-simulation-v2.test.mjs:179:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/reserve-hunt-simulation-v2.test.mjs:213:1
+✖ le pilote approche et capture près du couvert sans imposer le centre de la proie comme destination (11.296361ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'mode')
+      at place (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-simulation-v2.test.mjs:45:39)
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-simulation-v2.test.mjs:214:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/reserve-hunt-simulation-v2.test.mjs:291:1
+✖ la capture habitat-v2 ne traverse pas un angle de racine et reprend du côté libre (30.734171ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'mode')
+      at place (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-simulation-v2.test.mjs:45:39)
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-simulation-v2.test.mjs:293:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/reserve-hunt-simulation-v2.test.mjs:444:1
+✖ monter près d’un obstacle ou du bord ne crée jamais un corps large dans une zone interdite (18.046778ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'mode')
+      at place (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-simulation-v2.test.mjs:45:39)
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-simulation-v2.test.mjs:451:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/reserve-hunt-simulation-v2.test.mjs:478:1
+✖ deux appuis libres autour d’un angle ne permettent pas de monter à travers le mur (9.313961ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'mode')
+      at place (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-simulation-v2.test.mjs:45:39)
+      at TestContext.<anonymous> (file:///tmp/yautja-corrections-def2f362cc96/tests/reserve-hunt-simulation-v2.test.mjs:480:11)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

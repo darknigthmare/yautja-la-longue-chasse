@@ -70,6 +70,7 @@ import { getChronicleRank } from './app/game/systems/clanChronicle';
 import { isExplorationMission } from './app/game/systems/explorationProgress';
 import { tribunalBlocksChroniclePromotionV147 } from './app/game/systems/honorTribunalV147';
 import {confirmedMainlineYearV1} from './app/game/systems/galacticChronologyV1';
+import {readPlanetaryClockV1} from './app/game/systems/planetaryClockV1';
 import {activeLifeActivityV2} from './app/game/systems/lifeActivitiesV2';
 import {historicalDepartureOnArrivalV1} from './app/game/systems/historicalDepartureV1';
 import {inspectSpaceRoutesV159} from './app/game/systems/spaceRoutesV159';
@@ -109,6 +110,8 @@ function Fixture() {
   const mimicryWriteAttemptRefV276 = useRef(null);
   const pendingTrophyCommitRef = useRef(null), pendingTerminalRunRef = useRef(null);
   const reserveCapturePendingUpdateRefV1 = useRef(null);
+  const planetaryWriteStateRefV1=useRef({pending:null}),planetaryWriterOwnsRefV1=useRef(false);
+  const planetaryClockRefV1=useRef(readPlanetaryClockV1(initial.planetaryClockV1,initial.createdAt));
   const pendingTemporalProgressionRefV1=useRef(null),pendingTemporalRouteRefV1=useRef(null);
   const [temporalProgression,setPendingTemporalProgressionV1]=useState(null);
   const [captureWritePending, setReserveCaptureWritePendingV1] = useState(false);
@@ -129,7 +132,9 @@ function Fixture() {
   };
   window.prepareLeaderFixtureV20 = () => {
     rejectPrimary = false; pendingSocialWriteRef.current = null; trackReserveCaptureWriteV1(null);
-    const next = replace(structuredClone(seed)); saveRef.current = next; setSave(next); setSaveFailure(null);
+    const next = replace(structuredClone(seed));
+    planetaryClockRefV1.current = readPlanetaryClockV1(next.planetaryClockV1, next.createdAt);
+    saveRef.current = next; setSave(next); setSaveFailure(null);
   };
   // Honor changes isolate the threshold rule; the tribunal and hunts that change it are not played here.
   window.setLeaderHonorV20 = honor => {

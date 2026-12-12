@@ -1,0 +1,163 @@
+{
+  "pr": 319,
+  "depart": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+  "qualification": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
+  "proposition": "8614c588ea7833916acb2eb244baea0817f4e8e7",
+  "methode": "Comparaison GitHub de la qualification vers la PR, puis comparaison des objets Git des 275 chemins avec l’ancêtre commun. Blocs PR tirés du diff GitHub, blocs qualification calculés par Myers. Un bloc identique a été écarté. Les lignes sont des repères sur la qualification, indexés à partir de 1. Aucun git merge ni test d’exécution.",
+  "ecart": {
+    "commits_uniquement_PR": 2,
+    "commits_uniquement_qualification": 200,
+    "chemins_PR": 275,
+    "ajoutes": 251,
+    "modifies": 24,
+    "modifies_des_deux_cotes": 11,
+    "chemins_avec_contacts": 7,
+    "chemins_avec_chevauchement_strict": 6
+  },
+  "contacts": [
+    {
+      "chemin": "app/game/HuntCanvas.tsx",
+      "lignes": [
+        7822,
+        13823,
+        15535,
+        19929
+      ],
+      "blocs_PR_en_contact": 5,
+      "dont_chevauchement_strict": 1
+    },
+    {
+      "chemin": "app/game/IslesModeV1.tsx",
+      "lignes": [
+        463,
+        1306,
+        1310,
+        1319,
+        1497,
+        1509,
+        2493
+      ],
+      "blocs_PR_en_contact": 6,
+      "dont_chevauchement_strict": 2
+    },
+    {
+      "chemin": "app/game/isles/islesEquipmentV268.ts",
+      "lignes": [
+        10,
+        82,
+        90,
+        147,
+        196,
+        252,
+        269,
+        319,
+        445,
+        448,
+        461
+      ],
+      "blocs_PR_en_contact": 8,
+      "dont_chevauchement_strict": 4
+    },
+    {
+      "chemin": "app/game/isles/islesSceneV1.ts",
+      "lignes": [
+        177,
+        863,
+        1309
+      ],
+      "blocs_PR_en_contact": 3,
+      "dont_chevauchement_strict": 1
+    },
+    {
+      "chemin": "tests/gauntlet-mission-resume-v142.test.mjs",
+      "lignes": [
+        31,
+        186,
+        205
+      ],
+      "blocs_PR_en_contact": 3,
+      "dont_chevauchement_strict": 1
+    },
+    {
+      "chemin": "tests/helpers/biomask-hunt-runtime-v1.mjs",
+      "lignes": [
+        19
+      ],
+      "blocs_PR_en_contact": 1,
+      "dont_chevauchement_strict": 1
+    },
+    {
+      "chemin": "tests/isles-parity-v268.test.mjs",
+      "lignes": [
+        39,
+        158
+      ],
+      "blocs_PR_en_contact": 1,
+      "dont_chevauchement_strict": 0
+    }
+  ],
+  "modifications_separees": [
+    "app/game/isles/islesFreeHuntV1.ts",
+    "app/game/isles/islesHunterSupportV268.ts",
+    "app/game/isles/islesPeopleV1.ts",
+    "app/game/isles/islesRemoteHunterV269.ts"
+  ],
+  "observations": [
+    {
+      "chemin": "app/game/HuntCanvas.tsx",
+      "lignes": [
+        19360,
+        19373,
+        19699
+      ],
+      "fait": "La clé d’abordage comprend mask.ground, sans groundMotionV6. À clé inchangée, le délai de reprise est de 15 secondes hors sauvegarde forcée.",
+      "risque": "Une translation pourrait entraîner des écritures à chaque pas. Un mouvement vertical sans déplacement du point au sol pourrait ne pas enregistrer son arrêt immédiatement.",
+      "verification": "Compter les écritures au départ du mouvement, pendant le roulis et à l’arrêt. Tester la reprise forcée en plein mouvement, sa position, son angle et le reliquat de pas."
+    },
+    {
+      "chemin": "app/game/systems/biomaskLifecycleV1.ts",
+      "lignes_PR": [
+        6,
+        19,
+        29,
+        152,
+        163,
+        190
+      ],
+      "fait": "Les champs groundMotionV6 et groundAngleV6 sont optionnels. Les reprises de chasse, de réserve et d’abordage utilisent déjà le normaliseur partagé. L’import vers ../biomaskGroundMotionV6 omet .ts, de même que deux imports dans app/game/biomaskGroundRuntimeV6.ts aux lignes 4 et 6.",
+      "risque": "Sous Node 22 ESM sans chargeur supplémentaire, ces imports sans extension ne se résolvent pas. Les tests biomask-lifecycle-v1, biomask-ground-runtime-v6 et biomask-ground-presentation-v6 chargent directement du TypeScript.",
+      "verification": "Vérifier ces imports en exécution Node directe et tester les anciens états sans mouvement. La réconciliation réservée aux anciennes captures conserve volontairement une liste stricte de six clés."
+    },
+    {
+      "chemin": "app/game/isles/islesSceneV1.ts",
+      "lignes": [
+        177,
+        863,
+        1309
+      ],
+      "fait": "Les deux versions étendent le contrat du rendu et le type Slot. La PR apporte groundBiomaskSurfaceV5, maskAlphaV5 et maskSurfaceV5.",
+      "verification": "Préserver les autres propriétés de Slot. Vérifier la libération du canal audio local ajouté ainsi que le nettoyage du mode première personne déjà présent dans IslesModeV1.tsx aux lignes 2493 à 2495."
+    },
+    {
+      "chemin": "tests/helpers/biomask-hunt-runtime-v1.mjs",
+      "lignes": [
+        14,
+        15,
+        19,
+        27,
+        28
+      ],
+      "fait": "La qualification exporte déjà makeEnemy, les deux décodeurs et les fonctions de reprise Enforcer. Une union brute des exports réintroduirait makeEnemy.",
+      "verification": "Conserver un seul export par symbole, les deux décodeurs et le paramètre de mission optionnel de la PR."
+    },
+    {
+      "chemin": "tests/gauntlet-mission-resume-v142.test.mjs",
+      "lignes": [
+        31,
+        186,
+        205
+      ],
+      "fait": "La qualification inclut déjà les dépendances de campagne et campaignAppearanceV146 de la PR, ainsi que les contrôles de reprise de l’apprenti et des compagnons."
+    }
+  ]
+}

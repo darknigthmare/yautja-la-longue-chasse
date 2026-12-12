@@ -1,0 +1,6 @@
+{
+  "files": 19,
+  "exitCode": -9,
+  "heapMiB": 1000,
+  "scope": "Same 19 targets and ESLint rules as the initial memory-limited pass."
+}

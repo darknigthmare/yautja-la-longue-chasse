@@ -1,0 +1,22 @@
+{
+  "version": 262,
+  "modelId": "canopy_glider",
+  "source": "/game/mobility/canopy-v260/deployed.png",
+  "sourceSize": [1536, 1024],
+  "sourceSha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+  "sourceClass": "original-project-design",
+  "artStatus": "generated-unvalidated",
+  "worldWidth": 220,
+  "backPivot": [529, 804],
+  "sourceGrips": [[475, 790], [530, 830]],
+  "pickupOffsetWorld": [50, 18],
+  "backOffsetFromRearShoulder": [-35, 65],
+  "limits": [
+    "The existing suspended harness is bulky; this is not a newly painted compact backpack.",
+    "Only the existing deployed master and continuous folded-wing geometry are used.",
+    "Source pixels, aspect ratio and world size match the ridden vehicle; no hidden faces are added.",
+    "The original visible woven rim supplies both handling contacts, including for the short young anatomy.",
+    "A carried Canopy does not replace a saved backpack or medicomp. Conflicting departures cannot pick it up.",
+    "This bulky harness must be placed outside before entering a local instance."
+  ]
+}

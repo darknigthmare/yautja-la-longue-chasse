@@ -155,6 +155,114 @@ test("arsenal CI retains all five PHG V275 PNGs and their additive production so
   }
 });
 
+test("arsenal CI includes the measured muzzle calibration consumed by the catalogue builder", () => {
+  const source = readFileSync(join(root, "scripts/build-produced-arsenal-manifest.py"), "utf8");
+  const calibration = source.match(/spec = json\.loads\(\(root \/ "([^"]*hunterMuzzleFlashV258\.json)"\)\.read_text\(\)\)/);
+  assert.ok(calibration, "The regression follows the actual builder's calibration input");
+  const inputs = [calibration[1]];
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse);
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), [],
+    "The builder must receive the measured muzzle calibration in its sparse checkout");
+  const triggers = [...workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)];
+  assert.equal(triggers.length, 2);
+  for (const [index, trigger] of triggers.entries()) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), [], `Muzzle calibration omitted from CI trigger ${index + 1}`);
+  }
+});
+
+test("arsenal CI covers each V280 revision source, receipt, current sprite and retained historical sprite", () => {
+  const owner = "production/phg-mimicry-arsenal-20261210/v280/art";
+  const payload = JSON.parse(readFileSync(join(root, owner, "compiled-revisions.json"), "utf8"));
+  const installed = JSON.parse(readFileSync(join(root, "app/game/data/producedArsenal.json"), "utf8"));
+  assert.deepEqual(payload.revisions.map(revision => revision.modelId).sort(), ["elder-sword-phg", "feral-crossbolt-gun-phg", "war-club-phg"]);
+  const inputs = [`${owner}/compiled-revisions.json`, `${owner}/generation-review.json`,
+    "scripts/build-produced-arsenal-manifest.py", "tests/phg-visual-revisions-v280.test.mjs",
+    ...payload.revisions.flatMap(revision => {
+      const historical = installed.assets.find(asset => asset.id === revision.previousAssetId);
+      assert.ok(historical, `${revision.modelId}: the old sprite remains a CI input`);
+      return [`public${revision.asset.src}`, `public${historical.src}`];
+    })];
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse);
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), [], "V280 revision inputs absent from CI checkout");
+  const triggers = [...workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)];
+  assert.equal(triggers.length, 2);
+  for (const [index, trigger] of triggers.entries()) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), [], `V280 revision omitted from CI trigger ${index + 1}`);
+  }
+});
+
+
+test("arsenal CI retains every pinned V264 body authority, native PNG and negative test", () => {
+  const compositionPath = "production/workshop-v264/installed-body-composition-v1.json";
+  const composition = JSON.parse(readFileSync(join(root, compositionPath), "utf8"));
+  const { spikedTail, upgraded } = composition;
+  assert.equal(spikedTail.variantId, "observations-spiked-tail");
+  assert.equal(upgraded.variantId, "observations-upgraded");
+  const generation = JSON.parse(readFileSync(join(root, spikedTail.headGeneration.path), "utf8"));
+  const registration = JSON.parse(readFileSync(join(root, upgraded.registration.path), "utf8"));
+  const art = JSON.parse(readFileSync(join(root, upgraded.artExport.path), "utf8"));
+  const masters = art.receipts.filter(record => record.id === upgraded.sourceAssetId);
+  assert.equal(masters.length, 1, "The body authority requires one identified native master");
+  assert.equal(upgraded.runtimeParts.length, 16, "Retain fifteen body windows and detachable predlocks");
+  const inputs = [...new Set([
+    compositionPath, spikedTail.baseCompiled.path, spikedTail.headGeneration.path,
+    upgraded.registration.path, upgraded.artExport.path,
+    `public${generation.runtimeSrc}`, `public${registration.variant.fullBodySrc}`, `public${masters[0].src}`,
+    ...upgraded.runtimeParts.map(part => `public${part.src}`),
+    "app/game/data/userHunterVariants.json", "scripts/build-produced-arsenal-manifest.py",
+    "tests/test_registered_bodies_v264.py",
+  ])].sort();
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse);
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), [],
+    "Registered body evidence or its native images are absent from the CI checkout");
+  const triggers = [...workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)];
+  assert.equal(triggers.length, 2);
+  for (const [index, trigger] of triggers.entries()) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), [], `V264 body input omitted from CI trigger ${index + 1}`);
+  }
+  const testCommand = workflow.indexOf("run: python3 tests/test_registered_bodies_v264.py");
+  const checkCommand = workflow.indexOf("run: python3 scripts/build-produced-arsenal-manifest.py --check");
+  assert.ok(testCommand >= 0 && checkCommand > testCommand,
+    "Run the V264 source and rejection cases before admitting the completed arsenal manifest");
+});
+
+
+test("the retained City study sources and native geometry are included in both CI triggers and checkout", () => {
+  const source = "production/freeroam-continuation-v261/city-support/integration-records.json";
+  const records = JSON.parse(readFileSync(join(root, source), "utf8"));
+  const inputs = [source, "production/freeroam-continuation-v261/city-support/native-extraction.json",
+    "tests/test_city_short_mount_source_v261.py", `public${records.asset.src}`];
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse);
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), []);
+  const triggers = [...workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)];
+  assert.equal(triggers.length, 2);
+  for (const trigger of triggers) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), []);
+  }
+  assert.ok(workflow.includes("run: python3 tests/test_city_short_mount_source_v261.py"));
+});
+
+test("the separate Skinner atlas catalogue is checked with its complete native file set", () => {
+  const source = "app/game/data/spidermanSkinnerArsenalV1.json";
+  const manifest = JSON.parse(readFileSync(join(root, source), "utf8"));
+  const inputs = [source, "tests/test_supplemental_arsenal_v1.py", ...manifest.assets.map(asset => `public${asset.src}`)];
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse);
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), []);
+  for (const trigger of workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), []);
+  }
+  assert.ok(workflow.includes("run: python3 tests/test_supplemental_arsenal_v1.py"));
+});
 
 test("PHG source composition preserves historical records before exhaustive PNG validation", () => {
   const script = String.raw`
@@ -166,6 +274,11 @@ builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 owner = Path("production/phg-mimicry-arsenal-20261209/art")
 installed = json.loads((root / "app/game/data/producedArsenal.json").read_text())
+revisions = json.loads((root / "production/phg-mimicry-arsenal-20261210/v280/art/compiled-revisions.json").read_text())["revisions"]
+revised_ids = {row["asset"]["id"] for row in revisions}
+bases = {row["modelId"]: row["baseEntry"] for row in revisions}
+installed["assets"] = [row for row in installed["assets"] if row["id"] not in revised_ids]
+installed["entries"] = [copy.deepcopy(bases.get(row["id"], row)) for row in installed["entries"]]
 payload = json.loads((root / owner / "compiled-arsenal.json").read_text())
 new_ids = {row["id"] for row in payload["assets"]}
 historical = copy.deepcopy(installed)
@@ -182,6 +295,12 @@ with tempfile.TemporaryDirectory(prefix="phg-arsenal-composition-") as temporary
     catalogue_path.write_text(json.dumps(installed))
     native = fixture / "public/assets/produced-arsenal"
     native.mkdir(parents=True)
+    # The separate atlas catalogue is part of complete folder coverage, even
+    # when this fixture intentionally omits most historical primary images.
+    supplemental = json.loads((root / builder.SUPPLEMENTAL_ARSENAL_V1).read_text())
+    shutil.copyfile(root / builder.SUPPLEMENTAL_ARSENAL_V1, fixture / builder.SUPPLEMENTAL_ARSENAL_V1)
+    for asset in supplemental["assets"]:
+        shutil.copyfile(root / "public" / asset["src"].lstrip("/"), native / (asset["id"] + ".png"))
     # The complete folder contains earlier lots too. A lot-level check must not
     # mistake their presence for unregistered files or erase their records.
     (native / (historical["assets"][0]["id"] + ".png")).write_bytes(b"historical-fixture")

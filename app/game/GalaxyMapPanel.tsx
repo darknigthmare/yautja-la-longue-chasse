@@ -43,6 +43,7 @@ import {
   getGalaxyNavigationBreadcrumbs,
   getGalaxyNavigationItems,
   getGalaxyNavigationSelection,
+  projectGalaxyNavigationV1,
   reduceGalaxyNavigation,
   type GalaxyBodyNode,
   type GalaxyNavigationItem,
@@ -50,7 +51,11 @@ import {
   type GalaxySectorNode,
   type GalaxySystemNode,
 } from "./galaxyNavigation";
-import { galaxyOrbitRingGeometry } from "./galaxyRegistry";
+import { GALAXY_SYSTEM_REGISTRY, galaxyOrbitRingGeometry, type GalaxyBodyRegistryEntry } from "./galaxyRegistry";
+import { projectPlanetarySystemV1 } from "./systems/planetaryOrbitV1";
+import type { PlanetaryExpeditionApproachV1 } from "./systems/planetaryCampaignV1";
+import PlanetaryBodySpriteV1 from "./PlanetaryBodySpriteV1";
+import planetaryArtStyles from "./PlanetaryBodySpriteV1.module.css";
 import {
   GALAXY_SURVEY_RADIUS_V1,
   galaxySurveyRecordV1,
@@ -135,6 +140,9 @@ export interface GalaxyMapPanelProps {
   controlBindings?: ControlBindings;
   /** Freeze navigation and input while a higher-priority dialog owns the UI. */
   suspended?: boolean;
+  /** Shared active game time; the host remains the only clock owner. */
+  planetaryElapsedGameMs?: number;
+  renderPlanetaryDossier?: (body: GalaxyBodyRegistryEntry, approach: PlanetaryExpeditionApproachV1) => ReactNode;
   initialState?: GalaxyNavigationState;
   onStateChange?: (state: GalaxyNavigationState) => void;
   onBack: () => void;
@@ -228,12 +236,11 @@ function spatialPosition(
     };
     position = systemLayouts[total]?.[index] ?? source;
   }
-  const horizontalBounds = level === "system"
-    ? { minimum: 4, maximum: 78 }
-    : { minimum: 9, maximum: 91 };
-  const verticalBounds = level === "system"
-    ? { minimum: 18, maximum: 82 }
-    : { minimum: 14, maximum: 82 };
+  // The rendered body, its scanner range and its moving autopilot destination
+  // share exactly the same projection. Clamping only the marker breaks it.
+  if (level === "system") return position;
+  const horizontalBounds = { minimum: 9, maximum: 91 };
+  const verticalBounds = { minimum: 14, maximum: 82 };
   return {
     x: Math.min(horizontalBounds.maximum, Math.max(horizontalBounds.minimum, position.x)),
     y: Math.min(verticalBounds.maximum, Math.max(verticalBounds.minimum, position.y)),
@@ -283,6 +290,8 @@ export default function GalaxyMapPanel({
   shipHullPaint = null,
   controlBindings = DEFAULT_CONTROL_BINDINGS,
   suspended = false,
+  planetaryElapsedGameMs = 0,
+  renderPlanetaryDossier,
   initialState,
   onStateChange,
   onBack,
@@ -379,17 +388,21 @@ export default function GalaxyMapPanel({
     };
   }, [clearFlightInputs]);
 
+  const navigation = useMemo(
+    () => projectGalaxyNavigationV1(GALAXY_NAVIGATION, planetaryElapsedGameMs),
+    [planetaryElapsedGameMs],
+  );
   const items = useMemo(
-    () => getGalaxyNavigationItems(GALAXY_NAVIGATION, state),
-    [state],
+    () => getGalaxyNavigationItems(navigation, state),
+    [navigation, state],
   );
   const selection = useMemo(
-    () => getGalaxyNavigationSelection(GALAXY_NAVIGATION, state),
-    [state],
+    () => getGalaxyNavigationSelection(navigation, state),
+    [navigation, state],
   );
   const breadcrumbs = useMemo(
-    () => getGalaxyNavigationBreadcrumbs(GALAXY_NAVIGATION, state),
-    [state],
+    () => getGalaxyNavigationBreadcrumbs(navigation, state),
+    [navigation, state],
   );
 
   const itemPositions = useMemo(() => {
@@ -430,6 +443,13 @@ export default function GalaxyMapPanel({
   const previewBody = state.level === "system"
     ? selection.system?.bodies.find(({ id }) => id === activeItem?.id) ?? null
     : selection.planet;
+  const dossierBody = useMemo(() => {
+    if (!previewBody) return null;
+    const system = GALAXY_SYSTEM_REGISTRY.find(system => system.bodies.some(body => body.id === previewBody.id));
+    return system
+      ? projectPlanetarySystemV1(system.bodies, planetaryElapsedGameMs).find(body => body.id === previewBody.id) ?? null
+      : null;
+  }, [previewBody, planetaryElapsedGameMs]);
   const supportsFlight = FLIGHT_LEVELS.has(state.level);
   const activeMapPosition = activeItem ? itemPositions.get(activeItem.id) : null;
   const activeFlightPosition = activeMapPosition
@@ -451,8 +471,9 @@ export default function GalaxyMapPanel({
     surveyedBodyIds:orbitalLog?.routes.galaxySurveys?.find(row=>row.systemId===displayedSystemId)?.bodyIds??[],
     stationRecon:orbitalLog?.routes.stationReconV3,
     orbitalReceipts:orbitalLog?.routes.orbitalSignals,
+    elapsedGameMs:planetaryElapsedGameMs,
   }),[displayedSystemId,confirmedYear,orbitalLog?.routes.galaxySurveys,
-    orbitalLog?.routes.stationReconV3,orbitalLog?.routes.orbitalSignals]);
+    orbitalLog?.routes.stationReconV3,orbitalLog?.routes.orbitalSignals,planetaryElapsedGameMs]);
   const systemSignals = displayedSystemId && orbitalLog ? orbitalSignalsInV175(displayedSystemId) : [];
   const patrolWatch = displayedSystemId
     ? trafficWatchForV3(orbitalLog?.routes.trafficWatchV3, displayedSystemId, confirmedYear)
@@ -532,7 +553,7 @@ export default function GalaxyMapPanel({
   const stationReceipt = targetStation
     ? stationReconForV3(orbitalLog?.routes.stationReconV3, targetStation.id)
     : null;
-  const stationSteps = targetStation ? stationReconStepsV3(targetStation.id) : [];
+  const stationSteps = targetStation ? stationReconStepsV3(targetStation.id, planetaryElapsedGameMs) : [];
   const stationStep = stationSteps[stationReceipt?.stage ?? 0];
   const stationProfile = targetStation ? stationProfileV3(targetStation.id) : null;
   const stationOutsideEra = !!stationProfile?.confirmedEra &&
@@ -540,6 +561,21 @@ export default function GalaxyMapPanel({
   const stationNear = !!stationStep && isGalaxyFlightNear(
     flight.position, galaxyFlightPointFromMapPosition(stationStep.position, stageAspect), STATION_RECON_RANGE_V3,
   );
+  // Resolve by identity on every simulation step, so a route follows a body
+  // after the shared clock advances instead of its old click coordinates.
+  const liveTargetPositionsRef = useRef(new Map<string, GalaxyFlightPoint>());
+  useLayoutEffect(() => {
+    const positions = new Map(itemPositions);
+    if (displayedSystemId) {
+      for (const body of selection.system?.bodies ?? []) {
+        positions.set("port-" + body.id, body.position);
+        positions.set("hunt-" + body.id, body.position);
+      }
+      for (const contact of radarContactsV4) positions.set("radar-" + contact.id, contact.position);
+      if (targetStation && stationStep) positions.set("station-" + targetStation.id, stationStep.position);
+    }
+    liveTargetPositionsRef.current = positions;
+  }, [itemPositions, displayedSystemId, selection.system, radarContactsV4, targetStation, stationStep]);
   const runSurveyPulse = () => {
     if (surveyControlsDisabled || !orbitalLog || !displayedSystemId || suspendedRef.current) return;
     const aspect = stageAspectRef.current;
@@ -882,6 +918,10 @@ export default function GalaxyMapPanel({
       if (supportsFlight) {
         const current = flightRef.current;
         const target = flightTargetRef.current;
+        const liveTargetPosition = target ? liveTargetPositionsRef.current.get(target.id) : null;
+        if (target && liveTargetPosition) {
+          target.position = galaxyFlightPointFromMapPosition(liveTargetPosition, stageAspectRef.current);
+        }
         const next = stepGalaxyFlight(
           current,
           input,
@@ -1319,6 +1359,12 @@ export default function GalaxyMapPanel({
             </p>
           ) : null}
         </div>
+        {dossierBody && renderPlanetaryDossier?.(dossierBody, {
+          position: { x: flight.position.x / stageAspect, y: flight.position.y },
+          aspect: stageAspect,
+          selectedShipId,
+          displayedSystemId: displayedSystemId ?? null,
+        })}
         <section className={strategicStyles.strategicPanel} aria-label="Poste stratégique de cartographie" data-galaxy-strategic-v1>
           <div className={strategicStyles.chartSummary}>
             <p className={strategicStyles.eyebrow}>Ordinateur de chasse // Atlas opérationnel</p>
@@ -1487,6 +1533,7 @@ export default function GalaxyMapPanel({
         {orbitalLog && orbitalLog.stationEconomyV6 &&
           (displayedSystemId || orbitalLog.routes.stationPortV6?.active) && (
           <SpaceStationPortV6
+            elapsedGameMs={planetaryElapsedGameMs}
             displayedSystemId={displayedSystemId ?? null}
             routes={orbitalLog.routes}
             shipId={orbitalLog.ship.owned && orbitalLog.ship.shipId === selectedShipId
@@ -1510,6 +1557,7 @@ export default function GalaxyMapPanel({
         )}
         {displayedSystemId && orbitalLog && (
           <SpaceHuntBoardV4
+            elapsedGameMs={planetaryElapsedGameMs}
             displayedSystemId={displayedSystemId}
             routes={orbitalLog.routes}
             selectedShipId={selectedShipId}
@@ -1682,6 +1730,8 @@ function SpatialMap({
                 data-orbit-radius={body.orbit.radius}
                 data-orbit-angle={body.orbit.angleDegrees}
                 style={{
+                  left: `${body.orbitCenter?.x ?? 40}%`,
+                  top: `${body.orbitCenter?.y ?? 50}%`,
                   "--orbit-width": `${geometry.widthPercent}%`,
                   "--orbit-height": `${geometry.heightPercent}%`,
                   "--orbit-accent": body.accent,
@@ -1777,7 +1827,10 @@ function SpatialMap({
             onClick={() => onSelect(item, index)}
           >
             <span className="galaxy-v10-node-visual">
-              <img src={image} alt="" aria-hidden="true" style={{ objectPosition: `${position.x}% ${position.y}%` }} />
+              {body ? (
+                <PlanetaryBodySpriteV1 bodyId={body.id} bodyKind={body.bodyKind} className={planetaryArtStyles.nodeArt}
+                  fallback={<img src={image} alt="" aria-hidden="true" style={{ objectPosition: `${position.x}% ${position.y}%` }} />} />
+              ) : <img src={image} alt="" aria-hidden="true" style={{ objectPosition: `${position.x}% ${position.y}%` }} />}
             </span>
             <span className="galaxy-v10-node-label">
               <strong>{item.label}</strong>
@@ -1863,7 +1916,9 @@ function PlanetDossier({
     <div className={`galaxy-v10-dossier ${replayStyles.dossier}`}>
       <div className="galaxy-v10-planet-view">
         <div className="galaxy-v10-scan-grid" aria-hidden="true" />
-        <img src={galaxyBodyVisualPath(body)} alt={`${GALAXY_BODY_KIND_LABELS[body.bodyKind]} ${body.name}`} />
+        <PlanetaryBodySpriteV1 bodyId={body.id} bodyKind={body.bodyKind} label={`${GALAXY_BODY_KIND_LABELS[body.bodyKind]} ${body.name}`}
+          className={planetaryArtStyles.dossierArt}
+          fallback={<img src={galaxyBodyVisualPath(body)} alt={`${GALAXY_BODY_KIND_LABELS[body.bodyKind]} ${body.name}`} />} />
         <span className="galaxy-v10-scan-line" aria-hidden="true" />
         <p>{GALAXY_BODY_KIND_LABELS[body.bodyKind]} · {GALAXY_BIOME_LABELS[body.biome]}</p>
       </div>
@@ -1943,7 +1998,8 @@ function PlanetDossier({
             : null;
           return (
             <button type="button" key={item.id} className={activeItem?.id === item.id ? "selected" : ""} aria-current={activeItem?.id === item.id ? "true" : undefined} onClick={() => onOpenItem(item)}>
-              {siblingBody ? <img src={galaxyBodyVisualPath(siblingBody)} alt="" aria-hidden="true" /> : null}
+              {siblingBody ? <PlanetaryBodySpriteV1 bodyId={siblingBody.id} bodyKind={siblingBody.bodyKind} className={planetaryArtStyles.siblingArt}
+                fallback={<img src={galaxyBodyVisualPath(siblingBody)} alt="" aria-hidden="true" />} /> : null}
               <span><strong>{item.label}</strong><small>{item.detail}</small></span>
             </button>
           );

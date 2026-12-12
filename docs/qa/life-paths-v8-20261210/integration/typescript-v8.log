@@ -1,0 +1,2 @@
+Targeted TypeScript: 11 changed files; 3050 files in the imported graph.
+Compiler options and ambient declarations come from the project tsconfig. Complete-project CI is a separate gate.

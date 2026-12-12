@@ -1,0 +1,686 @@
+{
+  "version": 262,
+  "stage": "verified-before-publication",
+  "status": "targeted-checks-passed-with-documented-limits",
+  "checkedAt": "2026-12-10T15:37:03.880775+00:00",
+  "base": {
+    "localCommit": "b5cb5c33639149f855026dbd75b780198a94449a",
+    "publishedCommit": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+    "tree": "4babd71baa142479e27120fa1ac5e4db8544c7be",
+    "pullRequest": 318,
+    "branch": "fix/modular-characters-recovery-v258-20261210"
+  },
+  "tests": {
+    "distinctPassed": 108,
+    "singleCombinedRun": false,
+    "rootSuites": [
+      {
+        "name": "flight-raster-final",
+        "argv": [
+          "node",
+          "--max-old-space-size=1024",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/canopy-flight-model-v262.test.mjs",
+          "tests/canopy-flight-world-v262.test.mjs",
+          "tests/canopy-wing-raster-v262.test.mjs",
+          "tests/canopy-wing-rig-v261.test.mjs"
+        ],
+        "startedAt": "2026-12-10T15:22:55.179009+00:00",
+        "finishedAt": "2026-12-10T15:23:06.549450+00:00",
+        "exitCode": 0,
+        "counts": {
+          "tests": 23,
+          "pass": 23,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 10969.584381
+        },
+        "log": "flight-raster-final.tap",
+        "logSha256": "8b309648d2752b12a8996051733203fd902c703b6aaaeaebeb56e22982f581f6"
+      },
+      {
+        "name": "historical-travel-and-owner",
+        "argv": [
+          "node",
+          "--max-old-space-size=1024",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/homeworld-mixed-travel-v238.test.mjs",
+          "tests/homeworld-canopy-owner-v260.test.mjs"
+        ],
+        "startedAt": "2026-12-10T15:23:06.549679+00:00",
+        "finishedAt": "2026-12-10T15:23:34.385799+00:00",
+        "exitCode": 0,
+        "counts": {
+          "tests": 13,
+          "pass": 13,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 27761.445287
+        },
+        "log": "historical-travel-and-owner.tap",
+        "logSha256": "ee27992b1c036fd975d6383f9484e329fba84e7c1bb390063dd85e75858d41ba"
+      },
+      {
+        "name": "historical-renderer",
+        "argv": [
+          "node",
+          "--max-old-space-size=1024",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "--test-name-pattern=actual renderer|previous stations|real renderer|missing stations",
+          "tests/homeworld-traversal-profiles-v253.test.mjs",
+          "tests/homeworld-traversal-supports-v258.test.mjs",
+          "tests/homeworld-utility-stations-v261.test.mjs"
+        ],
+        "startedAt": "2026-12-10T15:23:34.386604+00:00",
+        "finishedAt": "2026-12-10T15:24:09.926143+00:00",
+        "exitCode": 0,
+        "counts": {
+          "tests": 5,
+          "pass": 5,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 35442.179052
+        },
+        "log": "historical-renderer.tap",
+        "logSha256": "1b14db9396a56bbe89e6a3ea7b42bdc8b6395708f78db670602bffe4fead8d16"
+      },
+      {
+        "name": "historical-city-catalogue",
+        "argv": [
+          "node",
+          "--max-old-space-size=1024",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "tests/hunter-official-arsenal-references-v260.test.mjs",
+          "tests/hunter-official-arsenal-v251.test.mjs",
+          "tests/hunter-city-reference-v262.test.mjs"
+        ],
+        "startedAt": "2026-12-10T15:24:09.927140+00:00",
+        "finishedAt": "2026-12-10T15:24:49.878036+00:00",
+        "exitCode": 0,
+        "counts": {
+          "tests": 20,
+          "pass": 20,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "duration_ms": 39747.92577
+        },
+        "log": "historical-city-catalogue.tap",
+        "logSha256": "ca14b92d7964a38aa08cd467a162aacfbccccfec14655dc2d23cc0e001061512"
+      }
+    ],
+    "separateFinalSuites": [
+      {
+        "name": "carry",
+        "counts": {
+          "tests": "8",
+          "pass": "8",
+          "fail": "0",
+          "cancelled": "0",
+          "skipped": "0",
+          "duration_ms": "44012.076362"
+        },
+        "path": "production/freeroam-continuation-v262/canopy-carry/verification/tests-after-recovery.log",
+        "sha256": "85d345995177051b487d5946d91fb347a64bcb40ae3a9796ae342d395cfdd4fa",
+        "bytes": 1329
+      },
+      {
+        "name": "acquisition",
+        "counts": {
+          "tests": "8",
+          "pass": "8",
+          "fail": "0",
+          "cancelled": "0",
+          "skipped": "0",
+          "duration_ms": "7279.718926"
+        },
+        "path": "production/freeroam-continuation-v262/canopy-acquisition/node-tests-district4-final.tap",
+        "sha256": "ef66c26f4a03fda301cca7733d4f526b3e5182e5c6fad14bbcd7cdfca7ca187f",
+        "bytes": 2390
+      },
+      {
+        "name": "utility",
+        "counts": {
+          "tests": "4",
+          "pass": "4",
+          "fail": "0",
+          "cancelled": "0",
+          "skipped": "0",
+          "duration_ms": "140045.267145"
+        },
+        "path": "production/freeroam-continuation-v262/utilities/tests-final.log",
+        "sha256": "b8607ef2632250207ac9e8c123b961f27db1634996655fcdb2e042e942ad86b9",
+        "bytes": 1410
+      },
+      {
+        "name": "arsenal-aim",
+        "counts": {
+          "tests": "27",
+          "pass": "27",
+          "fail": "0",
+          "cancelled": "0",
+          "skipped": "0",
+          "duration_ms": "14757.772462"
+        },
+        "path": "production/freeroam-continuation-v262/city-assassin/aim-tests-isolated.tap",
+        "sha256": "771d6c6159a1bef7c8ce8f11bc37d85135296439a9d6c2d7126d3a288d8e21d0",
+        "bytes": 8382
+      }
+    ],
+    "avoidDoubleCounting": "The new City4 tests are included in the root20 catalogue run; earlier overlapping runs are not added."
+  },
+  "typescript": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": "node --max-old-space-size=3072 node_modules/typescript/bin/tsc --project production/freeroam-continuation-v262/verification/tsconfig.scoped.json",
+    "scope": "Strict project options on actual renderer, Homeworld scene, flight school, MobilityGarage and City reference, including their transitive imports; not whole project build.",
+    "log": "typescript-final.log",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "correction": "Declared concrete Canopy art width as required in its exported type; runtime value unchanged.",
+    "checkedAt": "2026-12-10T15:20:17.608990+00:00"
+  },
+  "eslint": {
+    "status": "no-new-diagnostics-four-inherited-homeworld-errors",
+    "files": 47,
+    "cleanFiles": 46,
+    "newErrors": 0,
+    "newWarnings": 0,
+    "inheritedErrors": 4,
+    "inheritedRules": [
+      {
+        "ruleId": "react-hooks/refs",
+        "severity": 2,
+        "sourceStatement": "checkpointCallback.current = onCheckpoint;"
+      },
+      {
+        "ruleId": "react-hooks/refs",
+        "severity": 2,
+        "sourceStatement": "const exitCallback = useRef(onExit); exitCallback.current = onExit;"
+      },
+      {
+        "ruleId": "react-hooks/refs",
+        "severity": 2,
+        "sourceStatement": "const regionCallback = useRef(onEnterRegion); regionCallback.current = onEnterRegion;"
+      },
+      {
+        "ruleId": "react-hooks/set-state-in-effect",
+        "severity": 2,
+        "sourceStatement": "plannedRoute.current = null; routeOrigin.current = null; setNavigation(null); return;"
+      }
+    ],
+    "comparison": "Same rules, severity and unchanged offending source statements in local V261 HEAD and current worktree. No rule disabled.",
+    "baseCommit": "b5cb5c33639149f855026dbd75b780198a94449a",
+    "fullScopeExitCode": 1,
+    "currentReport": "eslint-final.json",
+    "baselineReport": "eslint-existing-homeworld.json",
+    "initialReport": "eslint-before-test-loader-rename.log",
+    "checkedAt": "2026-12-10T15:24:29.673303+00:00",
+    "additionalFinalFixtures": {
+      "path": "production/freeroam-continuation-v262/canopy-carry/verification/flight-canvas-eslint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exitCode": 0,
+      "files": 2,
+      "errors": 0,
+      "warnings": 0,
+      "filesChecked": [
+        "tests/browser/canopy-flight-v262.fixture.ts",
+        "scripts/qa-canopy-flight-canvas-v262.mjs"
+      ]
+    },
+    "uniqueFiles": 49,
+    "cleanFilesOverall": 48,
+    "wholeScopePass": false
+  },
+  "browser": {
+    "utility": {
+      "status": "passed",
+      "cases": 18,
+      "models": [
+        "trophy_thief_sled",
+        "mobile_forge",
+        "grand_trophy_hauler"
+      ],
+      "bodies": [
+        "young-lean",
+        "series03-bone-crown-lineart",
+        "observations-spiked-tail"
+      ],
+      "assetCount": 57,
+      "captures": 36,
+      "assetErrors": [],
+      "pageErrors": [],
+      "changedDependencies": [],
+      "receipt": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/report.json",
+      "receiptSha256": "2cd9c6b686a4f39f10df8e4e652c06fb871b4355ae503fe63290b4a33b0e6576",
+      "visualReview": "production/freeroam-continuation-v262/utilities/visual-review.json",
+      "visualReviewSha256": "2947a5e2589110bba8522cb0c0e4afeb618006336c0eefbace43d8b684e69543",
+      "sourcePieceChecks": [
+        {
+          "model": "trophy_thief_sled",
+          "actor": "young",
+          "bodyBuild": "lean",
+          "restIdentity": true,
+          "restSha256": "615cf4fc633df5fc4a82223064b17e5c85ffa21f9b4ab1b03ac8c68f09b4a30e",
+          "masterSha256": "615cf4fc633df5fc4a82223064b17e5c85ffa21f9b4ab1b03ac8c68f09b4a30e",
+          "opaquePixelsLost": 0,
+          "changedPixels": 13534,
+          "actualDisplacements": [
+            {
+              "contact": "footFront",
+              "world": 5.738886168336587,
+              "source": {
+                "x": 10.08,
+                "y": -27.6
+              }
+            },
+            {
+              "contact": "footBack",
+              "world": 7.933931284363383,
+              "source": {
+                "x": 33.12,
+                "y": -23.52
+              }
+            }
+          ],
+          "oldSurfacePixels": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "newSurfacePixels": [
+            [
+              255,
+              0,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ]
+        },
+        {
+          "model": "mobile_forge",
+          "actor": "young",
+          "bodyBuild": "lean",
+          "restIdentity": true,
+          "restSha256": "7d0210a61a2d477c1bb264ce19184992442bde3ab1d17a98ec8638e1019c7efc",
+          "masterSha256": "7d0210a61a2d477c1bb264ce19184992442bde3ab1d17a98ec8638e1019c7efc",
+          "opaquePixelsLost": 0,
+          "changedPixels": 20950,
+          "actualDisplacements": [
+            {
+              "contact": "footFront",
+              "world": 7.514127476634281,
+              "source": {
+                "x": 27.160121814034866,
+                "y": -27.24790202778302
+              }
+            },
+            {
+              "contact": "footBack",
+              "world": 18.777985058432755,
+              "source": {
+                "x": 90.08337654163589,
+                "y": -33.59339567326766
+              }
+            }
+          ],
+          "oldSurfacePixels": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "newSurfacePixels": [
+            [
+              255,
+              0,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ]
+        },
+        {
+          "model": "grand_trophy_hauler",
+          "actor": "young",
+          "bodyBuild": "lean",
+          "restIdentity": true,
+          "restSha256": "9f27d129fb22e50f652c381a6b1e47bf66fd8969795c2f5bdb7875190c7bff97",
+          "masterSha256": "9f27d129fb22e50f652c381a6b1e47bf66fd8969795c2f5bdb7875190c7bff97",
+          "opaquePixelsLost": 0,
+          "changedPixels": 11527,
+          "actualDisplacements": [
+            {
+              "contact": "footFront",
+              "world": 6.830976769444002,
+              "source": {
+                "x": 24.069585747571423,
+                "y": -16.435183712359017
+              }
+            },
+            {
+              "contact": "footBack",
+              "world": 14.841750559691983,
+              "source": {
+                "x": 61.09225653613006,
+                "y": -16.66633699423322
+              }
+            }
+          ],
+          "oldSurfacePixels": [
+            [
+              0,
+              0,
+              255,
+              255
+            ],
+            [
+              0,
+              0,
+              255,
+              255
+            ]
+          ],
+          "newSurfacePixels": [
+            [
+              255,
+              0,
+              0,
+              255
+            ],
+            [
+              255,
+              255,
+              0,
+              255
+            ]
+          ]
+        }
+      ],
+      "command": "GOMAXPROCS=1 GOMEMLIMIT=64MiB CHROMIUM_PATH=/tmp/chromium node --max-old-space-size=384 scripts/qa-utility-footplates-v262.mjs --focus"
+    },
+    "carryGallery": {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/report.json",
+      "bytes": 1176822,
+      "sha256": "7df9f18116b47a7908b0a13fec41d8b530bfbf65f0c5685e8f71fbcefbd3305f",
+      "status": "PASS",
+      "exitCode": 0,
+      "compositions": 192,
+      "anatomies": 8,
+      "captures": 17,
+      "sources": 769,
+      "assets": 133,
+      "allAssets200": true,
+      "visuallyInspectedCompositions": 96
+    },
+    "carryUi": {
+      "path": "production/freeroam-continuation-v262/canopy-carry/ui/attempts/2026-12-10T15-18-09.550Z/source-type-reconciliation.json",
+      "bytes": 261736,
+      "sha256": "72567b73e658a23ff2f16c06154c34a037c25625136e7855f05c1a129af84827",
+      "status": "PASS_RUNTIME_TYPE_EQUIVALENCE_VERIFIED",
+      "originalRunnerExitCode": 1,
+      "originalFailurePreserved": true,
+      "completedBehaviorChecks": [
+        "keyboard-accessible pickup",
+        "paused tick stability",
+        "checkpoint lease transfer",
+        "exact gesture replay before time advances",
+        "HTTP503 explicit single-owner fallback",
+        "exact recovered checkpoint",
+        "place interruption by movement",
+        "completed placement",
+        "F remount and deployment",
+        "Classic/Super flight at zero energy"
+      ],
+      "captures": 10,
+      "compiledSourceFingerprints": 845,
+      "unchangedSources": 844,
+      "provedTypeOnlySourceDelta": 1,
+      "javascriptBeforeAfterSHA256": "492c1d5b015440cecf66b422e47da89e4867e4c25abeaf66a2b6eace789f5c40"
+    },
+    "flightCanvas": {
+      "path": "production/freeroam-continuation-v262/canopy-carry/flight-canvas/attempts/2026-12-10T15-30-44.176Z/report.json",
+      "bytes": 76773,
+      "sha256": "63e29e897b96d7fab1e5fa028a6902993e08a08d79851e735e07d43164bbacef",
+      "status": "PASS",
+      "exitCode": 0,
+      "captures": 4,
+      "anatomies": [
+        "classic",
+        "super"
+      ],
+      "rendererZooms": [
+        1,
+        2
+      ],
+      "sources": 436,
+      "assets": 42,
+      "allAssets200": true,
+      "actualStepsAfterLaunch": 120,
+      "altitude": 122.04863437178129,
+      "groundElevation": 0,
+      "bankRadians": 0.48,
+      "energy": 0,
+      "layersLoaded": 25,
+      "layersSelected": 25,
+      "displayedContactError": "0.0000",
+      "rawCanvasNoDOMVeil": true
+    },
+    "city": {
+      "status": "PASS",
+      "report": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/report.json",
+      "plannedPaths": 3,
+      "completedPaths": 3,
+      "plannedViews": 12,
+      "completedViews": 12,
+      "captures": 15,
+      "errors": [],
+      "missingAssets": [],
+      "changedSourcesDuringRun": [],
+      "sourceCount": 842,
+      "assetCount": 78
+    }
+  },
+  "matrices": {
+    "utility": {
+      "status": "passed",
+      "tests": 4,
+      "failed": 0,
+      "durationMs": 140045.267145,
+      "configurations": 5778,
+      "appearances": 107,
+      "maximumWorldDisplacementAtZoom1": 18.779246698937328,
+      "maximumContactError": 9.591299992494103e-06,
+      "worst": {
+        "trophy_thief_sled": {
+          "actor": "young-balanced",
+          "contact": "footBack",
+          "movement": 7.9339312843634,
+          "heading": 0,
+          "speed": 0,
+          "zoom": 1.8
+        },
+        "mobile_forge": {
+          "actor": "young-lean",
+          "contact": "footBack",
+          "movement": 18.779246698937328,
+          "heading": 0,
+          "speed": 0,
+          "zoom": 0.6
+        },
+        "grand_trophy_hauler": {
+          "actor": "young-lean",
+          "contact": "footBack",
+          "movement": 14.843007066250772,
+          "heading": 3.141592653589793,
+          "speed": 0,
+          "zoom": 0.6
+        }
+      },
+      "command": "GOMAXPROCS=1 GOMEMLIMIT=64MiB node --max-old-space-size=384 --expose-gc tests/homeworld-utility-footplates-v262.test.mjs",
+      "log": "production/freeroam-continuation-v262/utilities/tests-final.log",
+      "logSha256": "b8607ef2632250207ac9e8c123b961f27db1634996655fcdb2e042e942ad86b9"
+    },
+    "carry": {
+      "bodiesAndVariants": 89,
+      "directions": 2,
+      "gestures": 2,
+      "phases": 9,
+      "poses": 3204,
+      "maximumContactError": 1.797546735911271e-13,
+      "widthWorld": 220
+    }
+  },
+  "flight": {
+    "path": "production/freeroam-continuation-v262/flight/verification.json",
+    "sha256": "0da551164f7d8ae05b2ee38a107288876f4bcd66348cebb9fb175d5a2d538b18",
+    "bytes": 2500,
+    "launchSites": 16,
+    "physicalWingProbes": 7
+  },
+  "acquisition": {
+    "path": "production/freeroam-continuation-v262/canopy-acquisition/validation.json",
+    "sha256": "09475a7603f2c9bd1faef97427dbeebf520e5f1cffb7d50a01d3a4b502cebbad",
+    "bytes": 11524
+  },
+  "performance": {
+    "path": "production/freeroam-continuation-v262/canopy-performance/latest-report.json",
+    "sha256": "c6b0793c46740138bf5f105cc53d58c94db4319025e58c48675d19b47fa61d2f",
+    "bytes": 23673
+  },
+  "catalogue": {
+    "officialReferences": 408,
+    "arsenalLinks": 59,
+    "referenceOnly": 238,
+    "studies": 5,
+    "missingArt": 233,
+    "recoloursAreNotAdditionalModels": true
+  },
+  "consistency": {
+    "path": "production/freeroam-continuation-v262/verification/final-evidence-consistency.json",
+    "bytes": 2994,
+    "sha256": "7b545efeb7314e57d4b203979417ac5089409f35c88dcd99edabe9acce226bd9"
+  },
+  "sourceSha256": {
+    "app/game/CanopyFlightSchoolV262.tsx": "476f809cce6b723446291d3633dec04e669c2a54a0ef5788cd105dd3a4b8b910",
+    "app/game/HomeworldOpenWorldV225.tsx": "faba9bba72e7da314936b8027087b60b1d17abae7c0c0ee4f6b4345a232a4dd6",
+    "app/game/MobilityGarage.tsx": "f21ded30d1993c774521f33515ac29fec855661123591c2e3d423b2afa0da9ae",
+    "app/game/canopyWingRasterV262.ts": "2d2c8fbebe01f6454beb0aa9cf2903e36cc3c0da9636ea4c64057fd8d157c87c",
+    "app/game/canopyWingRigV261.ts": "f07f0c84c3baad13ed2135dcbfee46286a54529db18b2fcbefbe50ec1a932cc5",
+    "app/game/data/canopyCarryV262.json": "2716bebfcc292457a0d0ffba4837277fba87941d3b277473b39b61f8e033bf46",
+    "app/game/data/homeworldUtilityFootplatesV262.json": "f5b89d91e91f57579c5096fc1943692e1c4bb429c8afff19cb01ec7cb9b1cd2f",
+    "app/game/homeworldCanopyCarryPresentationV262.ts": "9ebb00eb643c5a5614d884b52455caccbdef7455c1b7a2620e5ed8e0849e447c",
+    "app/game/homeworldCanopyGliderV260.ts": "145683ab296fafa1d6ba017f913126ead4573d3be669fc01c501238706821589",
+    "app/game/homeworldTraversalRendererV231.ts": "690412ea77d334811d51556e91b925b9eb74e38bf40cb6cf537cd7a02c5fa341",
+    "app/game/homeworldUtilityFootplatesV262.ts": "98bb559e755f52528b79030526d42ed31c76cf312e90084a1370d774656633e5",
+    "app/game/hunterOfficialArsenalLinksV251.ts": "724fc6903b8f31e308e4d421a1c57f56c0c8e2503dc80c3e0e65dcc6bfe8fdc2",
+    "app/game/hunterOfficialCityReferenceV262.ts": "4a9093eed218f49bbd8e30f9c5074794bb7937f8c50cc88968a49fb2fa532e4f",
+    "app/game/systems/acquisitionProgressionV1.ts": "9f56971ced4215efbd486d477b0da7b9bdcb0170bc3fe9ceaf573a667ffd2b51",
+    "app/game/systems/homeworldCanopyCarryEquipmentV262.ts": "fb8822782a49a4903d13e5baa292a819ddb9529c5b2045dccaf38c4f93d55c12",
+    "app/game/systems/homeworldCanopyCarryModelV262.ts": "e5bfff458d9242b7f82ac68d7d131ba475eb7e6224e63ad4c6de6c25d5bd00bb",
+    "app/game/systems/homeworldCanopyCarryV262.ts": "2ff2ee3efaa62d5391bed121b5d1754e3089108f8892961d4162cca3075f9d83",
+    "app/game/systems/homeworldCanopyFlightModelV262.ts": "eccf626fc0a3b0cd1fde241968702fba36ec48786b51da655978e8b52ed64e61",
+    "app/game/systems/homeworldCanopyFlightV262.ts": "b2153065e82524989cb5723adcd6c2ddfecf4702885324627a4ee299dd8f78f2",
+    "app/game/systems/homeworldInstancesV241.ts": "04e7b10807d22d83873069703c74526622532b979057da608e19a7b3b17a73dc",
+    "app/game/systems/homeworldOpenWorldV225.ts": "7551e8972ba1dfea8a4855956f5abab8e4654cb0999092656e142491aa909eaf",
+    "app/game/systems/homeworldTraversalCheckpointV236.ts": "ec7be9c6a102125a6be32b155a7a0375afad16ea32157863e69c228012b01010",
+    "app/game/systems/mobility/canopyTrainingV262.ts": "5d3e6ae6460179405584bd85af689c6b3f6312dbcd57dbf01c7897a8aeb6c2a1",
+    "app/game/systems/mobility/catalogue.ts": "f0670ae959b71339ef5ceed6a91eed1daab08424cd0733e5c1952a6d0c8b9a16",
+    "app/game/systems/mobility/ledger.ts": "6b3d5bf4973e80762ad071a3ec2fcfa8ded5709ffb8a0f3181b8f1c6d0008545",
+    "scripts/qa-canopy-carry-gallery-v262.mjs": "7b578a105632a3f2ee0494b0ad2076fb88c07a09e12c637900b69c367bf0907b",
+    "scripts/qa-canopy-carry-ui-v262.mjs": "26abc6abff1621992def88c46f03b4f520beedf94c6064bd096aa53dc55144b8",
+    "scripts/qa-canopy-flight-canvas-v262.mjs": "0610fee62a3d909f14bcd504bda3e7e5ae7dd24cc88b650c7971497c7e97de76",
+    "scripts/qa-canopy-raster-v262.mjs": "304d9eb358aa529479e1bcf3cf24dcfbd757fccdd98751509e78813023c3bcd0",
+    "scripts/qa-city-reference-v262.mjs": "6aa7d0490b15b239716d216fd769d1caa19dba37d6fd1128bdbe52e837314e6f",
+    "scripts/qa-utility-footplates-v262.mjs": "f4e9c4e0d6092ae701de8c5d1ef24b30586acf17d30b6c3ff0b3b665fccae3ff",
+    "scripts/qa-utility-pixels-v262.mjs": "81e4c302a3706910b47a76f76b770fbe883359be6f393126d8b70dd1928ea2cb",
+    "tests/browser/canopy-carry-v262.fixture.tsx": "9ba0279f2c02c969133d180bd76e1ae8ad2c305ae87b1667e795ad1798ad2dfc",
+    "tests/browser/canopy-carry-v262.gallery.ts": "f156ca895596dd50116f0dc58262b72a068da5286e6e0ce2d3117d041be2c425",
+    "tests/browser/canopy-flight-v262.fixture.ts": "43c79f1da7ddbdddf4dd269d5ddfff0a687228660f97186648c95d3d750ed98d",
+    "tests/browser/city-reference-v262.fixture.tsx": "0ab50d8b4d6ba7d77d7e3ca910bdba8ae782a72ddf463b8c5023ce936436a87c",
+    "tests/canopy-flight-model-v262.test.mjs": "6a1bb71612ba347c384c42aac85fc7d7fb04782de3406e2002759e4e31ecacc6",
+    "tests/canopy-flight-world-v262.test.mjs": "8ff0fd5d319a8cad453189e3bf52ceb53eb15aa3bee3108215d5610099bb59db",
+    "tests/canopy-wing-raster-v262.test.mjs": "666e3094d5de24badfd8ec3b92a05badde18d6ff0b08d34ff4886925a58475ce",
+    "tests/helpers/canopy-carry-route-v262.mjs": "cbf3c4a0f9f7a1dcdb49fc7d3e67ee20d5f3be5f76ddeb491750dde2195cda07",
+    "tests/homeworld-canopy-carry-v262.test.mjs": "2af318750ba538633fbce88f7fce8bf0d44c6fa40d9f3653f703a609d66a4680",
+    "tests/homeworld-canopy-owner-v260.test.mjs": "142bc6bc8cc30dd1bc69c4e2baa7df1c2117d8315cc3c7f08b1666692e0b8010",
+    "tests/homeworld-traversal-profiles-v253.test.mjs": "2c37e0ba8a0c6151b5c678e46fe6eb56be73dd67185eb13d8ad0a003d1b47168",
+    "tests/homeworld-traversal-supports-v258.test.mjs": "d2f9b3198e4965bf037c08809defd2cc64c33ec6cb3d5040b9c7bd4d75179e4b",
+    "tests/homeworld-utility-footplates-v262.test.mjs": "5195a939379fe1fca8280eb60d1469939f3c1a9eb64780153ba3d401c9f2382b",
+    "tests/homeworld-utility-stations-v261.test.mjs": "6354d3c53b8496d4283cb19d76ad44a5992b225d821cad34c81d64bfbfad0396",
+    "tests/hunter-city-reference-v262.test.mjs": "e83fc8b209165947946b80881b974e9587e419e9a4c56b5d296d291ad5e714bc",
+    "tests/hunter-official-arsenal-references-v260.test.mjs": "361869758c652e0153087cfe35ae139d8b905e673c47fab4a26f3b7cb542b90b",
+    "tests/hunter-official-arsenal-v251.test.mjs": "bf335ef06b52c40b2a12f4b25777ec46a1b2d20090772598460f68897ed1ffcf",
+    "tests/mobility-canopy-training-v262.test.mjs": "c5f06d2f7f454354d230e38d47d6ca11600cc76dfc2410dbcbfebd22d66bd668",
+    "tests/produced-arsenal-aim.test.mjs": "bdb2a728c1e06a41bf3631c1f51e9d1b4197a58afe30c717996563365aadcd91"
+  },
+  "rootVisualReview": {
+    "observed": [
+      "utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-native-footplate-detail.png",
+      "canopy-carry/flight-canvas/attempts/2026-12-10T15-30-44.176Z/classic-zoom-2.png",
+      "canopy-carry/flight-canvas/attempts/2026-12-10T15-30-44.176Z/super-zoom-2.png",
+      "canopy-carry/ui/attempts/2026-12-10T15-18-09.550Z/03-carried-after-reload.png",
+      "canopy-performance/attempts/2026-12-10T14-11-34.362Z/comparison.png"
+    ],
+    "scope": "Pilot contact, unchanged body silhouettes, separated ground shadow, bulky carry form and raster comparison inspected. This is not human canonical art approval."
+  },
+  "limits": [
+    "All new utility auxiliary art remains generated-unvalidated and original-project-design.",
+    "Canopy retains its bulky suspended harness; compact backpack and hidden surfaces remain unproduced.",
+    "City wrist link keeps an existing single master; lateral short-mount articulated kit remains open.",
+    "Assassin/Upgrade still lacks a distinct complete approved modular body; Super is not recertified as Assassin.",
+    "Unknown tree and landmark roof heights are conservative solid flight obstacles.",
+    "Capture UI runtime validated through an explicit identical-JavaScript type-only reconciliation; original runner failure remains archived.",
+    "Four inherited React ESLint errors remain in one pre-existing scene; zero introduced diagnostics.",
+    "No complete campaign, whole-project build, merge or deployment claimed.",
+    "Utility operators, dedicated work animations and233 official missing references remain open."
+  ],
+  "logFormatting": {
+    "path": "production/freeroam-continuation-v262/verification/log-formatting.json",
+    "bytes": 4078,
+    "sha256": "102baa0ed662dea0d9f1a43f8c80ca21d1b28b01a13f1f2bd3da8d6c00d7b798"
+  }
+}

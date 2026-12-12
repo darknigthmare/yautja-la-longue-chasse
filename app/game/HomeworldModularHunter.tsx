@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- registered transparent layers share the canonical V3 canvas */
 import { useContext, useMemo, useState, type CSSProperties } from "react";
 import { HunterRigPreview } from "./HunterRigPreview";
+import type { PlayerProstheticsVisualV1 } from "./playerProstheticsVisualV1";
 import { normalizeUserHunterVariant } from "./userHunterVariants";
 import { ClanPaletteContextV146 } from "./clanPaletteContextV146";
 import { clanNpcPiecesV146 } from "./systems/hunterCustomizationV146";
@@ -77,14 +78,15 @@ export function homeworldArmorSlotsV114(
 }
 
 /** Modular body bitmaps with constrained strand motion; not a full body sheet. */
-export default function HomeworldModularHunter({ morphId, dreadStyleId, className, appearance: appearanceProp, style, motionPhase = 0, speed = 0, dreadAngles, showArmor = false, armorId = "hunter", hasWristblades = false, weaponIds, gearIds = [], gauntletVariantId = "jungle-hunter", clanNpcId, animated = false, reducedMotion = false, distanceWorld, worldMorphology = false, motionActorId }: {
+export default function HomeworldModularHunter({ morphId, dreadStyleId, className, appearance: appearanceProp, prostheticsVisualV1, style, motionPhase = 0, speed = 0, dreadAngles, showArmor = false, armorId = "hunter", hasWristblades = false, weaponIds, gearIds = [], gauntletVariantId = "jungle-hunter", clanNpcId, animated = false, reducedMotion = false, reducedGore = false, distanceWorld, worldMorphology = false, motionActorId }: {
   morphId: HunterBodyMorphId; dreadStyleId: DreadStyleId; className?: string;
   style?: CSSProperties;
   motionPhase?: number; speed?: number;
   /** Scene-owned motion; static anatomical selectors keep their lightweight composition. */
-  animated?: boolean; reducedMotion?: boolean; distanceWorld?: number; worldMorphology?: boolean;
+  animated?: boolean; reducedMotion?: boolean; reducedGore?: boolean; distanceWorld?: number; worldMorphology?: boolean;
   /** Independent idle timing without applying the player's clan palette. */
   motionActorId?: string;
+  prostheticsVisualV1?: PlayerProstheticsVisualV1 | null;
   dreadAngles?: readonly number[];
   /** Only the playable Homeworld character enables this: anatomical chooser remains unobscured. */
   showArmor?: boolean;
@@ -110,7 +112,7 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
   const userVariant = normalizeUserHunterVariant(appearance?.userVariant);
   // Gameplay callers already pass their saved loadout. Keep the lightweight
   // anatomical/NPC inspection path when no explicit worn kit was supplied.
-  const usesEquippedRig = animated || !!userVariant || showArmor && (weaponIds !== undefined || gearIds.length > 0);
+  const usesEquippedRig = animated || !!userVariant || !!prostheticsVisualV1 || showArmor && (weaponIds !== undefined || gearIds.length > 0);
   const { piecesV146, lightsV146 } = appearanceProp ?? {};
   const gauntletSprites = useMemo(() => {
     if (!showArmor || usesEquippedRig) return null;
@@ -133,7 +135,7 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
     const motion = homeworldRigMotionV1({ seconds: motionPhase, speed, distanceWorld,
       actorId: motionActorId ?? clanNpcId, morphId, reducedMotion });
     const worldBody = worldMorphology ? hunterWorldMorphologyV1(rigAppearance) : null;
-    const equipped = <HunterRigPreview appearance={rigAppearance} armorId={armorId} showNativeArmor={showArmor}
+    const equipped = <HunterRigPreview appearance={rigAppearance} prostheticsVisualV1={prostheticsVisualV1} armorId={armorId} showNativeArmor={showArmor} reducedGore={reducedGore}
         weaponIds={showArmor ? weaponIds ?? (hasWristblades ? ["wristblades"] : []) : []}
         gearIds={showArmor ? gearIds : []} gauntletVariantId={gauntletVariantId}
         pose={animated ? motion.pose : speed > 5 ? "run" : "idle"}

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-10T15:20:57.482Z",
+  "sourceCommit": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+  "status": "FAIL",
+  "stages": [
+    {
+      "stage": "compile",
+      "startedAt": "2026-12-10T15:20:57.490Z",
+      "finishedAt": "2026-12-10T15:20:58.574Z",
+      "code": 0,
+      "signal": null,
+      "samples": 11,
+      "sampleIntervalMs": 100,
+      "sampledPeakTreeRssBytes": 574636032,
+      "limitation": "Sampled process-tree RSS can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    },
+    {
+      "stage": "jotun",
+      "startedAt": "2026-12-10T15:20:58.575Z",
+      "finishedAt": "2026-12-10T15:21:11.774Z",
+      "code": 0,
+      "signal": null,
+      "samples": 14,
+      "sampleIntervalMs": 1000,
+      "sampledPeakTreeRssBytes": 1091117056,
+      "limitation": "Sampled process-tree RSS can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    },
+    {
+      "stage": "shield",
+      "startedAt": "2026-12-10T15:21:11.775Z",
+      "finishedAt": "2026-12-10T15:21:26.807Z",
+      "code": 0,
+      "signal": null,
+      "samples": 16,
+      "sampleIntervalMs": 1000,
+      "sampledPeakTreeRssBytes": 1115992064,
+      "limitation": "Sampled process-tree RSS can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    },
+    {
+      "stage": "drone",
+      "startedAt": "2026-12-10T15:21:26.807Z",
+      "finishedAt": "2026-12-10T15:21:54.946Z",
+      "code": 0,
+      "signal": null,
+      "samples": 29,
+      "sampleIntervalMs": 1000,
+      "sampledPeakTreeRssBytes": 1147949056,
+      "limitation": "Sampled process-tree RSS can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    },
+    {
+      "stage": "burn",
+      "startedAt": "2026-12-10T15:21:54.946Z",
+      "finishedAt": "2026-12-10T15:24:35.570Z",
+      "code": 1,
+      "signal": null,
+      "samples": 161,
+      "sampleIntervalMs": 1000,
+      "sampledPeakTreeRssBytes": 1106767872,
+      "limitation": "Sampled process-tree RSS can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    }
+  ],
+  "temporaryDirectory": "/dev/shm/yautja-isles-v284-rDNRWB",
+  "scope": "Native scene proof with isolated compilation/browser processes. A completed compilation is not a gameplay success.",
+  "cases": [
+    "jotun",
+    "shield",
+    "drone",
+    "burn"
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Native scene failed: burn (see its report and memory samples)\n\n1 !== 0\n\n    at orchestrate (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/scripts/qa-isles-phg-v284.mjs:423:14)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/scripts/qa-isles-phg-v284.mjs:436:6",
+  "finishedAt": "2026-12-10T15:24:35.571Z",
+  "reproducibleBundleRetained": false
+}

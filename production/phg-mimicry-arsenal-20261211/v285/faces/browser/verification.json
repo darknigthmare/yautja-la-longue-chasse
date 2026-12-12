@@ -1,0 +1,251 @@
+{
+  "createdAt": "2026-12-11T10:39:10.484Z",
+  "scope": "Small native Canvas fixture and actual Web Audio. No full gameplay or film-accuracy certification.",
+  "sourceSha256": {
+    "tests/browser/yautja-click-articulation-v285.fixture.ts": "54c991330f32f3603a981505f1ee4b0b47720c16840de36964db3e455f547319",
+    "app/game/systems/yautjaVocalAudio.ts": "d030e28efc476700ecb2b23dd5ea14a661f6bd14662505fa90bbede49e4526ca",
+    "app/game/huntFacePerformance.ts": "8ae80fc3bc5eb6cd8f0c694824267bb18c152a4487c0a89b2805b4a7ec8f916d",
+    "app/game/facialCanvasV267.ts": "5b70907d4bdb82da6d8ac134d1a298b9c3cf318016bb5c2d2baf4a86895ebeb7",
+    "app/game/facialPerformanceV267.ts": "17f1c9907e609215122d8fd35a9ea05b1e9d1ce746734b5e2a907c4e5612bcb5",
+    "app/game/hunterHeadArtV62.ts": "5b95ab1ce256b7ccac9f3576c8f4b15751c982dbc8863d029475eac1a94c28bf",
+    "app/game/systems/yautjaVocalTimingV285.ts": "d4e42eecdfdbe98f5c6086d4c85e215ed10e40a6fefca96aed7580f312103cee",
+    "app/game/systems/sceneAudio.ts": "4d3be365bf86de3a81b8425f95a8251b9c5439d36ffc36193b8935d4c3d06c49",
+    "app/game/biomaskOpticsV270.ts": "62d06d1d90d7d3ba7711d20ab19d66461b0bb5492f06716410afa81a98ec4044",
+    "app/game/biomaskStealthEffectsV267.ts": "7fedf1dd41fd327e72d2aa43e54a29ea077d8518369ba59159a7f0a933f2e456",
+    "app/game/facialMixerV269.ts": "e5329dafa0fa4d3099561d344e987f9b2837dcf27669fe387a686d13a3e84934",
+    "scripts/qa-yautja-click-articulation-v285.mjs": "f9d5432f3edf9bed1f1f9a93756ac74dd0f77a8a839716693ca2386838e77e99",
+    "scripts/qa-native-public-server-v94-20261203.mjs": "1998ef64b0cd78009a95325b5abfca367f75778dc5955a0d6d23c54835f4fa55"
+  },
+  "bundleSha256": "79110935bd21d335a45828ce340ed17d0f810cf20ec7bdb81134b0829232137b",
+  "checks": [
+    {
+      "name": "four native heads visibly articulate actual accents and become neutral in their silent gap",
+      "status": "pass",
+      "evidence": {
+        "clockKind": "Controlled immutable receipt; the audible Web Audio rendering is verified separately.",
+        "rows": [
+          {
+            "family": "classic",
+            "source": "/game/sprites/v62/heads/classic-head.png",
+            "attack": {
+              "before": 0.003277765879095426,
+              "after": 0.37861334418888665,
+              "changedPixels": 5856
+            },
+            "silence": {
+              "before": 0.3686598431710615,
+              "after": 0,
+              "changedPixels": 20250
+            }
+          },
+          {
+            "family": "elder",
+            "source": "/game/sprites/v62/heads/elder-head.png",
+            "attack": {
+              "before": 0.003277765879095426,
+              "after": 0.37861334418888665,
+              "changedPixels": 5711
+            },
+            "silence": {
+              "before": 0.3686598431710615,
+              "after": 0,
+              "changedPixels": 20249
+            }
+          },
+          {
+            "family": "super",
+            "source": "/game/sprites/v62/heads/super-head.png",
+            "attack": {
+              "before": 0.003277765879095426,
+              "after": 0.37861334418888665,
+              "changedPixels": 8172
+            },
+            "silence": {
+              "before": 0.3686598431710615,
+              "after": 0,
+              "changedPixels": 21606
+            }
+          },
+          {
+            "family": "feral",
+            "source": "/game/sprites/v62/heads/feral-head.png",
+            "attack": {
+              "before": 0.003277765879095426,
+              "after": 0.37861334418888665,
+              "changedPixels": 6183
+            },
+            "silence": {
+              "before": 0.3686598431710615,
+              "after": 0,
+              "changedPixels": 19271
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "actual offline audio contains four attacks with matching received articulation and three silent rests",
+      "status": "pass",
+      "evidence": {
+        "scope": "Actual production YautjaVocalAudio in OfflineAudioContext; face samples follow its immutable receipt at real suspended audio times.",
+        "sampleRate": 48000,
+        "renderedSeconds": 1.2,
+        "marked": [
+          {
+            "requestedTime": 0.018,
+            "actualTime": 0.016,
+            "audioAge": 0.016,
+            "jawOpen": 0.3798434520659475,
+            "throatCompression": 0.1975185950742927
+          },
+          {
+            "requestedTime": 0.13,
+            "actualTime": 0.128,
+            "audioAge": 0.128,
+            "jawOpen": 0,
+            "throatCompression": 0
+          },
+          {
+            "requestedTime": 0.145,
+            "actualTime": 0.144,
+            "audioAge": 0.144,
+            "jawOpen": 0,
+            "throatCompression": 0
+          },
+          {
+            "requestedTime": 0.178,
+            "actualTime": 0.176,
+            "audioAge": 0.176,
+            "jawOpen": 0.36696844993141275,
+            "throatCompression": 0.19082359396433463
+          },
+          {
+            "requestedTime": 0.32,
+            "actualTime": 0.32,
+            "audioAge": 0.32,
+            "jawOpen": 0,
+            "throatCompression": 0
+          },
+          {
+            "requestedTime": 0.388,
+            "actualTime": 0.38666666666666666,
+            "audioAge": 0.38666666666666666,
+            "jawOpen": 0.3795674363555495,
+            "throatCompression": 0.19737506690488577
+          },
+          {
+            "requestedTime": 0.54,
+            "actualTime": 0.5386666666666666,
+            "audioAge": 0.5386666666666666,
+            "jawOpen": 0,
+            "throatCompression": 0
+          },
+          {
+            "requestedTime": 0.688,
+            "actualTime": 0.688,
+            "audioAge": 0.688,
+            "jawOpen": 0.38,
+            "throatCompression": 0.1976
+          },
+          {
+            "requestedTime": 0.85,
+            "actualTime": 0.848,
+            "audioAge": null,
+            "jawOpen": 0,
+            "throatCompression": 0
+          }
+        ],
+        "acousticWindows": [
+          {
+            "time": 0.018,
+            "rms": 0.01459980051520663
+          },
+          {
+            "time": 0.178,
+            "rms": 0.015646452852229004
+          },
+          {
+            "time": 0.388,
+            "rms": 0.014379226839660562
+          },
+          {
+            "time": 0.688,
+            "rms": 0.014998511229942734
+          },
+          {
+            "time": 0.13,
+            "rms": 0.0000015836004097746852
+          },
+          {
+            "time": 0.145,
+            "rms": 0
+          },
+          {
+            "time": 0.32,
+            "rms": 0
+          },
+          {
+            "time": 0.54,
+            "rms": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "the live button delivers one real synthetic receipt and returns its rendered face to rest",
+      "status": "pass",
+      "evidence": {
+        "source": "synth",
+        "sampledFrames": 69,
+        "peakJawOpen": 0.3777220026850298,
+        "silentGapFrames": 9,
+        "finalJawOpen": 0
+      }
+    }
+  ],
+  "assets": {
+    "sourceCommit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+    "publicPrefixes": [
+      "/game/"
+    ],
+    "scope": "Exact committed public bytes served from Git; no visual fidelity or full campaign certification",
+    "assets": [
+      {
+        "path": "public/game/sprites/v62/heads/classic-head.png",
+        "mode": "100644",
+        "bytes": 1434487,
+        "gitBlob": "8ffac7b45321c4b7912fd3bfaa16dd76079de972",
+        "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/sprites/v62/heads/elder-head.png",
+        "mode": "100644",
+        "bytes": 1581931,
+        "gitBlob": "f4cd6a3db92c1a777126e6b9d5318881de83fcd9",
+        "sha256": "f9aae9ef9723b7bf20002a66b75130c34c8898ba49ceab91fa9b4b870103d12a",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/sprites/v62/heads/super-head.png",
+        "mode": "100644",
+        "bytes": 1802252,
+        "gitBlob": "cd4adfdaae857c8f50e70316aabd5e7fd0f19cec",
+        "sha256": "8d6009d77cbd860a67b2adec2864c15b0ad998aa15cd9034284091b603f399d9",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/sprites/v62/heads/feral-head.png",
+        "mode": "100644",
+        "bytes": 1228956,
+        "gitBlob": "522b94378ec08531420429f8087f7406916b4b5a",
+        "sha256": "98e248ad3fce6d6157f8b0d79593dbe822dd9b09652eff84cb6ba3527852ec0c",
+        "transport": "immutable-git-blob"
+      }
+    ],
+    "serverErrors": [],
+    "httpErrors": []
+  },
+  "browserErrors": [],
+  "status": "pass"
+}

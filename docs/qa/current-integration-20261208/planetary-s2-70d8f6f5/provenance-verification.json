@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "status": "OFFICIAL_ARTIFACT_AND_GENERATION_PROVENANCE_VERIFIED",
+  "sourceCommit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "sourceTree": "45bb4a74646d21cb58617f093d4083ee68c41ad9",
+  "artifactMetadataHeadMatchesSource": true,
+  "downloadedZipMatchesGitHubDigest": true,
+  "zipCrcVerified": true,
+  "candidateMatchesOfficialWriteLog": true,
+  "candidateRecomputedDuringFailedCommittedInventoryCheck": true,
+  "committedInventoryCheckExitCode": 1,
+  "originalJobConclusion": "failure",
+  "originalDownstreamSteps": "skipped",
+  "rawGeneratorReceiptInArtifact": false,
+  "derivedReceiptRequired": true,
+  "officialMaterialization": {
+    "status": "PASS",
+    "sourceCommit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+    "sourceAppTree": "f67b2ff1e9b8ac76a194f8e494abf076f14434ef",
+    "declaredPairs": 800,
+    "declaredPairFiles": 1600,
+    "currentCatalogueInputs": 1859,
+    "originalPngFiles": 258,
+    "files": 2502,
+    "bytes": 2097536071,
+    "sourceInputsUnchanged": true,
+    "substituteAssets": false
+  },
+  "receiptBoundarySource": {
+    "path": "scripts/lib/runtime-candidate-receipt-20261208.mjs",
+    "bytes": 2934,
+    "sha256": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de",
+    "gitBlob": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a"
+  },
+  "gitVersion": "git version 2.56.1",
+  "admissionPerformed": false,
+  "localFullSnapshotExecuted": false
+}

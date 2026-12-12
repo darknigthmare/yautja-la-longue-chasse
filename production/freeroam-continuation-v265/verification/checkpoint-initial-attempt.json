@@ -1,0 +1,19 @@
+{
+  "status": "FAIL",
+  "tests": 15,
+  "passed": 13,
+  "failed": 2,
+  "testSourceSha256": "5c9107aa62ed38ff66fe77572fd478316305fc94487e1d4ceb2df08ffff649da",
+  "failures": [
+    {
+      "name": "only an explicit V265 departure removes the false blocker from an unproduced dorsal reference",
+      "cause": "QA attempted a historical V262 departure with zero energy; V262 correctly refuses this, while passive V263/V264 allow it. Set historical comparison seed energy to67."
+    },
+    {
+      "name": "recorded policy survives a real checkpoint serialization and leaves the physical state schema unchanged",
+      "cause": "QA attempted initial checkpoint write with nonempty segments; writer correctly requires empty first write followed by an extending update."
+    }
+  ],
+  "productionChangedToResolve": false,
+  "legacyPhysicalHashTestsPassed": true
+}

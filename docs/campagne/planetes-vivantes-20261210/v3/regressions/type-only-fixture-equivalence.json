@@ -1,0 +1,28 @@
+{
+  "status": "PASS_TYPE_ERASURE_EQUIVALENCE",
+  "file": "tests/browser/planetary-fauna-v3.fixture.tsx",
+  "reason": "The isolated V3 writer only accepts V3 journals. Narrow its TypeScript parameter so regionId is not read on the V1 union. All actual callers already supply a V3 journal.",
+  "beforeSha256": "4f64f0de6c977e62c24d651b8354707c66c27f083ca430a8accb0fb72a1fd840",
+  "afterSha256": "917ce3d8c4b1316148a82955f8d5e24d558d81c76746c4a248fdc056d3f6d2fd",
+  "beforeTypeErasedSha256": "5b0c38e673251cd5cb72389076c7723341be0b0624ff63f4be976286ef4ef4d5",
+  "afterTypeErasedSha256": "5b0c38e673251cd5cb72389076c7723341be0b0624ff63f4be976286ef4ef4d5",
+  "typeErasedJavascriptByteIdentical": true,
+  "canonicalMinifiedJavascriptByteIdentical": true,
+  "canonicalMinifiedSha256": "9504f15f2704e081aaa33479d3785224f7ae62752d3e07fcf07d8d82f458ed33",
+  "transformOptions": {
+    "loader": "tsx",
+    "jsx": "automatic",
+    "target": "es2022",
+    "format": "esm",
+    "minify": false
+  },
+  "onePassMinifiedBytesEqual": false,
+  "onePassMinifiedBeforeSha256": "ab59d88004dce2715eddafc3adb989d6d21c0de6bcbc1dd11427d854cd97f646",
+  "onePassMinifiedAfterSha256": "35ac6746f96121bdfcd3e5a232be7777d29e8e25094f21de5eee74fe8bd33ffd",
+  "minificationCaveat": "The direct TSX minifier can assign different identifiers when type references change. Its output is not claimed byte-identical. Both type-erased JavaScript programs and their subsequent minification are byte-identical.",
+  "browserReport": "../../art-verification/v3/fauna-ui/report.json",
+  "browserReportSourceMatchesBefore": true,
+  "browserReportModified": false,
+  "browserRerun": false,
+  "scope": "Only the compile-time function parameter changed. Existing browser evidence remains attached to its original source. This comparison is not a global TypeScript qualification or a new browser run."
+}

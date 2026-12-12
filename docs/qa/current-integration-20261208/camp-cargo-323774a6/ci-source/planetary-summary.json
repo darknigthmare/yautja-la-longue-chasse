@@ -1,0 +1,276 @@
+{
+  "runId": 48749883938,
+  "jobId": 149862731438,
+  "jobConclusion": "success",
+  "sourceCommit": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+  "browser": "Google Chrome 158.0.8127.88",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "artifactId": 16504450791,
+  "artifactZipBytes": 5628070,
+  "artifactZipSha256": "b6c4bf9a0cfa36a729f97de3d6cb6f9d9145fb8f21ee17097e5de28a19eab7eb",
+  "suiteCount": 23,
+  "junitTotals": {
+    "tests": 472,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cargoDomainJUnit": {
+    "suite": "planetary-camp-cargo-v1.junit.xml",
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cargoBrowser": {
+    "status": "passed",
+    "checks": 106,
+    "errors": 0,
+    "consoleErrors": 1,
+    "missingAssets": 0,
+    "requestFailures": 0,
+    "changedSources": [],
+    "sourceHashCount": 885,
+    "sourceHashesDifferentFromLocalFinal": [],
+    "screenshots": [
+      "01-dossier-owned-cargo.png",
+      "02-camp-physically-reached.png",
+      "03-mobile-pending-primary-write.png",
+      "04-mobile-pending-readback.png",
+      "05-mobile-confirmed-stock-top.png",
+      "05-mobile-confirmed-stock.png",
+      "06-native-resume-preserved-camp.png",
+      "07-abandoned-cargo-camp-preserved.png",
+      "08-other-route-shared-camp.png"
+    ],
+    "lifecycle": {
+      "label": "Pending cargo lifecycle boundary",
+      "secondRealTabOpened": true,
+      "backgroundTabObservation": {
+        "hidden": false,
+        "focused": false
+      },
+      "events": [
+        {
+          "kind": "blur",
+          "trusted": true,
+          "hidden": false,
+          "focused": false
+        },
+        {
+          "kind": "focus",
+          "trusted": true,
+          "hidden": false,
+          "focused": true
+        },
+        {
+          "kind": "blur",
+          "trusted": true,
+          "hidden": false,
+          "focused": false
+        },
+        {
+          "kind": "focus",
+          "trusted": true,
+          "hidden": false,
+          "focused": true
+        },
+        {
+          "kind": "pagehide",
+          "trusted": false,
+          "hidden": false,
+          "focused": true
+        }
+      ],
+      "syntheticPagehide": true,
+      "focusEmulationDisabledForRealBlur": true,
+      "primaryWritesBefore": 10,
+      "primaryWritesAfter": 10,
+      "checkpointSubmissionsBefore": 7
+    },
+    "consoleMessages": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "console404Attribution": "Unattributed. Existing reports/logs provide no URL or timing correlation; no specific resource attribution is established.",
+    "limitations": [
+      "Isolated campaign host uses production components/reducers/writer; it is not the complete GameClient navigation.",
+      "No successful physical extraction is claimed by this recipe; abandonment is exercised natively.",
+      "Headless Chromium keeps background tabs visible. A real second tab is opened and a browser-window minimization supplies a trusted blur; pagehide is dispatched explicitly as a lifecycle fault, with no gameplay mutation.",
+      "Screenshots support interaction review, not artistic approval or performance certification."
+    ],
+    "consoleInvestigation": "console-404-investigation.json"
+  },
+  "faunaBrowser": {
+    "checks": 56,
+    "errors": 0,
+    "missingAssets": 0
+  },
+  "suiteResults": [
+    {
+      "suite": "planetary-art-v1.junit.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-camp-cargo-v1.junit.xml",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-camp-level-v2.junit.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-campaign-access-v1.junit.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-catalogue-v1.junit.xml",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-cavern-backdrop-v2.junit.xml",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-clock-checkpoint-v1.junit.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-clock-session-v1.junit.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-expeditions-v1.junit.xml",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-fauna-sprites-v3.junit.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-fauna-v3.junit.xml",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-journal-save-v2.junit.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-native-fauna-v3.junit.xml",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-native-regions-v2.junit.xml",
+      "tests": 245,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-native-scene-v1.junit.xml",
+      "tests": 83,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-navigation-live-v1.junit.xml",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-orbits-v1.junit.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-pending-retry-v2.junit.xml",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-persistence-v1.junit.xml",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-regions-v2.junit.xml",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-replacement-guards-v1.junit.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-root-dispatch-v3.junit.xml",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "planetary-routes-v1.junit.xml",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "compressedJobLog": {
+    "path": "job-149862731438.log.gz",
+    "sha256": "8b7db0d37055dfc26ed99ee325471509381458d6a49a00723aa9ac9d0bd33248"
+  }
+}

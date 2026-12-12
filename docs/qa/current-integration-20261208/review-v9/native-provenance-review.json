@@ -1,0 +1,154 @@
+[
+  {
+    "path": "public/game/isles/models/ours-brun.glb",
+    "bytes": 680500,
+    "sha256": "ae9e207da63f9b2464afae3c67b9a98bbef39dc1dfc45e04392382b955c02943",
+    "kind": "original GLB",
+    "unchangedGitObject": true
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/ours-brun-side.png",
+    "bytes": 154019,
+    "sha256": "b6c58748888e78e77c6c5054dc64fc9945b99ab9ad1921dc17c63e910a79a8f2",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/ours-brun-quarter.png",
+    "bytes": 160711,
+    "sha256": "aa59a42f2439cade3b8297b7a0b130777e7303e85dd68e89d1cc2c9461fde32c",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/isles/models/loup.glb",
+    "bytes": 850860,
+    "sha256": "19f5f1cfb4ba7cb587fc91623b00c1a15cd53e251f56b838006d0cd94bf25572",
+    "kind": "original GLB",
+    "unchangedGitObject": true
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/loup-side.png",
+    "bytes": 139730,
+    "sha256": "2de4e4a7ce0b36c42c835466b4fed9358564c1fd2e03dd363a6978d5c8379035",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/loup-quarter.png",
+    "bytes": 120175,
+    "sha256": "0521ecff8534437241e524e48f23abe3fca9e69c21d7e406c84ca63a38344ea1",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/isles/models/cerf.glb",
+    "bytes": 593828,
+    "sha256": "baeae087318366783ff2e8a133352946f4fc4996c051d52c1c17525c53422d16",
+    "kind": "original GLB",
+    "unchangedGitObject": true
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/cerf-side.png",
+    "bytes": 87502,
+    "sha256": "7549be49c321405ba98529ef9dca4b14a7443a711daa4f68aba52f338ed56e0d",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/cerf-quarter.png",
+    "bytes": 80695,
+    "sha256": "af6981bcdb480430f4b201bec1fd30f946cc32970aa0b9b32a76ef785edd452c",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/isles/models/sanglier.glb",
+    "bytes": 666788,
+    "sha256": "f8a2c74110e1f9d6ec1ecda626eb2d7ea62ce7987c34755083a2f282be831c5d",
+    "kind": "original GLB",
+    "unchangedGitObject": true
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/sanglier-side.png",
+    "bytes": 114861,
+    "sha256": "9047c1a7de154fc2a1ffbe7d0856641d080d441d4499ff053af90e27a3e7fa4e",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/sanglier-quarter.png",
+    "bytes": 106907,
+    "sha256": "3c5b22898103c16d301b3a0ddb6aea5044898e9daa37a87b619687be47a4de46",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/isles/models/jaguar.glb",
+    "bytes": 655620,
+    "sha256": "42e77e200c932439cd5d80c81ab8377b6c0b778516f035d2739a44698adbab47",
+    "kind": "original GLB",
+    "unchangedGitObject": true
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/jaguar-side.png",
+    "bytes": 194611,
+    "sha256": "ecc55efb7d15105821f9b99f013a5d255006077246610b857eb4ab236d1530de",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/jaguar-quarter.png",
+    "bytes": 174639,
+    "sha256": "1d5f0da37e4961cf033ea0e3fe6fba512b40173a2272e4d982684cd4ef86beac",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/isles/models/crocodile.glb",
+    "bytes": 682748,
+    "sha256": "0aa288266a0e670187b55868d976342fb5c3654bd437b5bd3d910df687273f64",
+    "kind": "original GLB",
+    "unchangedGitObject": true
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/crocodile-side.png",
+    "bytes": 46074,
+    "sha256": "91599d43fdf8668269259d6d4724fd2964713b16346e2fec1297e5f9916e0cb7",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/crocodile-quarter.png",
+    "bytes": 56449,
+    "sha256": "8220852e27104faf2506916e6a3f18e3b7c23b3cdfe69fff40758dbaf0bda428",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/isles/models/lion.glb",
+    "bytes": 733056,
+    "sha256": "5756531cddb065218b9d3de6d5f30f26749fc43bbe9e99d64042b01f36ec1a29",
+    "kind": "original GLB",
+    "unchangedGitObject": true
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/lion-side.png",
+    "bytes": 131887,
+    "sha256": "06b7f1f7ff686f5f61b9ec7c6475f7a27debaeb998a49761caa393841bba1fec",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/lion-quarter.png",
+    "bytes": 111056,
+    "sha256": "42a4406d2123ccc2b183b14c95db13c9dec88770a8964a7cb555705e7338856f",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/isles/models/buffle.glb",
+    "bytes": 466160,
+    "sha256": "384ac9e5935154bfed1a0d1d90c5c221839cbd439c61ccc90242e29e87385901",
+    "kind": "original GLB",
+    "unchangedGitObject": true
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/buffle-side.png",
+    "bytes": 74649,
+    "sha256": "15e9aea5b035e1698517aae4b2cf6439977671c42e32e7f14925001fcf931976",
+    "kind": "native projection PNG"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/buffle-quarter.png",
+    "bytes": 70619,
+    "sha256": "2863b295f9f7c47fcc8c7adb59b8ca28c4f60b890d4c0fbd6e060f09187d3f62",
+    "kind": "native projection PNG"
+  }
+]

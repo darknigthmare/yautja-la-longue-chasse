@@ -1,0 +1,189 @@
+{
+  "version": 264,
+  "dateParis": "2026-12-11",
+  "status": "PASS_TARGETED_SCOPE",
+  "scope": "Native-size Canopy anatomical dorsal attachment, explicit right-wrist Clan Leader socket, version/replay integration and exact pause HUD snapshot.",
+  "baseline": {
+    "localCommit": "138476802d5d671eae4cf7f1b193d8c1391d06d8",
+    "publishedV263Commit": "8653b2c4811bc2cef6f2a03822b7e396b4757cb4",
+    "identicalTree": "3799835d063f49d9b782b7978d1665d38f1969ab"
+  },
+  "deliveryTarget": {
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "pullRequest": 318,
+    "branch": "fix/modular-characters-recovery-v258-20261210",
+    "draft": true,
+    "mergePerformed": false,
+    "deploymentPerformed": false
+  },
+  "tests": {
+    "distinctPassed": 134,
+    "failedFinal": 0,
+    "canopy": {
+      "distinctPassed": 58,
+      "receipt": {
+        "path": "production/freeroam-continuation-v264/verification/canopy-regression-final.json",
+        "bytes": 237268,
+        "sha256": "3ad01f3f283eb140b2db89e153d6bdb7af076dd08ce0167f8c3c36c6a07d357d"
+      },
+      "log": {
+        "path": "production/freeroam-continuation-v264/verification/canopy-regression-final.tap",
+        "bytes": 7823,
+        "sha256": "1d63d7b3b49be54e349924e6c7c7e9af4126720af2ebd36ba4ac318ec466be05"
+      }
+    },
+    "arsenal": {
+      "distinctPassed": 76,
+      "receipt": {
+        "path": "production/freeroam-continuation-v264/clan-leader-wrist/unit-tests/final-reconciliation.json",
+        "bytes": 13153,
+        "sha256": "1e8057d4b577e90c578886d4a81b6e162f832a78d15a8cb2204f70622177f089"
+      }
+    },
+    "repeatedAttemptsAndNumericSamplesNotCountedAsAdditionalTests": true
+  },
+  "browser": {
+    "canopyFit": {
+      "anatomies": 8,
+      "cycleRasterComparisons": 2080,
+      "additionalRasterScaleComparisons": 160,
+      "numericPoses": 8320,
+      "numericGestureStates": 2336,
+      "finalCaptures": 16,
+      "sourceFallbacksRgbaExact": 2,
+      "recoveries": 2,
+      "receipt": {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/report.json",
+        "bytes": 408944,
+        "sha256": "b84f69e65f64e27f3db7b2ff3a5e93aa5ba7a97ae4a269577d98b2f0fc6550f5"
+      },
+      "summary": {
+        "path": "production/freeroam-continuation-v264/carry/verification/summary.json",
+        "bytes": 23284,
+        "sha256": "a5057399dda16c895d818cd56767bdfb78ce1b92919d3198899abeca2b7e4872"
+      }
+    },
+    "canopyUi": {
+      "checks": 5,
+      "finalCaptures": 4,
+      "assets": 34,
+      "sources": 855,
+      "walkDistance": 114.74999999998337,
+      "exactPauseCheckpointAndFreshBrowserState": true,
+      "receipt": {
+        "path": "production/freeroam-continuation-v264/canopy-carry/ui/latest-report.json",
+        "bytes": 188937,
+        "sha256": "c51d6fde634af24ff089f02a4997f39e2dfc396bb681df87959a5a3e9d2b8c7d"
+      }
+    },
+    "arsenal": {
+      "anatomies": 8,
+      "distinctDomCanvasPoses": 48,
+      "confirmationsAndReloads": 10,
+      "finalCaptures": 4,
+      "recapturedPosesNotCountedTwice": true,
+      "completeReceipt": {
+        "path": "production/freeroam-continuation-v264/clan-leader-wrist/browser/latest-report.json",
+        "bytes": 1322010,
+        "sha256": "ef6c58d202c9a0ac6a9adaf0569181cb51386d1218aa1576bc46655804adc2de"
+      },
+      "framingReceipt": {
+        "path": "production/freeroam-continuation-v264/clan-leader-wrist/reframed-captures/latest-report.json",
+        "bytes": 135713,
+        "sha256": "c129b985e12f7942298c45fc54a01d38f400b9feb79f96fb995bfe9682185089"
+      },
+      "visualReview": {
+        "path": "production/freeroam-continuation-v264/clan-leader-wrist/visual-review.json",
+        "bytes": 2538,
+        "sha256": "d811f973be341f339e00cccf79631e1da3f155a31f27ccb4bfe2c653e0d13822"
+      }
+    },
+    "totalFinalCaptures": 24
+  },
+  "quality": {
+    "typescript": {
+      "filesInTransitiveGraph": 1712,
+      "modifiedProductionFilesCovered": 18,
+      "diagnostics": 0,
+      "strict": true,
+      "receipt": {
+        "path": "production/freeroam-continuation-v264/verification/typescript-verification.json",
+        "bytes": 237962,
+        "sha256": "6486fe55996331b439b65a7f90c00674c9aabc04bdae567c7741e64f1d6111f3"
+      }
+    },
+    "eslint": {
+      "files": 36,
+      "errors": 0,
+      "warnings": 0,
+      "receipt": {
+        "path": "production/freeroam-continuation-v264/verification/eslint-verification.json",
+        "bytes": 6316,
+        "sha256": "bba0dd760c40e52a89875288bbffab860e6bfae4784f5584efdf9ebf7b6e8fa2"
+      }
+    },
+    "fullRepositoryBuildClaimed": false
+  },
+  "catalogue": {
+    "references": 408,
+    "modelEntries": 236,
+    "connectedArsenalReferencesBefore": 69,
+    "connectedArsenalReferencesAfter": 70,
+    "missingArtReferencesBefore": 223,
+    "missingArtReferencesAfter": 222,
+    "newPhysicalModels": 0,
+    "newRuntimeImageAssets": 0,
+    "referenceCountsAreNotPhysicalModelCounts": true,
+    "audit": {
+      "path": "production/freeroam-continuation-v264/clan-leader-wrist/remaining-equipment-audit.json",
+      "bytes": 42338,
+      "sha256": "71f49799b1822b447afddd95fce4d0b340a0a05ca43e201726b34bb4b1aa3064"
+    }
+  },
+  "art": {
+    "status": "generated-unvalidated",
+    "humanOneToOneCertification": false,
+    "newImageGeneration": false,
+    "sourcePixelsChanged": false,
+    "historicalAssetRecovery": {
+      "path": "production/freeroam-continuation-v264/clan-leader-wrist/exact-source-recovery.json",
+      "bytes": 10127,
+      "sha256": "df7187bc9dfd3077bc51353aa2f39dbe111d4a0dda72ead3c9efd9a12d2c7e39"
+    }
+  },
+  "sourceConsistency": {
+    "path": "production/freeroam-continuation-v264/verification/source-reconciliation.json",
+    "bytes": 10919,
+    "sha256": "8c03dce0725ea00e7d920dd11b2a957ab4ce0cabfab382bc6616349a9a940891"
+  },
+  "manifest": {
+    "path": "production/freeroam-continuation-v264/verification/manifest.json",
+    "bytes": 32161,
+    "sha256": "2f4bd727199b7d382a775e116ecfa0b3f42733300dafa703e22a66298d1de663"
+  },
+  "documentation": [
+    {
+      "path": "docs/freeroam-modular-suite-v264.md",
+      "bytes": 11326,
+      "sha256": "e77e825314b44880baffc0c14db4cb5f4d1bcea05d6a229ac3341bbd5941ff6c"
+    },
+    {
+      "path": "docs/canopy-carry-fit-v264.md",
+      "bytes": 8710,
+      "sha256": "c8d3a1687e4cbe4df1cf7789a1c4dff6994471c5b940e72047bb5677b5ec2496"
+    },
+    {
+      "path": "docs/clan-leader-wrist-mount-v264.md",
+      "bytes": 11240,
+      "sha256": "fa6f9443255ddfbe3d2909509046dce0a0b271cb7af2589b45d581c53d232501"
+    }
+  ],
+  "limitations": [
+    "Targeted production components and isolated owned-hull/browser scenarios, not a complete user campaign or global performance benchmark.",
+    "Canopy floor clearance is projected2D; rear source view, physical depth, narrow interior access, branch landings, foliage concealment and airborne weapons remain open.",
+    "City Hunter side articulation, distinct Assassin anatomy and remaining unlinked references remain open.",
+    "Mobile acquisition/workflow for Forge and Grand Trophy Hauler/Colossus remains open.",
+    "Clan Leader shoulder attachments remain open; no new projectile or attack profile is supplied.",
+    "Initial failures and historical recipes remain preserved; only verified final or explicitly reconciled receipts support these totals."
+  ]
+}

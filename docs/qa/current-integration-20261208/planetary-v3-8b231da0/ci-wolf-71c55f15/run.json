@@ -1,0 +1,14 @@
+{
+  "id": 48688656435,
+  "name": "Wolf castle and planetary arrival",
+  "path": ".github/workflows/wolf-castle-arrival.yml",
+  "head": "71c55f15722b0b7cad3264535c14950b07da59b7",
+  "tree": "45f00106207b23f384ea1de4e2d4bd805da64ca5",
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "success",
+  "runAttempt": 1,
+  "updatedAt": "2026-12-11T01:32:46Z",
+  "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48688656435",
+  "sourceCommit": "71c55f15722b0b7cad3264535c14950b07da59b7"
+}

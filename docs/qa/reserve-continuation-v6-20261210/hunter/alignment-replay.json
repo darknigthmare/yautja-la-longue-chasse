@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "priorReportSha256": "92acfb836033d5e600921b6f39d0dc8ebdd3d6e510a0abde7d6bc2eec978bc64",
+  "finalReportSha256": "aa263956f1759ba9ce08a6a854e58160745f9704ae0a80bf5550b267de3107cb",
+  "priorFinishedAt": "2026-12-10T13:18:38.283Z",
+  "finalFinishedAt": "2026-12-10T13:28:59.113Z",
+  "changedSourcesSincePrior": [
+    "app/game/data/reserveOriginalFaunaMotionV6.json",
+    "app/game/systems/reserveOriginalFaunaMotionV6.ts",
+    "app/game/systems/reserveHuntArtPresentationV5.ts"
+  ],
+  "checks": 139,
+  "screenshots": 18,
+  "sources": 940,
+  "assets": 291,
+  "changedDuringFinalRun": {
+    "sources": [],
+    "assets": []
+  },
+  "scope": "Complete browser recipe rerun after final source-ground registration changes; current root report and captures supersede the prior successful run."
+}

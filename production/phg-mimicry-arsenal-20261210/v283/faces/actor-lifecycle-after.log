@@ -1,0 +1,13 @@
+✔ a confirmed dead target reaches the actual facial mixer as dead while the player remains alive (2.230813ms)
+✔ a living target keeps its own facial life state when the player is dead (0.703835ms)
+✔ confirmed target death consumes its voiced pose and the same cached owner relaxes without replay (0.962202ms)
+✔ a active companion stays facially alive when the player dies (0.745898ms)
+✔ a downed companion stays facially alive when the player dies (0.586178ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1200.097441

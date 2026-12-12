@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: Every legitimate V142 unlocked identity survives saved/reloaded sidecar configuration
+ok 1 - Every legitimate V142 unlocked identity survives saved/reloaded sidecar configuration
+  ---
+  duration_ms: 2.576948
+  type: 'test'
+  ...
+# Subtest: Saved Wolf stays Wolf after a different cosmetic preference is equipped elsewhere
+ok 2 - Saved Wolf stays Wolf after a different cosmetic preference is equipped elsewhere
+  ---
+  duration_ms: 0.141782
+  type: 'test'
+  ...
+# Subtest: Legacy V141 sidecar without optional model preserves previous behavior
+ok 3 - Legacy V141 sidecar without optional model preserves previous behavior
+  ---
+  duration_ms: 0.109254
+  type: 'test'
+  ...
+# Subtest: An old/future/hostile cosmetic receipt cannot unlock an unearned gauntlet
+ok 4 - An old/future/hostile cosmetic receipt cannot unlock an unearned gauntlet
+  ---
+  duration_ms: 0.160821
+  type: 'test'
+  ...
+# Subtest: V1 active hunt sidecar roundtrip persists optional selected identity, no schema break
+ok 5 - V1 active hunt sidecar roundtrip persists optional selected identity, no schema break
+  ---
+  duration_ms: 25.665261
+  type: 'test'
+  ...
+# Subtest: GameClient writes launch-time visual identity, preserves it across writes, and passes it to HuntCanvas on resume
+ok 6 - GameClient writes launch-time visual identity, preserves it across writes, and passes it to HuntCanvas on resume
+  ---
+  duration_ms: 271.447013
+  type: 'test'
+  ...
+# Subtest: Arrival handoff and first-mount recovery retain the captured gauntlet after another tab changes a legacy preference
+ok 7 - Arrival handoff and first-mount recovery retain the captured gauntlet after another tab changes a legacy preference
+  ---
+  duration_ms: 197.558357
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10018.126598

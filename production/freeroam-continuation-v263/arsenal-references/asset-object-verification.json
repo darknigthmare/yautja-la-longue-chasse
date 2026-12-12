@@ -1,0 +1,314 @@
+{
+  "checkedAt": "2026-12-10T21:32:23.641Z",
+  "count": 44,
+  "records": [
+    {
+      "src": "/assets/produced-arsenal/anubis-eye-of-ra-phg.png",
+      "gitSha": "76dd4102d16c65718b748807d34f55341df6f3dc",
+      "sha256": "c62501467cdd01ff1ebbdfd820acbdbd9c89584f517bdf3f0e0edbe5de1b1a94",
+      "bytes": 1503187,
+      "restoredFromOriginalPromisor": false
+    },
+    {
+      "src": "/assets/modular-weapons/anubis-eye-of-ra-phg/receiver.png",
+      "gitSha": "5ba4f1f30a50b18702a921a5506998b7a0397d36",
+      "sha256": "5ff6aa0e5c773be9b976c74d3da4dcb085316a36afe363e05fd0c73c74047d4d",
+      "bytes": 1320259,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/anubis-eye-of-ra-phg/energy-lens.png",
+      "gitSha": "4d19715e20ceb8fccbc6254bd6b77b8bf3d2d93f",
+      "sha256": "4b8a107a1ac7b7592a60caa421d37fd4ec66bca4839f4dbe8a3ac8c0cb20b752",
+      "bytes": 310364,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/anubis-eye-of-ra-phg/muzzle.png",
+      "gitSha": "9e75765957bd02a07e7b39245a7ea55ace481b36",
+      "sha256": "16ffb903db661b99b704f0c3a14e14b3033c82e6fc00a96f7ce40eecb4c148d6",
+      "bytes": 93759,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/produced-arsenal/witch-scout-drone-phg.png",
+      "gitSha": "13cbc8a510318a15cb287af09a905aa7219c0ea6",
+      "sha256": "48ef97d55742870cb66dde981d0e572d6dbd28333b59753f09432a8e72c3dd94",
+      "bytes": 2327668,
+      "restoredFromOriginalPromisor": false
+    },
+    {
+      "src": "/assets/modular-weapons/witch-scout-drone-phg/body.png",
+      "gitSha": "fa28e9ed1b3874ff40aa3c18d5a28e0bb14ee0cd",
+      "sha256": "1aa226615c87da629933f1937085a24d3f8627189b036307bb751060dac67939",
+      "bytes": 1107075,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/witch-scout-drone-phg/upper-long-spar.png",
+      "gitSha": "ce5049f5013e5241613258865a1ccb79d1cd6da3",
+      "sha256": "8b2a03f4802a0350e375dabb9cd0fc88ec6cf463f8ea06e49e111428dc369b15",
+      "bytes": 116585,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/witch-scout-drone-phg/upper-flat-spar.png",
+      "gitSha": "12e31b2f608f15416fe8f9535ad88e14e52c431c",
+      "sha256": "5e20fb21bc4a04d1b00faec176e5df7cd3e4ed2a192fcbb6faced66fa8851693",
+      "bytes": 164373,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/witch-scout-drone-phg/upper-short-spar.png",
+      "gitSha": "276b1bab4f9eee8f33e9ea3e0d99134dedd63d3a",
+      "sha256": "b3612415eb18e4d22ac8eb493935571fdce7d7e236b526afa5ef5294eed2845c",
+      "bytes": 82452,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/witch-scout-drone-phg/lower-short-spar.png",
+      "gitSha": "622c556d291811d23cf6983e999ba84d6635077c",
+      "sha256": "0d3cbd43a0fec9ddd5ad0922b658e2347b977a5e9003cc8fb44fd33b1cda3eef",
+      "bytes": 82846,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/witch-scout-drone-phg/lower-flat-spar.png",
+      "gitSha": "8eeafdcdc330b362f854f9760fdcd51de8d2f700",
+      "sha256": "8fef0a5b2ede0e9de7001cb3e03601a014e227f3f032c0c35d40863586b97d15",
+      "bytes": 166747,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/witch-scout-drone-phg/lower-long-spar.png",
+      "gitSha": "8cf380d1815032b3fcd86ea140a8e33378b49a2a",
+      "sha256": "33480ee08703a3aa4f06f83f6e87fe11df8451b485c983e536a24fc7fb70e8ae",
+      "bytes": 114485,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/produced-arsenal/dek-razor-grass-whip-coiled-neca.png",
+      "gitSha": "4b3b5b38171a37fcb3a8463546be7f23d9841f7a",
+      "sha256": "745e0672e653c8f9b002eb0220b9be3920f2acc460c856f1fa3ec5d8bb80c95f",
+      "bytes": 875153,
+      "restoredFromOriginalPromisor": false
+    },
+    {
+      "src": "/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png",
+      "gitSha": "0b5625130800070acf485f80e82394739f303f27",
+      "sha256": "4b16664e6012e4d67b09d3bb45ebe3b3ecc5d87e650750c22119d3a1dd2ea8ba",
+      "bytes": 1052627,
+      "restoredFromOriginalPromisor": false
+    },
+    {
+      "src": "/assets/produced-arsenal/lasershot-wrist-shield-neca.png",
+      "gitSha": "ddc48963fc237fd80574a1e21462569fa9a353a7",
+      "sha256": "1c26a31eb6dcb0d25c18ba03412fc3e5f63d879e9aa45d6a27145cedb86f2c42",
+      "bytes": 1740859,
+      "restoredFromOriginalPromisor": false
+    },
+    {
+      "src": "/assets/modular-weapons/lasershot-wrist-shield-neca/field.png",
+      "gitSha": "2589a6bd021a6c24dcdf4cf5c623b9ef2e91669a",
+      "sha256": "5612dae48a6811239d1e16b07e31cffeaeef16cf2c5835f76bfd84b6bf87f1aa",
+      "bytes": 1614772,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/lasershot-wrist-shield-neca/emitter.png",
+      "gitSha": "4beddef58c91ffe7bc748dec2142bde2a1890b6b",
+      "sha256": "4acfe327dee3dda5f0970c8387ed6596c7e7a8b3bda661177753938afa9f77fb",
+      "bytes": 371291,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/produced-arsenal/feral-gauntlet-neca.png",
+      "gitSha": "d52c5fb5ec21c9a514a8dc0c0d43d50fe112e85b",
+      "sha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "bytes": 2318251,
+      "restoredFromOriginalPromisor": false
+    },
+    {
+      "src": "/assets/modular-weapons/feral-gauntlet-neca/cuff-lining.png",
+      "gitSha": "c2a8962b0db132ae0894b4dd75a48fcad29a6958",
+      "sha256": "f98247dd6cedb8d183802b6de7ee6e7d83dcd4a756049563a2d3b64388306b29",
+      "bytes": 657673,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/feral-gauntlet-neca/inner-brace.png",
+      "gitSha": "a37a4e957e36892841887063735605c9001bfd1f",
+      "sha256": "34c6a37b851609a1b6659372370a537ac804804fceaa0abee2da3499168ebc00",
+      "bytes": 420972,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/feral-gauntlet-neca/outer-plate.png",
+      "gitSha": "d4df3428dbdf1c29246ca35ad235dccce1846b8f",
+      "sha256": "83be317030dc189f9642f617cfe015723863c0f43133010b31dfd6ae87463dd7",
+      "bytes": 1454681,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/produced-arsenal/viper-wrist-gauntlet-right-neca.png",
+      "gitSha": "a144374105cdf7c4e0d9257938372f64de46885b",
+      "sha256": "7b8937ed679ad58b471a634a1b7619d6ed15d4f3ce1b0026576e3bb075026792",
+      "bytes": 1558673,
+      "restoredFromOriginalPromisor": false
+    },
+    {
+      "src": "/assets/modular-weapons/viper-wrist-gauntlet-right-neca/housing.png",
+      "gitSha": "2f46067f011bfdc5a30b762bd90c93dc385cb26b",
+      "sha256": "df0d9c794c25d1ba331dcadd84697624a138f231c1d03966f7e7e94bc4702d52",
+      "bytes": 676579,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/viper-wrist-gauntlet-right-neca/upper-blade.png",
+      "gitSha": "bdf0bf97f502fe129d9fae4206a4a8c90274fba6",
+      "sha256": "6a2a50201c5f6f2bc86390df722e567694e04c20e2fcfd2b6de10b172a9552a4",
+      "bytes": 188296,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/viper-wrist-gauntlet-right-neca/lower-blade.png",
+      "gitSha": "62edeecb42b23b5cd5c5a21b0821ee75d92b5685",
+      "sha256": "7a7a47e6bddcfe7c4201ffd3f1e311193cd6c7d40b3e2835037379e6eb651d6d",
+      "bytes": 182466,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/produced-arsenal/viper-wrist-gauntlet-left-neca.png",
+      "gitSha": "7f430468e9dd00bf1f6f58f2c799dcc398edff9a",
+      "sha256": "310d5bdfb20e3b54f203215b17347ba31800956288506eeb15f55c40283e8807",
+      "bytes": 1796742,
+      "restoredFromOriginalPromisor": false
+    },
+    {
+      "src": "/assets/modular-weapons/viper-wrist-gauntlet-left-neca/housing.png",
+      "gitSha": "1fc70ad19354a3293a07568f98b574cdf7460736",
+      "sha256": "4f945615d618301148ff8458088a0d58ff8d8f88cc1b151a1ac2a05a75413e98",
+      "bytes": 1253061,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/viper-wrist-gauntlet-left-neca/upper-blade.png",
+      "gitSha": "f4b96e4c2b58823bab69db84b8b24ddb9c9ecc9a",
+      "sha256": "861b9bf36615860980c70c71bc63cdb311a2762d01e5fc7b61f95bd4edffdb55",
+      "bytes": 327090,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/viper-wrist-gauntlet-left-neca/lower-blade.png",
+      "gitSha": "06808eb34971b2068efc4d1a5cfd76d4a27e3208",
+      "sha256": "9dd6db918b64f1538dbc96ea63937bfb3db3fbe0e0642957c10c90977cbfa369",
+      "bytes": 317594,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/produced-arsenal/kwei-shield-badlands.png",
+      "gitSha": "61dd56be3b6cd8a1994b981506b4956f06a6018b",
+      "sha256": "f1a8d8bcbd2a66325b7bcdca5b415f5630ebb4177a9091345f79efe6626f799d",
+      "bytes": 1791131,
+      "restoredFromOriginalPromisor": false
+    },
+    {
+      "src": "/assets/modular-weapons/kwei-shield-badlands/spine.png",
+      "gitSha": "9ec46722d044f1d2f1404c143c0a5a520ed81c46",
+      "sha256": "848027e8f18c54adc5bfff5a5b3fd1faff0ce0c871ae53c6a203970c3b980ee6",
+      "bytes": 56164,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/kwei-shield-badlands/left-wing.png",
+      "gitSha": "44cb9ceabd7c3b9e09da940b07ef6d16f314f295",
+      "sha256": "d4da19b59984fe24b2b1f37f42a0287b3f7f48e66064e6deb86dedea37a7e7dd",
+      "bytes": 1009090,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/kwei-shield-badlands/right-wing.png",
+      "gitSha": "f31732734e22fac285e23b8de3e6ea78d8d4ff42",
+      "sha256": "ada42c10f339d2c5f731b7f755054923bf59c80070d86b8226ff0e9e4334f283",
+      "bytes": 1011895,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/produced-arsenal/cleopatra-ancient-disc-phg.png",
+      "gitSha": "bc6a44b1cbe92aafc4bcf6e2b61a257eb8fc3d34",
+      "sha256": "03755b7a390e345da9c006074ac51cb976f8ec3148f241701e0a050d0cda5bb6",
+      "bytes": 2125482,
+      "restoredFromOriginalPromisor": false
+    },
+    {
+      "src": "/assets/modular-weapons/cleopatra-ancient-disc-phg/ring.png",
+      "gitSha": "569775099fb8b00ddf7583c54b75bff3f9f9f85d",
+      "sha256": "7276fc8ce5ac7de7edc3cbb33e7ffdc88672550c8f42bb9d649b4cfed579ac82",
+      "bytes": 1463257,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/cleopatra-ancient-disc-phg/grip.png",
+      "gitSha": "d7f1e298242e68ff33be775b513d7da44414abd7",
+      "sha256": "f02a95d6071df74e864a9105c5d7351b3f9ca87ce5966ab1f8708441231754e3",
+      "bytes": 148147,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/produced-arsenal/clan-leader-tentacle-neca.png",
+      "gitSha": "28fd196cfe54df94f6c08b7c8a53bcdcd8420cc5",
+      "sha256": "f0439f8f5891f038dddb8f77846816858c795936dd75df7174415fe6526fb2ae",
+      "bytes": 548637,
+      "restoredFromOriginalPromisor": false
+    },
+    {
+      "src": "/assets/modular-weapons/clan-leader-tentacle-neca/connector.png",
+      "gitSha": "afc5840826b3a829fbdfeaab9b0f2ce0e7c010fe",
+      "sha256": "31b60212aeec395cfb7eab6c60cd81eb1593765cfd4ff0903ae25212b28250fd",
+      "bytes": 17013,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/clan-leader-tentacle-neca/chain-root.png",
+      "gitSha": "f2dcd01c783fc7ec0f2e5af3c01c61a724c8dd8d",
+      "sha256": "7d4c0dbb1d52796426ca9d4f9ab7d7fe7bac3aaf31ae16f5b1d19fca311dd118",
+      "bytes": 117237,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/clan-leader-tentacle-neca/chain-upper.png",
+      "gitSha": "28e69bc3ac70e70ed7506cd0f51c629796206dd2",
+      "sha256": "e81834c2d0bbe87afd2fe15a60a248b39cc72e37a7dbab9388cb1f1f3887af97",
+      "bytes": 104338,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/clan-leader-tentacle-neca/chain-middle.png",
+      "gitSha": "856c972bfa33a0428253537243e4d5a457212595",
+      "sha256": "53794233cc001e5c11f8bbb4c4716165658a7564bdea109c02cb33f260b36599",
+      "bytes": 117180,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/clan-leader-tentacle-neca/chain-lower.png",
+      "gitSha": "393f94dda01b42835d4d16b2c041e32bb5cb4041",
+      "sha256": "3d8d43931333413322408c8f8c5aba70f01a2bc46d7d21f964cd3cf0dfa7a633",
+      "bytes": 83400,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/clan-leader-tentacle-neca/chain-distal.png",
+      "gitSha": "89bfc228da2c5e988bcbcd5c6146ecd8fd67e82b",
+      "sha256": "0ca1e984208f31be87ba06cee1628dbfc4ccdd5733aacc885d872929fddb4af8",
+      "bytes": 63042,
+      "restoredFromOriginalPromisor": true
+    },
+    {
+      "src": "/assets/modular-weapons/clan-leader-tentacle-neca/tip.png",
+      "gitSha": "7d3988ce4d479464baf836cbbc0e0d5d80e2485b",
+      "sha256": "0874677ce4636e1a9eb30001a8177b4a020cbc51c77158b39a1492ac4e258aea",
+      "bytes": 34983,
+      "restoredFromOriginalPromisor": true
+    }
+  ]
+}

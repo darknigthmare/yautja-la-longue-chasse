@@ -1,0 +1,85 @@
+TAP version 13
+# Subtest: a retained Jungle Hunter dorsal reference has no active pack and no longer blocks V265
+ok 1 - a retained Jungle Hunter dorsal reference has no active pack and no longer blocks V265
+  ---
+  duration_ms: 2.917906
+  type: 'test'
+  ...
+# Subtest: isolated dorsal references never become invented equipment; the connected Feral selection is the exception
+ok 2 - isolated dorsal references never become invented equipment; the connected Feral selection is the exception
+  ---
+  duration_ms: 0.799652
+  type: 'test'
+  ...
+# 14 retained references plus the connected Feral backpack
+# Subtest: all four explicitly selected V180 packs remain reserved with their real catalogue names
+ok 3 - all four explicitly selected V180 packs remain reserved with their real catalogue names
+  ---
+  duration_ms: 0.175244
+  type: 'test'
+  ...
+# Subtest: selected modular backpacks block; actual removal releases only that module without deleting its reference
+ok 4 - selected modular backpacks block; actual removal releases only that module without deleting its reference
+  ---
+  duration_ms: 199.803095
+  type: 'test'
+  ...
+# 19 actual modular backpacks
+# Subtest: the connected Feral source replaces the displayed modular pack without double counting or mutation
+ok 5 - the connected Feral source replaces the displayed modular pack without double counting or mutation
+  ---
+  duration_ms: 0.693141
+  type: 'test'
+  ...
+# Subtest: a remembered sword does not equip its sheath; the equipped Golden Angel assembly blocks exactly once
+ok 6 - a remembered sword does not equip its sheath; the equipped Golden Angel assembly blocks exactly once
+  ---
+  duration_ms: 0.523797
+  type: 'test'
+  ...
+# Subtest: real dorsal bows block, compact hip weapons stay available, and duplicate loadout entries add no duplicate reason
+ok 7 - real dorsal bows block, compact hip weapons stay available, and duplicate loadout entries add no duplicate reason
+  ---
+  duration_ms: 0.545319
+  type: 'test'
+  ...
+# Subtest: a dorsal blocker and unrelated archive references coexist without modifying saved appearance or weapons
+ok 8 - a dorsal blocker and unrelated archive references coexist without modifying saved appearance or weapons
+  ---
+  duration_ms: 0.207722
+  type: 'test'
+  ...
+# Subtest: only opted-in V265 guidance reports the carried footprint restriction
+ok 9 - only opted-in V265 guidance reports the carried footprint restriction
+  ---
+  duration_ms: 1160.156038
+  type: 'test'
+  ...
+# Subtest: V265 pickup and placement invalidate advisory guidance; all historical four-argument cache behavior stays unchanged
+ok 10 - V265 pickup and placement invalidate advisory guidance; all historical four-argument cache behavior stays unchanged
+  ---
+  duration_ms: 157.102164
+  type: 'test'
+  ...
+# Subtest: recorded walking reaches a real threshold, refuses the carried pack, then places, enters, exits and retrieves the same resource
+ok 11 - recorded walking reaches a real threshold, refuses the carried pack, then places, enters, exits and retrieves the same resource
+  ---
+  duration_ms: 1611.076209
+  type: 'test'
+  ...
+# {"entranceId":"capital-clan-heart","ticksFromDeparture":1387,"observedTicks":1029,"compressedSegments":485,"exteriorDistance":1002.3484543883299,"interiorDistance":288.03333333333546,"largestLocalStep":2.1666666666684087,"transitions":[{"tick":1087,"from":null,"to":"capital-clan-heart-hall"},{"tick":1312,"from":"capital-clan-heart-hall","to":null}],"replayBeforeEntry":true,"replayAfterRetrieval":true,"physicalStateMatchesHistorical":true}
+# Subtest: the six frozen V262/V263/V264 carry, flight and presentation sources remain byte-identical
+ok 12 - the six frozen V262/V263/V264 carry, flight and presentation sources remain byte-identical
+  ---
+  duration_ms: 1.460285
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4434.253744

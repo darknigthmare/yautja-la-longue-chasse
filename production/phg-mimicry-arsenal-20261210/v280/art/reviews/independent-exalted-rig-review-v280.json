@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/phg_remaining_review",
+  "reviewDate": "2026-12-10",
+  "scope": "Read-only review of added Exalted rear-hand registration and Canvas/DOM draw wiring only. Other V280 collision changes not part of this review.",
+  "files": [
+    {
+      "path": "app/game/producedArsenal.ts",
+      "bytes": 27826,
+      "sha256": "90c63d6ce2ea8bc3e115accd244d63bcc36c332e4142705f5e8e511513f733f4"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1035679,
+      "sha256": "95a196e6cd04216e24c4ac4b435a245dfe3bb3864ae6d70b0e5acb8a7b1ddf7b"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "bytes": 65957,
+      "sha256": "78092cec934d896ed5220d0b3fcb6423e0c35b90ac05107e5865288129e1eea6"
+    }
+  ],
+  "blockingFindings": [],
+  "observations": [
+    "Helper is restricted to the retained exalted-dual-swords-phg hand-grip visual.",
+    "The mirrored registration still maps the source grip exactly to local handBack (2,12): -pivot.x + grip.x + pivot.x = grip.x; the hand bone owns world facing.",
+    "Rear pass uses actual handBack, same retained source and modular kit; there is no second damage or resource request.",
+    "Canvas rear pass precedes back-body/core layers; custom/DOM z24 is below torso z25 and fingers.",
+    "Hands-occupied and non-Exalted guards preserve existing behavior.",
+    "Rear horizontal reflection opens the blade outward as in the inspected front Steam reference; it does not invent a separate blade mesh or change damage. Native framing/occlusion after this adjustment remains parent-owned."
+  ],
+  "testsRunByReviewer": [],
+  "remainingProof": "The root-owned final native-art report now records the paired-piece and framing gates. The code review above retains its original file hashes and is not relabeled as a whole-file review of later changes.",
+  "primarySourcePage": "https://store.steampowered.com/app/3228980/Predator_Hunting_Grounds_Exalted_Predator/",
+  "humanArtReviewGranted": false,
+  "reviewedRevision": "Post-native-inspection mirror adjustment: a=-1; e=backGrip.x+rigPivot.x. Supersedes the first pure-translation review.",
+  "subsequentNativePlacementEvidence": {
+    "owner": "/root",
+    "report": {
+      "repositoryPath": "production/phg-mimicry-arsenal-20261210/v280/art/native-render/report.json",
+      "bytes": 64845,
+      "sha256": "e567341a7f664b5c7b47c5f4d910e1d7850ed339727936eda9fd97ecd3f2d0f5"
+    },
+    "exaltedCases": 6,
+    "pairedPiecesGate": {
+      "name": "Exalted paints each native piece once on each hand",
+      "pass": true
+    },
+    "humanArtReviewGranted": false
+  }
+}

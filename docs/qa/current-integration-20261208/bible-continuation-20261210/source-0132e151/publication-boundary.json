@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
+  "sourceTree": "57dbe742693f4d09346680d8b2b3b462187197bc",
+  "allowedPrefixes": [
+    "docs/qa/current-integration-20261208/",
+    "docs/qa/three-workstreams-20261211/"
+  ],
+  "modifiedRuntimePaths": [],
+  "modifiedCurrentSources": [],
+  "priorAliases": {
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-4cd0a926/README.md": "fa5844162453955c25fca38efc1f3701f8722892",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-4cd0a926/runtime-inputs.json": "3dd468525e4afd3b415d8373d5467af4cc1a133e",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-4cd0a926/root-review.json": "df528a81e3188abb9f5bd30ad047cd35cd713a07",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-4cd0a926/admission.json": "5c77f93e36fe57eac60e9b55ec7ae21fa1cb480e"
+  },
+  "declared": {
+    "count": 4963,
+    "sha256": "9691ace08e3141cf24866466cbfb7f7a30f0e1cbce338a22d9ef8f728470a44e",
+    "gitBlob": "0fbbf87bf7536e93c5bba80c12fffdef0871387e"
+  },
+  "workbook": "8e93729492c0fbaab205debef11258d67cd7da5d",
+  "note": "Only QA files are published here. The exact publication must be checked on the pull request."
+}

@@ -1,0 +1,39 @@
+{
+  "result": {
+    "deployment": {
+      "id": "dpl_A9vhpq2x5T88Jyp2fh9p3JanpZFS",
+      "name": "yautja-la-longue-chasse",
+      "url": "yautja-la-longue-chasse-18hf3z2wx-darknigthmares-projects.vercel.app",
+      "type": "LAMBDAS",
+      "state": "QUEUED",
+      "createdAt": 1796909972396,
+      "creator": {
+        "uid": "nnBk5VHJTHsaYOMfJ8hG6SZb",
+        "username": "darknigthmare"
+      },
+      "project": {
+        "id": "prj_BIXQYu9PfyNrwR53zzG1938KUgpP",
+        "name": "yautja-la-longue-chasse",
+        "framework": "nextjs"
+      },
+      "meta": {
+        "githubCommitRef": "codex/reserve-loadout-deployment-20261210",
+        "githubCommitSha": "b78edcca2fbc0340989215ac3007b51df3c0c2f2",
+        "githubCommitMessage": "Réserve V6 : chasseur modulaire, captifs lisibles et six faunes animées",
+        "githubRepo": "yautja-la-longue-chasse",
+        "githubOrg": "darknigthmare"
+      },
+      "alias": [
+        "yautja-la-longue-chasse-git-code-e0f090-darknigthmares-projects.vercel.app"
+      ],
+      "target": null,
+      "regions": [
+        "iad1"
+      ],
+      "buildingAt": 1796909972396,
+      "ready": 1796909972700,
+      "readyState": "QUEUED",
+      "source": "git"
+    }
+  }
+}

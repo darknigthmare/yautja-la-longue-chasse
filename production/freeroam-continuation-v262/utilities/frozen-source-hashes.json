@@ -1,0 +1,18 @@
+{
+  "app/game/homeworldUtilityFootplatesV262.ts": "98bb559e755f52528b79030526d42ed31c76cf312e90084a1370d774656633e5",
+  "app/game/data/homeworldUtilityFootplatesV262.json": "f5b89d91e91f57579c5096fc1943692e1c4bb429c8afff19cb01ec7cb9b1cd2f",
+  "app/game/homeworldUtilityStationsV261.ts": "ce096a627c40180f65d13d2ac4c67cb94eba1f83109af6e3a7fe7b2c134836c9",
+  "app/game/data/homeworldUtilityStationsV261.json": "65de3a2cd3842e76ca5ec531b2b9d8a6bb3c705c592e9866f31b3a7699753f5f",
+  "app/game/homeworldTraversalRendererV231.ts": "690412ea77d334811d51556e91b925b9eb74e38bf40cb6cf537cd7a02c5fa341",
+  "app/game/homeworldTraversalRiderV246.ts": "4f0fd1716c4e53e186d91c281da4eebb704c4f9e3068c9d412793727c45dbef3",
+  "app/game/homeworldTraversalAvatarV246.ts": "f8d1ba07ac1e02f3d62213e7f2cebfa7bde209616cc5c142deb41d3ecb5c496c",
+  "app/game/homeworldTraversalGripFitV260.ts": "d20d9eaef2739360f92c4c70f5295198af94ac40826321fc07265d674cc1624c",
+  "app/game/homeworldTraversalSupportFitV258.ts": "906766b2c862e67a3528d8ff216e56e59f5a62e2c235df21e82a54cb4d177ebb",
+  "app/game/hunterMountedPose.ts": "0ee2586c0ad99b6d18d416a4788907e632892c9e6208d818b687c901e1435982",
+  "app/game/hunterRig.ts": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64",
+  "app/game/hunterWorldMorphologyV1.ts": "ea9969db925a4609d615289ae4d54bc25e4183533b2fdbed6d810c05c65d609c",
+  "app/game/userHunterVariants.ts": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852",
+  "tests/homeworld-utility-footplates-v262.test.mjs": "5195a939379fe1fca8280eb60d1469939f3c1a9eb64780153ba3d401c9f2382b",
+  "scripts/qa-utility-footplates-v262.mjs": "f4e9c4e0d6092ae701de8c5d1ef24b30586acf17d30b6c3ff0b3b665fccae3ff",
+  "scripts/qa-utility-pixels-v262.mjs": "81e4c302a3706910b47a76f76b770fbe883359be6f393126d8b70dd1928ea2cb"
+}

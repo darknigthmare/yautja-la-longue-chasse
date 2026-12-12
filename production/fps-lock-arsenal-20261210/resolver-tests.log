@@ -1,0 +1,24 @@
+$ node tests/fps-arsenal-v1.test.mjs
+✔ every native weapon and tool resolves an identifiable original/default item without granting any gameplay state (2.469012ms)
+✔ all 235 closed produced models retain their binding and every authored main state, including all 63 exact kits (16.191379ms)
+✔ authored folded, coiled and deployed views change the actual source rather than renaming a default picture (3.096956ms)
+✔ paired Alpha blades remain one model and no sheath, projectile, blast or mounting illustration becomes the held item (1.039727ms)
+✔ all six actual tools resolve with native gear identity, including four produced models and three measured legacy devices (0.392832ms)
+✔ unknown, cross-family and URL-shaped model IDs fail closed without borrowing another item or mutating appearance (0.268726ms)
+✔ preload paths share the resolver's state choices and preserve the original legacy identities (0.297542ms)
+✔ all four native tool source images contain their measured pivots and complete nonempty crops (51.886445ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.446404
+
+
+EXIT 0
+$ npx eslint app/game/fps/fpsArsenalV1.ts tests/fps-arsenal-v1.test.mjs production/fps-lock-arsenal-20261210/audit.mjs
+
+
+EXIT 0

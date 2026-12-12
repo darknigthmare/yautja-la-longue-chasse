@@ -1,0 +1,72 @@
+{
+  "status": "reviewed-with-artistic-limitations",
+  "reviewedCaptures": [
+    "native-phase-1.png",
+    "modular-phase-1.png",
+    "remount-halfway.png",
+    "modular-phase-0.png"
+  ],
+  "observations": [
+    "Native and modular riders remain seated inside the suspended harness; handles and stirrups use the solved supports.",
+    "The foreground harness overlaps the seated body while anatomical hands and feet remain visible.",
+    "At intermediate progress, outlines from the two wing drawings are visibly superimposed. This remains a four-drawing crossfade, not articulated wing motion.",
+    "The final rerun uses the frozen runtime; screenshot bytes are compared to those visually inspected.",
+    "The folded pose keeps the suspended seat and exposed wing spars. It is not a compact backpack pose."
+  ],
+  "comparisons": [
+    {
+      "file": "native-phase-1.png",
+      "sha256": "a682531d2bf77809d865b925eead95a094ff2eab22523d05212b4da35d8f7576",
+      "matchesPriorReviewedCapture": true
+    },
+    {
+      "file": "modular-phase-1.png",
+      "sha256": "18157c21cdaea753db2a931c85a330f8b3a4699adc3c6066c83fc9fa9cb5366b",
+      "matchesPriorReviewedCapture": true
+    },
+    {
+      "file": "modular-phase-0.png",
+      "sha256": "734d62b6dc1d02b1d941ff264a24543016833b36fc9773698b645cabd3320449",
+      "matchesPriorReviewedCapture": true
+    },
+    {
+      "file": "modular-phase--28.png",
+      "sha256": "dc495185effc2bc1a850c77095216b545e26c6f022d243d99de826596594178b",
+      "matchesPriorReviewedCapture": true
+    },
+    {
+      "file": "modular-phase--66.png",
+      "sha256": "687eddafd54512feb83cd36567e7dc930273459532f92201fb47a1d05e67c1fb",
+      "matchesPriorReviewedCapture": true
+    },
+    {
+      "file": "parking-halfway.png",
+      "sha256": "da88a8194006c287e4b9989bde0b4edb50febc6c7fde0a9300e68f50b50f8761",
+      "matchesPriorReviewedCapture": true
+    },
+    {
+      "file": "parked-folded.png",
+      "sha256": "0b94ec71c6c80123c63a72320cdb49467fff9af947a6cec03e00a42f0f31c27f",
+      "matchesPriorReviewedCapture": true
+    },
+    {
+      "file": "remount-halfway.png",
+      "sha256": "611f3e12b3f6f5dcb57186ec78d458b9a44a3bf816f75b75a2e6aed99917f078",
+      "matchesPriorReviewedCapture": true
+    },
+    {
+      "file": "missing-pose-retains-whole-legacy-assembly.png",
+      "sha256": "47a150e622e73fd3793de7fe3741cc824c55c64ec7fa965e6d4b181164679bbe",
+      "matchesPriorReviewedCapture": true
+    },
+    {
+      "file": "same-url-recovers-after-reload.png",
+      "sha256": "a682531d2bf77809d865b925eead95a094ff2eab22523d05212b4da35d8f7576",
+      "matchesPriorReviewedCapture": true
+    }
+  ],
+  "limits": [
+    "Only the named captures were visually inspected by root; other images were checked by the browser recipe.",
+    "No full-flight or complete campaign visual acceptance; no certified artistic 1:1 claim."
+  ]
+}

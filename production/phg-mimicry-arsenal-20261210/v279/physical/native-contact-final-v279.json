@@ -1,0 +1,23 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "--test-concurrency=1",
+    "tests/phg-device-contact-native-v279.test.mjs",
+    "tests/phg-device-flight-native-v278.test.mjs",
+    "tests/hunt-mimicry-native-v275.test.mjs",
+    "tests/phg-arsenal-native-v275.test.mjs",
+    "tests/weapon-model-world-collision.test.mjs",
+    "tests/weapon-model-recovery-physics.test.mjs",
+    "tests/hunt-melee-combat.test.mjs",
+    "tests/produced-arsenal-hunt-runtime.test.mjs",
+    "tests/weapon-model-checkpoint.test.mjs"
+  ],
+  "cwd": "/workspace/scratch/56ef028fbb44/yautja-vocalisations",
+  "exitCode": 0,
+  "seconds": 29.125,
+  "sourceSha256": "f38397df1df2b566021d0f9e67672af77e7d95cf9bf4b97f736eb5f5447a9d62",
+  "testSha256": "2d01980f4505e1b4a7fe0235dac6b6505ed1c211540814c139b004821062af5d",
+  "logSha256": "7a4a4db6ec636354f2fec282676d36d8767a66a724730b73ad93ec246c9c3181"
+}

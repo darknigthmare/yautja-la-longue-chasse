@@ -1,0 +1,18 @@
+{
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/GameClient.tsx"
+  ],
+  "nodeOptions": "--max-old-space-size=2048",
+  "exitCode": -9,
+  "seconds": 3.142,
+  "before": {
+    "app/game/GameClient.tsx": "3def3ae8ec124d6e7c185059959c570db0c1a451073096cf470052eafcc9cfde"
+  },
+  "after": {
+    "app/game/GameClient.tsx": "3def3ae8ec124d6e7c185059959c570db0c1a451073096cf470052eafcc9cfde"
+  },
+  "sourcesUnchanged": true,
+  "log": "gameclient-eslint.log"
+}

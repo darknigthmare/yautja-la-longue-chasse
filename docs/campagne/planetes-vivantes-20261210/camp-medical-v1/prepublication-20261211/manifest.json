@@ -1,0 +1,71 @@
+{
+  "kind": "LOCAL_MEDICAL_EVIDENCE_BYTES_ONLY",
+  "sourceParent": "52666602d9a6139014d5520b20b65cabb2af5944",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2143,
+      "sha256": "20ffbae0446520377f0fc93a85a94016ea4710c85bf986767e580f87753250ec"
+    },
+    {
+      "path": "browser-declared-precondition.json.gz",
+      "bytes": 6257,
+      "sha256": "a333377bee35d6a73fc5132fa2347d014e30ff188293ef4b739a1ec04864f25f"
+    },
+    {
+      "path": "browser-launcher.log.gz",
+      "bytes": 78,
+      "sha256": "afa0e57e8b8a090fae971d17a7e7e99c895baafbfd8e0322cbd67dce4b0c6e34"
+    },
+    {
+      "path": "browser-local-attempt.json",
+      "bytes": 4734,
+      "sha256": "f4971f812101d233dbe4f0a0c3346750b5bacb0911cba595d8472d5f6f952470"
+    },
+    {
+      "path": "browser-local-profile.json",
+      "bytes": 151,
+      "sha256": "78c15fbbecbffef1d1f6da648e97c4c2844d35a7431a19a34953f6a73eb6f815"
+    },
+    {
+      "path": "browser-local.log.gz",
+      "bytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "path": "planetary-camp-medical-v1-domain-01.log.gz",
+      "bytes": 476,
+      "sha256": "89b9bf7cbb79dec0007a2a05ff44e62eebfadf0188e8a79f8c3a923ea369efbb"
+    },
+    {
+      "path": "planetary-camp-medical-v1-domain-02.log.gz",
+      "bytes": 1507,
+      "sha256": "ac627d8abbf1a9e63052c74935a2da8bf5e03e5abd0ab23f32d3f139b616113d"
+    },
+    {
+      "path": "planetary-camp-medical-v1-domain-03.log.gz",
+      "bytes": 800,
+      "sha256": "026ac8ba680c2ea95a76629f66225caee1a17af76a08ccca49c2d55b51b0667f"
+    },
+    {
+      "path": "planetary-camp-medical-v1-domain-04.log.gz",
+      "bytes": 858,
+      "sha256": "c614769acfe0d27f9dc0b80ff0d1b05b804cb4d85db54acea4de77addc64f442"
+    },
+    {
+      "path": "planetary-camp-medical-v1-regressions-01.log.gz",
+      "bytes": 1744,
+      "sha256": "8adcf3813b4e1ac10fbf3622212c6ea9dc65338f7b37eeace5c031bbd0289585"
+    },
+    {
+      "path": "planetary-camp-medical-v1-regressions-02.log.gz",
+      "bytes": 1743,
+      "sha256": "5356c150a31bc74d421472ebe32d0c485cddc34e2ebc8953603cf9fa27892582"
+    },
+    {
+      "path": "root-local-checks.json",
+      "bytes": 606,
+      "sha256": "f9b8aa2a1c715288cb9878464259214714f6d1da2f78ce88c4b5169397d85e02"
+    }
+  ]
+}

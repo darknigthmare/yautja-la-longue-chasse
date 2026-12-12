@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-10T13:39:19.603168+00:00",
+  "files": [
+    {
+      "path": "production/freeroam-continuation-v261/city-support/catalogue-tests.tap",
+      "change": "Only trailing horizontal whitespace and surplus empty EOF lines removed; diagnostic content and result preserved.",
+      "originalBytes": 5797,
+      "originalSha256": "a77f32475fb33186bb944778cdf29174921f217500df19d81ae83c3a6f4e7519",
+      "originalGzip": "production/freeroam-continuation-v261/verification/raw-log-originals/city-catalogue-tests.tap.gz",
+      "gzipSha256": "9d4dc55fc2ede684c62856a46081eb9deb57538c5e1de36d515414a5f4932e6c",
+      "normalizedBytes": 5785,
+      "normalizedSha256": "77d68edb802b0696dc95e43dd1d58b2978244d445dd588a60d71218e2fc25408"
+    },
+    {
+      "path": "production/freeroam-continuation-v261/utilities/tests.log",
+      "change": "Only trailing horizontal whitespace and surplus empty EOF lines removed; diagnostic content and result preserved.",
+      "originalBytes": 1152,
+      "originalSha256": "d21c9dcf0ca9e3801e986b7c5f324692b9977e21a8e70c9cbd4f1834d19de68a",
+      "originalGzip": "production/freeroam-continuation-v261/verification/raw-log-originals/utility-tests.log.gz",
+      "gzipSha256": "9c1501a3b6810e90664626980d7dd8451a598736d55afa74fa50dfcd99ad4bc3",
+      "normalizedBytes": 1151,
+      "normalizedSha256": "5431c99c948d0dc03631e6b5d1312125d7d27baacb18b1641800c9a8b64c8ac7"
+    }
+  ]
+}

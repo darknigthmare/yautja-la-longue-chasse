@@ -1,0 +1,57 @@
+{
+  "sourceCommit": "6e95ebd57848e9ef7b0bd94bd3286cd303783f29",
+  "runId": 48327189143,
+  "jobId": 148385418467,
+  "artifactId": 16296358201,
+  "nativeJourneyChecks": 12,
+  "historicalInteractionChecks": 19,
+  "transactionTests": 43,
+  "verifiedMedicalInputCount": 2548,
+  "verifiedMedicalInputBytes": 64504118,
+  "currentSourceCommit": "1c60a7b943be65499cb09dd8760c19ca86dc5269",
+  "allMedicalInputsIdenticalToCurrentSource": true,
+  "scope": "The execution remains bound to F. Exact Git identity carries its input equivalence to G; it is not labelled a new G execution. Final PR CI remains a separate gate.",
+  "fixtureBoundary": "Declared pre-impact severe-mode checkpoint; native contact, second wind, injury, abort, walk, care, reload and movement. No full birth-to-end campaign, artistic fidelity or Next hydration claim.",
+  "files": [
+    {
+      "path": "artifact-verified.json",
+      "bytes": 322,
+      "sha256": "1e044a732813080b6e3e673123487239563ebb35823ebfa3249eb43be42f7744"
+    },
+    {
+      "path": "ci-context.json",
+      "bytes": 1877,
+      "sha256": "b1513da691d2997d2aaae3f46c8db8f9edf0212175144c61563cc3070ee0fe40"
+    },
+    {
+      "path": "historical-interactions-report.json",
+      "bytes": 23201,
+      "sha256": "4072886b6610c8677e7e618664ac6acab9f88a66996b25a28e1e278ddebb3eee"
+    },
+    {
+      "path": "input-identity-F-to-G.json",
+      "bytes": 1116,
+      "sha256": "05e5c55fbe595b1d363237b6901fed9139ab9285909c18a5e249cf060a8547cd"
+    },
+    {
+      "path": "medical-6e95ebd5.zip",
+      "bytes": 2519996,
+      "sha256": "6225c601be3edc35abc79555b645d1923de58b7dbdc2b25ce3ec3c39f267a819"
+    },
+    {
+      "path": "native-journey-report.json",
+      "bytes": 98077,
+      "sha256": "9b9cb86c0e09f25ac353b5faf9c91862035ba159d95d508ec40d3327c700d666"
+    },
+    {
+      "path": "source-verified.json",
+      "bytes": 444167,
+      "sha256": "1dd173fff2c9d5fac92aac70679568bf789275779de8434473580c66eea8a303"
+    },
+    {
+      "path": "transaction-tests.log",
+      "bytes": 4496,
+      "sha256": "8782dd6d84b113207a0f8a03292b4b80b1df29c9f33197a4275446be62910293"
+    }
+  ]
+}

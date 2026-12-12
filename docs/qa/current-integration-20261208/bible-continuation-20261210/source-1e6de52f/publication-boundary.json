@@ -1,0 +1,27 @@
+{
+  "sourceCommit": "1e6de52f55bd09998e2cdf5aeca743918fe9a369",
+  "sourceTree": "f2c5e0c4a0f4c5e4627411e5f10a44374e8569c1",
+  "allowedPrefixes": [
+    "docs/qa/current-integration-20261208/",
+    "docs/qa/three-workstreams-20261211/"
+  ],
+  "modifiedRuntimePaths": [],
+  "modifiedCurrentSources": [],
+  "priorAliases": {
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-be3427a7/README.md": "59fd27ec8ad0e3a4f7925aebadb6270136e50e3b",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-be3427a7/runtime-inputs.json": "e0e8bed51bb95df7bd6d5aaad97d5e169e8bc1bc",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-be3427a7/root-review.json": "52be44580f4ca202798cc91a3f173d00c83e3193",
+    "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-be3427a7/admission.json": "c09e892fd7e60b57c9d9bd4ef0070a8b4841ca6f"
+  },
+  "declared": {
+    "count": 5128,
+    "gitBlob": "222a2a8704e6aece7e089423e8209c99aa5b9b27",
+    "sha256": "d7f33494ccb263bb2e259ba0ad6f8b55325bc5b5cfe3e35d60814bf1c7d4614b"
+  },
+  "workbook": {
+    "gitBlob": "5fd66ec16acb69faa4664ea5e383856941c8379a",
+    "bytes": 231922,
+    "sha256": "25e58b98f16e356bf4a60f5390e8ca1db7c070bedee28ee307ae4c3e32578832"
+  },
+  "note": "QA documentation only. The publication needs its own PR checks."
+}

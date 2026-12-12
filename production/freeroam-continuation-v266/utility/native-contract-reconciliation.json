@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "baseCommit": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+  "scope": "Exact function source comparison for native prices, ledger validation, chassis enumeration, acknowledgements and paid presentation clock.",
+  "checks": [
+    {
+      "path": "app/game/systems/mobility/ledger.ts",
+      "name": "mobilityServiceQuote",
+      "byteIdentical": true,
+      "beforeSha256": "88c5bf1555cfd22323ee2bd5d390a39f0198043232e82bff3051932445e53969",
+      "afterSha256": "88c5bf1555cfd22323ee2bd5d390a39f0198043232e82bff3051932445e53969"
+    },
+    {
+      "path": "app/game/systems/mobility/ledger.ts",
+      "name": "inspectMobilityLedger",
+      "byteIdentical": true,
+      "beforeSha256": "e2a3a6c986c8b8e93ae6885804fe9f6db28c3aa47f86de18c517db51dd3a907a",
+      "afterSha256": "e2a3a6c986c8b8e93ae6885804fe9f6db28c3aa47f86de18c517db51dd3a907a"
+    },
+    {
+      "path": "app/game/systems/homeworldUtilityWorkV263.ts",
+      "name": "utilityOwnedMachinesV263",
+      "byteIdentical": true,
+      "beforeSha256": "7699b7701261f53af5d3f77f589b9ccd43488a153603bc9be96460f3cdaad13b",
+      "afterSha256": "7699b7701261f53af5d3f77f589b9ccd43488a153603bc9be96460f3cdaad13b"
+    },
+    {
+      "path": "app/game/systems/homeworldUtilityWorkV263.ts",
+      "name": "utilityWorkReceiptAcknowledgedV263",
+      "byteIdentical": true,
+      "beforeSha256": "a118935bc6b2c250471d840e169ceb88d4d8c27944670f84fed8df0c0f22c324",
+      "afterSha256": "a118935bc6b2c250471d840e169ceb88d4d8c27944670f84fed8df0c0f22c324"
+    },
+    {
+      "path": "app/game/systems/homeworldUtilityWorkV263.ts",
+      "name": "stepUtilityWorkV263",
+      "byteIdentical": true,
+      "beforeSha256": "f7f5ce4304a09ef3b81e486daee6bba3df641f390cb807f1a5e0a477c2eb6e23",
+      "afterSha256": "f7f5ce4304a09ef3b81e486daee6bba3df641f390cb807f1a5e0a477c2eb6e23"
+    },
+    {
+      "path": "app/game/systems/homeworldUtilityWorkV263.ts",
+      "name": "beginUtilityPaidWorkV263",
+      "byteIdentical": true,
+      "beforeSha256": "f75753bc123f6065bc7ae0ef4da71ae64f45c7cb80e95a81f443c96690bb0a74",
+      "afterSha256": "f75753bc123f6065bc7ae0ef4da71ae64f45c7cb80e95a81f443c96690bb0a74"
+    }
+  ]
+}

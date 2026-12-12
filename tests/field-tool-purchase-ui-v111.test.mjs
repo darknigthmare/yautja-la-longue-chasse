@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
@@ -11,6 +12,8 @@ import {retainUnchangedSaveReferencesV276} from "../app/game/systems/mimicrySave
 const source = await readFile(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 function callback(name, bindings) {
+  attachGameClientPlanetaryWriteV1(bindings);
+
   const found=[];
   function visit(node) {
     if ((ts.isVariableDeclaration(node) || ts.isFunctionDeclaration(node)) &&

@@ -1,0 +1,438 @@
+TAP version 13
+# {"meshStates":194,"triangles":2716,"maximumRadialError":3.410605131648481e-13,"maximumStep":13.488673901487514}
+# Subtest: one unchanged original master supplies the continuous wings and only exact decoded dimensions activate it
+ok 1 - one unchanged original master supplies the continuous wings and only exact decoded dimensions activate it
+  ---
+  duration_ms: 14.480967
+  type: 'test'
+  ...
+# Subtest: both wing meshes remain finite, oriented and radially continuous throughout deployment without a second contour
+ok 2 - both wing meshes remain finite, oriented and radially continuous throughout deployment without a second contour
+  ---
+  duration_ms: 11.613143
+  type: 'test'
+  ...
+# Subtest: composition reuses one surface per owner, shares source masks and invalidates when the decoded image changes
+ok 3 - composition reuses one surface per owner, shares source masks and invalidates when the decoded image changes
+  ---
+  duration_ms: 2.192744
+  type: 'test'
+  ...
+# Subtest: real world owner deploys, holds open at zero speed, folds while parked and reverses continuously on remount
+ok 4 - real world owner deploys, holds open at zero speed, folds while parked and reverses continuously on remount
+  ---
+  duration_ms: 3.094469
+  type: 'test'
+  ...
+# Subtest: world owner freezes at the paused simulation tick and snaps correctly for reduced motion and rewind
+ok 5 - world owner freezes at the paused simulation tick and snaps correctly for reduced motion and rewind
+  ---
+  duration_ms: 1.281626
+  type: 'test'
+  ...
+# Subtest: two actual world canvases retain independent owner states and model switches clear the prior cache
+ok 6 - two actual world canvases retain independent owner states and model switches clear the prior cache
+  ---
+  duration_ms: 0.419239
+  type: 'test'
+  ...
+# {"configurations":1818,"appearances":101,"worstFootError":4.0194366942304644e-14,"worstHandError":5.6871505617685205,"worstHandCase":{"modelId":"escape_orb","appearanceId":"series03-narin-twin-cannon","heading":0,"speed":200,"distance":137,"errors":{"saddle":2.842170943040401e-14,"handFront":0.13754349269691793,"handBack":5.6871505617685205,"footFront":1.4210854715202004e-14,"footBack":0}}}
+# Subtest: three observed seats retain exact source images, source roles and four unresolved driver stations
+ok 7 - three observed seats retain exact source images, source roles and four unresolved driver stations
+  ---
+  duration_ms: 555.653034
+  type: 'test'
+  ...
+# Subtest: three new seats keep contacts and limb lengths for 67 appearances, two directions and three speeds
+ok 8 - three new seats keep contacts and limb lengths for 67 appearances, two directions and three speeds
+  ---
+  duration_ms: 4330.472681
+  type: 'test'
+  ...
+# Subtest: actual renderer clips all occupant passes, restores state and puts glass patches after hands
+ok 9 - actual renderer clips all occupant passes, restores state and puts glass patches after hands
+  ---
+  duration_ms: 2.835733
+  type: 'test'
+  ...
+# Subtest: previous stations preserve their pass order and closed cabins still have no exterior rider
+ok 10 - previous stations preserve their pass order and closed cabins still have no exterior rider
+  ---
+  duration_ms: 0.627083
+  type: 'test'
+  ...
+# {"configurations":1926,"appearances":107,"worstContactError":0.000009662939684484987,"worstFootAndSeatError":5.818755025955795e-14,"worstSupportDisplacementAtZoom1":17.557753149705867}
+# Subtest: Deployment Skiff uses the observed passenger seat with unchanged source and ownership
+ok 11 - Deployment Skiff uses the observed passenger seat with unchanged source and ownership
+  ---
+  duration_ms: 70.004237
+  type: 'test'
+  ...
+# Subtest: adjustable rests retain source distances, all anatomy and the seat across every body, build, heading and zoom
+ok 12 - adjustable rests retain source distances, all anatomy and the seat across every body, build, heading and zoom
+  ---
+  duration_ms: 8807.699138
+  type: 'test'
+  ...
+# Subtest: the short-leg failure is detected without the declared rest adaptation, while prior stations opt out
+ok 13 - the short-leg failure is detected without the declared rest adaptation, while prior stations opt out
+  ---
+  duration_ms: 73.393996
+  type: 'test'
+  ...
+# Subtest: real renderer draws the passenger before restraints and links each adjusted foot to its unchanged source socket
+ok 14 - real renderer draws the passenger before restraints and links each adjusted foot to its unchanged source socket
+  ---
+  duration_ms: 1.272972
+  type: 'test'
+  ...
+# Subtest: missing stations do not paint a fictitious driver in the cargo cage or workshop
+ok 15 - missing stations do not paint a fictitious driver in the cargo cage or workshop
+  ---
+  duration_ms: 0.414373
+  type: 'test'
+  ...
+# {"configurations":5778,"appearances":107,"worstContactError":0.000009591299992494103,"maximumGripAdjustmentAtZoom1":2.643164846320977,"maximumFootAdjustmentAtZoom1":15.108729588751201}
+# Subtest: utility stations keep generated PNG identity, transparent space and measured visible contacts separate from legacy art
+ok 16 - utility stations keep generated PNG identity, transparent space and measured visible contacts separate from legacy art
+  ---
+  duration_ms: 214.539196
+  type: 'test'
+  ...
+# Subtest: new contacts activate only for a complete image with its exact decoded dimensions
+ok 17 - new contacts activate only for a complete image with its exact decoded dimensions
+  ---
+  duration_ms: 0.470165
+  type: 'test'
+  ...
+# Subtest: every bare body retains its bones and seat while the illustrated adjustable supports fit its own reach
+ok 18 - every bare body retains its bones and seat while the illustrated adjustable supports fit its own reach
+  ---
+  duration_ms: 131566.389897
+  type: 'test'
+  ...
+# Subtest: real renderer switches source, occupant occlusion and owner diagnostics together, with an intact old-art fallback
+ok 19 - real renderer switches source, occupant occlusion and owner diagnostics together, with an intact old-art fallback
+  ---
+  duration_ms: 10.830378
+  type: 'test'
+  ...
+# Subtest: City's new catalogue row resolves its existing cannon, never Jungle or the separate blast accessory
+ok 20 - City's new catalogue row resolves its existing cannon, never Jungle or the separate blast accessory
+  ---
+  duration_ms: 3.110655
+  type: 'test'
+  ...
+# Subtest: the preserved City master and two fixed pieces retain their source identities and have no claimed City mount
+ok 21 - the preserved City master and two fixed pieces retain their source identities and have no claimed City mount
+  ---
+  duration_ms: 117.964635
+  type: 'test'
+  ...
+# Subtest: the actual catalogue action survives save normalization without changing body, inventory or loadout
+ok 22 - the actual catalogue action survives save normalization without changing body, inventory or loadout
+  ---
+  duration_ms: 14.355
+  type: 'test'
+  ...
+# Subtest: a source-only choice does not equip City, invalid alternatives are rejected and campaign acquisition still gates equip
+ok 23 - a source-only choice does not equip City, invalid alternatives are rejected and campaign acquisition still gates equip
+  ---
+  duration_ms: 0.752489
+  type: 'test'
+  ...
+# Subtest: the separate City short-mount study resolves only its exact source and does not replace HCG
+ok 24 - the separate City short-mount study resolves only its exact source and does not replace HCG
+  ---
+  duration_ms: 1.664396
+  type: 'test'
+  ...
+# Subtest: the three native crops reconstruct every RGBA pixel of the accepted generated master
+ok 25 - the three native crops reconstruct every RGBA pixel of the accepted generated master
+  ---
+  duration_ms: 87.650072
+  type: 'test'
+  ...
+# Subtest: selecting and restoring the study keeps body, acquisition, loadout and family mechanics intact
+ok 26 - selecting and restoring the study keeps body, acquisition, loadout and family mechanics intact
+  ---
+  duration_ms: 11.783389
+  type: 'test'
+  ...
+# Subtest: the visible mounting shoe remains on its anatomical shoulder at either facing and aimed pose
+ok 27 - the visible mounting shoe remains on its anatomical shoulder at either facing and aimed pose
+  ---
+  duration_ms: 2.07367
+  type: 'test'
+  ...
+# 30 shoulder contact, uniform scale and visible-aperture checks
+# Subtest: nine historical source records expose eight exact existing models without replacing their provenance
+ok 28 - nine historical source records expose eight exact existing models without replacing their provenance
+  ---
+  duration_ms: 1.6475
+  type: 'test'
+  ...
+# Subtest: the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes
+ok 29 - the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes
+  ---
+  duration_ms: 22.24011
+  type: 'test'
+  ...
+# Subtest: reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition
+ok 30 - reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition
+  ---
+  duration_ms: 0.72032
+  type: 'test'
+  ...
+# Subtest: duplicate or stale source registrations fail closed without borrowing a similarly named model
+ok 31 - duplicate or stale source registrations fail closed without borrowing a similarly named model
+  ---
+  duration_ms: 0.393961
+  type: 'test'
+  ...
+# Subtest: the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha
+ok 32 - the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha
+  ---
+  duration_ms: 1871.299605
+  type: 'test'
+  ...
+# Subtest: current coverage retains the nine V260 links and separate V261 study without completing absent views
+ok 33 - current coverage retains the nine V260 links and separate V261 study without completing absent views
+  ---
+  duration_ms: 5.316092
+  type: 'test'
+  ...
+# Subtest: 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+ok 34 - 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+  ---
+  duration_ms: 1019.259032
+  type: 'test'
+  ...
+# Subtest: every linked model survives save normalization with the existing body, inventory and loadout intact
+ok 35 - every linked model survives save normalization with the existing body, inventory and loadout intact
+  ---
+  duration_ms: 62.488352
+  type: 'test'
+  ...
+# Subtest: Warrior's axe and flail remain explicit alternatives and can restore a changed model
+ok 36 - Warrior's axe and flail remain explicit alternatives and can restore a changed model
+  ---
+  duration_ms: 0.436935
+  type: 'test'
+  ...
+# Subtest: a source-only action and invalid cross-source models never choose a first matching weapon
+ok 37 - a source-only action and invalid cross-source models never choose a first matching weapon
+  ---
+  duration_ms: 0.324587
+  type: 'test'
+  ...
+# Subtest: an unregistered sheath is not promoted by its role alone
+ok 38 - an unregistered sheath is not promoted by its role alone
+  ---
+  duration_ms: 0.282914
+  type: 'test'
+  ...
+# Subtest: the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+ok 39 - the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+  ---
+  duration_ms: 1.137556
+  type: 'test'
+  ...
+# Subtest: the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+ok 40 - the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+  ---
+  duration_ms: 40.126209
+  type: 'test'
+  ...
+# Subtest: folded and deployed references share one model without forcing its pose or adding duplicate inventory
+ok 41 - folded and deployed references share one model without forcing its pose or adding duplicate inventory
+  ---
+  duration_ms: 0.644056
+  type: 'test'
+  ...
+# Subtest: selecting a locked family's art does not bypass the existing campaign equip gate
+ok 42 - selecting a locked family's art does not bypass the existing campaign equip gate
+  ---
+  duration_ms: 0.255593
+  type: 'test'
+  ...
+# Subtest: coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+ok 43 - coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+  ---
+  duration_ms: 4.602192
+  type: 'test'
+  ...
+# Subtest: native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+ok 44 - native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+  ---
+  duration_ms: 3.67102
+  type: 'test'
+  ...
+# Subtest: the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+ok 45 - the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+  ---
+  duration_ms: 469.16202
+  type: 'test'
+  ...
+# 23 installed native models, including every historical firearm and grapple
+# Subtest: each produced rifle fires from its visible native launch point across aim, facing and body scale
+ok 46 - each produced rifle fires from its visible native launch point across aim, facing and body scale
+  ---
+  duration_ms: 39.712693
+  type: 'test'
+  ...
+# 18 installed firearms tested across aim, facing and body scale
+# Subtest: City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces
+ok 47 - City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces
+  ---
+  duration_ms: 496.48922
+  type: 'test'
+  ...
+# 108 actual DOM/Canvas poses across three morphologies, both facings, three aims and two scales
+# Subtest: City V261's short mounting shoe and visible aperture agree in actual DOM, Canvas and targeting
+ok 48 - City V261's short mounting shoe and visible aperture agree in actual DOM, Canvas and targeting
+  ---
+  duration_ms: 654.076901
+  type: 'test'
+  ...
+# 108 actual City V261 DOM/Canvas poses with one complete short mount and no generic duplicate
+# Subtest: each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+ok 49 - each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+  ---
+  duration_ms: 31.689961
+  type: 'test'
+  ...
+# 42 native shoulder cannons with authored muzzles
+# Subtest: complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+ok 50 - complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+  ---
+  duration_ms: 8162.520877
+  type: 'test'
+  ...
+# 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+# Subtest: the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+ok 51 - the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+  ---
+  duration_ms: 228.89577
+  type: 'test'
+  ...
+# 32 complete cannon painter cases, including 2 equipment collections and 26 collection equipment layers; all native body segments retained
+# Subtest: only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+ok 52 - only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+  ---
+  duration_ms: 471.44641
+  type: 'test'
+  ...
+# Subtest: Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+ok 53 - Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+  ---
+  duration_ms: 126.474454
+  type: 'test'
+  ...
+# Subtest: native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+ok 54 - native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+  ---
+  duration_ms: 86.017466
+  type: 'test'
+  ...
+# Subtest: compact modular cannon aiming and real climb shots use the moving barrel
+ok 55 - compact modular cannon aiming and real climb shots use the moving barrel
+  ---
+  duration_ms: 35.953546
+  type: 'test'
+  ...
+# 64 compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction
+# Subtest: a worn custom biomask acquires the real caster lock even if the historical mask was absent
+ok 56 - a worn custom biomask acquires the real caster lock even if the historical mask was absent
+  ---
+  duration_ms: 1.235372
+  type: 'test'
+  ...
+# Subtest: the grappling hook still launches from the rendered hand
+ok 57 - the grappling hook still launches from the rendered hand
+  ---
+  duration_ms: 0.655532
+  type: 'test'
+  ...
+# Subtest: rifle targeting agrees with the native muzzle rendered after the aim update
+ok 58 - rifle targeting agrees with the native muzzle rendered after the aim update
+  ---
+  duration_ms: 8.617638
+  type: 'test'
+  ...
+# Subtest: a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change
+ok 59 - a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change
+  ---
+  duration_ms: 77.406949
+  type: 'test'
+  ...
+# 320 final trajectories; maximum pointer-ray error 0.00022784913893729582 px (scout-long-range-blaster-neca:from1:to-1:range90:y30)
+# Subtest: the authored legacy bow aim convention remains unchanged in both renderers
+ok 60 - the authored legacy bow aim convention remains unchanged in both renderers
+  ---
+  duration_ms: 18.812531
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+ok 61 - the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+  ---
+  duration_ms: 51.236797
+  type: 'test'
+  ...
+# Subtest: wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+ok 62 - wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+  ---
+  duration_ms: 0.629363
+  type: 'test'
+  ...
+# Subtest: the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+ok 63 - the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+  ---
+  duration_ms: 16.607606
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly
+ok 64 - the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly
+  ---
+  duration_ms: 49.941024
+  type: 'test'
+  ...
+# Subtest: the installed recon drone assembly preserves every native part and its whole-master fallback
+ok 65 - the installed recon drone assembly preserves every native part and its whole-master fallback
+  ---
+  duration_ms: 0.930615
+  type: 'test'
+  ...
+# Subtest: the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown
+ok 66 - the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown
+  ---
+  duration_ms: 3.997442
+  type: 'test'
+  ...
+# Subtest: the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting
+ok 67 - the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting
+  ---
+  duration_ms: 20.487963
+  type: 'test'
+  ...
+# Subtest: a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact
+ok 68 - a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact
+  ---
+  duration_ms: 0.975542
+  type: 'test'
+  ...
+# Subtest: Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle
+ok 69 - Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle
+  ---
+  duration_ms: 1.119158
+  type: 'test'
+  ...
+1..69
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 177294.067535

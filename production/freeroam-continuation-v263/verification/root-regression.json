@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "pass": 61,
+  "fail": 0,
+  "skipped": 0,
+  "files": [
+    {
+      "path": "tests/canopy-ground-navigation-v263.test.mjs",
+      "sha256": "f31fcd59d92efe28938fb165f6ab43004c89b64548c567c57fb7676ec3f37039"
+    },
+    {
+      "path": "tests/canopy-flight-world-v262.test.mjs",
+      "sha256": "3ace925d970bc7a2f12007ccd1fe637fd9234b3b3af787eaf50ab8899c3ac18b"
+    },
+    {
+      "path": "tests/homeworld-canopy-carry-v262.test.mjs",
+      "sha256": "2af318750ba538633fbce88f7fce8bf0d44c6fa40d9f3653f703a609d66a4680"
+    },
+    {
+      "path": "tests/mobility-canopy-training-v262.test.mjs",
+      "sha256": "c5f06d2f7f454354d230e38d47d6ca11600cc76dfc2410dbcbfebd22d66bd668"
+    },
+    {
+      "path": "tests/homeworld-checkpoint-v236.test.mjs",
+      "sha256": "bbc3ab5a1ed31146f31ffe75f3aef7895f3da0a73888ed0cd68a40da668afa66"
+    },
+    {
+      "path": "tests/hunter-official-arsenal-v251.test.mjs",
+      "sha256": "5872714b6af907122994bb7e0ab893ce6bb6fd4fa94991b3098d4ed3633647ff"
+    },
+    {
+      "path": "tests/hunter-official-arsenal-references-v260.test.mjs",
+      "sha256": "f4f63e2aab17d848b9b71a0db0a019d6f833ce2f0c763d0c7cf492f3a7c34108"
+    },
+    {
+      "path": "tests/hunter-city-reference-v262.test.mjs",
+      "sha256": "8bfd737bbdf3c509bc0079138acbf1298a6dc6125f126b26f410630b9562b1b8"
+    }
+  ],
+  "receipt": {
+    "path": "production/freeroam-continuation-v263/verification/root-regression-final.tap",
+    "sha256": "3bea92ff43a7b4ff0b3d071b259ee71a3114d970082909cd19d1eefd0ff91db8"
+  },
+  "scope": "9 V263 ground/navigation tests, including 4 pre-edit whole-state fixtures; 52 existing targeted tests of flight, carry, training, checkpoint and catalogue compatibility. No claim of a full project suite."
+}

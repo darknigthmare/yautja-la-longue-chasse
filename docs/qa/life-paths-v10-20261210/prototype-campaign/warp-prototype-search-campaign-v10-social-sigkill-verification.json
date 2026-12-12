@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-10",
+  "baselineCommit": "768d181085e2994785bda3c1940d8f994da8e996",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "tests/warp-prototype-search-campaign-v10.test.mjs"
+  ],
+  "nodeOptions": "--max-old-space-size=640",
+  "exitCode": 1,
+  "wallSeconds": 11.86,
+  "log": "warp-prototype-search-campaign-v10-social-sigkill.log",
+  "logSha256": "20806b83da35a1aa79de5f99687adf66977fc97eafdd8b25c5e15ae745a61461",
+  "eslint": {
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "--max-warnings=0",
+      "tests/warp-prototype-search-campaign-v10.test.mjs",
+      "tests/helpers/warp-prototype-search-campaign-v10.mjs"
+    ],
+    "exitCode": 0,
+    "log": "warp-prototype-search-campaign-v10-eslint.log",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "directInputFingerprintsBefore": {
+    "app/game/save.ts": "0e765058cff453b3405e9693b643d83dc31ed84ae2e414cfafab40d12daba775",
+    "app/game/types.ts": "88ff413d88e6f4f3aa3114d114d4dbc2c6cd6bc494d5ccfac1e4a99696563f78",
+    "app/game/systems/warpPrototypeSearchV10.ts": "bf670b15b24fdc96eb9891705b2f47b2c16c4ab445b80b5640b52da7079af9e3",
+    "app/game/systems/warpPrototypeSearchCampaignV10.ts": "38d73a194ad28c6b8cf94a23c5d4e675a118cccf33ffa1f02e3e1b58148342cb",
+    "app/game/systems/warpPrototypeLeadV9.ts": "b8a34edcc94cd019ecca21d40fbe4a24babf9dbcdf3fccb7c3e7602835b3f0be",
+    "app/game/systems/warpPrototypeLeadCampaignV9.ts": "d85e9609de8b46f6ba1861e25f13231b0db89b9646e6fafa3ed12e0d19ff5499",
+    "app/game/systems/warpEpochsV165.ts": "0c647d5427667cb4ef02e8bed42a96c476f456903518eb77ff818f49c31b3069",
+    "app/game/systems/firstInterstellarV173.ts": "741f3d2d3b8353c647c1bc88bd0018d8e4181947fa3eb0b6940e635786bd0775",
+    "app/game/systems/lifeActivitiesV2.ts": "41b584ba81a82c97fd1b6ebfe305db6714236ab890c8133c94babaa986010966",
+    "app/game/systems/lifePathsV1.ts": "34301c0462a93e25911b508b9910684b6897d6843384d99435c39b73437b8f5b",
+    "app/game/systems/spaceRoutesV159.ts": "e6783b486a5ab0449920b1411b82e06cce65518d404bdd0ec245b21b0bce283c",
+    "app/game/galaxyFlight.ts": "730979e6d7bdcfde32734a9e8660a0490c156c12aad350e0a4b464e5d57b2bec",
+    "app/game/systems/mainMenuModesV81.ts": "cbcf5160f205d4e66cd2445d5f2b393b0b8d280f89167b301ed7549b7735ec63",
+    "app/game/systems/shipReceiptV161.ts": "682aad133a60d4b73b5dfeaf7e3f3e7d7f9f568f55215fbbdf71635db8494115",
+    "app/game/systems/tantalusV164.ts": "2ba19a07aa8f7ad94ae2b19ceeff601b57fbc398bf7834e116fef5cffb15503a",
+    "app/game/systems/chronologyArrivalClockV8.ts": "0c9d5aaf697b3bf78ebe2695d2425f2f3517822f640ad8e6c26befac5f810fe5",
+    "tests/warp-prototype-search-campaign-v10.test.mjs": "756b60e968dabb2565ea1b945ebb59dc44340b0352c6bfc9e77d89ecf7b82275",
+    "tests/helpers/warp-prototype-search-campaign-v10.mjs": "31b7ebcd9dae3dcfa890065654cf99f5e61c4f114a7ac631c7f4fbc0443d19e7",
+    "tests/helpers/warp-prototype-campaign-v9.mjs": "6491dbad62ea99df466eff0bc6f365adbe708612fe23210b89e86ab5fb021203",
+    "tests/helpers/warp-contract-admission-20261203.mjs": "d4f66401cd1494edf2eefb3780d2c1093aaa2493350fd5daeff21ee9ad8391ca",
+    "app/game/systems/justice.ts": "512321eb9bbd2d349ad3bf0daced0adbe27c801e4254011b1907eadcbe549dda",
+    "app/game/systems/hunterSocialStandingV1.ts": "a15ed6ca899fb72c65537ecf317ea50698b75bb8290edbeb7ae259742fb87655"
+  },
+  "directInputFingerprintsAfter": {
+    "app/game/save.ts": "0e765058cff453b3405e9693b643d83dc31ed84ae2e414cfafab40d12daba775",
+    "app/game/types.ts": "88ff413d88e6f4f3aa3114d114d4dbc2c6cd6bc494d5ccfac1e4a99696563f78",
+    "app/game/systems/warpPrototypeSearchV10.ts": "bf670b15b24fdc96eb9891705b2f47b2c16c4ab445b80b5640b52da7079af9e3",
+    "app/game/systems/warpPrototypeSearchCampaignV10.ts": "38d73a194ad28c6b8cf94a23c5d4e675a118cccf33ffa1f02e3e1b58148342cb",
+    "app/game/systems/warpPrototypeLeadV9.ts": "b8a34edcc94cd019ecca21d40fbe4a24babf9dbcdf3fccb7c3e7602835b3f0be",
+    "app/game/systems/warpPrototypeLeadCampaignV9.ts": "d85e9609de8b46f6ba1861e25f13231b0db89b9646e6fafa3ed12e0d19ff5499",
+    "app/game/systems/warpEpochsV165.ts": "0c647d5427667cb4ef02e8bed42a96c476f456903518eb77ff818f49c31b3069",
+    "app/game/systems/firstInterstellarV173.ts": "741f3d2d3b8353c647c1bc88bd0018d8e4181947fa3eb0b6940e635786bd0775",
+    "app/game/systems/lifeActivitiesV2.ts": "41b584ba81a82c97fd1b6ebfe305db6714236ab890c8133c94babaa986010966",
+    "app/game/systems/lifePathsV1.ts": "34301c0462a93e25911b508b9910684b6897d6843384d99435c39b73437b8f5b",
+    "app/game/systems/spaceRoutesV159.ts": "e6783b486a5ab0449920b1411b82e06cce65518d404bdd0ec245b21b0bce283c",
+    "app/game/galaxyFlight.ts": "730979e6d7bdcfde32734a9e8660a0490c156c12aad350e0a4b464e5d57b2bec",
+    "app/game/systems/mainMenuModesV81.ts": "cbcf5160f205d4e66cd2445d5f2b393b0b8d280f89167b301ed7549b7735ec63",
+    "app/game/systems/shipReceiptV161.ts": "682aad133a60d4b73b5dfeaf7e3f3e7d7f9f568f55215fbbdf71635db8494115",
+    "app/game/systems/tantalusV164.ts": "2ba19a07aa8f7ad94ae2b19ceeff601b57fbc398bf7834e116fef5cffb15503a",
+    "app/game/systems/chronologyArrivalClockV8.ts": "0c9d5aaf697b3bf78ebe2695d2425f2f3517822f640ad8e6c26befac5f810fe5",
+    "tests/warp-prototype-search-campaign-v10.test.mjs": "756b60e968dabb2565ea1b945ebb59dc44340b0352c6bfc9e77d89ecf7b82275",
+    "tests/helpers/warp-prototype-search-campaign-v10.mjs": "31b7ebcd9dae3dcfa890065654cf99f5e61c4f114a7ac631c7f4fbc0443d19e7",
+    "tests/helpers/warp-prototype-campaign-v9.mjs": "6491dbad62ea99df466eff0bc6f365adbe708612fe23210b89e86ab5fb021203",
+    "tests/helpers/warp-contract-admission-20261203.mjs": "d4f66401cd1494edf2eefb3780d2c1093aaa2493350fd5daeff21ee9ad8391ca",
+    "app/game/systems/justice.ts": "512321eb9bbd2d349ad3bf0daced0adbe27c801e4254011b1907eadcbe549dda",
+    "app/game/systems/hunterSocialStandingV1.ts": "a15ed6ca899fb72c65537ecf317ea50698b75bb8290edbeb7ae259742fb87655"
+  },
+  "changedDirectInputs": [],
+  "fingerprintScope": "22 explicitly listed direct production/test inputs; not a full transitive dependency graph",
+  "scope": "Native reducers and real campaign save/export/import/reconciliation with memory storage; no GameClient browser or artwork claim",
+  "fixtureAdmissions": [
+    "career honor threshold and historical main-mission prerequisites inherited from warp-contract-admission-20261203",
+    "native initial V159 location register is initialized without inventing an arrival or calendar advance",
+    "empty supported V164 ledger exercises zero-trip migration; the completed Tantalus trip and Echo-8 are replayed through V167"
+  ],
+  "limitations": [
+    "Complete native campaign and Queen victory are not qualified by these prerequisite fixtures.",
+    "An activeHunt sidecar is outside these campaign-only service tests; GameClient owns its runtime suspension guard.",
+    "This is a local V10 result, separate from the successful CI V9 receipt."
+  ],
+  "counts": {
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "status": "interrupted-without-behavioral-results",
+  "plannedBehavioralCases": 24,
+  "countsScope": "Node test runner reports one killed file process; no individual result from the 24 behavioral cases is available",
+  "processInterruption": {
+    "signal": "SIGKILL",
+    "fileProcessDurationMs": 11753.195244,
+    "noIndividualBehavioralResult": true,
+    "cause": "not established"
+  },
+  "nextVerification": "CI V10: execute all 24 campaign cases and the complete TypeScript check; no further heavy local run is planned",
+  "plannedNativeInputs": [
+    "OR-7 observations and report",
+    "Saal council flight with 106 campaign commands",
+    "Saal independent flight with 124 campaign commands",
+    "physical withdrawal and report",
+    "Adjutant operation AD-01 start",
+    "V159 departure and arrival outside Oseris",
+    "V173 eight-station preflight and six departure commands",
+    "installed common Warp route, native V167 Tantalus departure, Echo-8 choice and return before the Saal sortie",
+    "native voluntary exile through choose-origin rupture",
+    "native detention through investigator, forged-signature evidence, transponder identification, control and surrender",
+    "completed council report preserved after subsequent native exile or detention"
+  ],
+  "preSocialVerifiedNativeInputs": [
+    "OR-7 observations and report",
+    "Saal council flight with 106 campaign commands",
+    "Saal independent flight with 124 campaign commands",
+    "physical withdrawal and report",
+    "Adjutant operation AD-01 start",
+    "V159 departure and arrival outside Oseris",
+    "V173 eight-station preflight and six departure commands",
+    "installed common Warp route, native V167 Tantalus departure, Echo-8 choice and return before the Saal sortie"
+  ]
+}

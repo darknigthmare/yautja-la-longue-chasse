@@ -1,0 +1,449 @@
+{
+  "status": "passed",
+  "startedAt": "2026-12-10T21:29:08.354Z",
+  "scope": "Production WarpPrototypeSearchSceneV10 played with native keyboard and touch controls, real galaxyFlight steps, OR-7 and V10 reducers. The fixture admits the rank/hull/location context and writes its own isolated localStorage. Campaign transactions, route travel into Oseris, GameClient navigation, boarding, duel and terminal BB-E2 inheritance are outside this browser recipe.",
+  "sourceHashes": {
+    "app/game/galaxyFlight.ts": "730979e6d7bdcfde32734a9e8660a0490c156c12aad350e0a4b464e5d57b2bec",
+    "app/game/galaxyRegistry.ts": "21db0d9a687214aeabfe8640442e4633a261fbbb9d3595f0ad3e04f3479abec7",
+    "app/game/galaxyVisuals.ts": "ce5d74e47eb0f0a196ca1ac7e7ff9a4e60073b7bdb85e9b77803f93d34d6f018",
+    "app/game/shipCatalogue.ts": "be2238f785d100b4f10b6cf450f943553ed7468d684361c5713e7d6e0d8cf8a5",
+    "app/game/systems/shipAppearance.ts": "9a68b707eeecb7c0277807ef51f54488993f655b785214b16d33733e1c12d446",
+    "app/game/ShipHullImage.tsx": "fce3ce40c2ff394d5c34d52e78938b2be18e6e73db7bc98742d722867c0fc17c",
+    "app/game/systems/warpPrototypeLeadV9.ts": "b8a34edcc94cd019ecca21d40fbe4a24babf9dbcdf3fccb7c3e7602835b3f0be",
+    "app/game/systems/warpPrototypeSearchV10.ts": "0ab9a86cc8fcdde4914a51ab60d6cc858318fbb27f3cce486238a0059fb3277c",
+    "app/game/WarpPrototypeSearchSceneV10.module.css": "d2ad85bb09b095e7374c84b77918f4a2b102534d2bf2c0614c72bfe36463d1a7",
+    "app/game/WarpPrototypeSearchSceneV10.tsx": "dff42348d1882caf0d0a21556db7e831142be29f701fd6ea543a0ff44f3d688b",
+    "tests/browser/warp-prototype-search-v10.fixture.tsx": "bd192cf1a213c86428e112322ffab699b22bdb3666c4ad238e2c59a930ef88fd",
+    "scripts/qa-warp-prototype-search-v10.mjs": "922dbde4812f088db61589c2c06973307be8b9c09ed5a6991ee1bd29321a9879",
+    "app/globals.css": "4838ee6cb0c9389101991b15eb5097a4f624f5dde540f9f7f279a0a93a74eb0d"
+  },
+  "bundleSha256": "d205c13530d796b0f445fbb1a58bf631f6ad7f86632d68ff22f42b512ece7354",
+  "globalCssSha256": "bbbcd8b7800a1d2f1a3f99a3f378030e42a46d93c6f7860fcfc95be7932e3a77",
+  "checks": [
+    {
+      "name": "desktop: no unseen contact is drawn",
+      "passed": true
+    },
+    {
+      "name": "desktop: starts at the physical entry",
+      "passed": true
+    },
+    {
+      "name": "desktop: remote sensor actions stay unavailable",
+      "passed": true
+    },
+    {
+      "name": "desktop: keyboard sensor command at range reads no clue",
+      "passed": true
+    },
+    {
+      "name": "desktop: held keyboard thrust changes native position and velocity",
+      "passed": true
+    },
+    {
+      "name": "desktop: braking dissipates inertia without resetting position",
+      "passed": true
+    },
+    {
+      "name": "desktop: pause freezes both flight and source clock",
+      "passed": true
+    },
+    {
+      "name": "desktop: paused touch controls are disabled",
+      "passed": true
+    },
+    {
+      "name": "desktop: reload restores exact position, inertia and tick without autorun",
+      "passed": true
+    },
+    {
+      "name": "desktop: plotting retains a physical distance to the target",
+      "passed": true
+    },
+    {
+      "name": "desktop: brake cancels an automatic course",
+      "passed": true
+    },
+    {
+      "name": "desktop: echo needs a slow real approach",
+      "passed": true
+    },
+    {
+      "name": "desktop: mineral reflection unlocks the beacon, not the hidden source",
+      "passed": true
+    },
+    {
+      "name": "desktop: recovered memory reveals the mobile sensor contact",
+      "passed": true
+    },
+    {
+      "name": "desktop: native sample 1 is retained",
+      "passed": true
+    },
+    {
+      "name": "desktop: another sample waits for time and a new observation point",
+      "passed": true
+    },
+    {
+      "name": "desktop: native sample 2 is retained",
+      "passed": true
+    },
+    {
+      "name": "desktop: source position evolves during confirmed flight",
+      "passed": true
+    },
+    {
+      "name": "desktop: rendezvous follows eight stable native ticks",
+      "passed": true
+    },
+    {
+      "name": "desktop: remote report remains impossible",
+      "passed": true
+    },
+    {
+      "name": "desktop: visible ship center matches the native saved coordinate",
+      "passed": true,
+      "detail": {
+        "x": 533.1406555175781,
+        "y": 167.78125,
+        "expectedX": 532.9181113999999,
+        "expectedY": 167.71803814999998,
+        "images": [
+          {
+            "src": "/game/backgrounds/v11/systems/system-oseris.webp",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "src": "/game/ships/v14/avpr-scout-ship-top.webp",
+            "width": 1536,
+            "height": 1024
+          }
+        ],
+        "touchTargets": [
+          {
+            "width": 44,
+            "height": 44
+          },
+          {
+            "width": 44,
+            "height": 44
+          },
+          {
+            "width": 44,
+            "height": 44
+          },
+          {
+            "width": 44,
+            "height": 44
+          },
+          {
+            "width": 220,
+            "height": 67
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop: original hull and Oseris images decode",
+      "passed": true
+    },
+    {
+      "name": "desktop: touch controls retain usable hit areas",
+      "passed": true
+    },
+    {
+      "name": "desktop: scene has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "desktop: the mobile contact and approach receipt survive reload",
+      "passed": true
+    },
+    {
+      "name": "desktop: return command does not teleport to the entry",
+      "passed": true
+    },
+    {
+      "name": "desktop: a complete report retains the physical return",
+      "passed": true
+    },
+    {
+      "name": "desktop: a completed sortie cannot restart",
+      "passed": true
+    },
+    {
+      "name": "desktop: final report survives reload exactly",
+      "passed": true
+    },
+    {
+      "name": "mobile: no unseen contact is drawn",
+      "passed": true
+    },
+    {
+      "name": "mobile: starts at the physical entry",
+      "passed": true
+    },
+    {
+      "name": "mobile: remote sensor actions stay unavailable",
+      "passed": true
+    },
+    {
+      "name": "mobile: tap thrust moves the actual ship",
+      "passed": true
+    },
+    {
+      "name": "mobile: pause freezes both flight and source clock",
+      "passed": true
+    },
+    {
+      "name": "mobile: paused touch controls are disabled",
+      "passed": true
+    },
+    {
+      "name": "mobile: reload restores exact position, inertia and tick without autorun",
+      "passed": true
+    },
+    {
+      "name": "mobile: refusal before write retains the confirmed native state",
+      "passed": true
+    },
+    {
+      "name": "mobile: failed write freezes all pilot controls",
+      "passed": true
+    },
+    {
+      "name": "mobile: exact retry advances only its one native tick",
+      "passed": true
+    },
+    {
+      "name": "mobile: failed readback keeps the last confirmed UI",
+      "passed": true
+    },
+    {
+      "name": "mobile: retry after durable write does not write or simulate twice",
+      "passed": true
+    },
+    {
+      "name": "mobile: a newer journal discards the old local order without replay",
+      "passed": true
+    },
+    {
+      "name": "mobile: restoring an older revision also releases the local order",
+      "passed": true
+    },
+    {
+      "name": "mobile: null archive cannot receive the former pending command",
+      "passed": true
+    },
+    {
+      "name": "mobile: changing hull does not replay the pending command",
+      "passed": true
+    },
+    {
+      "name": "mobile: changing owner does not replay the pending command",
+      "passed": true
+    },
+    {
+      "name": "mobile: future record stays visible as protected",
+      "passed": true
+    },
+    {
+      "name": "mobile: fabricated position cannot become a scene",
+      "passed": true
+    },
+    {
+      "name": "mobile: parent suspension freezes the simulation",
+      "passed": true
+    },
+    {
+      "name": "mobile: closing the overlay requires explicit flight resume",
+      "passed": true
+    },
+    {
+      "name": "mobile: concurrent campaign activity disables resumption",
+      "passed": true
+    },
+    {
+      "name": "mobile: plotting retains a physical distance to the target",
+      "passed": true
+    },
+    {
+      "name": "mobile: echo needs a slow real approach",
+      "passed": true
+    },
+    {
+      "name": "mobile: mineral reflection unlocks the beacon, not the hidden source",
+      "passed": true
+    },
+    {
+      "name": "mobile: recovered memory reveals the mobile sensor contact",
+      "passed": true
+    },
+    {
+      "name": "mobile: native sample 1 is retained",
+      "passed": true
+    },
+    {
+      "name": "mobile: another sample waits for time and a new observation point",
+      "passed": true
+    },
+    {
+      "name": "mobile: native sample 2 is retained",
+      "passed": true
+    },
+    {
+      "name": "mobile: another sample waits for time and a new observation point",
+      "passed": true
+    },
+    {
+      "name": "mobile: native sample 3 is retained",
+      "passed": true
+    },
+    {
+      "name": "mobile: source position evolves during confirmed flight",
+      "passed": true
+    },
+    {
+      "name": "mobile: rendezvous follows eight stable native ticks",
+      "passed": true
+    },
+    {
+      "name": "mobile: remote report remains impossible",
+      "passed": true
+    },
+    {
+      "name": "mobile: visible ship center matches the native saved coordinate",
+      "passed": true,
+      "detail": {
+        "x": 285.703125,
+        "y": 88,
+        "expectedX": 285.70473432,
+        "expectedY": 88.006689,
+        "images": [
+          {
+            "src": "/game/backgrounds/v11/systems/system-oseris.webp",
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "src": "/game/ships/v14/avpr-scout-ship-top.webp",
+            "width": 1536,
+            "height": 1024
+          }
+        ],
+        "touchTargets": [
+          {
+            "width": 42,
+            "height": 44
+          },
+          {
+            "width": 42,
+            "height": 44
+          },
+          {
+            "width": 42,
+            "height": 44
+          },
+          {
+            "width": 42,
+            "height": 44
+          },
+          {
+            "width": 184,
+            "height": 67
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile: original hull and Oseris images decode",
+      "passed": true
+    },
+    {
+      "name": "mobile: touch controls retain usable hit areas",
+      "passed": true
+    },
+    {
+      "name": "mobile: scene has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "mobile: the mobile contact and approach receipt survive reload",
+      "passed": true
+    },
+    {
+      "name": "mobile: return command does not teleport to the entry",
+      "passed": true
+    },
+    {
+      "name": "mobile: a complete report retains the physical return",
+      "passed": true
+    },
+    {
+      "name": "mobile: a completed sortie cannot restart",
+      "passed": true
+    },
+    {
+      "name": "mobile: final report survives reload exactly",
+      "passed": true
+    },
+    {
+      "name": "no browser exception",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no missing resource",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "both original navigation images were served",
+      "passed": true
+    }
+  ],
+  "captures": [
+    {
+      "path": "desktop-mineral-echo.png",
+      "bytes": 632163,
+      "sha256": "5eed316f7e3c89291c64c7a6d2df3f524800c7d4cd0458707e90dba6a4fb8839"
+    },
+    {
+      "path": "desktop-confirmed-rendezvous.png",
+      "bytes": 660217,
+      "sha256": "7ca8c66e56e09fdb6d612c18065c634f008b6c7664cf86049e2f84cb0dd9fc66"
+    },
+    {
+      "path": "mobile-confirmed-rendezvous.png",
+      "bytes": 299984,
+      "sha256": "8d5f78c8d308ff3ee3fe60bc395a62b7da2e339de7be9415ed635925df93fd8f"
+    },
+    {
+      "path": "mobile-returned-report.png",
+      "bytes": 282320,
+      "sha256": "f037e1f35171f17720630a5e95eefefaf80b62e5ea6d499a71479e0e34bc4fc2"
+    }
+  ],
+  "missingRequests": [],
+  "pageErrors": [],
+  "assets": [
+    {
+      "path": "public/game/backgrounds/v11/systems/system-oseris.webp",
+      "gitBlob": "e032e60c6a4ed8fa02a4a14b8d6ec6040ffba603",
+      "bytes": 169620,
+      "sha256": "8483e1e16ef71263aa571ff730afc0441079976d6ea988a0ca3bf5446cba4343"
+    },
+    {
+      "path": "public/game/ships/v14/avpr-scout-ship-top.webp",
+      "gitBlob": "f1d17e309a3a37f9dbb96021565b1deac1bbd523",
+      "bytes": 119774,
+      "sha256": "346d944556b7f992bec2259fdb86f122c672d7456d509cb22605fa304c98676a"
+    }
+  ],
+  "finishedAt": "2026-12-10T21:30:10.294Z",
+  "loadedImages": [
+    "public/game/backgrounds/v11/systems/system-oseris.webp",
+    "public/game/ships/v14/avpr-scout-ship-top.webp"
+  ]
+}

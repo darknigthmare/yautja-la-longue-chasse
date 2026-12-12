@@ -1,17 +1,21 @@
 import {heightAtV1,kindAtV1,isShrubKindV1,type IslesMapV1} from "./islesMapV1";
 
 /** The native hunt's visibleHuntCompanionTarget rule, expressed in Isles metres. */
-export interface IslesCompanionTargetV268 {id:string;x:number;y:number;z:number;health:number;cloaked?:boolean}
+export interface IslesCompanionTargetV268 {id:string;x:number;y:number;z:number;health:number;cloaked?:boolean;
+  /** Aim offset above the actual y, normally one metre above companion feet.
+   * Airborne scouts supply their centre as y and an explicit zero offset. */
+  aimHeight?:number}
 export function visibleIslesCompanionTargetV268(enemy:{x:number;y:number;z:number;facing:number},hunter:{x:number;y:number;z:number;cloaked?:boolean},
   companions:readonly IslesCompanionTargetV268[]|undefined,clear:(a:{x:number;y:number;z:number},b:{x:number;y:number;z:number})=>boolean):IslesCompanionTargetV268|null {
   const self={...enemy,y:enemy.y+1},player={...hunter,y:hunter.y+1};
   const distance=(p:{x:number;y:number;z:number})=>Math.hypot(p.x-self.x,p.y-self.y,p.z-self.z);
+  const aim=(member:IslesCompanionTargetV268)=>({...member,y:member.y+(member.aimHeight??1)});
   const playerDistance=!hunter.cloaked&&clear(self,player)?distance(player):Infinity;
   return (companions??[]).filter(member=>{
-    const center={...member,y:member.y+1},range=distance(center);
+    const center=aim(member),range=distance(center);
     return member.health>0&&!member.cloaked&&range<Math.min(460/40,playerDistance)&&
       ((center.x-self.x)*Math.sin(enemy.facing)+(center.z-self.z)*Math.cos(enemy.facing)>=0||range<=145/40)&&clear(self,center);
-  }).sort((a,b)=>distance({...a,y:a.y+1})-distance({...b,y:b.y+1}))[0]??null;
+  }).sort((a,b)=>distance(aim(a))-distance(aim(b)))[0]??null;
 }
 
 /** The same column/vegetation obstruction used by the living world's eyes. */

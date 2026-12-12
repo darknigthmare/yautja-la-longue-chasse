@@ -1,0 +1,145 @@
+✔ recent entries resolve existing destinations and source documents, with distinct access scopes (19.807487ms)
+✔ recent search combines terms, ignores French accents and preserves the access filter (2.009891ms)
+✔ recent catalogue server render exposes real links and disables pre-hydration actions (44.663908ms)
+✔ branch checkpoints only expose pinned GitHub changes and never create a playable destination (1.376843ms)
+✔ controlled catalogue filters can restore a session search without persistent storage (1.738174ms)
+✔ destination and recent searches share accent-insensitive matching in any word order (0.146089ms)
+✔ reserve admission starts empty, preserves its caller, and resets without sharing state (9.393754ms)
+✔ the reserve fixture launches its real hybrid deployment and replays frames without browser storage (458.58024ms)
+✔ the native reserve console distinguishes temporary acknowledgement from campaign saving (89.255313ms)
+✖ native and modular Hunt replace the chest only after the actual source is ready, and restore it on failure (15.039909ms)
+✖ City artwork requires the equipped City gauntlet and a complete current cuff/lid assembly (3.647188ms)
+✖ official cuffs and Lasershot respect absent anatomy and compose with a reconstructed hand (3.712436ms)
+✔ Lasershot readiness requires the carried model, master and all nine correctly decoded pieces (5.036327ms)
+✖ actual native and modular layers replace the Lasershot hand, glove and housing together and recover together (3.024176ms)
+✔ the real nine-part Lasershot draw follows the solved wrist for both anatomies and headings without blade fading (105.28959ms)
+✖ a replaced native hand is not an image dependency of the ready Lasershot anatomy (2.528073ms)
+✖ medical contact redraws the replacement claw above the kit without reviving the original hand or glove (3.739476ms)
+✔ Hunt preloads only the selected knee sources and deduplicates a source used on both sides (2.454143ms)
+✖ Hunt replaces each knee independently only after its exact source decodes, keeping inherited alpha (3.304755ms)
+✖ native knees stay in their leg passes before arms, hands and wrist equipment (2.428044ms)
+✔ six native hand envelopes preserve every measured hand pixel including alpha fringes and the Huntress thumb (30.393177ms)
+✔ the net uses each measured hand envelope and removes its detached extension without changing source bytes (23.393871ms)
+✔ DOM clip polygons and Canvas rectangles cover the same source pixels for every native morphology (38.828833ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 15
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13480.787498
+
+✖ failing tests:
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:129:1
+✖ native and modular Hunt replace the chest only after the actual source is ready, and restore it on failure (15.039909ms)
+  ReferenceError [Error]: document is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:55)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:135:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:149:1
+✖ City artwork requires the equipped City gauntlet and a complete current cuff/lid assembly (3.647188ms)
+  ReferenceError [Error]: document is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:55)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:158:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:187:1
+✖ official cuffs and Lasershot respect absent anatomy and compose with a reconstructed hand (3.712436ms)
+  ReferenceError [Error]: document is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:55)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:195:22)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:238:1
+✖ actual native and modular layers replace the Lasershot hand, glove and housing together and recover together (3.024176ms)
+  ReferenceError [Error]: document is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:55)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:245:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:281:1
+✖ a replaced native hand is not an image dependency of the ready Lasershot anatomy (2.528073ms)
+  ReferenceError [Error]: document is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:55)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:288:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:295:1
+✖ medical contact redraws the replacement claw above the kit without reviving the original hand or glove (3.739476ms)
+  ReferenceError [Error]: document is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:55)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:305:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:340:1
+✖ Hunt replaces each knee independently only after its exact source decodes, keeping inherited alpha (3.304755ms)
+  ReferenceError [Error]: document is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:55)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:351:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:371:1
+✖ native knees stay in their leg passes before arms, hands and wrist equipment (2.428044ms)
+  ReferenceError [Error]: document is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:55)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:376:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)

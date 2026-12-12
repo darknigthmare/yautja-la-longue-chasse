@@ -1,0 +1,121 @@
+{
+  "status": "PASS_CONSOLIDATED",
+  "scope": "492 distinct Node tests covered by the original 48-file run and the targeted 65-test rerun. This is not a fresh 492-test run.",
+  "consolidatedAt": "2026-12-10T12:11:21.551005+00:00",
+  "baselineHead": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+  "initialRun": {
+    "tests": 492,
+    "pass": 480,
+    "fail": 12,
+    "report": "initial/node-tests-result.json"
+  },
+  "reruns": [
+    {
+      "file": "tests/reserve-hunt-renderer-v2.test.mjs",
+      "pass": 34,
+      "fail": 0,
+      "log": "reprise/renderer-v2-reprise.log"
+    },
+    {
+      "files": [
+        "tests/reserve-hunt-habitat-worlds-v1.test.mjs",
+        "tests/reserve-hunt-habitat-worlds-v2.test.mjs"
+      ],
+      "pass": 31,
+      "fail": 0,
+      "log": "reprise/habitat-tests.log"
+    }
+  ],
+  "resolvedFailures": [
+    {
+      "initialName": "habitats réservés aux huit arènes et ressources natives présentes",
+      "rerunName": "habitats réservés aux huit arènes et ressources natives présentes",
+      "passedInTargetedRerun": true
+    },
+    {
+      "initialName": "khar-landing : appuis, arcs, couverts et ressources correspondent au terrain",
+      "rerunName": "khar-landing : appuis, arcs, couverts et ressources correspondent au terrain",
+      "passedInTargetedRerun": true
+    },
+    {
+      "initialName": "khar-scarp : appuis, arcs, couverts et ressources correspondent au terrain",
+      "rerunName": "khar-scarp : appuis, arcs, couverts et ressources correspondent au terrain",
+      "passedInTargetedRerun": true
+    },
+    {
+      "initialName": "khar-monolith : appuis, arcs, couverts et ressources correspondent au terrain",
+      "rerunName": "khar-monolith : appuis, arcs, couverts et ressources correspondent au terrain",
+      "passedInTargetedRerun": true
+    },
+    {
+      "initialName": "khar-mine : appuis, arcs, couverts et ressources correspondent au terrain",
+      "rerunName": "khar-mine : appuis, arcs, couverts et ressources correspondent au terrain",
+      "passedInTargetedRerun": true
+    },
+    {
+      "initialName": "khar-cirque : appuis, arcs, couverts et ressources correspondent au terrain",
+      "rerunName": "khar-cirque : appuis, arcs, couverts et ressources correspondent au terrain",
+      "passedInTargetedRerun": true
+    },
+    {
+      "initialName": "iskhel-landing : appuis, arcs, couverts et ressources correspondent au terrain",
+      "rerunName": "iskhel-landing : appuis, arcs, couverts et ressources correspondent au terrain",
+      "passedInTargetedRerun": true
+    },
+    {
+      "initialName": "iskhel-crevasse : appuis, arcs, couverts et ressources correspondent au terrain",
+      "rerunName": "iskhel-crevasse : appuis, arcs, couverts et ressources correspondent au terrain",
+      "passedInTargetedRerun": true
+    },
+    {
+      "initialName": "iskhel-lake : appuis, arcs, couverts et ressources correspondent au terrain",
+      "rerunName": "iskhel-lake : appuis, arcs, couverts et ressources correspondent au terrain",
+      "passedInTargetedRerun": true
+    },
+    {
+      "initialName": "iskhel-conduit : appuis, arcs, couverts et ressources correspondent au terrain",
+      "rerunName": "iskhel-conduit : appuis, arcs, couverts et ressources correspondent au terrain",
+      "passedInTargetedRerun": true
+    },
+    {
+      "initialName": "iskhel-pass : appuis, arcs, couverts et ressources correspondent au terrain",
+      "rerunName": "iskhel-pass : appuis, arcs, couverts et ressources correspondent au terrain",
+      "passedInTargetedRerun": true
+    },
+    {
+      "initialName": "le rendu démarre en pause, honore les mouvements réduits et garde les atlas six cellules",
+      "rerunName": "le rendu démarre en pause, honore les mouvements réduits et cadre une cellule native de l’atlas",
+      "passedInTargetedRerun": true
+    }
+  ],
+  "changedTestFilesSinceInitial": [
+    "tests/reserve-hunt-renderer-v2.test.mjs"
+  ],
+  "changedRuntimeOrTestSupportSinceInitial": [],
+  "materializedExistingAssets": [
+    {
+      "file": "public/game/assets/v19/biome-decor/desert/plt/plt-sandstone-ledge-01-low-wide.webp",
+      "bytes": 32790,
+      "sha256": "2d3e4087b21e908ad426e078075dcb876914eae3d36124ad3c6487fbba87e436",
+      "gitBlob": "089bad48d1f4540a07715c719f51dc82b68fe956"
+    },
+    {
+      "file": "public/game/assets/v19/biome-decor/ice/plt/plt-frozen-wreck-deck-01-low-wide.webp",
+      "bytes": 65264,
+      "sha256": "5b037ba1b9f2f8e34917cbf444015f04467069e16ef51a615d4dd5ce68587ba1",
+      "gitBlob": "f7b1c4112a6faab4ca86c249f39b6756a5ad38cd"
+    },
+    {
+      "file": "public/game/assets/v19/biome-decor/ice/plt/plt-glacier-shelf-01-low-wide.webp",
+      "bytes": 64856,
+      "sha256": "398b8f1fdcaf204059880d37319cf999aa64428f9c1f9b49fb6a01ed39700811",
+      "gitBlob": "476a87381478bdb40d922774ce5405c6fdc90254"
+    }
+  ],
+  "remainingKnownNodeFailures": 0,
+  "limits": [
+    "The global repository TypeScript check and production build are separate CI gates.",
+    "Browser and static-analysis reports are separate from these Node results.",
+    "Technical validation does not certify canonical 1:1 art or full campaign navigation."
+  ]
+}

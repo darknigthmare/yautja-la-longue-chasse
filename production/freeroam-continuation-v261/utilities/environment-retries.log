@@ -1,0 +1,8 @@
+Consolidated browser attempt 2026-12-10T13-21-13.237Z:
+Closed target at mobile_forge-bare-bodies after closing the first fallback browser.newPage context under single-process Chromium. Full failure receipt and Sled captures retained in its attempt directory.
+
+Harness correction: one explicit browser context shared by the main page and fallback tabs; closing a fallback tab no longer closes an implicit context. No runtime source changed.
+
+Retry 2026-12-10T13-22-50.889Z:
+Error: ENOSPC: no space left on device, mkdir production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-22-50.889Z
+This attempt stopped before server/browser startup or report creation. Disk availability returned to approximately 1.3 GB before the next retry. Only reproducible temporary inspection copies were removed by the transport agent.

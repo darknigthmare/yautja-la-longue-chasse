@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {build} from "/workspace/yautja-fps-latest/node_modules/esbuild/lib/main.js";
+const root="/workspace/yautja-fps-latest";
+const old=readFileSync("/tmp/isles-equipment-47e43fe3.ts","utf8");
+const entry='export * from "./app/game/isles/islesEquipmentV268"; export {WEAPONS} from "./app/game/data";';
+async function load(baseline){
+  const result=await build({stdin:{contents:entry,resolveDir:root,loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent",plugins:baseline?[{name:"historical-equipment",setup(b){b.onLoad({filter:/\/islesEquipmentV268\.ts$/},()=>({contents:old,loader:"ts",resolveDir:root+"/app/game/isles"}));}}]:[]});
+  return import("data:text/javascript;base64,"+Buffer.from(result.outputFiles[0].text).toString("base64"));
+}
+const [baseline,current]=await Promise.all([load(true),load(false)]);
+let frames=0;
+for(const weapon of current.WEAPONS){
+  const kit={armorId:"hunter",weaponIds:[weapon.id,"wristblades"],gearIds:["netgun","snare"]};
+  const a=baseline.createIslesEquipmentV268(kit),b=current.createIslesEquipmentV268(kit);
+  assert.deepEqual(b,a,weapon.id+" initialization");
+  for(let n=0;n<240;n++){
+    const input={dt:n%37===0?.12:1/60,actor:{x:10,y:0,z:10,facing:n>100?.4:0,grounded:true,running:n>=100&&n<120},loadout:kit,
+      targets:[{id:"near",x:10,y:0,z:11.2},{id:"far",x:10,y:0,z:16}],clear:()=>true,health:80,maxHealth:200,
+      firePressed:n%50===0,fireHeld:n%60<35,melee:n%80===40,switchWeapon:n===70||n===140,
+      parry:n===120,dodge:n===130,heal:n===180,moving:n===200,gear:n===160?0:n===170?1:undefined,paused:n>=20&&n<25};
+    assert.deepEqual(current.stepIslesEquipmentV268(b,input),baseline.stepIslesEquipmentV268(a,input),weapon.id+" event frame "+n);
+    assert.deepEqual(b,a,weapon.id+" state frame "+n);frames++;
+  }
+}
+console.log(`Legacy 47e43fe3 parity: ${current.WEAPONS.length} families, ${frames} frames, states and events byte-compatible.`);

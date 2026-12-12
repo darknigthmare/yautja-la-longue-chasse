@@ -1,0 +1,10 @@
+{
+  "status": "EXACT_HEAD_BLOB_RESTORED",
+  "path": "public/game/homeworld/traversal-v231/basalt-waterfall.webp",
+  "gitBlob": "07e97675b4c7201bd62f4440e02a6fcd70931cf1",
+  "sha256": "6e750b178bfd45118326bb9c49023f452b8bff0f4cd7a05818f763777f107872",
+  "bytes": 367860,
+  "remoteRef": "4a52cf14eb968210470515db7a8db2fdd06e4a80",
+  "registeredGitObjectOnly": true,
+  "note": "This additional historical landscape image is requested by the taller raw-canvas viewport. It is already present in the published tree; no source art is changed."
+}

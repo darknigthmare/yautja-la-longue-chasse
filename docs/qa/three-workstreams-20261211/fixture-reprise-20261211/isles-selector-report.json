@@ -1,0 +1,25 @@
+{
+  "scope": "Actual IslesPlayV1 component SSR DOM in Chromium; selector and native tab-stop focus only, no scene simulation or transport qualification",
+  "sourceSha256": "3e4536ffbabab8d27941721ae8c5b3092353800e1b979d8a694b549bfec27ea0",
+  "checks": [
+    {
+      "name": "Original selector reproduces strict-mode failure on actual component DOM",
+      "status": "PASS"
+    },
+    {
+      "name": "Unique native keyboard canvas receives real Chromium focus, separate from hidden overlay",
+      "status": "PASS"
+    },
+    {
+      "name": "scripts/qa-isles-vocal-v272.mjs",
+      "sha256": "c7d30b7fb74b121161387c27db44f9c459e04197c1832ff3563dc0eb4721ec60",
+      "status": "PASS"
+    },
+    {
+      "name": "scripts/qa-isles-multiclient-v272.mjs",
+      "sha256": "da9bc7a3f5be21b8d90cb0e255612dee29e77fd9d9037feacd20e8b2d8a188dd",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

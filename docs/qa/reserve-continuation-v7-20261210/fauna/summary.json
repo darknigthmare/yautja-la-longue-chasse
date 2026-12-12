@@ -1,0 +1,367 @@
+{
+  "version": 7,
+  "status": "passed",
+  "startedAt": "2026-12-10T15:41:47.074Z",
+  "finishedAt": "2026-12-10T15:42:56.255Z",
+  "gitParent": "b78edcca2fbc0340989215ac3007b51df3c0c2f2",
+  "assertions": 1604,
+  "species": 6,
+  "engineCommands": 1440,
+  "screenshots": [
+    "desktop-frame-2.png",
+    "desktop-frame-8.png",
+    "desktop-frame-11.png",
+    "desktop-walk.png",
+    "desktop-restrained.png",
+    "mobile-stasis.png"
+  ],
+  "sourceCount": 767,
+  "assetCount": 18,
+  "changedSources": [],
+  "changedAssets": [],
+  "errors": [],
+  "missing": [],
+  "failedRequests": [],
+  "assetFailures": [],
+  "consoleErrors": [
+    {
+      "scenario": "unavailable",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:42205/game/reserve-v6/endgame/dune-burrower-motion-capture.png",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "expected": true
+    },
+    {
+      "scenario": "unavailable",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/dune-burrower-actions.png",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "expected": true
+    },
+    {
+      "scenario": "unavailable",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/canopy-prowler-motion-capture.png",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "expected": true
+    },
+    {
+      "scenario": "unavailable",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/canopy-prowler-actions.png",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "expected": true
+    },
+    {
+      "scenario": "unavailable",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/ash-salamander-motion-capture.png",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "expected": true
+    },
+    {
+      "scenario": "unavailable",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/ash-salamander-actions.png",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "expected": true
+    },
+    {
+      "scenario": "unavailable",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/mire-hydra-young-motion-capture.png",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "expected": true
+    },
+    {
+      "scenario": "unavailable",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/mire-hydra-young-actions.png",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "expected": true
+    },
+    {
+      "scenario": "unavailable",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/spore-bearer-motion-capture.png",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "expected": true
+    },
+    {
+      "scenario": "unavailable",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/spore-bearer-actions.png",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "expected": true
+    },
+    {
+      "scenario": "unavailable",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/obsidian-sentry-motion-capture.png",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "expected": true
+    },
+    {
+      "scenario": "unavailable",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "location": {
+        "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/obsidian-sentry-actions.png",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      },
+      "expected": true
+    }
+  ],
+  "expectedUnavailable": [
+    {
+      "scenario": "unavailable",
+      "url": "http://127.0.0.1:42205/game/reserve-v6/endgame/dune-burrower-motion-capture.png",
+      "status": 404
+    },
+    {
+      "scenario": "unavailable",
+      "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/dune-burrower-actions.png",
+      "status": 404
+    },
+    {
+      "scenario": "unavailable",
+      "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/canopy-prowler-motion-capture.png",
+      "status": 404
+    },
+    {
+      "scenario": "unavailable",
+      "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/canopy-prowler-actions.png",
+      "status": 404
+    },
+    {
+      "scenario": "unavailable",
+      "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/ash-salamander-motion-capture.png",
+      "status": 404
+    },
+    {
+      "scenario": "unavailable",
+      "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/ash-salamander-actions.png",
+      "status": 404
+    },
+    {
+      "scenario": "unavailable",
+      "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/mire-hydra-young-motion-capture.png",
+      "status": 404
+    },
+    {
+      "scenario": "unavailable",
+      "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/mire-hydra-young-actions.png",
+      "status": 404
+    },
+    {
+      "scenario": "unavailable",
+      "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/spore-bearer-motion-capture.png",
+      "status": 404
+    },
+    {
+      "scenario": "unavailable",
+      "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/spore-bearer-actions.png",
+      "status": 404
+    },
+    {
+      "scenario": "unavailable",
+      "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/obsidian-sentry-motion-capture.png",
+      "status": 404
+    },
+    {
+      "scenario": "unavailable",
+      "url": "http://127.0.0.1:42205/game/reserve-v7/endgame/obsidian-sentry-actions.png",
+      "status": 404
+    }
+  ],
+  "scope": "Six prepared encounters stepped through the actual Field controller; observed action inputs rendered through production DOM/Canvas, with decoded PNG measurements. No campaign playthrough or inventory mutation.",
+  "limitations": [
+    "Human artistic review remains pending",
+    "Emulated mobile viewport",
+    "Dune retains its V6 walk and captive sheet; the other five use revised V7 motion",
+    "Encounter geometry and equipment are prepared before real commands; campaign launch UI is outside this recipe",
+    "Controller commands execute in an isolated Node process; Chromium receives their complete measured states and verifies equality before rendering",
+    "Captivity edge cue is disabled in both renderers to isolate body pixels; its separate V6 recipe covers it",
+    "Cell-edge alpha is reported for artistic review; retained crops cannot establish that the generated drawing itself is anatomically complete"
+  ],
+  "pixelComparisonPolicy": {
+    "game": {
+      "agreementWithin48Minimum": 0.94,
+      "rawMean": "always reported unchanged",
+      "rawAgreement": "always reported unchanged",
+      "residualMeanChannelDifferenceMaximum": 12,
+      "residualAgreementWithin48Minimum": 0.94,
+      "maximumPhasePixels": 0.5,
+      "phaseGridStepPixels": 0.05,
+      "method": "Keep phase zero when raw metrics meet both gates; otherwise minimize RGB mean on a fixed 21-by-21 translation grid by bilinear DOM sampling. Use the same original Canvas alpha8 foreground for every candidate. No scaling, rotation, crop changes, discarded foreground, or species/frame exceptions. All source, crop, pivot, geometry, and prior native checks remain mandatory."
+    },
+    "native": {
+      "scale": 1,
+      "integralStageAnchor": true,
+      "meanChannelDifferenceMaximum": 12,
+      "agreementWithin48Minimum": 0.94,
+      "actionDrawings": 72
+    },
+    "reason": "CSS background and Canvas sample fractional resizes differently. Original Spore attack1 measured raw mean14.175585677348586 and agreement0.9420199012771292 at scale0.6040268456. Dune hurt5 measured raw mean12.60985850887407 and agreement0.9381814332592358, while its native PNGs were identical; a bounded phase(-0.4,-0.15) yielded mean8.953741222963197 and agreement0.9824282841113581 on the unchanged mask. Preserve these raw diagnostics; apply the same bounded method generically and require both original thresholds on the residual. Native comparisons remain unaligned. No runtime or asset pixels were altered."
+  },
+  "nativeComparisonCount": 72,
+  "nativeMaximumMean": 7.12964743058548,
+  "nativeMinimumAgreement": 0.9976733879902504,
+  "gameComparisonCount": 126,
+  "gameMaximumResidualMean": 11.88978286657383,
+  "gameMinimumResidualAgreement": 0.9491544405868518,
+  "phaseCorrectionCases": [
+    {
+      "scenario": "desktop",
+      "tag": "frame-1",
+      "id": "spore-bearer",
+      "rawMeanChannelDifference": 14.175585677348586,
+      "rawAgreementWithin48": 0.9420199012771292,
+      "maximumPixels": 0.5,
+      "gridStepPixels": 0.05,
+      "samples": 441,
+      "applied": true,
+      "dx": 0.35,
+      "dy": 0.25,
+      "foreground": 12763,
+      "meanChannelDifference": 9.823859332967734,
+      "agreementWithin48": 0.9935751782496278,
+      "meanGate": 12,
+      "agreementGate": 0.94
+    },
+    {
+      "scenario": "desktop",
+      "tag": "frame-5",
+      "id": "dune-burrower",
+      "rawMeanChannelDifference": 12.60985850887407,
+      "rawAgreementWithin48": 0.9381814332592358,
+      "maximumPixels": 0.5,
+      "gridStepPixels": 0.05,
+      "samples": 441,
+      "applied": true,
+      "dx": -0.4,
+      "dy": -0.15,
+      "foreground": 9447,
+      "meanChannelDifference": 8.953741222963197,
+      "agreementWithin48": 0.9824282841113581,
+      "meanGate": 12,
+      "agreementGate": 0.94
+    },
+    {
+      "scenario": "desktop",
+      "tag": "frame-5",
+      "id": "canopy-prowler",
+      "rawMeanChannelDifference": 13.767723143759873,
+      "rawAgreementWithin48": 0.9484597156398105,
+      "maximumPixels": 0.5,
+      "gridStepPixels": 0.05,
+      "samples": 441,
+      "applied": true,
+      "dx": -0.4,
+      "dy": -0.15,
+      "foreground": 6752,
+      "meanChannelDifference": 10.475267575039542,
+      "agreementWithin48": 0.9804502369668247,
+      "meanGate": 12,
+      "agreementGate": 0.94
+    },
+    {
+      "scenario": "desktop",
+      "tag": "frame-9",
+      "id": "spore-bearer",
+      "rawMeanChannelDifference": 13.053455723542116,
+      "rawAgreementWithin48": 0.9503239740820735,
+      "maximumPixels": 0.5,
+      "gridStepPixels": 0.05,
+      "samples": 441,
+      "applied": true,
+      "dx": 0,
+      "dy": 0.35,
+      "foreground": 11112,
+      "meanChannelDifference": 8.824908507319412,
+      "agreementWithin48": 0.9911807055435565,
+      "meanGate": 12,
+      "agreementGate": 0.94
+    },
+    {
+      "scenario": "desktop",
+      "tag": "frame-10",
+      "id": "spore-bearer",
+      "rawMeanChannelDifference": 13.29894518626913,
+      "rawAgreementWithin48": 0.9514358880556064,
+      "maximumPixels": 0.5,
+      "gridStepPixels": 0.05,
+      "samples": 441,
+      "applied": true,
+      "dx": 0.05,
+      "dy": 0.35,
+      "foreground": 10934,
+      "meanChannelDifference": 9.247116867873919,
+      "agreementWithin48": 0.9927748308029998,
+      "meanGate": 12,
+      "agreementGate": 0.94
+    }
+  ],
+  "fullReport": "report.json inside raw-proof.zip",
+  "fullReportSha256": "6dd7d01a04c21be297314664262bb613fbec827b5c2f938f204830c309b6eacc",
+  "rawArchiveSha256": "a1d1991bde9adf3e1e3ae34ec181a4af15a710f8f1250283dfe2ee3c835dab7a",
+  "artisticStatus": "human-review-pending",
+  "methodNote": "Summary is derived from the completed raw report. The complete unchanged report, compiled engine, commands/states, captures and log are preserved in raw-proof.zip."
+}

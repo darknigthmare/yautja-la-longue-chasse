@@ -1,0 +1,34 @@
+{
+  "baseReceipt": "production/freeroam-continuation-v263/utility-crews/browser.json",
+  "baseChecks": 10,
+  "scope": "Keep the acknowledged paid quote during the job and persist its paid receipt; next quote resumes after completion. Remove out-of-world provenance from community subtitles. No ledger, rig, geometry, timing, assets or work guard change.",
+  "files": [
+    {
+      "path": "app/game/UtilityCrewWorkshopV263.tsx",
+      "beforeSha256": "186fba8bbd5566378149a7ec76e25a52267d67d4406c37abb87bc10cec1ee32f",
+      "afterSha256": "37994e4dc05f9d05ea0d8ba0b6fb1aabe21a825917dba65ce5b7ad6603245539"
+    },
+    {
+      "path": "app/game/data/homeworldUtilityCrewsV263.json",
+      "beforeSha256": "977ae1d61ce9c5c01f8350e99d387d5570d9fd02bfba6d742a50e8b3a1348b5c",
+      "afterSha256": "f75a711df1bb7c08bc4efd4709a03b080052a06c512f13d76c0622e4a97c1dff"
+    }
+  ],
+  "targetedBrowserStatus": "PASS",
+  "firstTargetedAttempt": {
+    "failureReceipt": "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-17-12.081Z/failure.json",
+    "reason": "Harness read progress after32ms although UI publishes at100ms intervals; displayed value caught up from70 to73. Native quote65 and paid receipt65 assertions had passed before this timing assertion. Runtime left unchanged; retry waits160ms then compares both progress and the actual rendered canvas during pause."
+  },
+  "targetedReceipt": "production/freeroam-continuation-v263/utility-crews/quotation-fix/browser.json",
+  "targetedReceiptSha256": "dadb95852f8a89e7715a60c1181ab98815718ea73dec5834dc9234830ecb2430",
+  "changedFromBase": [
+    "app/game/UtilityCrewWorkshopV263.tsx",
+    "app/game/data/homeworldUtilityCrewsV263.json"
+  ],
+  "checks": [
+    "accepted-65-mark-quote-and-paid-receipt-retained-during-paused-work",
+    "one-native-payment-next-130-mark-quote-only-after-completion",
+    "in-world-community-subtitle-and-return-to-real-counter"
+  ],
+  "assetsUnchanged": true
+}

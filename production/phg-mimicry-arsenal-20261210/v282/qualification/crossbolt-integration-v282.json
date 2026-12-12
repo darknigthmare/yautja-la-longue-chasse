@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-10T13:11:51.370471+00:00",
+  "status": "node-and-compile-qualified-browser-pending",
+  "sources": {
+    "app/game/systems/phgCrossboltV282.ts": {
+      "sha256": "cc30f2a9d8264e9492edfdcd7a86432d0ee1f5f0ee63916838b6dfd3bd4de803",
+      "bytes": 3636
+    },
+    "app/game/HuntCanvas.tsx": {
+      "sha256": "88069d653222d6b14224038bf4f7ed7bf175ea8ad2fdf950200afe66bb3a35fd",
+      "bytes": 1040601
+    },
+    "app/game/HunterRigPreview.tsx": {
+      "sha256": "b931dbc69d2e8ce1d043b0bcaeff01b6fcf9ee30691eb9715f72b4ae0f4afd74",
+      "bytes": 66900
+    },
+    "app/game/IslesModeV1.tsx": {
+      "sha256": "afd16bdc061ebfe7b7907f717b2c5393bf2a4ab867a81f80f6b435ce500dfe20",
+      "bytes": 204590
+    },
+    "app/game/isles/islesHunterPresentationV269.ts": {
+      "sha256": "0b32d04c6f5557bef9942bc1603624e6dc1b39e8bc82015b3ee0159c29adb925",
+      "bytes": 21581
+    },
+    "app/game/isles/islesRemoteHunterV269.ts": {
+      "sha256": "ffc1e42aae2ca5347946bcb7aa7a08765eb2e3480a29eed7e388a5d89bedcdc1",
+      "bytes": 6115
+    },
+    "tests/phg-crossbolt-native-v282.test.mjs": {
+      "sha256": "f04b98e7eda031041c032eab3eddbe58f1d61ecbbf3d41858fa1b052c8f83be0",
+      "bytes": 13241
+    },
+    "scripts/qa-phg-crossbolt-v282.mjs": {
+      "sha256": "4508254d7433cd2f5b8de063e58a94572c9aa31c4533a1c662ecf53d5224bb73",
+      "bytes": 9322
+    },
+    "tests/browser/phg-crossbolt-v282.fixture.jsx": {
+      "sha256": "27ffc68eb12d918528b8bbdc8414ce15a23d82de80527c3b72cd07b1ce3446c8",
+      "bytes": 10131
+    },
+    "public/assets/phg-crossbolt-v282/crossbolt.png": {
+      "sha256": "d4c6818f1c8a183458336a5cce7a57550fbe11ff7efc88ce3967314eed07c5a9",
+      "bytes": 203731
+    }
+  },
+  "checks": [
+    {
+      "command": "node --test tests/phg-crossbolt-native-v282.test.mjs",
+      "passed": 8,
+      "failed": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "node --test --test-concurrency=1 tests/isles-presentation-v269.test.mjs tests/isles-remote-hunter-v269.test.mjs tests/phg-visual-revisions-v280.test.mjs tests/phg-crossbolt-projector-native-v280.test.mjs tests/phg-crossbolt-native-v282.test.mjs",
+      "passed": 40,
+      "failed": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "npx eslint app/game/systems/phgCrossboltV282.ts app/game/HuntCanvas.tsx app/game/HunterRigPreview.tsx app/game/IslesModeV1.tsx app/game/isles/islesHunterPresentationV269.ts app/game/isles/islesRemoteHunterV269.ts tests/phg-crossbolt-native-v282.test.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "npx eslint scripts/qa-phg-crossbolt-v282.mjs tests/browser/phg-crossbolt-v282.fixture.jsx",
+      "exitCode": 0
+    },
+    {
+      "command": "QA_PHG_CROSSBOLT_COMPILE_ONLY=1 node scripts/qa-phg-crossbolt-v282.mjs",
+      "exitCode": 0,
+      "browserExecuted": false,
+      "sourceFiles": 852,
+      "bundleSha256": "33f8482ae00653eb8242b216d6be5e50a71d97b6092542907fedfc76b899ce38"
+    }
+  ],
+  "behavior": [
+    "Separate native PNG with exact dimensions and SHA; no selectable equipment ID.",
+    "Loaded tip uses the unchanged V280 gun muzzle and native hand matrix.",
+    "Native paid shot hides the bolt until its existing cooldown; last round stays empty.",
+    "Native 2D projectile uses the same PNG; drawing changes no projectile state or collision result.",
+    "Static React preview defaults explicitly loaded.",
+    "Isles local and remote presentation transports only an optional bounded boolean; stale or legacy absent bit does not manufacture a loaded round."
+  ],
+  "limits": [
+    "Chromium recipe prepared and compiled only by this agent; actual browser execution and pixel inspection are pending root.",
+    "Isles 3D projectile representation is unchanged.",
+    "2D component registration is provisional visual calibration, not measured canon geometry.",
+    "Generated-unvalidated; not-certified-1-to-1; no admission or publication performed."
+  ],
+  "historicalCataloguesModified": false
+}

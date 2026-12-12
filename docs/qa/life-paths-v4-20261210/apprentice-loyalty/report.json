@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "scope": "Actual production panels/reducers/writer, prepared campaign and native extraction boundaries, test host station coordinates",
+  "fullGameClientNavigation": false,
+  "completeLevelTraversals": 0,
+  "viewport": [
+    1280,
+    390
+  ],
+  "results": [
+    "20 individual dossiers and 120 visible chapter entries",
+    "Archive acceptance persists and next briefing callback receives the actual first mission",
+    "Personal refusal, actual station gate, quota refusal, reload and successful retry preserve one receipt",
+    "Velka final consequence is explained before choice, persists and removes further briefing",
+    "390px touch and reduced motion: readable pending story and functional archive decision"
+  ],
+  "loadedAssetCount": 25,
+  "browserErrors": [],
+  "assetFailures": []
+}

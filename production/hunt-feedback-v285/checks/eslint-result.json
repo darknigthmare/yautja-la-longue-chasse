@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "scope": "All changed app/test/QA files in sequential four-file processes; zero new diagnostics. Two unchanged baseline no-img-element warnings remain in existing forge previews.",
+  "files": [
+    "app/game/ConservationPanelV112.tsx",
+    "app/game/ConservationSpecimenV271.tsx",
+    "app/game/HunterPieceForgeV146.tsx",
+    "app/game/systems/harvestInventoryV112.ts",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+    "app/game/systems/huntTrophySpriteDataV284.ts",
+    "app/game/systems/huntTrophySpriteDataV285.ts",
+    "app/game/systems/hunterCustomizationPersistenceV146.ts",
+    "scripts/qa-hunt-trophy-conservation-v285.mjs",
+    "tests/browser/hunt-trophy-conservation-v285.fixture.jsx",
+    "tests/browser/hunt-trophy-hellhound-v285.mjs",
+    "tests/helpers/huntTrophyConservationV285.mjs",
+    "tests/hunt-corpse-source-work-points-v284.test.mjs",
+    "tests/hunt-trophy-conservation-v285.test.mjs",
+    "tests/hunt-trophy-sprite-art-v284.test.mjs",
+    "tests/trophy-conservation-presentation-v271.test.mjs"
+  ],
+  "runs": [
+    {
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "--format",
+        "json",
+        "app/game/ConservationPanelV112.tsx",
+        "app/game/ConservationSpecimenV271.tsx",
+        "app/game/HunterPieceForgeV146.tsx",
+        "app/game/systems/harvestInventoryV112.ts"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "outputBytes": 77763
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "--format",
+        "json",
+        "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+        "app/game/systems/huntTrophySpriteDataV284.ts",
+        "app/game/systems/huntTrophySpriteDataV285.ts",
+        "app/game/systems/hunterCustomizationPersistenceV146.ts"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "outputBytes": 1078
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "--format",
+        "json",
+        "scripts/qa-hunt-trophy-conservation-v285.mjs",
+        "tests/browser/hunt-trophy-conservation-v285.fixture.jsx",
+        "tests/browser/hunt-trophy-hellhound-v285.mjs",
+        "tests/helpers/huntTrophyConservationV285.mjs"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "outputBytes": 1073
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "--format",
+        "json",
+        "tests/hunt-corpse-source-work-points-v284.test.mjs",
+        "tests/hunt-trophy-conservation-v285.test.mjs",
+        "tests/hunt-trophy-sprite-art-v284.test.mjs",
+        "tests/trophy-conservation-presentation-v271.test.mjs"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "outputBytes": 1074
+    }
+  ],
+  "baseCommit": "5b7d112d05c21a0375431c5bbcd84f374ad9324c",
+  "baselineCommand": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "--format",
+    "json",
+    "--stdin",
+    "--stdin-filename",
+    "app/game/HunterPieceForgeV146.tsx"
+  ],
+  "baselineSourceSha256": "4b9e7002179bd2581f0630ee4480f75773e460965e5c99634f3265dce118ad10",
+  "errors": [],
+  "unexpectedWarnings": [],
+  "unchangedBaselineWarnings": [
+    {
+      "file": "app/game/HunterPieceForgeV146.tsx",
+      "ruleId": "@next/next/no-img-element",
+      "severity": 1,
+      "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+      "line": 677,
+      "column": 11,
+      "nodeType": "JSXOpeningElement",
+      "endLine": 679,
+      "endColumn": 98
+    },
+    {
+      "file": "app/game/HunterPieceForgeV146.tsx",
+      "ruleId": "@next/next/no-img-element",
+      "severity": 1,
+      "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+      "line": 689,
+      "column": 11,
+      "nodeType": "JSXOpeningElement",
+      "endLine": 691,
+      "endColumn": 130
+    }
+  ],
+  "sourceSha256": {
+    "app/game/ConservationPanelV112.tsx": "95c1be7df829ef00f85e602b0c24e70d0b1efc96ae59ea3ef64fbd5cc37ee749",
+    "app/game/ConservationSpecimenV271.tsx": "1b1a66b91bdf4fbfdbff27bf2f421c0a994a13ffdf65d1d2623c9055af424a4a",
+    "app/game/HunterPieceForgeV146.tsx": "4c1218014f9c84b38b5d7d349a966bddaffd8dcfe732860929436976ede9e275",
+    "app/game/systems/harvestInventoryV112.ts": "304d90c62970fb9c36f2e84f9807c9198531d0f80e77f53f561ca83504d49cb5",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts": "78a2bd4a1d756a80c53badf12f2111d5263be1e18873723c242a912f16fcd80c",
+    "app/game/systems/huntTrophySpriteDataV284.ts": "ea21f5f3005298aa88e52f60832e1dd7d33356e45ba1d178da6a90d4ccff538b",
+    "app/game/systems/huntTrophySpriteDataV285.ts": "aeaa73ab32c786503dc6cef2c7473caaab718a11631eb5c8513d513ec63310db",
+    "app/game/systems/hunterCustomizationPersistenceV146.ts": "2fe42de73f1003aac2886b8abd3eab048c9150cad9a274ac27d5ba43ab369018",
+    "scripts/qa-hunt-trophy-conservation-v285.mjs": "d5ede76d9d980b82edc5e2f6b040d74511572b5c3d7d50428ced530d07760a6c",
+    "tests/browser/hunt-trophy-conservation-v285.fixture.jsx": "e228e9df32892da442e423ebbeb8c8b44aaefbbc33598739d004b22d87ddb47d",
+    "tests/browser/hunt-trophy-hellhound-v285.mjs": "0dc80346fb676ab721c11bd5eb88c604c622181475d581734e5d391489979cde",
+    "tests/helpers/huntTrophyConservationV285.mjs": "4d0da5abdcb01d60fa287ca3c42b88fb0efa8420d5a318489aca26f6bda6e492",
+    "tests/hunt-corpse-source-work-points-v284.test.mjs": "af345143aae5b80c7f3ee4cee7ae0363882d3663c21c8b7cc9df967b6f09e724",
+    "tests/hunt-trophy-conservation-v285.test.mjs": "721e15147e0ffdff3b8b5f6b902070d86c953529e7a121e687808994fd7f493b",
+    "tests/hunt-trophy-sprite-art-v284.test.mjs": "8976e6b81d85cb63519bb80f882e5e6911b347de294c68de42e24090a2e0c34a",
+    "tests/trophy-conservation-presentation-v271.test.mjs": "48d61f3a9f245e2cd4e25b835fca7a240848e2ff98a2ed3a1cf9850e822e08ee"
+  },
+  "changedDuringCheck": [],
+  "parseErrors": []
+}

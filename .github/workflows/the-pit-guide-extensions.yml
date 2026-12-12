@@ -53,6 +53,7 @@ jobs:
             /public/**/manifest.json
             /public/game/dialogues/v85/bible-dialogues-index.json
             /content/the-pit/les-masques-brises/poses.v209.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'

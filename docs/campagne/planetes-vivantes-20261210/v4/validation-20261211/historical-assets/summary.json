@@ -1,0 +1,14 @@
+{
+  "recordedAtUtc": "2026-12-11T13:07:29.631271+00:00",
+  "sourceCommit": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+  "manifestSha256": "4cea3e6f662fecfbad8da80c0fc2d5c2639ed9d8acb14d2ed5fc04785e928e75",
+  "status": "PASS",
+  "requestedFiles": 71,
+  "verifiedFiles": 71,
+  "materializedFiles": 71,
+  "preservedFiles": 0,
+  "verifiedBytes": 11596578,
+  "admittedInventoryMatches": 7,
+  "diskFreeAfter": 475119616,
+  "failure": null
+}

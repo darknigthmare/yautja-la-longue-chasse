@@ -1,0 +1,58 @@
+{
+  "scripts/qa-isles-vocal-v272.mjs": {
+    "bytes": 19266,
+    "sha256": "c7d30b7fb74b121161387c27db44f9c459e04197c1832ff3563dc0eb4721ec60"
+  },
+  "scripts/qa-isles-multiclient-v272.mjs": {
+    "bytes": 39442,
+    "sha256": "da9bc7a3f5be21b8d90cb0e255612dee29e77fd9d9037feacd20e8b2d8a188dd"
+  },
+  "tests/hunt-opening-v78.test.mjs": {
+    "bytes": 7538,
+    "sha256": "8a6d119453455cd6eb69f9d5b238dfdd1ed6fe79000c024968640cad03165fb7"
+  },
+  "tests/hunt-support-native-v4.test.mjs": {
+    "bytes": 32734,
+    "sha256": "abf9416ed29620bef2768c771f73a52a2b7da88a27898a7e328bcb807ba58a6d"
+  },
+  "tests/companion-death-campaign-v4.test.mjs": {
+    "bytes": 18661,
+    "sha256": "33364984dd293857202a76cd01be81224a932fe5e464a39cbf75c93db17a7e33"
+  },
+  "tests/helpers/game-client-life-v5.mjs": {
+    "bytes": 4684,
+    "sha256": "8f31c96c245c56254f09e5efbfa84518533828c905e3778976b3451230128e5e"
+  },
+  "tests/helpers/chronology-campaign-v8.mjs": {
+    "bytes": 8171,
+    "sha256": "dfd05712f04ec2c798807eadc8455360a1131ffb43a321fecf8a02b9d288061c"
+  },
+  "tests/helpers/game-client-planetary-write-v1.mjs": {
+    "bytes": 934,
+    "sha256": "e9db3c03e67b70724bf4ed08e83b5bf57e88fda8528bfd853a9f201c2991b54d"
+  },
+  "tests/life-campaign-v5.test.mjs": {
+    "bytes": 12194,
+    "sha256": "9d9dbe7eca726a20e33446dbd9ecebac7747da3b5005315aaf922993e7f9b0af"
+  },
+  "tests/chronology-campaign-v8.test.mjs": {
+    "bytes": 15501,
+    "sha256": "cab2d8f8b71052b5b4e00d50206c155573f3540739d09968f6b59bfddc15cebc"
+  },
+  "tests/chronology-deceased-v9.test.mjs": {
+    "bytes": 11603,
+    "sha256": "a615b0c50a34ec38ecdbd3d2fd3e07ab4dff0cb37989287e3c0009e0cd724854"
+  },
+  "app/game/GameClient.tsx": {
+    "bytes": 779183,
+    "sha256": "903494e4120831bd0bb6e3b301e3058a45ccd5e57f83ef6c8fae8349f3808171"
+  },
+  "app/game/HuntCanvas.tsx": {
+    "bytes": 1241101,
+    "sha256": "9bc74a8abecf724ea9b081af1ad3f05701fc8bfd99beaeff77aa595c081ffd23"
+  },
+  "app/game/IslesModeV1.tsx": {
+    "bytes": 257171,
+    "sha256": "3e4536ffbabab8d27941721ae8c5b3092353800e1b979d8a694b549bfec27ea0"
+  }
+}

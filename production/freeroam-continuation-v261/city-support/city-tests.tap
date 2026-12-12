@@ -1,0 +1,13 @@
+✔ the separate City short-mount study resolves only its exact source and does not replace HCG (2.540348ms)
+✔ the three native crops reconstruct every RGBA pixel of the accepted generated master (173.760685ms)
+✔ selecting and restoring the study keeps body, acquisition, loadout and family mechanics intact (32.79077ms)
+✔ the visible mounting shoe remains on its anatomical shoulder at either facing and aimed pose (4.455868ms)
+ℹ 30 shoulder contact, uniform scale and visible-aperture checks
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2754.074866

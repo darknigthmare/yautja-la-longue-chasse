@@ -1,0 +1,116 @@
+{
+  "sourceCommit": "e5e3251975fca52dc729fc5a5f08dffa7d209d90",
+  "parent": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
+  "runnerCommit": "c07ed6d1e9cbc776da7ef3b3e01723de42d029ab",
+  "workflowRunId": 48975883007,
+  "jobId": 150637110711,
+  "conclusion": "success",
+  "checkedOutExactSource": true,
+  "observed": "2026-12-12T12:53:52Z",
+  "testOnlyChange": {
+    "tests/regional-lifecycle-v94.test.mjs": "4754d592eff37382c38e9597b8c398670f4e8cff"
+  },
+  "tests": {
+    "regionalAndReserve": 74,
+    "hydrationSafeguards": 9
+  },
+  "browser": {
+    "V264": {
+      "status": "PASS",
+      "scenarios": 4,
+      "captures": 8,
+      "assets": 62,
+      "errors": [],
+      "missing": [],
+      "httpFailures": [],
+      "changedSources": []
+    },
+    "V265": {
+      "status": "PASS",
+      "scenarios": 14,
+      "captures": 28,
+      "assets": 91,
+      "errors": [],
+      "missing": [],
+      "httpFailures": [],
+      "changedSources": []
+    },
+    "V266": {
+      "status": "PASS",
+      "scenarios": 57,
+      "captures": 12,
+      "assets": 240,
+      "errors": [],
+      "missing": [],
+      "httpFailures": [],
+      "changedSources": []
+    }
+  },
+  "scope": "Same game as the parent. Additional fixture for regional lifecycle only. Independent component runs with unchanged assertion thresholds. Source run, not certification of an end-to-end campaign or target hardware.",
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Checkout exact source and bounded resources",
+      "conclusion": "success"
+    },
+    {
+      "name": "Node 24",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check declared-input hydration safeguards",
+      "conclusion": "success"
+    },
+    {
+      "name": "Materialize exact declared runtime sources before qualification",
+      "conclusion": "success"
+    },
+    {
+      "name": "Record the exact checked out source for every new recipe",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install unchanged lock without lifecycle scripts",
+      "conclusion": "success"
+    },
+    {
+      "name": "Typecheck complete source",
+      "conclusion": "success"
+    },
+    {
+      "name": "Region and passage image ownership, deployment labels and atlas dimensions",
+      "conclusion": "success"
+    },
+    {
+      "name": "Actual Forge choices, confirmation, reload and decoded source-bound rendering",
+      "conclusion": "success"
+    },
+    {
+      "name": "V265 Forge choices, confirmation, reload and exact-source rendering",
+      "conclusion": "success"
+    },
+    {
+      "name": "Actual V266 exclusive wrists, eight anatomies and delayed seventh image",
+      "conclusion": "success"
+    },
+    {
+      "name": "Reject tracked source changes after qualification",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Node 24",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Checkout exact source and bounded resources",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ]
+}

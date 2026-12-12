@@ -1,0 +1,26 @@
+✔ only explicit public mechanical cues cross the boundary; Feral has no hose release or private HUD audio (7.529142ms)
+✔ real lifecycle events use native rig heights and retain the actual ground point after the pickup cursor disappears (2.027779ms)
+✔ closed, byte-bounded envelopes reject internal sounds, invalid profiles, history, owner IDs and accessors (1.910453ms)
+✔ sender drops unavailable calls and bounds starts while retaining one immediate owner stop (0.511977ms)
+✔ fresh events bind exact identity/session/revision and consume stale, future, foreign or already used sequences (2.835189ms)
+✔ confirmed pause blocks events without consulting interpolated phases; unpause never replays the prior batch (1.014289ms)
+✔ late admission and old physical baselines create no audio history (0.666449ms)
+✔ the dispatcher skips join baselines and never infers an onset from a visual gesture, calibration or duplicate receipt (0.984405ms)
+✔ a later latch does not truncate an already audible air release; each expires at its own source deadline (0.429574ms)
+✔ stereo and attenuation use world metres; a ground impact remains at its contact when the owner moves (0.368002ms)
+✔ blocked autoplay and out-of-range events are consumed, with no deferred playback on unlock or approach (0.267831ms)
+✔ pause, hidden, owner stop, reconnect and disposal cannot cut another owner or resurrect a suspended sound (0.463645ms)
+✔ source pause, stale membership and a backwards observer clock establish silent baselines (0.180911ms)
+✔ peer and simultaneous sound budgets remain bounded without touching a local channel (0.355743ms)
+✔ two actual production WebSocket clients transmit physical cues once, exclude join replay and stop before the75ms state throttle (932.04788ms)
+✔ room coalescing publishes prerequisites before audio and excludes a newly joined seat from a pending event (4.433123ms)
+✔ production Realtime clients carry explicit cues, reject stale source sessions and never reannounce audio to a late peer (116.393929ms)
+✔ the real scene-audio channel crops elapsed synthesis and routes every source through its owned stereo bus to shared effects (1.566087ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1651.326333

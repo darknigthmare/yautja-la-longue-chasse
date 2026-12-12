@@ -1,0 +1,26 @@
+{
+  "schema": "yautja.independent-qa-script-review.v282",
+  "sourceBaseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "originalChecks": 18,
+  "currentChecks": 18,
+  "originalAssertions": 72,
+  "currentAssertions": 72,
+  "allOriginalMarkCallsIdentical": true,
+  "allOriginalAssertCallsIdentical": true,
+  "chromiumLaunchExpressionIdentical": true,
+  "pageCreationExpressionIdentical": true,
+  "originalLaunch": [
+    "chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? \"/tmp/chromium\",\n    headless: true, ignoreDefaultArgs: [\"--disable-dev-shm-usage\"],\n    args: [\"--no-sandbox\", \"--disable-accelerated-2d-canvas\"] })"
+  ],
+  "originalPage": [
+    "browser.newPage({ viewport: { width: 1280, height: 960 }, deviceScaleFactor: 1, hasTouch: true })"
+  ],
+  "sourceHashBeforeDeadlineFix": "b28e80a39565014b32d4c4c2926da2f4196b4f3c45a68b4764cef949f4ff0f37",
+  "initialDiagnosticFinding": {
+    "blocking": true,
+    "code": "UNBOUNDED_OPTIONAL_CDP_OBSERVATION",
+    "neverResolvingCdpRequestSettledAfter150Ms": false,
+    "diagnosticEvents": [],
+    "sourceObservation": "The exact sampleResources initializer is awaited by ready(); it has no deadline. The installed CDPSession.send uses kNoTimeout. A pending CDP response prevents the original readiness gate from running."
+  }
+}

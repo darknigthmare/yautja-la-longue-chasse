@@ -1,0 +1,38 @@
+{
+  "executedAt": "2026-12-10T21:49:17.053Z",
+  "scope": "Native reducers plus the pre-fix numeric UI stale guard; not a browser execution.",
+  "sourceHashes": {
+    "app/game/WarpPrototypeSearchSceneV10.tsx": "aeb53c07d88f4386733096504dffbacde4e02afffd306d391b0af57a45824e9d",
+    "app/game/systems/warpPrototypeSearchV10.ts": "bf670b15b24fdc96eb9891705b2f47b2c16c4ab445b80b5640b52da7079af9e3",
+    "app/game/systems/warpPrototypeLeadV9.ts": "b8a34edcc94cd019ecca21d40fbe4a24babf9dbcdf3fccb7c3e7602835b3f0be"
+  },
+  "aRevision": 2,
+  "bRevision": 2,
+  "aValid": "valid",
+  "bValid": "valid",
+  "aPosition": {
+    "x": 13.302299,
+    "y": 80
+  },
+  "bPosition": {
+    "x": 10.697701,
+    "y": 80
+  },
+  "pendingCommand": {
+    "type": "fly",
+    "x": 0,
+    "y": -1,
+    "ticks": 1,
+    "expectedRevision": 2
+  },
+  "numericGuardMarksStale": false,
+  "retryAccepted": true,
+  "expectedPosition": {
+    "x": 14.654842,
+    "y": 78.697701
+  },
+  "actualPosition": {
+    "x": 9.345158,
+    "y": 78.697701
+  }
+}

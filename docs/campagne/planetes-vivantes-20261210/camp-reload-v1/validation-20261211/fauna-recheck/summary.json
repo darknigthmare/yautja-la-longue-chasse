@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "qualifiedAt": "2026-12-11T10:53:12.163656+00:00",
+  "scope": "Existing V3 fauna recipe native camp-hold timing; historical cargo and recharge compatibility",
+  "head": "b281d31fac0823dd44636b9988153128db9fb7dd",
+  "branch": "work/planetes-services-20261211",
+  "changedRepositoryFilesInThisTask": [
+    "scripts/qa-planetary-fauna-browser-v3.mjs"
+  ],
+  "recipe": {
+    "successCondition": "actual camp objective complete AND existing native enemy active",
+    "nativeBudget": "remaining actual site.holdSeconds + 0.25 native seconds for tick/poll alignment",
+    "wallGuardMs": 60000,
+    "readsOnly": true,
+    "extraFailureConditions": [
+      "native elapsed exceeds deadline",
+      "run identity changes or native clock regresses",
+      "wall guard expires"
+    ]
+  },
+  "priorCi": {
+    "runId": 48765545953,
+    "jobId": 149916197816,
+    "artifactId": 16512791607,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48765545953/artifacts/16512791607",
+    "artifactZipSha256": "d4153f0e1a23d03b5ee446554b16c9dcfc74d9c971f57c888458e060004c673a",
+    "elapsedAtFailure": 6.499999999999982,
+    "wallElapsedSeconds": 31.339,
+    "oldWallTimeoutMs": 12000,
+    "campHoldSecondsFromUnchangedAuthoredSource": 4,
+    "diagnosticLimit": "The prior CI report did not record heldSeconds or elapsed on arrival; its exact partial hold cannot be reconstructed as an observed fact."
+  },
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--check",
+        "scripts/qa-planetary-fauna-browser-v3.mjs"
+      ],
+      "exitCode": 0,
+      "rawLog": "syntax.log"
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "node_modules/eslint/bin/eslint.js",
+        "scripts/qa-planetary-fauna-browser-v3.mjs",
+        "--max-warnings",
+        "0"
+      ],
+      "exitCode": 0,
+      "rawLog": "lint.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "scripts/qa-planetary-fauna-browser-v3.mjs"
+      ],
+      "exitCode": 0,
+      "rawLog": "diff-check.log"
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=768",
+        "scripts/qa-planetary-fauna-browser-v3.mjs"
+      ],
+      "environment": {
+        "PLANETARY_FAUNA_UI_QA_OUT": "/workspace/scratch/4d274cd880e5/planetary-fauna-camp-wait-20261211-pcz5wc8u/browser"
+      },
+      "exitCode": 0,
+      "rawLog": "browser.log",
+      "report": "browser/report.json",
+      "assertions": 56,
+      "status": "passed",
+      "errors": 0,
+      "missingAssets": 0,
+      "screenshots": 10,
+      "browser": "158.0.8127.0",
+      "sourceHashesChecked": 17,
+      "changedSourcesDuringRun": []
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=768",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "tests/planetary-camp-cargo-v1.test.mjs",
+        "tests/planetary-camp-reload-v1.test.mjs",
+        "tests/planetary-expeditions-v1.test.mjs",
+        "tests/planetary-journal-save-v2.test.mjs",
+        "tests/planetary-camp-level-v2.test.mjs",
+        "tests/planetary-root-dispatch-v3.test.mjs"
+      ],
+      "exitCode": 0,
+      "rawLog": "domain-compat.log",
+      "tests": 59,
+      "pass": 59,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 25269.516322
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "node_modules/eslint/bin/eslint.js",
+        "app/dev/recent-additions.ts",
+        "app/game/PlanetaryCampCargoPanelV1.tsx",
+        "app/game/PlanetaryExpeditionV1.tsx",
+        "app/game/systems/planetaryCampCargoV1.ts",
+        "scripts/qa-planetary-camp-reload-browser-v1.mjs",
+        "tests/browser/planetary-camp-reload-v1.fixture.tsx",
+        "tests/planetary-camp-reload-v1.test.mjs",
+        "scripts/qa-planetary-fauna-browser-v3.mjs",
+        "--max-warnings",
+        "0"
+      ],
+      "exitCode": 0,
+      "rawLog": "lint-final.log",
+      "files": 8,
+      "warnings": 0
+    }
+  ],
+  "campActivationWaits": [
+    {
+      "scenario": "charognard",
+      "status": "complete",
+      "nativeBudgetSeconds": 3.9333333333333336,
+      "nativeDeadline": 7.1333333333333275,
+      "wallGuardMs": 60000,
+      "wallElapsedMs": 10583,
+      "nativeElapsedSeconds": 3.749999999999987,
+      "startElapsed": 3.1999999999999935,
+      "startHeldSeconds": 0.31666666666666665,
+      "requiredHoldSeconds": 4,
+      "endElapsed": 6.949999999999981,
+      "endHeldSeconds": 4,
+      "campCompleted": true,
+      "sameEnemyActivated": true
+    },
+    {
+      "scenario": "tique",
+      "status": "complete",
+      "nativeBudgetSeconds": 3.9333333333333336,
+      "nativeDeadline": 7.1333333333333275,
+      "wallGuardMs": 60000,
+      "wallElapsedMs": 10054,
+      "nativeElapsedSeconds": 3.749999999999987,
+      "startElapsed": 3.1999999999999935,
+      "startHeldSeconds": 0.31666666666666665,
+      "requiredHoldSeconds": 4,
+      "endElapsed": 6.949999999999981,
+      "endHeldSeconds": 4,
+      "campCompleted": true,
+      "sameEnemyActivated": true
+    }
+  ],
+  "currentSourceSha256": {
+    "app/dev/recent-additions.ts": "62da0b413ae23d5390d573ab04b31bf47646fbb249340c3be8c12cd01b05531f",
+    "app/game/PlanetaryCampCargoPanelV1.tsx": "f407c8b167c0c001a8981350ce21e398fb98ff030e8b1fa6a5c4bff1e327c437",
+    "app/game/PlanetaryExpeditionV1.tsx": "2b4887f20f8a69a137837d70e4fd480b0ba882396cdbb8722d4e2057f277f282",
+    "app/game/systems/planetaryCampCargoV1.ts": "75cbf3e418caa35c31a1d69f350908407e1e71f151e8fb4b9ed2aa9e76c3602a",
+    "scripts/qa-planetary-camp-reload-browser-v1.mjs": "5b60509486611974963bb051755c8dab68330afeccdd56b3f126ff8c9449eab3",
+    "tests/browser/planetary-camp-reload-v1.fixture.tsx": "fbb8ea15800178ddd667099428a33cf9d07d4896f208e3ea229b241a703fdcce",
+    "tests/planetary-camp-reload-v1.test.mjs": "8230c074d878f9119775f64f4c90f7f01b23cec9498bf325a3b3d3f22908f1fd",
+    "scripts/qa-planetary-fauna-browser-v3.mjs": "cc375059c1b31ece2c95e79c8564e0ff52edd8af22c40fe24f938ac19d6db93f"
+  },
+  "artifactSha256": {
+    "syntax.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "diff-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "browser.log": "ae50a2e60f31a0a6643aa1f267c1b0d3c245f9389485a92d74bed89073be8cf5",
+    "browser/report.json": "876464b82536f47554bff6a22f7c8075615b552d2aed95e249b310b5881a8cee",
+    "domain-compat.log": "01883b744b184a508366596f7eb6ca51bd85418cf868c5c7536e5661b0378272",
+    "lint-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recipe.diff": "1907fcfbc2ca1a80c5606bee288c3f3792e5b20fb4ff9c89a7753cb2e2889f53"
+  },
+  "limits": [
+    "No new CI run executed by this agent.",
+    "No renderer, engine, fixture or actor modified by this task.",
+    "Browser proof is software Canvas at 1440x1200 with the existing declared geometry fixtures; no new artistic validation.",
+    "No full TypeScript compilation performed."
+  ]
+}

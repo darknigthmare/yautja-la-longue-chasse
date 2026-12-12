@@ -1,0 +1,648 @@
+{
+  "createdAt": "2026-12-11T10:53:13.987Z",
+  "base": "f8e21b0206c604a9e4165e7f98dea7a1080e1186",
+  "scope": "15 controlled native Canvas poses, five exact source death cells, same ground/native scale. Zoom 2x for inspection.",
+  "limits": [
+    "Not a played hunt or browser acceptance run.",
+    "No new character texture or artistic 1:1 approval.",
+    "Curled source anatomy is rotated around inspected ankles, not reconstructed behind occluding limbs."
+  ],
+  "sourceSha256": {
+    "app/game/systems/huntSuspendedSourceV283.ts": "635afdcd97d71948fe1a86a99b36bd55e49757958817a946e4acbb8075866895",
+    "app/game/systems/huntRitualPresentationV270.ts": "2546939ce56934f4cf0fd1f5f058f17ff8b2dbda58859fe96417b4e430f1eea1",
+    "app/game/systems/huntCorpseSourceMasksV282.ts": "08acf1bc4fbefc468c6725a599bc8d937e4802d828688644589c6004c11640df",
+    "app/game/systems/huntCorpseSourceFragmentsV283.ts": "a2095d0ae873d6e4120ad200a6f5af56bb36af64a39d1429e4a3d824714f9fd1",
+    "app/game/systems/huntCorpseSourceFallbackV283.ts": "681d2612f01c3b241ff2b6e71e237a5fb9f01532d97dc105d12f41f57673e3df",
+    "scripts/qa-hunt-suspended-source-v283.mjs": "fc884e67fbd48df2672cfea144641f182ea67c32e2ec6dbeba5b804af87579dd"
+  },
+  "assets": [
+    {
+      "speciesId": "colonial-marine",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png",
+      "sha256": "ee0549e4e4c97c4a9ec625069a785f3300313a99b12adbc275d46619ddacdb22",
+      "width": 1536,
+      "height": 192
+    },
+    {
+      "speciesId": "weyland-synth",
+      "path": "/game/sprites/v7/enemies/flora-other/weyland-synth-sheet.png",
+      "sha256": "33f43fc22a82f48dfa9d90f89878a8d59c6f1759e3316e79437b8c58f62ba752",
+      "width": 1536,
+      "height": 192
+    },
+    {
+      "speciesId": "xeno-drone",
+      "path": "/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
+      "sha256": "5c8c72333dd0eead9721e90d1024f96cfc0e33aaec30ff10d2b09cb94d6dd9f9",
+      "width": 1536,
+      "height": 192
+    },
+    {
+      "speciesId": "bad-blood-duelist",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/bad-blood-duelist-sheet.png",
+      "sha256": "0a5c0bd72b7ac615ffc46c72ed137c6bc932b9b73f9f68138982f549a0820d4b",
+      "width": 1536,
+      "height": 192
+    },
+    {
+      "speciesId": "hell-hound-stalker",
+      "path": "/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png",
+      "sha256": "fb86911af183500053142280869a7a8676b077d83e512d501539475564e02204",
+      "width": 1536,
+      "height": 192
+    }
+  ],
+  "poses": [
+    {
+      "speciesId": "colonial-marine",
+      "elapsed": 12,
+      "removedPartIds": [],
+      "sourceScale": 0.2882882882882883,
+      "bodyAngle": 1.65270222886083,
+      "headCutPoint": {
+        "x": 60.00000000000001,
+        "y": 68.76057209997144
+      },
+      "bracePoint": {
+        "x": 62.28142107176909,
+        "y": 55.06346889841048
+      },
+      "torsoCutPoint": {
+        "x": 65.91797195308521,
+        "y": 53.04792772598291
+      },
+      "bounds": {
+        "x": 48.77568284703895,
+        "y": 16.680806543356244,
+        "width": 28.48668105225832,
+        "height": 69.36571557601533
+      },
+      "fragments": [
+        {
+          "id": "near-forearm",
+          "joint": {
+            "x": 151,
+            "y": 175
+          },
+          "angle": 0
+        }
+      ]
+    },
+    {
+      "speciesId": "colonial-marine",
+      "elapsed": 12.42,
+      "removedPartIds": [],
+      "sourceScale": 0.2882882882882883,
+      "bodyAngle": 1.5771799571675174,
+      "headCutPoint": {
+        "x": 63.82991057174882,
+        "y": 68.6158815484706
+      },
+      "bracePoint": {
+        "x": 65.07137527101865,
+        "y": 54.785686914215056
+      },
+      "torsoCutPoint": {
+        "x": 68.5454867499495,
+        "y": 52.50151136007902
+      },
+      "bounds": {
+        "x": 52.414687832832826,
+        "y": 16.97977750955105,
+        "width": 24.97477079806096,
+        "height": 68.12199697691804
+      },
+      "fragments": [
+        {
+          "id": "near-forearm",
+          "joint": {
+            "x": 151,
+            "y": 175
+          },
+          "angle": 0.10877087048196628
+        }
+      ]
+    },
+    {
+      "speciesId": "colonial-marine",
+      "elapsed": 12.42,
+      "removedPartIds": [
+        "head",
+        "limb"
+      ],
+      "sourceScale": 0.2882882882882883,
+      "bodyAngle": 1.5771799571675174,
+      "headCutPoint": {
+        "x": 63.82991057174882,
+        "y": 68.6158815484706
+      },
+      "bracePoint": {
+        "x": 65.07137527101865,
+        "y": 54.785686914215056
+      },
+      "torsoCutPoint": {
+        "x": 68.5454867499495,
+        "y": 52.50151136007902
+      },
+      "bounds": {
+        "x": 52.414687832832826,
+        "y": 16.97977750955105,
+        "width": 24.97477079806096,
+        "height": 68.12199697691804
+      },
+      "fragments": [
+        {
+          "id": "near-forearm",
+          "joint": {
+            "x": 151,
+            "y": 175
+          },
+          "angle": 0.10877087048196628
+        }
+      ]
+    },
+    {
+      "speciesId": "weyland-synth",
+      "elapsed": 12,
+      "removedPartIds": [],
+      "sourceScale": 0.5614035087719298,
+      "bodyAngle": 2.5994032436629144,
+      "headCutPoint": {
+        "x": 60,
+        "y": 84.39823291175188
+      },
+      "bracePoint": {
+        "x": 58.71956443993001,
+        "y": 68.12916932498021
+      },
+      "torsoCutPoint": {
+        "x": 55.93852792937075,
+        "y": 74.39229529980221
+      },
+      "bounds": {
+        "x": 9.123283326920983,
+        "y": 13.93259031742106,
+        "width": 95.32228641548974,
+        "height": 97.61664153670115
+      },
+      "fragments": [
+        {
+          "id": "near-forearm",
+          "joint": {
+            "x": 88,
+            "y": 123
+          },
+          "angle": 0
+        }
+      ]
+    },
+    {
+      "speciesId": "weyland-synth",
+      "elapsed": 12.42,
+      "removedPartIds": [],
+      "sourceScale": 0.5614035087719298,
+      "bodyAngle": 2.523880971969602,
+      "headCutPoint": {
+        "x": 65.00977990699798,
+        "y": 84.2089679657272
+      },
+      "bracePoint": {
+        "x": 62.50548517580336,
+        "y": 68.08288806039302
+      },
+      "torsoCutPoint": {
+        "x": 60.20493186471607,
+        "y": 74.53799189475532
+      },
+      "bounds": {
+        "x": 11.598355280190049,
+        "y": 13.489970468127396,
+        "width": 97.14192245220241,
+        "height": 98.73205089129479
+      },
+      "fragments": [
+        {
+          "id": "near-forearm",
+          "joint": {
+            "x": 88,
+            "y": 123
+          },
+          "angle": 0.1
+        }
+      ]
+    },
+    {
+      "speciesId": "weyland-synth",
+      "elapsed": 12.42,
+      "removedPartIds": [
+        "head",
+        "hand"
+      ],
+      "sourceScale": 0.5614035087719298,
+      "bodyAngle": 2.523880971969602,
+      "headCutPoint": {
+        "x": 65.00977990699798,
+        "y": 84.2089679657272
+      },
+      "bracePoint": {
+        "x": 62.50548517580336,
+        "y": 68.08288806039302
+      },
+      "torsoCutPoint": {
+        "x": 60.20493186471607,
+        "y": 74.53799189475532
+      },
+      "bounds": {
+        "x": 11.598355280190049,
+        "y": 13.489970468127396,
+        "width": 97.14192245220241,
+        "height": 98.73205089129479
+      },
+      "fragments": [
+        {
+          "id": "near-forearm",
+          "joint": {
+            "x": 88,
+            "y": 123
+          },
+          "angle": 0.1
+        }
+      ]
+    },
+    {
+      "speciesId": "xeno-drone",
+      "elapsed": 12,
+      "removedPartIds": [],
+      "sourceScale": 0.32160804020100503,
+      "bodyAngle": 1.7276370382600708,
+      "headCutPoint": {
+        "x": 60.000000000000014,
+        "y": 65.00249587972488
+      },
+      "bracePoint": {
+        "x": 64.25812849561501,
+        "y": 52.48888751969322
+      },
+      "torsoCutPoint": {
+        "x": 63.01999120230295,
+        "y": 56.20034441802247
+      },
+      "bounds": {
+        "x": 43.00790081713902,
+        "y": 12.23221814531463,
+        "width": 34.64463675487531,
+        "height": 70.47969870235835
+      },
+      "fragments": [
+        {
+          "id": "tail",
+          "joint": {
+            "x": 96,
+            "y": 140
+          },
+          "angle": 0
+        },
+        {
+          "id": "near-forearm",
+          "joint": {
+            "x": 129,
+            "y": 157
+          },
+          "angle": 0
+        }
+      ]
+    },
+    {
+      "speciesId": "xeno-drone",
+      "elapsed": 12.42,
+      "removedPartIds": [],
+      "sourceScale": 0.32160804020100503,
+      "bodyAngle": 1.6521147665667582,
+      "headCutPoint": {
+        "x": 63.5463618399297,
+        "y": 64.86851754241692
+      },
+      "bracePoint": {
+        "x": 66.84819473246127,
+        "y": 52.06930069046779
+      },
+      "torsoCutPoint": {
+        "x": 65.89361797016443,
+        "y": 55.86359633921852
+      },
+      "bounds": {
+        "x": 46.50482477018771,
+        "y": 12.619863184130464,
+        "width": 31.065180074636388,
+        "height": 69.4865608166542
+      },
+      "fragments": [
+        {
+          "id": "tail",
+          "joint": {
+            "x": 96,
+            "y": 140
+          },
+          "angle": 0.10877087048196628
+        },
+        {
+          "id": "near-forearm",
+          "joint": {
+            "x": 129,
+            "y": 157
+          },
+          "angle": 0.10877087048196628
+        }
+      ]
+    },
+    {
+      "speciesId": "xeno-drone",
+      "elapsed": 12.42,
+      "removedPartIds": [
+        "head",
+        "bone"
+      ],
+      "sourceScale": 0.32160804020100503,
+      "bodyAngle": 1.6521147665667582,
+      "headCutPoint": {
+        "x": 63.5463618399297,
+        "y": 64.86851754241692
+      },
+      "bracePoint": {
+        "x": 66.84819473246127,
+        "y": 52.06930069046779
+      },
+      "torsoCutPoint": {
+        "x": 65.89361797016443,
+        "y": 55.86359633921852
+      },
+      "bounds": {
+        "x": 46.50482477018771,
+        "y": 12.619863184130464,
+        "width": 31.065180074636388,
+        "height": 69.4865608166542
+      },
+      "fragments": [
+        {
+          "id": "tail",
+          "joint": {
+            "x": 96,
+            "y": 140
+          },
+          "angle": 0.10877087048196628
+        },
+        {
+          "id": "near-forearm",
+          "joint": {
+            "x": 129,
+            "y": 157
+          },
+          "angle": 0.10877087048196628
+        }
+      ]
+    },
+    {
+      "speciesId": "bad-blood-duelist",
+      "elapsed": 12,
+      "removedPartIds": [],
+      "sourceScale": 0.3062200956937799,
+      "bodyAngle": 1.6892862859530342,
+      "headCutPoint": {
+        "x": 60.000000000000014,
+        "y": 55.904120629351624
+      },
+      "bracePoint": {
+        "x": 65.7194676627132,
+        "y": 46.716773206588286
+      },
+      "torsoCutPoint": {
+        "x": 66.57376789587795,
+        "y": 49.902299499745006
+      },
+      "bounds": {
+        "x": 46.3221502025869,
+        "y": 13.324859554025785,
+        "width": 33.45887837921512,
+        "height": 70.15758924287735
+      },
+      "fragments": [
+        {
+          "id": "near-hand",
+          "joint": {
+            "x": 139,
+            "y": 176
+          },
+          "angle": 0
+        }
+      ]
+    },
+    {
+      "speciesId": "bad-blood-duelist",
+      "elapsed": 12.42,
+      "removedPartIds": [],
+      "sourceScale": 0.3062200956937799,
+      "bodyAngle": 1.6137640142597216,
+      "headCutPoint": {
+        "x": 62.85988487334796,
+        "y": 55.79607676989286
+      },
+      "bracePoint": {
+        "x": 67.86985950906666,
+        "y": 46.203380737971855
+      },
+      "torsoCutPoint": {
+        "x": 68.9620741540524,
+        "y": 49.31536946257495
+      },
+      "bounds": {
+        "x": 50.94857024930404,
+        "y": 13.642754335542005,
+        "width": 28.776583320845972,
+        "height": 68.88798349934918
+      },
+      "fragments": [
+        {
+          "id": "near-hand",
+          "joint": {
+            "x": 139,
+            "y": 176
+          },
+          "angle": 0.1
+        }
+      ]
+    },
+    {
+      "speciesId": "bad-blood-duelist",
+      "elapsed": 12.42,
+      "removedPartIds": [
+        "head",
+        "hand"
+      ],
+      "sourceScale": 0.3062200956937799,
+      "bodyAngle": 1.6137640142597216,
+      "headCutPoint": {
+        "x": 62.85988487334796,
+        "y": 55.79607676989286
+      },
+      "bracePoint": {
+        "x": 67.86985950906666,
+        "y": 46.203380737971855
+      },
+      "torsoCutPoint": {
+        "x": 68.9620741540524,
+        "y": 49.31536946257495
+      },
+      "bounds": {
+        "x": 50.94857024930404,
+        "y": 13.642754335542005,
+        "width": 28.776583320845972,
+        "height": 68.88798349934918
+      },
+      "fragments": [
+        {
+          "id": "near-hand",
+          "joint": {
+            "x": 139,
+            "y": 176
+          },
+          "angle": 0.1
+        }
+      ]
+    },
+    {
+      "speciesId": "hell-hound-stalker",
+      "elapsed": 12,
+      "removedPartIds": [],
+      "sourceScale": 0.30917874396135264,
+      "bodyAngle": 1.6771891814938007,
+      "headCutPoint": {
+        "x": 60.00000000000001,
+        "y": 62.026500730629095
+      },
+      "bracePoint": {
+        "x": 62.89223478173156,
+        "y": 43.6791661554961
+      },
+      "torsoCutPoint": {
+        "x": 64.99052276063483,
+        "y": 47.32356106622286
+      },
+      "bounds": {
+        "x": 49.102423235973404,
+        "y": 15.649053119912097,
+        "width": 31.701579988906673,
+        "height": 69.8707217729966
+      },
+      "fragments": [
+        {
+          "id": "tail",
+          "joint": {
+            "x": 68,
+            "y": 112
+          },
+          "angle": 0
+        },
+        {
+          "id": "near-paw",
+          "joint": {
+            "x": 120,
+            "y": 115
+          },
+          "angle": 0
+        }
+      ]
+    },
+    {
+      "speciesId": "hell-hound-stalker",
+      "elapsed": 12.42,
+      "removedPartIds": [],
+      "sourceScale": 0.30917874396135264,
+      "bodyAngle": 1.601666909800488,
+      "headCutPoint": {
+        "x": 63.321821516378044,
+        "y": 61.90100532331136
+      },
+      "bracePoint": {
+        "x": 64.82149654604186,
+        "y": 43.387748374575104
+      },
+      "torsoCutPoint": {
+        "x": 67.18877487683585,
+        "y": 46.86343823592556
+      },
+      "bounds": {
+        "x": 53.80947077209516,
+        "y": 15.808595557057732,
+        "width": 27.082904394928413,
+        "height": 68.61843147692205
+      },
+      "fragments": [
+        {
+          "id": "tail",
+          "joint": {
+            "x": 68,
+            "y": 112
+          },
+          "angle": 0.10877087048196628
+        },
+        {
+          "id": "near-paw",
+          "joint": {
+            "x": 120,
+            "y": 115
+          },
+          "angle": 0.09
+        }
+      ]
+    },
+    {
+      "speciesId": "hell-hound-stalker",
+      "elapsed": 12.42,
+      "removedPartIds": [],
+      "sourceScale": 0.30917874396135264,
+      "bodyAngle": 1.601666909800488,
+      "headCutPoint": {
+        "x": 63.321821516378044,
+        "y": 61.90100532331136
+      },
+      "bracePoint": {
+        "x": 64.82149654604186,
+        "y": 43.387748374575104
+      },
+      "torsoCutPoint": {
+        "x": 67.18877487683585,
+        "y": 46.86343823592556
+      },
+      "bounds": {
+        "x": 53.80947077209516,
+        "y": 15.808595557057732,
+        "width": 27.082904394928413,
+        "height": 68.61843147692205
+      },
+      "fragments": [
+        {
+          "id": "tail",
+          "joint": {
+            "x": 68,
+            "y": 112
+          },
+          "angle": 0.10877087048196628
+        },
+        {
+          "id": "near-paw",
+          "joint": {
+            "x": 120,
+            "y": 115
+          },
+          "angle": 0.09
+        }
+      ]
+    }
+  ],
+  "image": {
+    "path": "source-carcasses.png",
+    "sha256": "402b8778c4ccffdd15e6b4342904a3a8c17d543457cc8f0bfdb2c4b5b2dd5f92",
+    "width": 1200,
+    "height": 820
+  }
+}

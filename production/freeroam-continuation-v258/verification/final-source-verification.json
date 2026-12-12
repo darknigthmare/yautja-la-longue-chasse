@@ -1,0 +1,120 @@
+{
+  "createdAt": "2026-12-10T08:37:08.122470+00:00",
+  "branch": "fix/modular-characters-recovery-v258-20261210",
+  "baseline": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "scope": "Sources finales du lot V258 et correspondance des quatre reçus navigateur retenus ; pas build ou campagne complète",
+  "browserReceipts": [
+    {
+      "path": "production/freeroam-continuation-v258/official-equipment/latest-report.json",
+      "status": "PASS",
+      "sourceCount": 776,
+      "changedSinceExecution": [],
+      "sha256": "8ec92486992d21aabbd3734886c4d3e4eaa25f60863358594fd479352e3fc1d4"
+    },
+    {
+      "path": "production/freeroam-continuation-v258/feral-medicomp/latest-report.json",
+      "status": "PASS",
+      "sourceCount": 870,
+      "changedSinceExecution": [],
+      "sha256": "358fbde8735ea3a2b885e15ab3b749f3330c1528b54bf914cce373bfb2f181bd"
+    },
+    {
+      "path": "production/freeroam-continuation-v258/image-recovery/latest-report.json",
+      "status": "PASS",
+      "sourceCount": 786,
+      "changedSinceExecution": [],
+      "sha256": "aff0504c12bf7ab0403aeaa2df6aae2003c609ff2b069f1db9342674a241f28f"
+    },
+    {
+      "path": "production/freeroam-recovery-v258/transports/seat-review-report.json",
+      "status": "passed",
+      "sourceCount": 8,
+      "changedSinceExecution": [],
+      "sha256": "abb7611c6755a21a45f42d62b0bdbe5e1ab43b32458c4bdcf586a36129f3627c"
+    }
+  ],
+  "sourceHashes": {
+    "app/game/GameClient.tsx": "e6954185501a354b28721448cea77c21636591d2187245c9acfe83907001298a",
+    "app/game/HuntCanvas.tsx": "289930161546235101acf7eb789dc3e04bfa3239bd7fcae44ed7af4b04576463",
+    "app/game/HunterLookBasics.tsx": "eed8be5495582249e1d69f0f2123dfbdabb2d83e800eb9a4f6c01ac22216e258",
+    "app/game/HunterOfficialEquipmentChoiceV258.tsx": "5b2e60a37d2c67bbde8c2f1dd892eaaa7c28266cf50ccf4e4e219dea8ca823d9",
+    "app/game/HunterOfficialVariantArchiveV181.tsx": "cb7e50479b6ef47d9520e12e139b1c249d9413c1298837abab1969116ad84574",
+    "app/game/HunterPieceForgeV146.tsx": "b8e6ebc3421c21ad45bdd776bb14cb2f442281d076929593864ffe2530bbccb4",
+    "app/game/HunterRigPreview.tsx": "51b1db49797f27541bc0f16daf03f42a92282157a7bbd1066924f1d31e0c1416",
+    "app/game/MobilityGarage.tsx": "d3b7b46b113c6445ce0579e0399529458323372fe1b3a33faa574f872a8129bb",
+    "app/game/MountRidingYardV156.tsx": "22c0a4cb816c9960511a4ef228c1aa0d3c39d4d5cf08d832e200fcbc27ba56f4",
+    "app/game/MountedHunterPreview.tsx": "21f9bf84d98378deb91f937fb582dbcd9f161d44c86923d35666ddf1daab3fab",
+    "app/game/OfficialEquipmentLayersV258.tsx": "f5a3600293d6421974572a9b3e64d53053fbf9ea73d779e8cd2c33bd653dc842",
+    "app/game/UserHunterVariantEditor.tsx": "016dd0bdf1317a787720bacc9c15fe6ae94c8d7ff50ffdc11b0d175a6987aab2",
+    "app/game/UserMountedAnimationWorkbench.tsx": "8b64a5858526d8ac37deec83f0aa14e8785224d479706b716c17ef6a809d24a9",
+    "app/game/data/feralMedicompV258.json": "41008d49d12cabb7d21a33f2bf99241ff77773fa5fd5cbf8db84ca06de257afc",
+    "app/game/data/homeworldTraversalProfilesV258.json": "52db5596e4487eed9b3a6bc2f02101636bc506a52ae92ecff6a9d2b34d458b36",
+    "app/game/data/hunterMuzzleFlashV258.json": "ec373c606215030c9dd9d7e42f2c831cc6c0ca07a95bce758369cfa03ed71295",
+    "app/game/data/officialEquipmentArsenalLinksV258.json": "366a524d6a7708df6fb2d8967f8a8dd38ecd866957a827fcc8de2c2091931a2e",
+    "app/game/data/officialEquipmentV258.json": "a225327c986ab50e6bca5428a685c1d392ac857c4b392c4f8a157536b7959eb7",
+    "app/game/data/producedArsenal.json": "bbe2cd82705532f645449f7afcc0da5a168f893009d52852578b03a2cacd73b5",
+    "app/game/feralMedicompV258.ts": "b5692ab01b85de1dd17276eabde228d9fe89c165771e54e1870dc66ee3fc8189",
+    "app/game/homeworldTraversalAvatarV246.ts": "9fcb1a4f70f5c76f3cd1b6409e5f535ce4c19a948741cbdd1c08ed18804b22a4",
+    "app/game/homeworldTraversalOccupantV253.ts": "459e4ee676a37549c95a52b3ded92b036479d40f0c039133af116f169be837a3",
+    "app/game/homeworldTraversalProfilesV252.ts": "54df517b8762d044b0663997ce297b9efd6f53478971530d7274b0c77933df67",
+    "app/game/homeworldTraversalRiderV246.ts": "579b4b9279d6062f3379e9563e2bd5956441b9cee4285552cda0f50e28918f4d",
+    "app/game/homeworldTraversalSupportFitV258.ts": "906766b2c862e67a3528d8ff216e56e59f5a62e2c235df21e82a54cb4d177ebb",
+    "app/game/hunterCustomizationCoverageV249.ts": "2189ec19e8b97eb77d02352aa1aae121ffbd0addaabba1b6f5c6aa45d5bbf303",
+    "app/game/hunterEquipmentReadinessV258.ts": "a6e5c4279f47a9f49f9a65aac2193f2954a2580621f0981984125ee716958e77",
+    "app/game/hunterMuzzleFlashV258.ts": "d75416e5e50171f1cdefd41d86afc9a480635144a27cb12b0be2d2b7ed779711",
+    "app/game/hunterOfficialArsenalLinksV251.ts": "7bf384a06b10f015ec8bee78b75e78cd64f963d55b72d296d79fc9284d5291f9",
+    "app/game/hunterOfficialEquipmentArsenalV258.ts": "f162856a0f68be5226aaedc3f5f0d115c7e308118e48718a0bc3d33514122156",
+    "app/game/hunterOfficialEquipmentV258.ts": "231d921a1c0b6d7ff836c919a8207704532dd6a39a485f9e36d43c126088762a",
+    "app/game/hunterOfficialVariantsV181.ts": "77a1ce884ed558bcdf4f5669dff777ef3cdf71e03092bd0f76e69e1e332d6232",
+    "app/game/systems/medicompPresentationV270.ts": "797de8e106346649312d0f93d4011771e9141be09c31f90e4622246c583a3413",
+    "app/game/useHunterImageRecoveryV258.ts": "35e2e70f6a651d48258bcdc9809659d6aef83a845c4bae8b13e7e38fd5e50547",
+    "scripts/audit-modular-recovery-v258.mjs": "73d12ad0d09c658f0c604672770ee45336c06d1e037af5502efe869bb1cd40af",
+    "scripts/build-produced-arsenal-manifest.py": "32b6bb315e72d3d79f30b69a67da24d47dfee6e2d95dba9d09a623b55a63914a",
+    "scripts/qa-feral-medicomp-v258.mjs": "7993aefee4a94de9279d255ebf30424047896343cae1fc852342171d2d7065c2",
+    "scripts/qa-hunter-image-recovery-v258.mjs": "dfef0f6774b80c9a5f50adaff804f6799bb47ea9bebc1770d06ddedb46160e02",
+    "scripts/qa-official-equipment-v258.mjs": "dac699b9f7bbde644066c191793ef30965856ef14a3ead56d51a29b14c40bb93",
+    "scripts/qa-traversal-supports-v258.mjs": "a35fe14d69ed36c226f71e19dd42e154ffca66a0a138f139ca2ac265d46e8aec",
+    "tests/browser/feral-medicomp-v258.fixture.tsx": "3c51c9d6e3b1b5db671858fb2283986cdf407c1f0f38934cb59a8e18e694cfea",
+    "tests/browser/hunter-image-recovery-v258.fixture.tsx": "40b35afd117f3a6c866a247b3c0e947cfe5bbb9b62ba7fc6c952272636e89371",
+    "tests/browser/official-equipment-v258.fixture.tsx": "a62b65b368d09d77f118fa6365d38236bdd247fabf0d86bb340334cc87e66584",
+    "tests/feral-medicomp-v258.test.mjs": "62227982a5b9f4304c6cadf28b851c3d8da45fe0d4992f1bd0aff35a444841a0",
+    "tests/golden-angel-mounted-preload-v252.test.mjs": "66e4e9529660f8a46424cf41d723c8fda7d1cc9da9b39b0bdc5c5849a270257b",
+    "tests/golden-angel-scabbard-render-v252.test.mjs": "20aa8d5154062114180245ce5e54bbdd91f9559a42b76fa8372734b2674790e9",
+    "tests/golden-angel-scabbard-v252.test.mjs": "c19addb237716f2da90589a642fdffd0de5be65f926b77a2a19c67a338ad9a76",
+    "tests/homeworld-traversal-profiles-v251.test.mjs": "e22665846697e1bbeb41e2f4f3023d149c00b85816904f360b3fd72c43722497",
+    "tests/homeworld-traversal-profiles-v252.test.mjs": "e38c27b43fe84c8793610b32cbdf50cb7d0f871e0d0eddd4ce9bd9444ac7e730",
+    "tests/homeworld-traversal-profiles-v253.test.mjs": "bca40ff038cb9f07e7a4347814d0dbc20d37f9c0f1863585471416620858ec6d",
+    "tests/homeworld-traversal-supports-v258.test.mjs": "d0bf6acb03f0f70fd3392e17e986f8e892c9ce76e128a6991ebbf4c1ca3b7df2",
+    "tests/hunter-equipment-hunt-integration-v258.test.mjs": "e715969de6d40719638afe52e5f24685eb31463131a84be5c34d16058c1e541f",
+    "tests/hunter-equipment-traversal-v258.test.mjs": "c2aa22923c9253674fc962dad7c8411fd55bb092926ed32203fc9dfbfd9e6a7b",
+    "tests/hunter-image-recovery-v258.test.mjs": "43157557aff378f9aa55abd4917001f17f735210df70029085e9f9a2e128b8aa",
+    "tests/hunter-muzzle-flash-v258.test.mjs": "bc9e017cd831f91f61669f144fdbc1b743503ddab396c7868afea9cf23603e1b",
+    "tests/hunter-official-arsenal-v251.test.mjs": "a0b6ea38d7841a96fc5e65f8fb67117f07359d858342a1018a5b516417a326b4",
+    "tests/official-equipment-v258.test.mjs": "c784f685c5e17c1943f873c2025e9f9e5ad6191bc16ae8b6e9dd8aa3a9bb12a1",
+    "tests/test_hunter_muzzle_manifest_v258.py": "1477c6816a8d05141532061c03c4a01b60434e38f575e4c6a97655f20a872aed",
+    "tsconfig.freeroam-v258.json": "ead40190d903321ee054ebce42640c6861f3d4a6502bdda61077e850357033da"
+  },
+  "automatedTests": {
+    "node": {
+      "tests": 180,
+      "suites": 0,
+      "pass": 180,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "python": {
+      "passed": 3,
+      "failed": 0
+    },
+    "typescriptExitCode": 0,
+    "eslint": {
+      "files": 50,
+      "errors": 0,
+      "warnings": 3,
+      "exitCode": 0
+    }
+  },
+  "artStatus": "not-certified-1-to-1"
+}

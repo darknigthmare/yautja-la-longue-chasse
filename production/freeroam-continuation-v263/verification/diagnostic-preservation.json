@@ -1,0 +1,25 @@
+{
+  "status": "PRESERVED",
+  "records": [
+    {
+      "path": "production/freeroam-continuation-v263/verification/canopy-ground-navigation-tests.log",
+      "originalArchive": "production/freeroam-continuation-v263/verification/canopy-ground-navigation-tests.log.original.gz",
+      "originalSha256": "1b1d43ba35b65e2457dfcaca54ae3b4a9b9cd1a775b5753817a6fdf44132cf97",
+      "normalizedSha256": "b5bc1fb4af6678df665e8b7de070cbcf6de3f379d4b80a6decfed11c35a5ef0e",
+      "change": "Only trailing spaces and line-end whitespace; the complete original failed diagnostic is retained byte-for-byte in gzip."
+    },
+    {
+      "path": "production/freeroam-continuation-v263/verification/typescript-changed-files.log",
+      "originalArchive": "production/freeroam-continuation-v263/verification/typescript-changed-files-initial.log.gz",
+      "originalSha256": "23c73cd6d5ad8dbe12ca0caecca67301f8647c4df0d6d4ca92644259eb09ad48",
+      "change": "Initial failed semantic diagnostic preserved before the final run replaces the current log; initial structured JSON is also retained."
+    },
+    {
+      "path": "production/freeroam-continuation-v263/verification/eslint-homeworld-256-oom.log",
+      "originalArchive": "production/freeroam-continuation-v263/verification/eslint-homeworld-256-oom.log.original.gz",
+      "originalSha256": "b23bab913f37a4b8f701948b17c22f098df16464c9c717af0712c579a4de162d",
+      "normalizedSha256": "8a73b8f03224f1a3f398294d28c8e27a000f5def22abdb38538b889ee3c0959f",
+      "change": "Only line-end whitespace; complete OOM diagnostic retained byte-for-byte in gzip."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+2026-12-10T13:30:54.6843105Z node:internal/modules/run_main:123
+2026-12-10T13:30:54.6843853Z     triggerUncaughtException(
+2026-12-10T13:30:54.6844265Z     ^
+2026-12-10T13:30:54.6844513Z 
+2026-12-10T13:30:54.6845384Z AssertionError [ERR_ASSERTION]: Final source must preserve the declared current audio producer: app/game/sound.ts
+2026-12-10T13:30:54.6846281Z + actual - expected
+2026-12-10T13:30:54.6846499Z 
+2026-12-10T13:30:54.6846944Z + 'f6f7cde0f28882fad1d5c509b4e05b648043c7e0'
+2026-12-10T13:30:54.6847471Z - '44df195efb746332cb29c919deca7f434cfc0f14'
+2026-12-10T13:30:54.6847770Z 
+2026-12-10T13:30:54.6848503Z     at file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/materialize-bible-runtime-20261203.mjs:183:10 {
+2026-12-10T13:30:54.6849387Z   generatedMessage: false,
+2026-12-10T13:30:54.6849764Z   code: 'ERR_ASSERTION',
+2026-12-10T13:30:54.6850284Z   actual: 'f6f7cde0f28882fad1d5c509b4e05b648043c7e0',
+2026-12-10T13:30:54.6850913Z   expected: '44df195efb746332cb29c919deca7f434cfc0f14',
+2026-12-10T13:30:54.6851409Z   operator: 'strictEqual',
+2026-12-10T13:30:54.6851833Z   diff: 'simple'
+2026-12-10T13:30:54.6852144Z }
+2026-12-10T13:30:54.6852363Z 
+2026-12-10T13:30:54.6852499Z Node.js v22.23.5
+2026-12-10T13:30:54.6907260Z ##[error]Process completed with exit code 1.

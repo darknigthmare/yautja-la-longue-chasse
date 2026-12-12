@@ -53,3 +53,30 @@ test("default and explicit reduced violence omit anatomical resources for raw, p
     }
   }
 });
+
+test("an old counted reserve without an anatomical record never invents a detailed intact specimen", () => {
+  for (const [speciesId,partId] of [
+    ['colonial-marine','skull'],['weyland-synth','head'],['weyland-synth','eye'],
+    ['bad-blood-duelist','mandible'],['xeno-drone','jaw'],['hell-hound-stalker','jaw'],
+  ]) {
+    const markup=render(speciesId,{reducedGore:false,anatomyUnrecordedV285:true,item:{partId,stage:'mounted'}});
+    assert.match(markup,/data-specimen-art="unrecorded"/);
+    assert.match(markup,/data-conservation-mounted/);
+    assert.doesNotMatch(markup,/<image |data-anatomy-sprite-v284|data-conservation-anatomy/);
+  }
+});
+
+test("preparing a human forearm retires its raw flesh crop and preserves the registered anatomy", () => {
+  for(const speciesId of api.HUMAN_SKULL_PREY_IDS_V270){
+    const raw=render(speciesId,{reducedGore:false,item:{partId:'limb',stage:'raw'}});
+    assert.match(raw,/data-conservation-raw-part="limb"/);
+    assert.match(raw,/flayed-human\.png/);
+    for(const stage of ['cleaned','treated','dried','mounted']){
+      const prepared=render(speciesId,{reducedGore:false,item:{partId:'limb',stage}});
+      assert.doesNotMatch(prepared,/flayed-human\.png|data-conservation-raw-part/);
+      assert.match(prepared,/data-anatomy-family-v282="human"/);
+      assert.match(prepared,/data-anatomy-part-v282="limb"/);
+      assert.equal(prepared.includes('data-conservation-mounted'),stage==='mounted');
+    }
+  }
+});

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-10T15:15:04.421Z",
+  "sourceCommit": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+  "status": "FAIL",
+  "stages": [
+    {
+      "stage": "compile",
+      "startedAt": "2026-12-10T15:15:04.428Z",
+      "finishedAt": "2026-12-10T15:15:05.752Z",
+      "code": 0,
+      "signal": null,
+      "samples": 13,
+      "sampleIntervalMs": 100,
+      "sampledPeakTreeRssBytes": 605196288,
+      "limitation": "Sampled process-tree RSS can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    },
+    {
+      "stage": "crossbolt",
+      "startedAt": "2026-12-10T15:15:05.753Z",
+      "finishedAt": "2026-12-10T15:15:35.618Z",
+      "code": 0,
+      "signal": null,
+      "samples": 30,
+      "sampleIntervalMs": 1000,
+      "sampledPeakTreeRssBytes": 1060548608,
+      "limitation": "Sampled process-tree RSS can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    },
+    {
+      "stage": "jotun",
+      "startedAt": "2026-12-10T15:15:35.618Z",
+      "finishedAt": "2026-12-10T15:16:34.574Z",
+      "code": 1,
+      "signal": null,
+      "samples": 59,
+      "sampleIntervalMs": 1000,
+      "sampledPeakTreeRssBytes": 1067655168,
+      "limitation": "Sampled process-tree RSS can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    }
+  ],
+  "temporaryDirectory": "/dev/shm/yautja-isles-v284-R2HiLo",
+  "scope": "Native scene proof with isolated compilation/browser processes. A completed compilation is not a gameplay success.",
+  "cases": [
+    "crossbolt",
+    "jotun",
+    "shield",
+    "drone",
+    "burn"
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Native scene failed: jotun (see its report and memory samples)\n\n1 !== 0\n\n    at orchestrate (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/scripts/qa-isles-phg-v284.mjs:411:14)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/scripts/qa-isles-phg-v284.mjs:424:6",
+  "finishedAt": "2026-12-10T15:16:34.577Z",
+  "reproducibleBundleRetained": false
+}

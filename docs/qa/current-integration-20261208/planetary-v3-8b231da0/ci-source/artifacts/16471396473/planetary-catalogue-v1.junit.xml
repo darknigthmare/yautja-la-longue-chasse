@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="assembled catalogue contains the complete 92 bodies, 18 systems and seven sectors" time="0.001670" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-catalogue-v1.test.mjs"/>
+	<testcase name="all 44 historical identities and their ordering survive the additive extension" time="0.000490" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-catalogue-v1.test.mjs"/>
+	<testcase name="only the eight historical worlds expose campaign mission bridges" time="0.000792" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-catalogue-v1.test.mjs"/>
+	<testcase name="every destination has one physical body and every system has exactly one authored sector" time="0.000674" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-catalogue-v1.test.mjs"/>
+	<testcase name="all twenty moons orbit a real planet or giant in their own system" time="0.000235" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-catalogue-v1.test.mjs"/>
+	<testcase name="extension is idempotent and does not mutate supplied registry or sector collections" time="0.001565" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-catalogue-v1.test.mjs"/>
+	<testcase name="validation catches identity drift, duplicate IDs, foreign parents and missing sector membership" time="0.004691" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-catalogue-v1.test.mjs"/>
+	<testcase name="unknown and non-string identifiers cannot resolve or manufacture a destination" time="0.000155" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-catalogue-v1.test.mjs"/>
+	<!-- tests 8 -->
+	<!-- suites 0 -->
+	<!-- pass 8 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 88.04483 -->
+</testsuites>

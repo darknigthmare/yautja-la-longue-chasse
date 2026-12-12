@@ -70,6 +70,17 @@ function initialSave() {
     if (!recruited.ok) throw new Error(`QA companion fixture: ${recruited.reason}`);
     state.houndsV147 = recruited.state;
   }
+  // Only legacy traversal recipes refer to the original Vharuun sectors and perches.
+  // Configure the draft once, before the first write. Reloads always use the saved route.
+  if (new URLSearchParams(location.search).get('terrain') === 'legacy') {
+    const { state: reserve } = getReserveHuntView(state, context);
+    const prepared = runReserveHuntCommand(state, {
+      type: 'configure', ownerCreatedAt: state.createdAt, expectedRevision: reserve.revision,
+      commandId: 'reserve-qa:legacy-terrain', draft: { ...reserve.draft, worldId: 'vharuun' },
+    }, context);
+    if (!prepared.ok) throw new Error(`QA terrain: ${prepared.message}`);
+    Object.assign(state, prepared.update);
+  }
   const initial = writeSaveWithStatus(state, storage, KEY);
   if (!initial.persisted) throw new Error(`QA fixture: ${initial.failure}`);
   return initial.save;

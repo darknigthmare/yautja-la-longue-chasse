@@ -21,18 +21,19 @@ function act(f,action,options={}){
   assert.equal(f.state.operation,null);
 }
 test("anatomical tables are species-specific and never invent universal human or synthetic meat",()=>{
-  assert.deepEqual(a.anatomyPartsV112("colonial-marine").map(p=>p.action),["harvest-skull","harvest-head","harvest-spine","harvest-limb"]);
+  assert.deepEqual(a.anatomyPartsV112("colonial-marine").map(p=>p.action),["harvest-skull","harvest-head","harvest-spine","harvest-limb","harvest-finger","harvest-ear","harvest-eye","harvest-tooth","harvest-hand","harvest-jaw"]);
   assert.equal(a.anatomyPartsV112("unknown-human").length,0);
-  assert.equal(a.anatomyPartsV112("weyland-synth").length,0);
+  assert.deepEqual(a.anatomyPartsV112("weyland-synth").map(p=>p.action),["harvest-head","harvest-hand","harvest-finger","harvest-eye","harvest-component"]);
+  assert.equal(a.anatomyPartsV112("weyland-synth").some(p=>["bone","skull","spine","tissue","ear","tooth"].includes(p.partId)),false);
   assert.equal(a.anatomyPartsV112("unknown-species").length,0);
-  assert.deepEqual(a.anatomyPartsV112("xeno-drone").map(x=>x.action),["harvest-bone"]);
+  assert.deepEqual(a.anatomyPartsV112("xeno-drone").map(x=>x.action),["harvest-bone","harvest-head","harvest-jaw","harvest-tooth","harvest-claw"]);
   assert.ok(a.anatomyPartsV112("hell-hound-stalker").some(p=>p.action==="harvest-hide"));
   assert.ok(Object.keys(a.ANATOMY_CATALOGUE_V112).length>=35);
 });
 test("the explicit human skull stock admits only the allowlisted worthy combatant and rejects protected or mismatched proof",()=>{
   for(const species of a.HUMAN_SKULL_PREY_IDS_V270){
     const f=scene(species,"human"),parts=a.huntRiteMenuSnapshotV77(f.state,f.context().actor,"body",true,f.options).parts;
-    assert.deepEqual(parts.map(p=>p.action),["harvest-skull","harvest-head","harvest-spine","harvest-limb"]);
+    assert.deepEqual(parts.map(p=>p.action),["harvest-skull","harvest-head","harvest-spine","harvest-limb","harvest-finger","harvest-ear","harvest-eye","harvest-tooth","harvest-hand","harvest-jaw"]);
     assert.equal(parts[0].label,"Crâne et colonne");assert.equal(parts[0].seconds,4.2);
     assert.equal(a.startHuntRiteV77(f.state,"body","harvest-skull",f.context()).accepted,true);
   }

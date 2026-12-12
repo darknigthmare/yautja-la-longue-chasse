@@ -1,0 +1,22 @@
+{
+  "baselineCommit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+  "command": [
+    "python3",
+    "scripts/build-yautja-arsenal-colors.py",
+    "--check"
+  ],
+  "exitCode": 1,
+  "historicReceipt": {
+    "path": "production/yautja-colors-20261207/arsenal-sampling-receipt.json",
+    "sha256": "6af9fe914c9d93f315908d9e738ea5b1b5770daa807f2dfa4f1cb0d89897d739",
+    "bytes": 207235
+  },
+  "sourceCatalogue": {
+    "path": "app/game/data/producedArsenal.json",
+    "sha256": "ed7ed7c02f69b101e44ca6fdfdf02c0981251452d02382ea4eaf6caedd2b12f5"
+  },
+  "palette": {
+    "path": "app/game/data/yautjaArsenalColorPalettes.json",
+    "sha256": "cf1c07cc665e10c02e6b86596cb73bbb3426e8802e80d4143628c9cbd300e19d"
+  }
+}

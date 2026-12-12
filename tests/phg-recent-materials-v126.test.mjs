@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import {PHG_RECENT_CANDIDATES_V126,PHG_RECENT_UPDATES_V126}
   from "../app/game/phgRecentMaterialsV126.ts";
 import {getChromaticMaterialV113,chromaticOverlayStyleV113} from "../app/game/hunterChromaticsV113.ts";
-import {chromaticCanvasSourceV113} from "../app/game/hunterChromaticCanvasV113.ts";
+import {chromaticCanvasSourceV113} from "./helpers/chromatic-canvas-runtime-v113.mjs";
 test("V126 four new material studies, distinct channels and save-safe IDs",()=>{
  assert.equal(PHG_RECENT_CANDIDATES_V126.length,4);
  assert.deepEqual(PHG_RECENT_CANDIDATES_V126.map(x=>x.channel),["armor","skin","armor","outfit"]);

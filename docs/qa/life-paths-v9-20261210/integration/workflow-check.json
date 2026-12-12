@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-10",
+  "scope": "Static pre-CI check of life-paths-v3 workflow, seven new V113 inputs and the 55 native resources declared by the prototype browser capture.",
+  "status": "passed",
+  "head": "6b7c9e086bc4a9c1dd83f3aea992f59bb3eddf63",
+  "workflow": {
+    "path": ".github/workflows/life-paths-v3.yml",
+    "sha256": "8e47c91dac21fc929692ee8a29e935abf680832153c9ef3c6d7b53226325ec2b",
+    "yamlParser": "PyYAML 6.0.3 BaseLoader with duplicate-key rejection; preserves on as a string",
+    "yamlSyntax": "pass",
+    "duplicateKeys": 0,
+    "events": [
+      "push",
+      "pull_request",
+      "workflow_dispatch"
+    ],
+    "newSources": [
+      "app/game/WarpPrototypeLeadSceneV9.module.css",
+      "app/game/WarpPrototypeLeadSceneV9.tsx",
+      "app/game/systems/warpPrototypeLeadCampaignV9.ts",
+      "app/game/systems/warpPrototypeLeadV9.ts",
+      "scripts/qa-warp-prototype-v9.mjs",
+      "tests/browser/warp-prototype-v9.fixture.tsx",
+      "tests/chronology-deceased-v9.test.mjs",
+      "tests/helpers/warp-prototype-campaign-v9.mjs",
+      "tests/warp-prototype-campaign-v9.test.mjs",
+      "tests/warp-prototype-lead-v9.test.mjs",
+      "tests/warp-prototype-wiring-v9.test.mjs"
+    ],
+    "newSourcesHaveExactPushAndPullRequestFilters": true,
+    "changedSourcesChecked": 10,
+    "changedSourcesHavePushAndPullRequestFilters": true,
+    "sparseCheckoutJob": "qualification",
+    "sparseCheckoutConeMode": false,
+    "sparseCheckoutPatterns": 267,
+    "globalTypeScriptCommand": "npx tsc --noEmit --incremental false",
+    "browserCommand": "node scripts/qa-warp-prototype-v9.mjs",
+    "gitDiffCheck": "pass"
+  },
+  "manifest": {
+    "path": "scripts/runtime-v113-inputs.json",
+    "sha256": "510841898d9b6f6319bec014bbb4df7d8e94db33e9aae18feb2531c719a25a70",
+    "addedInputs": [
+      "scripts/qa-warp-prototype-v9.mjs",
+      "tests/browser/warp-prototype-v9.fixture.tsx",
+      "tests/chronology-deceased-v9.test.mjs",
+      "tests/warp-prototype-lead-v9.test.mjs",
+      "tests/warp-prototype-wiring-v9.test.mjs",
+      "tests/warp-prototype-campaign-v9.test.mjs",
+      "tests/helpers/warp-prototype-campaign-v9.mjs"
+    ],
+    "removedInputs": [],
+    "allAddedInputsExist": true,
+    "allAddedInputsCoveredBySparseCheckout": true
+  },
+  "nativeResources": {
+    "manifest": "docs/qa/life-paths-v9-20261210/prototype-browser/assets.json",
+    "manifestSha256": "f4ae6755ddc56135e6432cd125e5867cb1f4b88d44383c9e70179e195ca646a8",
+    "declared": 55,
+    "unique": 55,
+    "totalBytes": 6272489,
+    "exactSparseCheckoutEntries": 55,
+    "existOnDisk": 55,
+    "diskBytesAndSha256Match": 55,
+    "gitBlobHashesMatch": 55,
+    "trackedAtHeadWithSameBlob": 55,
+    "missing": []
+  },
+  "corrections": {
+    "sparseCheckoutAdded": [
+      "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+      "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+      "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp"
+    ],
+    "pushAndPullRequestFiltersAdded": [
+      "app/game/systems/temporalDepartureWarningV1.ts",
+      "scripts/runtime-v113-inputs.json"
+    ]
+  },
+  "limits": [
+    "Static YAML parsing does not execute GitHub Actions expressions.",
+    "This check does not claim a CI run or HTTP response verification; it proves checkout inclusion and file/hash consistency for the 55 declared native assets.",
+    "No build, TypeScript run or test suite was executed for this review."
+  ],
+  "inventory": {
+    "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+    "sha256": "471e6f8b47d4777f6673d42c906c47256abb419f2f00787fc358ed768efb99e7",
+    "files": 6781,
+    "bytes": 2762094978,
+    "declaredTotalsMatchEntries": true,
+    "nativeResourceEntriesMatch": 55,
+    "newInputEntriesMatch": 7,
+    "manifestEntryMatches": true,
+    "workflowEntryMatches": true
+  }
+}

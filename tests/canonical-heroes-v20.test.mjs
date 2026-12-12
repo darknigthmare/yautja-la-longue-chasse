@@ -51,13 +51,14 @@ test('seven missing screen hunters and seven original unrelated memorial Yautja 
  const expectedPilotIds=[...PRE_V3_COMPANION_PILOT_IDS,...EXPECTED_NATIVE_APPRENTICE_IDS_V3];
  assert.deepEqual([...residences.COMPANION_PILOT_IDS].sort(),expectedPilotIds.sort(),
    'native apprentices extend the exact existing pilot catalogue without replacing a source hero or memorial heir');
- assert.equal(loyalties.COMPANION_LOYALTY_CONTRACTS_V1.length,33);
+ const originalLoyalties=loyalties.COMPANION_LOYALTY_CONTRACTS_V1.filter(arc=>!EXPECTED_NATIVE_APPRENTICE_IDS_V3.includes(arc.id));
+ assert.equal(originalLoyalties.length,33,'all thirty-three original stories remain');
  assert.equal(farewells.HISTORICAL_FAREWELL_SCRIPTS_V1.length,12);
  assert.equal(legacy.HISTORICAL_LEGACY_DIALOGUES_V1.length,12);
  assert.equal(new Set(residences.COMPANION_PILOT_IDS).size,expectedPilotIds.length);
  assert.equal(new Set(fate.HISTORICAL_FILM_FATES_V1.map(x=>x.id)).size,12);
- assert.equal(new Set(loyalties.COMPANION_LOYALTY_CONTRACTS_V1.map(x=>x.id)).size,33);
- assert.equal(loyalties.COMPANION_LOYALTY_CONTRACTS_V1.reduce((n,x)=>n+x.chapters.length,0),198);
+ assert.equal(new Set(loyalties.COMPANION_LOYALTY_CONTRACTS_V1.map(x=>x.id)).size,33+EXPECTED_NATIVE_APPRENTICE_IDS_V3.length);
+ assert.equal(originalLoyalties.reduce((n,x)=>n+x.chapters.length,0),198);
  for(const [actor,successor,preset,name,year] of linked){
    const person=historical.historicalYoungBloodV1(actor);
    const heir=heirs.knownYoungBloodProfileV1(successor);

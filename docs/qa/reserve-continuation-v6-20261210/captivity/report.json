@@ -1,0 +1,3589 @@
+{
+  "version": 6,
+  "status": "passed",
+  "startedAt": "2026-12-10T13:29:07.830Z",
+  "finishedAt": "2026-12-10T13:29:20.099Z",
+  "gitHead": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+  "browserVersion": "158.0.8127.0",
+  "scope": "Prepared production DOM/Canvas body comparison over an unchanged native vegetation backdrop; cue disabled versus enabled. No GameClient or campaign traversal.",
+  "limitations": [
+    "Emulated mobile viewport",
+    "No human artistic approval",
+    "Sensor/hidden/clip states are prepared presentation cases",
+    "Not an accessibility contrast-ratio certification"
+  ],
+  "checks": [
+    {
+      "scenario": "desktop",
+      "name": "All native source images decode"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-restrained: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-restrained: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-restrained: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-restrained: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-restrained: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-restrained: Canvas edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-restrained: DOM edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-restrained: real decoded DOM body carries the cue"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-stasis: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-stasis: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-stasis: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-stasis: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-stasis: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-stasis: Canvas edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-stasis: DOM edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-stasis: real decoded DOM body carries the cue"
+    },
+    {
+      "scenario": "desktop",
+      "name": "xeno-stasis: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "desktop",
+      "name": "xeno-stasis: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "desktop",
+      "name": "xeno-stasis: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "xeno-stasis: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "desktop",
+      "name": "xeno-stasis: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "xeno-stasis: Canvas edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "desktop",
+      "name": "xeno-stasis: DOM edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "desktop",
+      "name": "xeno-stasis: real decoded DOM body carries the cue"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-active: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-active: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-active: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-active: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-active: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-active: cue changes no Canvas pixels"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-active: cue changes no DOM pixels"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-active: no captive edge is attached"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-dead: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-dead: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-dead: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-dead: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-dead: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-dead: cue changes no Canvas pixels"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-dead: cue changes no DOM pixels"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-dead: no captive edge is attached"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-outline: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-outline: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-outline: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-outline: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-outline: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-outline: cue changes no Canvas pixels"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-outline: cue changes no DOM pixels"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-outline: no captive edge is attached"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-hidden: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-hidden: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-hidden: cue changes no Canvas pixels"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-hidden: cue changes no DOM pixels"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-hidden: no captive edge is attached"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-clipped: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-clipped: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-clipped: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-clipped: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-clipped: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-clipped: Canvas edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-clipped: DOM edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-clipped: real decoded DOM body carries the cue"
+    },
+    {
+      "scenario": "desktop",
+      "name": "Both renderers preserve the occluding clip"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-transparent: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-transparent: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-transparent: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-transparent: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-transparent: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-transparent: cue changes no Canvas pixels"
+    },
+    {
+      "scenario": "desktop",
+      "name": "amber-transparent: cue changes no DOM pixels"
+    },
+    {
+      "scenario": "desktop",
+      "name": "Paused preview keeps identical body and edge pixels"
+    },
+    {
+      "scenario": "desktop",
+      "name": "Reduced motion and advancing ticks do not pulse a captive edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "All native source images decode"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-restrained: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-restrained: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-restrained: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-restrained: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-restrained: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-restrained: Canvas edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-restrained: DOM edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-restrained: real decoded DOM body carries the cue"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-stasis: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-stasis: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-stasis: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-stasis: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-stasis: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-stasis: Canvas edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-stasis: DOM edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-stasis: real decoded DOM body carries the cue"
+    },
+    {
+      "scenario": "mobile",
+      "name": "xeno-stasis: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "mobile",
+      "name": "xeno-stasis: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "mobile",
+      "name": "xeno-stasis: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "xeno-stasis: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "mobile",
+      "name": "xeno-stasis: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "xeno-stasis: Canvas edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "mobile",
+      "name": "xeno-stasis: DOM edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "mobile",
+      "name": "xeno-stasis: real decoded DOM body carries the cue"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-active: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-active: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-active: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-active: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-active: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-active: cue changes no Canvas pixels"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-active: cue changes no DOM pixels"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-active: no captive edge is attached"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-dead: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-dead: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-dead: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-dead: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-dead: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-dead: cue changes no Canvas pixels"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-dead: cue changes no DOM pixels"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-dead: no captive edge is attached"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-outline: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-outline: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-outline: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-outline: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-outline: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-outline: cue changes no Canvas pixels"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-outline: cue changes no DOM pixels"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-outline: no captive edge is attached"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-hidden: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-hidden: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-hidden: cue changes no Canvas pixels"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-hidden: cue changes no DOM pixels"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-hidden: no captive edge is attached"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-clipped: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-clipped: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-clipped: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-clipped: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-clipped: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-clipped: Canvas edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-clipped: DOM edge gains visible contrast over the same vegetation"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-clipped: real decoded DOM body carries the cue"
+    },
+    {
+      "scenario": "mobile",
+      "name": "Both renderers preserve the occluding clip"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-transparent: cue preserves source, crop, pivot and selected frame"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-transparent: fully opaque source pixels stay identical in Canvas"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-transparent: no pixels change beyond the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-transparent: fully opaque source pixels stay identical in DOM"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-transparent: DOM changes stay within the local edge"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-transparent: cue changes no Canvas pixels"
+    },
+    {
+      "scenario": "mobile",
+      "name": "amber-transparent: cue changes no DOM pixels"
+    },
+    {
+      "scenario": "mobile",
+      "name": "Paused preview keeps identical body and edge pixels"
+    },
+    {
+      "scenario": "mobile",
+      "name": "Reduced motion and advancing ticks do not pulse a captive edge"
+    },
+    {
+      "scenario": "resources",
+      "name": "Sources and original asset bytes stayed stable throughout the recipe"
+    },
+    {
+      "scenario": "resources",
+      "name": "No browser exceptions or missing/failed image requests"
+    }
+  ],
+  "metrics": [
+    {
+      "scenario": "desktop",
+      "id": "amber-restrained",
+      "canvas": {
+        "changed": 2901,
+        "opaquePixels": 1770,
+        "changedOpaque": 0,
+        "edgeSamples": 709,
+        "edgeChanged": 421,
+        "meanEdgeLuminanceGain": 4.16184090267982,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 2901,
+        "opaquePixels": 1770,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 709,
+        "ringChanged": 421,
+        "meanEdgeLuminanceGain": 4.16093568406205,
+        "clippedRightChanged": 1669,
+        "beforeSha256": "2ea81622edf0cbce952a4667cc8782b8c0095e5844207630e012c26a1f0b134b",
+        "afterSha256": "0f1d966a03be0bf7c9e2e11f955055402a22abe1b157bb3e83912433c3a5bd57"
+      }
+    },
+    {
+      "scenario": "desktop",
+      "id": "amber-stasis",
+      "canvas": {
+        "changed": 2902,
+        "opaquePixels": 1770,
+        "changedOpaque": 0,
+        "edgeSamples": 709,
+        "edgeChanged": 422,
+        "meanEdgeLuminanceGain": 4.205403949224266,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 2902,
+        "opaquePixels": 1770,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 709,
+        "ringChanged": 422,
+        "meanEdgeLuminanceGain": 4.204498730606493,
+        "clippedRightChanged": 1669,
+        "beforeSha256": "2ea81622edf0cbce952a4667cc8782b8c0095e5844207630e012c26a1f0b134b",
+        "afterSha256": "94d84eb65b6755d565e3a48e4203c811fee204b780c507a33f8283bd8e159588"
+      }
+    },
+    {
+      "scenario": "desktop",
+      "id": "xeno-stasis",
+      "canvas": {
+        "changed": 4965,
+        "opaquePixels": 0,
+        "changedOpaque": 0,
+        "edgeSamples": 898,
+        "edgeChanged": 600,
+        "meanEdgeLuminanceGain": 7.988946547884183,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 4992,
+        "opaquePixels": 0,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 898,
+        "ringChanged": 622,
+        "meanEdgeLuminanceGain": 9.324217149220466,
+        "clippedRightChanged": 2257,
+        "beforeSha256": "4da0802f4572646e7a24bbb8ef6f46cebe25d2dc2887ccd130b6dde127b25764",
+        "afterSha256": "4a67f85e0caba4485c53b6ce5ab5e56d76bdd20d24c00b97c70e87e731108ea4"
+      }
+    },
+    {
+      "scenario": "desktop",
+      "id": "amber-active",
+      "canvas": {
+        "changed": 0,
+        "opaquePixels": 2966,
+        "changedOpaque": 0,
+        "edgeSamples": 1155,
+        "edgeChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 0,
+        "opaquePixels": 2966,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 1155,
+        "ringChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "clippedRightChanged": 0,
+        "beforeSha256": "d831501827af7e8e0377edb64d844791a6f697594e02dde8e490f72e41f16c05",
+        "afterSha256": "d831501827af7e8e0377edb64d844791a6f697594e02dde8e490f72e41f16c05"
+      }
+    },
+    {
+      "scenario": "desktop",
+      "id": "amber-dead",
+      "canvas": {
+        "changed": 0,
+        "opaquePixels": 1605,
+        "changedOpaque": 0,
+        "edgeSamples": 595,
+        "edgeChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 0,
+        "opaquePixels": 1605,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 595,
+        "ringChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "clippedRightChanged": 0,
+        "beforeSha256": "8e28d0c221b121eb81a5521c6a60a80f4642877fc31021aad63bbae349764158",
+        "afterSha256": "8e28d0c221b121eb81a5521c6a60a80f4642877fc31021aad63bbae349764158"
+      }
+    },
+    {
+      "scenario": "desktop",
+      "id": "amber-outline",
+      "canvas": {
+        "changed": 0,
+        "opaquePixels": 1770,
+        "changedOpaque": 0,
+        "edgeSamples": 709,
+        "edgeChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 0,
+        "opaquePixels": 1770,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 709,
+        "ringChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "clippedRightChanged": 0,
+        "beforeSha256": "2ea81622edf0cbce952a4667cc8782b8c0095e5844207630e012c26a1f0b134b",
+        "afterSha256": "2ea81622edf0cbce952a4667cc8782b8c0095e5844207630e012c26a1f0b134b"
+      }
+    },
+    {
+      "scenario": "desktop",
+      "id": "amber-hidden",
+      "canvas": {
+        "changed": 0,
+        "opaquePixels": 0,
+        "changedOpaque": 0,
+        "edgeSamples": 0,
+        "edgeChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 0,
+        "opaquePixels": 0,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 0,
+        "ringChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "clippedRightChanged": 0,
+        "beforeSha256": "2a0a628ac8931a747f5ea1d2789ec142c667feca517b957a39b6012f34695022",
+        "afterSha256": "2a0a628ac8931a747f5ea1d2789ec142c667feca517b957a39b6012f34695022"
+      }
+    },
+    {
+      "scenario": "desktop",
+      "id": "amber-clipped",
+      "canvas": {
+        "changed": 1233,
+        "opaquePixels": 832,
+        "changedOpaque": 0,
+        "edgeSamples": 305,
+        "edgeChanged": 183,
+        "meanEdgeLuminanceGain": 4.017899016393445,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 1233,
+        "opaquePixels": 832,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 305,
+        "ringChanged": 183,
+        "meanEdgeLuminanceGain": 4.018613114754101,
+        "clippedRightChanged": 0,
+        "beforeSha256": "be744d8dd85f30fd81e822f4ec9a86de143a81a06b5dc29be48c0c7de7bb0bb9",
+        "afterSha256": "a013ffb341d8f7bc4e620960bc52b1e8db71dea6d9a2a2273d7db77552cf1443"
+      }
+    },
+    {
+      "scenario": "desktop",
+      "id": "amber-transparent",
+      "canvas": {
+        "changed": 0,
+        "opaquePixels": 0,
+        "changedOpaque": 0,
+        "edgeSamples": 0,
+        "edgeChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 0,
+        "opaquePixels": 0,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 0,
+        "ringChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "clippedRightChanged": 0,
+        "beforeSha256": "2a0a628ac8931a747f5ea1d2789ec142c667feca517b957a39b6012f34695022",
+        "afterSha256": "2a0a628ac8931a747f5ea1d2789ec142c667feca517b957a39b6012f34695022"
+      }
+    },
+    {
+      "scenario": "mobile",
+      "id": "amber-restrained",
+      "canvas": {
+        "changed": 2901,
+        "opaquePixels": 1770,
+        "changedOpaque": 0,
+        "edgeSamples": 709,
+        "edgeChanged": 421,
+        "meanEdgeLuminanceGain": 4.16184090267982,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 2901,
+        "opaquePixels": 1770,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 709,
+        "ringChanged": 421,
+        "meanEdgeLuminanceGain": 4.16093568406205,
+        "clippedRightChanged": 1669,
+        "beforeSha256": "c5d344fd1cfc3ebbaa460a5a3951b108a0bd51b1b09e2eb1e77ba0d24dc480ba",
+        "afterSha256": "e2a399124829092a27a83b36a5d09821e23504e401529cca10148ce72efcb784"
+      }
+    },
+    {
+      "scenario": "mobile",
+      "id": "amber-stasis",
+      "canvas": {
+        "changed": 2902,
+        "opaquePixels": 1770,
+        "changedOpaque": 0,
+        "edgeSamples": 709,
+        "edgeChanged": 422,
+        "meanEdgeLuminanceGain": 4.205403949224266,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 2902,
+        "opaquePixels": 1770,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 709,
+        "ringChanged": 422,
+        "meanEdgeLuminanceGain": 4.204498730606493,
+        "clippedRightChanged": 1669,
+        "beforeSha256": "c5d344fd1cfc3ebbaa460a5a3951b108a0bd51b1b09e2eb1e77ba0d24dc480ba",
+        "afterSha256": "2ef418e9ada85ed5430508e4f0063c3b3538feeab6745fea6b8d4682b4384a5f"
+      }
+    },
+    {
+      "scenario": "mobile",
+      "id": "xeno-stasis",
+      "canvas": {
+        "changed": 4965,
+        "opaquePixels": 0,
+        "changedOpaque": 0,
+        "edgeSamples": 898,
+        "edgeChanged": 600,
+        "meanEdgeLuminanceGain": 7.988946547884183,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 4992,
+        "opaquePixels": 0,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 898,
+        "ringChanged": 622,
+        "meanEdgeLuminanceGain": 9.324217149220466,
+        "clippedRightChanged": 2257,
+        "beforeSha256": "7ffa501dbf13e04608350e5539ac693f4b048b2d95da40079ed815abf6c0d407",
+        "afterSha256": "e1db88b8a171ad48f0da94a743d2ffbad49ef72c360fd262c2801d481783dea7"
+      }
+    },
+    {
+      "scenario": "mobile",
+      "id": "amber-active",
+      "canvas": {
+        "changed": 0,
+        "opaquePixels": 2966,
+        "changedOpaque": 0,
+        "edgeSamples": 1155,
+        "edgeChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 0,
+        "opaquePixels": 2966,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 1155,
+        "ringChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "clippedRightChanged": 0,
+        "beforeSha256": "202276700bf2f94c48bc58a6e6963519231ed4d9a46a96280e35e79ac85d1179",
+        "afterSha256": "202276700bf2f94c48bc58a6e6963519231ed4d9a46a96280e35e79ac85d1179"
+      }
+    },
+    {
+      "scenario": "mobile",
+      "id": "amber-dead",
+      "canvas": {
+        "changed": 0,
+        "opaquePixels": 1605,
+        "changedOpaque": 0,
+        "edgeSamples": 595,
+        "edgeChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 0,
+        "opaquePixels": 1605,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 595,
+        "ringChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "clippedRightChanged": 0,
+        "beforeSha256": "9650859d1137f59169afdba7ead4fe0d974c5049fafc1efe56867db7bf7a5738",
+        "afterSha256": "9650859d1137f59169afdba7ead4fe0d974c5049fafc1efe56867db7bf7a5738"
+      }
+    },
+    {
+      "scenario": "mobile",
+      "id": "amber-outline",
+      "canvas": {
+        "changed": 0,
+        "opaquePixels": 1770,
+        "changedOpaque": 0,
+        "edgeSamples": 709,
+        "edgeChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 0,
+        "opaquePixels": 1770,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 709,
+        "ringChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "clippedRightChanged": 0,
+        "beforeSha256": "7c32a963259654e3cb4b60fb68f1c94f742ad4a6cc29d282ddfd322466b0dbc4",
+        "afterSha256": "7c32a963259654e3cb4b60fb68f1c94f742ad4a6cc29d282ddfd322466b0dbc4"
+      }
+    },
+    {
+      "scenario": "mobile",
+      "id": "amber-hidden",
+      "canvas": {
+        "changed": 0,
+        "opaquePixels": 0,
+        "changedOpaque": 0,
+        "edgeSamples": 0,
+        "edgeChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 0,
+        "opaquePixels": 0,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 0,
+        "ringChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "clippedRightChanged": 0,
+        "beforeSha256": "462506c2c1b827f8ec210c1e7914df7486f069f965349593103695915c1a2381",
+        "afterSha256": "462506c2c1b827f8ec210c1e7914df7486f069f965349593103695915c1a2381"
+      }
+    },
+    {
+      "scenario": "mobile",
+      "id": "amber-clipped",
+      "canvas": {
+        "changed": 1233,
+        "opaquePixels": 832,
+        "changedOpaque": 0,
+        "edgeSamples": 305,
+        "edgeChanged": 183,
+        "meanEdgeLuminanceGain": 4.017899016393445,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 1233,
+        "opaquePixels": 832,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 305,
+        "ringChanged": 183,
+        "meanEdgeLuminanceGain": 4.018613114754101,
+        "clippedRightChanged": 0,
+        "beforeSha256": "95b3fffcc10c2530850304ebc48eb5b25b5983c12414d451fcd4167a90af150b",
+        "afterSha256": "32983fa8dfd3b1c1c48368c6dbb2615f26d664984ff545c9dec32ef5ebcd1c41"
+      }
+    },
+    {
+      "scenario": "mobile",
+      "id": "amber-transparent",
+      "canvas": {
+        "changed": 0,
+        "opaquePixels": 0,
+        "changedOpaque": 0,
+        "edgeSamples": 0,
+        "edgeChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "outsideChanged": 0,
+        "clippedChanged": 0
+      },
+      "dom": {
+        "width": 280,
+        "height": 190,
+        "changed": 0,
+        "opaquePixels": 0,
+        "changedOpaque": 0,
+        "outsideChanged": 0,
+        "ring": 0,
+        "ringChanged": 0,
+        "meanEdgeLuminanceGain": 0,
+        "clippedRightChanged": 0,
+        "beforeSha256": "9b89fe0b63de42d1a9bfe0b8a456a9dc9f2abd6bd5d851e91fbf39aa8e9a7bcc",
+        "afterSha256": "9b89fe0b63de42d1a9bfe0b8a456a9dc9f2abd6bd5d851e91fbf39aa8e9a7bcc"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "scenario": "desktop",
+      "phase": "initial",
+      "tick": 0,
+      "paused": false,
+      "reducedMotion": false,
+      "cueEnabled": true,
+      "reports": {
+        "amber-restrained": {
+          "id": "amber-restrained",
+          "tick": 0,
+          "reducedMotion": false,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "restrained"
+          },
+          "beforeDigest": "fdbce864",
+          "afterDigest": "f5290745",
+          "pixels": {
+            "changed": 2901,
+            "opaquePixels": 1770,
+            "changedOpaque": 0,
+            "edgeSamples": 709,
+            "edgeChanged": 421,
+            "meanEdgeLuminanceGain": 4.16184090267982,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "83dde68b215c6e392d3eb8da1babb68b10b1abac327a1a1e08179c1fea73e292"
+        },
+        "amber-stasis": {
+          "id": "amber-stasis",
+          "tick": 0,
+          "reducedMotion": false,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "fdbce864",
+          "afterDigest": "83132a68",
+          "pixels": {
+            "changed": 2902,
+            "opaquePixels": 1770,
+            "changedOpaque": 0,
+            "edgeSamples": 709,
+            "edgeChanged": 422,
+            "meanEdgeLuminanceGain": 4.205403949224266,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "83dde68b215c6e392d3eb8da1babb68b10b1abac327a1a1e08179c1fea73e292"
+        },
+        "xeno-stasis": {
+          "id": "xeno-stasis",
+          "tick": 0,
+          "reducedMotion": false,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/reserve-v5/poses/xeno-drone-live-capture.png",
+            "pose": "stasis",
+            "frameIndex": 0,
+            "clipId": "source-pose:stasis",
+            "fallback": null,
+            "animated": false,
+            "origin": "generated-native-reference",
+            "artisticStatus": "human-review-pending",
+            "flipX": 1,
+            "source": [
+              928,
+              370,
+              560,
+              398
+            ],
+            "destination": [
+              -50.09375,
+              -83.5625,
+              122.5,
+              87.0625
+            ],
+            "scale": 0.21875,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/reserve-v5/poses/xeno-drone-live-capture.png",
+            "pose": "stasis",
+            "frameIndex": 0,
+            "clipId": "source-pose:stasis",
+            "fallback": null,
+            "animated": false,
+            "origin": "generated-native-reference",
+            "artisticStatus": "human-review-pending",
+            "flipX": 1,
+            "source": [
+              928,
+              370,
+              560,
+              398
+            ],
+            "destination": [
+              -50.09375,
+              -83.5625,
+              122.5,
+              87.0625
+            ],
+            "scale": 0.21875,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "5740ed33",
+          "afterDigest": "ba4333cb",
+          "pixels": {
+            "changed": 4965,
+            "opaquePixels": 0,
+            "changedOpaque": 0,
+            "edgeSamples": 898,
+            "edgeChanged": 600,
+            "meanEdgeLuminanceGain": 7.988946547884183,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "9c72a4f38d922d736effcdd2265e7bc3f631e456211348430cb36aebe1f9d038"
+        },
+        "amber-active": {
+          "id": "amber-active",
+          "tick": 0,
+          "reducedMotion": false,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "idle",
+            "frameIndex": 0,
+            "clipId": "native-sheet:0",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              0,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "idle",
+            "frameIndex": 0,
+            "clipId": "native-sheet:0",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              0,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "beforeDigest": "d5b6619f",
+          "afterDigest": "d5b6619f",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 2966,
+            "changedOpaque": 0,
+            "edgeSamples": 1155,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "dae54bbd1caccc30425d37c097154b966151f1b4ae351206377bb843b4dbbc61"
+        },
+        "amber-dead": {
+          "id": "amber-dead",
+          "tick": 0,
+          "reducedMotion": false,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "dead",
+            "frameIndex": 5,
+            "clipId": "native-sheet:5",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1280,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "dead",
+            "frameIndex": 5,
+            "clipId": "native-sheet:5",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1280,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "beforeDigest": "f7070d6d",
+          "afterDigest": "f7070d6d",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 1605,
+            "changedOpaque": 0,
+            "edgeSamples": 595,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "7494c106e60cec656ed75b07ecea7f54f65e71ff3fae594c7d25dcd96560ef11"
+        },
+        "amber-outline": {
+          "id": "amber-outline",
+          "tick": 0,
+          "reducedMotion": false,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "beforeDigest": "fdbce864",
+          "afterDigest": "fdbce864",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 1770,
+            "changedOpaque": 0,
+            "edgeSamples": 709,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "83dde68b215c6e392d3eb8da1babb68b10b1abac327a1a1e08179c1fea73e292"
+        },
+        "amber-hidden": {
+          "id": "amber-hidden",
+          "tick": 0,
+          "reducedMotion": false,
+          "cueEnabled": true,
+          "ready": true,
+          "before": null,
+          "after": null,
+          "beforeDigest": "b9c2d11c",
+          "afterDigest": "b9c2d11c",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 0,
+            "changedOpaque": 0,
+            "edgeSamples": 0,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "9805c6faeb70dd0bd3c09f2c2d1ce19dfd49beb57406d932ab762799c5f970e3"
+        },
+        "amber-clipped": {
+          "id": "amber-clipped",
+          "tick": 0,
+          "reducedMotion": false,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "2f6246c3",
+          "afterDigest": "15e9bf33",
+          "pixels": {
+            "changed": 1233,
+            "opaquePixels": 832,
+            "changedOpaque": 0,
+            "edgeSamples": 305,
+            "edgeChanged": 183,
+            "meanEdgeLuminanceGain": 4.017899016393445,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "4cf34acd7eb25980bd1de87999eed80aeeddac74fe048168b385b1464801270d"
+        },
+        "amber-transparent": {
+          "id": "amber-transparent",
+          "tick": 0,
+          "reducedMotion": false,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "b9c2d11c",
+          "afterDigest": "b9c2d11c",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 0,
+            "changedOpaque": 0,
+            "edgeSamples": 0,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "9805c6faeb70dd0bd3c09f2c2d1ce19dfd49beb57406d932ab762799c5f970e3"
+        }
+      },
+      "loaded": [
+        "/game/backgrounds/jungle-depth-v4.webp",
+        "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+        "/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
+        "/game/reserve-v5/poses/xeno-drone-live-capture.png"
+      ],
+      "errors": [],
+      "stage": {
+        "width": 280,
+        "height": 190,
+        "foot": 170,
+        "backgroundWidth": 836,
+        "backgroundHeight": 470
+      },
+      "background": "/game/backgrounds/jungle-depth-v4.webp"
+    },
+    {
+      "scenario": "desktop",
+      "phase": "reduced-motion",
+      "tick": 10,
+      "paused": false,
+      "reducedMotion": true,
+      "cueEnabled": true,
+      "reports": {
+        "amber-restrained": {
+          "id": "amber-restrained",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "restrained"
+          },
+          "beforeDigest": "fdbce864",
+          "afterDigest": "f5290745",
+          "pixels": {
+            "changed": 2901,
+            "opaquePixels": 1770,
+            "changedOpaque": 0,
+            "edgeSamples": 709,
+            "edgeChanged": 421,
+            "meanEdgeLuminanceGain": 4.16184090267982,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "83dde68b215c6e392d3eb8da1babb68b10b1abac327a1a1e08179c1fea73e292"
+        },
+        "amber-stasis": {
+          "id": "amber-stasis",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "fdbce864",
+          "afterDigest": "83132a68",
+          "pixels": {
+            "changed": 2902,
+            "opaquePixels": 1770,
+            "changedOpaque": 0,
+            "edgeSamples": 709,
+            "edgeChanged": 422,
+            "meanEdgeLuminanceGain": 4.205403949224266,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "83dde68b215c6e392d3eb8da1babb68b10b1abac327a1a1e08179c1fea73e292"
+        },
+        "xeno-stasis": {
+          "id": "xeno-stasis",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/reserve-v5/poses/xeno-drone-live-capture.png",
+            "pose": "stasis",
+            "frameIndex": 0,
+            "clipId": "source-pose:stasis",
+            "fallback": null,
+            "animated": false,
+            "origin": "generated-native-reference",
+            "artisticStatus": "human-review-pending",
+            "flipX": 1,
+            "source": [
+              928,
+              370,
+              560,
+              398
+            ],
+            "destination": [
+              -50.09375,
+              -83.5625,
+              122.5,
+              87.0625
+            ],
+            "scale": 0.21875,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/reserve-v5/poses/xeno-drone-live-capture.png",
+            "pose": "stasis",
+            "frameIndex": 0,
+            "clipId": "source-pose:stasis",
+            "fallback": null,
+            "animated": false,
+            "origin": "generated-native-reference",
+            "artisticStatus": "human-review-pending",
+            "flipX": 1,
+            "source": [
+              928,
+              370,
+              560,
+              398
+            ],
+            "destination": [
+              -50.09375,
+              -83.5625,
+              122.5,
+              87.0625
+            ],
+            "scale": 0.21875,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "5740ed33",
+          "afterDigest": "ba4333cb",
+          "pixels": {
+            "changed": 4965,
+            "opaquePixels": 0,
+            "changedOpaque": 0,
+            "edgeSamples": 898,
+            "edgeChanged": 600,
+            "meanEdgeLuminanceGain": 7.988946547884183,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "9c72a4f38d922d736effcdd2265e7bc3f631e456211348430cb36aebe1f9d038"
+        },
+        "amber-active": {
+          "id": "amber-active",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "idle",
+            "frameIndex": 0,
+            "clipId": "native-sheet:0",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              0,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "idle",
+            "frameIndex": 0,
+            "clipId": "native-sheet:0",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              0,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "beforeDigest": "d5b6619f",
+          "afterDigest": "d5b6619f",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 2966,
+            "changedOpaque": 0,
+            "edgeSamples": 1155,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "dae54bbd1caccc30425d37c097154b966151f1b4ae351206377bb843b4dbbc61"
+        },
+        "amber-dead": {
+          "id": "amber-dead",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "dead",
+            "frameIndex": 5,
+            "clipId": "native-sheet:5",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1280,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "dead",
+            "frameIndex": 5,
+            "clipId": "native-sheet:5",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1280,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "beforeDigest": "f7070d6d",
+          "afterDigest": "f7070d6d",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 1605,
+            "changedOpaque": 0,
+            "edgeSamples": 595,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "7494c106e60cec656ed75b07ecea7f54f65e71ff3fae594c7d25dcd96560ef11"
+        },
+        "amber-outline": {
+          "id": "amber-outline",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "beforeDigest": "fdbce864",
+          "afterDigest": "fdbce864",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 1770,
+            "changedOpaque": 0,
+            "edgeSamples": 709,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "83dde68b215c6e392d3eb8da1babb68b10b1abac327a1a1e08179c1fea73e292"
+        },
+        "amber-hidden": {
+          "id": "amber-hidden",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": null,
+          "after": null,
+          "beforeDigest": "b9c2d11c",
+          "afterDigest": "b9c2d11c",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 0,
+            "changedOpaque": 0,
+            "edgeSamples": 0,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "9805c6faeb70dd0bd3c09f2c2d1ce19dfd49beb57406d932ab762799c5f970e3"
+        },
+        "amber-clipped": {
+          "id": "amber-clipped",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "2f6246c3",
+          "afterDigest": "15e9bf33",
+          "pixels": {
+            "changed": 1233,
+            "opaquePixels": 832,
+            "changedOpaque": 0,
+            "edgeSamples": 305,
+            "edgeChanged": 183,
+            "meanEdgeLuminanceGain": 4.017899016393445,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "4cf34acd7eb25980bd1de87999eed80aeeddac74fe048168b385b1464801270d"
+        },
+        "amber-transparent": {
+          "id": "amber-transparent",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "b9c2d11c",
+          "afterDigest": "b9c2d11c",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 0,
+            "changedOpaque": 0,
+            "edgeSamples": 0,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "9805c6faeb70dd0bd3c09f2c2d1ce19dfd49beb57406d932ab762799c5f970e3"
+        }
+      },
+      "loaded": [
+        "/game/backgrounds/jungle-depth-v4.webp",
+        "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+        "/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
+        "/game/reserve-v5/poses/xeno-drone-live-capture.png"
+      ],
+      "errors": [],
+      "stage": {
+        "width": 280,
+        "height": 190,
+        "foot": 170,
+        "backgroundWidth": 836,
+        "backgroundHeight": 470
+      },
+      "background": "/game/backgrounds/jungle-depth-v4.webp"
+    },
+    {
+      "scenario": "mobile",
+      "phase": "initial",
+      "tick": 0,
+      "paused": false,
+      "reducedMotion": true,
+      "cueEnabled": true,
+      "reports": {
+        "amber-restrained": {
+          "id": "amber-restrained",
+          "tick": 0,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "restrained"
+          },
+          "beforeDigest": "fdbce864",
+          "afterDigest": "f5290745",
+          "pixels": {
+            "changed": 2901,
+            "opaquePixels": 1770,
+            "changedOpaque": 0,
+            "edgeSamples": 709,
+            "edgeChanged": 421,
+            "meanEdgeLuminanceGain": 4.16184090267982,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "83dde68b215c6e392d3eb8da1babb68b10b1abac327a1a1e08179c1fea73e292"
+        },
+        "amber-stasis": {
+          "id": "amber-stasis",
+          "tick": 0,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "fdbce864",
+          "afterDigest": "83132a68",
+          "pixels": {
+            "changed": 2902,
+            "opaquePixels": 1770,
+            "changedOpaque": 0,
+            "edgeSamples": 709,
+            "edgeChanged": 422,
+            "meanEdgeLuminanceGain": 4.205403949224266,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "83dde68b215c6e392d3eb8da1babb68b10b1abac327a1a1e08179c1fea73e292"
+        },
+        "xeno-stasis": {
+          "id": "xeno-stasis",
+          "tick": 0,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/reserve-v5/poses/xeno-drone-live-capture.png",
+            "pose": "stasis",
+            "frameIndex": 0,
+            "clipId": "source-pose:stasis",
+            "fallback": null,
+            "animated": false,
+            "origin": "generated-native-reference",
+            "artisticStatus": "human-review-pending",
+            "flipX": 1,
+            "source": [
+              928,
+              370,
+              560,
+              398
+            ],
+            "destination": [
+              -50.09375,
+              -83.5625,
+              122.5,
+              87.0625
+            ],
+            "scale": 0.21875,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/reserve-v5/poses/xeno-drone-live-capture.png",
+            "pose": "stasis",
+            "frameIndex": 0,
+            "clipId": "source-pose:stasis",
+            "fallback": null,
+            "animated": false,
+            "origin": "generated-native-reference",
+            "artisticStatus": "human-review-pending",
+            "flipX": 1,
+            "source": [
+              928,
+              370,
+              560,
+              398
+            ],
+            "destination": [
+              -50.09375,
+              -83.5625,
+              122.5,
+              87.0625
+            ],
+            "scale": 0.21875,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "5740ed33",
+          "afterDigest": "ba4333cb",
+          "pixels": {
+            "changed": 4965,
+            "opaquePixels": 0,
+            "changedOpaque": 0,
+            "edgeSamples": 898,
+            "edgeChanged": 600,
+            "meanEdgeLuminanceGain": 7.988946547884183,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "9c72a4f38d922d736effcdd2265e7bc3f631e456211348430cb36aebe1f9d038"
+        },
+        "amber-active": {
+          "id": "amber-active",
+          "tick": 0,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "idle",
+            "frameIndex": 0,
+            "clipId": "native-sheet:0",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              0,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "idle",
+            "frameIndex": 0,
+            "clipId": "native-sheet:0",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              0,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "beforeDigest": "d5b6619f",
+          "afterDigest": "d5b6619f",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 2966,
+            "changedOpaque": 0,
+            "edgeSamples": 1155,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "dae54bbd1caccc30425d37c097154b966151f1b4ae351206377bb843b4dbbc61"
+        },
+        "amber-dead": {
+          "id": "amber-dead",
+          "tick": 0,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "dead",
+            "frameIndex": 5,
+            "clipId": "native-sheet:5",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1280,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "dead",
+            "frameIndex": 5,
+            "clipId": "native-sheet:5",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1280,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "beforeDigest": "f7070d6d",
+          "afterDigest": "f7070d6d",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 1605,
+            "changedOpaque": 0,
+            "edgeSamples": 595,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "7494c106e60cec656ed75b07ecea7f54f65e71ff3fae594c7d25dcd96560ef11"
+        },
+        "amber-outline": {
+          "id": "amber-outline",
+          "tick": 0,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "beforeDigest": "fdbce864",
+          "afterDigest": "fdbce864",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 1770,
+            "changedOpaque": 0,
+            "edgeSamples": 709,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "83dde68b215c6e392d3eb8da1babb68b10b1abac327a1a1e08179c1fea73e292"
+        },
+        "amber-hidden": {
+          "id": "amber-hidden",
+          "tick": 0,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": null,
+          "after": null,
+          "beforeDigest": "b9c2d11c",
+          "afterDigest": "b9c2d11c",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 0,
+            "changedOpaque": 0,
+            "edgeSamples": 0,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "9805c6faeb70dd0bd3c09f2c2d1ce19dfd49beb57406d932ab762799c5f970e3"
+        },
+        "amber-clipped": {
+          "id": "amber-clipped",
+          "tick": 0,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "2f6246c3",
+          "afterDigest": "15e9bf33",
+          "pixels": {
+            "changed": 1233,
+            "opaquePixels": 832,
+            "changedOpaque": 0,
+            "edgeSamples": 305,
+            "edgeChanged": 183,
+            "meanEdgeLuminanceGain": 4.017899016393445,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "4cf34acd7eb25980bd1de87999eed80aeeddac74fe048168b385b1464801270d"
+        },
+        "amber-transparent": {
+          "id": "amber-transparent",
+          "tick": 0,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "b9c2d11c",
+          "afterDigest": "b9c2d11c",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 0,
+            "changedOpaque": 0,
+            "edgeSamples": 0,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "9805c6faeb70dd0bd3c09f2c2d1ce19dfd49beb57406d932ab762799c5f970e3"
+        }
+      },
+      "loaded": [
+        "/game/backgrounds/jungle-depth-v4.webp",
+        "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+        "/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
+        "/game/reserve-v5/poses/xeno-drone-live-capture.png"
+      ],
+      "errors": [],
+      "stage": {
+        "width": 280,
+        "height": 190,
+        "foot": 170,
+        "backgroundWidth": 836,
+        "backgroundHeight": 470
+      },
+      "background": "/game/backgrounds/jungle-depth-v4.webp"
+    },
+    {
+      "scenario": "mobile",
+      "phase": "reduced-motion",
+      "tick": 10,
+      "paused": false,
+      "reducedMotion": true,
+      "cueEnabled": true,
+      "reports": {
+        "amber-restrained": {
+          "id": "amber-restrained",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "restrained"
+          },
+          "beforeDigest": "fdbce864",
+          "afterDigest": "f5290745",
+          "pixels": {
+            "changed": 2901,
+            "opaquePixels": 1770,
+            "changedOpaque": 0,
+            "edgeSamples": 709,
+            "edgeChanged": 421,
+            "meanEdgeLuminanceGain": 4.16184090267982,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "83dde68b215c6e392d3eb8da1babb68b10b1abac327a1a1e08179c1fea73e292"
+        },
+        "amber-stasis": {
+          "id": "amber-stasis",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "fdbce864",
+          "afterDigest": "83132a68",
+          "pixels": {
+            "changed": 2902,
+            "opaquePixels": 1770,
+            "changedOpaque": 0,
+            "edgeSamples": 709,
+            "edgeChanged": 422,
+            "meanEdgeLuminanceGain": 4.205403949224266,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "83dde68b215c6e392d3eb8da1babb68b10b1abac327a1a1e08179c1fea73e292"
+        },
+        "xeno-stasis": {
+          "id": "xeno-stasis",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/reserve-v5/poses/xeno-drone-live-capture.png",
+            "pose": "stasis",
+            "frameIndex": 0,
+            "clipId": "source-pose:stasis",
+            "fallback": null,
+            "animated": false,
+            "origin": "generated-native-reference",
+            "artisticStatus": "human-review-pending",
+            "flipX": 1,
+            "source": [
+              928,
+              370,
+              560,
+              398
+            ],
+            "destination": [
+              -50.09375,
+              -83.5625,
+              122.5,
+              87.0625
+            ],
+            "scale": 0.21875,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/reserve-v5/poses/xeno-drone-live-capture.png",
+            "pose": "stasis",
+            "frameIndex": 0,
+            "clipId": "source-pose:stasis",
+            "fallback": null,
+            "animated": false,
+            "origin": "generated-native-reference",
+            "artisticStatus": "human-review-pending",
+            "flipX": 1,
+            "source": [
+              928,
+              370,
+              560,
+              398
+            ],
+            "destination": [
+              -50.09375,
+              -83.5625,
+              122.5,
+              87.0625
+            ],
+            "scale": 0.21875,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "5740ed33",
+          "afterDigest": "ba4333cb",
+          "pixels": {
+            "changed": 4965,
+            "opaquePixels": 0,
+            "changedOpaque": 0,
+            "edgeSamples": 898,
+            "edgeChanged": 600,
+            "meanEdgeLuminanceGain": 7.988946547884183,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "9c72a4f38d922d736effcdd2265e7bc3f631e456211348430cb36aebe1f9d038"
+        },
+        "amber-active": {
+          "id": "amber-active",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "idle",
+            "frameIndex": 0,
+            "clipId": "native-sheet:0",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              0,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "idle",
+            "frameIndex": 0,
+            "clipId": "native-sheet:0",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              0,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "beforeDigest": "d5b6619f",
+          "afterDigest": "d5b6619f",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 2966,
+            "changedOpaque": 0,
+            "edgeSamples": 1155,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "dae54bbd1caccc30425d37c097154b966151f1b4ae351206377bb843b4dbbc61"
+        },
+        "amber-dead": {
+          "id": "amber-dead",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "dead",
+            "frameIndex": 5,
+            "clipId": "native-sheet:5",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1280,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "dead",
+            "frameIndex": 5,
+            "clipId": "native-sheet:5",
+            "fallback": null,
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1280,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "beforeDigest": "f7070d6d",
+          "afterDigest": "f7070d6d",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 1605,
+            "changedOpaque": 0,
+            "edgeSamples": 595,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "7494c106e60cec656ed75b07ecea7f54f65e71ff3fae594c7d25dcd96560ef11"
+        },
+        "amber-outline": {
+          "id": "amber-outline",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "restrained",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "beforeDigest": "fdbce864",
+          "afterDigest": "fdbce864",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 1770,
+            "changedOpaque": 0,
+            "edgeSamples": 709,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "83dde68b215c6e392d3eb8da1babb68b10b1abac327a1a1e08179c1fea73e292"
+        },
+        "amber-hidden": {
+          "id": "amber-hidden",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": null,
+          "after": null,
+          "beforeDigest": "b9c2d11c",
+          "afterDigest": "b9c2d11c",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 0,
+            "changedOpaque": 0,
+            "edgeSamples": 0,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "9805c6faeb70dd0bd3c09f2c2d1ce19dfd49beb57406d932ab762799c5f970e3"
+        },
+        "amber-clipped": {
+          "id": "amber-clipped",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "2f6246c3",
+          "afterDigest": "15e9bf33",
+          "pixels": {
+            "changed": 1233,
+            "opaquePixels": 832,
+            "changedOpaque": 0,
+            "edgeSamples": 305,
+            "edgeChanged": 183,
+            "meanEdgeLuminanceGain": 4.017899016393445,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "4cf34acd7eb25980bd1de87999eed80aeeddac74fe048168b385b1464801270d"
+        },
+        "amber-transparent": {
+          "id": "amber-transparent",
+          "tick": 10,
+          "reducedMotion": true,
+          "cueEnabled": true,
+          "ready": true,
+          "before": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": null
+          },
+          "after": {
+            "src": "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+            "pose": "stasis",
+            "frameIndex": 4,
+            "clipId": "native-sheet:4",
+            "fallback": "living-native-hurt",
+            "animated": false,
+            "origin": "native",
+            "flipX": 1,
+            "source": [
+              1024,
+              0,
+              256,
+              192
+            ],
+            "destination": [
+              -84,
+              -126,
+              168,
+              126
+            ],
+            "scale": 0.65625,
+            "captivityCue": "stasis"
+          },
+          "beforeDigest": "b9c2d11c",
+          "afterDigest": "b9c2d11c",
+          "pixels": {
+            "changed": 0,
+            "opaquePixels": 0,
+            "changedOpaque": 0,
+            "edgeSamples": 0,
+            "edgeChanged": 0,
+            "meanEdgeLuminanceGain": 0,
+            "outsideChanged": 0,
+            "clippedChanged": 0
+          },
+          "maskSha256": "9805c6faeb70dd0bd3c09f2c2d1ce19dfd49beb57406d932ab762799c5f970e3"
+        }
+      },
+      "loaded": [
+        "/game/backgrounds/jungle-depth-v4.webp",
+        "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+        "/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
+        "/game/reserve-v5/poses/xeno-drone-live-capture.png"
+      ],
+      "errors": [],
+      "stage": {
+        "width": 280,
+        "height": 190,
+        "foot": 170,
+        "backgroundWidth": 836,
+        "backgroundHeight": 470
+      },
+      "background": "/game/backgrounds/jungle-depth-v4.webp"
+    }
+  ],
+  "screenshots": [
+    "desktop-amber-restrained-before.png",
+    "desktop-amber-restrained-after.png",
+    "desktop-amber-stasis-before.png",
+    "desktop-amber-stasis-after.png",
+    "desktop-xeno-stasis-before.png",
+    "desktop-xeno-stasis-after.png",
+    "desktop-amber-active-before.png",
+    "desktop-amber-active-after.png",
+    "desktop-amber-dead-before.png",
+    "desktop-amber-dead-after.png",
+    "desktop-amber-outline-before.png",
+    "desktop-amber-outline-after.png",
+    "desktop-amber-hidden-before.png",
+    "desktop-amber-hidden-after.png",
+    "desktop-amber-clipped-before.png",
+    "desktop-amber-clipped-after.png",
+    "desktop-amber-transparent-before.png",
+    "desktop-amber-transparent-after.png",
+    "desktop-amber-comparison.png",
+    "mobile-amber-restrained-before.png",
+    "mobile-amber-restrained-after.png",
+    "mobile-amber-stasis-before.png",
+    "mobile-amber-stasis-after.png",
+    "mobile-xeno-stasis-before.png",
+    "mobile-xeno-stasis-after.png",
+    "mobile-amber-active-before.png",
+    "mobile-amber-active-after.png",
+    "mobile-amber-dead-before.png",
+    "mobile-amber-dead-after.png",
+    "mobile-amber-outline-before.png",
+    "mobile-amber-outline-after.png",
+    "mobile-amber-hidden-before.png",
+    "mobile-amber-hidden-after.png",
+    "mobile-amber-clipped-before.png",
+    "mobile-amber-clipped-after.png",
+    "mobile-amber-transparent-before.png",
+    "mobile-amber-transparent-after.png",
+    "mobile-amber-comparison.png"
+  ],
+  "sourceHashes": {
+    "scripts/qa-reserve-captive-readability-v6.mjs": "1f165c3e1e8009eb21bb417dd1af4ba91dfcef6c8503567b55a4c69041c6bf43",
+    "package.json": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370",
+    "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+    "app/game/data/clanWarIndependentArtV235.json": "57ed0fec9d2ea46200adfb15a60bc21cf97e66cdbe6c6ca84f0e540bb8476be3",
+    "app/game/data/clanWarUnitArtV235.json": "fe39fe12d1dc03512acc9a6759470d35ce8cb80d4c3abdd0f09dc176977758a5",
+    "app/game/data/clanWarUnitArtV236.json": "7da7dc8f86166876ccbded6d9b9e728da56b57128d6d1953860689f7a1333aaa",
+    "app/game/data/clanWarUnitArtV237.json": "db8e61400878850f34cf7c0dec9d1195808c11ba2b0290987eabb1321fc1b765",
+    "app/game/data/clanWarSupportArtV238.json": "54db986bee6e553616548356ec2cdee057007aea43b7f0da9c34b8994989ada0",
+    "app/game/data/clanWarUnitArtV239.json": "40e87a62c7028e836017dacbe4c8ea5a0ecb09dbb92acde1e7a8b02a4f0df474",
+    "app/game/data/clanWarUnitArtV240.json": "3c38582f1f12fd7a16b8e4c76c81badfa7b58048107f5083dfbefe2bb999868a",
+    "app/game/data/clanWarUnitArtV241.json": "da61c773ea483b56294eca44d9e4ae6e9b584664b7ef4925e65a557d3a08f91d",
+    "app/game/data/clanWarUnitArtV242.json": "e2dcefa6733d3d4529ca355c8a8d5f0c20eb0dea1b79c54349368ee0fd4924c5",
+    "app/game/data/clanWarUnitArtV243.json": "23bb5a7a267203af2985a2cfa7dfc1a61420f156f4ecccc96ccf6f2ae741904a",
+    "app/game/data/clanWarUnitArtV244.json": "e2d00df6b022431d9e50edf0bdbd8274db0988c29ab5aa97ab6a6185f8f8e677",
+    "app/game/data/clanWarCasualtyArtV243.json": "14740358d6bea9aa7527a4a5f5e06706b278c82784c0938adae1d6388ca8a80e",
+    "app/game/data/clanWarTravelerArtV242.json": "6eaf88a59a3e1a9fc383f702728231da4204be99f3ee40abb96784f92f6d5906",
+    "app/game/data/clanWarFaunaArtV239.json": "4cf6b1aa0574654d34f6eac29526328a859c50c79f2a06c41339c413163f0e21",
+    "app/game/data/clanWarTacticalEffectsV236.json": "3f944247775b3a43b67d512985d7ba8c54ba3fdeda22c265b7660f5bcd898fc3",
+    "app/game/data/clanWarStructureArtV236.json": "c8d3a09b9fc7287b5d807e560b645be72bfe44d200cb5331d5fd2d8bf9559fef",
+    "app/game/data/clanWarMissionArtV237.json": "8811ff83fef2c34f57ff0d0d3011a9d87b11dced0636131da4b1a680926653bd",
+    "app/game/data/clanWarMissionArtV238.json": "2aea3bc4e24c09d85fa5637d0935e1fc2ad31a9e40a70e23106d5f52af73b643",
+    "app/game/data/clanWarMissionArtV239.json": "4a9e51cfea1f39f2a80b66384a3a25f3378aa232cf6c02f88701c90ab3d7f7a0",
+    "app/game/data/clanWarMissionArtV240.json": "7c1491c3a4f46a613103e0d79a9026c3063bb1b071d91e1149a125d58deca47c",
+    "app/game/data/clanWarMissionArtV241.json": "c9df9915d5fb1496fd0c7df0c8f1ae038201d579b2ea1c18432d97e2e1cd2f64",
+    "app/game/data/clanWarMissionArtV242.json": "e9dbcdae669fbc9ccad33204adb62f94a9a37a8bf9b7f95039fe2ed3811c3c17",
+    "app/game/data/clanWarMissionArtV243.json": "27859e5f61cbfc6609d78544defaccdea37ff42873155f1c36f1c171b94e0e5b",
+    "app/game/data/clanWarVisualAssetsV235.json": "25bf8975391c2833bfaf2c70fda0f7c8f9d6e423cc2c6f50c4829020aeb37b91",
+    "app/game/data/clanWarGroundArtV235.json": "060bbbc5d638aeb64c500ef00a48f74eef52065a35e4f1ab90f82f07f6b78a5d",
+    "app/game/systems/clanWarCombatArtV235.ts": "092cae5f77aa395085b0c65b6c6eb551902cd57c460f6089fa7fb557312fd0a8",
+    "app/game/data/homeworldYouthMotionArtV74.json": "cdc3881584ce71a01359f2cbe5c77320dd6f6a25420347b8f54fd912fb54c70f",
+    "app/game/systems/homeworldYouthMotionV74.ts": "d4d94d625f2e606225cb7c57319a2e267af762c85d14bd95cb185fc39743a3b5",
+    "app/game/enemyRosterV7.ts": "b509bc974c6c8087c5c3aa9a310d461e26ead5121c1d2923866fa6b0a82eeafe",
+    "app/game/data/reserveLiveCapturePosesV5.json": "23f219a2b8a3ec43ed88fdc79146180e736782795efd8374dba71c99aa7fd564",
+    "app/game/systems/reserveHuntLiveCapturePosesV5.ts": "d61422b1bde66c639ea0e3eb7c96570ddc9ae6face433764606f1984b3b6471a",
+    "app/game/data/reserveOriginalFaunaMotionV6.json": "36c7d547ede3f550a942bafe4d2dc7fc27e21a0039599f94a62822fe7e083425",
+    "app/game/systems/reserveOriginalFaunaMotionV6.ts": "1e64343bdf4ad076bb9466f5c030c39aab2c5d9cc3fa0bc805911db8da9a54e4",
+    "app/game/systems/reserveHuntArtPresentationV5.ts": "98965422a8b09334d51509eca92e3dd11dfb55bc2eea1f0851e740876064471a",
+    "app/game/systems/reserveCaptivityCueV6.ts": "01ff99c95eb3d6278b5131f150ebff06dc4da6cedcdcadaa1bb604504e2989b4",
+    "app/game/ReserveHuntActorArtV5.tsx": "26cdf8493a677568ce9c79b6013f5249621e9d0c83ffcf2298436793e8c37003",
+    "app/game/badlandsFaunaV1.ts": "a46ab284f775371aa441a8afce5654ee4a915f58e0e27e40f931adc9eb0e3de8",
+    "app/game/ecologyV8.ts": "b0d80a52defadd019591933408a753bc281cb683d7eec07a3dc77cc2e71b0339",
+    "app/game/ecologyEncounterV8.ts": "1ec880d5942300871fa1f98a0b4b31b71e7f0a455c1ee387543e3231028cc573",
+    "app/game/homeworldHuntAssetsV242.ts": "c8c5d3fb8581df22a311e5b5c95afb9b085bce5e4321ab9af6748b203eb713c3",
+    "app/game/systems/openWorldLifeV227.ts": "98f53f3f0f015d66e4653b38741dfe30ca1d39e295ff0bf7c93399c563ca2301",
+    "app/game/systems/reserveCaptureAmengiSourcesV2.ts": "ac114767080b0105ff58ceb4f28fd931e4165071e15dd6f4750d1ec4d13f9061",
+    "app/game/systems/reserveCaptureExtendedSourcesV2.ts": "a267dd87a3dfeab7bc989c1201cd3149aa6082fc54916acbfbba3bbbe835c589",
+    "app/game/systems/reserveCaptureCatalogueV2.ts": "d9ee4fa0605fc5e05b8f80ad6362f866d43219a328dfe21815a48a1ce0cf8f82",
+    "app/game/systems/reserveHuntArtCanvasV5.ts": "76be3515a0e8fbf2c322306d36e9ef49d42054d5eb5f8342c86c362100eaa56d",
+    "tests/browser/reserve-captive-readability-v6.fixture.tsx": "42e8b8ce1e8a64678b49aa243cfbc3c04a114a1f67fd3f675eb778c1829148d8"
+  },
+  "assetHashes": {
+    "/game/backgrounds/jungle-depth-v4.webp": "d50bd065c9cb3f7ee745e58ee94976b090f43df975e90c2eea87f0c574690241",
+    "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png": "00cf74a8f400635a6a0d845746f41b298033e23fc2476c7546a5a790885875a9",
+    "/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png": "5c8c72333dd0eead9721e90d1024f96cfc0e33aaec30ff10d2b09cb94d6dd9f9",
+    "/game/reserve-v5/poses/xeno-drone-live-capture.png": "0d3861a0d069269e740ab87b2201b50ef32959ddcc33bbb769f28fc8909fbb49"
+  },
+  "assetOrigins": {
+    "/game/backgrounds/jungle-depth-v4.webp": "worktree",
+    "/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png": "worktree",
+    "/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png": "git:08ac600fe0c50058381ec134e019a19f912e2fc9",
+    "/game/reserve-v5/poses/xeno-drone-live-capture.png": "worktree"
+  },
+  "changedSources": [],
+  "changedAssets": [],
+  "errors": [],
+  "missing": [],
+  "failedRequests": []
+}

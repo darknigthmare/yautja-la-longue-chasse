@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "version": "V286",
+  "createdAt": "2026-12-11 15:23:26 UTC",
+  "originCommit": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+  "generator": "built-in image_gen.imagegen",
+  "executionMode": "referenced precise-object-edit",
+  "skill": "e0/.system/imagegen",
+  "prefix": "synthetic",
+  "speciesId": "weyland-synth",
+  "partId": "head",
+  "excludedPartIds": [
+    "eye"
+  ],
+  "assets": [
+    {
+      "id": "cleaned-weyland-synth-head-without-eye",
+      "output": "public/game/assets/v286/hunt-trophy-art/cleaned-weyland-synth-head-without-eye.png",
+      "stage": "cleaned",
+      "prompt": "Use case: precise-object-edit.\nAsset type: one transparent 2D game trophy sprite, exact identity weyland-synth / head / cleaned, excludedPartIds [\"eye\"].\nInput image 1 is the edit target. Preserve this exact existing synthetic head identity. Make ONE localized edit: its ANATOMICAL LEFT optical module has already been removed.\nThe head is looking to the RIGHT side of the image in three-quarter view. The anatomical LEFT optic is the FAR, SMALLER eye on the RIGHT EDGE of the face, next to the nose bridge, approximately (820,405) on the original 1254x1254 canvas. Remove ONLY that far small optical eye unit and the closed eyelid-like cover over it, leaving a clearly empty dark mechanical socket with its existing housing rim and tiny connector recess. No replacement eyeball or lens. Keep the LARGE NEAR CLOSED EYE on the image's centre-left around (700,400) completely unchanged: this is the other eye and must remain.\nInvariants: same exact head, short pale hair, face proportions, ear, brow, nose, jaw, seam lines, worn synthetic skin plates, muted colours, pixel-painted game texture, neck clamp, orange connector details, and every neck cable and root connector. Preserve the pose, orientation, occupied bounds, framing and scale on the original 1254x1254 square canvas. Do not mirror, rotate, zoom, recenter, remodel, make shiny or change identity. Preserve all contours except the tiny local opening of the removed far optic.\nDry cleaned synthetic object with no blood, fluids, organic gore or human skull. No additional damage, loose eye, new object, hand, stand, label, text, watermark, background shadow or glow. True transparent RGBA background, preserving soft antialiasing. Output a single complete standalone transparent PNG.",
+      "referencedImagePaths": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-weyland-synth-head.png"
+      ],
+      "transparentBackground": true,
+      "oneAssetPerCall": true
+    }
+  ]
+}

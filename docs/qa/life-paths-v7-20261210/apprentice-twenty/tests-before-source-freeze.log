@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: apprentice-korr: preserve the failed uniform V5 control plan as a bounded diagnostic
+ok 1 - apprentice-korr: preserve the failed uniform V5 control plan as a bounded diagnostic
+  ---
+  duration_ms: 1326.242292
+  type: 'test'
+  ...
+# Subtest: apprentice-rhaak: preserve the failed uniform V5 control plan as a bounded diagnostic
+ok 2 - apprentice-rhaak: preserve the failed uniform V5 control plan as a bounded diagnostic
+  ---
+  duration_ms: 479.784778
+  type: 'test'
+  ...
+# Subtest: cadet-sable: personal native proof, living witness, recognition and persistent Blooded memory
+ok 3 - cadet-sable: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 875.52871
+  type: 'test'
+  ...
+# Subtest: cadet-cendre: personal native proof, living witness, recognition and persistent Blooded memory
+ok 4 - cadet-cendre: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 958.866576
+  type: 'test'
+  ...
+# Subtest: apprentice-kaira: personal native proof, living witness, recognition and persistent Blooded memory
+ok 5 - apprentice-kaira: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 377.271925
+  type: 'test'
+  ...
+# Subtest: apprentice-drauk: personal native proof, living witness, recognition and persistent Blooded memory
+ok 6 - apprentice-drauk: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 589.532667
+  type: 'test'
+  ...
+# Subtest: apprentice-selka: personal native proof, living witness, recognition and persistent Blooded memory
+ok 7 - apprentice-selka: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 237.419043
+  type: 'test'
+  ...
+# Subtest: apprentice-torek: personal native proof, living witness, recognition and persistent Blooded memory
+ok 8 - apprentice-torek: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 1039.598673
+  type: 'test'
+  ...
+# Subtest: apprentice-yhara: personal native proof, living witness, recognition and persistent Blooded memory
+ok 9 - apprentice-yhara: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 327.379482
+  type: 'test'
+  ...
+# Subtest: apprentice-keshri: personal native proof, living witness, recognition and persistent Blooded memory
+ok 10 - apprentice-keshri: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 363.518059
+  type: 'test'
+  ...
+# Subtest: apprentice-vorr: personal native proof, living witness, recognition and persistent Blooded memory
+ok 11 - apprentice-vorr: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 486.748204
+  type: 'test'
+  ...
+# Subtest: apprentice-mahka: personal native proof, living witness, recognition and persistent Blooded memory
+ok 12 - apprentice-mahka: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 319.992414
+  type: 'test'
+  ...
+# Subtest: apprentice-narek: personal native proof, living witness, recognition and persistent Blooded memory
+ok 13 - apprentice-narek: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 798.240823
+  type: 'test'
+  ...
+# Subtest: apprentice-tseya: personal native proof, living witness, recognition and persistent Blooded memory
+ok 14 - apprentice-tseya: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 381.349537
+  type: 'test'
+  ...
+# Subtest: apprentice-rekhan: personal native proof, living witness, recognition and persistent Blooded memory
+ok 15 - apprentice-rekhan: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 510.633702
+  type: 'test'
+  ...
+# Subtest: apprentice-veyra: personal native proof, living witness, recognition and persistent Blooded memory
+ok 16 - apprentice-veyra: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 502.966642
+  type: 'test'
+  ...
+# Subtest: apprentice-orrak: personal native proof, living witness, recognition and persistent Blooded memory
+ok 17 - apprentice-orrak: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 261.350718
+  type: 'test'
+  ...
+# Subtest: apprentice-syra: personal native proof, living witness, recognition and persistent Blooded memory
+ok 18 - apprentice-syra: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 1389.161387
+  type: 'test'
+  ...
+# Subtest: apprentice-korr: personal native proof, living witness, recognition and persistent Blooded memory
+ok 19 - apprentice-korr: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 343.734363
+  type: 'test'
+  ...
+# Subtest: apprentice-azhra: personal native proof, living witness, recognition and persistent Blooded memory
+ok 20 - apprentice-azhra: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 480.058913
+  type: 'test'
+  ...
+# Subtest: apprentice-rhaak: personal native proof, living witness, recognition and persistent Blooded memory
+ok 21 - apprentice-rhaak: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 560.703716
+  type: 'test'
+  ...
+# Subtest: apprentice-velka: personal native proof, living witness, recognition and persistent Blooded memory
+ok 22 - apprentice-velka: personal native proof, living witness, recognition and persistent Blooded memory
+  ---
+  duration_ms: 271.607899
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16067.340449

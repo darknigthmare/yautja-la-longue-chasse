@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "c442d2d31b25d524d18fec97f795254a6fa7a916",
+  "observedFailure": {
+    "runId": 48659270813,
+    "jobId": 149555470449,
+    "workflow": "V94 transactional exercises and trophy confirmation",
+    "test": "actual go cannot discard or overwrite an unconfirmed rite",
+    "error": "ReferenceError: activeWarpPrototypeSearchV10 is not defined",
+    "logExcerpt": "trophy-workshop-ci-failure.log",
+    "totals": [
+      "2026-12-10T22:10:50.5002649Z ℹ tests 204",
+      "2026-12-10T22:10:50.5003149Z ℹ pass 203",
+      "2026-12-10T22:10:50.5003358Z ℹ fail 1"
+    ]
+  },
+  "cause": "The test executes GameClient.go inside a VM. Its environment did not provide the new native activeWarpPrototypeSearchV10 dependency evaluated before the existing rite guard.",
+  "changedTests": [
+    "tests/trophy-workshop-commit-v94.test.mjs",
+    "tests/reserve-hunt-routing-v1.test.mjs",
+    "tests/amengi-game-client-v1.test.mjs",
+    "tests/game-client-reserve-capture-v2.test.mjs"
+  ],
+  "correction": "Load the actual campaign helper through each harness's real bundler/import resolver and expose it in the VM. No stub or removed assertion.",
+  "productionCodeChanged": false,
+  "localChecks": {
+    "nodeSyntax": {
+      "files": 4,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    "eslint": {
+      "heapMiB": 384,
+      "files": 4,
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    "diffWhitespace": {
+      "exitCode": 0
+    }
+  },
+  "functionalRerun": "Seven targeted suites passed locally after environment recovery: 125 tests, no failures or skipped tests. Full final-commit CI remains required.",
+  "otherThreeHarnesses": "Same dependency omission demonstrated by source inspection; no separate CI failure is claimed for them here.",
+  "sources": {
+    "tests/trophy-workshop-commit-v94.test.mjs": "8df5eb3fd3ce1d46c56a0cf0178e03014011f7d9350607a1459bb63ada211e32",
+    "tests/reserve-hunt-routing-v1.test.mjs": "a9aa65475e87e8ab116961c6297de448eff27bfcad8ddf43070daca3d6c45dae",
+    "tests/amengi-game-client-v1.test.mjs": "ec14e4a9d53adce4e867dadae9b68c40f1ebf27571c7de38953e6a2ba1509d59",
+    "tests/game-client-reserve-capture-v2.test.mjs": "f9b675143cb05e1526ee179f6afa29e825b731fa956d3dbc7ecc89ed809fa4ef",
+    "tests/life-paths-v1.test.mjs": "04ef3a945c7a678288bcdd9fdd1a09f997b57cf8fc2f215a66a5290b3cad5f4b",
+    "tests/game-client-code-splitting.test.mjs": "03a7d37c4b0a79040a6fca0c14990e97a1231b7b77a2288a97abbd709c34cf73",
+    "tests/player-prosthetics-return-v1.test.mjs": "f033d13fb6807e37c818d997b59fa0f61addcc051e6be34363bac77e73e0e96e",
+    ".github/workflows/player-prosthetics-v1.yml": "b41aa13f2ce1914e99e18918affab4cd5aef2d1a3e8986d79eb0f9058eea5e6e"
+  },
+  "workflowGate": {
+    "name": "Verify native navigation, history, loading and medical return",
+    "suites": 7,
+    "sequential": true,
+    "heapMiB": 3072,
+    "nativeNodeTypeStripping": true,
+    "pushAndPullRequestFilters": true,
+    "logs": "outputs/life-paths-v10/"
+  },
+  "inventoryInterruptedAttempt": {
+    "exitCode": -9,
+    "elapsedSeconds": 11.387,
+    "diagnosis": "No functional assertion or resource diagnosis was emitted. A later final write/check supersedes this attempt."
+  },
+  "additionalCorrections": [
+    {
+      "runId": 48659270686,
+      "jobId": 149555469641,
+      "path": "tests/life-paths-v1.test.mjs",
+      "cause": "Historical assertion expected the obsolete live-card label. Actual trust remains 50 and the prior cadet course 60.",
+      "before": {
+        "tests": 112,
+        "passed": 111,
+        "failed": 1
+      },
+      "excerpt": "life-paths-v1-ci-failure.log",
+      "predatesV10": true
+    },
+    {
+      "runId": 48659270929,
+      "jobId": 149555470998,
+      "path": ".github/workflows/player-prosthetics-v1.yml",
+      "cause": "Sparse checkout omitted the SSR helper imported by the native return test. Added to checkout, event filters and recipe source hashes.",
+      "helper": "tests/helpers/homeworld-scene-ssr-v78.mjs",
+      "excerpt": "prosthetics-ci-failure.log",
+      "predatesV10": true
+    },
+    {
+      "runId": 48659271209,
+      "jobId": 149555472008,
+      "path": "tests/game-client-code-splitting.test.mjs",
+      "cause": "A textual assertion rejected the existing async React.lazy loader. AST inspection now checks the returned dynamic module and keeps eager-import assertions.",
+      "before": {
+        "tests": 14,
+        "passed": 13,
+        "failed": 1
+      },
+      "excerpt": "code-splitting-ci-failure.log",
+      "predatesV10": true
+    }
+  ],
+  "localFunctionalTests": {
+    "suites": 7,
+    "passed": 125,
+    "failed": 0,
+    "skipped": 0,
+    "campaignReceipts": "corrections-tests/verification.json",
+    "codeSplittingReceipt": "code-splitting-correction/receipt.json"
+  },
+  "combinedRegressionLint": {
+    "exitCode": 0,
+    "files": 7,
+    "heapMiB": 768,
+    "log": "corrections-tests/lint.log"
+  }
+}

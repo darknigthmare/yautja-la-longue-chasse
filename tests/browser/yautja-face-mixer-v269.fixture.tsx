@@ -24,8 +24,8 @@ const qa={
   });
  },
  async nativeComparison(){
-  const canvas=document.createElement("canvas");canvas.width=1120;canvas.height=1260;const ctx=canvas.getContext("2d")!;
-  ctx.fillStyle="#091411";ctx.fillRect(0,0,1120,1260);ctx.fillStyle="#e4f0dc";ctx.font="bold 22px system-ui";ctx.fillText("SURFACES NATIVES · REGARD / PAUPIÈRES / VOIX",22,35);
+  const rowHeight=290,headerHeight=90,canvas=document.createElement("canvas");canvas.width=1120;canvas.height=headerHeight+YAUTJA_FACE_FAMILIES_V267.length*rowHeight+10;const ctx=canvas.getContext("2d")!;
+  ctx.fillStyle="#091411";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#e4f0dc";ctx.font="bold 22px system-ui";ctx.fillText("SURFACES NATIVES · REGARD / PAUPIÈRES / VOIX",22,35);
   ctx.fillStyle="#9fb9a6";ctx.font="13px system-ui";ctx.fillText("Trace contrôlée du mélange de production · le canal audio réel est vérifié séparément dans l’atelier",22,61);
   const evidence=[];
   for(let row=0;row<YAUTJA_FACE_FAMILIES_V267.length;row++){
@@ -41,7 +41,7 @@ const qa={
    const released=sampleHuntFace(owner,{morph:family,now:3.3,reduceMotion:true});
    const frames=[neutral,vocal,layered,released],pixels:Uint8ClampedArray[]=[];
    for(let col=0;col<frames.length;col++){
-    const x=col*280+12,y=90+row*290,face=frames[col];ctx.fillStyle="#17271f";ctx.fillRect(x,y,268,277);
+    const x=col*280+12,y=headerHeight+row*rowHeight,face=frames[col];ctx.fillStyle="#17271f";ctx.fillRect(x,y,268,277);
     ctx.fillStyle="#dcebd4";ctx.font="bold 13px system-ui";ctx.fillText(`${family.toUpperCase()} · ${["REPOS","VOIX","VOIX + REGARD + CLIGNEMENT","RETOUR"][col]}`,x+8,y+20);
     const output=composeYautjaFacialRasterV267(image,art.placement,face,false,3),tile=document.createElement("canvas");tile.width=250;tile.height=230;const t=tile.getContext("2d")!;
     if(output){const scale=output.width/256;t.drawImage(output,art.placement.x*scale,art.placement.y*scale,art.placement.width*scale,art.placement.height*scale,0,0,250,230);}else t.drawImage(image,0,0,250,230);
@@ -49,9 +49,10 @@ const qa={
     ctx.fillStyle="#a6c8ad";ctx.font="11px monospace";ctx.fillText(`M ${face.jawOpen.toFixed(2)}  P ${face.leftBlink.toFixed(2)}  X ${face.gazeX.toFixed(2)}`,x+9,y+267);
    }
    let changedPixels=0;for(let i=0;i<pixels[1].length;i+=4)if(pixels[1][i]!==pixels[2][i]||pixels[1][i+1]!==pixels[2][i+1]||pixels[1][i+2]!==pixels[2][i+2]||pixels[1][i+3]!==pixels[2][i+3])changedPixels++;
-   evidence.push({family,source:art.path,frames,releaseStart:releaseStart.jawOpen,releaseHalf:releaseHalf.jawOpen,changedPixels});
+   evidence.push({family,source:art.path,frames,releaseStart:releaseStart.jawOpen,releaseHalf:releaseHalf.jawOpen,changedPixels,
+    rowBounds:{top:headerHeight+row*rowHeight,bottom:headerHeight+row*rowHeight+277}});
   }
-  return{png:canvas.toDataURL("image/png"),evidence,clockKind:"controlled receipt trace for repeatable comparison; no recorded audio in this sheet"};
+  return{png:canvas.toDataURL("image/png"),width:canvas.width,height:canvas.height,familyCount:YAUTJA_FACE_FAMILIES_V267.length,evidence,clockKind:"controlled receipt trace for repeatable comparison; no recorded audio in this sheet"};
  }
 };
 (window as unknown as {faceMixerQA:typeof qa}).faceMixerQA=qa;

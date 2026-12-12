@@ -1,0 +1,179 @@
+{
+  "sourceCommit": "d0029e98450a982659b99e319528736cbfd984e3",
+  "job": {
+    "id": 150010167576,
+    "run_id": 48792847598,
+    "workflow_name": "Pod atmosphere and remote recovery",
+    "head_branch": "feature/planetes-vivantes-suite-20261210",
+    "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847598",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOTcpPaM8AAAAi7U2BGA",
+    "head_sha": "d0029e98450a982659b99e319528736cbfd984e3",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/150010167576",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847598/job/150010167576",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-11T13:31:24Z",
+    "started_at": "2026-12-11T13:38:28Z",
+    "completed_at": "2026-12-11T13:41:22Z",
+    "name": "pod-systems",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-11T13:38:29Z",
+        "completed_at": "2026-12-11T13:38:31Z"
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-11T13:38:31Z",
+        "completed_at": "2026-12-11T13:39:31Z"
+      },
+      {
+        "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-11T13:39:31Z",
+        "completed_at": "2026-12-11T13:39:37Z"
+      },
+      {
+        "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-11T13:39:37Z",
+        "completed_at": "2026-12-11T13:39:50Z"
+      },
+      {
+        "name": "Materialize original runtime inputs and native arrival artwork",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-11T13:39:50Z",
+        "completed_at": "2026-12-11T13:40:48Z"
+      },
+      {
+        "name": "Check the reviewed current inventory and preserve an official candidate",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 6,
+        "started_at": "2026-12-11T13:40:48Z",
+        "completed_at": "2026-12-11T13:41:19Z"
+      },
+      {
+        "name": "Typecheck and lint the implemented systems",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7,
+        "started_at": "2026-12-11T13:41:19Z",
+        "completed_at": "2026-12-11T13:41:19Z"
+      },
+      {
+        "name": "Behavior and save regressions",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8,
+        "started_at": "2026-12-11T13:41:19Z",
+        "completed_at": "2026-12-11T13:41:19Z"
+      },
+      {
+        "name": "Materialize the current local DLC producer inputs",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 9,
+        "started_at": "2026-12-11T13:41:19Z",
+        "completed_at": "2026-12-11T13:41:19Z"
+      },
+      {
+        "name": "Build the production application",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 10,
+        "started_at": "2026-12-11T13:41:19Z",
+        "completed_at": "2026-12-11T13:41:19Z"
+      },
+      {
+        "name": "Install pinned Chromium and video dependencies",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 11,
+        "started_at": "2026-12-11T13:41:19Z",
+        "completed_at": "2026-12-11T13:41:19Z"
+      },
+      {
+        "name": "Play native pod controls and observe atmospheric panels",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 12,
+        "started_at": "2026-12-11T13:41:19Z",
+        "completed_at": "2026-12-11T13:41:19Z"
+      },
+      {
+        "name": "Expose the observed failure in readable check annotations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-11T13:41:19Z",
+        "completed_at": "2026-12-11T13:41:19Z"
+      },
+      {
+        "name": "Preserve the exact inventory candidate, screenshots and observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-11T13:41:19Z",
+        "completed_at": "2026-12-11T13:41:19Z"
+      },
+      {
+        "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 27,
+        "started_at": "2026-12-11T13:41:19Z",
+        "completed_at": "2026-12-11T13:41:19Z"
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 28,
+        "started_at": "2026-12-11T13:41:19Z",
+        "completed_at": "2026-12-11T13:41:19Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 29,
+        "started_at": "2026-12-11T13:41:19Z",
+        "completed_at": "2026-12-11T13:41:20Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/150010167576",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000080870,
+    "runner_name": "GitHub Actions 1000080870",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "artifacts": {
+    "total_count": 0,
+    "artifacts": []
+  },
+  "log": {
+    "path": "job-150010167576.log.gz",
+    "rawBytes": 37643,
+    "rawSha256": "e901e81c0371f679127f54ff098e3af094c348c1891c05d008b98fd0a204e9b5",
+    "gzipBytes": 10083,
+    "gzipSha256": "c676747d0ef2e6f493bf2bf1319e832bd0d945dabfab7b3eb4b9cbd738ce6bb8"
+  },
+  "scope": "Official current-inventory comparison refused the previous admitted inventory before any candidate artifact was uploaded; no build, unit or browser qualification by this failed job."
+}

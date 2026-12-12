@@ -8,9 +8,9 @@ import {flayingToolWorkMultiplierV112,type fieldLoadV112} from "./systems/harves
 import styles from "./HuntAccessibilityV112.module.css";
 
 type GuideFieldLoadV112=Pick<ReturnType<typeof fieldLoadV112>,"massKg"|"volumeUnits"|"capacityMassKg"|"capacityVolumeUnits">;
-export default function HuntFieldGuideV112({bindings,gamepadButtons=DEFAULT_HUNT_GAMEPAD_V112,phase,climbing,grounded,stamina,corpseNearby,gripExhausted=false,toolOwned,toolCondition,fieldLoad,navigation,gripInput="hold",rite}:{
+export default function HuntFieldGuideV112({bindings,gamepadButtons=DEFAULT_HUNT_GAMEPAD_V112,phase,climbing,grounded,stamina,corpseNearby,gripExhausted=false,toolOwned,toolDeposited=false,toolCondition,fieldLoad,navigation,gripInput="hold",rite}:{
   bindings:ControlBindings;gamepadButtons?:HuntGamepadButtonsV112;phase:string;climbing:boolean;grounded:boolean;stamina:number;corpseNearby:boolean;gripExhausted?:boolean;
-  toolOwned?:boolean;toolCondition?:number;fieldLoad?:GuideFieldLoadV112;
+  toolOwned?:boolean;toolDeposited?:boolean;toolCondition?:number;fieldLoad?:GuideFieldLoadV112;
   navigation?:CanopyNavigationV112|null;gripInput?:"hold"|"toggle";
   rite?:Pick<HuntRiteMenuSnapshotV77,"open"|"operation"|"canAnalyze"|"canFlay"|"parts"|"worksiteLockedReason">|null;
 }){
@@ -60,7 +60,7 @@ export default function HuntFieldGuideV112({bindings,gamepadButtons=DEFAULT_HUNT
   }
   const condition=toolCondition===undefined?undefined:Math.round(Math.min(100,Math.max(0,Number.isFinite(toolCondition)?toolCondition:100)));
   const full=fieldLoad&&(fieldLoad.massKg>=fieldLoad.capacityMassKg||fieldLoad.volumeUnits>=fieldLoad.capacityVolumeUnits);
-  const toolSummary=toolOwned===false?"Flaying Tool absent":toolOwned===true?`Outil${condition===undefined?" possédé":` ${condition}/100`}`:"Outil à vérifier";
+  const toolSummary=toolDeposited?"Outil déposé à la forge":toolOwned===false?"Flaying Tool absent":toolOwned===true?`Outil${condition===undefined?" possédé":` ${condition}/100`}`:"Outil à vérifier";
   const packSummary=full?"Sac plein":fieldLoad?"Sac non plein":"Sac à vérifier";
   return <aside className={styles.guide} data-field-guide-v112 aria-label="Guide de terrain">
     <p data-guide-cue-v112 aria-live="polite" aria-atomic="true">{cue}</p>
@@ -68,7 +68,7 @@ export default function HuntFieldGuideV112({bindings,gamepadButtons=DEFAULT_HUNT
       <summary data-guide-preparation-summary-v112 className={styles.preparationSummary}>Préparer · {toolSummary} · {packSummary}</summary>
       <div data-guide-preparation-v112 className={styles.preparation}>
       <p data-guide-body-access-v112>{bodyAccess}</p>
-      <p>{toolOwned===false?"Flaying Tool absent : acquiers-le une seule fois à l’armurerie avant de dépecer ou de prélever une partie anatomique.":
+      <p>{toolDeposited?"Ton Flaying Tool est déposé à la forge. Termine le travail et reprends le même original avant les prélèvements ; aucun nouvel achat requis.":toolOwned===false?"Flaying Tool absent : acquiers-le une seule fois à l’armurerie avant de dépecer ou de prélever une partie anatomique.":
         toolOwned===true?`Flaying Tool possédé${condition===undefined?"":` · état ${condition}/100 · durée de travail ×${flayingToolWorkMultiplierV112(condition).toFixed(2)}`}. Un outil émoussé reste utilisable ; l’affûtage au poste est gratuit.`:
         "Vérifie la possession du Flaying Tool à l’armurerie et son état dans Emport avant le geste."}</p>
       {fieldLoad&&<p>Emport : {fieldLoad.massKg.toFixed(1)} / {fieldLoad.capacityMassKg} kg · {fieldLoad.volumeUnits.toFixed(1)} / {fieldLoad.capacityVolumeUnits} volumes. {full?"Sac plein : dépose une prise dans le sac de terrain avant de réessayer ; une partie refusée reste sur le corps.":"Vérifie le poids et le volume de la partie avant de confirmer ; elle doit tenir dans les deux limites."}</p>}

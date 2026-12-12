@@ -1,0 +1,23 @@
+✔ the 21 authored operations have physical routes, ordered objectives and a separate return (5.75108ms)
+✔ walls, boundaries, distant objectives and premature extraction do not spend a turn (0.39412ms)
+✔ danger follows its rhythm, removes safety margins and never awards a failed outing (0.183174ms)
+✔ 96 turns end an outing; abandon and retry preserve failures without rewards or phantom deaths (59.375941ms)
+✔ Enforcer appointment, pursuit and return are earned sequentially and cannot be duplicated (21.350668ms)
+✔ an open Enforcer panel rechecks authority on every move and debrief; safe withdrawal stays possible (12.39587ms)
+✔ voluntary exile and established Bad Blood open distinct outings without inventing crimes (26.01437ms)
+✔ career archives reject malformed history, foreign owners, future versions and invented completions (25.174363ms)
+✔ each consenting cadet needs its own real training receipt; one apprentice cannot lend proof to the other (286.175261ms)
+✔ Adjutant requires the sourced appointment, not a profile label, honor total or invented function (22.851355ms)
+✔ federation needs an actual clan title, completed conquest and three distinct played agreements (114.752015ms)
+✔ repeated failed negotiations remain recoverable after three later agreements (66.714434ms)
+✔ retirement requires an Elder, a sealed legacy and a settled campaign at a coherent date (8.450562ms)
+✔ a fabricated retirement cannot be attached to a different last command or an empty testament (0.526839ms)
+✔ the real save writer keeps career revisions atomic and a retired slot read-only except settings (15.984894ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20290.900386

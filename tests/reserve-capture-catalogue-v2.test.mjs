@@ -46,12 +46,12 @@ test('all reviewed native families have unique, stable Reserve profile identitie
   assert.equal(profiles.length, 755);
   assert.deepEqual(Object.fromEntries(['eligible', 'requires-combat-proof', 'excluded'].map(eligibility =>
     [eligibility, profiles.filter(profile => profile.eligibility === eligibility).length])),
-  { eligible: 522, 'requires-combat-proof': 6, excluded: 227 });
+  { eligible: 492, 'requires-combat-proof': 6, excluded: 257 });
   const selectable = profiles.filter(profile => ['eligible', 'requires-combat-proof'].includes(profile.eligibility));
-  assert.equal(selectable.length, 528);
+  assert.equal(selectable.length, 498);
   assert.deepEqual(Object.fromEntries(['animal', 'flora', 'human', 'synthetic', 'yautja', 'alien'].map(bodyKind =>
     [bodyKind, selectable.filter(profile => profile.bodyKind === bodyKind).length])),
-  { animal: 330, flora: 58, human: 66, synthetic: 19, yautja: 49, alien: 6 });
+  { animal: 304, flora: 56, human: 66, synthetic: 17, yautja: 49, alien: 6 });
   assert.equal(new Set(profiles.map(profile => profile.reserveDefinitionId)).size, profiles.length);
   for (const profile of profiles) {
     assert.match(profile.reserveDefinitionId, /^source-[a-z0-9-]+$/);
@@ -130,8 +130,9 @@ test('Isles civilian, named and quest actors stay closed while authored armed ge
   }
 });
 
-test('Isles model provenance and procedural volume projections are explicit, bounded and do not substitute another species', () => {
+test('Isles model provenance and exact native or procedural projections never substitute another species', () => {
   const living = nativeJson('islesLivingWorldV1.json'), models = nativeJson('islesModelsV1.json').models;
+  const nativeViews = new Set(['ours-brun', 'loup', 'cerf', 'sanglier', 'jaguar', 'crocodile', 'lion', 'buffle']);
   for (const profile of profiles.filter(row => row.source === 'isles-fauna-v1')) {
     const modelId = living.speciesModels.models[profile.definitionId];
     if (modelId && models[modelId]) {
@@ -141,9 +142,17 @@ test('Isles model provenance and procedural volume projections are explicit, bou
         ? { tint: living.speciesModels.tints[profile.definitionId] } : {}) });
       assert.ok(Object.isFrozen(profile.nativeModel));
     } else assert.equal(profile.nativeModel, undefined);
-    assert.equal(profile.nativeVisual, 'native-isles-volume');
-    assert.ok(profile.artGap.includes('GLB'));
-    assert.match(profile.art.src, /^data:image\/svg\+xml,/);
+    if (nativeViews.has(profile.definitionId)) {
+      assert.equal(profile.nativeVisual, 'native-isles-model');
+      assert.equal(profile.art.src, `/game/assets/reserve-isles-v9/${profile.definitionId}-side.png`);
+      assert.equal(profile.art.nativeProjection.identity, `isles-fauna-v1/${profile.definitionId}`);
+      assert.match(profile.art.nativeProjection.fallback.src, /^data:image\/svg\+xml,/);
+      assert.match(profile.artGap, /cycles.*encore à produire/i);
+    } else {
+      assert.equal(profile.nativeVisual, 'native-isles-volume');
+      assert.ok(profile.artGap.includes('GLB'));
+      assert.match(profile.art.src, /^data:image\/svg\+xml,/);
+    }
   }
   const decode = kind => decodeURIComponent(catalogue.reserveNativeIslesArtV2(kind).src.split(',')[1]);
   assert.match(decode('animal'), /x="-65" y="-85" width="130" height="60"/);
@@ -324,7 +333,7 @@ test('synthetic enemies and offensive flora use explicit categories, intact-conf
   ]) {
     const profile = lookup(source, id);
     assert.equal(profile.bodyKind, body); assert.equal(profile.species, body);
-    assert.equal(profile.eligibility, 'eligible');
+    assert.equal(profile.eligibility, source === 'homeworld-hunt-v242' ? 'excluded' : 'eligible');
     assert.equal(profile.captureLabel, 'Neutraliser et embarquer intact');
   }
   assert.equal(lookup('hunt-ecology-v8', 'oseris-iv--carnivore-vine').speed, 0, 'stationary native flora does not acquire a walking body');

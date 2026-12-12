@@ -95,9 +95,20 @@ async function imageEffect(kind,check,{retry=false}={}) {
   HOMEWORLD_YOUTH_PLATE_V69:asset('/youth.png'),HOMEWORLD_GROUND_ART_V64:asset('/ground.png'),HOMEWORLD_INTERIOR_ART_V64:{north:asset('/wall.png')},
   HOMEWORLD_PASSAGE_BRIDGE_V67:asset('/bridge.png'),HOMEWORLD_BUILDING_ART_V64:{hall:asset('/hall.png')},HOMEWORLD_PROP_ART_V64:props,REGION_FAUNA_ART_V68:{},
   homeworldFaunaSourceUrlsV77:()=>[],homeworldFaunaDimensionsV77:(_src,w,h)=>w===20&&h===30,
-  scene:{current:{querySelectorAll:()=>Array.from({length:10},(_,i)=>asset(`/visible-${i}.png`))}},readyRef,
+  scene:{current:{querySelectorAll:()=>[
+   ...Array.from({length:10},(_,i)=>({...asset(`/visible-${i}.png`),matches:()=>false})),
+   // Only the region has a second uniform with its own image loader.
+   ...(kind==='region'?[{...asset('/alternate-watch.png'),matches:selector=>
+    selector==='[data-homeworld-regional-watch-v86][data-source-role-v86="guetteur"]'}]:[]),
+  ]}},readyRef,
   setReady(value){ready=value;reports.push(value);},setArtError(value){error=value;},
-  preloadSceneImagesV94(options){const h=preloadSceneImagesV94({...options,timeoutMs:1000});handles.push(h);return h;},
+  preloadSceneImagesV94(options){
+   if(kind==='region'){
+    assert(options.urls.includes('/visible-0.png'),'ordinary scene images still use the shared loader');
+    assert(!options.urls.includes('/alternate-watch.png'),'the alternate uniform is loaded by the watcher');
+   }
+   const h=preloadSceneImagesV94({...options,timeoutMs:1000});handles.push(h);return h;
+  },
  };
  const cleanup=runInNewContext(implementations[kind].images,env)();
  try{await check({images,cleanup,env,refreshes,reports,get ready(){return ready;},get error(){return error;}});}

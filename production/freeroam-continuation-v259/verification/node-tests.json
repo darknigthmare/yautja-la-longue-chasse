@@ -1,0 +1,56 @@
+{
+  "version": 259,
+  "recordType": "combined-targeted-runs",
+  "checkedAt": "2026-12-10T10:04:28.471520+00:00",
+  "status": "PASS",
+  "uniqueTestsCovered": 254,
+  "filesCovered": 34,
+  "scope": "Validation consolidée de trois exécutions. Suite initiale 248 : 245 réussites, 3 contrôles de sources résolus par reprise 23/23 après restauration exacte. Après modification finale du helper de mains natives : 37/37 contrôles dans 6 fichiers, dont 6 supplémentaires et 31 régressions déjà comptées. Aucun second lancement complet de 254 tests revendiqué.",
+  "runs": [
+    {
+      "report": "node-tests-attempt1.json",
+      "log": "node-tests-attempt1.tap",
+      "tests": 248,
+      "pass": 245,
+      "fail": 3
+    },
+    {
+      "report": "source-recovery-tests.json",
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "overlapWithInitial": 23
+    },
+    {
+      "report": "native-clip-tests.json",
+      "log": "native-clip-tests.tap",
+      "tests": 37,
+      "pass": 37,
+      "fail": 0,
+      "overlapWithInitial": 31,
+      "newDistinctTests": 6,
+      "afterFinalNativeClipChange": true
+    }
+  ],
+  "resolvedSourceChecks": [
+    {
+      "number": 48,
+      "name": "four calibrated stations retain exact source pixels and never accept the wrong transport kind",
+      "file": "tests/homeworld-traversal-profiles-v251.test.mjs",
+      "resolvedBy": "source-recovery-tests.json"
+    },
+    {
+      "number": 142,
+      "name": "six exact historical references resolve only to their source body's real exported pieces",
+      "file": "tests/hunter-official-modular-parts-v250.test.mjs",
+      "resolvedBy": "source-recovery-tests.json"
+    },
+    {
+      "number": 157,
+      "name": "five removable mask references use their existing registered edition and exact PNG, without rewriting historical sources",
+      "file": "tests/hunter-official-native-parts-v251.test.mjs",
+      "resolvedBy": "source-recovery-tests.json"
+    }
+  ],
+  "remainingFailures": 0
+}

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "distinctTests": 13,
+  "passed": 13,
+  "failed": 0,
+  "command": "node --test --test-reporter=tap --test-concurrency=1 tests/canopy-navigation-v266.test.mjs",
+  "receipt": "production/freeroam-continuation-v266/canopy/unit-tests/attempt-02.tap",
+  "receiptSha256": "027b6baaaec1e3a7b35ffb95b439d6b64efab54a2cc6970d597b739d3d61d9b7",
+  "sources": {
+    "app/game/systems/homeworldCanopyNavigationV266.ts": "a30b98aa5387c5c9a7d13e6691b33458d210f467eaad959679a322b6694a0cdd",
+    "app/game/systems/homeworldNavigationCacheV263.ts": "f74f5f99da67b38c7a659a91f1154fe7c44f79cfedfc195d7af0759e9fd1df56",
+    "app/game/HomeworldOpenWorldV225.tsx": "68b1dcbc2e4210585bfe6b74b8cf80b524ca8367f1e14f44e73a249ccdffd6b3",
+    "tests/canopy-navigation-v266.test.mjs": "c4afa5b21482e7ec4cce245b950d2d645131204b804ab1be31b483e01a98afdd"
+  },
+  "scope": [
+    "real recorded pickup, walking, placement and replay",
+    "dedicated authored Storm Chain geometry fixture with native refusal",
+    "immutable V265 guidance comparison",
+    "bounded whole-route and local current-connector checks"
+  ],
+  "measuredLocalHelper": {
+    "iterations": 200,
+    "elapsedMs": 57.9718670000002,
+    "localSweepLimit": 8,
+    "lookAheadWorld": 128,
+    "notGameFpsBenchmark": true,
+    "priorElapsedMs": 27.921519000000444
+  },
+  "priorReceipt": "production/freeroam-continuation-v266/canopy/unit-tests/attempt-01.tap",
+  "finalTestChange": "The blocked connector test now invokes the real immutable V265 progress helper instead of constructing its equivalent ready result. All 13 tests reran successfully."
+}

@@ -5,6 +5,7 @@ import { validateShipInteriorPlanV5, type ShipInteriorPlanV5 } from "./shipInter
 import type { BiomeId, ExplorationProgress, MissionId } from "../types";
 import { validateHuntAuthoredSceneV1, validateHuntCustomRestrictionsV1,
   type HuntAuthoredSceneV1, type HuntCustomRestrictionsV1 } from './huntAuthoredObjectivesV1';
+import { validateEarthPowerGridV1, type EarthPowerGridV1 } from './earthPowerGridV1';
 import { applyExplorationWorld } from "./explorationRegions";
 import {
   WORLD_BLUEPRINTS_BY_BIOME,
@@ -73,9 +74,15 @@ const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** Backdrops a custom level may request instead of the mission's sky and panorama. */
 export const HUNT_CUSTOM_BACKDROP_VARIANTS_V1 = [
-  "ship-hull", "high-massif", "ash-plain", "pillar-forest", "dune-sea", "shore-cliffs",
+  "ship-hull", "high-massif", "ash-plain", "pillar-forest", "dune-sea", "shore-cliffs", "natural-cavern",
 ] as const;
 export type HuntCustomBackdropVariantV1 = (typeof HUNT_CUSTOM_BACKDROP_VARIANTS_V1)[number];
+export type HuntCustomOpenAirBackdropVariantV1 = Exclude<HuntCustomBackdropVariantV1, "ship-hull" | "natural-cavern">;
+/** Shape families, not new worlds, species or image assets. */
+export const HUNT_CUSTOM_CAVERN_FAMILIES_V1 = [
+  "canopy", "savanna", "karst", "ice-shelf", "basalt", "marsh", "dunes", "tidal", "fungal", "ruins", "storm", "industrial",
+] as const;
+export type HuntCustomCavernFamilyV1 = (typeof HUNT_CUSTOM_CAVERN_FAMILIES_V1)[number];
 /** Palette keys: ship-hull uses bulkhead/rib/conduit/emergency, open-air variants sky/far/near/accent. */
 export const HUNT_CUSTOM_BACKDROP_PALETTE_KEYS_V1 = [
   "bulkhead", "rib", "conduit", "emergency", "sky", "far", "near", "accent",
@@ -96,8 +103,14 @@ export interface HuntCustomBackdropPaletteV1 {
 export interface HuntCustomBackdropV1 {
   variant: HuntCustomBackdropVariantV1;
   palette?: HuntCustomBackdropPaletteV1;
+  /** Native closed-wall silhouette. The physical ceiling belongs to the world. */
+  cavernFamily?: HuntCustomCavernFamilyV1;
+  /** Stable world seed, independent of elapsed time and camera position. */
+  cavernSeed?: number;
+  /** World-space limits of the interior; its arrival/extraction stay outside. */
+  cavernSpan?: { x: number; width: number; exterior: HuntCustomOpenAirBackdropVariantV1 };
   /**
-   * Optional panorama under `public/game/` (`/game/…​.png|webp|jpg`). When it
+   * Optional panorama under `public/game/` or `public/assets/` (`.png|webp|jpg`). When it
    * loads it is drawn (tiled, horizontal parallax) instead of the variant's
    * code drawing; when it is absent or fails to load the code drawing is used.
    */
@@ -333,6 +346,8 @@ export interface HuntCustomLevelV1 {
   authoredScene?: HuntAuthoredSceneV1;
   /** Optional historical/mission capability limits, enforced at native inputs. */
   restrictions?: HuntCustomRestrictionsV1;
+  /** Optional Earth city network; explicitly bound devices only, persisted with the hunt. */
+  powerGridV1?: EarthPowerGridV1;
 }
 
 /** The recruited mount that carries the hunter in a level's mount zones (see homeworldHuntMountV1.ts). */
@@ -406,7 +421,7 @@ function campaignGeometryIds(): ReadonlySet<string> {
   return ids;
 }
 
-const BACKDROP_IMAGE_PATTERN = /^\/game\/[a-z0-9][a-z0-9/_-]*\.(?:png|webp|jpg)$/;
+const BACKDROP_IMAGE_PATTERN = /^\/(?:game|assets)\/[a-z0-9][a-z0-9/_-]*\.(?:png|webp|jpg)$/;
 const nonEmptyText = (value: unknown, max: number): boolean =>
   typeof value === "string" && value.trim().length > 0 && value.length <= max;
 
@@ -725,11 +740,31 @@ export function validateHuntCustomLevelV1(
       }
       if (backdrop.image !== undefined && (typeof backdrop.image !== "string" ||
         !BACKDROP_IMAGE_PATTERN.test(backdrop.image) || backdrop.image.includes(".."))) {
-        errors.push("backdrop image must be a /game/… .png, .webp or .jpg path");
+        errors.push("backdrop image must be a /game/… or /assets/… .png, .webp or .jpg path");
       }
       if (backdrop.imageParallax !== undefined && !(typeof backdrop.imageParallax === "number" &&
         backdrop.imageParallax >= 0 && backdrop.imageParallax <= 1)) {
         errors.push("backdrop imageParallax must be between 0 and 1");
+      }
+      const hasCavernOptions = backdrop.cavernFamily !== undefined || backdrop.cavernSeed !== undefined || backdrop.cavernSpan !== undefined;
+      if (hasCavernOptions && backdrop.variant !== "natural-cavern") errors.push("cavern options require the natural-cavern backdrop");
+      if (backdrop.cavernFamily !== undefined && !(HUNT_CUSTOM_CAVERN_FAMILIES_V1 as readonly unknown[]).includes(backdrop.cavernFamily)) {
+        errors.push("cavern family is unknown");
+      }
+      if (backdrop.cavernSeed !== undefined && !(typeof backdrop.cavernSeed === "number" &&
+        Number.isSafeInteger(backdrop.cavernSeed) && backdrop.cavernSeed >= 0 && backdrop.cavernSeed <= 0xffffffff)) {
+        errors.push("cavern seed must be an unsigned 32-bit integer");
+      }
+      if (backdrop.cavernSpan !== undefined) {
+        const span = backdrop.cavernSpan;
+        if (!isRecord(span) || !finiteIn(span.x, 0, 100_000) || !finiteIn(span.width, 40, 100_000) ||
+          !["high-massif", "ash-plain", "pillar-forest", "dune-sea", "shore-cliffs"].includes(span.exterior as string) ||
+          isRecord(level.world) && typeof level.world.width === "number" && (span.x as number) + (span.width as number) > level.world.width) {
+          errors.push("cavern span must name an exterior and lie inside the world");
+        }
+      }
+      if (backdrop.variant === "natural-cavern" && backdrop.image !== undefined) {
+        errors.push("natural-cavern draws native walls and does not accept a panorama image");
       }
     }
   }
@@ -760,6 +795,9 @@ export function validateHuntCustomLevelV1(
     return errors;
   }
   const world = raw as unknown as WorldBlueprint;
+  errors.push(...validateEarthPowerGridV1(level.powerGridV1, world,
+    isRecord(level.terrain) && Array.isArray(level.terrain.primitives)
+      ? level.terrain.primitives.filter(isRecord).map(item => item.id as string) : []));
   if (isRecord(interior) && typeof interior.width === "number" && interior.width !== world.width)
     errors.push("shipInterior width must match physical WorldBlueprint width");
   // HuntCanvas reads the track surface under the hunter every frame; an empty list crashes its first step.
@@ -828,7 +866,12 @@ export function validateHuntCustomLevelV1(
   if (arena.x < world.spawn.x + HUNT_CUSTOM_LEVEL_MIN_APPROACH_V1) {
     errors.push("bossArena must start at least 1150 px after the spawn");
   }
-  if (world.extraction.x <= world.spawn.x) errors.push("extraction must lie east of the spawn");
+  // An authored round trip may arrive at a persistent camp east of the
+  // shuttle. Its explicit scene flag preserves every gameplay restriction;
+  // legacy hunts retain forward extraction and all ground checks still apply.
+  const authoredReturn = isRecord(level.authoredScene) && authoredErrors.length === 0 &&
+    level.authoredScene.allowReturnExtraction === true;
+  if (world.extraction.x <= world.spawn.x && !authoredReturn) errors.push("extraction must lie east of the spawn");
   const spawnLeft = world.spawn.x;
   const spawnTop = world.floorY - SPAWN_BODY.height;
   if (spawnLeft + SPAWN_BODY.width > world.width) errors.push("spawn leaves no room for the hunter body");
@@ -986,7 +1029,8 @@ export function huntCustomLevelFingerprintV1(level: HuntCustomLevelV1): string {
   // Absent extensions add no bytes: legacy saved level fingerprints stay exact.
   const authoredExtension = level.authoredScene || level.restrictions
     ? `\n${stableJson({ authoredScene: level.authoredScene, restrictions: level.restrictions })}` : '';
-  const text = `${level.id}\n${stableJson(geometry)}${extensions}${interiorExtension}${skullExtension}${authoredExtension}`;
+  const powerExtension = level.powerGridV1 ? `\n${stableJson({ powerGridV1: level.powerGridV1 })}` : '';
+  const text = `${level.id}\n${stableJson(geometry)}${extensions}${interiorExtension}${skullExtension}${authoredExtension}${powerExtension}`;
   let a = 0x811c9dc5, b = 0x01000193;
   for (let index = 0; index < text.length; index += 1) {
     const code = text.charCodeAt(index);

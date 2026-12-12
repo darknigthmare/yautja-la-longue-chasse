@@ -1,0 +1,111 @@
+{
+  "command": [
+    "node",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--incremental",
+    "false"
+  ],
+  "cwd": "/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse",
+  "nodeOptions": "--max-old-space-size=6144",
+  "startedAtUtc": "2026-12-10T15:20:41.468119+00:00",
+  "finishedAtUtc": "2026-12-10T15:22:26.601267+00:00",
+  "durationSeconds": 105.133,
+  "exitCode": -9,
+  "nodeVersion": "v24.22.3",
+  "typescriptVersion": "5.9.3",
+  "headAtReceipt": "6b7c9e086bc4a9c1dd83f3aea992f59bb3eddf63",
+  "headIsNotFullWorktreeSnapshot": true,
+  "fingerprintScope": "All tracked and untracked nonignored project TS/TSX/MTS/CTS/JS/JSX/MJS/CJS/JSON sources except generated docs/qa artifacts; any .next/types and .next/dev/types inputs; all matching source/JSON files in installed node_modules. This conservative superset covers the V9 TS inputs and their local and installed dependencies.",
+  "before": {
+    "project": {
+      "fileCount": 8220,
+      "sha256": "23e2cf61d6190b2d0399e7abd05aebcd2f8cb92b350f63d8927475658c6368d7"
+    },
+    "installedDependencies": {
+      "fileCount": 26313,
+      "sha256": "c6eeea8e38780c1150b6f81074302f480339731247694a474a82f7c4dbf622f0"
+    },
+    "v9AndDirectDependencies": {
+      "app/game/WarpPrototypeLeadSceneV9.tsx": "3ef9f163de66a16233647c11a31016837a3bfe1c721f154ea3c41fe1418f88f1",
+      "app/game/systems/warpPrototypeLeadV9.ts": "b8a34edcc94cd019ecca21d40fbe4a24babf9dbcdf3fccb7c3e7602835b3f0be",
+      "app/game/systems/warpPrototypeLeadCampaignV9.ts": "433abc57130e0761e0d816ea99c0b34359957ee7e41a5263d187dd8d8f892ef1",
+      "app/game/WarpEpochsPanelV165.tsx": "883e5e471ceb7c324963a99259d9f504069a8564400fb824c6340038293b20ef",
+      "app/game/systems/warpEpochsV165.ts": "ec1a1e619d2c6a3adbf2c12e1f5d9b16633eb639707c0061d53c92455d7bbabb",
+      "app/game/GameClient.tsx": "5bdf8aa7c17227d739e37e3cad7ea43faa362f5693b1c70441bede9998201e65",
+      "app/game/save.ts": "dda9fd8ccc641a58a2d7054a807f2d946b92da6d3a21a9b1ce8d260e19d42958",
+      "app/game/CompanionResidencePanel.tsx": "b079ea8c14edd6b32c75ddc5d8a665c27c1602c780cdd5d3f7b0293ca97be1d6",
+      "app/game/GalacticChronologyPanelV1.tsx": "41e1b600e97107e8fd88df57f066c6aa712464a1538a9906f523d80bd8b1fbe7",
+      "app/game/systems/historicalCompanionDeadlinesV13.ts": "8dabc3a2b553ec197eef4dbf104e913a05e3acb95ea06eb4aedccd826e8e1aeb",
+      "app/game/systems/historicalDepartureV1.ts": "f081d70cae1a19e39027ffc14f09194ae2a294aeafa2a0b1e34ace1d8a2d14b2",
+      "app/game/systems/temporalDepartureWarningV1.ts": "b19278e8447e9d1d036a07876495acb48abe11a5ad0f1cc738a15f84aa22110b",
+      "app/game/systems/chronologyArrivalClockV8.ts": "0c9d5aaf697b3bf78ebe2695d2425f2f3517822f640ad8e6c26befac5f810fe5",
+      "app/game/systems/galacticChronologyV1.ts": "7b0b5d91116a6124dbae0661428a3b67c478d0c2027f0890c16ab63383156649",
+      "app/game/systems/lifeActivitiesV2.ts": "41b584ba81a82c97fd1b6ebfe305db6714236ab890c8133c94babaa986010966",
+      "app/game/systems/lifePathsV1.ts": "34301c0462a93e25911b508b9910684b6897d6843384d99435c39b73437b8f5b",
+      "app/game/systems/shipReceiptV161.ts": "682aad133a60d4b73b5dfeaf7e3f3e7d7f9f568f55215fbbdf71635db8494115",
+      "app/game/systems/tantalusV164.ts": "2ba19a07aa8f7ad94ae2b19ceeff601b57fbc398bf7834e116fef5cffb15503a",
+      "app/game/WarpCommonSceneR2.tsx": "6ca5bf98d184ef63530c1dd2e4cd02b18fb5a5edbd08e49fb6fd2c74798d8bbe",
+      "app/game/systems/warpCommonRouteR2.ts": "db37e31e706829315dbdfe4ec147915e5def434424502c6ab6059ea31d5d08cd",
+      "tests/browser/warp-prototype-v9.fixture.tsx": "0ca2c58919471a3b9bcc9ee9b915324908bba407f50f743702684737dde2bf90",
+      "scripts/qa-warp-prototype-v9.mjs": "642f2b41e4c209c89595ad3fad6dc072c72852480089e388dcdb2bdc4a7cd991"
+    }
+  },
+  "after": {
+    "project": {
+      "fileCount": 8220,
+      "sha256": "23e2cf61d6190b2d0399e7abd05aebcd2f8cb92b350f63d8927475658c6368d7"
+    },
+    "installedDependencies": {
+      "fileCount": 26313,
+      "sha256": "c6eeea8e38780c1150b6f81074302f480339731247694a474a82f7c4dbf622f0"
+    },
+    "v9AndDirectDependencies": {
+      "app/game/WarpPrototypeLeadSceneV9.tsx": "3ef9f163de66a16233647c11a31016837a3bfe1c721f154ea3c41fe1418f88f1",
+      "app/game/systems/warpPrototypeLeadV9.ts": "b8a34edcc94cd019ecca21d40fbe4a24babf9dbcdf3fccb7c3e7602835b3f0be",
+      "app/game/systems/warpPrototypeLeadCampaignV9.ts": "433abc57130e0761e0d816ea99c0b34359957ee7e41a5263d187dd8d8f892ef1",
+      "app/game/WarpEpochsPanelV165.tsx": "883e5e471ceb7c324963a99259d9f504069a8564400fb824c6340038293b20ef",
+      "app/game/systems/warpEpochsV165.ts": "ec1a1e619d2c6a3adbf2c12e1f5d9b16633eb639707c0061d53c92455d7bbabb",
+      "app/game/GameClient.tsx": "5bdf8aa7c17227d739e37e3cad7ea43faa362f5693b1c70441bede9998201e65",
+      "app/game/save.ts": "dda9fd8ccc641a58a2d7054a807f2d946b92da6d3a21a9b1ce8d260e19d42958",
+      "app/game/CompanionResidencePanel.tsx": "b079ea8c14edd6b32c75ddc5d8a665c27c1602c780cdd5d3f7b0293ca97be1d6",
+      "app/game/GalacticChronologyPanelV1.tsx": "41e1b600e97107e8fd88df57f066c6aa712464a1538a9906f523d80bd8b1fbe7",
+      "app/game/systems/historicalCompanionDeadlinesV13.ts": "8dabc3a2b553ec197eef4dbf104e913a05e3acb95ea06eb4aedccd826e8e1aeb",
+      "app/game/systems/historicalDepartureV1.ts": "f081d70cae1a19e39027ffc14f09194ae2a294aeafa2a0b1e34ace1d8a2d14b2",
+      "app/game/systems/temporalDepartureWarningV1.ts": "b19278e8447e9d1d036a07876495acb48abe11a5ad0f1cc738a15f84aa22110b",
+      "app/game/systems/chronologyArrivalClockV8.ts": "0c9d5aaf697b3bf78ebe2695d2425f2f3517822f640ad8e6c26befac5f810fe5",
+      "app/game/systems/galacticChronologyV1.ts": "7b0b5d91116a6124dbae0661428a3b67c478d0c2027f0890c16ab63383156649",
+      "app/game/systems/lifeActivitiesV2.ts": "41b584ba81a82c97fd1b6ebfe305db6714236ab890c8133c94babaa986010966",
+      "app/game/systems/lifePathsV1.ts": "34301c0462a93e25911b508b9910684b6897d6843384d99435c39b73437b8f5b",
+      "app/game/systems/shipReceiptV161.ts": "682aad133a60d4b73b5dfeaf7e3f3e7d7f9f568f55215fbbdf71635db8494115",
+      "app/game/systems/tantalusV164.ts": "2ba19a07aa8f7ad94ae2b19ceeff601b57fbc398bf7834e116fef5cffb15503a",
+      "app/game/WarpCommonSceneR2.tsx": "6ca5bf98d184ef63530c1dd2e4cd02b18fb5a5edbd08e49fb6fd2c74798d8bbe",
+      "app/game/systems/warpCommonRouteR2.ts": "db37e31e706829315dbdfe4ec147915e5def434424502c6ab6059ea31d5d08cd",
+      "tests/browser/warp-prototype-v9.fixture.tsx": "0ca2c58919471a3b9bcc9ee9b915324908bba407f50f743702684737dde2bf90",
+      "scripts/qa-warp-prototype-v9.mjs": "642f2b41e4c209c89595ad3fad6dc072c72852480089e388dcdb2bdc4a7cd991"
+    }
+  },
+  "changedPaths": {
+    "project": [],
+    "installedDependencies": []
+  },
+  "sourcesUnchanged": true,
+  "qualificationPassed": false,
+  "log": "docs/qa/life-paths-v9-20261210/integration/global-tsc-final.log",
+  "logBytes": 0,
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "detailedLocalManifests": [
+    "/tmp/yautja-v9-tsc-final/fingerprints-before.json",
+    "/tmp/yautja-v9-tsc-final/fingerprints-after.json"
+  ],
+  "limits": [
+    "No production bundle, browser rendering, or deployment is claimed by this TypeScript check.",
+    "No production source was modified by this verification.",
+    "An empty diagnostic log is not a successful typecheck: this final compiler invocation ended by SIGKILL."
+  ],
+  "termination": {
+    "signal": "SIGKILL",
+    "shellEquivalentExitCode": 137,
+    "cause": "Not established. The compiler process was terminated externally; the available cgroup memory-event files could not be read because they do not exist in this execution namespace."
+  }
+}

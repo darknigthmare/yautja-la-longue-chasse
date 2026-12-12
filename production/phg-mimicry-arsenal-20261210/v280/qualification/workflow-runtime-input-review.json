@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-10T11:23:33.990258+00:00",
+  "sourceBase": "0d4edafb8f22e1d61247e94b7f127600c6ca77c8",
+  "scope": "Read-only final V280 workflow and minimum runtime-input review; no CI run, game code edit, or admission claimed.",
+  "verdict": "No missing concrete V280 workflow input found in the frozen workflows.",
+  "pinnedInputs": {
+    ".github/workflows/modular-weapons-gameplay.yml": "c72e14533598b184edbdc49c74b7c305de322974e5773cb2c622c872d8f1c1e5",
+    ".github/workflows/produced-arsenal-assets.yml": "84c3dd6301a8ea1990905a73e5c6d5f7e7a093e19e45d67d6aa694647f723176",
+    "scripts/test-phg-continuation-v276.mjs": "1f8b5bb47a74d21b9ef4ca3531a9d8d31b8db4ca3d2f685b7a2c1e4ebfec1a0a",
+    "scripts/runtime-v113-inputs.json": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab",
+    "tests/fixtures/phg-native-art-assets-v280.json": "45838ec562bea96bf673eb97faec053af93dcfd2e9d834ecd8417bea242df91a"
+  },
+  "coverageMethod": "Git native check-ignore matcher with actual ordered non-cone sparse patterns, in temporary repositories outside the source checkout; direct source dependency review.",
+  "coverage": {
+    "runtime-sparse": {
+      "inputs": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/HunterRigPreview.tsx",
+        "app/game/hunterRig.ts",
+        "app/game/isles/islesAudioEngineV1.ts",
+        "app/game/isles/islesRemoteHunterV269.ts",
+        "app/game/isles/islesSceneV1.ts",
+        "app/game/producedArsenal.ts",
+        "app/game/sound.ts",
+        "app/game/systems/phgOniChainRenderingV280.ts",
+        "package-lock.json",
+        "package.json",
+        "production/phg-mimicry-arsenal-20261210/v280/art/compiled-revisions.json",
+        "production/phg-mimicry-arsenal-20261210/v280/art/generation-review.json",
+        "public/assets/produced-arsenal/elder-sword-phg-v280.png",
+        "public/assets/produced-arsenal/elder-sword-phg.png",
+        "public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+        "public/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+        "public/assets/produced-arsenal/war-club-phg-v280.png",
+        "public/assets/produced-arsenal/war-club-phg.png",
+        "scripts/build-produced-arsenal-manifest.py",
+        "tests/isles-audio-continuity-v280.test.mjs",
+        "tests/isles-face-continuity-v280.test.mjs",
+        "tests/phg-cover-breakage-native-v280.test.mjs",
+        "tests/phg-crossbolt-projector-native-v280.test.mjs",
+        "tests/phg-exalted-paired-render-native-v280.test.mjs",
+        "tests/phg-oni-chain-render-v280.test.mjs",
+        "tests/phg-projectile-boundaries-native-v280.test.mjs",
+        "tests/phg-visual-revisions-v280.test.mjs",
+        "tsconfig.json"
+      ],
+      "missing": []
+    },
+    "browser-sparse": {
+      "inputs": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/isles/islesSceneV1.ts",
+        "app/game/systems/phgOniChainRenderingV280.ts",
+        "package-lock.json",
+        "package.json",
+        "production/phg-mimicry-arsenal-20261210/v280/audio/verify-isles-audio-v280.mjs",
+        "scripts/qa-phg-native-art-v280.mjs",
+        "scripts/qa-phg-oni-chain-v280.mjs",
+        "tests/fixtures/phg-native-art-assets-v280.json"
+      ],
+      "missing": []
+    },
+    "asset-sparse": {
+      "inputs": [
+        "production/phg-mimicry-arsenal-20261210/v280/art/compiled-revisions.json",
+        "production/phg-mimicry-arsenal-20261210/v280/art/generation-review.json",
+        "public/assets/produced-arsenal/elder-sword-phg-v280.png",
+        "public/assets/produced-arsenal/elder-sword-phg.png",
+        "public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+        "public/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+        "public/assets/produced-arsenal/war-club-phg-v280.png",
+        "public/assets/produced-arsenal/war-club-phg.png",
+        "scripts/build-produced-arsenal-manifest.py",
+        "tests/phg-visual-revisions-v280.test.mjs"
+      ],
+      "missing": []
+    },
+    "asset-trigger-1": {
+      "inputs": [
+        "production/phg-mimicry-arsenal-20261210/v280/art/compiled-revisions.json",
+        "production/phg-mimicry-arsenal-20261210/v280/art/generation-review.json",
+        "public/assets/produced-arsenal/elder-sword-phg-v280.png",
+        "public/assets/produced-arsenal/elder-sword-phg.png",
+        "public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+        "public/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+        "public/assets/produced-arsenal/war-club-phg-v280.png",
+        "public/assets/produced-arsenal/war-club-phg.png",
+        "scripts/build-produced-arsenal-manifest.py",
+        "tests/phg-visual-revisions-v280.test.mjs"
+      ],
+      "missing": []
+    },
+    "asset-trigger-2": {
+      "inputs": [
+        "production/phg-mimicry-arsenal-20261210/v280/art/compiled-revisions.json",
+        "production/phg-mimicry-arsenal-20261210/v280/art/generation-review.json",
+        "public/assets/produced-arsenal/elder-sword-phg-v280.png",
+        "public/assets/produced-arsenal/elder-sword-phg.png",
+        "public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+        "public/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+        "public/assets/produced-arsenal/war-club-phg-v280.png",
+        "public/assets/produced-arsenal/war-club-phg.png",
+        "scripts/build-produced-arsenal-manifest.py",
+        "tests/phg-visual-revisions-v280.test.mjs"
+      ],
+      "missing": []
+    },
+    "runtime-trigger": {
+      "inputs": [
+        "app/game/isles/islesSceneV1.ts",
+        "app/game/systems/phgOniChainRenderingV280.ts",
+        "production/phg-mimicry-arsenal-20261210/v280/audio/verify-isles-audio-v280.mjs",
+        "scripts/qa-phg-native-art-v280.mjs",
+        "scripts/qa-phg-oni-chain-v280.mjs",
+        "tests/fixtures/phg-native-art-assets-v280.json",
+        "tests/isles-audio-continuity-v280.test.mjs",
+        "tests/isles-face-continuity-v280.test.mjs",
+        "tests/phg-cover-breakage-native-v280.test.mjs",
+        "tests/phg-crossbolt-projector-native-v280.test.mjs",
+        "tests/phg-exalted-paired-render-native-v280.test.mjs",
+        "tests/phg-oni-chain-render-v280.test.mjs",
+        "tests/phg-projectile-boundaries-native-v280.test.mjs",
+        "tests/phg-visual-revisions-v280.test.mjs"
+      ],
+      "missing": []
+    }
+  },
+  "runtimeRunner": {
+    "files": 35,
+    "newV280Files": [
+      "tests/isles-audio-continuity-v280.test.mjs",
+      "tests/isles-face-continuity-v280.test.mjs",
+      "tests/phg-cover-breakage-native-v280.test.mjs",
+      "tests/phg-crossbolt-projector-native-v280.test.mjs",
+      "tests/phg-exalted-paired-render-native-v280.test.mjs",
+      "tests/phg-oni-chain-render-v280.test.mjs",
+      "tests/phg-projectile-boundaries-native-v280.test.mjs",
+      "tests/phg-visual-revisions-v280.test.mjs"
+    ],
+    "allIncluded": true
+  },
+  "browserAssets": {
+    "fixtureCount": 61,
+    "newRevisedPngsIncluded": true,
+    "note": "Fixture changed to 61 assets during root browser proof, as announced; evaluated latest bytes above."
+  },
+  "typeGraph": "islesRemoteHunterV269 imports IslesViewEntityV1 from islesSceneV1, so the existing audio type-check roots include the revised Three scene.",
+  "runtimeDeclaration": {
+    "currentSourceInputCount": 3037,
+    "currentV280Declared": 0,
+    "proposedCount": 20,
+    "proposedAdditions": [
+      "production/phg-mimicry-arsenal-20261210/v280/art/compiled-revisions.json",
+      "production/phg-mimicry-arsenal-20261210/v280/art/generation-review.json",
+      "production/phg-mimicry-arsenal-20261210/v280/audio/verify-isles-audio-v280.mjs",
+      "public/assets/produced-arsenal/elder-sword-phg-v280.png",
+      "public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+      "public/assets/produced-arsenal/previews/elder-sword-phg-v280.webp",
+      "public/assets/produced-arsenal/previews/feral-crossbolt-gun-phg-v280.webp",
+      "public/assets/produced-arsenal/previews/war-club-phg-v280.webp",
+      "public/assets/produced-arsenal/war-club-phg-v280.png",
+      "scripts/qa-phg-native-art-v280.mjs",
+      "scripts/qa-phg-oni-chain-v280.mjs",
+      "tests/fixtures/phg-native-art-assets-v280.json",
+      "tests/isles-audio-continuity-v280.test.mjs",
+      "tests/isles-face-continuity-v280.test.mjs",
+      "tests/phg-cover-breakage-native-v280.test.mjs",
+      "tests/phg-crossbolt-projector-native-v280.test.mjs",
+      "tests/phg-exalted-paired-render-native-v280.test.mjs",
+      "tests/phg-oni-chain-render-v280.test.mjs",
+      "tests/phg-projectile-boundaries-native-v280.test.mjs",
+      "tests/phg-visual-revisions-v280.test.mjs"
+    ],
+    "reason": "The collector traces relative import declarations but not strings passed to the serial runner or dynamic artifact reads. These exact new recipes, tests, fixture, source/receipt JSON and six runtime images therefore need explicit declaration.",
+    "appAutomaticCoverage": [
+      "app/game/systems/phgOniChainRenderingV280.ts"
+    ],
+    "appAutomaticCoverageReason": "snapshotRuntimeV112 walks every current app file before V113 extends that snapshot, so no additional app row is needed.",
+    "excludedGeneratedEvidence": "No native screenshots, browser reports, logs, qualification JSON, preservation report or CI admission files proposed."
+  },
+  "limitations": [
+    "Review covers the frozen workflow sources and declared V280 dependencies, not a remote workflow result.",
+    "No claim that generated artwork is artistically or canonically certified.",
+    "No unrelated expansion of earlier runtime-input scope proposed."
+  ]
+}

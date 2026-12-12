@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-12-10T14:01:14.081959+00:00",
+  "sourceHashes": {
+    "app/game/HuntCanvas.tsx": "cc1b348bc2667a3ef992fba37f5bb3aca2bb4e420c9ce6103b278c8e73de02c9",
+    "app/game/systems/phgCrossboltV282.ts": "6d8b9be93cc2ad60b2b4dd3f36cb55f02c4e36e7a1d4b9e7f9934076e21e4b65",
+    "tests/phg-crossbolt-native-v282.test.mjs": "febbee4e9b6b4e8ae2f4e49e95892da7ed522fe08b2fe81235a18a43c2040038"
+  },
+  "command": [
+    "node",
+    "--test",
+    "tests/phg-crossbolt-native-v282.test.mjs"
+  ],
+  "exitCode": 0
+}

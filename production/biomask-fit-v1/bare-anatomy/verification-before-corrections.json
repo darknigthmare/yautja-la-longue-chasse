@@ -1,0 +1,37 @@
+{
+  "baseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "stage": "before arm-island clips and enlarged close-up camera",
+  "browserChecks": 17,
+  "captures": 42,
+  "reports": [
+    {
+      "report": "bare-matrix-20261210/report-matrix.json",
+      "passed": true,
+      "tests": 7,
+      "captures": 26
+    },
+    {
+      "report": "bare-modular-20261210/report-modular.json",
+      "passed": true,
+      "tests": 1,
+      "captures": 3
+    },
+    {
+      "report": "bare-primary-20261210/report-primary.json",
+      "passed": true,
+      "tests": 5,
+      "captures": 3
+    },
+    {
+      "report": "bare-remaining-20261210/report-remaining.json",
+      "passed": true,
+      "tests": 4,
+      "captures": 10
+    }
+  ],
+  "findings": [
+    "Elder and Feral old jaw islands remain in upper-arm-front art.",
+    "Super legacy worn mask partly outside tight close-up frame."
+  ],
+  "role": "Historical baseline evidence only; final verification is documented separately."
+}

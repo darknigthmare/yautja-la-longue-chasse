@@ -2,6 +2,8 @@
 """Sample portable pigments from every produced arsenal sprite, without changing assets.
 
 Each installed model keeps its catalogue identity and all its authored visual states.
+Earlier illustrations remain named historical samples of the model that superseded
+them; only the catalogue's explicit revisionOf links can establish that ownership.
 Equipment sprites with no weapon entry receive explicitly named accessory palettes;
 they are never misrepresented as additional states of an unrelated weapon.
 """
@@ -18,10 +20,14 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE = ROOT / "app/game/data/producedArsenal.json"
+ADDITIONAL_CATALOGUES = ("app/game/data/spidermanSkinnerArsenalV1.json",)
 LABEL_CATALOGUE = ROOT / "app/game/data/archiveRecoveredSprites20261204.json"
 SAMPLER_PATH = ROOT / "scripts/build-yautja-color-library.py"
-OUTPUT = ROOT / "app/game/data/yautjaArsenalColorPalettes.json"
-RECEIPT = ROOT / "production/yautja-colors-20261207/arsenal-sampling-receipt.json"
+# The unversioned catalogue remains the exact input of the archived extended-
+# pigment receipt. Runtime uses this current catalogue, whose old sample IDs are
+# preserved so those historical supplemental pigments stay attached correctly.
+OUTPUT = ROOT / "app/game/data/yautjaArsenalColorPalettesV285.json"
+RECEIPT = ROOT / "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json"
 METHOD = "opaque-pixel-weighted-clusters-v2"
 
 # These nine source assets are deliberately absent from the model-entry table.
@@ -51,7 +57,7 @@ def read_sampler():
         raise RuntimeError("The common Yautja pigment sampler cannot be imported")
     module = importlib.util.module_from_spec(specification)
     specification.loader.exec_module(module)
-    return module.sample
+    return module
 
 
 def ordered_unique(values):
@@ -66,19 +72,52 @@ def visual_label(visual: dict, default_asset_id: str) -> str:
     return label + (" · " + STATE_LABELS.get(state, state) if state != "default" else "")
 
 
+def retained_revision_sources(visuals: list[dict], assets: dict[str, dict]) -> list[dict]:
+    """Follow declared revision links without installing an old illustration again.
+
+    Some older revisions precede this catalogue and are not listed in its assets.
+    They cannot contribute pixels here. An unrelated unassigned source is never
+    inferred to be an accessory or an ancestor merely because its name is similar.
+    """
+    current_ids = {visual["assetId"] for visual in visuals}
+    retained = {}
+    for visual in visuals:
+        successor_id = visual["assetId"]
+        visited = set()
+        while successor_id in assets:
+            if successor_id in visited:
+                raise ValueError("Cyclic arsenal source revision: " + successor_id)
+            visited.add(successor_id)
+            ancestor_id = assets[successor_id].get("revisionOf")
+            if ancestor_id is None:
+                break
+            if not isinstance(ancestor_id, str) or not ancestor_id:
+                raise ValueError("Invalid arsenal source revision: " + successor_id)
+            if ancestor_id not in assets:
+                break
+            if ancestor_id not in current_ids:
+                source = retained.setdefault(ancestor_id, {"assetId": ancestor_id, "supersededByAssetIds": []})
+                if successor_id not in source["supersededByAssetIds"]:
+                    source["supersededByAssetIds"].append(successor_id)
+            successor_id = ancestor_id
+    return list(retained.values())
+
+
 def build(check: bool) -> None:
     catalogue_bytes, labels_bytes = CATALOGUE.read_bytes(), LABEL_CATALOGUE.read_bytes()
-    catalogue, label_catalogue = json.loads(catalogue_bytes), json.loads(labels_bytes)
+    sampler = read_sampler()
+    catalogue, catalogue_inputs = sampler.compose_catalogues(ROOT, (CATALOGUE, *ADDITIONAL_CATALOGUES), ("assets", "entries"))
+    label_catalogue = json.loads(labels_bytes)
     entries, asset_list = catalogue["entries"], catalogue["assets"]
     assets = {asset["id"]: asset for asset in asset_list}
     if len(assets) != len(asset_list) or len({entry["id"] for entry in entries}) != len(entries):
         raise ValueError("Duplicate model or source-asset identity in the arsenal catalogue")
     labels = {asset["id"].removeprefix("archive-20261204:"): asset for asset in label_catalogue["assets"]}
-    sample = read_sampler()
+    sample = sampler.sample
     palettes, proofs, sampled = [], [], {}
 
     def measured(asset_id: str, palette_id: str, label: str, model_id: str | None,
-                 role: str, state: str) -> dict:
+                 role: str, state: str, superseded_by: list[str] | None = None) -> dict:
         asset = assets[asset_id]
         if asset_id not in sampled:
             path = ROOT / "public" / asset["src"].lstrip("/")
@@ -90,14 +129,17 @@ def build(check: bool) -> None:
             with Image.open(io.BytesIO(data)) as image:
                 if image.size != (asset["width"], asset["height"]):
                     raise ValueError("Source dimensions mismatch: " + asset_id)
-            sampled[asset_id] = sample(data)
+            sampled[asset_id] = sample(data, source_rect=asset.get("sourceRect"))
+        history = {"sourceStatus": "historical", "supersededByAssetIds": superseded_by} if superseded_by else {}
         proofs.append({"paletteId": palette_id, "sampleId": asset_id, "modelId": model_id,
                        "assetId": asset_id, "path": asset["src"], "sha256": asset["sha256"],
                        "bytes": asset["bytes"], "width": asset["width"], "height": asset["height"],
                        "role": role, "state": state, "referenceIds": asset.get("referenceIds", []),
                        "sourceUrls": asset.get("sourceUrls", []), "artStatus": asset.get("artStatus"),
-                       "canonicalFidelity": asset.get("canonicalFidelity")})
-        return {"id": asset_id, "channel": "reference", "label": label, "colors": sampled[asset_id]}
+                       "canonicalFidelity": asset.get("canonicalFidelity"), **history})
+        if asset.get("sourceRect") is not None:
+            proofs[-1]["sourceRect"] = asset["sourceRect"]
+        return {"id": asset_id, "channel": "reference", "label": label, "colors": sampled[asset_id], **history}
 
     for entry in entries:
         default_asset_id = entry["defaultAssetId"]
@@ -106,16 +148,23 @@ def build(check: bool) -> None:
         if default_asset_id not in visual_ids or len(set(visual_ids)) != len(visual_ids):
             raise ValueError("Missing default or duplicate visual in model: " + entry["id"])
         ordered = sorted(visuals, key=lambda visual: visual["assetId"] != default_asset_id)
+        history = retained_revision_sources(ordered, assets)
         palette_id = "arsenal-" + entry["id"]
         samples = [measured(visual["assetId"], palette_id, visual_label(visual, default_asset_id),
                             entry["id"], visual.get("role", "main"), visual.get("state", "default"))
                    for visual in ordered]
+        samples.extend(measured(source["assetId"], palette_id, "Pigments de l’illustration antérieure",
+                                entry["id"], "historical-source", "superseded", source["supersededByAssetIds"])
+                       for source in history)
+        source_assets = [assets[source["assetId"]] for source in ordered + history]
         palettes.append({"id": palette_id, "label": entry["label"], "origin": "produced-arsenal",
                          "family": entry["family"], "evidence": "sampled-game-art",
                          "producedArsenalEntryId": entry["id"], "sourceAssetId": default_asset_id,
-                         "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
-                         "sourceUrls": ordered_unique(entry.get("sourceUrls", []) + [url for visual in ordered for url in assets[visual["assetId"]].get("sourceUrls", [])]),
-                         "sourceReferenceIds": ordered_unique(entry.get("referenceIds", []) + [reference for visual in ordered for reference in assets[visual["assetId"]].get("referenceIds", [])]),
+                         "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. "
+                                 + ("Les illustrations antérieures sont conservées comme sources historiques ; elles ne sont plus les visuels équipés. " if history else "")
+                                 + "Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+                         "sourceUrls": ordered_unique(entry.get("sourceUrls", []) + [url for asset in source_assets for url in asset.get("sourceUrls", [])]),
+                         "sourceReferenceIds": ordered_unique(entry.get("referenceIds", []) + [reference for asset in source_assets for reference in asset.get("referenceIds", [])]),
                          "channels": {}, "samples": samples})
 
     for group_id, group_label, family, group_assets in ACCESSORY_GROUPS:
@@ -137,12 +186,17 @@ def build(check: bool) -> None:
 
     uncovered = sorted(set(assets) - set(sampled))
     if uncovered:
-        raise ValueError("Name the unassigned accessories before sampling: " + ", ".join(uncovered))
+        raise ValueError("Assign source assets to an explicit model, revision history or accessory group before sampling: " + ", ".join(uncovered))
     payload = {"schemaVersion": 1, "method": METHOD, "officialColorCertification": False, "palettes": palettes}
     receipt = {"schemaVersion": 1, "method": METHOD, "sourceCatalogueSha256": sha(catalogue_bytes),
+               "inputSha256": {path: sha(data) for path, data in catalogue_inputs.items()},
                "sourceLabelCatalogueSha256": sha(labels_bytes), "sampler": {"path": str(SAMPLER_PATH.relative_to(ROOT)), "sha256": sha(SAMPLER_PATH.read_bytes())},
+               "generator": {"path": str(Path(__file__).resolve().relative_to(ROOT)), "sha256": sha(Path(__file__).read_bytes())},
                "palettes": len(palettes), "modelPaletteCount": len(entries), "accessoryPaletteCount": len(palettes) - len(entries),
-               "sampleCount": len(proofs), "sourceAssetCount": len(sampled), "samples": proofs}
+               "sampleCount": len(proofs), "historicalSampleCount": sum(proof.get("sourceStatus") == "historical" for proof in proofs),
+               "sourceAssetCount": len(sampled), "samples": proofs}
+    if any((ROOT / path).read_bytes() != data for path, data in catalogue_inputs.items()) or LABEL_CATALOGUE.read_bytes() != labels_bytes:
+        raise RuntimeError("Source catalogues changed during generation; retry against a stable source")
     for target, content in ((OUTPUT, payload), (RECEIPT, receipt)):
         encoded = json.dumps(content, ensure_ascii=False, indent=2) + "\n"
         if check:
@@ -151,10 +205,9 @@ def build(check: bool) -> None:
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(encoded)
-    if CATALOGUE.read_bytes() != catalogue_bytes or LABEL_CATALOGUE.read_bytes() != labels_bytes:
-        raise RuntimeError("Source catalogues changed during generation; retry against a stable source")
     print(json.dumps({"status": "PASS", "palettes": len(palettes), "modelPalettes": len(entries),
-                      "accessoryPalettes": len(palettes) - len(entries), "samples": len(proofs), "sourceAssets": len(sampled)}))
+                      "accessoryPalettes": len(palettes) - len(entries), "samples": len(proofs),
+                      "historicalSamples": receipt["historicalSampleCount"], "sourceAssets": len(sampled)}))
 
 
 if __name__ == "__main__":

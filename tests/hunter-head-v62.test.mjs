@@ -19,9 +19,9 @@ test('native heads preserve their original pixels and alpha, with transparent ma
   assert(Math.abs(bottom-103)<.001,'neck remains attached at the measured socket');
  }
 });
-test('all six morphs use a new head; only four distinct families are claimed and legacy files remain intact',()=>{
+test('all six morphs use distinct reference heads and legacy files remain intact',()=>{
  assert.equal(Object.keys(HUNTER_HEAD_FAMILY_V62).length,6);
- assert.equal(new Set(Object.values(HUNTER_HEAD_FAMILY_V62)).size,4);
+ assert.equal(new Set(Object.values(HUNTER_HEAD_FAMILY_V62)).size,6);
  for(const morph of Object.keys(HUNTER_HEAD_FAMILY_V62)){
   assert.equal(hunterBodyPartPath(morph,'head'),hunterHeadArtV62(morph).path);
   assert(hunterBodyPartPlacement(morph,'head'));

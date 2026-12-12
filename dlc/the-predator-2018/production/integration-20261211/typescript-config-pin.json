@@ -1,0 +1,27 @@
+{
+  "schema": "yautja.the-predator-2018.typescript-config-pin.v2",
+  "date": "2026-12-11",
+  "scope": "Exact current TypeScript configuration only. Preserve the historical inventory, both deployment admissions and the v1 TypeScript admission byte for byte. The sole new admitted change excludes the archived failed V284 Isles compile diagnostic; no application, art or whole-runtime qualification is granted.",
+  "sourceCommit": "1c23e1f21ea03f189f118fa2b54896fb91181e95",
+  "historicalInventorySourceCommit": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "previousTypescriptSourceCommit": "421688b0a9f614d7d25589a84ac86c98ffd0bbea",
+  "previousTypescriptAdmission": {
+    "path": "dlc/the-predator-2018/production/integration-20261209/typescript-config-pin.json",
+    "bytes": 1513,
+    "sha256": "4a0dd98c89f69d3ff78273542e6a4a0509ac65629e554e65dac5fe738a55676e",
+    "gitBlobSha1": "dbaaa276a8cea35b5d52fbbb2e60ba866f2f749c"
+  },
+  "currentPin": {
+    "path": "tsconfig.json",
+    "bytes": 1117,
+    "sha256": "0c16101da3a93cfd0d9b442dcc5b01eb7598050bdcfc08b3c3480ca100912849",
+    "gitBlobSha1": "24b6abb5496be96f11cfcbada7a7fa1a2950c0b3"
+  },
+  "archiveOnlyExclusion": "production/phg-mimicry-arsenal-20261210/v284/isles/compile-diagnostic-01/harness-source/tests/browser/isles-phg-v284.fixture.tsx",
+  "changes": [
+    "Append only the archived V284 Isles compile diagnostic to the already admitted exclusions.",
+    "Preserve all compilerOptions, include patterns and every prior exclusion exactly.",
+    "Preserve the v1 TypeScript admission and verify its original source configuration separately.",
+    "Bind the mounted current configuration to the exact published source S; no alternate configuration is accepted."
+  ]
+}

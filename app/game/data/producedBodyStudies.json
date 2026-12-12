@@ -663,6 +663,224 @@
       "note": "Étude équipée de Cleopatra guidée par la figure gauche du rendu final Game-res Head Hoppers/IllFonic. Vue trois-quarts, biomask or/noir à ornements égyptiens, plastron turquoise, plaques et tissus documentés, disque levé et pieds entiers. Or plus lumineux et contrasté ; gravures, panneau suspendu et tissage régularisés, disque légèrement plus frontal. Marges solides très courtes de 6 px en haut et 12 px à droite ; RGB sous alpha nul et résidus alpha 1 natifs conservés sans retouche. Référence limitée à PHG cleopatra et huntress-balanced, sans association générique ni profil film/NECA. Une étude fixe, aucune vue opposée, animation ou fidélité 1:1 validée.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "classic-balanced-workshop-rear-v264",
+      "studyId": "classic-balanced-workshop-v264",
+      "label": "Classique · inspection anatomique",
+      "bodyMorphId": "classic",
+      "buildId": "balanced",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "rear",
+      "src": "/assets/produced-bodies/classic-balanced-workshop-rear-v264.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "2693fb9c4899a6fa70c1a4df872ee6fff27421c506e2b00b69673e66a1532f9b",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a7fc0084ca74bf8974ec9629da40019b8034bb28/public/game/assets/v3/actors/yautja/hunter/body/classic/full.webp"
+      ],
+      "note": "Vue de dos créée pour l’inspection du gabarit du jeu à partir de son visuel de face. Surface arrière reconstruite, tenue de bassin conservée ; ni scan officiel ni équipement ou animation de dos. Proportions et teinte du gabarit de référence, sans certification franchise 1:1.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "super-balanced-workshop-rear-v264",
+      "studyId": "super-balanced-workshop-v264",
+      "label": "Super Predator · inspection anatomique",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "rear",
+      "src": "/assets/produced-bodies/super-balanced-workshop-rear-v264.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "6f4cc751b38a0576784a47a5e6cc0e50ddd966172fe14891eb78c77e2e2f215a",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a7fc0084ca74bf8974ec9629da40019b8034bb28/public/game/assets/v3/actors/yautja/hunter/body/super/full.webp"
+      ],
+      "note": "Vue de dos créée pour l’inspection du gabarit du jeu à partir de son visuel de face. Surface arrière reconstruite, tenue de bassin conservée ; ni scan officiel ni équipement ou animation de dos. Proportions et teinte du gabarit de référence, sans certification franchise 1:1.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "feral-balanced-workshop-rear-v264",
+      "studyId": "feral-balanced-workshop-v264",
+      "label": "Feral · inspection anatomique",
+      "bodyMorphId": "feral",
+      "buildId": "balanced",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "rear",
+      "src": "/assets/produced-bodies/feral-balanced-workshop-rear-v264.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "ffa7d7502cb3e0405db30a316a1b662a57c4b7ce4df76b46059bde49fccd9aed",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a7fc0084ca74bf8974ec9629da40019b8034bb28/public/game/assets/v3/actors/yautja/hunter/body/feral/full.webp"
+      ],
+      "note": "Vue de dos créée pour l’inspection du gabarit du jeu à partir de son visuel de face. Surface arrière reconstruite, tenue de bassin conservée ; ni scan officiel ni équipement ou animation de dos. Proportions et teinte du gabarit de référence, sans certification franchise 1:1.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "huntress-balanced-workshop-rear-v264",
+      "studyId": "huntress-balanced-workshop-v264",
+      "label": "Chasseresse · inspection anatomique",
+      "bodyMorphId": "huntress",
+      "buildId": "balanced",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "rear",
+      "src": "/assets/produced-bodies/huntress-balanced-workshop-rear-v264.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "f120e5d17e88dc5705e961a76913c39d2fa68a2535dfcedb38fbf62efc0ab24b",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a7fc0084ca74bf8974ec9629da40019b8034bb28/public/game/assets/v3/actors/yautja/hunter/body/huntress/full.webp"
+      ],
+      "note": "Vue de dos créée pour l’inspection du gabarit du jeu à partir de son visuel de face. Surface arrière reconstruite, tenue de bassin conservée ; ni scan officiel ni équipement ou animation de dos. Proportions et teinte du gabarit de référence, sans certification franchise 1:1.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "elder-balanced-workshop-rear-v264",
+      "studyId": "elder-balanced-workshop-v264",
+      "label": "Ancien · inspection anatomique",
+      "bodyMorphId": "elder",
+      "buildId": "balanced",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "rear",
+      "src": "/assets/produced-bodies/elder-balanced-workshop-rear-v264.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "dad0da7801f3d29ae9691b77dba6a369dc356e8582f0199ee1aa22c8a44b263b",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a7fc0084ca74bf8974ec9629da40019b8034bb28/public/game/assets/v3/actors/yautja/hunter/body/elder/full.webp"
+      ],
+      "note": "Vue de dos créée pour l’inspection du gabarit du jeu à partir de son visuel de face. Surface arrière reconstruite, tenue de bassin conservée ; ni scan officiel ni équipement ou animation de dos. Proportions et teinte du gabarit de référence, sans certification franchise 1:1.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "young-balanced-workshop-rear-v264",
+      "studyId": "young-balanced-workshop-v264",
+      "label": "Jeune sang adulte · inspection anatomique",
+      "bodyMorphId": "young",
+      "buildId": "balanced",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "bodyRole": "neutral-working-template",
+      "view": "rear",
+      "src": "/assets/produced-bodies/young-balanced-workshop-rear-v264.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "1412d5746c0c83ca054ff1e073ccfd17d586c8d281f8816b1cd9d4b2ad96c704",
+      "sourceUrls": [
+        "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/a7fc0084ca74bf8974ec9629da40019b8034bb28/public/game/assets/v3/actors/yautja/hunter/body/young/full.webp"
+      ],
+      "note": "Vue de dos créée pour l’inspection du gabarit du jeu à partir de son visuel de face. Surface arrière reconstruite, tenue de bassin conservée ; ni scan officiel ni équipement ou animation de dos. Proportions et teinte du gabarit de référence, sans certification franchise 1:1.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "hornhead-balanced-workshop-rear-v264",
+      "studyId": "hornhead-balanced-workshop-v264",
+      "label": "Hornhead · inspection anatomique",
+      "bodyMorphId": "classic",
+      "buildId": "balanced",
+      "profileIds": [
+        "hornhead-life-and-death"
+      ],
+      "matchWithoutProfile": false,
+      "bodyRole": "neutral-working-template",
+      "view": "rear",
+      "src": "/assets/produced-bodies/hornhead-balanced-workshop-rear-v264.png",
+      "width": 852,
+      "height": 1846,
+      "sha256": "f46efd79ff7f4120006549c83aa44d4bbb0eb4ea1e3a604cc752ddc5a7c4c847",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-predator-series-18-aliens-ultimate-warriors-chucky-body-knocker-and-ultimate-chucky-restock-1"
+      ],
+      "note": "Vue de dos créée pour l’inspection du gabarit du jeu à partir de son visuel de face. Surface arrière reconstruite, tenue de bassin conservée ; ni scan officiel ni équipement ou animation de dos. Proportions et teinte du gabarit de référence, sans certification franchise 1:1.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "spiked-balanced-workshop-rear-v264",
+      "studyId": "spiked-balanced-workshop-v264",
+      "label": "Spiked · inspection anatomique",
+      "bodyMorphId": "classic",
+      "buildId": "balanced",
+      "profileIds": [
+        "spiked-tail-kenner"
+      ],
+      "matchWithoutProfile": false,
+      "bodyRole": "neutral-working-template",
+      "view": "rear",
+      "src": "/assets/produced-bodies/spiked-balanced-workshop-rear-v264.png",
+      "width": 834,
+      "height": 1886,
+      "sha256": "b3a82924ef7a31d1c8613ece87353bcb483596d7bbef2f16d9cecd6f1c554d37",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/closer-look-predator-series-16-action-figures-a-kenner-tribute"
+      ],
+      "note": "Vue de dos créée pour l’inspection du gabarit du jeu à partir de son visuel de face. Surface arrière reconstruite, tenue de bassin conservée ; ni scan officiel ni équipement ou animation de dos. Proportions et teinte du gabarit de référence, sans certification franchise 1:1.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "upgraded-balanced-workshop-rear-v264",
+      "studyId": "upgraded-balanced-workshop-v264",
+      "label": "Assassin / Upgraded · inspection anatomique",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "profileIds": [
+        "assassin-upgrade-screen"
+      ],
+      "matchWithoutProfile": false,
+      "bodyRole": "neutral-working-template",
+      "view": "rear",
+      "src": "/assets/produced-bodies/upgraded-balanced-workshop-rear-v264.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "596a389ff694d2242d301093a6a237d564e302d6cc6644b05126814c3a49d569",
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-2018-deluxe-ultimate-assassin-predator-unarmored-12-inch-action-figure"
+      ],
+      "note": "Vue de dos créée pour l’inspection du gabarit du jeu à partir de son visuel de face. Surface arrière reconstruite, tenue de bassin conservée ; ni scan officiel ni équipement ou animation de dos. Proportions et teinte du gabarit de référence, sans certification franchise 1:1.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "upgraded-balanced-workshop-front-v264",
+      "studyId": "upgraded-balanced-workshop-v264",
+      "label": "Assassin / Upgraded · inspection anatomique",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "profileIds": [
+        "assassin-upgrade-screen"
+      ],
+      "matchWithoutProfile": false,
+      "bodyRole": "neutral-working-template",
+      "view": "front",
+      "src": "/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "07665b557074b8ba48b2461e318a51827a8d31915b1062205498c15dea0aba12",
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-2018-deluxe-ultimate-assassin-predator-unarmored-12-inch-action-figure"
+      ],
+      "note": "Corps Assassin / Upgrade propre à la référence NECA 2018 sans exopeau protectrice. Sprite généré puis articulations de figurine corrigées ; surfaces non montrées reconstruites. Le kit jouable utilise des découpes mesurées de cette même source, sans corps Super substitué.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ]
 }

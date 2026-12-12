@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_REVIEWED_OFFICIAL_CANDIDATE",
+  "sourceCommit": "359cec2608c572e363d158f4eb7e42177fb87166",
+  "primaryReview": "camp-reload-359cec26/primary-candidate-review.json",
+  "secondaryReview": "camp-reload-359cec26/secondary-candidate-review.json",
+  "rootReview": "root-review.json",
+  "candidate": {
+    "bytes": 1301654,
+    "sha256": "779c42cba2c86d9c86953841108795ae075d47d725ede61b4ba756c879b4166c",
+    "gitBlobSha": "6857a09036712e6fdcff28fc0310cce57bdb9c7d"
+  },
+  "decision": "Admission decision is recorded separately in admission.json; the official receipt keeps its original candidate status."
+}

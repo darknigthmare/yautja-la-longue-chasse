@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {PHG_V129_ATLAS,PHG_V129_PATCH_MATERIALS,PHG_V129_OGRE_MASK,PHG_V129_CLASSES} from "../app/game/phgPatchStudiesV129.ts";
 import {PHG_CHROMATIC_MATERIALS_V113,getChromaticMaterialV113,chromaticOverlayStyleV113} from "../app/game/hunterChromaticsV113.ts";
-import {chromaticCanvasSourceV113} from "../app/game/hunterChromaticCanvasV113.ts";
+import {chromaticCanvasSourceV113} from "./helpers/chromatic-canvas-runtime-v113.mjs";
 test("V129 verifies 409912-byte WebP atlas, 3 save-safe IDs and no fake game UVs",()=>{
  const bytes=readFileSync(new URL("../public/game/assets/v129/phg-patches/atlas.webp",import.meta.url));
  assert.equal(bytes.length,409912);assert.equal(bytes.toString("ascii",0,4),"RIFF");

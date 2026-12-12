@@ -1,0 +1,75 @@
+{
+  "version": 278,
+  "baseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+    "app/game/systems/sceneAudio.ts": "3173cba7ed7b6b4704d00f9c6b3811cd2e2bee9b3103b3de565804b8d4ed3875",
+    "app/game/systems/yautjaVocalAudio.ts": "0cd125615a4f0395e7f8cf6c25192e3153c3b700d84092802b098ece0c234785",
+    "app/game/systems/mimicryAudioV275.ts": "a51af857010426185d181bc2c1d36c286cdbffa4ee367e5a6c83cad738ec7f97"
+  },
+  "targetedTests": {
+    "passed": 100,
+    "failed": 0,
+    "skipped": 0,
+    "receipt": "checks/targeted-final-receipt.json"
+  },
+  "strictTypes": {
+    "diagnostics": 0,
+    "targets": [
+      "app/game/HuntCanvas.tsx",
+      "app/game/systems/sceneAudio.ts",
+      "app/game/systems/yautjaVocalAudio.ts",
+      "app/game/systems/mimicryAudioV275.ts"
+    ],
+    "graphFiles": 1107,
+    "receipt": "checks/final-types-receipt.json"
+  },
+  "lint": {
+    "exit": 0,
+    "receipt": "checks/lint-final-receipt.json"
+  },
+  "realWebAudio": {
+    "passed": true,
+    "sourceStarts": 1,
+    "transitions": 3,
+    "clearResponseError": 9.880873896861431e-11,
+    "report": "audio/spatial-occlusion-browser.json"
+  },
+  "nativeUi": [
+    {
+      "report": "native-ui/report.json",
+      "passed": false,
+      "checksPassed": 4,
+      "checksExpected": 16,
+      "failure": "Error: page.evaluate: Target crashed ",
+      "servedAssets": 182,
+      "missing": [],
+      "browserErrors": []
+    },
+    {
+      "report": "native-ui-isolated/report.json",
+      "passed": false,
+      "checksPassed": 8,
+      "checksExpected": 16,
+      "failure": "Error: page.screenshot: Protocol error (Page.captureScreenshot): Unable to capture screenshot\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n",
+      "servedAssets": 182,
+      "missing": [],
+      "browserErrors": []
+    }
+  ],
+  "extendedLocalRunner": {
+    "complete": false,
+    "reason": "100 second execution timeout; no result emitted",
+    "receipt": "checks/combined-final-receipt.json"
+  },
+  "historicalAttempts": {
+    "checks/combined-tests.log": "Initial local runner interrupted manually before any result; not a successful run.",
+    "checks/audio-types.json": "Initial strict audio check before the final Nyquist refinement; superseded by final-types.json.",
+    "checks/hunt-types.json": "Intermediate strict HuntCanvas check; final-types.json names the fully frozen final sources.",
+    "checks/source-snapshot.json": "Intermediate snapshot, not the qualification source for the final audio refinement.",
+    "audio/spatial-occlusion-browser-initial-double-filter.json": "Historical calibration before clear-response preservation; not final qualification."
+  },
+  "artStatus": "generated-unvalidated / not-certified-1-to-1 remains unchanged for all five V275 images",
+  "productionDeployed": false,
+  "publication": "branch/PR; remote verification attached separately to commit"
+}

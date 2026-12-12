@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "status": "REVIEWED_EXACT_OFFICIAL_CANDIDATE",
+  "sourceCommit": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+  "rootReview": "root-review.json",
+  "secondaryReview": "camp-cargo-323774a6/secondary-candidate-review.json",
+  "decision": "admission.json",
+  "candidateSha256": "7c2f121ebdc19fc09a9d30dfc44be26194aad4e276c2e99772454b3fb1d33f32",
+  "producerJobConclusionPreserved": "failure",
+  "runtimeGeneratorExecutedByReview": false
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "phg-continuation-v279-local-1",
+  "command": [
+    "node",
+    "scripts/test-phg-continuation-v276.mjs"
+  ],
+  "startedAt": "2026-12-10T09:45:01.341298+00:00",
+  "durationSeconds": 223.399,
+  "exitCode": 0,
+  "stats": {
+    "tests": 250,
+    "pass": 250,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "inputCount": 6570,
+  "inputBytes": 247329853,
+  "inputScope": "all materialized app/scripts/tests and native public assets/manifests plus lock, package, TypeScript config and modular workflow; full path and SHA rows in full-run-inputs.json",
+  "inputSha256": "c08e8697a822509d3085190d69bcb32358e4ca68edd61cb169a3b342fad1498e",
+  "changedInputs": [],
+  "logSha256": "9cf2e239444465c5f90aafcf090b32efb14363f9308c14cac33fecb99d7ae56d",
+  "passed": true
+}

@@ -1,0 +1,120 @@
+{
+  "artStatus": "generated-unvalidated",
+  "artIdentity": "original-clan-adaptation-ref12",
+  "files": [
+    {
+      "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/upper-arm-back.png",
+      "sha256": "db994f1d5b67f59b1db9420ed890158f9bb10f0f1211b61533588f8e38b5ec75",
+      "size": [
+        107,
+        173
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        107,
+        173
+      ],
+      "visiblePixels": 7419,
+      "transparentPixels": 11092,
+      "partialAlphaPixels": 308,
+      "occupiedBorderPixels": 28
+    },
+    {
+      "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/forearm-back.png",
+      "sha256": "e5d89dac9d265b678d829126ec09a8dc292431f4a2d85f166b9767c946a9a13a",
+      "size": [
+        96,
+        161
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        96,
+        161
+      ],
+      "visiblePixels": 6896,
+      "transparentPixels": 8560,
+      "partialAlphaPixels": 435,
+      "occupiedBorderPixels": 15
+    },
+    {
+      "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/hand-back.png",
+      "sha256": "d57e8a1877e42891ffa7741c358da8a966cbe0c4757d9f061bb703d5b0f7dfd1",
+      "size": [
+        71,
+        95
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        71,
+        95
+      ],
+      "visiblePixels": 3353,
+      "transparentPixels": 3392,
+      "partialAlphaPixels": 590,
+      "occupiedBorderPixels": 25
+    },
+    {
+      "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/upper-arm-front.png",
+      "sha256": "421de10a7854ae1f27506b5659b36ab170ca804525c2a1adedeac3eb9a90609b",
+      "size": [
+        108,
+        173
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        108,
+        173
+      ],
+      "visiblePixels": 7640,
+      "transparentPixels": 11044,
+      "partialAlphaPixels": 312,
+      "occupiedBorderPixels": 28
+    },
+    {
+      "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/forearm-front.png",
+      "sha256": "7db5a831ed105c4f88717fc6c2ab2eb53a8b8d30f9baef080bf828cca4aec290",
+      "size": [
+        95,
+        161
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        95,
+        161
+      ],
+      "visiblePixels": 6863,
+      "transparentPixels": 8432,
+      "partialAlphaPixels": 405,
+      "occupiedBorderPixels": 15
+    },
+    {
+      "path": "public/assets/user-variants/ref12-crowned-cyber-hunter/hand-front.png",
+      "sha256": "8271e1312f57dec1f81bc85864ad3ef1f16007efe073d687ac5fe1a5dfa1b586",
+      "size": [
+        69,
+        95
+      ],
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        0,
+        69,
+        95
+      ],
+      "visiblePixels": 3349,
+      "transparentPixels": 3206,
+      "partialAlphaPixels": 570,
+      "occupiedBorderPixels": 35
+    }
+  ]
+}

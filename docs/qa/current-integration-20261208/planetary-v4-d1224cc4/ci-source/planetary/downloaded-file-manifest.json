@@ -1,0 +1,845 @@
+{
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "root": "/tmp/planetary-v4-ci-d1224cc4-20261211",
+  "files": [
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/browser-version.txt",
+      "bytes": 29,
+      "sha256": "ec201b0e6b5713f7b2b43222257726ba39a03b338dbfb39c986520cef09d6dd8",
+      "relativePath": "regressions/browser-version.txt"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/camp-cargo-v1/01-dossier-owned-cargo.png",
+      "bytes": 114438,
+      "sha256": "cc9498236e4576c5ec1d336e2e3315c9284bf614cda9d33d1ec66521ee395108",
+      "relativePath": "regressions/camp-cargo-v1/01-dossier-owned-cargo.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/camp-cargo-v1/02-camp-physically-reached.png",
+      "bytes": 299993,
+      "sha256": "232c247543c21bc257f31a6d518d6a165866fb7b467d0c19b5db2b93b419e848",
+      "relativePath": "regressions/camp-cargo-v1/02-camp-physically-reached.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/camp-cargo-v1/03-mobile-pending-primary-write.png",
+      "bytes": 84095,
+      "sha256": "d1d805e84eb8cb0a68b5c51b871d30bcac10c8bc99cf0bc8a55358cd3ed99919",
+      "relativePath": "regressions/camp-cargo-v1/03-mobile-pending-primary-write.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/camp-cargo-v1/04-mobile-pending-readback.png",
+      "bytes": 84768,
+      "sha256": "6ab19825d40d4ecdd55378d405a58a08eb4936b03373d1faed5368092f76bb5b",
+      "relativePath": "regressions/camp-cargo-v1/04-mobile-pending-readback.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/camp-cargo-v1/05-mobile-confirmed-stock-top.png",
+      "bytes": 85678,
+      "sha256": "ff901539bad08401d09c62a12fbf59b4d5aa7e12f96937fe1a19b9865fc45c0a",
+      "relativePath": "regressions/camp-cargo-v1/05-mobile-confirmed-stock-top.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/camp-cargo-v1/05-mobile-confirmed-stock.png",
+      "bytes": 87182,
+      "sha256": "101b42eeb8b238fab73a99ebd70ec9427385e02ee85ea7aa6a7f82d4b347d75e",
+      "relativePath": "regressions/camp-cargo-v1/05-mobile-confirmed-stock.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/camp-cargo-v1/06-native-resume-preserved-camp.png",
+      "bytes": 302413,
+      "sha256": "41f3a21c352acb53c796c7282f3d9ca3252e416145b885413ffdeb54e9911c5d",
+      "relativePath": "regressions/camp-cargo-v1/06-native-resume-preserved-camp.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/camp-cargo-v1/07-abandoned-cargo-camp-preserved.png",
+      "bytes": 128415,
+      "sha256": "86dbb5507c3ed5901287457638da18689e42cc8bc5c3efcfa51cb389e5e423b2",
+      "relativePath": "regressions/camp-cargo-v1/07-abandoned-cargo-camp-preserved.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/camp-cargo-v1/08-other-route-shared-camp.png",
+      "bytes": 312436,
+      "sha256": "74c8d3474c26c97ccf9160d25ec4f768f23687ad5220911ea30e26f6c51cee4f",
+      "relativePath": "regressions/camp-cargo-v1/08-other-route-shared-camp.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/camp-cargo-v1/observed-assets.json",
+      "bytes": 8948,
+      "sha256": "9b747cd4821d3a2329a3550d63677115dea69597d3185f259592275357cf62e0",
+      "relativePath": "regressions/camp-cargo-v1/observed-assets.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/camp-cargo-v1/report.json",
+      "bytes": 179947,
+      "sha256": "bb592be74bce0ac92c9871de7160093b242f261583fec0b334c45af1bb7b1e0b",
+      "relativePath": "regressions/camp-cargo-v1/report.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/camp-cargo-v1.log",
+      "bytes": 7493,
+      "sha256": "abfd577008939af96f40c04dd8ad46d8d1bb96466293279e6da2a82f38c08966",
+      "relativePath": "regressions/camp-cargo-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/fauna-ui-v3/charognard-01-obstacle.png",
+      "bytes": 457672,
+      "sha256": "ea328c0e00423308ad17f0581c19f1573e095583ff4f9407515c10a022535c66",
+      "relativePath": "regressions/fauna-ui-v3/charognard-01-obstacle.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/fauna-ui-v3/charognard-02-observation.png",
+      "bytes": 447426,
+      "sha256": "ba258b704a2f0451dd4ccf58a6f4ff5e0e0e56c062541f01ad1369eb4c12065d",
+      "relativePath": "regressions/fauna-ui-v3/charognard-02-observation.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/fauna-ui-v3/charognard-03-blessure.png",
+      "bytes": 452612,
+      "sha256": "39cd57c7f50f001c1425c67981abb778b4beed0aa65439aa81f51510bde92d3d",
+      "relativePath": "regressions/fauna-ui-v3/charognard-03-blessure.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/fauna-ui-v3/charognard-04-reprise.png",
+      "bytes": 556365,
+      "sha256": "979a3e6af31f8b123913cfb3f52175038b254720b2850e006f66d171268fd652",
+      "relativePath": "regressions/fauna-ui-v3/charognard-04-reprise.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/fauna-ui-v3/charognard-05-carnet.png",
+      "bytes": 166127,
+      "sha256": "4335791a48d1022ad193ca5e08d755d50a46b5357031f7fa1a472be3754e0437",
+      "relativePath": "regressions/fauna-ui-v3/charognard-05-carnet.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/fauna-ui-v3/report.json",
+      "bytes": 1364267,
+      "sha256": "1fb9e265415a4a6fc50abf6edd2ff961e9c677da5178530f5b3f4bf92311d4c1",
+      "relativePath": "regressions/fauna-ui-v3/report.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/fauna-ui-v3/tique-01-obstacle.png",
+      "bytes": 426192,
+      "sha256": "39f21aa3b01a59b8069437afed787b38d5c59428fbc88574843fee24798180de",
+      "relativePath": "regressions/fauna-ui-v3/tique-01-obstacle.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/fauna-ui-v3/tique-02-observation.png",
+      "bytes": 426551,
+      "sha256": "0d4d209746a99536343fd99e0c1c5e25107eb61c617f59f79997efdca50c7f73",
+      "relativePath": "regressions/fauna-ui-v3/tique-02-observation.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/fauna-ui-v3/tique-03-blessure.png",
+      "bytes": 434874,
+      "sha256": "64d62b01ea63f2839668354a5b0e81bff776365721dc9916e3b775ff2da9de31",
+      "relativePath": "regressions/fauna-ui-v3/tique-03-blessure.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/fauna-ui-v3/tique-04-reprise.png",
+      "bytes": 557199,
+      "sha256": "33ade5f036762806f7f02a8c37d60f7deeb965804ad90ba811eea26dbd7fd20c",
+      "relativePath": "regressions/fauna-ui-v3/tique-04-reprise.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/fauna-ui-v3/tique-05-carnet.png",
+      "bytes": 167652,
+      "sha256": "43cc5132da2dfb17861de46a5dcbd85f418df2fd80214e60dab141a840521cfa",
+      "relativePath": "regressions/fauna-ui-v3/tique-05-carnet.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/fauna-ui-v3.log",
+      "bytes": 9476,
+      "sha256": "74489781213ba0e05aedf87895b8e73efe5aeb41c11ddbdd4da4f0eb636a1424",
+      "relativePath": "regressions/fauna-ui-v3.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/node-version.txt",
+      "bytes": 9,
+      "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+      "relativePath": "regressions/node-version.txt"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/npm-ci.log",
+      "bytes": 192,
+      "sha256": "3871b84992dd6d6bf1f4638969ee1fe9c24e5120db01d3a640dcf7d76cf3ffcd",
+      "relativePath": "regressions/npm-ci.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/npm-version.txt",
+      "bytes": 8,
+      "sha256": "acb90e420303a6e949fec90f74faf64cc372894b3964e310a261689b898f41b0",
+      "relativePath": "regressions/npm-version.txt"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-art-v1.junit.xml",
+      "bytes": 1252,
+      "sha256": "7cd3d0bcbb2403d17f877f65848f1eda0f4748a58fdff1ac12410206386d443f",
+      "relativePath": "regressions/planetary-art-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-art-v1.log",
+      "bytes": 575,
+      "sha256": "dbc21f74c73586a811901e49b157578c10d55cde36f75d6128a3abc734521681",
+      "relativePath": "regressions/planetary-art-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-camp-cargo-v1.junit.xml",
+      "bytes": 4946,
+      "sha256": "8479540f5ba1658218273cca685965eeb6ef3e5062ea68030acd425f1ddd133b",
+      "relativePath": "regressions/planetary-camp-cargo-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-camp-cargo-v1.log",
+      "bytes": 2188,
+      "sha256": "aa57693b4f2124b9060c35c1e6ab41200b8873cf6aa7b9ec3c3042fb8758fe83",
+      "relativePath": "regressions/planetary-camp-cargo-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-camp-level-v2.junit.xml",
+      "bytes": 489,
+      "sha256": "1aa1342ebd438bf5ec221f32b50a63ba3abcd54fe863c022282998e99b0d001d",
+      "relativePath": "regressions/planetary-camp-level-v2.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-camp-level-v2.log",
+      "bytes": 227,
+      "sha256": "c6aad56d273aa2e85f7259d033fb6d4cea5f64ec15a9cad91fdaa68f5ab1b8ae",
+      "relativePath": "regressions/planetary-camp-level-v2.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-camp-reload-v1.junit.xml",
+      "bytes": 2749,
+      "sha256": "489aacf02053c84124beb0481f6609c7950b70ac4e8d5c139b3d5b3d5aeaa9e5",
+      "relativePath": "regressions/planetary-camp-reload-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-camp-reload-v1.log",
+      "bytes": 1162,
+      "sha256": "ae7c5ce14b409f244a23e4113e1c45e7b4e08b3372689a18c109d21436ac1b31",
+      "relativePath": "regressions/planetary-camp-reload-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-campaign-access-v1.junit.xml",
+      "bytes": 1857,
+      "sha256": "cf75673c85a6e3e75f30d6b5fe9ecc32f8baf157b3e4f5a9c90d95a69b398885",
+      "relativePath": "regressions/planetary-campaign-access-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-campaign-access-v1.log",
+      "bytes": 826,
+      "sha256": "6e857373f9b31b9548c14b405a4808b920f7532dee8f7dbfbcaa697082860188",
+      "relativePath": "regressions/planetary-campaign-access-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-catalogue-v1.junit.xml",
+      "bytes": 2180,
+      "sha256": "4ee474ee7dabf29ebf0d93c53f32d95c3fb0998d132f3e9086033693fdb233d2",
+      "relativePath": "regressions/planetary-catalogue-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-catalogue-v1.log",
+      "bytes": 888,
+      "sha256": "20bbf728dc4a0f1ba2a47f95bbe997f8d6f02fcdf8e3a676c06a2c94065ce68b",
+      "relativePath": "regressions/planetary-catalogue-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-cavern-backdrop-v2.junit.xml",
+      "bytes": 997,
+      "sha256": "fc2b34441770d55995eded2c4e3385185c2b47a04ba414c86ab5026cb4a41aea",
+      "relativePath": "regressions/planetary-cavern-backdrop-v2.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-cavern-backdrop-v2.log",
+      "bytes": 423,
+      "sha256": "bc2194d30bad315648d5f12b95b9f66be17f071cea853c4ef745606fe8a1625f",
+      "relativePath": "regressions/planetary-cavern-backdrop-v2.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-clock-checkpoint-v1.junit.xml",
+      "bytes": 1258,
+      "sha256": "9f83668f1f6470ffdb0ed31e7779f125c6d081bc5dc2335eda471ac89d46af37",
+      "relativePath": "regressions/planetary-clock-checkpoint-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-clock-checkpoint-v1.log",
+      "bytes": 528,
+      "sha256": "45b0c6480918cf056e67a1b1a6dc128e094b50f2ac2d002a40160574a64645e5",
+      "relativePath": "regressions/planetary-clock-checkpoint-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-clock-session-v1.junit.xml",
+      "bytes": 491,
+      "sha256": "2edc421eb4e46acc5e58840734f806452b0983397fa5cbdac8aa19c54ca77511",
+      "relativePath": "regressions/planetary-clock-session-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-clock-session-v1.log",
+      "bytes": 229,
+      "sha256": "3c96574ba0d096be2e12f9a0a568468ab415e5ac78d41130b9dba8e2c7133e5d",
+      "relativePath": "regressions/planetary-clock-session-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-expeditions-v1.junit.xml",
+      "bytes": 4650,
+      "sha256": "1a9d4a259ec8096906769d6da522ef6817545cebb28693c1f4f73fb03e8940ad",
+      "relativePath": "regressions/planetary-expeditions-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-expeditions-v1.log",
+      "bytes": 2003,
+      "sha256": "3dd03563b962b8576482162f1787102e8e2a40ddb170e2025e6b9f096651369e",
+      "relativePath": "regressions/planetary-expeditions-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-fauna-sprites-v3.junit.xml",
+      "bytes": 2094,
+      "sha256": "46ce7584af81fa4933c77cbaf21993d4f9b0dcde54bf48c8ca604c19491c9efe",
+      "relativePath": "regressions/planetary-fauna-sprites-v3.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-fauna-sprites-v3.log",
+      "bytes": 923,
+      "sha256": "e08ee272296f5ee3e7008d2617f8f13d027b45632697b1535a1bbb32ced7eb0f",
+      "relativePath": "regressions/planetary-fauna-sprites-v3.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-fauna-sprites-v4.junit.xml",
+      "bytes": 1501,
+      "sha256": "0998ac645fd954db692d2cb8ffdf3150ec2cafaee9cf8d5b140de3eb5ca5cc1c",
+      "relativePath": "regressions/planetary-fauna-sprites-v4.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-fauna-sprites-v4.log",
+      "bytes": 631,
+      "sha256": "ffcee63d8139c8450185c185877048eb72038c0083502296cebdd9f3768dc26c",
+      "relativePath": "regressions/planetary-fauna-sprites-v4.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-fauna-v3.junit.xml",
+      "bytes": 2602,
+      "sha256": "1d3148aff8bc43c4b5fcf7efc7aefefb2e926526c5e746b125e54428532a2dfd",
+      "relativePath": "regressions/planetary-fauna-v3.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-fauna-v3.log",
+      "bytes": 1204,
+      "sha256": "204e23d15becc5adb6385ae79df2adf665ab312bc7a70ec0dd73a0702f0507c3",
+      "relativePath": "regressions/planetary-fauna-v3.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-fauna-v4.junit.xml",
+      "bytes": 3188,
+      "sha256": "5ffad4b7972eef6480b471f6cfb5e9914458dbe910f3ddb0c7f16ad42631ba7b",
+      "relativePath": "regressions/planetary-fauna-v4.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-fauna-v4.log",
+      "bytes": 1508,
+      "sha256": "7fae17599c33760b59cbae86f391424c86a2667b0bb87d7d301061308f7cecb1",
+      "relativePath": "regressions/planetary-fauna-v4.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-journal-save-v2.junit.xml",
+      "bytes": 1533,
+      "sha256": "0b558a85289f6b31035009a0a64105f4c76f56f7850fcda9a5a8a1358f436d09",
+      "relativePath": "regressions/planetary-journal-save-v2.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-journal-save-v2.log",
+      "bytes": 672,
+      "sha256": "bbafada871f89f70d60acf45d9a3721eb94e5a85163ca55aeba180eae0de69b1",
+      "relativePath": "regressions/planetary-journal-save-v2.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-native-fauna-v3.junit.xml",
+      "bytes": 2574,
+      "sha256": "31eba49e6e55d5c53487563938d311e35238aa22d81eeffdf9037acc2b53ac32",
+      "relativePath": "regressions/planetary-native-fauna-v3.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-native-fauna-v3.log",
+      "bytes": 2310,
+      "sha256": "8e8701bbb3daf94edc3bb44adb8fb3f9a5b60cb2512c1e090d1c3c6446fa9708",
+      "relativePath": "regressions/planetary-native-fauna-v3.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-native-fauna-v3.native.json",
+      "bytes": 5903,
+      "sha256": "98c7d973e279071086b17890443d0e3d1ce92af524eccbcc4f2e80a4db484e58",
+      "relativePath": "regressions/planetary-native-fauna-v3.native.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-native-fauna-v4.junit.xml",
+      "bytes": 2134,
+      "sha256": "f828880e43945071f26469e8fbac8d7c7cb8f5da0fed2816e553dad80c7849ce",
+      "relativePath": "regressions/planetary-native-fauna-v4.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-native-fauna-v4.log",
+      "bytes": 2249,
+      "sha256": "238a094603318ca50a7b3e08171c0a757ad4982699c30643e39a5c68ed86fd3b",
+      "relativePath": "regressions/planetary-native-fauna-v4.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-native-fauna-v4.native.json",
+      "bytes": 8414,
+      "sha256": "6ee7f352ab31ebe1619251066c6718bf1b3ba1b318deb856298e6856d7e0971b",
+      "relativePath": "regressions/planetary-native-fauna-v4.native.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-native-regions-v2.junit.xml",
+      "bytes": 63245,
+      "sha256": "1962bf99208ac3a788f2b509bef6b17b922d4dfff3fa4f914991b665c0ed2e5e",
+      "relativePath": "regressions/planetary-native-regions-v2.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-native-regions-v2.log",
+      "bytes": 27385,
+      "sha256": "224f50f79ccc053a1c89b5cdfc64946b42d83ce271da2b6bca7d22876debfc70",
+      "relativePath": "regressions/planetary-native-regions-v2.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-native-regions-v2.native.json",
+      "bytes": 246527,
+      "sha256": "39d90263b2b86c49cb33cc2052e725c606eaf3e4a0b1059147ad503bf9769ff1",
+      "relativePath": "regressions/planetary-native-regions-v2.native.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-native-scene-v1.junit.xml",
+      "bytes": 21433,
+      "sha256": "a060f5634598bfe95573adab3aaeccf2f003a4abf7ade54e828d26b27e3fd00e",
+      "relativePath": "regressions/planetary-native-scene-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-native-scene-v1.log",
+      "bytes": 11775,
+      "sha256": "798152a09cf758fe1b7184395b0ea4a4825f5b2f6b3563be1b93f3a9edfec438",
+      "relativePath": "regressions/planetary-native-scene-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-native-scene-v1.native.json",
+      "bytes": 59531,
+      "sha256": "9220f94088b35931ece93ba40ca096aafc10049366700eda61d813dfb452d211",
+      "relativePath": "regressions/planetary-native-scene-v1.native.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-navigation-live-v1.junit.xml",
+      "bytes": 1537,
+      "sha256": "3abc70df76ed984d5632d18cdeeea88a922436133b66aa10f99524336015d104",
+      "relativePath": "regressions/planetary-navigation-live-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-navigation-live-v1.log",
+      "bytes": 658,
+      "sha256": "dfd3e36add7f7077df8a8197f8690adc66e6169fb6d2882a06dc6d6f6fb9f611",
+      "relativePath": "regressions/planetary-navigation-live-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-orbits-v1.junit.xml",
+      "bytes": 1696,
+      "sha256": "1471e316dc3884eb06c98b5e0f8f94c99c87d6c9a71583fb0e7054c6afa7698c",
+      "relativePath": "regressions/planetary-orbits-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-orbits-v1.log",
+      "bytes": 718,
+      "sha256": "b7a2680c1a6dd2ee5f1154b8ff905b80260d8a8472a92ac1c9a924831e7bfa49",
+      "relativePath": "regressions/planetary-orbits-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-pending-retry-v2.junit.xml",
+      "bytes": 1833,
+      "sha256": "9474b79be87355a685a9cd79c695ee7010fdcb84d6d5bee390702d479671e532",
+      "relativePath": "regressions/planetary-pending-retry-v2.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-pending-retry-v2.log",
+      "bytes": 813,
+      "sha256": "17a1a1aacf107c4bced44493667e2c56f6c3fc8675c4281ab1b113336aeb040f",
+      "relativePath": "regressions/planetary-pending-retry-v2.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-persistence-v1.junit.xml",
+      "bytes": 2018,
+      "sha256": "8cc82566ace63c96f2aefb9eb17524e00fd186a5c719a3648bf9f3f87daba321",
+      "relativePath": "regressions/planetary-persistence-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-persistence-v1.log",
+      "bytes": 861,
+      "sha256": "67c61d62c76b7ec2945e02beb84a7871000dd7eda7984e9bca1148a27b5c6f7d",
+      "relativePath": "regressions/planetary-persistence-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-regions-v2.junit.xml",
+      "bytes": 3525,
+      "sha256": "05ceff46601e9e49ed663b482fd05f6ab9e493a7f7b6ae885d3b193460857931",
+      "relativePath": "regressions/planetary-regions-v2.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-regions-v2.log",
+      "bytes": 1677,
+      "sha256": "2c57d0864216bca37dcd90912a3865a9c9d8f7ca19f2d4acbe39f96fddef5bd9",
+      "relativePath": "regressions/planetary-regions-v2.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-replacement-guards-v1.junit.xml",
+      "bytes": 1316,
+      "sha256": "41b697e393e32da06d3b216eb3cd43495506f03baec6c421a0a9432c76b2eb84",
+      "relativePath": "regressions/planetary-replacement-guards-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-replacement-guards-v1.log",
+      "bytes": 578,
+      "sha256": "15b6ceb1edae7c3e75d8e069a5280c0a042f848a63f5ee1bfaed154762f073f5",
+      "relativePath": "regressions/planetary-replacement-guards-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-root-dispatch-v3.junit.xml",
+      "bytes": 2479,
+      "sha256": "5e4ea5d32e3bda4eb5d4aa06017dc9e75e94133e938cade2685773ecc265e8a0",
+      "relativePath": "regressions/planetary-root-dispatch-v3.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-root-dispatch-v3.log",
+      "bytes": 1008,
+      "sha256": "6d45c4b64eb987bf78fda04cb2497baabf0f1aafc14e8b458206ed11bbdfc579",
+      "relativePath": "regressions/planetary-root-dispatch-v3.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-routes-v1.junit.xml",
+      "bytes": 1216,
+      "sha256": "46b815b87df3a0403e35ab7d59871eb6b4e966568d5bb8a4174a6301622b648c",
+      "relativePath": "regressions/planetary-routes-v1.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-routes-v1.log",
+      "bytes": 527,
+      "sha256": "bac2e765038330c950bf54c27f1409ca63bcd127441d33a257c4e025abb9a286",
+      "relativePath": "regressions/planetary-routes-v1.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-v4-integration.junit.xml",
+      "bytes": 2095,
+      "sha256": "d066b3e25e96b4d639ccaf1f745dea9c4a8c1475e69b02d4f6be88a1cecbe551",
+      "relativePath": "regressions/planetary-v4-integration.junit.xml"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/planetary-v4-integration.log",
+      "bytes": 949,
+      "sha256": "3bde2a36d2a45151c0ff033dd809338f4a6189f254741c9ffe6d2462b839211d",
+      "relativePath": "regressions/planetary-v4-integration.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/results.tsv",
+      "bytes": 856,
+      "sha256": "fbd43ebf9ce2b851d806858748bf7e349860b8182c9b81dc20a16dbcd147a8b7",
+      "relativePath": "regressions/results.tsv"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/source-commit.txt",
+      "bytes": 41,
+      "sha256": "03307cdc89f4ae51c3426c7a7a63cd09608e92619a7bf2907820b2e3ae1267b4",
+      "relativePath": "regressions/source-commit.txt"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/regressions/test-files.txt",
+      "bytes": 1123,
+      "sha256": "b44552228f96c7c646b720a5990759568aac4a9a90e463bb74bf77efa548d774",
+      "relativePath": "regressions/test-files.txt"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/reload/browser/01-camp-empty-depot.png",
+      "bytes": 301002,
+      "sha256": "16389118a3ce78fec3060a1e0d0bf244b05d23aa25ab1bc0bef3861b87b1ab71",
+      "relativePath": "reload/browser/01-camp-empty-depot.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/reload/browser/02-depot-ready-reload.png",
+      "bytes": 297500,
+      "sha256": "7dcf0c8b68cbc41942e659f41754413ae3835ead3ff07d541e8c0d914f9d2106",
+      "relativePath": "reload/browser/02-depot-ready-reload.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/reload/browser/03-before-write-pending.png",
+      "bytes": 302782,
+      "sha256": "96acf3f8f6b18024ecd4466302b944a101d3b288fc9aec2f70cfc6811b99813c",
+      "relativePath": "reload/browser/03-before-write-pending.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/reload/browser/04-mobile-readback-pending.png",
+      "bytes": 90291,
+      "sha256": "e6523a3f4df46b3a58cbe9e0b30cbfa6bdf4da7a971f2f5355ac75fdd26fafb4",
+      "relativePath": "reload/browser/04-mobile-readback-pending.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/reload/browser/05-mobile-full-tools.png",
+      "bytes": 90426,
+      "sha256": "73b5996debb5abb34e149909aa7c5eeb61eb1242da852364951cd86883a6faf4",
+      "relativePath": "reload/browser/05-mobile-full-tools.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/reload/browser/06-native-recharged-and-paused.png",
+      "bytes": 369256,
+      "sha256": "f81f04448f8af8f7497773460ea771a49bcb69c18996fcacc843ede6d263daa7",
+      "relativePath": "reload/browser/06-native-recharged-and-paused.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/reload/browser/07-reloaded-tools-and-camp.png",
+      "bytes": 309333,
+      "sha256": "7df25c4e6efc7fa9c6e1f29ff601ac6b1abf82948db0f4463bdd08c0ed9e2825",
+      "relativePath": "reload/browser/07-reloaded-tools-and-camp.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/reload/browser/declared-precondition.json",
+      "bytes": 18208,
+      "sha256": "51757eb5c66c13db34b67387a60eee491baf744a50c8b58219e6b11405ba7da9",
+      "relativePath": "reload/browser/declared-precondition.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/reload/browser/observed-assets.json",
+      "bytes": 9006,
+      "sha256": "4c264f589e29fafd93e06a492c4060b60cf2f4f65dc1bd6aa45b4915d256f2ed",
+      "relativePath": "reload/browser/observed-assets.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/reload/browser/report.json",
+      "bytes": 167051,
+      "sha256": "e42098e2139aa81df69baa86abd5548a1dd101a7660ab76e6ae09680ff1fffd3",
+      "relativePath": "reload/browser/report.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/reload/browser.log",
+      "bytes": 8063,
+      "sha256": "7bc68885917c5e4d5ff8e51bf19a53a53a3459e43bbcb2912e467bb7617cbd87",
+      "relativePath": "reload/browser.log"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/acheron-scout/acheron-scout-02-observation-0.png",
+      "bytes": 461307,
+      "sha256": "bd71c308e9c7d582d224a82b0c598b34f38125ba6d2413e801d3b8dad1a9165c",
+      "relativePath": "fauna-v4/browser/acheron-scout/acheron-scout-02-observation-0.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/acheron-scout/acheron-scout-03-blessure-0.png",
+      "bytes": 230013,
+      "sha256": "a8c5d6612b96880b85170f516acc0fdfff4e2e359b30ccb847bc901df3ab1e94",
+      "relativePath": "fauna-v4/browser/acheron-scout/acheron-scout-03-blessure-0.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/acheron-scout/acheron-scout-04-reprise.png",
+      "bytes": 455408,
+      "sha256": "5498c3f2ec1db44d7c0fd03e6b8840504c3090372a381097948d51de02a37851",
+      "relativePath": "fauna-v4/browser/acheron-scout/acheron-scout-04-reprise.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/acheron-scout/acheron-scout-05-carnet-mobile.png",
+      "bytes": 164749,
+      "sha256": "cc20d5594d75cafd4ab8ef6c8a4ee2c39e61ff92b94298939886a30981d510d2",
+      "relativePath": "fauna-v4/browser/acheron-scout/acheron-scout-05-carnet-mobile.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/acheron-scout/observed-assets.json",
+      "bytes": 8307,
+      "sha256": "f1e5a82627f30efa6f45b96fecca4f17fdcb359097304f4de3d4006c35308115",
+      "relativePath": "fauna-v4/browser/acheron-scout/observed-assets.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/acheron-scout/progress.json",
+      "bytes": 231314,
+      "sha256": "7e833039cbde0774c787fce73851031438136232554f290c02fe23ec071c749f",
+      "relativePath": "fauna-v4/browser/acheron-scout/progress.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/acheron-scout/summary.json",
+      "bytes": 231314,
+      "sha256": "7e833039cbde0774c787fce73851031438136232554f290c02fe23ec071c749f",
+      "relativePath": "fauna-v4/browser/acheron-scout/summary.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-drone/ferrum-drone-02-observation-0.png",
+      "bytes": 491462,
+      "sha256": "a611af7fb4534794481994d17ec518adacf63fd659cfc3145c06a1951da90a7b",
+      "relativePath": "fauna-v4/browser/ferrum-drone/ferrum-drone-02-observation-0.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-drone/ferrum-drone-03-blessure-0.png",
+      "bytes": 257326,
+      "sha256": "e008b95042c129dfa4a7f3f76f6cd1f84384513b5d6d795f5560a180de5231ad",
+      "relativePath": "fauna-v4/browser/ferrum-drone/ferrum-drone-03-blessure-0.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-drone/ferrum-drone-04-reprise.png",
+      "bytes": 480876,
+      "sha256": "16259ea85c354b433183ccce223962dfd7d5bfddfabaed10ff71ece3d64cb94d",
+      "relativePath": "fauna-v4/browser/ferrum-drone/ferrum-drone-04-reprise.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-drone/ferrum-drone-05-carnet-mobile.png",
+      "bytes": 167660,
+      "sha256": "a215f3d79cc8e267b158fd21cabf8a25b1fff9d5f484eee91635d1a4f4ccd34f",
+      "relativePath": "fauna-v4/browser/ferrum-drone/ferrum-drone-05-carnet-mobile.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-drone/observed-assets.json",
+      "bytes": 10402,
+      "sha256": "3b9db73995ccfd8663ea9aea456109159b8ad14cd2374d100cbb330749e61093",
+      "relativePath": "fauna-v4/browser/ferrum-drone/observed-assets.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-drone/progress.json",
+      "bytes": 243056,
+      "sha256": "2d6308dc273097a1097dbbe7d42d4bf1aa656d46734f5cea7aa0017375b21e9b",
+      "relativePath": "fauna-v4/browser/ferrum-drone/progress.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-drone/summary.json",
+      "bytes": 243056,
+      "sha256": "2d6308dc273097a1097dbbe7d42d4bf1aa656d46734f5cea7aa0017375b21e9b",
+      "relativePath": "fauna-v4/browser/ferrum-drone/summary.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/ferrum-synth-01-depot.png",
+      "bytes": 393972,
+      "sha256": "1209d98988bfb0863858a5a345ba114cd20787af50890fa984f8453abf360683",
+      "relativePath": "fauna-v4/browser/ferrum-synth/ferrum-synth-01-depot.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/ferrum-synth-02-observation-0.png",
+      "bytes": 442987,
+      "sha256": "24de2b68bceee1e7805d84c5ddaeacbc5bab9b3e3fe00ba03c094ecfa1e67422",
+      "relativePath": "fauna-v4/browser/ferrum-synth/ferrum-synth-02-observation-0.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/ferrum-synth-03-blessure-0.png",
+      "bytes": 220545,
+      "sha256": "0adde09a9045888dcd97679c86ce9213222c2d43a04c04c0510968f8a2e180dd",
+      "relativePath": "fauna-v4/browser/ferrum-synth/ferrum-synth-03-blessure-0.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/ferrum-synth-04-reprise.png",
+      "bytes": 442413,
+      "sha256": "dbc9455c657c1e0d7864029e348ebff09efd48f16bc26116aa2127dc9086cb08",
+      "relativePath": "fauna-v4/browser/ferrum-synth/ferrum-synth-04-reprise.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/ferrum-synth-05-carnet-mobile.png",
+      "bytes": 164201,
+      "sha256": "6411858ceb12bf3bba97bf9e2b94a14e6facd77305d0d84033406e97a9ba94f3",
+      "relativePath": "fauna-v4/browser/ferrum-synth/ferrum-synth-05-carnet-mobile.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/observed-assets.json",
+      "bytes": 10351,
+      "sha256": "b8ef2b56991d9ee9ba5eea5469290cb841aa14746d2a13dc7ae750c5310f768d",
+      "relativePath": "fauna-v4/browser/ferrum-synth/observed-assets.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/progress.json",
+      "bytes": 285294,
+      "sha256": "ae5a1bb6e9e0bcb0f8ae970424d96b142aa6ba3cabeb3162b18ed89d783b921e",
+      "relativePath": "fauna-v4/browser/ferrum-synth/progress.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/summary.json",
+      "bytes": 285294,
+      "sha256": "ae5a1bb6e9e0bcb0f8ae970424d96b142aa6ba3cabeb3162b18ed89d783b921e",
+      "relativePath": "fauna-v4/browser/ferrum-synth/summary.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/nivalis-patrol-02-observation-0.png",
+      "bytes": 536655,
+      "sha256": "2d5306605afbf7976ef9278483fc0c167e3825107237ad66b314bf6ea03062f6",
+      "relativePath": "fauna-v4/browser/nivalis-patrol/nivalis-patrol-02-observation-0.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/nivalis-patrol-02-observation-1.png",
+      "bytes": 520504,
+      "sha256": "f57e1a905f99ee4f077d813664fe422dbef9e9ea14152b4b66c8f3102044d598",
+      "relativePath": "fauna-v4/browser/nivalis-patrol/nivalis-patrol-02-observation-1.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/nivalis-patrol-03-blessure-0.png",
+      "bytes": 262302,
+      "sha256": "90221df6f0b8af55c49894803a72d0592ac8ab2528c7e42ac2533b1a1023a3a8",
+      "relativePath": "fauna-v4/browser/nivalis-patrol/nivalis-patrol-03-blessure-0.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/nivalis-patrol-03-blessure-1.png",
+      "bytes": 263059,
+      "sha256": "d2112be4e2825683a838c81ac25f263dcb349d859b22bfefff52d1661cc0606a",
+      "relativePath": "fauna-v4/browser/nivalis-patrol/nivalis-patrol-03-blessure-1.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/nivalis-patrol-04-reprise.png",
+      "bytes": 493593,
+      "sha256": "cf441dc28a9347a6df7ab5285e3dee9cd3537ecb2050242827c8e46e3ebd421b",
+      "relativePath": "fauna-v4/browser/nivalis-patrol/nivalis-patrol-04-reprise.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/nivalis-patrol-05-carnet-mobile.png",
+      "bytes": 175966,
+      "sha256": "f2d58d68f7ae8a3f24e34f9fdd9c2406c451623951a51b4ffa622eec83330ea6",
+      "relativePath": "fauna-v4/browser/nivalis-patrol/nivalis-patrol-05-carnet-mobile.png"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/observed-assets.json",
+      "bytes": 9583,
+      "sha256": "c84cbc9464ed3bf9abf7707f0ab5384bf184cbe0ef4a76426bda9840d5eef191",
+      "relativePath": "fauna-v4/browser/nivalis-patrol/observed-assets.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/progress.json",
+      "bytes": 345322,
+      "sha256": "dc5e2b7424049c8bd563d53d1d8935c0e9186db4c5ff5dcb3c503073d742e17e",
+      "relativePath": "fauna-v4/browser/nivalis-patrol/progress.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/summary.json",
+      "bytes": 345322,
+      "sha256": "dc5e2b7424049c8bd563d53d1d8935c0e9186db4c5ff5dcb3c503073d742e17e",
+      "relativePath": "fauna-v4/browser/nivalis-patrol/summary.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/observed-assets.json",
+      "bytes": 13234,
+      "sha256": "7c8c92c22e65df2b76c78d215afe006d86066c8b54abbc236b59400ec309370a",
+      "relativePath": "fauna-v4/browser/observed-assets.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/summary.json",
+      "bytes": 770420,
+      "sha256": "5ed3e3fb9768d50d1928f0c7959100bdeaa8dd3f9f1131aa8f3654916827b4af",
+      "relativePath": "fauna-v4/browser/summary.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/supervisor.json",
+      "bytes": 57596,
+      "sha256": "71ed93e0ee2a37193c74a5d63f94777660a2cfb2143749076a689c8c0507c321",
+      "relativePath": "fauna-v4/browser/supervisor.json"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser.log",
+      "bytes": 12678,
+      "sha256": "0bb64b91bade7cf9aaf127a5a06963675a074fa2ee8358b4f32510af98c13bd3",
+      "relativePath": "fauna-v4/browser.log"
+    }
+  ],
+  "archives": [
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/artifact-regressions.zip",
+      "bytes": 5712791,
+      "sha256": "37a22b5f15fe79acc42fbb465f86c77756a4d7d1c3061774a8d32bde8f41a7a5"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/artifact-reload.zip",
+      "bytes": 1797446,
+      "sha256": "363b423b606f3cfc11bc9004f834ebdac722168c787066cd1f3f539be6e56571"
+    },
+    {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/artifact-fauna-v4.zip",
+      "bytes": 7049573,
+      "sha256": "b28018f38e39246c90f069a447e85e7c96ed65d2532a9af8576698df8fab01a1"
+    }
+  ]
+}

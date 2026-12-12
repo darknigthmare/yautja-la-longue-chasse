@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2026-12-10T09:39:13.332Z",
+  "scope": "Read-only primary visual research for five PHG identities; no repository or art changes",
+  "result": "Elder Sword primary lateral-view gap closed; remaining four need additional usable primary geometry",
+  "currentNativeFilesManifest": "current-native-files.json",
+  "weapons": [
+    {
+      "id": "elder-sword-phg",
+      "result": "NEW_USABLE_PRIMARY_REFERENCE",
+      "referenceReview": "elder-reference-review.json",
+      "newEvidence": "Three full-resolution 1920×1080 artist JPGs, actually inspected and preserved byte-for-byte; the page identifies the work as an asset for PHG.",
+      "concreteCorrection": "Remove unsupported glyph strip; match pale woven grip and rounded butt; restore the observed pointed split at the terminal notch.",
+      "assetProposal": "One versioned sibling asset following root's integration plan, only after an authorized generation/edit produces an inspectable result. No new sprite was produced by this research."
+    },
+    {
+      "id": "alpha-sickle-phg",
+      "result": "PRIMARY_CHARACTER_RENDERS_DO_NOT_SHOW_THE_SICKLE",
+      "sources": [
+        {
+          "url": "https://hexarstudio.artstation.com/projects/zx8124",
+          "who": "Hexar Studios portfolio; renders credit Head Hoppers Studios/IllFonic",
+          "observed": "Five full-page primary character render sheets inspected in the browser. Hands are empty; no standalone Sickle profile."
+        },
+        {
+          "url": "https://hexarstudio.artstation.com/projects/WXwkzQ",
+          "who": "Hexar Studios",
+          "observed": "Four weapon sheets inspected: Ancient Disc, Battle Axe, Norse Hammer and Hook. These are other identities, not an Alpha Sickle substitute."
+        },
+        {
+          "url": "https://blog.playstation.com/2020/07/17/july-free-update-comes-to-predator-hunting-grounds/",
+          "who": "Jordan Mathewson, IllFonic, on PlayStation Blog",
+          "observed": "Text identifies Alpha/Sickle; the inspected cover does not depict the Sickle."
+        }
+      ],
+      "missing": "A complete PHG Sickle profile with grip hole and blade surface clearly visible; current small menu icon remains insufficient for detailed material fidelity.",
+      "assetProposal": "No new lot grounded by this research."
+    },
+    {
+      "id": "city-wrist-launcher-phg",
+      "result": "OPEN_MECHANISM_AND_FIRING_FRAME_STILL_MISSING",
+      "sources": [
+        {
+          "url": "https://nin-jacompany.artstation.com/projects/Ovl4bg",
+          "who": "Nin-Ja Company production portfolio",
+          "observed": "Live DOM inspected: no image elements, two embedded videos. Visible channels are Gam1ngNinja (All 30 Predators) and IGN (Release Date Trailer); no native detailed Wrist Launcher source still."
+        },
+        {
+          "url": "https://blog.playstation.com/2020/07/17/july-free-update-comes-to-predator-hunting-grounds/",
+          "who": "Jordan Mathewson / IllFonic",
+          "observed": "Confirms weapon identity, not detailed cap/muzzle geometry."
+        }
+      ],
+      "missing": "Identified PHG launcher open-state profile showing actual cover, hinge and muzzle, plus a frame tying that muzzle to a departing projectile. The already-known overall character image cannot settle these.",
+      "assetProposal": "No new lot or mirrored muzzle correction grounded by this research."
+    },
+    {
+      "id": "oni-chain-whip-phg",
+      "result": "OFFICIAL_STILL_CONFIRMED_BUT_DEPLOYED_STATE_STILL_MISSING",
+      "sources": [
+        {
+          "url": "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+          "who": "IllFonic CommunityTeam",
+          "observed": "Original announcement contains the exact gear still used by V275; deduplicated."
+        },
+        {
+          "url": "https://forum.predator.illfonic.com/uploads/default/original/3X/4/f/4f73d94b67c64e450a0e7dcaa9fb7f7b04194f8d.jpeg",
+          "who": "IllFonic official announcement",
+          "localFile": "oni-chain-official-v275-reference.jpeg",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 405572,
+          "sha256": "3d5997dbc00d3dbaab1ad298dc8740c874f7ffa0648e92eceb13cf1804f22df1",
+          "observed": "Downloaded original JPEG, complete decode verified and entire native image inspected. Single oblique worn, retracted gear view; same existing reference, not a new deployed-chain view."
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=x2X-v9qTNkc",
+          "who": "IllFonic official YouTube channel",
+          "observed": "Live page verified as official 48-second Oni trailer. No video frame became available after one simple playback retry: currentTime 0, readyState 0 and videoWidth/videoHeight 0. No geometry inferred from metadata."
+        }
+      ],
+      "missing": "Usable official frame sequence showing the extended chain, its distal tip and how it leaves/retracts into the housing.",
+      "assetProposal": "Keep the single coiled housing identity; no fabricated deployed sprite or whole-housing projectile."
+    },
+    {
+      "id": "feral-crossbolt-gun-phg",
+      "result": "NO_NEW_PHG_WEAPON_VIEW_BEYOND_EXISTING_REFERENCE",
+      "sources": [
+        {
+          "url": "https://forum.predator.illfonic.com/t/patch-notes-3-1-0/34699",
+          "who": "IllFonic official patch announcement",
+          "observed": "Its equipment image resolves to the same 76d1b2... JPEG already used in V275; no additional view."
+        },
+        {
+          "url": "https://a.storyblok.com/f/115795/957x540/497d96ff42/feral_004-1-540p.png",
+          "who": "Image linked from IllFonic official 3.0.0 announcement",
+          "observed": "Actual 957×540 still inspected in browser: Feral character scene, without a clear whole Crossbolt Gun side profile."
+        },
+        {
+          "url": "https://farzadart.artstation.com/projects/14QkvG",
+          "who": "Farzad V, original PREY production concept artist",
+          "observed": "Primary for PREY film concepts, not for the PHG adaptation; explicitly excluded from PHG geometry certification."
+        }
+      ],
+      "missing": "A clear PHG side view and muzzle/rail view of the actual Crossbolt Gun; no substitution with PREY concept iterations or the separate NECA model.",
+      "assetProposal": "No new PHG asset lot grounded by this research."
+    }
+  ],
+  "preservedStatuses": [
+    "generated-unvalidated",
+    "not-certified-1-to-1"
+  ],
+  "newImageGenerationByThisAgent": false,
+  "newArtPixelsByThisAgent": false,
+  "repositoryFilesEdited": false,
+  "limits": [
+    "Source authenticity and accessibility do not themselves certify a generated sprite 1:1.",
+    "No official physical measurements are claimed.",
+    "A thumbnail, a text attribution, or an inaccessible video is never counted as an inspected geometry reference."
+  ],
+  "originalReviewManifestPath": "/workspace/scratch/56ef028fbb44/v279-work/primary-visual/files.json",
+  "thirdPartyReferenceImagesBundled": false
+}

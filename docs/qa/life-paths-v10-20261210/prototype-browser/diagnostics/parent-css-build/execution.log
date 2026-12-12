@@ -1,0 +1,25 @@
+/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 5 errors:
+app/game/HuntFieldHud.module.css:20:101: ERROR: Could not resolve "/game/interface/v209/climat/givre-peripherique.webp"
+app/game/HydraHeadArchive.module.css:28:83: ERROR: Could not resolve "/game/interface/v209/hydre/remplissage.webp"
+app/game/LastLooksStoneTrack.module.css:4:84: ERROR: Could not resolve "/game/backgrounds/ruins-depth-v8.png"
+app/game/WarpAirfieldScene.module.css:4:8: ERROR: Could not resolve "/game/warp-universe/20261109-p1/185_1942_hangar_fond.png"
+app/game/WarpAirfieldScene.module.css:25:18: ERROR: Could not resolve "/game/warp-universe/20261109-p1/197_1942_generatrice.png"
+    at failureErrorWithLog (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748:15)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1207:25
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1159:52
+    at buildResponseToResult (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1205:7)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1232:16
+    at responseCallbacks.<computed> (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:884:9)
+    at handleIncomingPacket (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:939:12)
+    at Socket.readFromStdout (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:862:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.3

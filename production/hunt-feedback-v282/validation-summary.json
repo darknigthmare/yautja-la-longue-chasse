@@ -1,0 +1,69 @@
+{
+  "version": "V282",
+  "date": "2026-12-10",
+  "baseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "catalogue": {
+    "profiles": 27,
+    "preyIdentifiers": 147,
+    "identifierPartCombinations": 666,
+    "harvestActions": 17,
+    "techniqueConfigurationsIncludingFlay": 72,
+    "newHarvestFamilies": 10,
+    "hunterAnatomiesChecked": 84,
+    "bodyPlans": 8
+  },
+  "tests": {
+    "tests": 188,
+    "pass": 188,
+    "fail": 0,
+    "files": 17,
+    "sourcesUnchangedDuringRun": true,
+    "sourcesMatchFinalWorktree": true
+  },
+  "eslint": {
+    "exitCode": 0,
+    "files": 36
+  },
+  "scopedTypes": {
+    "exitCode": 0,
+    "strict": true,
+    "transitive": true
+  },
+  "fullProjectTypes": {
+    "exitCode": 137,
+    "status": "local-memory-limit",
+    "passed": false
+  },
+  "visual": {
+    "status": "pass",
+    "poses": 18,
+    "scenes": 6,
+    "preyFamilies": 5,
+    "productionInputs": 871,
+    "verifiedAssets": 58,
+    "sourceCorpsesMasked": [
+      "colonial-marine",
+      "weyland-synth",
+      "xeno-drone"
+    ],
+    "seconds": 10,
+    "fps": 24,
+    "audioTrack": false,
+    "browser": false,
+    "warnings": [
+      {
+        "scene": "synthetic-head",
+        "label": "COUPE",
+        "kind": "grip-target-distance",
+        "units": 1.1749383406512268
+      }
+    ]
+  },
+  "knownLimits": [
+    "Full project TypeScript gate not completed locally; strict scoped gate passed.",
+    "Other death sprites still need individually measured masks.",
+    "New nonhuman and small specimen geometry is original procedural art, not newly authored film-faithful sheets.",
+    "Controlled Node/Skia scenes do not replace browser audio/performance acceptance."
+  ],
+  "createdAt": "2026-12-10T08:50:49.536197+00:00"
+}

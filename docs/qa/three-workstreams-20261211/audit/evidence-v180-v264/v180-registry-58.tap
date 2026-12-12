@@ -1,0 +1,358 @@
+TAP version 13
+# Subtest: V180 lineage and build matrix preserves all six existing rig morphologies
+ok 1 - V180 lineage and build matrix preserves all six existing rig morphologies
+  ---
+  duration_ms: 1.493399
+  type: 'test'
+  ...
+# Subtest: V180 normalization preserves an old jungle preset without adding optional fields
+ok 2 - V180 normalization preserves an old jungle preset without adding optional fields
+  ---
+  duration_ms: 12.618241
+  type: 'test'
+  ...
+# Subtest: V180 choices survive a complete save round-trip and turn a modified preset custom
+ok 3 - V180 choices survive a complete save round-trip and turn a modified preset custom
+  ---
+  duration_ms: 1.678147
+  type: 'test'
+  ...
+# Subtest: V180 strips invalid, neutral and conflicting morphology/cybernetic values
+ok 4 - V180 strips invalid, neutral and conflicting morphology/cybernetic values
+  ---
+  duration_ms: 0.281574
+  type: 'test'
+  ...
+# Subtest: V180 changing lineage drops incompatible body build, but retains unrelated modules
+ok 5 - V180 changing lineage drops incompatible body build, but retains unrelated modules
+  ---
+  duration_ms: 0.522737
+  type: 'test'
+  ...
+# Subtest: V180 has separate optics, arms, legs and rear equipment slots, none of which asserts art validation
+ok 6 - V180 has separate optics, arms, legs and rear equipment slots, none of which asserts art validation
+  ---
+  duration_ms: 0.154653
+  type: 'test'
+  ...
+# Subtest: V180 preview shows a real opposing profile and labels the rear schematic honestly
+ok 7 - V180 preview shows a real opposing profile and labels the rear schematic honestly
+  ---
+  duration_ms: 10.818245
+  type: 'test'
+  ...
+# Subtest: mask availability follows the equipped native or modular mask and preserves the uncovered head
+ok 8 - mask availability follows the equipped native or modular mask and preserves the uncovered head
+  ---
+  duration_ms: 2.33085
+  type: 'test'
+  ...
+# Subtest: choosing a baseline Dread tint reveals it while preserving tips, rings, and unrelated channels
+ok 9 - choosing a baseline Dread tint reveals it while preserving tips, rings, and unrelated channels
+  ---
+  duration_ms: 2.166092
+  type: 'test'
+  ...
+# Subtest: a baseline armour tint clears armour primaries and keeps component finishes and equipment
+ok 10 - a baseline armour tint clears armour primaries and keeps component finishes and equipment
+  ---
+  duration_ms: 0.297308
+  type: 'test'
+  ...
+# Subtest: repicking a baseline skin tone clears the superficial colour while keeping the other layers
+ok 11 - repicking a baseline skin tone clears the superficial colour while keeping the other layers
+  ---
+  duration_ms: 0.191178
+  type: 'test'
+  ...
+# Subtest: the wardrobe keeps authored palettes when only the silhouette or biomask changes
+ok 12 - the wardrobe keeps authored palettes when only the silhouette or biomask changes
+  ---
+  duration_ms: 0.194593
+  type: 'test'
+  ...
+# Subtest: V185 source identities survive later supplied designs without inventing certified species or completed art
+ok 13 - V185 source identities survive later supplied designs without inventing certified species or completed art
+  ---
+  duration_ms: 1.520339
+  type: 'test'
+  ...
+# Subtest: V185 lore semantics: no biological tail, no Hornhead race, Amengi is other species, Feral is an individual
+ok 14 - V185 lore semantics: no biological tail, no Hornhead race, Amengi is other species, Feral is an individual
+  ---
+  duration_ms: 0.3388
+  type: 'test'
+  ...
+# Subtest: V185 applies existing Feral or Super rig only, keeps masks, chromatics, backpack and cyber arms
+ok 15 - V185 applies existing Feral or Super rig only, keeps masks, chromatics, backpack and cyber arms
+  ---
+  duration_ms: 1.857498
+  type: 'test'
+  ...
+# Subtest: V185 source profile survives save/outfit normalization, and old saves remain untouched
+ok 16 - V185 source profile survives save/outfit normalization, and old saves remain untouched
+  ---
+  duration_ms: 11.433009
+  type: 'test'
+  ...
+# Subtest: V185 manually changing the actual rig invalidates a mismatched morphology reference
+ok 17 - V185 manually changing the actual rig invalidates a mismatched morphology reference
+  ---
+  duration_ms: 0.494786
+  type: 'test'
+  ...
+# Subtest: V185 adds 37 individually sourced NECA parts and preserves the 362 earlier IDs
+ok 18 - V185 adds 37 individually sourced NECA parts and preserves the 362 earlier IDs
+  ---
+  duration_ms: 0.293642
+  type: 'test'
+  ...
+# Subtest: V185 morphology filter includes the earlier compatible NECA gear, not just duplicate new entries
+ok 19 - V185 morphology filter includes the earlier compatible NECA gear, not just duplicate new entries
+  ---
+  duration_ms: 5.556229
+  type: 'test'
+  ...
+# Subtest: V185 UI and 399-source CSV are present, without claiming completed 1:1 art
+ok 20 - V185 UI and 399-source CSV are present, without claiming completed 1:1 art
+  ---
+  duration_ms: 3.718972
+  type: 'test'
+  ...
+# Subtest: V186 adds Wasp and armored Lost as character or gear variants, never as hereditary species
+ok 21 - V186 adds Wasp and armored Lost as character or gear variants, never as hereditary species
+  ---
+  duration_ms: 2.667998
+  type: 'test'
+  ...
+# Subtest: V186 NECA Series11 parts keep two independently referenced equipment identities
+ok 22 - V186 NECA Series11 parts keep two independently referenced equipment identities
+  ---
+  duration_ms: 0.561786
+  type: 'test'
+  ...
+# Subtest: V186 reference saves do not transform Wasp to a new rig or change actual weapons
+ok 23 - V186 reference saves do not transform Wasp to a new rig or change actual weapons
+  ---
+  duration_ms: 5.837672
+  type: 'test'
+  ...
+# Subtest: V186 opt-in build comparison leaves game rig, hitboxes and legacy saves intact
+ok 24 - V186 opt-in build comparison leaves game rig, hitboxes and legacy saves intact
+  ---
+  duration_ms: 0.651591
+  type: 'test'
+  ...
+# Subtest: customization now uses world proportions while the legacy V186 comparison API remains optional
+ok 25 - customization now uses world proportions while the legacy V186 comparison API remains optional
+  ---
+  duration_ms: 11.569215
+  type: 'test'
+  ...
+# Subtest: V186 source profiles, 408 current source parts and 260 historical art-angle tasks retain unique IDs
+ok 26 - V186 source profiles, 408 current source parts and 260 historical art-angle tasks retain unique IDs
+  ---
+  duration_ms: 7.058721
+  type: 'test'
+  ...
+# Subtest: V182 adds 67 source-verified records without changing the original 235 IDs
+ok 27 - V182 adds 67 source-verified records without changing the original 235 IDs
+  ---
+  duration_ms: 2.069297
+  type: 'test'
+  ...
+# Subtest: V182 models detachable/independent attachments as separate mount slots
+ok 28 - V182 models detachable/independent attachments as separate mount slots
+  ---
+  duration_ms: 0.188413
+  type: 'test'
+  ...
+# Subtest: V182 Kwei shield, faceplate, weapon and hands persist simultaneously
+ok 29 - V182 Kwei shield, faceplate, weapon and hands persist simultaneously
+  ---
+  duration_ms: 3.199509
+  type: 'test'
+  ...
+# Subtest: V182 sanitization discards wrong-slot and unknown source references
+ok 30 - V182 sanitization discards wrong-slot and unknown source references
+  ---
+  duration_ms: 0.593894
+  type: 'test'
+  ...
+# Subtest: V182 production board covers organic arms, mandibles, masks, backs and unique Kenner shapes
+ok 31 - V182 production board covers organic arms, mandibles, masks, backs and unique Kenner shapes
+  ---
+  duration_ms: 0.228464
+  type: 'test'
+  ...
+# Subtest: V182 rear inspector exposes saved references with labelled anchors without fake sprites
+ok 32 - V182 rear inspector exposes saved references with labelled anchors without fake sprites
+  ---
+  duration_ms: 0.368836
+  type: 'test'
+  ...
+# Subtest: V183 extends 302 references by 48 without duplicating any prior IDs
+ok 33 - V183 extends 302 references by 48 without duplicating any prior IDs
+  ---
+  duration_ms: 1.624196
+  type: 'test'
+  ...
+# Subtest: V183 equip separate Ahab engineer trophy, shoulder weapon, cloak and switch between blade states
+ok 34 - V183 equip separate Ahab engineer trophy, shoulder weapon, cloak and switch between blade states
+  ---
+  duration_ms: 3.636145
+  type: 'test'
+  ...
+# Subtest: V183 City Hunter has separately named folded and extended spear without imaginary disc-back attachment
+ok 35 - V183 City Hunter has separately named folded and extended spear without imaginary disc-back attachment
+  ---
+  duration_ms: 0.148644
+  type: 'test'
+  ...
+# Subtest: V183 Emissary deleted scenes and Sinestro crossover never become unmodified film presets
+ok 36 - V183 Emissary deleted scenes and Sinestro crossover never become unmodified film presets
+  ---
+  duration_ms: 0.381835
+  type: 'test'
+  ...
+# Subtest: V183 archive exposes source continuity and lot filters; rear view remains a schematic
+ok 37 - V183 archive exposes source continuity and lot filters; rear view remains a schematic
+  ---
+  duration_ms: 0.367623
+  type: 'test'
+  ...
+# Subtest: V184 retains the 350 existing IDs and adds exactly 12 primary-source PHG references
+ok 38 - V184 retains the 350 existing IDs and adds exactly 12 primary-source PHG references
+  ---
+  duration_ms: 1.724007
+  type: 'test'
+  ...
+# Subtest: V184 PHG trophy options are references, never equip a weapon or fake a trophy sprite
+ok 39 - V184 PHG trophy options are references, never equip a weapon or fake a trophy sprite
+  ---
+  duration_ms: 3.284336
+  type: 'test'
+  ...
+# Subtest: V184 Feral Crossbolt is a separate projectile source; shield mounts only on the left arm
+ok 40 - V184 Feral Crossbolt is a separate projectile source; shield mounts only on the left arm
+  ---
+  duration_ms: 0.363337
+  type: 'test'
+  ...
+# Subtest: V184 Feral documentary kits switch compact/deployed states without inventing active loadout
+ok 41 - V184 Feral documentary kits switch compact/deployed states without inventing active loadout
+  ---
+  duration_ms: 1.724958
+  type: 'test'
+  ...
+# Subtest: V184 CSV catalog is synchronized and the frontend distinguishes PHG and unattached projectiles
+ok 42 - V184 CSV catalog is synchronized and the frontend distinguishes PHG and unattached projectiles
+  ---
+  duration_ms: 2.260945
+  type: 'test'
+  ...
+# Subtest: V184 catalog separates film continuity from licensed toy, game, comic and crossover
+ok 43 - V184 catalog separates film continuity from licensed toy, game, comic and crossover
+  ---
+  duration_ms: 0.617841
+  type: 'test'
+  ...
+# Subtest: V183 assembly presets are source-backed and use unique part slots
+ok 44 - V183 assembly presets are source-backed and use unique part slots
+  ---
+  duration_ms: 3.582716
+  type: 'test'
+  ...
+# Subtest: V183 Viper reuse is backed by the exact source edition, placement and real PNG while remaining uncertified 1:1
+ok 45 - V183 Viper reuse is backed by the exact source edition, placement and real PNG while remaining uncertified 1:1
+  ---
+  duration_ms: 1.559548
+  type: 'test'
+  ...
+# Subtest: V183 one-click assembly preserves unrelated choices and baseline gear
+ok 46 - V183 one-click assembly preserves unrelated choices and baseline gear
+  ---
+  duration_ms: 3.752862
+  type: 'test'
+  ...
+# Subtest: V183 Clan Leader alternates shoulder and wrist tentacle mounting without duplication
+ok 47 - V183 Clan Leader alternates shoulder and wrist tentacle mounting without duplication
+  ---
+  duration_ms: 0.518601
+  type: 'test'
+  ...
+# Subtest: V183 archive and atomic save callback are wired to the customizer without changing loadout
+ok 48 - V183 archive and atomic save callback are wired to the customizer without changing loadout
+  ---
+  duration_ms: 3.217716
+  type: 'test'
+  ...
+# Subtest: Complete source inventory maintains one CSV line for every registered entry
+ok 49 - Complete source inventory maintains one CSV line for every registered entry
+  ---
+  duration_ms: 1.647381
+  type: 'test'
+  ...
+# Subtest: V181 official media inventory includes publisher sources, film and NECA, and has no duplicate id
+ok 50 - V181 official media inventory includes publisher sources, film and NECA, and has no duplicate id
+  ---
+  duration_ms: 1.908023
+  type: 'test'
+  ...
+# Subtest: V181 catalog indexes source regions and modules without overwriting legacy option ids
+ok 51 - V181 catalog indexes source regions and modules without overwriting legacy option ids
+  ---
+  duration_ms: 0.600684
+  type: 'test'
+  ...
+# Subtest: V181 existing mask can be worn, without claiming official bitmap fidelity
+ok 52 - V181 existing mask can be worn, without claiming official bitmap fidelity
+  ---
+  duration_ms: 1.869316
+  type: 'test'
+  ...
+# Subtest: V181 palette studies tint the correct visible piece while preserving fine custom colors
+ok 53 - V181 palette studies tint the correct visible piece while preserving fine custom colors
+  ---
+  duration_ms: 0.658302
+  type: 'test'
+  ...
+# Subtest: V181 reuses V132 biomask study only on allowed Alpha/Samurai, not on unrelated hunters
+ok 54 - V181 reuses V132 biomask study only on allowed Alpha/Samurai, not on unrelated hunters
+  ---
+  duration_ms: 0.567795
+  type: 'test'
+  ...
+# Subtest: V181 original V127/V129 skin and Tank predlock surface studies apply to the right channels
+ok 55 - V181 original V127/V129 skin and Tank predlock surface studies apply to the right channels
+  ---
+  duration_ms: 0.357489
+  type: 'test'
+  ...
+# Subtest: V181 reference-only selection persists without pretending to change rendered body or mask
+ok 56 - V181 reference-only selection persists without pretending to change rendered body or mask
+  ---
+  duration_ms: 8.773433
+  type: 'test'
+  ...
+# Subtest: V181 sanitization discards unknown ids and slot-injection, retains valid refs only
+ok 57 - V181 sanitization discards unknown ids and slot-injection, retains valid refs only
+  ---
+  duration_ms: 1.057833
+  type: 'test'
+  ...
+# Subtest: V181 user interface is wired into customization via the existing durable save path
+ok 58 - V181 user interface is wired into customization via the existing durable save path
+  ---
+  duration_ms: 6.537006
+  type: 'test'
+  ...
+1..58
+# tests 58
+# suites 0
+# pass 58
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18186.684489

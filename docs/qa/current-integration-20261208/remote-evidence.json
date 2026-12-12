@@ -1,44 +1,48 @@
 {
-  "artifact": {
-    "id": 16368139198,
-    "node_id": "MDg6QXJ0aWZhY3QxNjM2ODEzOTE5OA==",
-    "name": "asset-raccords-runtime-daca980d071ca43e1b1a2656bd7d34f39136dc9c",
-    "size_in_bytes": 1310737,
-    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16368139198",
-    "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16368139198/zip",
-    "expired": false,
-    "digest": "sha256:ebb4d0a6d72d01cc4aefb8632035cb1fa335723c56b1d8759eba19911a71702a",
-    "created_at": "2026-12-10T05:13:38Z",
-    "updated_at": "2026-12-10T05:13:38Z",
-    "expires_at": "2027-01-09T05:13:36Z",
-    "workflow_run": {
-      "id": 48477372179,
-      "repository_id": 1305104232,
-      "head_repository_id": 1305104232,
-      "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
-      "head_sha": "daca980d071ca43e1b1a2656bd7d34f39136dc9c"
-    }
-  },
   "run": {
-    "id": 48477372179,
+    "id": 48503918465,
     "name": "Current asset raccords - equipment and physical supports",
-    "node_id": "WFR_kwLOTcpPaM8AAAALSXn_Ew",
-    "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
-    "head_sha": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+    "node_id": "WFR_kwLOTcpPaM8AAAALSw8PgQ",
+    "head_branch": "feat/phg-vocalisations-continuation-v278-20261210",
+    "head_sha": "648a12082152edb9309630912ac0dfdde391e50b",
     "path": ".github/workflows/assets-raccords-20261120.yml",
-    "display_title": "Qualify the atomic audio producer without changing admitted recordings",
-    "run_number": 1328,
-    "event": "push",
-    "status": "completed",
-    "conclusion": "success",
+    "display_title": "PHG V278 — dispositifs destructibles en vol et obstruction sonore dynamique",
+    "run_number": 1330,
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
     "workflow_id": 424912462,
-    "check_suite_id": 131048482549,
-    "check_suite_node_id": "CS_kwDOTcpPaM8AAAAegxkm9Q",
-    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179",
-    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179",
-    "pull_requests": [],
-    "created_at": "2026-12-10T05:09:34Z",
-    "updated_at": "2026-12-10T05:13:42Z",
+    "check_suite_id": 131119290571,
+    "check_suite_node_id": "CS_kwDOTcpPaM8AAAAeh1GYyw",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918465",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918465",
+    "pull_requests": [
+      {
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/pulls/312",
+        "id": 5750436669,
+        "number": 312,
+        "head": {
+          "ref": "feat/phg-vocalisations-continuation-v278-20261210",
+          "sha": "648a12082152edb9309630912ac0dfdde391e50b",
+          "repo": {
+            "id": 1305104232,
+            "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse",
+            "name": "yautja-la-longue-chasse"
+          }
+        },
+        "base": {
+          "ref": "main",
+          "sha": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+          "repo": {
+            "id": 1305104232,
+            "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse",
+            "name": "yautja-la-longue-chasse"
+          }
+        }
+      }
+    ],
+    "created_at": "2026-12-10T08:22:00Z",
+    "updated_at": "2026-12-10T08:33:10Z",
     "actor": {
       "login": "darknigthmare",
       "id": 7942594,
@@ -62,7 +66,7 @@
     },
     "run_attempt": 1,
     "referenced_workflows": [],
-    "run_started_at": "2026-12-10T05:09:34Z",
+    "run_started_at": "2026-12-10T08:22:00Z",
     "triggering_actor": {
       "login": "darknigthmare",
       "id": 7942594,
@@ -84,19 +88,19 @@
       "user_view_type": "public",
       "site_admin": false
     },
-    "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179/jobs",
-    "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179/logs",
-    "check_suite_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-suites/131048482549",
-    "artifacts_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179/artifacts",
-    "cancel_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179/cancel",
-    "rerun_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48477372179/rerun",
+    "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918465/jobs",
+    "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918465/logs",
+    "check_suite_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-suites/131119290571",
+    "artifacts_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918465/artifacts",
+    "cancel_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918465/cancel",
+    "rerun_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918465/rerun",
     "previous_attempt_url": null,
     "workflow_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/workflows/424912462",
     "head_commit": {
-      "id": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
-      "tree_id": "f1c36db381509c92dde9bda0440c2c8874a5e3e6",
-      "message": "Qualify the atomic audio producer without changing admitted recordings\n\nPreserve all historical producer receipts and bind the current writer to its exact source commit. Reproduce the same 81-slot manifest from the same 41 recordings in both current consumers. Add rejection contracts for altered provenance.",
-      "timestamp": "2026-12-10T05:09:30Z",
+      "id": "648a12082152edb9309630912ac0dfdde391e50b",
+      "tree_id": "194970d69621a43be1657eae22d6634e564cdb39",
+      "message": "fix(phg): intercept flying devices and follow mimicry occlusion\n\nV278 continuation of integrated V277: flying device projectile collisions with actual radius, dynamic per-device audio obstruction, 100 native regressions and Web Audio calibration. Preserve local incomplete browser attempts alongside qualified source hashes.",
+      "timestamp": "2026-12-10T08:21:24Z",
       "author": {
         "name": "darknigthmare",
         "email": "chuckykill@hotmail.fr"
@@ -241,6 +245,398 @@
       "labels_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/labels{/name}",
       "releases_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/releases{/id}",
       "deployments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/deployments"
+    }
+  },
+  "jobs": {
+    "total_count": 2,
+    "jobs": [
+      {
+        "id": 149004835566,
+        "run_id": 48503918465,
+        "workflow_name": "Current asset raccords - equipment and physical supports",
+        "head_branch": "feat/phg-vocalisations-continuation-v278-20261210",
+        "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918465",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTcpPaM8AAAAisWFa7g",
+        "head_sha": "648a12082152edb9309630912ac0dfdde391e50b",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/149004835566",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918465/job/149004835566",
+        "status": "in_progress",
+        "conclusion": null,
+        "created_at": "2026-12-10T08:22:01Z",
+        "started_at": "2026-12-10T08:27:44Z",
+        "completed_at": null,
+        "name": "Equipment continuity, physical support bindings and native browser evidence",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:27:45Z",
+            "completed_at": "2026-12-10T08:27:46Z"
+          },
+          {
+            "name": "Checkout the exact source head",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:27:46Z",
+            "completed_at": "2026-12-10T08:28:30Z"
+          },
+          {
+            "name": "Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:28:30Z",
+            "completed_at": "2026-12-10T08:28:31Z"
+          },
+          {
+            "name": "Materialize exact official current inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:28:31Z",
+            "completed_at": "2026-12-10T08:29:08Z"
+          },
+          {
+            "name": "Install the unchanged dependency lock without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:29:08Z",
+            "completed_at": "2026-12-10T08:29:23Z"
+          },
+          {
+            "name": "Materialize only available V19 pairs and native adjacent-suite imagery",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-10T08:29:23Z",
+            "completed_at": "2026-12-10T08:29:55Z"
+          },
+          {
+            "name": "Prepare exact GameClient resources without claiming a browser pass",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-10T08:29:55Z",
+            "completed_at": "2026-12-10T08:30:30Z"
+          },
+          {
+            "name": "Prepare only the physical support images resolved by current production exports",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:30:30Z",
+            "completed_at": "2026-12-10T08:30:40Z"
+          },
+          {
+            "name": "Fingerprint the current source before qualification",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-10T08:30:40Z",
+            "completed_at": "2026-12-10T08:30:42Z"
+          },
+          {
+            "name": "Generate Next types and check the whole application",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-10T08:30:42Z",
+            "completed_at": "2026-12-10T08:33:17Z"
+          },
+          {
+            "name": "Strict lint of changed presentation, registry, test and QA sources",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-10T08:33:17Z",
+            "completed_at": "2026-12-10T08:34:50Z"
+          },
+          {
+            "name": "Execute current parent rendering, real selectors and adjacent regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-10T08:34:50Z",
+            "completed_at": "2026-12-10T08:35:41Z"
+          },
+          {
+            "name": "Materialize exact DLC inputs and every declared native PIT pack",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-10T08:35:41Z",
+            "completed_at": "2026-12-10T08:36:04Z"
+          },
+          {
+            "name": "Build the actual Next production application",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 14,
+            "started_at": "2026-12-10T08:36:04Z",
+            "completed_at": null
+          },
+          {
+            "name": "Smoke the compiled Next HTTP server and required resources",
+            "status": "pending",
+            "conclusion": null,
+            "number": 15,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Verify real Next delivery of the City and Jungle gauntlet sources",
+            "status": "pending",
+            "conclusion": null,
+            "number": 16,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Play the real GameClient equipment continuity journeys",
+            "status": "pending",
+            "conclusion": null,
+            "number": 17,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Render actual rigid support plans and record flexible binding metadata separately",
+            "status": "pending",
+            "conclusion": null,
+            "number": 18,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Replay the original 2026-11-20 regression recipe on its unchanged historical baseline",
+            "status": "pending",
+            "conclusion": null,
+            "number": 19,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Fingerprint final source and reject tracked changes from verification",
+            "status": "pending",
+            "conclusion": null,
+            "number": 20,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Preserve raw receipts, dated historical regression failures and original captures",
+            "status": "pending",
+            "conclusion": null,
+            "number": 21,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Node 22",
+            "status": "pending",
+            "conclusion": null,
+            "number": 41,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Checkout the exact source head",
+            "status": "pending",
+            "conclusion": null,
+            "number": 42,
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/149004835566",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000076255,
+        "runner_name": "GitHub Actions 1000076255",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 149004836012,
+        "run_id": 48503918465,
+        "workflow_name": "Current asset raccords - equipment and physical supports",
+        "head_branch": "feat/phg-vocalisations-continuation-v278-20261210",
+        "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918465",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTcpPaM8AAAAisWFcrA",
+        "head_sha": "648a12082152edb9309630912ac0dfdde391e50b",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/149004836012",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918465/job/149004836012",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-10T08:22:01Z",
+        "started_at": "2026-12-10T08:33:10Z",
+        "completed_at": "2026-12-10T08:36:58Z",
+        "name": "Official current runtime candidate and required inventory check",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-10T08:33:11Z",
+            "completed_at": "2026-12-10T08:33:12Z"
+          },
+          {
+            "name": "Checkout the exact source head and bounded current inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-10T08:33:12Z",
+            "completed_at": "2026-12-10T08:34:01Z"
+          },
+          {
+            "name": "Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-10T08:34:01Z",
+            "completed_at": "2026-12-10T08:34:06Z"
+          },
+          {
+            "name": "Materialize exact official paths and preserve historical public bytes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-10T08:34:06Z",
+            "completed_at": "2026-12-10T08:34:46Z"
+          },
+          {
+            "name": "Install the unchanged dependency lock without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-10T08:34:46Z",
+            "completed_at": "2026-12-10T08:35:02Z"
+          },
+          {
+            "name": "Check bounded candidate receipts and input scope before production",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-10T08:35:02Z",
+            "completed_at": "2026-12-10T08:35:05Z"
+          },
+          {
+            "name": "Check merged optics, voices, carcass transport and physical signatures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-10T08:35:05Z",
+            "completed_at": "2026-12-10T08:35:25Z"
+          },
+          {
+            "name": "Hydrate the exact current V19 pairs and original batch before the official snapshot",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-10T08:35:25Z",
+            "completed_at": "2026-12-10T08:36:00Z"
+          },
+          {
+            "name": "Generate the candidate only through the official V113 program",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-10T08:36:00Z",
+            "completed_at": "2026-12-10T08:36:32Z"
+          },
+          {
+            "name": "Reproduce the candidate and fingerprint the exact current source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-10T08:36:32Z",
+            "completed_at": "2026-12-10T08:36:45Z"
+          },
+          {
+            "name": "State the generation-only qualification boundary",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11,
+            "started_at": "2026-12-10T08:36:45Z",
+            "completed_at": "2026-12-10T08:36:45Z"
+          },
+          {
+            "name": "Preserve the official bytes, generator receipt and materialization pins",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-10T08:36:45Z",
+            "completed_at": "2026-12-10T08:36:46Z"
+          },
+          {
+            "name": "Require the committed current inventory to match the official generator",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 13,
+            "started_at": "2026-12-10T08:36:46Z",
+            "completed_at": "2026-12-10T08:36:57Z"
+          },
+          {
+            "name": "Post Node 22",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 25,
+            "started_at": "2026-12-10T08:36:57Z",
+            "completed_at": "2026-12-10T08:36:57Z"
+          },
+          {
+            "name": "Post Checkout the exact source head and bounded current inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26,
+            "started_at": "2026-12-10T08:36:57Z",
+            "completed_at": "2026-12-10T08:36:57Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27,
+            "started_at": "2026-12-10T08:36:57Z",
+            "completed_at": "2026-12-10T08:36:57Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/149004836012",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1000076276,
+        "runner_name": "GitHub Actions 1000076276",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 16384680268,
+    "name": "asset-raccords-runtime-648a12082152edb9309630912ac0dfdde391e50b",
+    "size_in_bytes": 1310730,
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16384680268",
+    "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16384680268/zip",
+    "expired": false,
+    "created_at": "2026-12-10T08:36:46Z",
+    "expires_at": "2027-01-09T08:36:45Z",
+    "updated_at": "2026-12-10T08:36:46Z",
+    "digest": "sha256:d0936c1e477b37c0699770585245be25e07142b897842187138b2aa7e59816a6",
+    "workflow_run": {
+      "id": 48503918465,
+      "repository_id": 1305104232,
+      "head_repository_id": 1305104232,
+      "head_branch": "feat/phg-vocalisations-continuation-v278-20261210",
+      "head_sha": "648a12082152edb9309630912ac0dfdde391e50b"
     }
   }
 }

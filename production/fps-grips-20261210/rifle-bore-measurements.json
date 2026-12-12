@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "scope": "Final bounded sublot: three exact rifle source views for rigid two-contact sprite composition. No image/runtime/model metadata edited; no235-model or franchise1:1 certification.",
+  "sources": [
+    {
+      "sourceVisualId": "broken-tusk-rifle-neca",
+      "rear": {
+        "x": 800,
+        "y": 255
+      },
+      "muzzle": {
+        "x": 1285,
+        "y": 255
+      },
+      "uncertaintyPx": 20,
+      "note": "Visible ribbed forward tube centreline from the rear housing junction to the dark recess in its forward exit plane. A reliable circular internal aperture is not exposed: apparent source-plane tube axis only. Lower green grips and sling are excluded. Native metadata1335,255 has alpha0 and is not a painted mouth centre.",
+      "src": "/assets/produced-arsenal/broken-tusk-rifle-neca.png",
+      "sourceSha256": "93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab",
+      "width": 1536,
+      "height": 1024,
+      "evidence": "Direct inspection of the untouched native image; approximate apparent source2D barrel axis, not physical/canonical bore.",
+      "sourcePixels": {
+        "rear": [
+          139,
+          134,
+          126,
+          253
+        ],
+        "muzzle": [
+          23,
+          20,
+          20,
+          253
+        ],
+        "nativeMuzzle": [
+          104,
+          101,
+          100,
+          0
+        ]
+      }
+    },
+    {
+      "sourceVisualId": "emissary1-rifle-packout-view-neca",
+      "rear": {
+        "x": 364,
+        "y": 330
+      },
+      "muzzle": {
+        "x": 364,
+        "y": 24
+      },
+      "uncertaintyPx": 6,
+      "note": "The visible main barrel is vertical in this exact packout photo. Rear point is on the exposed cylindrical tube above the receiver; mouth is the centre of the upper flash-hider end. Offset gas assembly and lower pistol grip are excluded. No internal bore or hidden opening reconstructed.",
+      "src": "/assets/produced-arsenal/emissary1-rifle-packout-view-neca.png",
+      "sourceSha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
+      "width": 887,
+      "height": 1774,
+      "evidence": "Direct inspection of the untouched native image; approximate apparent source2D barrel axis, not physical/canonical bore.",
+      "sourcePixels": {
+        "rear": [
+          116,
+          112,
+          119,
+          253
+        ],
+        "muzzle": [
+          108,
+          107,
+          109,
+          252
+        ],
+        "nativeMuzzle": [
+          108,
+          107,
+          109,
+          252
+        ]
+      }
+    },
+    {
+      "sourceVisualId": "fugitive-lab-rifle-neca",
+      "rear": {
+        "x": 273,
+        "y": 357
+      },
+      "muzzle": {
+        "x": 116,
+        "y": 355
+      },
+      "uncertaintyPx": 6,
+      "note": "Centreline of the short exposed main firing tube between the front-sight block and the left muzzle cap. Upper receiver rail/optic, trigger grip and angled foregrip do not define this axis. Rear point stays on visible tube rather than inventing an internal chamber location.",
+      "src": "/assets/produced-arsenal/fugitive-lab-rifle-neca.png",
+      "sourceSha256": "78d91fec7d6d06aeaa31daff530c8f21dedbac3375c7378bc2d9aa46d08b86d4",
+      "width": 2172,
+      "height": 724,
+      "evidence": "Direct inspection of the untouched native image; approximate apparent source2D barrel axis, not physical/canonical bore.",
+      "sourcePixels": {
+        "rear": [
+          46,
+          44,
+          44,
+          252
+        ],
+        "muzzle": [
+          72,
+          71,
+          71,
+          252
+        ],
+        "nativeMuzzle": [
+          72,
+          71,
+          71,
+          252
+        ]
+      }
+    }
+  ]
+}

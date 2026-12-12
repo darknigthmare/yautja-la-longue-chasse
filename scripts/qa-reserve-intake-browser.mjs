@@ -167,6 +167,10 @@ try {
     }
   }
   check('desktop: real cue responses immobilize the living Cryostalker', (await read()).save.endgameV213.capture.view.phase === 'decision');
+  // The reducer confirms the capture before the V7 throw reaches its target.
+  // Observe the actual arriving mesh rather than sampling that transition's
+  // first frame. This still fails if the living net never becomes visible.
+  await page.locator('[data-endgame-encounter="capture"] [data-earth-duel-net]').waitFor({ state: 'visible', timeout: 5000 });
   check('desktop: the authored Cryostalker art and live net are visible together',
     await page.locator('[data-earth-duel-native-target="/game/sprites/cryostalker.webp"]').isVisible() && await page.locator('[data-earth-duel-net]').isVisible());
   await screenshot('desktop-capture-net', page.locator('[data-endgame-encounter="capture"]'));

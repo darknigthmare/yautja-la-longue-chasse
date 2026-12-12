@@ -1,0 +1,131 @@
+{
+  "status": "local-working-tree-review-not-published-source-qualification",
+  "mergeParent": "e08dd3ff99a724f9fcc57643eebeb47dea7e44ac",
+  "pr329": "112bc979b3a87de5b7ec384e0e5aa41f9b524c8a",
+  "files": [
+    {
+      "path": "app/game/HomeworldModularHunter.tsx",
+      "sha256": "60d655ccf57f82f743eedd9a37b86e3cd10bd97f1b72cbc2d600949b3fbb9814"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256": "9bc74a8abecf724ea9b081af1ad3f05701fc8bfd99beaeff77aa595c081ffd23"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha256": "30d3783354859a8293eb0b8e2f2063cb8084bb769f5206676c25a92bfdbdf38e"
+    },
+    {
+      "path": "app/game/MobilityGarage.tsx",
+      "sha256": "988cef8a5740bc3551f3299d4c99ccb937920b10112fc0a3c6b83fa054bbf4d4"
+    },
+    {
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "sha256": "484268bfa19c6b3a76032e02857df70ec03a025fdd0f35966996825c9af7691a"
+    },
+    {
+      "path": "app/game/hunterMountedCarry.ts",
+      "sha256": "3359a64e8d61a858c5aac1e888f98d123151e965b69e993f0d9031d794877956"
+    },
+    {
+      "path": "app/game/userHunterFaceCanvasV264.ts",
+      "sha256": "e6049e976518622de57a28d0f5de4bf509fa1af8d93f4a034967d145479217c5"
+    },
+    {
+      "path": "app/game/HunterFaceLayer.tsx",
+      "sha256": "97e089fd41bea39db76b51464e363da081fd247f92dde6713799f960796fe598"
+    },
+    {
+      "path": "app/game/BiomaskWorkshopPreviewV2.tsx",
+      "sha256": "febc8f270ac5ba4522d5983ffc472ba0a5639079c6f64f0ca32f2c0993b1bf0b"
+    },
+    {
+      "path": "app/game/HomeworldRegionV68.tsx",
+      "sha256": "ba86101d498773f8e5bbafe836eff08bfb06a7cdb2143090dedbdf5e49515175"
+    },
+    {
+      "path": "app/game/HomeworldPassageV67.tsx",
+      "sha256": "661a2a070706703fda33768a346639a8cee9f17c5aed09be22f297f6722c5d9d"
+    },
+    {
+      "path": "app/game/HomeworldExpedition.tsx",
+      "sha256": "49ca38768fe3965bfdba7d132ad6377e7bc2c15f248223cb9f7fbee4ac0fe874"
+    },
+    {
+      "path": "tests/spiderman-skinner-clinical-atlas-v1.test.mjs",
+      "sha256": "485dd015186bc570dcf57f44d64de44fc64838516eb71e26faa739e006f089fa"
+    },
+    {
+      "path": "tests/spiderman-skinner-sprites-v1.test.mjs",
+      "sha256": "7470ee5cb055b40d7e397d01c31cfd8d160b1cbb66d8164a96cd0fd820404490"
+    },
+    {
+      "path": "tests/clan-leader-shoulder-mount-v265.test.mjs",
+      "sha256": "8449db22ff75d44da66c76c52441503e348d60f76f2ca2e6fe94dd352c172b2b"
+    },
+    {
+      "path": "tests/clan-leader-wrist-mount-v264.test.mjs",
+      "sha256": "b786ee6e43bd4a9df32375a808a93624cbb3f1425ef24eac7e257b197f736bca"
+    },
+    {
+      "path": "tests/browser/spiderman-skinner-clinical-v1.fixture.tsx",
+      "sha256": "9c39021b77bd6117a069591bf8152e7f51d9d0a786c119621243f660c7925281"
+    },
+    {
+      "path": "scripts/qa-spiderman-skinner-clinical-v1.mjs",
+      "sha256": "373bc139c67c65ebf2aa953bf058b5f67a0f6c5a8699f58648b7d82c96cfab0b"
+    },
+    {
+      "path": "scripts/materialize-spiderman-skinner-v1.mjs",
+      "sha256": "dcd3ab7e26d6c42f233aa155ece677f9a4eaf943971c4fb3cee090400b44d539"
+    },
+    {
+      "path": ".github/workflows/spiderman-skinner-clinical-v1.yml",
+      "sha256": "465ee217b7f88b0f66d53af79acc1bc34199b62cd27326335059ccdecb72ee77"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/dev/shm/pr329-clinical-review/merged-clinical-regressions.tap",
+      "sha256": "429db8a91b15ca81932b52eb1edbcfaf3e9198fd1a9d9b37885d339af4d47301"
+    },
+    {
+      "path": "/dev/shm/pr329-clinical-review/merged-domains-regressions.tap",
+      "sha256": "73be6954cd31a26c75b26c2b7cdb38053a5e09735af6803ccc26db92e841a444"
+    },
+    {
+      "path": "/dev/shm/pr329-clinical-review/merged-mounts-scene-regressions.tap",
+      "sha256": "17d88f9960bb00d9620772b77934b087820aabe88ace2a9cac7f5c9362e295bb"
+    },
+    {
+      "path": "/dev/shm/pr329-clinical-review/merged-atlas-final.tap",
+      "sha256": "4de5a945ac093c47e5e53651b1d3977de364ba1526ced92a7764459876d5eadf"
+    },
+    {
+      "path": "/dev/shm/pr329-clinical-review/job-domains-local.tap",
+      "sha256": "04eea1c8f0573cc45e6b5ef0b49f8d6b12da494910127e1133e9b6054e36e280"
+    },
+    {
+      "path": "/dev/shm/pr329-clinical-review/browser-local.log",
+      "sha256": "213d7cae7c0daccadd12395f16d13f53af2cab984b481abbc4489da6be371131"
+    }
+  ],
+  "checks": {
+    "assignedConflictsResolved": 6,
+    "productionSourcesParsed": 12,
+    "newAtlasAndClinicalTests": 6,
+    "nativeGroundRegressionTests": 13,
+    "finalGroundAndAtlasSuite": "19/19",
+    "mountsAndSceneSuite": "20/20",
+    "jobBeforeFinalGoreTest": "75 tests: 74 passes, 0 failures, 1 browser skipped locally without Chromium",
+    "requiredOfficialJob": "76 tests, 0 skips; 9 browser observations; 7 PNG captures"
+  },
+  "limitations": [
+    "No Chromium executable was available locally: zero observed browser captures.",
+    "A compiled browser fixture is not a played campaign or new native amputation.",
+    "Atlas, facial landmarks and ref12 reconstruction artwork remain generated-unvalidated; no human 1:1 approval.",
+    "The old checkpoint and initial source logs include missing-asset failures subsequently resolved by exact Git materialization; refer to the final reruns."
+  ],
+  "indexMutated": false,
+  "commitCreated": false
+}

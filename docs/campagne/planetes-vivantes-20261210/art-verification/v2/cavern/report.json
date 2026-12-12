@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-10",
+  "scope": "production-canvas-backdrop-and-props-isolated-host",
+  "checks": [
+    "The twelve wall families are opaque at every rendered pixel",
+    "All twelve families have distinct silhouettes with an identical monochrome palette",
+    "Arrival and extraction stay outside the native cavern at three camera positions",
+    "The world span contains a real closed wall rendering",
+    "Reloading the same seed preserves its pixels",
+    "The world seed changes the wall composition",
+    "Reduced motion freezes the remote waterline",
+    "The renderer restores transform, colours and opacity",
+    "All four original props are drawn with their actual atlas and pivots",
+    "Every prop foot contacts the recorded support within six pixels",
+    "The required props atlas loads with no failed own asset",
+    "The native visual host has no JavaScript error"
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "path": "/game/planetary-v1/expedition-props-atlas.png",
+      "status": 200
+    }
+  ],
+  "missingAssets": [],
+  "screenshots": [
+    "douze-familles.png",
+    "contacts-sol.png",
+    "seuil-karst.png"
+  ],
+  "sourceHashes": {
+    "app/game/huntCustomBackdropV1.ts": "a9484fdbd851b05cc82d41a7cb80ddfd463cda935a50651b00c87f49880c9630",
+    "app/game/systems/huntCustomLevelV1.ts": "6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1",
+    "app/game/huntAuthoredSceneV1.ts": "6503d42251f66bab7c809a5d10c7d58aa23bc3b7bdfc9bfdc6b981848aef3030",
+    "tests/browser/planetary-cavern-art-v2.fixture.ts": "46bd33e2aca91090ddf2128d146b051be6bd409ef6acb2c0d31ec3b58534b88c",
+    "public/game/planetary-v1/expedition-props-atlas.png": "c877d0b9ad6ac244dea0956675164aa28d1a28a767fdce2a8846b9eccacef67c"
+  },
+  "render": {
+    "hashes": {
+      "canopy": "1fe1cc62e18aabfe6bf5e8db2bec72cba6c424de22a5e05be9da3bd2654655a4",
+      "savanna": "45eca7f6b0859a9bbd1db993ff0eabe74e661a4d34b75903098a3d4edb4a957a",
+      "karst": "c15215942a7e3c19f82f76d5c158a5efe3fab53aa22813af219200b548b19530",
+      "ice-shelf": "1aa734ea38c6382a99670b542cd20757ad62436329b6816a7f804127e2c62e46",
+      "basalt": "e1fb95d9b505f57d4d8e13a32ae2de74610ad86dd1876d59ff751a4923dae619",
+      "marsh": "4ec14e7616509eac657d8fc5da789d125cbcf912193f1c338f19aa53ce4628e2",
+      "dunes": "cb068871efcfa24ed9d1283ad71e0fdda5a29f2ed42d4860b9d9a12dc4851db2",
+      "tidal": "e338ab03ca73c666e149da5c672ce24a4e54b43e51418622761904de06b4df3f",
+      "fungal": "2337cf11198cb5e2ca7d21d622e05ca35f6bf54a26cfc8814b7044be92976899",
+      "ruins": "2c2a373df093ff3e937d7e89300d1fcabd6b39e2c3f34dca6b85893642b16bd9",
+      "storm": "50c28dc73ca24f30f5b83e9c79e045b93d5651396036ef4fe953695ff88439bb",
+      "industrial": "7d6548a27c401d45101fea79776a0992865b06709a7bba6feb3f9360538babea"
+    },
+    "greyHashes": {
+      "canopy": "7c0dc4e460a0c5e1077d33e24b2bb5b1644792ee1233b656b34904b49b800ead",
+      "savanna": "0cabd5aaf733f6522567eb46002f8f5bf61b8c6e0351d5746167adb227b17a95",
+      "karst": "84e808ba1558f2b3526e0b516df294bf4f98333e0c8c013707f0d14832729f77",
+      "ice-shelf": "9f13b4d0daf69eef0bbf2e6f9630b31e8eeab68534141a9bc7a535f320d561d2",
+      "basalt": "c9e6990af5cf5a38d4ae94187dacbf8a0cfdda5a6f0076a9bf9956c1039cc5ce",
+      "marsh": "e41585ebefddcb71bb5db9e8dcd03ea4d78b0d5f90db8e8dd1c71e2d49e9601c",
+      "dunes": "8e820315c3dc51e0050141141b7b541965fa20646f53d24c9da76251904ca4c2",
+      "tidal": "92cd546b15c46ce0bfa8ae3cd8f031c2cdd325a6bfab1dbdb6629a679871e014",
+      "fungal": "ba51b358f602c77e117a9994bcf2f1e5002efe279ba80ef3d84a5eca78ecae80",
+      "ruins": "4a7d5893b44fe7783912baaf1e8342ff1b99f9a5b6160c92ab607693a9f4aedb",
+      "storm": "77d0eda54f7645aacd4b608ea8556da423781b30253465ea31581c339a6753ab",
+      "industrial": "0a6d35b8104aa2e6db5f91b8e69438ff0ed3bc28d9901917626c4b3377942929"
+    },
+    "opacity": {
+      "canopy": true,
+      "savanna": true,
+      "karst": true,
+      "ice-shelf": true,
+      "basalt": true,
+      "marsh": true,
+      "dunes": true,
+      "tidal": true,
+      "fungal": true,
+      "ruins": true,
+      "storm": true,
+      "industrial": true
+    },
+    "outside": [
+      true,
+      true,
+      true
+    ],
+    "inside": [
+      288000,
+      288000,
+      288000
+    ],
+    "deterministic": true,
+    "seedChangesShape": true,
+    "reducedMotionStable": true,
+    "contextRestored": true
+  },
+  "contacts": [
+    {
+      "id": "beacon",
+      "drawn": true,
+      "bounds": {
+        "left": 132,
+        "top": 80,
+        "right": 208,
+        "bottom": 183
+      },
+      "feetY": 184,
+      "gap": -1
+    },
+    {
+      "id": "shelter",
+      "drawn": true,
+      "bounds": {
+        "left": 49,
+        "top": 63,
+        "right": 290,
+        "bottom": 183
+      },
+      "feetY": 184,
+      "gap": -1
+    },
+    {
+      "id": "crate",
+      "drawn": true,
+      "bounds": {
+        "left": 123,
+        "top": 118,
+        "right": 216,
+        "bottom": 183
+      },
+      "feetY": 184,
+      "gap": -1
+    },
+    {
+      "id": "scanner",
+      "drawn": true,
+      "bounds": {
+        "left": 141,
+        "top": 115,
+        "right": 198,
+        "bottom": 183
+      },
+      "feetY": 184,
+      "gap": -1
+    }
+  ],
+  "status": "passed",
+  "browser": "158.0.8127.0"
+}

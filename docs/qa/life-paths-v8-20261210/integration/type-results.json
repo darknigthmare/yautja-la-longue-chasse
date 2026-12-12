@@ -1,0 +1,47 @@
+{
+  "status": "incomplete",
+  "requiredLocalScope": "11 modified TypeScript/TSX entries",
+  "fullProjectCI": "retained as independent gate; no result claimed",
+  "attempts": [
+    {
+      "command": "node --max-old-space-size=2600 --expose-gc scripts/check-life-paths-v5-types.mjs --scope=v8",
+      "log": "typescript-v8.log",
+      "exitCode": 137,
+      "completedTargets": 0
+    },
+    {
+      "command": "node --max-old-space-size=1200 --expose-gc scripts/check-life-paths-v5-types.mjs --scope=v8",
+      "log": "typescript-v8-isolated.log",
+      "exitCode": 134,
+      "completedTargets": 0
+    },
+    {
+      "command": "node --max-old-space-size=1200 --expose-gc scripts/check-life-paths-v5-types.mjs --scope=v8-domain",
+      "log": "typescript-v8-domain.log",
+      "exitCode": 137,
+      "completedTargets": 7
+    },
+    {
+      "log": "typescript-v8-last-two.log",
+      "commandDescription": "Inline TypeScript API; same tsconfig and ambient files; createProgram for chronologyArrivalClockV8.ts and life-memory-v8.fixture.tsx only; syntactic and semantic diagnostics of both entries. Heap1100MiB.",
+      "exitCode": 0,
+      "completedTargets": 2
+    }
+  ],
+  "completedTargetsWithZeroDiagnostics": [
+    "app/game/LifePathsPanelV1.tsx",
+    "app/game/GalacticChronologyPanelV1.tsx",
+    "app/game/systems/lifePathsV1.ts",
+    "app/game/systems/apprenticeLifeReadoutV8.ts",
+    "app/game/systems/successionV6.ts",
+    "app/game/systems/spaceRoutesV159.ts",
+    "app/game/systems/galacticChronologyV1.ts",
+    "app/game/systems/chronologyArrivalClockV8.ts",
+    "tests/browser/life-memory-v8.fixture.tsx"
+  ],
+  "uncompletedTargets": [
+    "app/game/GameClient.tsx",
+    "app/game/save.ts"
+  ],
+  "noGlobalTypecheckClaim": true
+}

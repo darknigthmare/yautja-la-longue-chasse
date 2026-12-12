@@ -1,0 +1,45 @@
+{
+  "baseLocalCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+  "sourceHeads": {
+    "317": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+    "322": "52666602d9a6139014d5520b20b65cabb2af5944",
+    "329": "5660c429a5a6b46d7b8f767a2421b8f85d2b2757"
+  },
+  "changes": {
+    "arsenalModels": 242,
+    "arsenalViews": 268,
+    "nativeCataloguePreviews": 259,
+    "newPreviewId": "city-neca-short-mount-study-v261",
+    "nativePNGModified": false
+  },
+  "sourceFiles": [
+    {
+      "path": "tests/helpers/produced-arsenal-sources-v329.mjs",
+      "bytes": 1876,
+      "sha256": "711d224b1a6d1b91bad9fa11410835ee09f49c441b5280c80d34a161d1d18323"
+    },
+    {
+      "path": "tests/fps-arsenal-v1.test.mjs",
+      "bytes": 10060,
+      "sha256": "bb1b0d960e928197f64ea6a32a299b880380b9607e6b19eb082c2a36fc91935a"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 361350,
+      "sha256": "85b747896ce8df7ddb68eb756d4da30fbdd176571d49133b3c6cd343dd841282"
+    },
+    {
+      "path": "public/assets/produced-arsenal/previews/city-neca-short-mount-study-v261.webp",
+      "bytes": 32532,
+      "sha256": "72ebb21e1f24253a7c38404526c9e73ce36d1a669dab36b927494214dfc409a1"
+    },
+    {
+      "path": "public/assets/produced-arsenal/previews/manifest.json",
+      "bytes": 115041,
+      "sha256": "3ada1c6ae1bd06fb33ad10d5b775543983d2f81e963785f19f77611f9d6ac937"
+    }
+  ],
+  "status": "PREPARED_SOURCE_NOT_GLOBAL_CI_QUALIFICATION",
+  "artStatus": "generated-unvalidated",
+  "officialRuntimeAdmission": "pending exact-source producer and independent review"
+}

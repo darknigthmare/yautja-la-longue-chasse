@@ -44,6 +44,16 @@ const labels = {
   'harvest-head': 'Prélever la tête',
   'harvest-spine': 'Prélever la colonne',
   'harvest-limb': 'Prélever l’avant-bras',
+  'harvest-finger': 'Prélever le doigt',
+  'harvest-ear': 'Prélever l’oreille',
+  'harvest-eye': 'Prélever l’œil ou l’optique',
+  'harvest-tooth': 'Prélever la dent',
+  'harvest-hand': 'Prélever la main',
+  'harvest-mandible': 'Prélever la mandibule',
+  'harvest-claw': 'Prélever la griffe',
+  'harvest-horn': 'Prélever la corne',
+  'harvest-jaw': 'Prélever la mâchoire',
+  'harvest-component': 'Démonter le composant',
 } as const;
 
 export function describeHuntFieldWorkV112(input: HuntFieldWorkInputV112): HuntFieldWorkV112 | null {
@@ -296,6 +306,17 @@ export function drawPreparedCorpseV112(
       const x = centerX + index * width * .18;
       context.beginPath(); context.moveTo(x - 2, centerY - 3); context.lineTo(x + 2, centerY + 3); context.stroke();
     }
+  }
+  if(corpse.parts.length>5){
+    // Expanded anatomy stays legible at world scale. The full part-by-part
+    // inventory belongs to the interaction menu, not a row across the hunter.
+    const remaining=corpse.parts.filter(part=>!part.harvested).length;
+    const label=`Prises ${remaining}/${corpse.parts.length}`;
+    context.font='600 9px system-ui, sans-serif';context.textAlign='center';context.textBaseline='middle';
+    const badgeWidth=Math.min(98,context.measureText(label).width+14),badgeY=bounds.y-8;
+    context.fillStyle='#10201de6';context.fillRect(centerX-badgeWidth/2,badgeY-7,badgeWidth,14);
+    context.fillStyle=remaining?'#f0d19d':'#8b9690';context.fillText(label,centerX,badgeY);
+    context.restore();return;
   }
   const startX = centerX - (corpse.parts.length - 1) * 8;
   corpse.parts.forEach((part, index) => {

@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SOURCE_QUALIFICATION",
+  "reviewedAtUtc": "2026-12-11T14:56:07.559700+00:00",
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "sourceTree": "b9052af701fee374930a1cb3e7beb37f3e7b178e",
+  "sourceAppTree": "bd2af478e1c57338e061749391c6b8347c7eddf6",
+  "planetary": {
+    "runId": 48798758118,
+    "runAttempt": 1,
+    "jobId": 150030802477,
+    "conclusion": "success",
+    "actualCheckout": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "technicalMergeNotUsed": "6cf32041015e26a1a392573c89e826f238d15dee",
+    "evidence": "ci-source/planetary/final-api-evidence.json",
+    "review": "ci-source/planetary/review-d122.json",
+    "rootReview": "ci-source/planetary/root-qualifying-planetary-review.json"
+  },
+  "tests": {
+    "total": 513,
+    "suites": 28,
+    "passed": 513,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "rawJunitInArchive": true,
+    "rawResults": "ci-source/planetary/regressions/results.tsv",
+    "independentByteBinding": "ci-source/planetary-source-fingerprint-review.json"
+  },
+  "fauna": {
+    "status": "passed",
+    "checks": 56,
+    "screenshots": 10,
+    "sourceFiles": 17,
+    "errors": [],
+    "consoleErrors": null,
+    "missingAssets": [],
+    "requestFailures": null,
+    "crashes": null,
+    "unattributedConsoleErrors": null,
+    "absentErrorFields": [
+      "consoleErrors",
+      "requestFailures",
+      "crashes",
+      "unattributedConsoleErrors"
+    ]
+  },
+  "cargo": {
+    "status": "passed",
+    "checks": 106,
+    "screenshots": 9,
+    "sourceFiles": 889,
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "missingAssets": [],
+    "requestFailures": [],
+    "crashes": null,
+    "unattributedConsoleErrors": null,
+    "absentErrorFields": [
+      "crashes",
+      "unattributedConsoleErrors"
+    ]
+  },
+  "reload": {
+    "status": "passed",
+    "checks": 111,
+    "screenshots": 7,
+    "sourceFiles": 888,
+    "errors": [],
+    "consoleErrors": [],
+    "missingAssets": [],
+    "requestFailures": [],
+    "crashes": null,
+    "unattributedConsoleErrors": null,
+    "absentErrorFields": [
+      "crashes",
+      "unattributedConsoleErrors"
+    ]
+  },
+  "regionalV4": {
+    "status": "passed",
+    "checks": 110,
+    "screenshots": 19,
+    "sourceFiles": 889,
+    "errors": [],
+    "consoleErrors": [],
+    "missingAssets": [],
+    "requestFailures": null,
+    "crashes": [],
+    "unattributedConsoleErrors": [],
+    "absentErrorFields": [
+      "requestFailures"
+    ],
+    "scenariosPassed": 4,
+    "scenarios": [
+      {
+        "name": "nivalis-patrol",
+        "checks": 29,
+        "status": "passed",
+        "screenshots": 6
+      },
+      {
+        "name": "ferrum-synth",
+        "checks": 28,
+        "status": "passed",
+        "screenshots": 5
+      },
+      {
+        "name": "acheron-scout",
+        "checks": 26,
+        "status": "passed",
+        "screenshots": 4
+      },
+      {
+        "name": "ferrum-drone",
+        "checks": 26,
+        "status": "passed",
+        "screenshots": 4
+      }
+    ],
+    "sourceSetsAgree": true,
+    "sourceFilesMatchedToSourceGit": 889,
+    "recipeSha256": "e2bef8d1b46de2e32182cc3fa9be4bcff813dc088804468a1b5030ffdef892b3",
+    "preparation": "Rank, unlocked/equipped Wolf tools, earlier system arrival and historical camps/caches are declared fixtures. Ship acquisition and orbital survey use their reducers. Recorded player placements isolate contact geometry; no health, observation, objectives, native clock, actor identity or checkpoint is injected.",
+    "limits": [
+      "This is not the complete GameClient menu route or a production Next build.",
+      "Earlier intersystem travel, camp/cache acquisition and gear acquisition are not played.",
+      "Four fixed sites cover the four added V8 profiles; the whole campaign is not traversed.",
+      "No human art approval, physical-device behavior or audio listening is inferred.",
+      "The V4 browser return is abandonment, not physical extraction. Separate native tests exercise physical extraction.",
+      "The V4 browser does not claim to play the initial Wolf charge spending or a new dose recharge; separate reload browser and native/integration suites cover those contracts.",
+      "Five hurt PNGs are obscured by Pause; the five observation PNGs show actors. The distinction is preserved per file above.",
+      "The historical cargo recipe retains one unattributed generic console 404; only V4 and reload have explicitly empty console error lists here.",
+      "Separate TypeScript, actual Next build, HTTP smoke and GameClient workflow results are owned and reviewed by the publisher; this receipt does not substitute for those proofs."
+    ],
+    "staticImageReview": {
+      "allPngFilesHashed": 19,
+      "filesVisuallyInspected": 16,
+      "observationImagesInspectedAndVisible": 5,
+      "hurtImagesInspectedButCoveredByPause": 5,
+      "mobileDossiersInspectedAndReadable": 4,
+      "depotImagesInspectedAndReadable": 1,
+      "resumeImagesInspectedWithExpectedPause": 1,
+      "remainingResumeImagesNotVisuallyInspected": 3,
+      "note": "Only the five hurt captures are generalized as covered by Pause. The five observation captures do show the four added profiles (two separate patrol observations). Native hurt rendering is supported by successful drawImage/frame checks, not by the covered PNGs. No human art approval or 1:1 visual fidelity is inferred."
+    },
+    "rawSummary": "ci-source/planetary/fauna-v4/summary.json",
+    "individualCasesRetained": true
+  },
+  "allFourReportSourceBindings": {
+    "files": 895,
+    "actualSourceGitBlobsMatched": true,
+    "sourceFilesByReport": {
+      "fauna": 17,
+      "cargo": 889,
+      "reload": 888,
+      "regionalV4": 889
+    },
+    "evidence": "ci-source/planetary-source-fingerprint-review.json"
+  },
+  "officialPlanetaryArchives": [
+    {
+      "id": 16531821753,
+      "name": "planetary-regressions-v2-d1224cc4a2b20de44df9972c663fe23a199b0552-1",
+      "bytes": 5712791,
+      "sha256": "37a22b5f15fe79acc42fbb465f86c77756a4d7d1c3061774a8d32bde8f41a7a5",
+      "retainedPath": "ci-source/planetary/official-regressions-16531821753.zip",
+      "metadataDigestMatched": true
+    },
+    {
+      "id": 16533890664,
+      "name": "planetary-camp-reload-v1-d1224cc4a2b20de44df9972c663fe23a199b0552-1",
+      "bytes": 1797446,
+      "sha256": "363b423b606f3cfc11bc9004f834ebdac722168c787066cd1f3f539be6e56571",
+      "retainedPath": "ci-source/planetary/official-reload-16533890664.zip",
+      "metadataDigestMatched": true
+    },
+    {
+      "id": 16532862004,
+      "name": "planetary-fauna-v4-d1224cc4a2b20de44df9972c663fe23a199b0552-1",
+      "bytes": 7049573,
+      "sha256": "b28018f38e39246c90f069a447e85e7c96ed65d2532a9af8576698df8fab01a1",
+      "retainedPath": "ci-source/planetary/official-fauna-v4-16532862004.zip",
+      "metadataDigestMatched": true
+    }
+  ],
+  "directSourceProductionQualification": {
+    "runId": 48798757627,
+    "jobId": 150030799432,
+    "actualCheckout": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "conclusion": "success",
+    "typecheck": "success",
+    "nextBuild": "success",
+    "nextVersion": "16.3.5 (webpack)",
+    "nextHttpSmoke": "success",
+    "nativeProductionAssetDelivery": "success",
+    "existingGameClientEquipmentJourneys": "success",
+    "finalTrackedSourceUnchanged": "success",
+    "overallWorkflowConclusion": "failure",
+    "workflowFailureScope": "Separate candidate job rejected the old inventory; the production qualification job passed.",
+    "evidence": "ci-source/direct-next-final-evidence.json",
+    "fullJobLog": "ci-source/direct-next-job.log.gz",
+    "nativeArchiveDownloaded": false
+  },
+  "officialInventory": {
+    "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "firstRetainedRunId": 48798757627,
+    "firstRetainedJobId": 150030798613,
+    "firstRetainedArtifactId": 16530656146,
+    "candidateSha256": "f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514",
+    "candidateGitBlob": "3567c83a5d3f8b19b3d7a98255f8f387e4fb3a68",
+    "candidateBytes": 1302358,
+    "runtimeFiles": 6721,
+    "runtimeBytes": 2761388199,
+    "producerOverallConclusion": "failure",
+    "followingCheckScope": "Previous committed inventory rejected, no build/browser qualification attributed to candidate job.",
+    "rawReceiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "secondProducer": "ci-source/second-producer-corroboration.json",
+    "postAdmissionCurrentInventoryCheck": "PENDING_ON_FINAL_DOCUMENTARY_HEAD"
+  },
+  "globalZeroConsoleClaimed": false,
+  "humanArtReview": "NOT_GRANTED",
+  "oneToOneVisualFidelity": "NOT_CLAIMED",
+  "gameplayReplayPerformedByThisSummary": false,
+  "sourceMutated": false,
+  "inventoryRegeneratedLocally": false
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "historical-casualties-v9",
+  "base_commit": "6b7c9e086bc4a9c1dd83f3aea992f59bb3eddf63",
+  "status": "targeted-pass-in-worktree",
+  "source_scope": "five changed production sources and their test; not a complete dependency graph",
+  "sources": {
+    "app/game/systems/historicalDepartureV1.ts": "f081d70cae1a19e39027ffc14f09194ae2a294aeafa2a0b1e34ace1d8a2d14b2",
+    "app/game/systems/temporalDepartureWarningV1.ts": "b19278e8447e9d1d036a07876495acb48abe11a5ad0f1cc738a15f84aa22110b",
+    "app/game/systems/historicalCompanionDeadlinesV13.ts": "8dabc3a2b553ec197eef4dbf104e913a05e3acb95ea06eb4aedccd826e8e1aeb",
+    "app/game/GalacticChronologyPanelV1.tsx": "41e1b600e97107e8fd88df57f066c6aa712464a1538a9906f523d80bd8b1fbe7",
+    "app/game/CompanionResidencePanel.tsx": "b079ea8c14edd6b32c75ddc5d8a665c27c1602c780cdd5d3f7b0293ca97be1d6",
+    "tests/chronology-deceased-v9.test.mjs": "a615b0c50a34ec38ecdbd3d2fd3e07ab4dff0cb37989287e3c0009e0cd724854"
+  },
+  "checks": {
+    "node_test": {
+      "passed": 7,
+      "failed": 0,
+      "exit_code": 0,
+      "log": "historical-casualties-tests.log",
+      "heap_mb": 384,
+      "log_sha256": "24a2d6659a9784559a393c448c9a77d9ea2d35df28325c506d991657bd98083c"
+    },
+    "eslint": {
+      "files": 6,
+      "exit_code": 0,
+      "log": "historical-casualties-lint.log",
+      "heap_mb": 768,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "diff_check": {
+      "exit_code": 0
+    },
+    "test_js_syntax": {
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "First pre-disconnection diagnostic was killed with code 137 before a result.",
+    "No browser interaction or artistic certification.",
+    "No complete TypeScript pass claimed.",
+    "Other V9 changes are composed in parallel and require final integration checks."
+  ]
+}

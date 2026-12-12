@@ -4,13 +4,15 @@
  * and save import only read that choice. No frame clock or random source. */
 export const HUNT_RITE_METHODS_V281 = ['quick', 'careful'] as const;
 export type HuntRiteMethodV281 = typeof HUNT_RITE_METHODS_V281[number];
-export type HuntRiteWorkFamilyV281 = 'flay' | 'hide' | 'tissue' | 'bone' | 'skull' | 'head' | 'spine' | 'limb';
+export type HuntRiteWorkFamilyV281 = 'flay' | 'hide' | 'tissue' | 'bone' | 'skull' | 'head' | 'spine' | 'limb'
+  | 'finger' | 'ear' | 'eye' | 'tooth' | 'hand' | 'mandible' | 'claw' | 'horn' | 'jaw' | 'component';
 export type HuntRiteTechniqueV281 = `${HuntRiteWorkFamilyV281}-${HuntRiteMethodV281}-${0 | 1}`;
 export const HUNT_RITE_METHOD_LABELS_V281: Readonly<Record<HuntRiteMethodV281, string>> = Object.freeze({
   quick: 'Rapide · brut à nettoyer', careful: 'Soigné · préservation maximale',
 });
 export const HUNT_RITE_METHOD_TIME_V281: Readonly<Record<HuntRiteMethodV281, number>> = Object.freeze({quick: .62, careful: 1.7});
-const families = ['flay', 'hide', 'tissue', 'bone', 'skull', 'head', 'spine', 'limb'] as const;
+const families = ['flay', 'hide', 'tissue', 'bone', 'skull', 'head', 'spine', 'limb',
+  'finger','ear','eye','tooth','hand','mandible','claw','horn','jaw','component'] as const;
 export function huntRiteWorkFamilyV281(action: string): HuntRiteWorkFamilyV281 | null {
   const family = action === 'flay' ? action : action.startsWith('harvest-') ? action.slice(8) : '';
   return families.includes(family as HuntRiteWorkFamilyV281) ? family as HuntRiteWorkFamilyV281 : null;
@@ -21,7 +23,7 @@ export function isHuntRiteMethodV281(value: unknown): value is HuntRiteMethodV28
 /** New anatomical actions have no legacy choreography. Their default is still
  * recorded explicitly; historical actions without a choice keep their timing. */
 export function defaultHuntRiteMethodV281(action: string): HuntRiteMethodV281 | undefined {
-  return ['harvest-head', 'harvest-spine', 'harvest-limb'].includes(action) ? 'quick' : undefined;
+  return action.startsWith('harvest-')&&huntRiteWorkFamilyV281(action)&&!['harvest-hide','harvest-tissue','harvest-bone','harvest-skull'].includes(action) ? 'quick' : undefined;
 }
 export function selectHuntRiteTechniqueV281(sourceKey: string, action: string, method: HuntRiteMethodV281): HuntRiteTechniqueV281 | null {
   const family = huntRiteWorkFamilyV281(action);

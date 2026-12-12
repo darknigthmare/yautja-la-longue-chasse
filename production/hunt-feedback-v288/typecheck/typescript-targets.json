@@ -1,0 +1,31 @@
+{
+  "baseRef": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+  "base": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+  "head": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+  "targets": [
+    "app/game/AnatomyTrophyGlyphV282.tsx",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+    "app/game/systems/huntTrophySpriteArtV284.ts",
+    "app/game/systems/huntTrophySpriteDataV284.ts",
+    "app/game/systems/huntTrophySpriteDataV288.ts"
+  ],
+  "sourceSha256": {
+    "app/game/AnatomyTrophyGlyphV282.tsx": "70cc9a37a9b90b573b8c1d37f399db8e2775c29ec1ad99626876f5c509088aeb",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts": "8fbba2bb26af9180c91d2ab7b9201950f833def0fd6db42d348996ef1e4aef0f",
+    "app/game/systems/huntTrophySpriteArtV284.ts": "959a881614752ffc9a377f3f0071547638b479c951816db8e49fd87cfc6f8a4e",
+    "app/game/systems/huntTrophySpriteDataV284.ts": "7b5709518b37123027b20cf9986aa3ed7933b53e79c161875eeea5f6463c6e76",
+    "app/game/systems/huntTrophySpriteDataV288.ts": "a5d16244810688ec00dcb7de045e18ed095d580bd63e92e1d9c93ec120c575b8"
+  },
+  "workers": [
+    {
+      "id": "remaining",
+      "targets": [
+        "app/game/AnatomyTrophyGlyphV282.tsx",
+        "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+        "app/game/systems/huntTrophySpriteArtV284.ts",
+        "app/game/systems/huntTrophySpriteDataV284.ts",
+        "app/game/systems/huntTrophySpriteDataV288.ts"
+      ]
+    }
+  ]
+}

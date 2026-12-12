@@ -1,0 +1,38 @@
+{
+  "version": 262,
+  "status": "generated-unvalidated",
+  "sourceClass": "original-project-design",
+  "generator": "image_gen built-in",
+  "prompt": "Use case: stylized-concept. Asset type: transparent 2D game-sprite component sheet for an ORIGINAL mechanical footrest actuator, matching the dark worn bronze and gunmetal materials of the three supplied original project vehicles. Input images 1, 2 and 3 are MATERIAL / LIGHTING / FINISH REFERENCES only, not edit targets. Create exactly TWO separate mechanical parts on one 1536 by 1024 transparent canvas. Both parts are viewed from the same shallow three-quarter angle, with their long axes perfectly horizontal left-to-right, lit from upper left. Top row, centered around y=280: a narrow telescoping cylinder OUTER SLEEVE with a small round articulated mounting eye at the LEFT, weathered bronze collars, dark gunmetal barrel, and an open receiver at the RIGHT. The whole part extends roughly x=180..1300, slender body about 70 pixels high, mounting eye about 100 pixels high. Bottom row, centered around y=720: the matching long INNER ROD, polished dark steel with worn bronze fittings, simple bare rod end at LEFT and a small round articulated terminal eye at RIGHT. The whole part extends roughly x=180..1300, rod about 24 pixels high, terminal eye about 100 pixels high. These two parts will overlap telescopically in the game and turn at the circular eyes. Make each a complete isolated cutout, no pedestal and no surrounding vehicle. Separate the rows with a large transparent gap. No footplate, no feet, no character, no vehicle, no labels, no text, no rulers, no frame, no cast shadow outside the parts, no bright glow, no wires between parts. Genuine transparent background. This is newly authored original mechanism art and does not claim recovered hidden film geometry.",
+  "transparentBackgroundRequested": true,
+  "sourceDimensions": [
+    1536,
+    1024
+  ],
+  "outputSha256": "010f02f6fe8a259c8f2647e5508f417d3433e28a59fb4597c251bce76ec0b3fc",
+  "zeroAlphaPixels": 1273839,
+  "generatedOriginal": "/workspace/scratch/56aaaa6e9a3c/generated_images/exec-8d1865c4-a82e-4464-b9d7-8ec8ae7a76a8.png",
+  "sourceCopy": "art-source/mobility/utility-v262/footrest-actuator-parts-r1.png",
+  "publicCopy": "/game/mobility/utility-v262/footrest-actuator-parts-r1.png",
+  "references": [
+    {
+      "source": "art-source/mobility/utility-v261/mobile-forge-r1.png",
+      "sha256": "4ca1b378d0e992c4fdea17838f02a573c12aeba2282a5856a6a82ef900635dc3"
+    },
+    {
+      "source": "art-source/mobility/utility-v261/trophy-thief-sled-r1.png",
+      "sha256": "2e87ae6afc123544f86d25760a3ba1c5a13805c3b10828ed858dab7e004a9c11"
+    },
+    {
+      "source": "art-source/mobility/utility-v261/grand-trophy-hauler-r1.png",
+      "sha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5"
+    }
+  ],
+  "scope": "New articulated telescoping support parts, not a reconstruction of hidden V261 machinery.",
+  "pixelOperations": "Source and public copies are byte-identical to the generated output. No manual raster retouch, recolour or alpha extraction.",
+  "limits": [
+    "Original project creation; no 1:1 franchise certification.",
+    "Human artistic validation remains open.",
+    "V261 source PNGs and their provenance remain intact."
+  ]
+}

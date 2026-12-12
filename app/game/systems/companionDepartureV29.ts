@@ -67,6 +67,11 @@ export function companionDepartureOfferV29(context: CompanionDepartureContextV29
   const member = state.members.find(candidate => candidate.id === identity.id);
   const recruited = companionHasRecruitment(save, identity.id);
   const issue = expeditionBoardingIssue(save, identity.id, selectedShipId);
+  if (entry?.availability === 'dead') {
+    legacy.canReserve = context.active && !isExpeditionCrewId(identity.id) && !member &&
+      !!entry.assignedShipId && !save.planetArrival;
+    return report('unavailable', 'Ce compagnon est décédé. Son dossier demeure consultable ; aucun soin ni nouvelle affectation ne le ramène.');
+  }
   const personalHost: CompanionHost = { kind: 'personal', shipId: selectedShipId };
   const clanHost: CompanionHost = { kind: 'clan', shipId: 'avp-predator-mothership' };
   const atClan = save.clanShipDocking?.ownerCreatedAt === save.createdAt && save.clanShipDocking.status === 'aboard';

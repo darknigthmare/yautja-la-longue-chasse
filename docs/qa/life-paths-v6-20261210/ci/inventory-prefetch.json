@@ -1,0 +1,238 @@
+{
+  "sourceCommit": "5069cf3cd4231191987b3a8e9cf2762e39f55792",
+  "missingPaths": 2860,
+  "missingObjects": 2855,
+  "declaredMissingObjectBytes": 2587907222,
+  "batches": [
+    {
+      "requestedBlobs": 101,
+      "fetchedBlobs": 101,
+      "declaredBytes": 66904631
+    },
+    {
+      "requestedBlobs": 36,
+      "fetchedBlobs": 36,
+      "declaredBytes": 65627843
+    },
+    {
+      "requestedBlobs": 32,
+      "fetchedBlobs": 32,
+      "declaredBytes": 65983369
+    },
+    {
+      "requestedBlobs": 32,
+      "fetchedBlobs": 32,
+      "declaredBytes": 66003824
+    },
+    {
+      "requestedBlobs": 31,
+      "fetchedBlobs": 31,
+      "declaredBytes": 66198195
+    },
+    {
+      "requestedBlobs": 35,
+      "fetchedBlobs": 35,
+      "declaredBytes": 66999122
+    },
+    {
+      "requestedBlobs": 35,
+      "fetchedBlobs": 35,
+      "declaredBytes": 66492587
+    },
+    {
+      "requestedBlobs": 38,
+      "fetchedBlobs": 38,
+      "declaredBytes": 65522891
+    },
+    {
+      "requestedBlobs": 68,
+      "fetchedBlobs": 68,
+      "declaredBytes": 66974369
+    },
+    {
+      "requestedBlobs": 81,
+      "fetchedBlobs": 81,
+      "declaredBytes": 66623606
+    },
+    {
+      "requestedBlobs": 87,
+      "fetchedBlobs": 87,
+      "declaredBytes": 66940252
+    },
+    {
+      "requestedBlobs": 128,
+      "fetchedBlobs": 128,
+      "declaredBytes": 29703902
+    },
+    {
+      "requestedBlobs": 96,
+      "fetchedBlobs": 96,
+      "declaredBytes": 66346048
+    },
+    {
+      "requestedBlobs": 84,
+      "fetchedBlobs": 84,
+      "declaredBytes": 65773724
+    },
+    {
+      "requestedBlobs": 108,
+      "fetchedBlobs": 108,
+      "declaredBytes": 65894088
+    },
+    {
+      "requestedBlobs": 128,
+      "fetchedBlobs": 128,
+      "declaredBytes": 56504754
+    },
+    {
+      "requestedBlobs": 56,
+      "fetchedBlobs": 56,
+      "declaredBytes": 10679448
+    },
+    {
+      "requestedBlobs": 1,
+      "fetchedBlobs": 1,
+      "declaredBytes": 76815654
+    },
+    {
+      "requestedBlobs": 75,
+      "fetchedBlobs": 75,
+      "declaredBytes": 65135984
+    },
+    {
+      "requestedBlobs": 39,
+      "fetchedBlobs": 39,
+      "declaredBytes": 59353905
+    },
+    {
+      "requestedBlobs": 128,
+      "fetchedBlobs": 128,
+      "declaredBytes": 51151858
+    },
+    {
+      "requestedBlobs": 128,
+      "fetchedBlobs": 128,
+      "declaredBytes": 11501074
+    },
+    {
+      "requestedBlobs": 128,
+      "fetchedBlobs": 128,
+      "declaredBytes": 13332000
+    },
+    {
+      "requestedBlobs": 128,
+      "fetchedBlobs": 128,
+      "declaredBytes": 13696078
+    },
+    {
+      "requestedBlobs": 128,
+      "fetchedBlobs": 128,
+      "declaredBytes": 8764378
+    },
+    {
+      "requestedBlobs": 128,
+      "fetchedBlobs": 128,
+      "declaredBytes": 10558004
+    },
+    {
+      "requestedBlobs": 128,
+      "fetchedBlobs": 128,
+      "declaredBytes": 35495529
+    },
+    {
+      "requestedBlobs": 38,
+      "fetchedBlobs": 38,
+      "declaredBytes": 67023722
+    },
+    {
+      "requestedBlobs": 34,
+      "fetchedBlobs": 34,
+      "declaredBytes": 67023575
+    },
+    {
+      "requestedBlobs": 31,
+      "fetchedBlobs": 31,
+      "declaredBytes": 65647194
+    },
+    {
+      "requestedBlobs": 47,
+      "fetchedBlobs": 47,
+      "declaredBytes": 66752891
+    },
+    {
+      "requestedBlobs": 35,
+      "fetchedBlobs": 35,
+      "declaredBytes": 65242528
+    },
+    {
+      "requestedBlobs": 28,
+      "fetchedBlobs": 28,
+      "declaredBytes": 65090862
+    },
+    {
+      "requestedBlobs": 27,
+      "fetchedBlobs": 27,
+      "declaredBytes": 64977722
+    },
+    {
+      "requestedBlobs": 29,
+      "fetchedBlobs": 29,
+      "declaredBytes": 66469389
+    },
+    {
+      "requestedBlobs": 28,
+      "fetchedBlobs": 28,
+      "declaredBytes": 66974940
+    },
+    {
+      "requestedBlobs": 36,
+      "fetchedBlobs": 36,
+      "declaredBytes": 65985006
+    },
+    {
+      "requestedBlobs": 49,
+      "fetchedBlobs": 49,
+      "declaredBytes": 65532564
+    },
+    {
+      "requestedBlobs": 33,
+      "fetchedBlobs": 33,
+      "declaredBytes": 66578316
+    },
+    {
+      "requestedBlobs": 34,
+      "fetchedBlobs": 34,
+      "declaredBytes": 65509473
+    },
+    {
+      "requestedBlobs": 35,
+      "fetchedBlobs": 35,
+      "declaredBytes": 64901556
+    },
+    {
+      "requestedBlobs": 36,
+      "fetchedBlobs": 36,
+      "declaredBytes": 65604472
+    },
+    {
+      "requestedBlobs": 35,
+      "fetchedBlobs": 35,
+      "declaredBytes": 65926286
+    },
+    {
+      "requestedBlobs": 34,
+      "fetchedBlobs": 34,
+      "declaredBytes": 66941125
+    },
+    {
+      "requestedBlobs": 62,
+      "fetchedBlobs": 62,
+      "declaredBytes": 67084775
+    },
+    {
+      "requestedBlobs": 17,
+      "fetchedBlobs": 17,
+      "declaredBytes": 27663709
+    }
+  ]
+}

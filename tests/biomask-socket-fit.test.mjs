@@ -19,12 +19,12 @@ test('every wearable and its laser housing use the measured eye socket of both h
     const base = hunterMaskRigPlacement(id, 'classic', 'reference');
     assert.ok(socket.emitters[id], id);
     for (const [style, sockets] of [['reference', socket.reference], ['legacy-clan', socket.clan]]) {
-      for (const [morph, [x, y, scale]] of Object.entries(sockets)) {
+      for (const [morph, [x, y, scaleX, scaleY = scaleX]] of Object.entries(sockets)) {
         const draw = hunterMaskRigPlacement(id, morph, style);
-        assert.ok(Math.abs(draw.x - (x + (base.x - cx) * scale)) < 1e-8, id);
-        assert.ok(Math.abs(draw.y - (y + (base.y - cy) * scale)) < 1e-8, id);
-        assert.ok(Math.abs(draw.width / base.width - scale) < 1e-8, id);
-        assert.ok(Math.abs(draw.height / base.height - scale) < 1e-8, id);
+        assert.ok(Math.abs(draw.x - (x + (base.x - cx) * scaleX)) < 1e-8, id);
+        assert.ok(Math.abs(draw.y - (y + (base.y - cy) * scaleY)) < 1e-8, id);
+        assert.ok(Math.abs(draw.width / base.width - scaleX) < 1e-8, id);
+        assert.ok(Math.abs(draw.height / base.height - scaleY) < 1e-8, id);
       }
     }
   }

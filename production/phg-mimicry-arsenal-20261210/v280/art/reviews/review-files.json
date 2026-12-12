@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/phg_remaining_review",
+  "scope": "Final targeted review copies and source metadata, plus native Oni proof; no third-party JPEGs copied. Source files remain unchanged.",
+  "reviewFiles": [
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v280/art/reviews/catalogue-primary-audit-v280.md",
+      "bytes": 11806,
+      "sha256": "c51476764ef4aaa5cb9b7a12d448d8d1eb3595156bffd627d83ca153ba14bd6a"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v280/art/reviews/content-fixes-v280.json",
+      "bytes": 4533,
+      "sha256": "b60419abf46b8b1eb8d34afe298ccae1c6acde4fdb4a0ab6c7d9f61c76bb1250"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v280/art/reviews/independent-art-review-v280.json",
+      "bytes": 6339,
+      "sha256": "723f38d8cd37bb9bd7c0c6913bb66d13c6e9a5b475c5442d136f08e3a7cfef96"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v280/art/reviews/independent-crossbolt-review-v280.json",
+      "bytes": 7101,
+      "sha256": "757a189b6d047c6906f85316da6aa86399aad8e0baa725adebf4ef7663ac2817"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v280/art/reviews/independent-exalted-rig-review-v280.json",
+      "bytes": 2614,
+      "sha256": "2574a7783653497f1a03b3a5b9e54e15b4ff32d86943c4447a9aedede599e73a"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v280/art/reviews/oni-chain-render-review-v280.json",
+      "bytes": 8732,
+      "sha256": "c181b126f9f99a2eb0298ec8d04b0070a86bd3ad78227e69d3685a287af5b8e2"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v280/art/reviews/content-regression-tests-final.log",
+      "bytes": 2825,
+      "sha256": "3057e2b493ac4e1ddd80852663734402429ccf3c12df1e66b28a6761cf0dddf9"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v280/art/reviews/oni-chain-render-tests.log",
+      "bytes": 1463,
+      "sha256": "f44cd12b707490b45dc15e5cc483a674f3711751e157595e6d13db34b5f2d4f6"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v280/art/reviews/primary-reference-metadata.json",
+      "bytes": 16063,
+      "sha256": "3fc857803f6f9e8cae5bddde6298560b3af26556d78855e5170572f6447d7aa7"
+    }
+  ],
+  "oniProofFiles": [
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v280/art/oni-native/report.json",
+      "bytes": 10968,
+      "sha256": "980699947db8c6540ca17365c8d89d95dde02722f078f7d8239dd78fb53b616f"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v280/art/oni-native/oni-chain-native.png",
+      "bytes": 59943,
+      "sha256": "c27e1085528a64b849dc14af533ec1791caacc842e1de0a2d295d4e5a15e9603"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v280/art/oni-native/run.log",
+      "bytes": 941,
+      "sha256": "5b825f2acb511da553cc5b1e72579fdf2152a808bd713f30e2279a091b5b1777"
+    }
+  ],
+  "humanArtReviewGranted": false
+}

@@ -2,15 +2,31 @@
 
 import { useId, type CSSProperties } from "react";
 import type { MissionId } from "./types";
-import { explorationMapSnapshot } from "./systems/explorationMap";
-import { worldScreensFor } from "./worldScreens";
+import { explorationMapSnapshot, sectorReadings } from "./systems/explorationMap";
+import type { WristcompEntry } from "./systems/huntWristcomp";
+import { getWorldScreenAtX, worldScreensFor } from "./worldScreens";
+
+const readingLabels = {
+  signature: "Signature détectée",
+  contact: "Contact relevé",
+  track: "Empreinte laissée",
+  history: "Ancienne piste scannée",
+} as const;
+
+function when(seconds: number) {
+  const whole = Math.floor(seconds);
+  if (!whole) return "à l’instant";
+  return whole < 60 ? `il y a ${whole} s` : `il y a ${Math.floor(whole / 60)} min ${whole % 60} s`;
+}
 
 export interface ExplorationMapProps {
   missionId: MissionId;
   playerX: number;
   visitedScreenIds: readonly string[];
   objectiveLabel?: string;
-  fieldPin?: { label: string; x: number } | null;
+  fieldPin?: { label: string; x: number; observedAt?: number } | null;
+  journal?: readonly WristcompEntry[];
+  elapsed?: number;
 }
 
 const panelStyle: CSSProperties = {
@@ -20,16 +36,22 @@ const panelStyle: CSSProperties = {
 
 /** Read-only biomask chart of the actual six-sector mission, without invented gates. */
 export function ExplorationMap({
-  missionId, playerX, visitedScreenIds, objectiveLabel, fieldPin,
+  missionId, playerX, visitedScreenIds, objectiveLabel, fieldPin, journal = [], elapsed = NaN,
 }: ExplorationMapProps) {
   const titleId = useId();
   const map = explorationMapSnapshot(missionId, playerX, visitedScreenIds);
   const chartWidth = 720;
   const inset = 12;
   const span = chartWidth - inset * 2;
-  const pinX = fieldPin
-    ? inset + span * Math.max(0, Math.min(1, fieldPin.x / worldScreensFor(missionId).worldWidth))
-    : null;
+  const layout = worldScreensFor(missionId);
+  const readings = sectorReadings(missionId, journal, elapsed);
+  const pin = fieldPin && Number.isFinite(fieldPin.x) && fieldPin.x >= 0 && fieldPin.x <= layout.worldWidth
+    ? fieldPin : null;
+  const pinX = pin ? inset + span * pin.x / layout.worldWidth : null;
+  const pinSector = pin && getWorldScreenAtX(layout, pin.x);
+  const pinVisited = pinSector && map.rooms.some(room => room.visited && room.id === pinSector.id);
+  const pinAge = pin?.observedAt !== undefined && Number.isFinite(elapsed) &&
+    pin.observedAt >= 0 && pin.observedAt <= elapsed ? elapsed - pin.observedAt : null;
   return (
     <section aria-labelledby={titleId} style={panelStyle} data-exploration-map={missionId}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
@@ -65,6 +87,8 @@ export function ExplorationMap({
               <text x={x + width / 2} y={52} fill="#e2f4ec" fontSize={17} textAnchor="middle">
                 {room.visited ? room.order + 1 : "?"}
               </text>
+              {readings.has(room.id) && <circle cx={x + width - 10} cy={38} r={4}
+                fill="#ffb765" stroke="#291c10" strokeWidth={1.5} />}
             </g>
           );
         })}
@@ -87,19 +111,31 @@ export function ExplorationMap({
         {pinX !== null && <path data-map-wristcomp-pin d={`M ${pinX} 68 l 6 7 -6 7 -6 -7 Z`}
           fill="#a4fce4" stroke="#10201e" strokeWidth={1} />}
       </svg>
-      {fieldPin && <p style={{ margin: "0 0 8px", fontSize: 13 }}>
-        <strong>Repère fixe du Wristcomp · </strong>{fieldPin.label}
+      {pin && <p style={{ margin: "0 0 8px", fontSize: 13 }}>
+        <strong>Repère fixe du Wristcomp · </strong>{pinVisited ? pin.label : "Secteur non parcouru"}
+        {pinAge !== null && <> · relevé {when(pinAge)}</>}
       </p>}
       <p style={{ margin: "0 0 8px", fontSize: 13 }}>
         <strong style={{ color: "#fff0a1" }}>Position : </strong>{map.currentScreenLabel}
       </p>
       <ol style={{ margin: 0, paddingLeft: 22, fontSize: 12, lineHeight: 1.5 }}>
-        {map.rooms.map((room) => (
-          <li key={room.id} aria-current={room.current ? "location" : undefined}>
-            {room.label ?? "Secteur inexploré"}{room.current ? " · vous êtes ici" : ""}
-          </li>
-        ))}
+        {map.rooms.map((room) => {
+          const reading = readings.get(room.id);
+          return (
+            <li key={room.id} aria-current={room.current ? "location" : undefined}>
+              {room.label ?? "Secteur inexploré"}{room.current ? " · vous êtes ici" : ""}
+              {reading && <span data-sector-reading={reading.source} style={{ color: "#ffc786" }}>
+                {" · "}{readingLabels[reading.source]} {when(reading.ageSeconds)}
+                {reading.count > 1 && <> · {reading.count} relevés</>}
+              </span>}
+            </li>
+          );
+        })}
       </ol>
+      {readings.size > 0 && <p style={{ margin: "8px 0 0", fontSize: 12 }}>
+        <span aria-hidden="true" style={{ color: "#ffb765" }}>● </span>
+        Dernier indice du Wristcomp par secteur. La présence actuelle reste à vérifier.
+      </p>}
       {objectiveLabel && (
         <p style={{ margin: "10px 0 0", fontSize: 13 }}>
           <strong>Objectif actif : </strong>{objectiveLabel}

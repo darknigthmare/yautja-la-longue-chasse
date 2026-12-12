@@ -1,0 +1,327 @@
+{
+  "schema": 2,
+  "status": "VERIFIED_WITH_DOCUMENTED_LIMITATIONS",
+  "generatedAt": "2026-12-10T12:22:02.001850+00:00",
+  "baseCommit": "7871035149e067f958bbaf3872e222ba8e450644",
+  "scope": "Campaign persistence, workshop transactions, save recovery and Isles physical biomask lifecycle; continuation of PR 319 V1.",
+  "sourceSha256": {
+    "app/game/BiomaskWorkshopPanelV2.module.css": "9e7f824360d5e18ecc75a2c0b7417b8051941c33b46ed8f2e6c5661411905191",
+    "app/game/BiomaskWorkshopPanelV2.tsx": "e770d3651e0ca46e8bf7dc0a4b1177e5f26a2427cadf0422df2f9b49ce48dfa3",
+    "app/game/BiomaskWorkshopPreviewV2.tsx": "7ee07d5e9671bb1b7c9f24248f6a836fd4e901d74a44f2f35fb8de858cf63c25",
+    "app/game/GameClient.tsx": "22039277bc62b4bb3f239940a8d18502761b7d3beeba4471afbd0a32f880f56c",
+    "app/game/HuntCanvas.tsx": "577a5c4fff31f4bfcbe3baa88cde5af028d6358d420601d650aed174575d904d",
+    "app/game/IslesModeV1.module.css": "985e61a61a99e392513957b8279b1061cf10b8b146343b23a6d7f194e9ff4ebb",
+    "app/game/IslesModeV1.tsx": "949b9bebcedb6e6e23ecb293d2541b06120d16b91be184a332fa76ff7fcf8021",
+    "app/game/ShipInterior25D.tsx": "0010e4fa6c43df59650e5702cc47f12e13f9012ef14e04e0a96526f66f468bf8",
+    "app/game/biomaskCampaignBridgeV2.ts": "9f74b835f90ff6274c4effd5ba3d7f1b94d57cb329822a2a8ec2f254177fe426",
+    "app/game/isles/islesBiomaskV1.ts": "919221232c08e25a9714e0ba8d9a846c178e0d7febacb2e2c84e49f8e339f507",
+    "app/game/isles/islesNativePoolV269.ts": "2aa23e935d36dbfe12e92794dd0462a1f3a33b9e477678a74b6c6bed3021f482",
+    "app/game/isles/islesSaveV1.ts": "ab89264bb4794abca6ef547a19e38799bd1a10f72bc99114c786f5d164608592",
+    "app/game/isles/islesSceneV1.ts": "71a024998fb7c693b6c6284f247544046330014a15d784ba805074038dfff68c",
+    "app/game/isles/islesVisionV268.ts": "7df4c4601402623279cca218131db238b24141a69b9b762169a9139431625d61",
+    "app/game/save.ts": "e67ab339b1fb20069973f6010cefadf4ffdeab061731afbfc1c466fca4645d73",
+    "app/game/systems/biomaskCampaignV2.ts": "328370a77a9e63aac71bfe9073e7d4e48a303a3230a0343fc11c056566f4ac0f",
+    "app/game/systems/biomaskIdentityV2.ts": "828def634393cbf0c7760d6a0cd5b3d791497453fac32b99f8fb8691128de259",
+    "app/game/systems/biomaskWorkshopAccessV2.ts": "52fe39dd85557bb28e3113b3dbb42d1c8a3d6e7d95cd4bd6b2c22b4170506c8a",
+    "app/game/types.ts": "e524e311185113344bf0a249a73e6f5e16d1841fece29a03248d41f33b1368d8",
+    "docs/gameplay/biomask-campaign-workshop-v2.md": "cdce88efc0c5fed35e3815d63123f22e861cf2853819159d62e7e6c1fb4ab35e",
+    "docs/gameplay/biomask-lifecycle-v1.md": "e893a3aad911a2176b03dd92a173537dbf70ed74a67de675b13096c79ce17e10",
+    "docs/gameplay/isles-biomask-lifecycle-v1.md": "877879761dc7be760447cc71a602043f2639ca90d2fcbf0afc88eefb32699686",
+    "scripts/lint-biomask-host-hooks-v2.mjs": "34425e5034168436d76927277a5715f73b7474f6ffec13fe2aac76c52caedf88",
+    "scripts/qa-biomask-workshop-v2.mjs": "0d562c778e8ea8df0f1052f445d5b81b8ce085e3e9e0408a5d16896e27018e93",
+    "scripts/qa-isles-biomask-lifecycle-v1.mjs": "77d4ec197e70a640d35fff4b982953ec7eeea3d9a25cec01357271fc0e582a09",
+    "tests/biomask-campaign-host-v2.test.mjs": "0dcc75e730d2dd07252e122c8a59044de4c424d42eba0fc88205b52c709f6d9d",
+    "tests/biomask-campaign-hunt-v2.test.mjs": "289816863e03e037beb2fd3eb95bf567da2f9f74356ea69280aa7a49d718147a",
+    "tests/biomask-campaign-save-v2.test.mjs": "7e6eda48b7136af8dae4de78215406aeb83a01c340c0aceac92eaa42ee70e563",
+    "tests/biomask-campaign-v2.test.mjs": "39dc09bd4308be311138e51948dbd604ca05582ba54b54b93d7ae93473ae03a8",
+    "tests/browser/biomask-workshop-v2.fixture.tsx": "41bb09debc22298795eab7a37fb8da9d34390857b906e3a5e401a7572a67488c",
+    "tests/browser/isles-biomask-lifecycle-v1.fixture.tsx": "dfa138c5d24278e971f31c47b1480eac6298890337f4c0389f85e5d69ae1afa6",
+    "tests/helpers/biomask-campaign-hunt-v2.mjs": "136db1cdf51dd79c5f92508f0fee1d414e72bf3dcd79f3511e4c25b2b8a7e843",
+    "tests/isles-biomask-lifecycle-v1.test.mjs": "0a88b01e601e0491aa05bb3540fdee12d63bc5483fc8278e51dc23de22f7bcac",
+    "tests/isles-native-pool-v269.test.ts": "7b4cce137355a88ac100e696d857f964be6cbdb71414aa2e31b1d864737bac05",
+    "tests/isles-vision-render-v272.test.mjs": "7d0c42e6f2c26650af0d49c9c512d09cb9b63fb008d889bbb23ce582e8c75fa0",
+    "tests/user-hunter-mask-runtime.test.mjs": "f5bbb76abedc4a57dc42b94da3047e012ca56cd894d0669cf032bf4dadcd3ec0",
+    "tsconfig.biomask-campaign-v2.json": "1e8352c7d6cecacd375fc00f3c26d78b470caf9335833562c1b2d0254b0337e5",
+    "tsconfig.biomask-runtime-v2.json": "6ec7c314c6891b7b4311dac3ccd9675a9c1235def8ce2919d0cedd659759c04a"
+  },
+  "tests": {
+    "status": "PASS_AFTER_TARGETED_CORRECTIONS",
+    "extendedCommand": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/biomask-lifecycle-v1.test.mjs",
+      "tests/biomask-presentation-v1.test.mjs",
+      "tests/biomask-native-vision-v1.test.mjs",
+      "tests/biomask-capture-checkpoint-v1.test.mjs",
+      "tests/biomask-hunt-integration-v1.test.mjs",
+      "tests/vision-materials.test.mjs",
+      "tests/vision-paint-v271.test.mjs",
+      "tests/ship-boarding-native-resume-v13.test.mjs",
+      "tests/ship-boarding-native-resume-v14.test.mjs",
+      "tests/ship-boarding-native-lifecycle-v14.test.mjs",
+      "tests/yautja-mask-runtime-v270.test.mjs",
+      "tests/user-hunter-mask-runtime.test.mjs",
+      "tests/sound-lifecycle.test.mjs",
+      "tests/biomask-native-render-fit-v1.test.mjs",
+      "tests/biomask-modular-fit-v1.test.mjs",
+      "tests/biomask-limb-clip-v1.test.mjs",
+      "tests/biomask-campaign-v2.test.mjs",
+      "tests/biomask-campaign-save-v2.test.mjs",
+      "tests/biomask-campaign-host-v2.test.mjs",
+      "tests/biomask-campaign-hunt-v2.test.mjs",
+      "tests/isles-biomask-lifecycle-v1.test.mjs",
+      "tests/isles-vision-render-v272.test.mjs",
+      "tests/isles-native-pool-v269.test.ts",
+      "tests/isles-fieldcraft-v268.test.mjs"
+    ],
+    "extendedRun": {
+      "path": "production/biomask-lifecycle-v2/logs/extended-tests.log",
+      "sha256": "0414e69f82382230f7fd2337fd2ff2586f1141383297f0e71a02af1d508945ad",
+      "bytes": 26076,
+      "counts": {
+        "tests": 240,
+        "pass": 239,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "fixtureRerun": {
+      "path": "production/biomask-lifecycle-v2/logs/mask-runtime-fixture-rerun.log",
+      "sha256": "8a55fa7a32fbb739988616fa6b5103731a880e08da96c4649bc8450d3dc4a2fe",
+      "bytes": 550,
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "legacyHostRerun": {
+      "path": "production/biomask-lifecycle-v2/logs/campaign-host-final.log",
+      "sha256": "860f22bd9e9c3720a32ea692c9a317fc546aa8f7f8869800452002a7355aa627",
+      "bytes": 1495,
+      "counts": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "bridgeRerun": {
+      "path": "production/biomask-lifecycle-v2/logs/campaign-hunt-final.log",
+      "sha256": "744b49d079ce0252b21614ca6c7178de9f58457d9c9a63dd70405a507b6e1e9a",
+      "bytes": 1546,
+      "counts": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "explanation": "The extended 24-file run had 239 passes / 240 cases. An AST fixture omitted ui after the real HUD began reading physical mask availability; all 4 tests of that file pass after correcting the fixture and adding an explicit unavailable-mask assertion. A final legacy settled-sidecar recovery correction is covered by the final host and real HuntCanvas/bridge reruns. This is not a claim that one fresh extended run passed every final case.",
+    "unresolvedAffectedFailures": 0,
+    "skippedToObtainPass": 0
+  },
+  "eslint": {
+    "normalChangedFiles": {
+      "status": "PASS",
+      "files": [
+        "app/game/BiomaskWorkshopPanelV2.tsx",
+        "app/game/BiomaskWorkshopPreviewV2.tsx",
+        "app/game/IslesModeV1.tsx",
+        "app/game/ShipInterior25D.tsx",
+        "app/game/biomaskCampaignBridgeV2.ts",
+        "app/game/isles/islesBiomaskV1.ts",
+        "app/game/isles/islesNativePoolV269.ts",
+        "app/game/isles/islesSaveV1.ts",
+        "app/game/isles/islesSceneV1.ts",
+        "app/game/isles/islesVisionV268.ts",
+        "app/game/save.ts",
+        "app/game/systems/biomaskCampaignV2.ts",
+        "app/game/systems/biomaskIdentityV2.ts",
+        "app/game/systems/biomaskWorkshopAccessV2.ts",
+        "app/game/types.ts",
+        "scripts/lint-biomask-host-hooks-v2.mjs",
+        "scripts/qa-biomask-workshop-v2.mjs",
+        "scripts/qa-isles-biomask-lifecycle-v1.mjs",
+        "tests/biomask-campaign-host-v2.test.mjs",
+        "tests/biomask-campaign-hunt-v2.test.mjs",
+        "tests/biomask-campaign-save-v2.test.mjs",
+        "tests/biomask-campaign-v2.test.mjs",
+        "tests/browser/biomask-workshop-v2.fixture.tsx",
+        "tests/browser/isles-biomask-lifecycle-v1.fixture.tsx",
+        "tests/helpers/biomask-campaign-hunt-v2.mjs",
+        "tests/isles-biomask-lifecycle-v1.test.mjs",
+        "tests/isles-native-pool-v269.test.ts",
+        "tests/isles-vision-render-v272.test.mjs",
+        "tests/user-hunter-mask-runtime.test.mjs"
+      ],
+      "log": {
+        "path": "production/biomask-lifecycle-v2/logs/changed-files-eslint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "huntCanvasAndInitialBridge": {
+      "status": "PASS",
+      "log": {
+        "path": "production/biomask-lifecycle-v2/logs/hunt-runtime-eslint.log",
+        "sha256": "b458ede6f7800c29ee5f8c98fcca88221f367ff5b8935082cbff0e35b4efc8cb",
+        "bytes": 174
+      },
+      "note": "Babel reports a non-diagnostic style deoptimisation for the file over 500 KB."
+    },
+    "finalLegacyCorrection": {
+      "status": "PASS",
+      "log": {
+        "path": "production/biomask-lifecycle-v2/logs/legacy-host-eslint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "gameClientHooks": {
+      "status": "PASS",
+      "rules": [
+        "react-hooks/rules-of-hooks",
+        "react-hooks/exhaustive-deps"
+      ],
+      "command": [
+        "node",
+        "--max-old-space-size=1200",
+        "scripts/lint-biomask-host-hooks-v2.mjs"
+      ],
+      "log": {
+        "path": "production/biomask-lifecycle-v2/logs/game-client-hooks.log",
+        "sha256": "5f832972f384e47381e1b8800eb7825fe61cf73f93e11fe6e2bacb7efa7a7491",
+        "bytes": 91
+      }
+    },
+    "gameClientFullConfig": {
+      "status": "RESOURCE_LIMIT",
+      "exitCode": 134,
+      "note": "Full Next/React compiler lint reached the Node heap limit at 2048 MB then 3200 MB before producing a diagnostic. The focused hooks pass is not equivalent to this full pass."
+    }
+  },
+  "typescript": {
+    "runtimeGraph": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": [
+        "node",
+        "--max-old-space-size=3000",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "tsconfig.biomask-runtime-v2.json"
+      ],
+      "log": {
+        "path": "production/biomask-lifecycle-v2/logs/runtime-typescript.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "scope": "HuntCanvas, Isles, ship interior, workshop, models, bridge, developer page and browser fixtures with their real dependencies; excludes GameClient. This run precedes the final isolated legacy bridge correction."
+    },
+    "finalLegacyBridge": {
+      "status": "PASS",
+      "exitCode": 0,
+      "log": {
+        "path": "production/biomask-lifecycle-v2/logs/bridge-typescript-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "scope": "Strict compiler check of the final bridge and its real imported type dependencies.",
+      "command": [
+        "node",
+        "--max-old-space-size=2000",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "/tmp/tsconfig.biomask-bridge-final-v2.json"
+      ],
+      "configuration": {
+        "extends": "./tsconfig.biomask-runtime-v2.json",
+        "include": [
+          "types/**/*.d.ts",
+          "node_modules/next/types/global.d.ts",
+          "app/game/biomaskCampaignBridgeV2.ts"
+        ]
+      },
+      "configurationNote": "The executed temporary config resolves these paths to the repository root."
+    },
+    "fullCampaignGraph": {
+      "status": "RESOURCE_LIMIT_ON_FINAL_RERUN",
+      "exitCode": 137,
+      "note": "An initial full campaign-target graph passed with no diagnostics before the final Isles/interaction corrections. The final graph including GameClient was killed for memory twice, including a solo run. No final full-graph typecheck or production build is claimed."
+    }
+  },
+  "browser": {
+    "status": "PASS",
+    "checks": 29,
+    "captures": 12,
+    "reports": [
+      {
+        "path": "production/biomask-lifecycle-v2/workshop-browser/verification.json",
+        "sha256": "0bc5198c03832478af4bccb89f4084b0289aaf580796936374e417e0c88f4f7d",
+        "status": "PASS",
+        "checks": 25,
+        "captures": 9,
+        "sourceCount": 727,
+        "currentSourceMismatches": [],
+        "graphicAssets": 4,
+        "audioAssets": 0
+      },
+      {
+        "path": "production/biomask-lifecycle-v2/isles/gameplay/verification.json",
+        "sha256": "4858c317c36daee3042a8aafc7afadbcd21a106ca7732fa0b10f69aa737e47dd",
+        "status": "PASS",
+        "checks": 4,
+        "captures": 3,
+        "sourceCount": 970,
+        "currentSourceMismatches": [],
+        "graphicAssets": 62,
+        "audioAssets": 29
+      }
+    ],
+    "supplementaryHistoricalVision": {
+      "path": "production/biomask-lifecycle-v2/isles/legacy-vision/verification.json",
+      "statusAtExecution": "PASS",
+      "checks": 5,
+      "currentSourceMismatches": [
+        "app/game/isles/islesNativePoolV269.ts"
+      ],
+      "countedInPrimaryTotal": false,
+      "note": "Precedes the native pool capacity increase from 9 to 10. Kept as separate historical evidence."
+    }
+  },
+  "knownBaselineFailures": {
+    "path": "production/biomask-lifecycle-v2/isles/known-baseline/comparison.json",
+    "status": "MATCHED_KNOWN_FAILURES",
+    "tests": 4,
+    "names": [
+      "wrist-gauntlet",
+      "wrist-shield",
+      "articulated-arm",
+      "recon-drone"
+    ],
+    "note": "Same four weapon-identity assertions fail in the pinned V1 commit and this worktree. Not declared fixed or counted as passing."
+  },
+  "limits": [
+    "V2 campaign transactions cover the main briefing/arrival/hunt/return path. Specialized HuntCanvas hosts retain the V1 physical lifecycle without a V2 campaign transaction unless they transport the managed departure contract.",
+    "Isles has a separate profile. Durable writes apply to free hunt and archipelago; test island and reverse hunt retain component-lifetime state.",
+    "Normal Isles enemy attacks do not report head hit locations. Real localized damage adapter and QA-only head injection are tested, without converting arbitrary body damage into mask damage.",
+    "Isles networking transmits physical worn presence, not the complete operation, integrity or dropped object ownership.",
+    "Animations are procedural and added sounds are synthesized. Existing exact catalog images are reused. No cinematic artistic/audio 1:1 certification, new artisan animation or new studio recording is claimed.",
+    "Browser fixtures do not certify a complete campaign journey, Next production hydration/build or all maps, equipment variants and multiplayer sessions.",
+    "No merge or completed production deployment is claimed by this report."
+  ]
+}

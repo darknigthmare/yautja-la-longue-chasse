@@ -38,9 +38,20 @@ export function createMimicryPreviewV277(options: MimicryAudioOptionsV275 & {
     state = IDLE;
     return state;
   };
+  const update = (frame: MimicryPreviewFrameV277): Readonly<MimicryPreviewStateV277> => {
+    if (closed || !allowed(frame)) return stop();
+    if (audio) {
+      audio.update(auditionFrame(frame));
+      if (audio.stats().active === 0) return stop();
+    }
+    return state;
+  };
   return {
     toggle(clipId: string, frame: MimicryPreviewFrameV277): Readonly<MimicryPreviewStateV277> {
       if (closed || !allowed(frame)) return stop();
+      // A native ended event may arrive between two rendering frames. Refresh
+      // before interpreting this click as a request to stop an existing voice.
+      update(frame);
       if (state.clipId === clipId && state.status === "playing") return stop();
       stop();
       const clip = mimicryClipV275(clipId);
@@ -52,14 +63,7 @@ export function createMimicryPreviewV277(options: MimicryAudioOptionsV275 & {
       state = { clipId: clip.id, status: "playing" };
       return state;
     },
-    update(frame: MimicryPreviewFrameV277): Readonly<MimicryPreviewStateV277> {
-      if (closed || !allowed(frame)) return stop();
-      if (audio) {
-        audio.update(auditionFrame(frame));
-        if (audio.stats().active === 0) return stop();
-      }
-      return state;
-    },
+    update,
     stop,
     dispose() { if (closed) return; closed = true; stop(); },
     state: () => state,

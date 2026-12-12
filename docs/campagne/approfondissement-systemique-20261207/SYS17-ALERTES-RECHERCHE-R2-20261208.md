@@ -197,3 +197,14 @@ Toutes sont **À IMPLÉMENTER**. Les dépendances désignent des contrats à vé
 [SYS17-SCENARIOS-R2-20261208.json](SYS17-SCENARIOS-R2-20261208.json) contient exactement **12 recettes déclaratives, non exécutées**. Elles couvrent coordonnées figées, canaux, coupures, accusés, cascades, faux signaux, rondes, découverte différée, réserve finie, transitions et reprises.
 
 Les configurations JSON ne sont pas chargées par le moteur. Leur validation structurelle ne prouve pas une transmission en jeu, un cheminement, une capture navigateur, une performance ou une fidélité 1:1. L'acceptation future exige les quatre parcours réellement joués avec succès, retrait et interruption, sur un commit identifié, sans effacer les limites des modules historiques.
+
+
+## Continuation native du 10 décembre 2026 — premier saut radio
+
+Les lignes SYS17-R2-01, 02, 03, 05 et 10 du suivi cumulatif sont **partiellement implémentées** par [ce lot natif](../../hunt-contact-radio-sys17-v1-20261210.md). Les exigences et acceptations ci-dessus restent inchangées. La source publiée est `46db4615390d97f63d8e542d63cd950cbb0260ea`, composée avec la forge dans I0 `c11d3392e3ff4145c551ea18b38cd6a8dfa088f4`.
+
+Le producteur et la réception utilisent les vrais acteurs de HuntCanvas, leur équipement et leur faction. Une observation est figée; seul un nouveau contact direct autorise un paquet, la réception ne rajeunit pas sa date et la voix locale garde ses conditions d’audibilité. La réception et l’ACK sont distincts; les deux codecs de reprise vérifient le registre. Le registre est borné à 64 paquets et ne constitue pas le réseau complet de relais.
+
+Les quinze cas de module, quatre cas du vrai consommateur et trois scénarios du composant monté sont publiés; leur CI dédiée est encore en attente à cette publication. Leurs reçus devront garder la tête réellement exécutée. Aucun succès global n’est déduit de la seule présence du code.
+
+AUD07, recherche distribuée, réserve finie, graphes et messagers physiques, radios destructibles et rencontre complète à deux postes restent ouverts. Les anciennes tables R2, les exigences et les reçus historiques ne sont pas réécrits.

@@ -1,0 +1,108 @@
+{
+  "commit": "b0e1d1af03a3f3b27cba692e41832bb583cad14f",
+  "run": 48792238819,
+  "job": 150008062485,
+  "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48792238819/job/150008062485",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Report runner space before materializing scene assets",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Include the verified Clan Ship, Wolf castle and arrival asset paths",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Generate the Next.js route and environment types",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Typecheck",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Strict lint of developer travel and its controlled scenes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Destination fixtures, controlled sessions, storage isolation and Clan Ship regressions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install the pinned Chromium browser",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Materialize the current local DLC producer inputs",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build the actual production application",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Visit real scenes through the hidden production route",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Upload browser evidence and server logs even on failure",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "resultLines": [
+    "2026-12-11T13:42:34.1195567Z {\"passed\":true,\"checks\":20,\"failed\":0,\"missingAssets\":0,\"report\":\"/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-dev-travel/report.json\"}"
+  ],
+  "result": {
+    "passed": true,
+    "checks": 20,
+    "failed": 0,
+    "missingAssets": 0,
+    "report": "/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/qa-dev-travel/report.json"
+  }
+}

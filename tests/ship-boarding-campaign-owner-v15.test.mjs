@@ -29,6 +29,7 @@ function nativeHelper(name) {
   return declarations[0].getText(ast);
 }
 const compiled = await build({ stdin: { contents: `
+import { attachGameClientPlanetaryWriteV1 } from "./tests/helpers/game-client-planetary-write-v1.mjs";
 import { writeSaveWithStatus as writeCampaign, reconcileSaveWrite as reconcileCampaign,
   loadSaveWithStatus, SAVE_STORAGE_KEY } from "./app/game/save";
 import { retainUnchangedSaveReferencesV276 } from "./app/game/systems/mimicrySaveReferencesV276";
@@ -45,6 +46,7 @@ import { temporalDepartureWarningV1, temporalDeparturePreflightBlockV1,
   temporalWarningFingerprintV1 } from "./app/game/systems/temporalDepartureWarningV1";
 import { inspectSpaceRoutesV159 } from "./app/game/systems/spaceRoutesV159";
 import { settleBoardingSupportV14 } from "./app/game/systems/shipBoardingSupportCampaignV14";
+import { settleBoardingBiomaskV3 } from "./app/game/systems/biomaskBoardingV3";
 import { prepareSpaceTravelContactSettlementV15 } from "./app/game/systems/shipBoardingCampaignSettlementV15";
 export { createBoardingCampaignV15, createBoardingResultFixtureV15 } from "./scripts/fixtures/ship-boarding-campaign-v15";
 export { pendingSpaceTravelContactV1 } from "./app/game/systems/spaceTravelBoardingV1";
@@ -53,6 +55,8 @@ export { writeCampaign, loadSaveWithStatus, SAVE_STORAGE_KEY };
 ${nativeHelper("reserveIntakeStateChangedV1")}
 export function owner(save, storage, options = {}) {
   const saveRef = { current: save };
+  const { planetaryWriteStateRefV1, planetaryWriterOwnsRefV1, planetaryClockRefV1, readPlanetaryClockV1 }
+    = attachGameClientPlanetaryWriteV1({ saveRef });
   const entry = { ownerCreatedAt: options.ownerCreatedAt ?? save.createdAt };
   const sessionAliveRef = { current: options.alive !== false };
   const campaignOperationRef = { current: options.operation ?? null };
@@ -92,7 +96,7 @@ export function owner(save, storage, options = {}) {
   const spaceRouteRefusalV159 = ${callback("spaceRouteRefusalV159")};
   const settleSpaceTravelContactV1 = ${callback("settleSpaceTravelContactV1")};
   const concludeSpaceTravelBoardingV1 = ${callback("concludeSpaceTravelBoardingV1")};
-  return { saveRef, pendingSocialWriteRef, reserveCapturePendingUpdateRefV1, events, settle: settleSpaceTravelContactV1,
+  return { saveRef, pendingSocialWriteRef, reserveCapturePendingUpdateRefV1, planetaryWriteStateRefV1, events, settle: settleSpaceTravelContactV1,
     persist: persistSocialProgress, conclude: concludeSpaceTravelBoardingV1,
     boarding: () => spaceTravelBoardingV1 };
 }
@@ -163,6 +167,18 @@ test("the actual GameClient owner writes the complete settlement once and refuse
   assert.equal(f.settle(f.resolution, f.contact), false);
   assert.equal(f.events.writes, 1);
   assert.equal(f.bytes.get(api.SAVE_STORAGE_KEY), bytes);
+});
+
+test("a planetary save awaiting confirmation prevents boarding from overwriting it", () => {
+  const f = fixture(), bytes = f.bytes.get(api.SAVE_STORAGE_KEY);
+  f.planetaryWriteStateRefV1.current.pending = { key: "clock", candidate: f.initial };
+  assert.equal(f.settle(f.resolution, f.contact), false);
+  assert.equal(f.events.writes, 0);
+  assert.equal(f.bytes.get(api.SAVE_STORAGE_KEY), bytes);
+  f.planetaryWriteStateRefV1.current.pending = null;
+  assert.equal(f.settle(f.resolution, f.contact), true);
+  assert.equal(f.events.writes, 1);
+  assertSettled(f.disk(), f.initial, f.contact);
 });
 
 test("a refused primary preserves all old campaign fields and the actual owner retries its exact receipt", () => {

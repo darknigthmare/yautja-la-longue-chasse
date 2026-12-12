@@ -1,0 +1,820 @@
+TAP version 13
+# Subtest: eighteen original identities use their own native bodies, kits, health and attacks without altering the two older cadets
+ok 1 - eighteen original identities use their own native bodies, kits, health and attacks without altering the two older cadets
+  ---
+  duration_ms: 9.254825
+  type: 'test'
+  ...
+# Subtest: the first field undertaking needs three played camp lessons, the active accord and current official rights
+ok 2 - the first field undertaking needs three played camp lessons, the active accord and current official rights
+  ---
+  duration_ms: 242.036324
+  type: 'test'
+  ...
+# Subtest: all eighteen can finish their own real recruitment, pay for an alcove and become a ready supervised expedition member
+ok 3 - all eighteen can finish their own real recruitment, pay for an alcove and become a ready supervised expedition member
+  ---
+  duration_ms: 1935.114997
+  type: 'test'
+  ...
+# Subtest: actual alive extraction creates one pupil-specific field receipt; mentor-only victory and replay do not
+ok 4 - actual alive extraction creates one pupil-specific field receipt; mentor-only victory and replay do not
+  ---
+  duration_ms: 21.461414
+  type: 'test'
+  ...
+# Subtest: injury and disappearance persist across save/load; missing return grants no field XP and needs repatriation then care
+ok 5 - injury and disappearance persist across save/load; missing return grants no field XP and needs repatriation then care
+  ---
+  duration_ms: 27.827616
+  type: 'test'
+  ...
+# Subtest: suspending the teaching accord blocks a new native departure without removing the contract, berth, records or care
+ok 6 - suspending the teaching accord blocks a new native departure without removing the contract, berth, records or care
+  ---
+  duration_ms: 8.032647
+  type: 'test'
+  ...
+# Subtest: a live deployment keeps the personal accord until its exact return and a rejected write does not clear it
+ok 7 - a live deployment keeps the personal accord until its exact return and a rejected write does not clear it
+  ---
+  duration_ms: 3.758157
+  type: 'test'
+  ...
+# Subtest: a real active native predation departure prevents a concurrent mentorship agreement
+ok 8 - a real active native predation departure prevents a concurrent mentorship agreement
+  ---
+  duration_ms: 7.101043
+  type: 'test'
+  ...
+# Subtest: the lifecycle browser harness binds its real callbacks and persists extraction before admitting workshop work
+ok 9 - the lifecycle browser harness binds its real callbacks and persists extraction before admitting workshop work
+  ---
+  duration_ms: 1999.534494
+  type: 'test'
+  ...
+# Subtest: the actual station callback reports no success and changes no campaign after refused storage acknowledgement
+ok 10 - the actual station callback reports no success and changes no campaign after refused storage acknowledgement
+  ---
+  duration_ms: 26.089043
+  type: 'test'
+  ...
+# Subtest: the same pre-render callback uses the updated authoritative ref and cannot pay twice
+ok 11 - the same pre-render callback uses the updated authoritative ref and cannot pay twice
+  ---
+  duration_ms: 18.064969
+  type: 'test'
+  ...
+# Subtest: hidden, suspended or busy stations refuse every action before persistence
+ok 12 - hidden, suspended or busy stations refuse every action before persistence
+  ---
+  duration_ms: 131.972982
+  type: 'test'
+  ...
+# Subtest: tool repair is acknowledged with the same inventory write and preserves its immutable usage watermark
+ok 13 - tool repair is acknowledged with the same inventory write and preserves its immutable usage watermark
+  ---
+  duration_ms: 15.4347
+  type: 'test'
+  ...
+# Subtest: terminal delivery preflight retains an incompatible result without retiring the active hunt or writing campaign rewards
+ok 14 - terminal delivery preflight retains an incompatible result without retiring the active hunt or writing campaign rewards
+  ---
+  duration_ms: 46.758592
+  type: 'test'
+  ...
+# Subtest: a failed conservation start reconciles its exact paid job on the same gesture and never writes or debits twice
+ok 15 - a failed conservation start reconciles its exact paid job on the same gesture and never writes or debits twice
+  ---
+  duration_ms: 79.560645
+  type: 'test'
+  ...
+# Subtest: recovery of one paid work order cannot overwrite it with a stale different order
+ok 16 - recovery of one paid work order cannot overwrite it with a stale different order
+  ---
+  duration_ms: 68.459785
+  type: 'test'
+  ...
+# Subtest: suspending and resuming the real station callback preserve paid marks, source, quality and every recorded gesture
+ok 17 - suspending and resuming the real station callback preserve paid marks, source, quality and every recorded gesture
+  ---
+  duration_ms: 13.499994
+  type: 'test'
+  ...
+# Subtest: suspended work frees one of sixteen slots; a full bench refuses resumption without losing progress or charging
+ok 18 - suspended work frees one of sixteen slots; a full bench refuses resumption without losing progress or charging
+  ---
+  duration_ms: 1.881758
+  type: 'test'
+  ...
+# Subtest: a suspended receipt survives save import and cannot masquerade as completed or duplicate active work
+ok 19 - a suspended receipt survives save import and cannot masquerade as completed or duplicate active work
+  ---
+  duration_ms: 33.377205
+  type: 'test'
+  ...
+# Subtest: failed suspension acknowledgement reconciles the same receipt once before allowing a different action
+ok 20 - failed suspension acknowledgement reconciles the same receipt once before allowing a different action
+  ---
+  duration_ms: 90.272273
+  type: 'test'
+  ...
+# Subtest: consecutive discovery callbacks union before React rerenders and never restart the frozen runtime
+ok 21 - consecutive discovery callbacks union before React rerenders and never restart the frozen runtime
+  ---
+  duration_ms: 194.364022
+  type: 'test'
+  ...
+# Subtest: an immediate campaign discovery write remains compatible with the first and later hunt checkpoints
+ok 22 - an immediate campaign discovery write remains compatible with the first and later hunt checkpoints
+  ---
+  duration_ms: 143.567134
+  type: 'test'
+  ...
+# Subtest: a terminal callback in the same frame retains discoveries even with a legacy result snapshot
+ok 23 - a terminal callback in the same frame retains discoveries even with a legacy result snapshot
+  ---
+  duration_ms: 140.625645
+  type: 'test'
+  ...
+# Subtest: quota keeps discoveries in memory and the explicit retry persists their union
+ok 24 - quota keeps discoveries in memory and the explicit retry persists their union
+  ---
+  duration_ms: 146.109936
+  type: 'test'
+  ...
+# Subtest: a stale settings or retry payload cannot erase a discovery from the same render
+ok 25 - a stale settings or retry payload cannot erase a discovery from the same render
+  ---
+  duration_ms: 159.491704
+  type: 'test'
+  ...
+# Subtest: newer same-owner and replacement campaigns are never blessed by a reload or overwritten
+ok 26 - newer same-owner and replacement campaigns are never blessed by a reload or overwritten
+  ---
+  duration_ms: 314.172225
+  type: 'test'
+  ...
+# Subtest: a different or newer hunt sidecar cannot write discoveries, including an explicit quota retry
+ok 27 - a different or newer hunt sidecar cannot write discoveries, including an explicit quota retry
+  ---
+  duration_ms: 868.083861
+  type: 'test'
+  ...
+# Subtest: unreadable or future hunt ownership cannot mutate the campaign
+ok 28 - unreadable or future hunt ownership cannot mutate the campaign
+  ---
+  duration_ms: 368.322693
+  type: 'test'
+  ...
+# Subtest: a stale local owner, settled run, missing session or non-pilot hunt cannot inject exploration
+ok 29 - a stale local owner, settled run, missing session or non-pilot hunt cannot inject exploration
+  ---
+  duration_ms: 1070.382086
+  type: 'test'
+  ...
+# Subtest: our exact unconfirmed checkpoint is reconciled before persisting exploration
+ok 30 - our exact unconfirmed checkpoint is reconciled before persisting exploration
+  ---
+  duration_ms: 155.058184
+  type: 'test'
+  ...
+# Subtest: a vanished previously confirmed checkpoint cannot be treated as a fresh unsaved hunt
+ok 31 - a vanished previously confirmed checkpoint cannot be treated as a fresh unsaved hunt
+  ---
+  duration_ms: 370.588335
+  type: 'test'
+  ...
+# Subtest: HuntCanvas receives the frozen exploration state and the persistence callback
+ok 32 - HuntCanvas receives the frozen exploration state and the persistence callback
+  ---
+  duration_ms: 12.77515
+  type: 'test'
+  ...
+# Subtest: ice callbacks in one frame retain inherited traversal but accept only ice discoveries
+ok 33 - ice callbacks in one frame retain inherited traversal but accept only ice discoveries
+  ---
+  duration_ms: 182.444195
+  type: 'test'
+  ...
+# Subtest: ice cannot invent aerial boost and jungle cannot report ice rewards
+ok 34 - ice cannot invent aerial boost and jungle cannot report ice rewards
+  ---
+  duration_ms: 346.896
+  type: 'test'
+  ...
+# Subtest: ice quota retries preserve the cache without weakening sidecar ownership
+ok 35 - ice quota retries preserve the cache without weakening sidecar ownership
+  ---
+  duration_ms: 308.718232
+  type: 'test'
+  ...
+# Subtest: ice checks both newer sidecar sequences and replaced campaign owners before discovery writes
+ok 36 - ice checks both newer sidecar sequences and replaced campaign owners before discovery writes
+  ---
+  duration_ms: 312.273
+  type: 'test'
+  ...
+# Subtest: unmounted campaign rejects queued exploration and active hunt writes
+ok 37 - unmounted campaign rejects queued exploration and active hunt writes
+  ---
+  duration_ms: 167.811289
+  type: 'test'
+  ...
+# Subtest: a pending rite blocks discovery and retry writes without discarding its receipt
+ok 38 - a pending rite blocks discovery and retry writes without discarding its receipt
+  ---
+  duration_ms: 228.114006
+  type: 'test'
+  ...
+# Subtest: real mission callbacks debit the Wolf depot with departure and return only native remaining doses with rewards
+ok 39 - real mission callbacks debit the Wolf depot with departure and return only native remaining doses with rewards
+  ---
+  duration_ms: 2047.584417
+  type: 'test'
+  ...
+# Subtest: Wolf departure and return remain atomic across before-setItem
+ok 40 - Wolf departure and return remain atomic across before-setItem
+  ---
+  duration_ms: 1258.844104
+  type: 'test'
+  ...
+# Subtest: Wolf departure and return remain atomic across after-setItem-before-confirmation
+ok 41 - Wolf departure and return remain atomic across after-setItem-before-confirmation
+  ---
+  duration_ms: 1340.41228
+  type: 'test'
+  ...
+# Subtest: the real resume callback preserves the frozen Wolf flight and spent native charges after save reload and equipment changes
+ok 42 - the real resume callback preserves the frozen Wolf flight and spent native charges after save reload and equipment changes
+  ---
+  duration_ms: 1287.129479
+  type: 'test'
+  ...
+# Subtest: real briefing callbacks keep recruitment, assignment and reserve as separate campaign actions
+ok 43 - real briefing callbacks keep recruitment, assignment and reserve as separate campaign actions
+  ---
+  duration_ms: 1729.837548
+  type: 'test'
+  ...
+# Subtest: retained roster commands cannot reassign companions once the actual departure is underway
+ok 44 - retained roster commands cannot reassign companions once the actual departure is underway
+  ---
+  duration_ms: 1543.788957
+  type: 'test'
+  ...
+# Subtest: roster assign: before-setItem preserves the previous confirmed state then recovers one durable transition
+ok 45 - roster assign: before-setItem preserves the previous confirmed state then recovers one durable transition
+  ---
+  duration_ms: 1183.365163
+  type: 'test'
+  ...
+# Subtest: roster assign: after-setItem preserves the previous confirmed state then recovers one durable transition
+ok 46 - roster assign: after-setItem preserves the previous confirmed state then recovers one durable transition
+  ---
+  duration_ms: 1343.416339
+  type: 'test'
+  ...
+# Subtest: roster reserve: before-setItem preserves the previous confirmed state then recovers one durable transition
+ok 47 - roster reserve: before-setItem preserves the previous confirmed state then recovers one durable transition
+  ---
+  duration_ms: 1315.759852
+  type: 'test'
+  ...
+# Subtest: roster reserve: after-setItem preserves the previous confirmed state then recovers one durable transition
+ok 48 - roster reserve: after-setItem preserves the previous confirmed state then recovers one durable transition
+  ---
+  duration_ms: 1456.211782
+  type: 'test'
+  ...
+# Subtest: castle checkpoint persists the last visible position while opening settings or losing focus
+ok 49 - castle checkpoint persists the last visible position while opening settings or losing focus
+  ---
+  duration_ms: 1237.485578
+  type: 'test'
+  ...
+# Subtest: castle checkpoint refuses a replaced campaign, inactive screen, busy writer and archive recovery without writes
+ok 50 - castle checkpoint refuses a replaced campaign, inactive screen, busy writer and archive recovery without writes
+  ---
+  duration_ms: 12353.052862
+  type: 'test'
+  ...
+# Subtest: an unconfirmed castle checkpoint never advances the visible saved revision
+ok 51 - an unconfirmed castle checkpoint never advances the visible saved revision
+  ---
+  duration_ms: 1858.747977
+  type: 'test'
+  ...
+# Subtest: the real castle commit writes the mandate receipt and two clan marks in one confirmed primary snapshot
+ok 52 - the real castle commit writes the mandate receipt and two clan marks in one confirmed primary snapshot
+  ---
+  duration_ms: 1756.499888
+  type: 'test'
+  ...
+# Subtest: quota failure before the primary write leaves both mandate and balance available until a single successful retry
+ok 53 - quota failure before the primary write leaves both mandate and balance available until a single successful retry
+  ---
+  duration_ms: 2073.261756
+  type: 'test'
+  ...
+# Subtest: an uncertain mandate readback reconciles the exact atomic write without applying or writing the reward twice
+ok 54 - an uncertain mandate readback reconciles the exact atomic write without applying or writing the reward twice
+  ---
+  duration_ms: 1680.641463
+  type: 'test'
+  ...
+# Subtest: invalid clan-mark balances are refused before writing or consuming the victorious mandate
+ok 55 - invalid clan-mark balances are refused before writing or consuming the victorious mandate
+  ---
+  duration_ms: 9503.095855
+  type: 'test'
+  ...
+# Subtest: replaced campaigns, inactive screens and blocked writers refuse mandate settlement before touching storage
+ok 56 - replaced campaigns, inactive screens and blocked writers refuse mandate settlement before touching storage
+  ---
+  duration_ms: 19626.237487
+  type: 'test'
+  ...
+# Subtest: an uncertain mandate receipt cannot overwrite a replacement campaign on disk
+ok 57 - an uncertain mandate receipt cannot overwrite a replacement campaign on disk
+  ---
+  duration_ms: 1686.826688
+  type: 'test'
+  ...
+# Subtest: a different action after an uncertain mandate write first recovers the receipt and leaves the new request unapplied
+ok 58 - a different action after an uncertain mandate write first recovers the receipt and leaves the new request unapplied
+  ---
+  duration_ms: 1543.974364
+  type: 'test'
+  ...
+# Subtest: first launch persists the campaign owner and each replay opens a fresh autosave run
+ok 59 - first launch persists the campaign owner and each replay opens a fresh autosave run
+  ---
+  duration_ms: 1426.832734
+  type: 'test'
+  ...
+# Subtest: duplicate terminal callbacks settle once; a deliberate next run can earn its own result
+ok 60 - duplicate terminal callbacks settle once; a deliberate next run can earn its own result
+  ---
+  duration_ms: 1841.208842
+  type: 'test'
+  ...
+# Subtest: all four insertion choices freeze the accepted plan and hull through arrival, mounting and the first autosave
+ok 61 - all four insertion choices freeze the accepted plan and hull through arrival, mounting and the first autosave
+  ---
+  duration_ms: 5946.832108
+  type: 'test'
+  ...
+# Subtest: the real departure refuses an absent, incomplete, reassigned or recovering triad before any write
+ok 62 - the real departure refuses an absent, incomplete, reassigned or recovering triad before any write
+  ---
+  duration_ms: 6461.942055
+  type: 'test'
+  ...
+# Subtest: a cloaked departure commits its energy receipt with the frozen run and never pays again on mounting or autosave
+ok 63 - a cloaked departure commits its energy receipt with the frozen run and never pays again on mounting or autosave
+  ---
+  duration_ms: 1457.049115
+  type: 'test'
+  ...
+# Subtest: refused owner or departure storage never spends the campaign auxiliary budget
+ok 64 - refused owner or departure storage never spends the campaign auxiliary budget
+  ---
+  duration_ms: 3606.938518
+  type: 'test'
+  ...
+# Subtest: the real paid departure recovers before-setItem without a second charge or an arrival substitution
+ok 65 - the real paid departure recovers before-setItem without a second charge or an arrival substitution
+  ---
+  duration_ms: 1749.398295
+  type: 'test'
+  ...
+# Subtest: the real paid departure recovers after-setItem-before-confirmation without a second charge or an arrival substitution
+ok 66 - the real paid departure recovers after-setItem-before-confirmation without a second charge or an arrival substitution
+  ---
+  duration_ms: 1732.67028
+  type: 'test'
+  ...
+# Subtest: two actual cloaked sorties consume 100 to 70 to 40, then the real recharge callback charges twenty marks once
+ok 67 - two actual cloaked sorties consume 100 to 70 to 40, then the real recharge callback charges twenty marks once
+  ---
+  duration_ms: 1847.564606
+  type: 'test'
+  ...
+# Subtest: the actual hunt configuration refuses cloak without its saved energy receipt and original departure identity
+ok 68 - the actual hunt configuration refuses cloak without its saved energy receipt and original departure identity
+  ---
+  duration_ms: 1333.849463
+  type: 'test'
+  ...
+# Subtest: arrival checkpoint and handoff reject a substituted insertion plan without replacing the frozen run
+ok 69 - arrival checkpoint and handoff reject a substituted insertion plan without replacing the frozen run
+  ---
+  duration_ms: 1844.04824
+  type: 'test'
+  ...
+# Subtest: real triad extraction or abandonment settles availability with mission rewards once in the same campaign write
+ok 70 - real triad extraction or abandonment settles availability with mission rewards once in the same campaign write
+  ---
+  duration_ms: 3931.269644
+  type: 'test'
+  ...
+# Subtest: a missing or mismatched triad report retains the live hunt and campaign until a matching actual outcome arrives
+ok 71 - a missing or mismatched triad report retains the live hunt and campaign until a matching actual outcome arrives
+  ---
+  duration_ms: 1939.484343
+  type: 'test'
+  ...
+# Subtest: a locked destination cannot create or replace an active session
+ok 72 - a locked destination cannot create or replace an active session
+  ---
+  duration_ms: 1319.095108
+  type: 'test'
+  ...
+# Subtest: failed campaign storage never creates an orphan autosave owner
+ok 73 - failed campaign storage never creates an orphan autosave owner
+  ---
+  duration_ms: 2364.744123
+  type: 'test'
+  ...
+# Subtest: the native checkpoint adapter confirms only the current write and preserves the older receipt across quota refusal
+ok 74 - the native checkpoint adapter confirms only the current write and preserves the older receipt across quota refusal
+  ---
+  duration_ms: 1695.354795
+  type: 'test'
+  ...
+# Subtest: terminal reward storage precedes hunt retirement and quota failure preserves recovery
+ok 75 - terminal reward storage precedes hunt retirement and quota failure preserves recovery
+  ---
+  duration_ms: 1150.831804
+  type: 'test'
+  ...
+# Subtest: a successful terminal write is followed by retirement of that run only
+ok 76 - a successful terminal write is followed by retirement of that run only
+  ---
+  duration_ms: 1775.653719
+  type: 'test'
+  ...
+# Subtest: a result for another mission or without a new attempt cannot retire the active hunt
+ok 77 - a result for another mission or without a new attempt cannot retire the active hunt
+  ---
+  duration_ms: 1776.653601
+  type: 'test'
+  ...
+# Subtest: a failed campaign bootstrap leaves a previous suspended hunt untouched
+ok 78 - a failed campaign bootstrap leaves a previous suspended hunt untouched
+  ---
+  duration_ms: 1172.463703
+  type: 'test'
+  ...
+# Subtest: failed replay preserves the debrief and its settled guard
+ok 79 - failed replay preserves the debrief and its settled guard
+  ---
+  duration_ms: 1542.110664
+  type: 'test'
+  ...
+# Subtest: a resumed or newer runtime cannot be settled by an obsolete tab
+ok 80 - a resumed or newer runtime cannot be settled by an obsolete tab
+  ---
+  duration_ms: 3259.182681
+  type: 'test'
+  ...
+# Subtest: a hunt write confirmed only later is not mistaken for a competing session
+ok 81 - a hunt write confirmed only later is not mistaken for a competing session
+  ---
+  duration_ms: 2780.921721
+  type: 'test'
+  ...
+# Subtest: unreadable hunt ownership defers results and retries after storage returns
+ok 82 - unreadable hunt ownership defers results and retries after storage returns
+  ---
+  duration_ms: 3782.121663
+  type: 'test'
+  ...
+# Subtest: terminal death reconciles an uncertain write before retiring the living snapshot
+ok 83 - terminal death reconciles an uncertain write before retiring the living snapshot
+  ---
+  duration_ms: 1244.18956
+  type: 'test'
+  ...
+# Subtest: a rejected retry cannot discard proof of a previous uncertain autosave
+ok 84 - a rejected retry cannot discard proof of a previous uncertain autosave
+  ---
+  duration_ms: 1718.711186
+  type: 'test'
+  ...
+# Subtest: deferred reward retry cannot invalidate a hunt claimed elsewhere after quota failure
+ok 85 - deferred reward retry cannot invalidate a hunt claimed elsewhere after quota failure
+  ---
+  duration_ms: 3178.612767
+  type: 'test'
+  ...
+# Subtest: unmounted campaign callbacks cannot launch, autosave, settle or clear a replacement owner
+ok 86 - unmounted campaign callbacks cannot launch, autosave, settle or clear a replacement owner
+  ---
+  duration_ms: 1804.342778
+  type: 'test'
+  ...
+# Subtest: a pending rite blocks hunt launch and terminal rewards until its receipt is resolved
+ok 87 - a pending rite blocks hunt launch and terminal rewards until its receipt is resolved
+  ---
+  duration_ms: 1903.126611
+  type: 'test'
+  ...
+# Subtest: terminal death and explicit corrupt-snapshot renunciation retire campaign recovery before clearing the living snapshot
+ok 88 - terminal death and explicit corrupt-snapshot renunciation retire campaign recovery before clearing the living snapshot
+  ---
+  duration_ms: 3919.0963
+  type: 'test'
+  ...
+# Subtest: a failed arrival-retirement write preserves both recovery records and the current screen
+ok 89 - a failed arrival-retirement write preserves both recovery records and the current screen
+  ---
+  duration_ms: 2973.401206
+  type: 'test'
+  ...
+# Subtest: arrival retirement rejects a changed owner, destination, encounter, claimed run or sequence before any write
+ok 90 - arrival retirement rejects a changed owner, destination, encounter, claimed run or sequence before any write
+  ---
+  duration_ms: 8789.850873
+  type: 'test'
+  ...
+# Subtest: a pending trophy rite blocks death and corrupt-resume retirement without consuming any receipt
+ok 91 - a pending trophy rite blocks death and corrupt-resume retirement without consuming any receipt
+  ---
+  duration_ms: 2619.910509
+  type: 'test'
+  ...
+# Subtest: arrival handoff refuses failed campaign writes and mounts exactly once after confirmation
+ok 92 - arrival handoff refuses failed campaign writes and mounts exactly once after confirmation
+  ---
+  duration_ms: 1255.152529
+  type: 'test'
+  ...
+# Subtest: arrival recovery before the first canvas snapshot can be retired by its own zero-sequence runtime
+ok 93 - arrival recovery before the first canvas snapshot can be retired by its own zero-sequence runtime
+  ---
+  duration_ms: 1393.21209
+  type: 'test'
+  ...
+# Subtest: the real departure and result callbacks bind one clan encounter and commit its reward with the accepted hunt
+ok 94 - the real departure and result callbacks bind one clan encounter and commit its reward with the accepted hunt
+  ---
+  duration_ms: 1524.546396
+  type: 'test'
+  ...
+# Subtest: failed, abandoned and insufficient clan sorties release their binding and accept a new actual departure
+ok 95 - failed, abandoned and insufficient clan sorties release their binding and accept a new actual departure
+  ---
+  duration_ms: 4927.333266
+  type: 'test'
+  ...
+# Subtest: a refused clan result retains the session and the result for a valid retry without consuming the hunt
+ok 96 - a refused clan result retains the session and the result for a valid retry without consuming the hunt
+  ---
+  duration_ms: 1627.99841
+  type: 'test'
+  ...
+# Subtest: an impossible clan balance leaves the whole mission pending until it can be recorded
+ok 97 - an impossible clan balance leaves the whole mission pending until it can be recorded
+  ---
+  duration_ms: 1583.521476
+  type: 'test'
+  ...
+# Subtest: rejected clan hunt recovery releases its contract atomically, while death preserves it for the same-run retry
+ok 98 - rejected clan hunt recovery releases its contract atomically, while death preserves it for the same-run retry
+  ---
+  duration_ms: 3491.661035
+  type: 'test'
+  ...
+# Subtest: clan contract release waits for a confirmed campaign write before deleting its recoverable hunt
+ok 99 - clan contract release waits for a confirmed campaign write before deleting its recoverable hunt
+  ---
+  duration_ms: 2375.422632
+  type: 'test'
+  ...
+# Subtest: tribunal reparation follows real departure, arrival, accepted result and durable presentation
+ok 100 - tribunal reparation follows real departure, arrival, accepted result and durable presentation
+  ---
+  duration_ms: 1752.600304
+  type: 'test'
+  ...
+# Subtest: tribunal reparation departure and return remain atomic across refused writes and retry
+ok 101 - tribunal reparation departure and return remain atomic across refused writes and retry
+  ---
+  duration_ms: 1501.868219
+  type: 'test'
+  ...
+# Subtest: tribunal reparation consumer preserves retreat and conduct failures without releasing the sentence
+ok 102 - tribunal reparation consumer preserves retreat and conduct failures without releasing the sentence
+  ---
+  duration_ms: 4811.421987
+  type: 'test'
+  ...
+# Subtest: Every legitimate V142 unlocked identity survives saved/reloaded sidecar configuration
+ok 103 - Every legitimate V142 unlocked identity survives saved/reloaded sidecar configuration
+  ---
+  duration_ms: 2.008891
+  type: 'test'
+  ...
+# Subtest: Saved Wolf stays Wolf after a different cosmetic preference is equipped elsewhere
+ok 104 - Saved Wolf stays Wolf after a different cosmetic preference is equipped elsewhere
+  ---
+  duration_ms: 0.170155
+  type: 'test'
+  ...
+# Subtest: Legacy V141 sidecar without optional model preserves previous behavior
+ok 105 - Legacy V141 sidecar without optional model preserves previous behavior
+  ---
+  duration_ms: 0.115723
+  type: 'test'
+  ...
+# Subtest: An old/future/hostile cosmetic receipt cannot unlock an unearned gauntlet
+ok 106 - An old/future/hostile cosmetic receipt cannot unlock an unearned gauntlet
+  ---
+  duration_ms: 0.223756
+  type: 'test'
+  ...
+# Subtest: V1 active hunt sidecar roundtrip persists optional selected identity, no schema break
+ok 107 - V1 active hunt sidecar roundtrip persists optional selected identity, no schema break
+  ---
+  duration_ms: 40.253979
+  type: 'test'
+  ...
+# Subtest: GameClient writes launch-time visual identity, preserves it across writes, and passes it to HuntCanvas on resume
+ok 108 - GameClient writes launch-time visual identity, preserves it across writes, and passes it to HuntCanvas on resume
+  ---
+  duration_ms: 633.628498
+  type: 'test'
+  ...
+# Subtest: Arrival handoff and first-mount recovery retain the captured gauntlet after another tab changes a legacy preference
+ok 109 - Arrival handoff and first-mount recovery retain the captured gauntlet after another tab changes a legacy preference
+  ---
+  duration_ms: 750.38399
+  type: 'test'
+  ...
+# Subtest: checkpoint captures detached discovery and saves/restores it through the real checksum schema
+ok 110 - checkpoint captures detached discovery and saves/restores it through the real checksum schema
+  ---
+  duration_ms: 16.047527
+  type: 'test'
+  ...
+# Subtest: vertical camera position is derived from the hunter and never serialized
+ok 111 - vertical camera position is derived from the hunter and never serialized
+  ---
+  duration_ms: 4.759251
+  type: 'test'
+  ...
+# Subtest: legacy checkpoints reveal only their actual room and foreign ids never enter the map
+ok 112 - legacy checkpoints reveal only their actual room and foreign ids never enter the map
+  ---
+  duration_ms: 6.063967
+  type: 'test'
+  ...
+# Subtest: retry preserves knowledge found after the checkpoint without revealing skipped rooms
+ok 113 - retry preserves knowledge found after the checkpoint without revealing skipped rooms
+  ---
+  duration_ms: 2.139136
+  type: 'test'
+  ...
+# Subtest: a newly entered sector is discovered before the checkpoint on the same simulation frame
+ok 114 - a newly entered sector is discovered before the checkpoint on the same simulation frame
+  ---
+  duration_ms: 27.659688
+  type: 'test'
+  ...
+# Subtest: checksum-valid but malformed combat snapshots are rejected before restoration
+ok 115 - checksum-valid but malformed combat snapshots are rejected before restoration
+  ---
+  duration_ms: 27.254871
+  type: 'test'
+  ...
+# Subtest: pilot acquisitions survive retry and resume without stacking the permanent energy bonus
+ok 116 - pilot acquisitions survive retry and resume without stacking the permanent energy bonus
+  ---
+  duration_ms: 8.511365
+  type: 'test'
+  ...
+# Subtest: legacy hunter embedded in a new floor returns safely to insertion with objectives intact
+ok 117 - legacy hunter embedded in a new floor returns safely to insertion with objectives intact
+  ---
+  duration_ms: 1.767789
+  type: 'test'
+  ...
+# Subtest: real jump handler grants one aerial pulse only and requires neutral after action locks
+ok 118 - real jump handler grants one aerial pulse only and requires neutral after action locks
+  ---
+  duration_ms: 20.092428
+  type: 'test'
+  ...
+# Subtest: ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions
+ok 119 - ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions
+  ---
+  duration_ms: 3.514326
+  type: 'test'
+  ...
+# Subtest: jump buffers and coyote timers never survive checkpoint roundtrip
+ok 120 - jump buffers and coyote timers never survive checkpoint roundtrip
+  ---
+  duration_ms: 3.675137
+  type: 'test'
+  ...
+# Subtest: fresh insertion gate refuses legacy/retry/passage checkpoint and dismissed encounter
+ok 121 - fresh insertion gate refuses legacy/retry/passage checkpoint and dismissed encounter
+  ---
+  duration_ms: 111.693583
+  type: 'test'
+  ...
+# Subtest: actual briefing frame returns before AI, elapsed, objective and checkpoint stepping
+ok 122 - actual briefing frame returns before AI, elapsed, objective and checkpoint stepping
+  ---
+  duration_ms: 55.21535
+  type: 'test'
+  ...
+# Subtest: consent clears held inputs and pending time without cancelling a real focus-loss pause
+ok 123 - consent clears held inputs and pending time without cancelling a real focus-loss pause
+  ---
+  duration_ms: 28.453539
+  type: 'test'
+  ...
+# Subtest: real keyboard dispatch gives the briefing native activation and then restores bindings
+ok 124 - real keyboard dispatch gives the briefing native activation and then restores bindings
+  ---
+  duration_ms: 10.574105
+  type: 'test'
+  ...
+# Subtest: new disclosure controls are interactive and do not queue a jump on native activation
+ok 125 - new disclosure controls are interactive and do not queue a jump on native activation
+  ---
+  duration_ms: 8.658935
+  type: 'test'
+  ...
+# Subtest: the declared contact fixture respects native vacuum perception without a forged signal
+ok 126 - the declared contact fixture respects native vacuum perception without a forged signal
+  ---
+  duration_ms: 44.883255
+  type: 'test'
+  ...
+# Subtest: the exact confirmed sortie reports reconstruction; an unrelated identity cannot claim its wound
+ok 127 - the exact confirmed sortie reports reconstruction; an unrelated identity cannot claim its wound
+  ---
+  duration_ms: 21.507282
+  type: 'test'
+  ...
+# Subtest: an unconfirmed writer result exposes no saved clinical diagnosis
+ok 128 - an unconfirmed writer result exposes no saved clinical diagnosis
+  ---
+  duration_ms: 1.366707
+  type: 'test'
+  ...
+# Subtest: legacy, foreign, invalid and future medical records produce no return claim
+ok 129 - legacy, foreign, invalid and future medical records produce no return claim
+  ---
+  duration_ms: 0.524166
+  type: 'test'
+  ...
+# Subtest: standard and assisted medical returns offer care while preserving the natural arm
+ok 130 - standard and assisted medical returns offer care while preserving the natural arm
+  ---
+  duration_ms: 0.978736
+  type: 'test'
+  ...
+# Subtest: stabilization and actual free treatment update the same return without deleting the loss or history
+ok 131 - stabilization and actual free treatment update the same return without deleting the loss or history
+  ---
+  duration_ms: 1.784814
+  type: 'test'
+  ...
+# Subtest: the actual GameClient callback keeps an ordinary abandonment on its direct deck route
+ok 132 - the actual GameClient callback keeps an ordinary abandonment on its direct deck route
+  ---
+  duration_ms: 565.36981
+  type: 'test'
+  ...
+# Subtest: the actual GameClient callback gives a newly recorded wound its native debrief
+ok 133 - the actual GameClient callback gives a newly recorded wound its native debrief
+  ---
+  duration_ms: 135.82747
+  type: 'test'
+  ...
+# Subtest: an unconfirmed native return retains its lease and blocks medical changes until retry confirms it
+ok 134 - an unconfirmed native return retains its lease and blocks medical changes until retry confirms it
+  ---
+  duration_ms: 120.776594
+  type: 'test'
+  ...
+# Subtest: an unresolved capture writer protects the confirmed medical dossier from a different social action
+ok 135 - an unresolved capture writer protects the confirmed medical dossier from a different social action
+  ---
+  duration_ms: 133.67852
+  type: 'test'
+  ...
+1..135
+# tests 135
+# suites 0
+# pass 135
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 224390.485285

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "createdAtUtc": "2026-12-10T14:19:30Z",
+  "checks": [
+    {
+      "name": "collision-ci-references",
+      "status": "PASS",
+      "scope": "Module has an explicit PR trigger and lint entry; the existing V283 glob triggers/lints the new test, which appears exactly once in the serial runner. Both source files exist and are nonempty."
+    },
+    {
+      "name": "runner-syntax",
+      "command": [
+        "node",
+        "--check",
+        "scripts/test-phg-continuation-v276.mjs"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "name": "runner-lint",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "scripts/test-phg-continuation-v276.mjs",
+        "--max-warnings=0"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "name": "diff-whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        ".github/workflows/modular-weapons-gameplay.yml",
+        "scripts/test-phg-continuation-v276.mjs"
+      ],
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "sha256": {
+    ".github/workflows/modular-weapons-gameplay.yml": "80013589188ece655b1d5ef6a051e6e0b6ca7b73a441e8da0db1873f75e38980",
+    "scripts/test-phg-continuation-v276.mjs": "ba68ac633d848deda517930cc6fa2f996eef8f7de782a2475d75e12fc0ca27f5"
+  },
+  "scope": "CI wiring only. Collision tests, module lint and its targeted typecheck are executed separately by the collision implementer. No browser or full test suite is launched here."
+}

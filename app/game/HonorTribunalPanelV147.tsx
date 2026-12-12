@@ -7,8 +7,10 @@ import { CHRONICLE_RANK_LABELS } from "./systems/clanChronicle";
 import {
   GRAVITY_LABELS_V147, INFRACTIONS_V147, JUDGE_LABELS_V147, REPARATION_TRIAL_RULE_V147, TRACE_KIND_LABELS_V147,
   accusationCaseV147, baseGravityV147, callableWitnesses, defenseTraces, tribunalStatusV147, tribunalExileDeclarationV147,
-  type TribunalActionV147, type TribunalOutcomeV147,
+  deliberateV147, judgeForJurisdictionV147, type TribunalJudgeV147, type InfractionRecordV147, type TribunalActionV147, type TribunalOutcomeV147,
 } from "./systems/honorTribunalV147";
+import { relayDocketV147, relayOriginalsV147, type TribunalRelayV147 } from "./systems/tribunalRelayV147";
+import { tribunalOriginLabelV147, tribunalReceiptOriginV147 } from "./systems/tribunalEvidenceV147";
 import { reparationReturnReadyV147 } from "./systems/tribunalReparationHuntV147";
 import { getHunterSocialStandingV1 } from "./systems/hunterSocialStandingV1";
 import { YautjaTermV67 } from "./YautjaTranslationV67";
@@ -30,6 +32,65 @@ const STEP_LABELS = { accusation: "1 · L'accusation", defense: "2 · Tes preuve
 const SHOWS_LABELS = { act: "établit l'acte", constraint: "montre une contrainte", contrary: "contredit l'accusation" } as const;
 const kindLabel = (kind: string) => INFRACTIONS_V147.find(d => d.id === kind)?.label ?? kind;
 
+const dateLabel = (iso: string) => new Date(iso).toISOString().slice(0, 19).replace("T", " · ") + " UTC";
+const authorities = ["clan-elder", "adjudicator"] as const;
+
+function RelayDossier({ record, relay, canAct, perform }: {
+  record: InfractionRecordV147; relay?: TribunalRelayV147; canAct: boolean;
+  perform: (action: TribunalActionV147) => void;
+}) {
+  const competent = judgeForJurisdictionV147(record.jurisdiction);
+  const [judge, setJudge] = useState<TribunalJudgeV147>(competent);
+  const [confirm, setConfirm] = useState<number | null>(null);
+  const { receipts, destroyed, revision } = relayDocketV147(relay, record.id, judge);
+  const originals = relayOriginalsV147(record);
+  const active = canAct && !destroyed;
+  const summons = judge === competent && receipts.find(receipt => receipt.trace.shows === "act");
+  if (!originals.length) return canAct ? <p>{!record.source
+    ? "Origine non établie. Comparution sur place uniquement."
+    : "Aucun relevé du masque à transmettre. Le témoin reste disponible sur place."}</p> : null;
+
+  return <details className={styles.relay} data-tribunal-relay={record.id}>
+    <summary>Relais du dossier · {destroyed ? "détruit" : "intact"}</summary>
+    <p>Registre local · {dateLabel(record.recordedAt)}. Chaque remise porte sur une seule pièce. Elle ne convoque aucun témoin et ne décide pas du verdict.</p>
+    <div role="group" aria-label="Autorité destinataire" className={styles.recipients}>
+      {authorities.map(id => <button key={id} type="button" aria-pressed={judge === id}
+        onClick={() => { setJudge(id); setConfirm(null); }}>{JUDGE_LABELS_V147[id]}</button>)}
+    </div>
+    <div className={styles.receipts} data-receipts-for={judge}>
+      <strong>{judge === competent ? "Juge compétent" : "Consultation seule"} · {receipts.length} accusé(s)</strong>
+      {!receipts.length && <p>Aucune pièce reçue par cette autorité.</p>}
+      {receipts.map(r => <p key={r.number}>
+        <strong>Accusé n° {r.number}</strong> · {dateLabel(r.at)}<br />
+        {tribunalReceiptOriginV147(r.source)} · constat du {dateLabel(r.recordedAt)}<br />
+        {r.trace.label} · {SHOWS_LABELS[r.trace.shows]}.
+      </p>)}
+      {canAct && summons && <button type="button" onClick={() => perform({
+        type: "open-received-trial", infractionId: record.id, receipt: summons.number,
+      })}>Comparaître sur accusé</button>}
+    </div>
+    {destroyed && <p>Relais détruit le {dateLabel(destroyed.at)}. Aucun nouvel envoi possible. Les originaux et les accusés subsistent.</p>}
+    {active && <div>
+      <strong>Pièces locales à transmettre</strong>
+      {originals.map(trace => <div key={trace.id} className={styles.remit}>
+        <span>{trace.label} · {SHOWS_LABELS[trace.shows]}</span>
+        {receipts.some(r => r.trace.id === trace.id) ? <em>Déjà reçue</em>
+          : <button type="button" onClick={() => { setConfirm(null); perform({
+            type: "transmit-trace", infractionId: record.id, traceId: trace.id, judge, revision,
+          }); }}>Transmettre</button>}
+      </div>)}
+      {confirm === null ? <button type="button" onClick={() => setConfirm(revision)}>Détruire le relais</button>
+        : <div className={styles.recipients}>
+          <p>Cette destruction est définitive pour les deux destinataires de ce dossier. Seuls les envois déjà confirmés leur resteront acquis.</p>
+          <button type="button" onClick={() => setConfirm(null)}>Annuler</button>
+          <button type="button" onClick={() => { setConfirm(null); perform({
+            type: "destroy-relay", infractionId: record.id, revision: confirm,
+          }); }}>Confirmer la destruction</button>
+        </div>}
+    </div>}
+  </details>;
+}
+
 /** Played trial (bible : « Tribunal et sanctions »). Shown with the justice dossier. */
 export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: HonorTribunalPanelV147Props) {
   const current = useRef(save);
@@ -50,11 +111,31 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
     if (result.ok && result.changed) {
       let stored = false;
       try { stored = onCommit(update); } catch { /* Nothing is announced before durable acknowledgement. */ }
-      if (!stored) { setMessage("Enregistrement non confirmé : le procès reste à l'étape précédente."); return; }
+      if (!stored) {
+        setMessage(action.type === "transmit-trace" || action.type === "destroy-relay"
+          ? "Écriture refusée. Le relais et les accusés restent inchangés."
+          : "Enregistrement non confirmé : le procès reste à l'étape précédente.");
+        return;
+      }
       current.current = { ...current.current, ...update };
     }
     setMessage(result.message); onNotify?.(result.message);
   };
+
+  const renderRelay = (record?: InfractionRecordV147) => record && <RelayDossier
+    key={record.id} record={record} relay={tribunal?.relay} perform={perform}
+    canAct={!trial && !record.verdictId && !status.definitiveExile} />;
+
+  const renderCase = (i: InfractionRecordV147) => <article key={i.id}>
+    <h4>{kindLabel(i.kind)}</h4>
+    <p>{JUDGE_LABELS_V147[i.jurisdiction === "inter-clan" ? "adjudicator" : "clan-elder"]} juge cette affaire {i.jurisdiction === "inter-clan" ? "entre clans" : "interne"}. Barème : {GRAVITY_LABELS_V147[baseGravityV147(tribunal!, i)]}.</p>
+    <p>{tribunalOriginLabelV147(i)}</p>
+    <p>{i.witnesses.length} témoin(s) et {i.traces.length} trace(s) enregistrés.</p>
+    {renderRelay(i)}
+    <button type="button" disabled={status.definitiveExile} onClick={() => perform({ type: "open-trial", infractionId: i.id })}>Comparaître</button>
+  </article>;
+
+  const balance = tribunal && trial?.step === "deliberation" ? deliberateV147(tribunal, trial) : null;
 
   return <section className={`${justiceStyles.group} ${styles.tribunal}`} aria-labelledby="tribunal-v147-heading" data-tribunal-v147={status.label}>
     <p className={justiceStyles.eyebrow}>CODE D&apos;HONNEUR · TRIBUNAL DU CLAN</p>
@@ -77,16 +158,26 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
       : "Aucune infraction enregistrée. Le tribunal ne juge que des actes établis, avec leurs témoins et leurs traces.")}</p>
 
     {!trial && pending.length > 0 && <div className={justiceStyles.cards}>
-      {pending.map(i => <article key={i.id}>
-        <h4>{kindLabel(i.kind)}</h4>
-        <p>{JUDGE_LABELS_V147[i.jurisdiction === "inter-clan" ? "adjudicator" : "clan-elder"]} juge cette affaire {i.jurisdiction === "inter-clan" ? "entre clans" : "interne"}. Barème : {GRAVITY_LABELS_V147[baseGravityV147(tribunal!, i)]}.</p>
-        <p>{i.witnesses.length} témoin(s) et {i.traces.length} trace(s) enregistrés.</p>
-        <button type="button" disabled={status.definitiveExile} onClick={() => perform({ type: "open-trial", infractionId: i.id })}>Comparaître</button>
-      </article>)}
+      {pending.slice(0, 4).map(renderCase)}
+      {pending.length > 4 && <details className={styles.history}>
+        <summary>Autres affaires en attente ({pending.length - 4})</summary>
+        {pending.slice(4).map(renderCase)}
+      </details>}
     </div>}
 
-    {trial && infraction && <section className={justiceStyles.confirm} aria-labelledby="tribunal-v147-trial">
+    {trial && infraction && <>
+      {trial.summonsReceipt && <p>Comparution sur accusé n° {trial.summonsReceipt} · {JUDGE_LABELS_V147[trial.judge]}</p>}
+      {renderRelay(infraction)}
+    </>}
+    {trial && infraction && status.trialAdjourned && <section className={justiceStyles.confirm} aria-labelledby="tribunal-v147-adjourned">
+      <h4 id="tribunal-v147-adjourned">Audience ajournée · {kindLabel(infraction.kind)}</h4>
+      <p>{JUDGE_LABELS_V147[trial.judge]} reprendra à l’étape « {STEP_LABELS[trial.step]} ». Les pièces et les témoignages déjà entendus restent conservés. Aucun verdict n’a été prononcé dans cette affaire.</p>
+      <button type="button" onClick={() => perform({ type: "resume-trial" })}>Reprendre l&apos;audience</button>
+    </section>}
+
+    {trial && infraction && !status.trialAdjourned && <section className={justiceStyles.confirm} aria-labelledby="tribunal-v147-trial">
       <h4 id="tribunal-v147-trial">Procès · {kindLabel(infraction.kind)}</h4>
+      <p>{tribunalOriginLabelV147(infraction)}</p>
       <p>{JUDGE_LABELS_V147[trial.judge]} préside. Barème : {GRAVITY_LABELS_V147[baseGravityV147(tribunal!, infraction)]}.</p>
       <ol className={styles.steps}>{(Object.keys(STEP_LABELS) as (keyof typeof STEP_LABELS)[]).map(step =>
         <li key={step} aria-current={trial.step === step ? "step" : undefined}>{STEP_LABELS[step]}</li>)}</ol>
@@ -97,12 +188,14 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
 
       {trial.step !== "accusation" && <div className={styles.columns}>
         <div><h4>Pièces de l&apos;accusation</h4><ul>
-          {accusationCaseV147(infraction).traces.map(t => <li key={t.id}>{TRACE_KIND_LABELS_V147[t.kind]} · {t.label}</li>)}
+          {accusationCaseV147(infraction).traces.map(t => <li key={t.id}>{TRACE_KIND_LABELS_V147[t.kind]} · {t.label}
+            {t.copyOf && <em> · copie de « {infraction.traces.find(item => item.id === t.copyOf)?.label} »</em>}</li>)}
           {accusationCaseV147(infraction).witnesses.map(w => <li key={w.id}>Témoin à charge · {w.name}</li>)}
           {!accusationCaseV147(infraction).traces.length && !accusationCaseV147(infraction).witnesses.length && <li>Aucune pièce présentée.</li>}
         </ul></div>
         <div><h4>Ta défense</h4><ul>
           {defenseTraces(infraction).map(t => <li key={t.id}>{TRACE_KIND_LABELS_V147[t.kind]} · {t.label}
+            {t.refutes && <em> · vise uniquement « {infraction.traces.find(item => item.id === t.refutes)?.label} »</em>}
             {trial.presentedTraceIds.includes(t.id) ? <strong> — présentée, {SHOWS_LABELS[t.shows]}</strong>
               : trial.step === "defense" && <button type="button" onClick={() => perform({ type: "present-evidence", traceId: t.id })}>Présenter</button>}
           </li>)}
@@ -116,8 +209,12 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
 
       {trial.step === "defense" && <div className={justiceStyles.actions}><button type="button" onClick={() => perform({ type: "close-evidence" })}>Clore la présentation des preuves</button></div>}
       {trial.step === "witnesses" && <div className={justiceStyles.actions}><button type="button" onClick={() => perform({ type: "close-witnesses" })}>Clore l&apos;audition des témoins</button></div>}
+      {balance && <p>Éléments à charge retenus contre toi · <strong>{balance.accusationItems}</strong>.
+        {balance.dismissed > 0 && <> Observations réfutées · {balance.dismissed}.</>}
+        {balance.autonomous && <> Le clan distingue ton commandement du geste du jeune.</>}</p>}
       {trial.step === "deliberation" && <div className={justiceStyles.actions}><button type="button" onClick={() => perform({ type: "hear-verdict" })}>Entendre le verdict</button></div>}
-      <p>Un procès bien mené (preuve d&apos;une contrainte et témoin qui confirme) peut faire descendre la peine d&apos;un cran. Sans élément à charge ou lorsqu&apos;une preuve contraire est présentée, l&apos;acte n&apos;est pas établi et aucune peine n&apos;est prononcée.</p>
+      <div className={justiceStyles.actions}><button type="button" onClick={() => perform({ type: "adjourn-trial" })}>Ajourner l&apos;audience</button></div>
+      <p>Un procès bien mené (preuve d&apos;une contrainte et témoin qui confirme) peut faire descendre la peine d&apos;un cran. Une copie ne compte qu&apos;avec son original. Une réfutation ciblée écarte uniquement la pièce désignée et ses copies. Sans élément retenu contre toi, le clan ne prononce aucune peine.</p>
     </section>}
 
     {tribunal?.reparation && <section className={justiceStyles.detention} aria-labelledby="tribunal-v147-reparation">
@@ -144,9 +241,11 @@ export default function HonorTribunalPanelV147({ save, onCommit, onNotify }: Hon
     </section>}
 
     {tribunal && tribunal.verdicts.length > 0 && <details className={styles.history}><summary>Verdicts rendus ({tribunal.verdicts.length})</summary><ul>
-      {tribunal.verdicts.map(v => <li key={v.id}>{kindLabel(tribunal.infractions.find(i => i.id === v.infractionId)?.kind ?? "")} · {OUTCOME_LABELS[v.outcome]}{v.reduced ? " (peine descendue d'un cran)" : ""}{v.definitive ? " · définitif" : ""} · −{v.honorLost} honneur · {JUDGE_LABELS_V147[v.judge]}</li>)}
+      {tribunal.verdicts.map(v => <li key={v.id}>{kindLabel(tribunal.infractions.find(i => i.id === v.infractionId)?.kind ?? "")} · {OUTCOME_LABELS[v.outcome]}{v.reduced ? " (peine descendue d'un cran)" : ""}{v.definitive ? " · définitif" : ""} · −{v.honorLost} honneur · {JUDGE_LABELS_V147[v.judge]}
+        <p>{tribunalOriginLabelV147(tribunal.infractions.find(i => i.id === v.infractionId))}</p>
+        {renderRelay(tribunal.infractions.find(i => i.id === v.infractionId))}</li>)}
     </ul></details>}
 
-    <p className={justiceStyles.limit}>Un biomasque porté conserve le relevé des duels contre Mira et Strand. Un coup mortel après leur désarmement laisse alors une pièce à examiner au procès. Le tribunal juge cet acte selon le code du clan.</p>
+    <p className={justiceStyles.limit}>Le biomasque porté peut conserver une trace de chasse, de duel contre Mira ou Strand, ou de l’arène de la réserve. Pour une sortie du pack, le clan distingue l’acte du jeune de l’ordre donné.</p>
   </section>;
 }

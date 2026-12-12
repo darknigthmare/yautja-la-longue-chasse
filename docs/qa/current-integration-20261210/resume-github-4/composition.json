@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "status": "COMPOSED_NOT_ADMITTED",
+  "base": "d361649b4344638cc45a139bffd2611458d63174",
+  "composedHead": "579a9a0f667f1037d156b19eb4ec40b19f593c2a",
+  "branch": "integration/resume-github-4-suite-20261210",
+  "sources": [
+    {
+      "pr": 312,
+      "sourceHead": "e719cf69027e59c325f28a698e73173767bb84b3",
+      "localMerge": "5d98cf52ab962519de955ebfd8451b5d8f719970"
+    },
+    {
+      "pr": 314,
+      "sourceHead": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+      "localMerge": "2e685672a7128ef20f0f2a8de068a3d38703c34d"
+    },
+    {
+      "pr": 318,
+      "sourceHead": "16084af4470a79508b0f32b3acc2c19b28865965",
+      "localMerge": "052ed6d903dbfdddc7a643afd6f8f9fea7cdd7e3"
+    },
+    {
+      "pr": 319,
+      "sourceHead": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+      "localMerge": "ec284bdef4dacd20d6544bf15417d014fe9cb55c"
+    },
+    {
+      "pr": 320,
+      "sourceHead": "78cd94e850deb8d8873b9b5ec7ca0b04c23ed048",
+      "localMerge": "579a9a0f667f1037d156b19eb4ec40b19f593c2a"
+    }
+  ],
+  "publicPins": {
+    "previous": 676,
+    "current": 691,
+    "new": 15,
+    "addedBytes": 25169092,
+    "previousPinsUnchanged": true,
+    "previousAssetsUnchanged": 21,
+    "previousProvenanceUnchanged": 10
+  },
+  "tests": {
+    "initialRaccords": {
+      "tests": 109,
+      "pass": 98,
+      "fail": 11
+    },
+    "huntEquipmentRemedied": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0
+    },
+    "nativeHandClipsRemedied": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0
+    },
+    "developerCataloguePreservedSymlinks": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0
+    },
+    "clinicalWorkflow": {
+      "tests": 66,
+      "pass": 66,
+      "fail": 0,
+      "skipped": 0
+    },
+    "audio": {
+      "tests": 36,
+      "pass": 36,
+      "fail": 0,
+      "skipped": 0
+    },
+    "skinningWorksite": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gauntletMissionResume": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "log": "inherited-harness/gauntlet-harness-corrected.tap"
+    },
+    "shipFlow": {
+      "status": "ALL_NAMED_CASES_PASSED_IN_SEPARATE_PROCESSES",
+      "uniqueCases": 64,
+      "pass": 64,
+      "fail": 0,
+      "skipped": 0,
+      "passingGroups": 16,
+      "monolithicRunPassed": false,
+      "coverageIndex": "inherited-harness/ship-harness-coverage.json",
+      "assertionCorrection": "Exactly nine campaign writes, including the two real checkpoint biomask receipts; sequence and run lease asserted"
+    }
+  },
+  "typescript": {
+    "full": {
+      "status": "INCOMPLETE",
+      "exitCode": 137
+    },
+    "scoped": {
+      "status": "INCOMPLETE",
+      "exitCode": 137,
+      "targets": 71,
+      "resolvedSources": 3145,
+      "interruptedAt": "app/game/GameClient.tsx",
+      "finalDiagnosticsAvailable": false
+    }
+  },
+  "runtimeAdmitted": false,
+  "browserCombinedQualification": false,
+  "humanArtReview": false,
+  "logs": {
+    "audio-lint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "suite-color-coverage-regenerated.log": {
+      "bytes": 348,
+      "sha256": "e925692904fafc5f40b7f7664d29d65bfc71e21c3ecb3bf1db925ce315971928"
+    },
+    "suite-raccords-remedied.log": {
+      "bytes": 10909,
+      "sha256": "ae1550f98885971acdb6ca4dc0d96a18609cfa2ae589cced3b5a544e13a3ab58"
+    },
+    "ship-wolf-nominal.tap": {
+      "bytes": 413,
+      "sha256": "832d99f616ad95eac611c6726adf137ad76d6dc70bc69a60426c0263ec73d4ae"
+    },
+    "audio-targeted-tests.json": {
+      "bytes": 1383,
+      "sha256": "2ea6ba667513d8c00f6cabf8934e029d9d858c814677656fa7a9b2eaf8fd694e"
+    },
+    "suite-clinical-workflow-tests.log": {
+      "bytes": 7131,
+      "sha256": "9b795cc58edc5a46829a4bcd4116016b362f391b2bc5124ebfe2b8c7dd3ef2d1"
+    },
+    "skinning-worksite-before.tap": {
+      "bytes": 22647,
+      "sha256": "30e32af53e4100dec9ce50a36a5ce0cede55e9d38a91507a2213f43332ed181f"
+    },
+    "audio-lint.json": {
+      "bytes": 401,
+      "sha256": "059a51420bc4d8d6684c98d012dd5bb99984214591af344e019c71aad32064fd"
+    },
+    "suite-hunt-hooks-eslint.log": {
+      "bytes": 267,
+      "sha256": "d52993b6b6b3fff6fb44d29e30c996a83a22d9e55a6f4c48327cccaf46890cf3"
+    },
+    "skinning-worksite-after.tap": {
+      "bytes": 1246,
+      "sha256": "ad15085137e78c443763dcd2084b2e68cbfc1af6955d08bda145b88dda45bf74"
+    },
+    "historical-yautja-color-coverage-d361-receipt.json": {
+      "bytes": 855,
+      "sha256": "2f32e5f1eaecab09ab2a2bcdf178288ae5b35316a59fc1e1b0fa08ba8737576f"
+    },
+    "historical-yautja-color-coverage-d361.json": {
+      "bytes": 654062,
+      "sha256": "d16013febc780ffc6a0c091b0bfa01ad0b8e63e8756d37a447ca63260edfdb6e"
+    },
+    "color-coverage-regeneration.json": {
+      "bytes": 5865,
+      "sha256": "1e845da0c3181f72f06a143f49480c8ac4bab58e184e1e9c1834d99d98a7ddcf"
+    },
+    "inherited-harness-initial-corrected.tap": {
+      "bytes": 1067,
+      "sha256": "a2b121c259b408757ae3d1b1e575aa937073513ca344926ead2839d5485efc81"
+    },
+    "ship-wolf-write-failures.tap": {
+      "bytes": 549,
+      "sha256": "14451dae4555f98e9a5cc25aa40ff0bf737efae6da491f30494e1b721965179e"
+    },
+    "ship-flow-incomplete-heap384.tap": {
+      "bytes": 489,
+      "sha256": "6d0b08bb6622f488416ff9e34399c6f29abea86af1805fccefb981ded52572eb"
+    },
+    "suite-hunt-eslint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "suite-types-scoped.log": {
+      "bytes": 923,
+      "sha256": "aeb1847b5c49cd05113fb6163ba13a0be764dca583003a30e177ef2e106e5cef"
+    },
+    "publication-merge-objects.json": {
+      "bytes": 10423,
+      "sha256": "0b68cb098d4e524a69b7115f37e96b4efd352d438a0cf855e70b72d456dfa727"
+    },
+    "suite-public-input-additions.json": {
+      "bytes": 4978,
+      "sha256": "3a43841df69d71043819c70b9b6b6f4ff298715051f5c261a060599a31e3632a"
+    },
+    "suite-hunt-equipment-remedied.log": {
+      "bytes": 1364,
+      "sha256": "77af03704225dca0b6cd03799f9286e9103714000d2294b3475030b037e89cf0"
+    },
+    "suite-typecheck.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "suite-color-coverage-check.log": {
+      "bytes": 348,
+      "sha256": "e925692904fafc5f40b7f7664d29d65bfc71e21c3ecb3bf1db925ce315971928"
+    },
+    "audio-targeted-tests.log": {
+      "bytes": 4152,
+      "sha256": "c3c2e2c97d97173adf53b1347451cdc389ac9b5264b646568364a2069df81a38"
+    },
+    "suite-raccords-579a9a0.log": {
+      "bytes": 26204,
+      "sha256": "b7361ee0c84e814330e748247407b4bef98da8e60b61ee2b030e957a33cdd967"
+    },
+    "suite-color-coverage-before.log": {
+      "bytes": 30303,
+      "sha256": "b31ec559a6585f5aed6622483d3537bd301a7390295ee820dd57aebd27758879"
+    },
+    "suite-raccords-eslint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "historical-d361-reproduction/01-bible-materialization.log": {
+      "bytes": 645,
+      "sha256": "ac0cb3dfe2fb92dd592f57b96360bb003c848f7cc42bd009667d9614df651bd3"
+    },
+    "historical-d361-reproduction/initial-materialization-paths.json": {
+      "bytes": 24670,
+      "sha256": "1f471e5089bb6e70a9ea171be547b1f0c2e8468e461a613283aa9436233a2031"
+    },
+    "historical-d361-reproduction/initial-materialization.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "historical-d361-reproduction/local-reproduction-progress.json": {
+      "bytes": 1394,
+      "sha256": "900b3030f1d326bef697d54fd245b5a5c1f5c12b907825e865e918527f3c7837"
+    },
+    "historical-d361-reproduction/copy-receipt.json": {
+      "bytes": 1075,
+      "sha256": "323cf4aa64a2ff1c711e7898af2183c9be2dc02d7a953d2ff400e34805ac3f77"
+    },
+    "historical-d361-reproduction/environment.json": {
+      "bytes": 451,
+      "sha256": "f13f1f3ab9f345d81a1169cce3bd7071be650e1d87962e9c63cb06c5a0b6a45c"
+    },
+    "historical-d361-reproduction/initial-materialization.json": {
+      "bytes": 136,
+      "sha256": "a0e9c6a7c44320769ea1245f6d1172251244323f51dd2778d286a3f0b191c001"
+    },
+    "d361649b/official-runtime-failure.json": {
+      "bytes": 679,
+      "sha256": "7c12d310007e4842e859a4963ef2203dce3c79b27209a7da81f7ef4c589f1449"
+    },
+    "d361649b/official-runtime-failure.log": {
+      "bytes": 1314,
+      "sha256": "5fe3791334ba9f404f4de272987f0204a8a27e314d474cd1af1169e32c586d8d"
+    },
+    "inherited-harness/ship-harness-first-launch-diagnostic.tap": {
+      "bytes": 1456,
+      "sha256": "dc770ce551938bc7090addda7598dc52d7a0d9a1059306952515baa803976c21"
+    },
+    "inherited-harness/harness-qualification.md": {
+      "bytes": 2147,
+      "sha256": "07cc5d8e6e40a4549130ff954ec8159b4da14b335dc17357f05ed754aac3c412"
+    },
+    "inherited-harness/ship-harness-group-21-25.tap": {
+      "bytes": 1563,
+      "sha256": "80258c8c638658bc9c1de86732b8c412a77de7b7e05e43fd4f8c3df232be4e1e"
+    },
+    "inherited-harness/ship-harness-group-09-14.tap": {
+      "bytes": 1778,
+      "sha256": "ab5397f596c62aced5ee0a81ad5260fc2d58a038e093a82f0b688a567826c017"
+    },
+    "inherited-harness/ship-harness-group-54-56.tap": {
+      "bytes": 897,
+      "sha256": "1628192257897c9bb97c980216315081234448b90dfcbbbd969da6875b5c0886"
+    },
+    "inherited-harness/ship-harness-group-26-31.tap": {
+      "bytes": 1519,
+      "sha256": "430113ace9d0546f4bd4f493a1ef77197c930453533123f84f0261428b969a45"
+    },
+    "inherited-harness/ship-harness-wolf-failures.tap": {
+      "bytes": 549,
+      "sha256": "14451dae4555f98e9a5cc25aa40ff0bf737efae6da491f30494e1b721965179e"
+    },
+    "inherited-harness/gauntlet-harness-corrected.tap": {
+      "bytes": 1865,
+      "sha256": "e13c3548fe2747e1c254a323b4eb1b081a74b1d5cc9dca24f3297e873ec24077"
+    },
+    "inherited-harness/ship-harness-group-38-42.tap": {
+      "bytes": 1381,
+      "sha256": "e51f841b17a47662ed6320b242e51e24f16406c2536bc01a209317c8be43f455"
+    },
+    "inherited-harness/ship-harness-coverage.json": {
+      "bytes": 14421,
+      "sha256": "64a39807e81dd0573dcf6015b07a2607772bc23f49d87d66414df9b5ed1d143d"
+    },
+    "inherited-harness/ship-harness-group-05-08.tap": {
+      "bytes": 1173,
+      "sha256": "692fe0b69888a70f6faaacbb421ed43848bc1c8fcf752e498cbe75876ee0dcc1"
+    },
+    "inherited-harness/ship-harness-single.tap": {
+      "bytes": 413,
+      "sha256": "832d99f616ad95eac611c6726adf137ad76d6dc70bc69a60426c0263ec73d4ae"
+    },
+    "inherited-harness/ship-harness-serialized.tap": {
+      "bytes": 487,
+      "sha256": "0e49475887c3601eaedff43706f2ce0a32f64cd0fa5af8b991761bad43d8ad80"
+    },
+    "inherited-harness/ship-harness-resume-roster.tap": {
+      "bytes": 2087,
+      "sha256": "e484c27e57547d0e65e6ac00e49719256597c1b42ff87e337ac75bf4bfb986ad"
+    },
+    "inherited-harness/ship-harness-group-48-53.tap": {
+      "bytes": 1765,
+      "sha256": "987551daa24777f90b3184bbd42ef6739d1200238bb83a0bbf0370cfed4303f5"
+    },
+    "inherited-harness/ship-harness-group-33-34.tap": {
+      "bytes": 508,
+      "sha256": "4f202d90313339b59f89521ea095ecf6a77dcc83b4633ea2f5f634120b913f25"
+    },
+    "inherited-harness/ship-harness-group-32-32.tap": {
+      "bytes": 334,
+      "sha256": "4d6693f0aae93a47ef87639702cdb976db3cc7016a8ea0fe2253998e356f55a4"
+    },
+    "inherited-harness/ship-harness-group-43-47.tap": {
+      "bytes": 1441,
+      "sha256": "bef99b37080e3670c1ecddff80f64486fe857bc4ac9c9b0f4daf8ae0bc7b3ebf"
+    },
+    "inherited-harness/ship-harness-group-15-17.tap": {
+      "bytes": 901,
+      "sha256": "16bf2f5c77eba13feba52c2d53e04b2d42d4f0ee43c43401d368e17ea7a3aa53"
+    },
+    "inherited-harness/ship-harness-heap384.tap": {
+      "bytes": 489,
+      "sha256": "6d0b08bb6622f488416ff9e34399c6f29abea86af1805fccefb981ded52572eb"
+    },
+    "inherited-harness/ship-harness-group-18-20.tap": {
+      "bytes": 1489,
+      "sha256": "70c48c72e52528c0cbbc57047f0f316c62875e4acde5202e79a4efada8a399c1"
+    },
+    "inherited-harness/ship-harness-group-35-37.tap": {
+      "bytes": 796,
+      "sha256": "ddc197b98900ca9dfc24f53fd9020c63c042d8706b6621b3284beb6d5c8e7fd6"
+    }
+  },
+  "eslint": {
+    "full": {
+      "status": "INCOMPLETE",
+      "exitCode": 137
+    },
+    "huntOnlyFullConfig": {
+      "status": "INCOMPLETE",
+      "exitCode": 137
+    },
+    "huntHooks": {
+      "status": "PASS_SCOPED",
+      "errors": 0,
+      "warnings": 0,
+      "rules": [
+        "react-hooks/rules-of-hooks",
+        "react-hooks/exhaustive-deps"
+      ],
+      "sourceSha256": "f62810f4212dfefbdedd70017bb3fcf54bdc75bfc0dd9e5604515a5e6831dd2c",
+      "sourceStable": true
+    }
+  },
+  "colorCoverage": {
+    "beforeCheckExit": 1,
+    "afterCheckExit": 0,
+    "historicalSource": "d361649b4344638cc45a139bffd2611458d63174",
+    "report": "color-coverage-regeneration.json",
+    "sourceInputsVerified": 13,
+    "artInputsChangedByRegeneration": false
+  },
+  "sourceIntegrity": {
+    "allFiveFixedHeadsAreAncestors": true,
+    "deletedPathsSinceBase": [],
+    "declaredSourceInputs": 3261,
+    "allDeclaredPathsPresentInGitOrIncludedNewFiles": true,
+    "unchangedDependencyLockSha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+  },
+  "historicalOfficialRuntimeFailure": {
+    "sourceCommit": "d361649b4344638cc45a139bffd2611458d63174",
+    "workflowRunId": 48553172861,
+    "jobId": 149175292766,
+    "node": "22.23.5",
+    "exitCode": 1,
+    "officialCandidateProduced": false,
+    "receipt": "d361649b/official-runtime-failure.json"
+  },
+  "commands": {
+    "initialRaccords": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/hunter-equipment-traversal-v258.test.mjs",
+      "tests/hunter-equipment-hunt-integration-v258.test.mjs",
+      "tests/hunter-knee-guards-v259.test.mjs",
+      "tests/hunter-native-hand-clip-v259.test.mjs",
+      "tests/biomask-clinical-inspection-v1.test.mjs",
+      "tests/biomask-inspection-v1.test.mjs",
+      "tests/user-hunter-mask-runtime.test.mjs",
+      "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "tests/phg-device-lifecycle-native-v281.test.mjs",
+      "tests/isles-vocal-occlusion-v281.test.mjs",
+      "tests/reserve-hunt-native-mobility-v1.test.mjs",
+      "tests/reserve-capture-v242-protection-v5.test.mjs",
+      "tests/dev-travel-recent-additions-20261210.test.mjs"
+    ],
+    "clinicalWorkflow": [
+      "node",
+      "--preserve-symlinks",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/player-prosthetics-v1.test.mjs",
+      "tests/player-prosthetics-browser-reload-v1.test.mjs",
+      "tests/player-prosthetics-return-v1.test.mjs",
+      "tests/player-prosthetics-visual-v1.test.mjs",
+      "tests/clinical-inspection-regression.test.mjs",
+      "tests/clinical-biomask-enforcer-coexistence.test.mjs",
+      "tests/campaign-checkpoint-navigation-v1.test.mjs"
+    ],
+    "huntEquipmentRemedied": [
+      "node",
+      "--preserve-symlinks",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/hunter-equipment-hunt-integration-v258.test.mjs"
+    ],
+    "nativeClipsAndCatalogueRemedied": [
+      "node",
+      "--preserve-symlinks",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/hunter-equipment-hunt-integration-v258.test.mjs",
+      "tests/hunter-native-hand-clip-v259.test.mjs",
+      "tests/dev-travel-recent-additions-20261210.test.mjs"
+    ],
+    "colorRegenerator": [
+      "node",
+      "scripts/audit-yautja-color-coverage.mjs"
+    ],
+    "colorChecker": [
+      "node",
+      "scripts/audit-yautja-color-coverage.mjs",
+      "--check"
+    ],
+    "fullTypes": [
+      "node",
+      "--max-old-space-size=3072",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--incremental",
+      "false"
+    ],
+    "scopedTypes": {
+      "argv": [
+        "node",
+        "--max-old-space-size=3072",
+        "scripts/check-restoration-types-20261208.mjs"
+      ],
+      "environment": {
+        "YAUTJA_RESTORATION_TYPES_BASE": "d361649b4344638cc45a139bffd2611458d63174"
+      }
+    }
+  },
+  "remediationAttempts": [
+    {
+      "log": "suite-raccords-remedied.log",
+      "exitCode": 1,
+      "tests": 23,
+      "pass": 15,
+      "fail": 8,
+      "resolved": [
+        "Developer catalogue React resolution: 9/9",
+        "Exact native hand clipping inputs: 3/3"
+      ],
+      "remaining": "Canvas fixture document.baseURI was still absent after adding URL; no failed assertions removed"
+    },
+    {
+      "log": "suite-hunt-equipment-remedied.log",
+      "exitCode": 0,
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "resolved": [
+        "URL and document.baseURI match the Canvas runtime environment; all equipment/clinical assertions kept"
+      ]
+    }
+  ],
+  "publication": {
+    "mergeMapping": "publication-merge-objects.json",
+    "sourceParentHeadsPreserved": true,
+    "mergeTreesMatchLocal": true,
+    "commonCommitPublicationPending": true
+  },
+  "whitespaceCheck": {
+    "sourceAndDocuments": "PASS",
+    "rawEvidenceLogsRetainOriginalTrailingWhitespace": true,
+    "excludedFromWhitespaceOnlyCheck": [
+      "docs/qa/current-integration-20261210/resume-github-4/**/*.log",
+      "docs/qa/current-integration-20261210/resume-github-4/**/*.tap"
+    ],
+    "rawEvidenceBytesNotModified": true
+  }
+}

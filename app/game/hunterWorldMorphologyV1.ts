@@ -30,13 +30,16 @@ export function hunterWorldMorphologyV1(appearance: Partial<HunterAppearance> = 
   const modularBody = userHunterVariantById(appearance.userVariant?.variantId);
   const profileId = !modularBody || hunterMorphologyMatchesModularBodyV253(appearance.morphologyProfileIdV185, modularBody.id)
     ? appearance.morphologyProfileIdV185 : undefined;
-  const augmented = !modularBody && profileId === "assassin-upgrade-screen" && morph === "super";
+  const augmented = profileId === "assassin-upgrade-screen" && morph === "super";
+  const augmentedProxy = augmented && !modularBody;
   const stature = augmented ? 1.46 : HUNTER_WORLD_STATURE_V1[morph];
   return {
     bodyMorphId: morph, buildId, profileId: profileId ?? morph,
     heightScale: stature * build.height,
-    widthScale: stature * build.width * (augmented ? 1.08 : 1),
-    artStatus: augmented ? "anatomical-proxy-awaiting-dedicated-digitigrade-body" as const
+    // The dedicated Assassin cutout already carries its broader shoulders;
+    // only the historical Super fallback needs the additional width proxy.
+    widthScale: stature * build.width * (augmentedProxy ? 1.08 : 1),
+    artStatus: augmentedProxy ? "anatomical-proxy-awaiting-dedicated-digitigrade-body" as const
       : modularBody ? "modular-body-with-authored-world-scale" as const
         : "native-body-with-authored-world-scale" as const,
   };

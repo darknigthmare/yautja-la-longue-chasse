@@ -1,0 +1,5 @@
+{"executable":"/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","args":["scripts/qa-fps-reference-20261212.mjs"],"envOverrides":{"FPS_REFERENCE_FAMILIES":"classic,avp,feral","FPS_REFERENCE_FORMATS":"reference-4x3","FPS_REFERENCE_CASES":"[{\"key\":\"weapon:wristblades\",\"action\":\"idle\",\"state\":\"folded\",\"mode\":null}]","FPS_REFERENCE_HOST":"gallery","FPS_REFERENCE_OUTPUT":"production/fps-reference-20261212/final/gallery-folded"}}
+Technical local route (only while this process runs): http://127.0.0.1:38567/
+PASS native fallback classic reference-4x3 rest idle
+PASS native fallback avp reference-4x3 rest idle
+PASS native fallback feral reference-4x3 rest idle

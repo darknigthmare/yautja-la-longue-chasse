@@ -1,3 +1,4 @@
+import { assertProducedArsenalSourceCompositionV329 } from "./helpers/produced-arsenal-sources-v329.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -8,6 +9,8 @@ import { build } from "esbuild";
 const source = JSON.parse(await readFile("production/phg-mimicry-arsenal-20261209/art/compiled-arsenal.json", "utf8"));
 const review = JSON.parse(await readFile("production/phg-mimicry-arsenal-20261209/art/generation-review.json", "utf8"));
 const manifest = JSON.parse(await readFile("app/game/data/producedArsenal.json", "utf8"));
+const revisions = JSON.parse(await readFile("production/phg-mimicry-arsenal-20261210/v280/art/compiled-revisions.json", "utf8")).revisions;
+const revisionById = Object.fromEntries(revisions.map(revision => [revision.modelId, revision]));
 const bundle = await build({ stdin: { contents: `export * from "./app/game/producedArsenal";
   export * from "./app/game/hunterRig";`, resolveDir: process.cwd(), loader: "ts" },
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent" });
@@ -18,18 +21,22 @@ const expected = {
 };
 
 test("five PHG identities compile with their exact generated native bytes and additive source rows", async () => {
-  assert.equal(M.PRODUCED_ARSENAL.length, manifest.entries.length);
-  assert.equal(M.PRODUCED_ARSENAL_ASSETS.length, manifest.assets.length);
+  assertProducedArsenalSourceCompositionV329(M);
   assert.equal(source.assets.length, 5);
   assert.equal(review.pixelEditsApplied, false);
+  assert.deepEqual(Object.keys(expected).filter(id => revisionById[id]), ["elder-sword-phg", "feral-crossbolt-gun-phg"],
+    "only Elder Sword and Feral Crossbolt change defaults among the five V275 identities");
   for (const [id, family] of Object.entries(expected)) {
-    const entry = M.producedArsenalById(id), asset = M.producedArsenalEntryVisual(entry);
+    const entry = M.producedArsenalById(id), asset = manifest.assets.find(row => row.id === id);
+    const historicalEntry = revisionById[id]?.baseEntry ?? manifest.entries.find(row => row.id === id);
     assert.equal(entry.binding.id, family);
-    assert.equal(entry.defaultAssetId, id);
+    assert.equal(entry.defaultAssetId, revisionById[id]?.asset.id ?? id);
+    assert.equal(M.producedArsenalEntryVisual(entry).id, entry.defaultAssetId);
     assert.equal(entry.canonicalFidelity, "not-certified-1-to-1");
     assert.equal(entry.artStatus, "generated-unvalidated");
-    assert.deepEqual(manifest.entries.find(row => row.id === id), source.entries.find(row => row.id === id));
-    assert.deepEqual(manifest.assets.find(row => row.id === id), source.assets.find(row => row.id === id));
+    assert.deepEqual(historicalEntry, source.entries.find(row => row.id === id));
+    assert.deepEqual(entry.binding, historicalEntry.binding);
+    assert.deepEqual(asset, source.assets.find(row => row.id === id));
     const bytes = await readFile(`public${asset.src}`), receipt = review.images.find(row => row.id === id);
     assert.equal(createHash("sha256").update(bytes).digest("hex"), receipt.sha256);
     assert.equal(asset.sha256, receipt.sha256);
@@ -52,7 +59,7 @@ test("equipping a PHG model selects its functional family without granting or mu
     assert.strictEqual(selected.save.inventory, save.inventory);
     assert.equal(selected.save.ownerMarker, "preserved");
     assert.equal(M.selectedProducedArsenal(selected.save.appearance, family).id, id);
-    assert.equal(M.producedArsenalVisualFor(selected.save.appearance, family).id, id);
+    assert.equal(M.producedArsenalVisualFor(selected.save.appearance, family).id, revisionById[id]?.asset.id ?? id);
     assert.deepEqual(M.normalizeProducedArsenalSelections(JSON.parse(JSON.stringify(selected.save.appearance.producedArsenalSelections))), { [family]: id });
     const locked = { ...save, inventory: { ...save.inventory, unlockedWeaponIds: ["wristblades"] } };
     assert.equal(M.equipProducedArsenal(locked, id).failure, "locked");
@@ -104,6 +111,13 @@ root=pathlib.Path.cwd()
 spec=importlib.util.spec_from_file_location('builder',root/'scripts/build-produced-arsenal-manifest.py')
 builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
 current=json.loads((root/'app/game/data/producedArsenal.json').read_text())
+revisions=json.loads((root/'production/phg-mimicry-arsenal-20261210/v280/art/compiled-revisions.json').read_text())['revisions']
+# V275 is still proved against its exact historical source. The V280 overlay
+# has its own integration/byte tests and must not redefine these five records.
+revised_ids={row['asset']['id'] for row in revisions}
+bases={row['modelId']:row['baseEntry'] for row in revisions}
+current['assets']=[row for row in current['assets'] if row['id'] not in revised_ids]
+current['entries']=[copy.deepcopy(bases.get(row['id'],row)) for row in current['entries']]
 source=json.loads((root/'production/phg-mimicry-arsenal-20261209/art/compiled-arsenal.json').read_text())
 ids={row['id'] for row in source['entries']}
 prior=copy.deepcopy(current)
@@ -121,7 +135,7 @@ with tempfile.TemporaryDirectory(prefix='phg-v275-missing-source-') as name:
     else:raise AssertionError('Sparse source loss must not silently erase five installed models')
 print(json.dumps({'nativeImagesVerified':len(source['assets']),'additions':len(ids),'preservedAssets':len(prior['assets']),'preservedEntries':len(prior['entries']),'idempotent':True,'missingSourceRejected':True}))
 `], { encoding: "utf8" }));
-  assert.deepEqual(result, { nativeImagesVerified: 5, additions: 5, preservedAssets: manifest.assets.length - 5,
+  assert.deepEqual(result, { nativeImagesVerified: 5, additions: 5, preservedAssets: manifest.assets.length - revisions.length - 5,
     preservedEntries: manifest.entries.length - 5, idempotent: true, missingSourceRejected: true });
 });
 

@@ -1,0 +1,25 @@
+{
+  "scope": "Historical diagnostic only. This exploratory seed used 1900 honor and therefore normalized to Blooded. Final Elder proof is browser/report.json.",
+  "generatedAt": "2026-12-10T12:04:34.429Z",
+  "frontendSourceSha256": "3786a41bec61db11594da60a2514a85f932eddc0b06810d95bde627b6c5d1979",
+  "observation": {
+    "message": "L’héritier est déjà conservé dans la partie 2, mais son ouverture n’est pas confirmée. Utilisez Continuer pour le reprendre. L’enregistrement a été refusé avant son démarrage (stockage plein ou inaccessible). Les archives existantes sont intactes.",
+    "activeSlotId": 1,
+    "persistedHeirOwner": "2026-12-10T12:04:33.641Z",
+    "writes": [
+      {
+        "key": "yautja-long-hunt.campaign-slot.2",
+        "bytes": 13542,
+        "fault": false
+      },
+      {
+        "key": "yautja-long-hunt.archive-transfer",
+        "bytes": 47710,
+        "fault": true
+      }
+    ]
+  },
+  "warnings": [
+    "Activation-failure advice says Continuer, although active slot 1 remains the source; recovery requires Charger une partie, slot 2."
+  ]
+}

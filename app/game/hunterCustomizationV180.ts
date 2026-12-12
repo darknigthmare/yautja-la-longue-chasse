@@ -52,6 +52,14 @@ export const HUNTER_FACE_MANDIBLES_V180 = [
   { id: "asymmetric", label: "Mandibules asymétriques" },
 ] as const;
 
+export const HUNTER_FACE_TUSKS_V264 = [
+  { id: "natural", label: "Crocs naturels" },
+  { id: "long", label: "Crocs allongés" },
+  { id: "hooked", label: "Crocs recourbés" },
+  { id: "broken-left", label: "Croc gauche écourté" },
+  { id: "broken-right", label: "Croc droit écourté" },
+] as const;
+
 export const HUNTER_FACE_EYES_V180 = [
   { id: "natural", label: "Regard naturel" },
   { id: "clouded", label: "Œil opacifié" },
@@ -89,7 +97,7 @@ export const HUNTER_BACK_ARMORS_V180 = [
 ] as const;
 
 type V180Fields = Pick<HunterAppearance,
-  "bodyBuildIdV180" | "dreadAdornmentIdV180" | "faceMandiblesIdV180" |
+  "bodyBuildIdV180" | "dreadAdornmentIdV180" | "faceMandiblesIdV180" | "faceTusksIdV264" |
   "faceEyesIdV180" | "backpackIdV180" | "backArmorIdV180" | "cyberneticsV180">;
 
 function optionId<T extends { id: string }>(list: readonly T[], value: unknown): value is T["id"] {
@@ -110,6 +118,9 @@ export function normalizeHunterExtrasV180(source: Record<string, unknown>, morph
   if (optionId(HUNTER_FACE_MANDIBLES_V180, source.faceMandiblesIdV180) &&
       source.faceMandiblesIdV180 !== "natural") {
     extras.faceMandiblesIdV180 = source.faceMandiblesIdV180;
+  }
+  if (optionId(HUNTER_FACE_TUSKS_V264, source.faceTusksIdV264) && source.faceTusksIdV264 !== "natural") {
+    extras.faceTusksIdV264 = source.faceTusksIdV264;
   }
   if (optionId(HUNTER_FACE_EYES_V180, source.faceEyesIdV180) &&
       source.faceEyesIdV180 !== "natural") {

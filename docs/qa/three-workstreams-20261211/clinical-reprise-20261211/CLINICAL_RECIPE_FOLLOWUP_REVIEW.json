@@ -1,0 +1,20 @@
+{
+  "reviewedOn": "2026-12-11",
+  "status": "REVIEWED_SYNTAX_ONLY_BROWSER_PENDING",
+  "path": "scripts/qa-player-prosthetics-legs-v1.mjs",
+  "sha256": "1b5a94edd072c8bcd53b5d87342cc800166b591bd1fe319dc5b614a81411e904",
+  "bytes": 26523,
+  "changes": [
+    "Preserve native weapon slots in clinical fixture.",
+    "Use explicit protected replacement only for declared fixture resets; ordinary clinical actions retain guarded writes.",
+    "Stop the completed esbuild service before Chromium.",
+    "Restart independent morphology inspections with exact real-writer storageState.",
+    "Restore pose, orientation, live state and frozen phase through fixture controls after each browser restart.",
+    "Assert unchanged campaign bytes plus requested side and morphology; every matrix row remains a frozen mirrored run."
+  ],
+  "requiredChecks": 19,
+  "requiredCaptures": 4,
+  "syntaxCheckExitCode": 0,
+  "browserExecutedOnThisFinalRecipe": false,
+  "historicalEvidence": "CLINICAL_REPRISE_2026-12-11.json retains the actual earlier recipe hashes and incomplete runs. No previous captures qualify this later recipe."
+}

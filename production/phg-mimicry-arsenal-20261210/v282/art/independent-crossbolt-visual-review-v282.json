@@ -1,0 +1,67 @@
+{
+  "schema": "yautja.crossbolt-independent-visual-review.v282",
+  "status": "REVIEWED_WITH_LIMITS",
+  "reviewedAtUtc": "2026-12-10T13:03:59.404457+00:00",
+  "reviewer": "independent audio_face_audit agent",
+  "asset": {
+    "path": "public/assets/phg-crossbolt-v282/crossbolt.png",
+    "bytes": 203731,
+    "sha256": "d4c6818f1c8a183458336a5cce7a57550fbe11ff7efc88ce3967314eed07c5a9"
+  },
+  "styleReference": {
+    "path": "public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+    "bytes": 913133,
+    "sha256": "d12932916f1fe79fa17d402deedb8767c7065cfa0506e48da4f9b560bfb78fd4"
+  },
+  "referenceImagesReviewed": [
+    {
+      "id": "feral-steam-06",
+      "bytes": 401533,
+      "sha256": "2a0e535ae005f8b989d0746a77666c6c497e56c922da9f7efab1086c85214c05",
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_7798b489ba651877473e4dd6cb0df44cfa6868c2.1920x1080.jpg?t=1764096521"
+    },
+    {
+      "id": "feral-steam-08",
+      "bytes": 639176,
+      "sha256": "9de5a16f3689082d256274efa329ba7df8eae0fde178f540e92dd9ba475b35c0",
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_ad282e3c37b7edaf1bf4ec8c4005d8839b8e502d.1920x1080.jpg?t=1764096521"
+    },
+    {
+      "id": "feral-steam-09",
+      "bytes": 514480,
+      "sha256": "71f82ced165ef4d44aab8710ef52d8c45f3909c54d87581b2179e4d4c10cd757",
+      "source_page": "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_54e75ac6e8eb37c3a8181a31fadab44e82dbb8a9.1920x1080.jpg?t=1764096521"
+    }
+  ],
+  "observations": [
+    "The generated sprite is a single straight narrow bolt with a small blunt cylindrical rear collar at left and a long tapered point at right. Both ends are present and separated from the image boundary.",
+    "Steam 06, 08 and 09 show a similarly simple straight projectile above the gun rails, pointing to the left in those views. Its visible silhouette has no broad arrowhead, fletching, glyphs or ornamental attachments. The generated orientation is reversed relative to those screenshots and can be handled by the existing draw transform.",
+    "The dark weathered metal and muted edge highlights are consistent in visual style with the existing V280 Feral Crossbolt gun sprite. The bolt does not introduce red emission or the gun body's three red lights as projectile decorations.",
+    "No detached decoration, invented emblem, skull, ribbon, fin or luminous ornament is visible in the reviewed bolt. Its rear collar and exact taper remain interpretations of the limited visible reference.",
+    "RGBA transparency is present. The alpha>=128 silhouette is one connected component, bounds [103,338,2068,386], with all outer image borders transparent. There is no opaque rectangular background."
+  ],
+  "alphaEvidence": "independent-crossbolt-alpha-v282.json",
+  "alphaDetails": {
+    "coreMedianAlpha": 252,
+    "core90thPercentileAlpha": 253,
+    "opaque255Pixels": 13,
+    "alphaAtLeast250Pixels": 49562,
+    "faintPixelsWithAlpha1Through7": 22660,
+    "note": "Most of the body is nearly opaque (median alpha 252 for the core), not exactly 255. Very faint fringe pixels extend outside the core bounds; using the declared core crop avoids the large empty canvas margins. No pixels were changed."
+  },
+  "blockingPixelDefectsObserved": [],
+  "limits": [
+    "The publisher screenshots are oblique, small and partly occluded by the gun; they do not establish exact bolt dimensions, cap construction, underside or an orthographic reference.",
+    "This is a qualitative automated-agent visual review plus read-only alpha measurements, not human artistic approval or 1:1 canonical certification.",
+    "Native in-game flight, loaded-state visibility, scale and attachment remain the separate rendering integration qualification."
+  ],
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "humanArtReviewGranted": false,
+  "imageEditingPerformed": false,
+  "originalPixelBytesPreserved": true,
+  "independentEquipmentIdentityAdded": false
+}

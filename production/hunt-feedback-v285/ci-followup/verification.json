@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-11T13:50:19.002210+00:00",
+  "status": "PASS",
+  "baseCommit": "b0e1d1af03a3f3b27cba692e41832bb583cad14f",
+  "changes": [
+    "End the native victory only after accepted deposit of its own specimen, before snapshot/persistence.",
+    "Bind the real cancelFieldTrophyVictoryV282 in the legacy harvest harness.",
+    "Use native pause and capture the actual callback persistence state in the stash regressions."
+  ],
+  "tests": {
+    "counts": {
+      "tests": 168,
+      "pass": 168,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "files": [
+      "tests/hunt-trophy-sprite-art-v284.test.mjs",
+      "tests/hunt-corpse-source-work-points-v284.test.mjs",
+      "tests/hunt-anatomy-ui-v282.test.mjs",
+      "tests/trophy-conservation-presentation-v271.test.mjs",
+      "tests/hunt-corpse-source-fragments-v283.test.mjs",
+      "tests/anatomy-trophy-geometry-v282.test.mjs",
+      "tests/hunt-anatomy-native-v282.test.mjs",
+      "tests/harvest-inventory-v112.test.mjs",
+      "tests/conservation-persistence-ui-v112.test.mjs",
+      "tests/hunter-customization-v146.test.mjs",
+      "tests/hunt-trophy-conservation-v285.test.mjs",
+      "tests/hunt-harvest-runtime-v111.test.mjs",
+      "tests/hunt-field-stash-runtime-v112.test.mjs"
+    ],
+    "log": "tests.tap"
+  },
+  "typecheck": {
+    "targets": [
+      "app/game/HuntCanvas.tsx"
+    ],
+    "loadedSources": 1125,
+    "diagnostics": [],
+    "report": "typecheck/typescript-details.json"
+  },
+  "eslint": {
+    "files": [
+      "app/game/HuntCanvas.tsx",
+      "tests/hunt-field-stash-runtime-v112.test.mjs",
+      "tests/hunt-harvest-runtime-v111.test.mjs"
+    ],
+    "report": "eslint-result.json",
+    "zeroWarnings": true
+  },
+  "browser": {
+    "report": "../conservation/attempt05/report.json",
+    "checks": 22,
+    "passed": 22,
+    "nativeHellHoundChecks": 4,
+    "gestures": 105,
+    "paidJobs": 28,
+    "paidMarks": 98,
+    "reloads": 2,
+    "workshopPngsBeforeNative": 11,
+    "sources": 885,
+    "generatedImages": 11,
+    "servedAssets": 62,
+    "errors": [],
+    "captures": [
+      {
+        "file": "01-real-return-raw.png",
+        "sha256": "1081c55f52e01562f8cc21a590005ccfcf3585a3a27c6857a7f9a1b0ba36960c",
+        "bytes": 974318,
+        "identicalToReviewedAttempt03": true
+      },
+      {
+        "file": "02-cleaning-paid-paused.png",
+        "sha256": "967b8e99367b7e34475002bc8c5844980e87a537a54807c75657488462b2b0d6",
+        "bytes": 64594,
+        "identicalToReviewedAttempt03": true
+      },
+      {
+        "file": "03-paused-after-browser-reload.png",
+        "sha256": "53f3cd01111f20c1c9f55190dc38ca80b712dabe4284747794a4813a57248355",
+        "bytes": 64636,
+        "identicalToReviewedAttempt03": true
+      },
+      {
+        "file": "04-real-stage-cleaned.png",
+        "sha256": "997ef3019af090379dfedbe6f598339995a7dcca774e720c166ef2136154b3f2",
+        "bytes": 991439,
+        "identicalToReviewedAttempt03": true
+      },
+      {
+        "file": "05-real-stage-treated.png",
+        "sha256": "1e6de5f98d7e270f01c9724eb2f5742c2cf88a6ebd2a4b14134fb4fdb67efcb0",
+        "bytes": 988573,
+        "identicalToReviewedAttempt03": true
+      },
+      {
+        "file": "06-real-stage-dried.png",
+        "sha256": "6692f6862fbcb6f9bf18b093673b5a35a65107bcffa45e3189d82024b9a8bff0",
+        "bytes": 987513,
+        "identicalToReviewedAttempt03": true
+      },
+      {
+        "file": "07-real-stage-mounted.png",
+        "sha256": "63c4d718043ec878e8e150073f305b20494e447f4742c9cf1c72a9b4151e3b63",
+        "bytes": 1035050,
+        "identicalToReviewedAttempt03": true
+      },
+      {
+        "file": "08-full-and-partial-permanent-reserve.png",
+        "sha256": "42a972172606d0f7cc4418cac7173c74e8133774c918fac34e1c90b2c3f97cf4",
+        "bytes": 990282,
+        "identicalToReviewedAttempt03": true
+      },
+      {
+        "file": "09-permanent-reserve-after-reload.png",
+        "sha256": "add4e2b4b3e13df86bdf28f51c31f4ece7010f0fc7d074cce2b37b4e8236a79e",
+        "bytes": 981953,
+        "identicalToReviewedAttempt03": true
+      },
+      {
+        "file": "10-hellhound-jaw-native-cut-held-victory.png",
+        "sha256": "8b56ef8904d6c3096d175525d25e7e0f72b2e5e4ba2316b657e2971c8881b0df",
+        "bytes": 128704,
+        "identicalToReviewedAttempt03": true
+      }
+    ]
+  },
+  "finalSourceDriftCheck": [],
+  "priorRemoteCI": {
+    "devTravel": "dev-travel-b0e1d1af.json",
+    "oldFailuresComparison": "baseline-comparison.json",
+    "scope": "These remote results belong to base b0e1d1af. New-head CI is recorded in the PR after this followup is published."
+  },
+  "limitations": [
+    "The new paused-deposit checkpoint flow is covered by native tests; the browser recipe still covers the workshop plus the separate Hell Hound encounter.",
+    "No full played campaign or new artistic canon approval is claimed."
+  ]
+}

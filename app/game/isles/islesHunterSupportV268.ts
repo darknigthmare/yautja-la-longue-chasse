@@ -18,9 +18,10 @@ import { hurtHuntCompanion, type HuntCompanion } from "../systems/huntInsertion"
 import {
   huntMeleeStaminaMultiplier, requestHuntMeleeTechniqueAttack, stepHuntMeleeVerticalReaction, type HuntMeleeTechniqueKind,
 } from "../systems/huntMeleeCombat";
-import { hunterMeleeWeaponFor, resolveHunterWeaponAttack } from "../systems/huntSystems";
+import { resolveWeaponModelGameplay, requestWeaponMechanismFire, weaponMechanismMessage, weaponMeleeDeploymentSeconds } from "../systems/weaponModelGameplay";
 import {
-  ISLES_HUNT_PIXELS_PER_METRE_V268, type IslesEquipmentV268, type IslesPointV268,
+  ISLES_HUNT_PIXELS_PER_METRE_V268, islesMeleeWeaponForV283, islesWeaponModelIdV283, resolveIslesWeaponAttackV283,
+  type IslesEquipmentV268, type IslesPointV268,
   type IslesArsenalTargetV268,
 } from "./islesEquipmentV268";
 
@@ -332,10 +333,10 @@ export function requestIslesHunterTechniqueV268(
   if (!usable(input) || equipment.healRemaining > 0 || !ISLES_HUNTER_TECHNIQUES_V268.some(item => item.id === kind))
     return { accepted: false, reason: "locked" };
   const active = input.loadout.weaponIds[equipment.selected];
-  const weapon = hunterMeleeWeaponFor(active, equipment.ammo[active] ?? Infinity);
+  const weapon = islesMeleeWeaponForV283(equipment, active), modelId = islesWeaponModelIdV283(equipment, weapon);
   if (!input.snapshot.loadout.weaponIds.includes(active) || !input.snapshot.unlockedWeaponIds.includes(active) ||
       !input.snapshot.unlockedWeaponIds.includes(weapon)) return { accepted: false, reason: "not-owned" };
-  const attack = resolveHunterWeaponAttack(weapon, equipment.weapons[weapon]);
+  const attack = resolveIslesWeaponAttackV283(equipment, weapon);
   const cost = attack.staminaCost * huntMeleeStaminaMultiplier(kind);
   if (!Number.isFinite(equipment.stamina) || equipment.stamina < cost) return { accepted: false, reason: "stamina" };
   const reach = attack.meleeReachPx / PX * (kind === "throw" || kind === "execution" ? .62 : .96);
@@ -346,11 +347,22 @@ export function requestIslesHunterTechniqueV268(
     targets.sort((a, b) => distance(input.actor, a) - distance(input.actor, b))[0];
   const result = requestHuntMeleeTechniqueAttack(equipment.melee, { weaponId: weapon,
     damage: attack.damage * equipment.armor.meleeDamageMultiplier, cooldownSeconds: attack.cooldownSeconds,
-    reachPx: attack.meleeReachPx, maxTargetHits: attack.maxTargetHits, noiseLoudness: attack.noiseLoudness, noiseRadius: attack.noiseRadius },
+    reachPx: attack.meleeReachPx, maxTargetHits: attack.maxTargetHits, noiseLoudness: attack.noiseLoudness, noiseRadius: attack.noiseRadius,
+    ...(modelId ? { modelId, deploymentSeconds: weaponMeleeDeploymentSeconds(equipment.weaponMechanics,
+      resolveWeaponModelGameplay(weapon, modelId)) } : {}) },
   1, kind, { grounded: input.actor.grounded, targetId: target?.id, targetInRange: !!target,
     targetHealthRatio: target && target.health !== undefined && target.maxHealth && target.maxHealth > 0 ? target.health / target.maxHealth : null,
     targetIsBoss: target?.boss ?? false, targetTelegraphing: target?.telegraphing === true });
   if (!result.accepted) return { accepted: false, reason: "context" };
+  if (modelId) {
+    const mechanism = requestWeaponMechanismFire(equipment.weaponMechanics,
+      resolveWeaponModelGameplay(weapon, modelId), -1, 0, true, { grounded: input.actor.grounded });
+    equipment.weaponMechanics = mechanism.state;
+    if (!mechanism.accepted) {
+      equipment.message = weaponMechanismMessage(mechanism.reason);
+      return { accepted: false, reason: "locked" };
+    }
+  }
   equipment.melee = result.state; equipment.stamina = Math.max(0, equipment.stamina - cost);
   equipment.chargeSeconds = 0; equipment.chargeWeapon = null;
   equipment.message = `${ISLES_HUNTER_TECHNIQUES_V268.find(item => item.id === kind)!.label} engagée.`;

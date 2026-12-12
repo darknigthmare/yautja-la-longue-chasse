@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "version": "V286",
+  "createdAt": "2026-12-11 15:23:26 UTC",
+  "originCommit": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+  "speciesId": "hell-hound-stalker",
+  "partId": "jaw",
+  "excludedPartIds": [
+    "tooth"
+  ],
+  "artStatus": "generated-review-draft",
+  "decision": {
+    "resourceRemoved": "selected-tooth",
+    "catalogueContract": "The closed V282 catalogue admits one selected tooth and a parent jaw containing jaw-core plus selected-tooth. The child-first claim excludes exactly ['tooth']; it does not remove all teeth.",
+    "proceduralContract": "anatomyTrophyGeometryV282.teeth marks only i===1 as the selected tooth; other primitives are retained-tooth. That schematic order is not a pre-existing pixel registration of the V284/V285 PNG.",
+    "graphicCorrespondence": "This V286 edit assigns the selected-tooth slot to the large anterior foreground canine near the centre-bottom, with its crown around x438/y735 and its base around x425/y891 on the 1254x1254 parent canvas. The large opposite canine at image-left and every smaller tooth remain.",
+    "correspondenceStatus": "Explicit local game-art convention, not a claim of canon anatomy or a prior pixel mapping.",
+    "pairedStages": "The raw and cleaned variants remove that same canine. Raw retains only existing tissue; cleaned remains dry bone. No blood or additional gore is added."
+  },
+  "method": {
+    "tool": "image_gen.imagegen",
+    "referencedEdit": true,
+    "programmaticImageEdits": false,
+    "delivery": "Original generated PNG bytes copied with shutil.copyfile; originals retained.",
+    "measurement": "Pillow/NumPy read-only inspection; no raster save, crop, resizing, recolour or alpha cleanup."
+  },
+  "assets": [
+    {
+      "id": "raw-hell-hound-lower-jaw-without-tooth",
+      "path": "public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png",
+      "stage": "raw",
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-7ec86170-41c4-43c6-832b-04647b3f929a.png",
+      "sha256": "a255e143bc560ba4e7f2ce8420733ff18888accb766154f7f5405eade28d7c39",
+      "gitBlobSha": "92a5ca328e6f5585c107db73fbe2650d767d8b98",
+      "bytes": 862178,
+      "copiedByteForByte": true,
+      "reference": {
+        "path": "public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+        "originCommit": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+        "sha256": "8fb5971eacd713d23b0df630fd0da4841cda2a9f5be40c2b6e8979e2042a5918",
+        "gitBlobSha": "5e40be7989bb71d33fea139bf8aeead3b9148de1"
+      },
+      "visualReview": {
+        "missingChildConfirmed": true,
+        "otherAnatomicalElementsRetained": true,
+        "wholeObjectAndOriginalPoseRetained": true,
+        "noAdditionalGore": true,
+        "noTextOrExtraObject": true,
+        "trueTransparency": true,
+        "unchangedCanvasDimensions": true,
+        "limits": "Image generation slightly redraws texture, lighting and antialiasing outside the edited area; this is not pixel-identical to the intact parent. Occupied bounds move by a few pixels. No artistic human validation or native runtime QA is claimed here."
+      }
+    },
+    {
+      "id": "cleaned-hell-hound-lower-jaw-without-tooth",
+      "path": "public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png",
+      "stage": "cleaned",
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-c2bffb60-8e2e-4b8d-8e5a-68f63f4abf2f.png",
+      "sha256": "702644b3d42d7115675d484cc4fe21d28a1f0d26ccd108cfed026fa29da6aba1",
+      "gitBlobSha": "0780ccb5c6ec15a1e16a396ccb52857c0da4792b",
+      "bytes": 867930,
+      "copiedByteForByte": true,
+      "reference": {
+        "path": "public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+        "originCommit": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+        "sha256": "6ff636e06cb2d91f86fa58fab4a89c339a374b14f427ee9a38ea97c358e9cfab",
+        "gitBlobSha": "6be581eb9e4155dd74df9ed183304b8324bb908f"
+      },
+      "visualReview": {
+        "missingChildConfirmed": true,
+        "otherAnatomicalElementsRetained": true,
+        "wholeObjectAndOriginalPoseRetained": true,
+        "noAdditionalGore": true,
+        "noTextOrExtraObject": true,
+        "trueTransparency": true,
+        "unchangedCanvasDimensions": true,
+        "limits": "Image generation slightly redraws texture, lighting and antialiasing outside the edited area; this is not pixel-identical to the intact parent. Occupied bounds move by a few pixels. No artistic human validation or native runtime QA is claimed here."
+      }
+    }
+  ],
+  "integrationBoundary": {
+    "runtimeFilesChanged": false,
+    "registryChanged": false,
+    "anatomyCatalogueChanged": false,
+    "newHarvestRights": false,
+    "testsOrChromiumRun": false,
+    "scaleInstruction": "Keep the parent's pixel-to-world scale and the parent pivot/tip. Measured candidate referenceHeightAtSize62 compensates only for the new occupied projected height; it does not enlarge the partial part to fill a new box."
+  }
+}

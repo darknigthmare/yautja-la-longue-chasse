@@ -1,0 +1,71 @@
+{
+  "version": 261,
+  "method": "Direct visual inspection of generated masters, primary references and final run/climb captures; the three final study selection captures additionally match the previously inspected selection JPEGs byte for byte.",
+  "inspectedCaptures": [
+    {
+      "name": "native-city-neca-short-mount-study-v261-reference",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-21-08-187Z/native-city-neca-short-mount-study-v261-reference.jpg",
+      "sha256": "c03de869791d0540f390f5bd8f9e31c53eed553f0e6900bd240e9a9f21222df3"
+    },
+    {
+      "name": "super-city-neca-short-mount-study-v261-reference",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-21-08-187Z/super-city-neca-short-mount-study-v261-reference.jpg",
+      "sha256": "ae0b3f826af190b38075c526e3a7d040484fa76f6c44010a2e0d7e72b664324f"
+    },
+    {
+      "name": "modular-city-neca-short-mount-study-v261-reference",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-21-08-187Z/modular-city-neca-short-mount-study-v261-reference.jpg",
+      "sha256": "713538d6845ecff21013166f57f5132c9587b8fc7fb59ae0c475ab9c7652f27f"
+    },
+    {
+      "name": "native-climb--1",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-21-08-187Z/native-climb--1.jpg",
+      "sha256": "55b199b7c2a90030c39e4cd5dbd181907f730a4da94ab238e1496a6ac7f48d32"
+    },
+    {
+      "name": "native-run-1",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-21-08-187Z/native-run-1.jpg",
+      "sha256": "fa51b1a81ffdc11b993046d3a82ff401300ba7f52e941a164002b7dfaad51b38"
+    },
+    {
+      "name": "super-run--1",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-21-08-187Z/super-run--1.jpg",
+      "sha256": "6e1582b5298e3d5f63d56bae491f1a0fa3a5eab761c3e850e35d7f4de98ce518"
+    },
+    {
+      "name": "modular-run-1",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-21-08-187Z/modular-run-1.jpg",
+      "sha256": "b1cf131c5b357f0921fe105ca4b52262e8424cbb3cc5ac5e072dd518dcc2c717"
+    },
+    {
+      "name": "modular-climb-1",
+      "path": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-21-08-187Z/modular-climb-1.jpg",
+      "sha256": "596744cfe5880d43397d319d903b7957f096a67890014c3451842079dc3a2520"
+    }
+  ],
+  "findings": [
+    "No brown backdrop visible in actual browser alpha composition.",
+    "Short source post and mounting shoe travel with the complete assembly; no duplicate generic caster support.",
+    "Native Classic and Super place the study near the lower face/shoulder; Hornhead keeps it adjacent to the head rather than the historical HCG crown-level mounting.",
+    "Some of the foot and short post is naturally occluded behind torso and dreadlocks.",
+    "Three-quarter muzzle face remains an artistic limitation. Aperture-centred origin is geometrically tested; no orthographic or 1:1 claim."
+  ],
+  "canonicalFidelity": "not-certified-1-to-1",
+  "fullCampaignRun": false,
+  "selectionByteMatches": [
+    {
+      "name": "native-city-neca-short-mount-study-v261-reference",
+      "sha256": "c03de869791d0540f390f5bd8f9e31c53eed553f0e6900bd240e9a9f21222df3"
+    },
+    {
+      "name": "super-city-neca-short-mount-study-v261-reference",
+      "sha256": "ae0b3f826af190b38075c526e3a7d040484fa76f6c44010a2e0d7e72b664324f"
+    },
+    {
+      "name": "modular-city-neca-short-mount-study-v261-reference",
+      "sha256": "713538d6845ecff21013166f57f5132c9587b8fc7fb59ae0c475ab9c7652f27f"
+    }
+  ],
+  "harnessCorrection": "pose-harness-correction.json",
+  "invalidCrouchViewsCertified": false
+}

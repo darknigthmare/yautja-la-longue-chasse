@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-10T13:45:23.587348+00:00",
+  "status": "FULL_LOCAL_INCOMPLETE_EXPERIMENT_REVERTED",
+  "scope": "Read-only diagnosis of GameClient test process termination; experimental harness cache preserved as evidence and excluded from delivered test source.",
+  "baselineCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "restoration": {
+    "path": "tests/game-client-ship-flow.test.mjs",
+    "matchesHeadBytes": true,
+    "gitDiffEmpty": true,
+    "bytes": 116385,
+    "sha256": "a0700baa826672e7d55b40b698f22208d30d1653edc860cb669ca99ade82e48b",
+    "originalCasesStillRequired": 64,
+    "testAssertionsRemoved": 0,
+    "gameplaySourceChangedByExperiment": false,
+    "timeoutHeapOrConcurrencyOptionsChanged": false
+  },
+  "localSuiteEvidence": [
+    {
+      "phase": "Earlier V282 checkpoint before final suite expansion",
+      "log": {
+        "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-initial.log",
+        "bytes": 43942,
+        "sha256": "e130b2149a61006718836bd284df7eff380efbd63e2bfed25ff6143becd98221"
+      },
+      "exit": {
+        "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-initial-exit.json",
+        "bytes": 72,
+        "sha256": "1c5f5d143f9f5b2a6d82454ec1338a5485562897879590c89c96c282e3e6f3b8"
+      },
+      "pass": 407,
+      "fail": 0,
+      "qualifiesFinal421CaseSource": false
+    },
+    {
+      "phase": "Final expanded suite attempt 1",
+      "log": {
+        "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-interrupted.log",
+        "bytes": 38411,
+        "sha256": "343f4686e2b0348adf0d38a3b735b66507ff622a56f6fa554ef90f94c29b45e7"
+      },
+      "exit": {
+        "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-interrupted-exit.json",
+        "bytes": 72,
+        "sha256": "cc2022eb717dee46a9d70bf9158f219e05b870d2f4ffcde605e9c40b261405ef"
+      },
+      "pass": 357,
+      "failedFileWrappers": 1,
+      "reportedTotal": 358,
+      "gameClientCaseResultsPublished": 0,
+      "gameClientFileDurationMs": 34195.035011
+    },
+    {
+      "phase": "Final expanded suite standalone attempt 2",
+      "log": {
+        "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-standalone-incomplete.log",
+        "bytes": 38416,
+        "sha256": "78895bfd63c6afca0a1c35ec37689e17b26c5fc82b12848db09ff21a7c89d227"
+      },
+      "exit": {
+        "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/phg-continuation-standalone-incomplete-exit.json",
+        "bytes": 148,
+        "sha256": "e53082573c244d48b74823366172f4696f33fda4955f6f60be9d622dbe08e0a7"
+      },
+      "pass": 357,
+      "failedFileWrappers": 1,
+      "reportedTotal": 358,
+      "gameClientCaseResultsPublished": 0,
+      "gameClientFileDurationMs": 121354.467979
+    }
+  ],
+  "isolatedCommand": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/game-client-ship-flow.test.mjs"
+  ],
+  "isolatedAttempts": [
+    {
+      "source": "Original HEAD test",
+      "sourceSha256": "a0700baa826672e7d55b40b698f22208d30d1653edc860cb669ca99ade82e48b",
+      "log": {
+        "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/game-client-ship-flow-isolated-tap.log",
+        "bytes": 504,
+        "sha256": "4cec63aacebddc6256fc1a3983a0557ed7144fec7706de8a9a1fb8e0addcbe18"
+      },
+      "fileDurationMs": 148013.925465,
+      "signal": "SIGKILL",
+      "testCasesPublished": 0,
+      "failedFileWrappers": 1,
+      "shellExitCode": 1
+    },
+    {
+      "source": "Experimental compiled Script/transpilation cache; not delivered",
+      "sourceSha256": "a31d555b318838c07e08adb8ca753e06cf60201e5bdab82a2e9c8f320f1f739e",
+      "log": {
+        "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/game-client-ship-flow-cached-tap.log",
+        "bytes": 502,
+        "sha256": "9ff5a21d23ce60c674dad5e2cfc68ce2d18854d09cb4e8244108c9188c982854"
+      },
+      "fileDurationMs": 12425.570456,
+      "signal": "SIGKILL",
+      "testCasesPublished": 0,
+      "failedFileWrappers": 1,
+      "shellExitCode": 1,
+      "metrics": {
+        "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/game-client-ship-flow-cached-process.json",
+        "bytes": 1042,
+        "sha256": "c61847198eb2220492546e866b48a9e2e897c756c04032a6b1a3efb96b8041c2"
+      },
+      "samples": {
+        "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/game-client-ship-flow-cached-memory.jsonl",
+        "bytes": 5156,
+        "sha256": "41ba02cb5cd57a0bd2d74076c96ba6b70d133f11498e16e850d89d8f93c077ca"
+      }
+    }
+  ],
+  "experimentalPatch": {
+    "path": "production/phg-mimicry-arsenal-20261210/v282/qualification/game-client-cache-experiment.patch",
+    "bytes": 4496,
+    "sha256": "fd8b207a90683de8dd277a704d6458137fd303204e05133debd2342d58285a95",
+    "status": "EXPERIMENTAL_NOT_DELIVERED_NOT_RUNTIME_QUALIFIED",
+    "description": "Caches compiled vm.Script and transpiled source while retaining a fresh environment and script evaluation per fixture. No test bodies were intentionally modified. Independent static review is separate from execution qualification.",
+    "improvementDemonstrated": false,
+    "successful64CaseRun": false
+  },
+  "resourceObservation": {
+    "childRusageMaximumRssKiB": 617336,
+    "rusageScope": "Observer RUSAGE_CHILDREN; not an individually identified test-process memory peak.",
+    "minimumHostAvailableBytes": 1281703936,
+    "procProcessTreeAvailable": false,
+    "emptyProcessSamplesMeaning": "Unavailable process observation. Reported zero observed RSS must not be interpreted as actual zero process memory.",
+    "oomKillProven": false,
+    "kernelOrCgroupKillCauseAvailable": false,
+    "beforeAfterMemoryReductionMeasured": false
+  },
+  "findings": [
+    "Both isolated commands ended because the test child received SIGKILL before the 64 case results were published.",
+    "The available TAP output contains no failed assertion identifying a GameClient behavior regression.",
+    "SIGKILL does not establish the sender or reason; these records do not prove an out-of-memory kill.",
+    "The shorter failed experimental run is not evidence of improved performance or memory use.",
+    "The original test source has been restored byte-for-byte; no test, assertion, gate or runtime requirement is waived."
+  ],
+  "nextGate": {
+    "status": "AWAIT_EXACT_V282_OFFICIAL_CI",
+    "expectedExpandedSuiteCases": 421,
+    "gameClientCasesRequired": 64,
+    "localFinalSuiteSuccessClaimed": false,
+    "admissionAuthorizedByThisReport": false,
+    "furtherHeavyLocalRunsRequested": false
+  }
+}

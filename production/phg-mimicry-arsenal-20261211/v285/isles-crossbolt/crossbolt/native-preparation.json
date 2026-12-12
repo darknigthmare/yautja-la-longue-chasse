@@ -1,0 +1,221 @@
+{
+  "sourceCommit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+  "manifestPath": "tests/fixtures/isles-phg-assets-v284.json",
+  "manifestSha256": "5ba2dd23a494b0f0b311ea7bf67f3796d861e3b0fb162db2af619bb3e4ef74b2",
+  "startedAt": "2026-12-11T10:46:22.270Z",
+  "assets": [
+    {
+      "path": "public/assets/modular-weapons/feral-wrist-shield/centre.png",
+      "gitBlob": "1aa4b1bb6f1d25f3f0665181fa53da37a86cc70f",
+      "bytes": 210651,
+      "sha256": "0ecb41f5d60880d94139c835c25fcfed8a3c47548373d0cea12913c65a972e6b",
+      "readMilliseconds": 8.362820000000056
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-wrist-shield/radial-body.png",
+      "gitBlob": "7c3f30e6de5f83cdc832660519fdb02389facf70",
+      "bytes": 2670271,
+      "sha256": "1907769cbcbeb7bf0fd4d984d44a1cae1b2676af5f14bca94d1188fd69d7abf9",
+      "readMilliseconds": 25.94444800000008
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/crank.png",
+      "gitBlob": "2ebbfbdd5313101322f74956cbea859d95d097d7",
+      "bytes": 35818,
+      "sha256": "f72695733a959111468bcd177248c04f67b79ee0f75b3c661641913f4f3358b1",
+      "readMilliseconds": 9.665579999999977
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/emitter-stem.png",
+      "gitBlob": "f3fedc3c506b55c955a3e093158abe7dc753f0a5",
+      "bytes": 81837,
+      "sha256": "35b8ccab7f5bed243669999a86671112b7bce76249e86c943205b5dd24584b67",
+      "readMilliseconds": 7.240100000000098
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/housing.png",
+      "gitBlob": "e921fbbada0361a17b21605da4219dd5ca461b0b",
+      "bytes": 1388545,
+      "sha256": "f3b705fe4e7bd3790652fae6ee1a53beeb7a593e44abc6a0fe6c8e294ba49f65",
+      "readMilliseconds": 18.423265000000015
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/sonic-dish.png",
+      "gitBlob": "c014a7b413daf271ed1f43a02b70bb7e5e063047",
+      "bytes": 268426,
+      "sha256": "120917b72c8d726fcc8a12e97fe0a583096d1480864c803d629a31fc13bb5362",
+      "readMilliseconds": 10.159974999999918
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/body.png",
+      "gitBlob": "fa28e9ed1b3874ff40aa3c18d5a28e0bb14ee0cd",
+      "bytes": 1107075,
+      "sha256": "1aa226615c87da629933f1937085a24d3f8627189b036307bb751060dac67939",
+      "readMilliseconds": 19.185493000000065
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/lower-flat-spar.png",
+      "gitBlob": "8eeafdcdc330b362f854f9760fdcd51de8d2f700",
+      "bytes": 166747,
+      "sha256": "8fef0a5b2ede0e9de7001cb3e03601a014e227f3f032c0c35d40863586b97d15",
+      "readMilliseconds": 10.200937000000067
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/lower-long-spar.png",
+      "gitBlob": "8cf380d1815032b3fcd86ea140a8e33378b49a2a",
+      "bytes": 114485,
+      "sha256": "33480ee08703a3aa4f06f83f6e87fe11df8451b485c983e536a24fc7fb70e8ae",
+      "readMilliseconds": 10.35603100000003
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/lower-short-spar.png",
+      "gitBlob": "622c556d291811d23cf6983e999ba84d6635077c",
+      "bytes": 82846,
+      "sha256": "0d3cbd43a0fec9ddd5ad0922b658e2347b977a5e9003cc8fb44fd33b1cda3eef",
+      "readMilliseconds": 10.878987999999936
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/upper-flat-spar.png",
+      "gitBlob": "12e31b2f608f15416fe8f9535ad88e14e52c431c",
+      "bytes": 164373,
+      "sha256": "5e20fb21bc4a04d1b00faec176e5df7cd3e4ed2a192fcbb6faced66fa8851693",
+      "readMilliseconds": 10.707359999999994
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/upper-long-spar.png",
+      "gitBlob": "ce5049f5013e5241613258865a1ccb79d1cd6da3",
+      "bytes": 116585,
+      "sha256": "8b2a03f4802a0350e375dabb9cd0fc88ec6cf463f8ea06e49e111428dc369b15",
+      "readMilliseconds": 9.111346000000026
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/upper-short-spar.png",
+      "gitBlob": "276b1bab4f9eee8f33e9ea3e0d99134dedd63d3a",
+      "bytes": 82452,
+      "sha256": "b3612415eb18e4d22ac8eb493935571fdce7d7e236b526afa5ef5294eed2845c",
+      "readMilliseconds": 7.76380800000004
+    },
+    {
+      "path": "public/assets/phg-crossbolt-v282/crossbolt.png",
+      "gitBlob": "5101c1f2e9320370e6e5a57fc4ded9797b3112ec",
+      "bytes": 203731,
+      "sha256": "d4c6818f1c8a183458336a5cce7a57550fbe11ff7efc88ce3967314eed07c5a9",
+      "readMilliseconds": 11.031237000000033
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-wrist-launcher-phg.png",
+      "gitBlob": "51e8ffe16ea3627bc5ff6fe09ec1d775323aa1ac",
+      "bytes": 1755081,
+      "sha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+      "readMilliseconds": 24.29988800000001
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+      "gitBlob": "cde98deb628fd9f50970ce6ffed97913b4fafd0d",
+      "bytes": 913133,
+      "sha256": "d12932916f1fe79fa17d402deedb8767c7065cfa0506e48da4f9b560bfb78fd4",
+      "readMilliseconds": 20.639722000000006
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-wrist-shield-folded.png",
+      "gitBlob": "bd229eeaece9db49acb2ee3000193c20fa4624ec",
+      "bytes": 1324352,
+      "sha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+      "readMilliseconds": 26.846897000000013
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-wrist-shield.png",
+      "gitBlob": "85882c8d8c23a6242f6874fdb327c4baba641dee",
+      "bytes": 2548757,
+      "sha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+      "readMilliseconds": 38.224345000000085
+    },
+    {
+      "path": "public/assets/produced-arsenal/jotun-shock-gauntlet-phg.png",
+      "gitBlob": "5a3e64e6d1d979d4ae347e477a969033d5fcfbb5",
+      "bytes": 1628713,
+      "sha256": "cef77865300a5151c6701a7bf3de334f57ff1bdd098448214235965835bdd67b",
+      "readMilliseconds": 33.6128020000001
+    },
+    {
+      "path": "public/assets/produced-arsenal/witch-scout-drone-phg.png",
+      "gitBlob": "13cbc8a510318a15cb287af09a905aa7219c0ea6",
+      "bytes": 2327668,
+      "sha256": "48ef97d55742870cb66dde981d0e572d6dbd28333b59753f09432a8e72c3dd94",
+      "readMilliseconds": 23.698946999999862
+    },
+    {
+      "path": "public/game/hud/isles/exit-none.png",
+      "gitBlob": "cce75d8c60841e0ae2174f0fac67c552e3d15b35",
+      "bytes": 3814,
+      "sha256": "24bd81cf1ef45ef4c67f5c63a31a5ab10896c824f063a511510c9f2b8dce522b",
+      "readMilliseconds": 8.92845199999988
+    },
+    {
+      "path": "public/game/hud/isles/hunt-human.png",
+      "gitBlob": "65cd66f5679a23fe8be21bae85ddf086e2425126",
+      "bytes": 5223,
+      "sha256": "78fd9e8429c0e6b1fa63a11483d6cbb1cbafa4cd32b3503f2d8595f44052c075",
+      "readMilliseconds": 9.012708999999859
+    },
+    {
+      "path": "public/game/hud/isles/role-demolition.png",
+      "gitBlob": "8726d42d74ed713e81bead7d92e0869c80c587cc",
+      "bytes": 5875,
+      "sha256": "fd998bdef5b01c59b4dbd37db804172c8a0ccc66a5f46bb4e86de25490ee5772",
+      "readMilliseconds": 7.640762999999879
+    },
+    {
+      "path": "public/game/hud/isles/role-marksman.png",
+      "gitBlob": "747704c5e1910f0e0bcc40efd949e88d7ebfae65",
+      "bytes": 5458,
+      "sha256": "a2ae822a52ac97873d412ebc41ff5be9f4ef49728ead6b1a56ba1f9a7a929763",
+      "readMilliseconds": 11.423988000000008
+    },
+    {
+      "path": "public/game/hud/isles/role-medic.png",
+      "gitBlob": "3d83e0391dcf85a5d487332799149fdc607fc84b",
+      "bytes": 5176,
+      "sha256": "6d4e102517295f0fd736b23d19c34e995cb7e88a1b79f750d5a8df0fc858c213",
+      "readMilliseconds": 10.927065000000084
+    },
+    {
+      "path": "public/game/hud/isles/role-tracker.png",
+      "gitBlob": "dc783fc8a3e5bcac5e02a3e1fc7ddb5ecc8560eb",
+      "bytes": 5389,
+      "sha256": "95ba8d24ff17233d70ea48b1d21c52954ce06c46acea80a015f443f14ea79003",
+      "readMilliseconds": 9.35872900000004
+    },
+    {
+      "path": "public/game/hud/isles/role-warden.png",
+      "gitBlob": "a0561e6b0b25681ff58e547148a9d5c1229a97e3",
+      "bytes": 5856,
+      "sha256": "1c6e53e21a96f3c52261cf9aeeaf39736fc1713b024b257325e370bd30a228ca",
+      "readMilliseconds": 10.751821000000064
+    },
+    {
+      "path": "public/game/isles/models/cerf.glb",
+      "gitBlob": "68ba096b60262d4614de63a9d863bc25962bfdbc",
+      "bytes": 593828,
+      "sha256": "baeae087318366783ff2e8a133352946f4fc4996c051d52c1c17525c53422d16",
+      "readMilliseconds": 14.626774999999952
+    },
+    {
+      "path": "public/game/isles/models/lion.glb",
+      "gitBlob": "0e0348ebc6954d2b70c2355514a4f0146163616f",
+      "bytes": 733056,
+      "sha256": "5756531cddb065218b9d3de6d5f30f26749fc43bbe9e99d64042b01f36ec1a29",
+      "readMilliseconds": 13.43447900000001
+    },
+    {
+      "path": "public/audio/manifest.json",
+      "gitBlob": "32ff533597e5b74250fbb72455bc0f21e64501e1",
+      "bytes": 22528,
+      "sha256": "39044a0518b9accf6a9344c9ba9d019b2d00aa047a3b3a6110c9a8d0582f4806",
+      "readMilliseconds": 7.513365999999905
+    }
+  ],
+  "scope": "Exact Git blobs prepared before Chromium; no game state, asset substitution or request-failure exception.",
+  "status": "PASS",
+  "finishedAt": "2026-12-11T10:46:22.718Z"
+}

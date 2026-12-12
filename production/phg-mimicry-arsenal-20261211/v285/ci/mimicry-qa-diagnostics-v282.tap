@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: an unanswered resource CDP request stops delaying the recipe after the diagnostic deadline; late data is discarded
+ok 1 - an unanswered resource CDP request stops delaying the recipe after the diagnostic deadline; late data is discarded
+  ---
+  duration_ms: 1013.012128
+  type: 'test'
+  ...
+# Subtest: a delayed browser CDP setup returns in bounded time and disposes a session that arrives later
+ok 2 - a delayed browser CDP setup returns in bounded time and disposes a session that arrives later
+  ---
+  duration_ms: 1002.057337
+  type: 'test'
+  ...
+# Subtest: an unanswered Performance.enable is also inside the page-session deadline
+ok 3 - an unanswered Performance.enable is also inside the page-session deadline
+  ---
+  duration_ms: 1002.930176
+  type: 'test'
+  ...
+# Subtest: immediate collection failures are reported without failing or passing a gameplay assertion, and attempts stay bounded
+ok 4 - immediate collection failures are reported without failing or passing a gameplay assertion, and attempts stay bounded
+  ---
+  duration_ms: 2.739103
+  type: 'test'
+  ...
+# Subtest: successful observations retain their metrics and remain capped at sixteen
+ok 5 - successful observations retain their metrics and remain capped at sixteen
+  ---
+  duration_ms: 1.694842
+  type: 'test'
+  ...
+# Subtest: an unavailable diagnostic log remains visible as a diagnostic write error without changing gameplay errors
+ok 6 - an unavailable diagnostic log remains visible as a diagnostic write error without changing gameplay errors
+  ---
+  duration_ms: 1.913301
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3654.252781

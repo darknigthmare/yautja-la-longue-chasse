@@ -1,0 +1,575 @@
+{
+  "schema": 1,
+  "baseCommit": "304340431fb143bdad4a5c0a8c1d98c317162744",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": {
+    "number": 323,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "base": "main",
+    "baseSha": "47e43fe35612d761af98f25980b3b424db43290c",
+    "head": "feature/fps-continuation-20261210",
+    "headSha": "304340431fb143bdad4a5c0a8c1d98c317162744",
+    "updatedAt": "2026-12-10T20:50:58Z"
+  },
+  "main": {
+    "name": "main",
+    "sha": "47e43fe35612d761af98f25980b3b424db43290c"
+  },
+  "externalGuides": [
+    {
+      "role": "assets",
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9/skills/disciplines/create-game-assets/SKILL.md",
+      "readCharacters": 8139,
+      "sourceCommit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "readingScope": "External design reference only; no script, package, or engine migration executed."
+    },
+    {
+      "role": "engines",
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9/router/references/custom-engines.md",
+      "readCharacters": 3808,
+      "sourceCommit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+      "readingScope": "External design reference only; no script, package, or engine migration executed."
+    }
+  ],
+  "primaryAccess": [
+    {
+      "id": "stan-winston",
+      "url": "https://www.stanwinstonschool.com/blog/predator-2-making-the-predator-suits",
+      "exitCode": 56,
+      "transportObserved": "CONNECT tunnel failed, response 403",
+      "httpStatus": null,
+      "contentInspected": false,
+      "interpretation": "Fresh primary content was not received. Local attributed reference remains a pointer, not a new source inspection."
+    },
+    {
+      "id": "brian-steele",
+      "url": "https://www.avpgalaxy.net/website/interviews/brian-steele/",
+      "exitCode": 56,
+      "transportObserved": "CONNECT tunnel failed, response 403",
+      "httpStatus": null,
+      "contentInspected": false,
+      "interpretation": "Fresh primary content was not received. Local attributed reference remains a pointer, not a new source inspection."
+    },
+    {
+      "id": "prey-production",
+      "url": "https://www.awn.com/vfxworld/how-prey-forged-new-look-iconic-sci-fi-creature",
+      "exitCode": 56,
+      "transportObserved": "CONNECT tunnel failed, response 403",
+      "httpStatus": null,
+      "contentInspected": false,
+      "interpretation": "Fresh primary content was not received. Local attributed reference remains a pointer, not a new source inspection."
+    }
+  ],
+  "creativeReferenceScope": "Local game art and cultural documents; no new film-frame or licensed-game pixel comparison certified by this audit.",
+  "status": "reference-reading-and-source-measurements-complete; bounded rest-composition reviews recorded; final source and host qualification pending",
+  "localSourceSha256": {
+    "AGENTS.md": "438f35200c84acf7de98bb738b036b9b00ee571be8949bca0f4c1754127ae7ed",
+    "docs/GAMEDEV_AGENT_GUIDE.md": "a25fc2a1c65366428bc02d629a82e5bf56e24bf7c33958a8a70c1c5e83bb3c0f",
+    "docs/gamedev-skill-sources.json": "fec9d88c980d959f1140582029d13fe7c07c2b7a8473a295647bbaacfac3cde5",
+    "docs/campagne/culture-yautja/README.md": "d2cbed2eb257391f61c3759dfa9582a3c9bf34770b2d2b53d096dbc802c9b70b",
+    "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md": "8612ddbbc27ee332b49705d0233328951f8172be150f447cb44210ba63794ff5",
+    "docs/campagne/culture-yautja/GESTES_ET_VOIX.md": "f2c7e797f2384b7278adefd223182df195ff3373a6fd3b6b0d0c394a70d57355"
+  },
+  "recordedAt": "2026-12-10T22:31:09.847Z",
+  "oldSchoolMethodReferences": [
+    {
+      "repository": "id-Software/DOOM",
+      "commit": "a77dfb96cb91780ca334d0d4cfd86957558007e0",
+      "path": "linuxdoom-1.10/p_pspr.c",
+      "url": "https://github.com/id-Software/DOOM/blob/a77dfb96cb91780ca334d0d4cfd86957558007e0/linuxdoom-1.10/p_pspr.c",
+      "symbols": [
+        "P_SetPsprite",
+        "P_FireWeapon",
+        "P_MovePsprites"
+      ],
+      "observed": "The equipped weapon selects its own up/ready/attack/flash state sequences; psprite state owns a sprite and frame.",
+      "scope": "Source-code method read only. No original artwork, WAD content, engine port, or source code copied."
+    },
+    {
+      "repository": "id-Software/DOOM",
+      "commit": "a77dfb96cb91780ca334d0d4cfd86957558007e0",
+      "path": "linuxdoom-1.10/r_things.c",
+      "url": "https://github.com/id-Software/DOOM/blob/a77dfb96cb91780ca334d0d4cfd86957558007e0/linuxdoom-1.10/r_things.c#L644",
+      "symbols": [
+        "R_DrawPSprite",
+        "R_DrawPlayerSprites"
+      ],
+      "observed": "Dedicated player sprite/frame is positioned as an eye-camera screen overlay with sprite offsets and player-sprite scale.",
+      "scope": "Does not establish the contents or licensing of any WAD artwork."
+    }
+  ],
+  "baselineArmArt": {
+    "manifest": "public/game/assets/fps/hands-v1/manifest.json",
+    "status": "generated-unvalidated",
+    "depiction": "original-study-not-certified-1to1",
+    "families": [
+      "classic",
+      "avp",
+      "feral"
+    ],
+    "poses": [
+      "grip",
+      "open",
+      "fist",
+      "pinch"
+    ],
+    "sourceImageCount": 3,
+    "nativeSources": [
+      {
+        "family": "classic",
+        "src": "/game/assets/fps/hands-v1/classic-arms.png",
+        "sha256": "4ad60e45b25f57a891c652883cf80e1b40016c81f31472539d79f88e6de7010c",
+        "canvas": [
+          1024,
+          1536
+        ]
+      },
+      {
+        "family": "avp",
+        "src": "/game/assets/fps/hands-v1/avp-arms.png",
+        "sha256": "c6f8e9fbc1eb741405aed196df95f2fcb39991d499e790df421f5be439ab599d",
+        "canvas": [
+          1024,
+          1536
+        ]
+      },
+      {
+        "family": "feral",
+        "src": "/game/assets/fps/hands-v1/feral-arms.png",
+        "sha256": "7b12c7b378338e73f09c499f48870e5c58c2c7a754f2b96b4361e3133fdbdf0c",
+        "canvas": [
+          1024,
+          1536
+        ]
+      }
+    ],
+    "scope": "These three old generated material studies are reference inputs, not film frames or newly delivered weapon-specific hand sprites."
+  },
+  "cannonGenerationAttempt": {
+    "evidenceOwner": "root",
+    "reportedTool": "image_gen.imagegen",
+    "scope": "One planned three-cannon POV sheet",
+    "httpStatus": 400,
+    "code": "moderation_blocked",
+    "safety_violations": [
+      "illicit"
+    ],
+    "moderation_stage": "output",
+    "request_id": "c482e8a1-2139-4079-87e7-7322f97d58dc",
+    "assetProduced": false,
+    "interpretation": "This output attempt was refused. The error does not establish a general ban on the fictional franchise or a newly authored POV asset."
+  },
+  "scopedCompositionReviews": [
+    {
+      "capture": "production/fps-grips-20261210/anatomy-preflight-01/grip-weapon-yautja-bow-feral-desktop-rest-idle-default.png",
+      "sha256": "c2f0189a493b01e4dec1270918b038376e6d08be6a312687cf859c77d3d86179",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "sourceComparison": "public/game/assets/fps/grips-v2/feral-c.png, C0 right bow-string cell",
+      "state": "desktop rest idle default technical gallery",
+      "observed": [
+        "no visibly truncated finger or neighboring cell fragment",
+        "continuous forearms leave lower viewport",
+        "string traverses open finger/thumb corridor"
+      ],
+      "notEstablished": [
+        "tensioned draw",
+        "nock or held arrow",
+        "attack or native action",
+        "nonuniform C1/C2 crop behavior",
+        "franchise 1:1 fidelity"
+      ],
+      "measurementChangeRequired": false,
+      "artisticStatus": "generated-unvalidated"
+    },
+    {
+      "capture": "production/fps-grips-20261210/rifle-long-arm-preflight-03/grip-weapon-rifle-classic-desktop-rest-idle-default.png",
+      "sha256": "41ce073a7a4b0d16763781379d6cbe0d9a56e38449c77f5e7a7c01f339815e91",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "state": "Broken Tusk desktop rest idle default technical gallery",
+      "observed": [
+        "two grips visibly wrapped; compatible hand proportions; both forearms continue below viewport"
+      ],
+      "notEstablished": [
+        "attack or native action",
+        "complete rear/dorsal first-person weapon geometry",
+        "franchise 1:1 fidelity"
+      ],
+      "verdict": "bounded-2d-source-composition-no-visible-blocker-at-rest",
+      "artisticStatus": "generated-unvalidated"
+    },
+    {
+      "capture": "production/fps-grips-20261210/rifle-long-arm-preflight-03/grip-weapon-rifle-classic-portrait-short-rest-idle-default.png",
+      "sha256": "1c627335212df3894adfecfe4bc9d4d5ff7c39dc051dfee911b8348bb0349003",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "state": "Broken Tusk portrait rest idle default technical gallery",
+      "observed": [
+        "closed support grip and primary hand visible; continuous lower exits; recognizable source silhouette"
+      ],
+      "notEstablished": [
+        "primary hand partly peripheral",
+        "attack or native action",
+        "complete rear/dorsal first-person weapon geometry",
+        "franchise 1:1 fidelity"
+      ],
+      "verdict": "bounded-2d-source-composition-no-visible-blocker-at-rest",
+      "artisticStatus": "generated-unvalidated"
+    },
+    {
+      "capture": "production/fps-grips-20261210/rifle-long-arm-preflight-03/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png",
+      "sha256": "4a541ef5108927f6eddc9ba6ace2e4b8f4fcb56805e6c3c9abd5346fbce1154a",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "state": "Emissary desktop rest idle default technical gallery",
+      "observed": [
+        "left C wraps folded handle; compatible hand proportions; forearm continues behind receiver and magazine then below viewport"
+      ],
+      "notEstablished": [
+        "left wrist mostly occluded; complete wrist continuity not directly inspected",
+        "attack or native action",
+        "complete rear/dorsal first-person weapon geometry",
+        "franchise 1:1 fidelity"
+      ],
+      "verdict": "bounded-2d-source-composition-no-visible-blocker-at-rest",
+      "artisticStatus": "generated-unvalidated"
+    },
+    {
+      "capture": "production/fps-grips-20261210/rifle-long-arm-preflight-03/grip-model-emissary-neca-rifle-classic-portrait-short-rest-idle-default.png",
+      "sha256": "5ce31c36372e7547759885e43c372b5f86fee830ea5b09b995655f38be9a4d30",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "state": "Emissary portrait rest idle default technical gallery",
+      "observed": [
+        "same left C contact visible; forearm has no exposed internal cut"
+      ],
+      "notEstablished": [
+        "left wrist mostly occluded",
+        "primary right fingers partly outside viewport",
+        "attack or native action",
+        "complete rear/dorsal first-person weapon geometry",
+        "franchise 1:1 fidelity"
+      ],
+      "verdict": "bounded-2d-source-composition-no-visible-blocker-at-rest",
+      "artisticStatus": "generated-unvalidated"
+    },
+    {
+      "capture": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-weapon-rifle-classic-desktop-rest-idle-default.png",
+      "sha256": "41ce073a7a4b0d16763781379d6cbe0d9a56e38449c77f5e7a7c01f339815e91",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "state": "classic desktop rest idle default technical gallery",
+      "observed": [
+        "plausible closed grip around each mapped handle",
+        "compatible hand proportions and source silhouette",
+        "no visible interior opaque forearm cut or composition enlargement"
+      ],
+      "cutBoundaryCheck": [
+        {
+          "side": "left",
+          "boundaryPoints": 2,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 369.605869968721
+        },
+        {
+          "side": "right",
+          "boundaryPoints": 2,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 171.2517126659559
+        }
+      ],
+      "framingStatus": "authored",
+      "framingAdjustmentPixels": {
+        "x": 0,
+        "y": 0
+      },
+      "notEstablished": [
+        "attack or native action",
+        "complete rear/dorsal first-person weapon geometry",
+        "franchise 1:1 fidelity"
+      ],
+      "verdict": "bounded-2d-source-composition-no-visible-blocker-at-rest",
+      "artisticStatus": "generated-unvalidated"
+    },
+    {
+      "capture": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png",
+      "sha256": "4a541ef5108927f6eddc9ba6ace2e4b8f4fcb56805e6c3c9abd5346fbce1154a",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "state": "classic desktop rest idle default technical gallery",
+      "observed": [
+        "plausible closed grip around each mapped handle",
+        "compatible hand proportions and source silhouette",
+        "no visible interior opaque forearm cut or composition enlargement"
+      ],
+      "cutBoundaryCheck": [
+        {
+          "side": "left",
+          "boundaryPoints": 3,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 80.06498876370779
+        },
+        {
+          "side": "right",
+          "boundaryPoints": 2,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 95.38489657538639
+        }
+      ],
+      "framingStatus": "authored",
+      "framingAdjustmentPixels": {
+        "x": 0,
+        "y": 0
+      },
+      "notEstablished": [
+        "left wrist largely occluded by receiver/magazine",
+        "attack or native action",
+        "complete rear/dorsal first-person weapon geometry",
+        "franchise 1:1 fidelity"
+      ],
+      "verdict": "bounded-2d-source-composition-no-visible-blocker-at-rest",
+      "artisticStatus": "generated-unvalidated"
+    },
+    {
+      "capture": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-weapon-rifle-classic-portrait-short-rest-idle-default.png",
+      "sha256": "1c627335212df3894adfecfe4bc9d4d5ff7c39dc051dfee911b8348bb0349003",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "state": "classic portrait-short rest idle default technical gallery",
+      "observed": [
+        "plausible closed grip around each mapped handle",
+        "compatible hand proportions and source silhouette",
+        "no visible interior opaque forearm cut or composition enlargement"
+      ],
+      "cutBoundaryCheck": [
+        {
+          "side": "left",
+          "boundaryPoints": 2,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 19.980137407094844
+        },
+        {
+          "side": "right",
+          "boundaryPoints": 2,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 43.168376981831216
+        }
+      ],
+      "framingStatus": "authored",
+      "framingAdjustmentPixels": {
+        "x": 0,
+        "y": 0
+      },
+      "notEstablished": [
+        "primary right fingers partly outside viewport",
+        "attack or native action",
+        "complete rear/dorsal first-person weapon geometry",
+        "franchise 1:1 fidelity"
+      ],
+      "verdict": "bounded-2d-source-composition-no-visible-blocker-at-rest",
+      "artisticStatus": "generated-unvalidated"
+    },
+    {
+      "capture": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-emissary-neca-rifle-classic-portrait-short-rest-idle-default.png",
+      "sha256": "7fc1c5e81d30c1965f239844d8e7d808671726bac58efbee3303000ddf07ab0c",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "state": "classic portrait-short rest idle default technical gallery",
+      "observed": [
+        "plausible closed grip around each mapped handle",
+        "compatible hand proportions and source silhouette",
+        "no visible interior opaque forearm cut or composition enlargement"
+      ],
+      "cutBoundaryCheck": [
+        {
+          "side": "left",
+          "boundaryPoints": 3,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 12.16341348470985
+        },
+        {
+          "side": "right",
+          "boundaryPoints": 2,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 33.93698979910937
+        }
+      ],
+      "framingStatus": "viewport-adjusted",
+      "framingAdjustmentPixels": {
+        "x": 0,
+        "y": 8
+      },
+      "notEstablished": [
+        "left wrist largely occluded by receiver/magazine",
+        "primary right fingers partly outside viewport",
+        "attack or native action",
+        "complete rear/dorsal first-person weapon geometry",
+        "franchise 1:1 fidelity"
+      ],
+      "verdict": "bounded-2d-source-composition-no-visible-blocker-at-rest",
+      "artisticStatus": "generated-unvalidated"
+    },
+    {
+      "capture": "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-emissary-neca-rifle-classic-portrait-tall-rest-idle-default.png",
+      "sha256": "07cdc294f4a1f496e3e1ffdf84d363d4b502ac67f75b6c261f3111600be577b4",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "state": "classic portrait-tall idle renderer state, not native action",
+      "observed": [
+        "no visible interior opaque cut",
+        "primary visible surfaces grip the mapped handle",
+        "left C wraps folded handle"
+      ],
+      "cutBoundaryCheck": [
+        {
+          "side": "left",
+          "boundaryPoints": 3,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 10.862186280022001
+        },
+        {
+          "side": "right",
+          "boundaryPoints": 2,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 36.19445767715024
+        }
+      ],
+      "coupledPose": {
+        "scale": 1,
+        "targetBeyondMuzzle": true,
+        "framingStatus": "viewport-adjusted",
+        "framingAdjustmentPixels": {
+          "x": 0,
+          "y": 24
+        }
+      },
+      "notEstablished": [
+        "complete inspection of primary fingers and whole weapon silhouette: peripheral crop in tall portrait",
+        "native accepted action",
+        "complete rear/dorsal first-person weapon geometry",
+        "franchise 1:1 fidelity"
+      ],
+      "verdict": "bounded-visible-contact-and-cut-review; whole-weapon-readability-not-qualified",
+      "artisticStatus": "generated-unvalidated"
+    },
+    {
+      "capture": "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-wolf-plasma-pistol-avpr-classic-portrait-tall-rest-idle-default.png",
+      "sha256": "0c045a2f7293ba2725a6a6375dafb12df3a9001cd9372a3da0e4c36acfc437db",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "state": "classic portrait-tall idle renderer state, not native action",
+      "observed": [
+        "no visible interior opaque cut",
+        "primary visible surfaces grip the mapped handle",
+        "left hand is free"
+      ],
+      "cutBoundaryCheck": [
+        {
+          "side": "left",
+          "boundaryPoints": 2,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 8.000000000000227
+        },
+        {
+          "side": "right",
+          "boundaryPoints": 2,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 58.2373010188503
+        }
+      ],
+      "coupledPose": {
+        "scale": 1,
+        "targetBeyondMuzzle": true,
+        "framingStatus": "authored",
+        "framingAdjustmentPixels": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "notEstablished": [
+        "complete inspection of primary fingers and whole weapon silhouette: peripheral crop in tall portrait",
+        "native accepted action",
+        "complete rear/dorsal first-person weapon geometry",
+        "franchise 1:1 fidelity"
+      ],
+      "verdict": "bounded-visible-contact-and-cut-review; whole-weapon-readability-not-qualified",
+      "artisticStatus": "generated-unvalidated"
+    },
+    {
+      "capture": "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-emissary-neca-rifle-classic-portrait-tall-rest-attack-default.png",
+      "sha256": "f04cc91bffe9fbd0e262bd601241f7140c795128d98a559ef77d5a58ae81d3d5",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "state": "classic portrait-tall attack midpoint renderer state, not native action",
+      "observed": [
+        "no visible interior opaque cut",
+        "primary visible surfaces grip the mapped handle",
+        "left C wraps folded handle"
+      ],
+      "cutBoundaryCheck": [
+        {
+          "side": "left",
+          "boundaryPoints": 3,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 8.112886227281365
+        },
+        {
+          "side": "right",
+          "boundaryPoints": 2,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 31.151184762447883
+        }
+      ],
+      "coupledPose": {
+        "scale": 1,
+        "targetBeyondMuzzle": true,
+        "framingStatus": "viewport-adjusted",
+        "framingAdjustmentPixels": {
+          "x": 16,
+          "y": 67.41681324794149
+        }
+      },
+      "notEstablished": [
+        "complete inspection of primary fingers and whole weapon silhouette: peripheral crop in tall portrait",
+        "native accepted action",
+        "complete rear/dorsal first-person weapon geometry",
+        "franchise 1:1 fidelity"
+      ],
+      "verdict": "bounded-visible-contact-and-cut-review; whole-weapon-readability-not-qualified",
+      "artisticStatus": "generated-unvalidated"
+    },
+    {
+      "capture": "production/fps-grips-20261210/coupled-responsive-preflight-05/grip-model-wolf-plasma-pistol-avpr-classic-portrait-tall-rest-attack-default.png",
+      "sha256": "ab7c7af103ee7a2b98d435c3929025a802d0795ada23606788c338a375df2b84",
+      "reviewer": "fps_grips_reference_docs agent; not human artistic validation",
+      "state": "classic portrait-tall attack midpoint renderer state, not native action",
+      "observed": [
+        "no visible interior opaque cut",
+        "primary visible surfaces grip the mapped handle",
+        "left hand is free"
+      ],
+      "cutBoundaryCheck": [
+        {
+          "side": "left",
+          "boundaryPoints": 2,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 8.000000000000227
+        },
+        {
+          "side": "right",
+          "boundaryPoints": 2,
+          "allBelowViewport": true,
+          "minimumBottomMarginPixels": 8.82512644104986
+        }
+      ],
+      "coupledPose": {
+        "scale": 1,
+        "targetBeyondMuzzle": true,
+        "framingStatus": "viewport-adjusted",
+        "framingAdjustmentPixels": {
+          "x": 8,
+          "y": 48
+        }
+      },
+      "notEstablished": [
+        "complete inspection of primary fingers and whole weapon silhouette: peripheral crop in tall portrait",
+        "native accepted action",
+        "complete rear/dorsal first-person weapon geometry",
+        "franchise 1:1 fidelity"
+      ],
+      "verdict": "bounded-visible-contact-and-cut-review; whole-weapon-readability-not-qualified",
+      "artisticStatus": "generated-unvalidated"
+    }
+  ]
+}

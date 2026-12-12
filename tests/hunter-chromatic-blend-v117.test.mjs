@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chromaticOverlayStyleV113, CHROMATIC_PIGMENT_OVER_TEXTURE_V117 } from "../app/game/hunterChromaticsV113.ts";
-import { chromaticCanvasSourceV113 } from "../app/game/hunterChromaticCanvasV113.ts";
+import { chromaticCanvasSourceV113 } from "./helpers/chromatic-canvas-runtime-v113.mjs";
 
 test("V117 CSS: PNG and user pigment coexist under the original mask", () => {
   const style = chromaticOverlayStyleV113({

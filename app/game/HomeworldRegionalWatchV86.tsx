@@ -19,6 +19,9 @@ function NativeWatch({art,residentId,children,seconds,reducedMotion}:{art:Region
   data-idle-motion-v251={seconds === undefined ? undefined : "single-drawing-breath"} data-native-clip="single-pose-static" data-native-frame="0" data-source-clan-v86={art.clanId}
   data-source-role-v86={art.sourceRole} data-source-life-stage-v86={art.lifeStage}
   data-person-identity-v86="clan-job-appearance-adaptation-not-imported-profile" data-ground-anchor-v86={art.anchorMethod}
+  onLoad={({currentTarget})=>{
+   if(currentTarget.naturalWidth!==art.width||currentTarget.naturalHeight!==art.height)setFailed(true);
+  }}
   onError={()=>setFailed(true)} style={{position:'absolute',left:placement.left,top:placement.top,
    width:placement.width,height:placement.height,maxWidth:'none',pointerEvents:'none',
    transform:seconds === undefined ? undefined : `scaleY(${homeworldIdleBreathV1(seconds,residentId,reducedMotion)})`,

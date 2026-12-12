@@ -69,6 +69,8 @@ import {
 } from './spaceRescueRecoveryR1EH';
 import { activeW3S18RoutePost, type W3S18RoutePost } from './w3S18RoutePost';
 import { commitOrbitalSignalV175, readOrbitalSignalJournalV175, type OrbitalSignalObservationV175, type OrbitalSignalReceiptV175 } from './orbitalSignalsV175';
+import { inspectChronologyArrivalClockV8, migrateChronologyArrivalClockV8,
+  type ChronologyArrivalClockV8 } from './chronologyArrivalClockV8';
 
 /**
  * V159 — routes spatiales typées et incidents V6 entre systèmes.
@@ -188,7 +190,10 @@ const route = (a: string, b: string, type: SpaceRouteTypeV159): SpaceRouteV159 =
   id: `route-${a.replace('system-', '')}-${b.replace('system-', '')}`, type,
   systems: Object.freeze([a, b]) as readonly [string, string], legs: PROPOSED_ROUTE_LEGS_V159[type],
 });
-/** Proposé : réseau tracé entre les 12 systèmes déjà présents (`galaxyRegistry.ts`). */
+/** Original chart routes. The fifteen historical links and their IDs remain
+ * unchanged so active manifests, deterministic incidents and receipts reload.
+ * The nine frontier links below connect the six survey systems without
+ * assigning them a clan owner, a human era or a new ship entitlement. */
 export const SPACE_ROUTES_V159: readonly SpaceRouteV159[] = Object.freeze([
   route('system-oseris', 'system-nivalis', 'clan'),
   route('system-nivalis', 'system-cinder', 'clan'),
@@ -205,6 +210,18 @@ export const SPACE_ROUTES_V159: readonly SpaceRouteV159[] = Object.freeze([
   route('system-vardos', 'system-umbra', 'interdite'),
   route('system-umbra', 'system-tempest', 'interdite'),
   route('system-pelagos', 'system-tempest', 'interdite'),
+  // Jardins Extérieurs: a return to Oseris and a loop between the three worlds.
+  route('system-oseris', 'system-eryndor', 'sauvage'),
+  route('system-eryndor', 'system-sequoia', 'sauvage'),
+  route('system-sequoia', 'system-khar-sul', 'sauvage'),
+  route('system-khar-sul', 'system-eryndor', 'sauvage'),
+  // Confins des Marées: an approach from Pelagos and its own return loop.
+  route('system-pelagos', 'system-aruun', 'sauvage'),
+  route('system-aruun', 'system-velsith', 'sauvage'),
+  route('system-velsith', 'system-thren', 'sauvage'),
+  route('system-thren', 'system-aruun', 'sauvage'),
+  // One frontier crossing joins the new sectors without bypassing old routes.
+  route('system-khar-sul', 'system-velsith', 'sauvage'),
 ]);
 /** Proposé : système de départ d’une ancienne sauvegarde (celui de la première chasse, Oseris-IV). */
 export const PROPOSED_DEFAULT_SYSTEM_V159 = 'system-oseris';
@@ -311,6 +328,8 @@ export interface SpaceArrivalRecordV159 {
 }
 export interface SpaceRoutesStateV159 {
   version: 1; ownerCreatedAt: string; tripSequence: number;
+  /** Calendar migration anchor plus real arrivals; departure IDs also include cancellations. */
+  arrivalClockV8?: ChronologyArrivalClockV8;
   /** STATE5-18 personalShipLocation. */
   location: SpaceShipLocationV159;
   /** STATE5-19 currentWorldId — identifiant de système du jeu, pas PLANxx. */
@@ -411,10 +430,13 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
 } {
   if (raw === undefined || raw === null) return { status: 'absent', state: null };
   if (record(raw) && typeof raw.version === 'number' && raw.version > SPACE_ROUTES_V159_VERSION) return { status: 'future-version', state: null };
+  if (record(raw) && record(raw.arrivalClockV8) && typeof raw.arrivalClockV8.version === 'number' && raw.arrivalClockV8.version > 1)
+    return { status: 'future-version', state: null };
   if (record(raw) && Array.isArray(raw.rescueRecoveryLogR1EH) && raw.rescueRecoveryLogR1EH.some(entry =>
     record(entry) && typeof entry.version === 'number' && entry.version > 1)) return {status:'future-version',state:null};
   const invalid = { status: 'invalid-save' as const, state: null };
   if (!record(raw) || !optionalPassageKeys(raw, ['version', 'ownerCreatedAt', 'tripSequence', 'location', 'currentSystemId', 'trip', 'incidentLog', 'arrivals',
+        ...(Object.hasOwn(raw, 'arrivalClockV8') ? ['arrivalClockV8'] : []),
         ...(Object.hasOwn(raw, 'orbitalSignals') ? ['orbitalSignals'] : []),
         ...(Object.hasOwn(raw, 'galaxySurveys') ? ['galaxySurveys'] : []),
         ...(Object.hasOwn(raw, 'trafficWatchV3') ? ['trafficWatchV3'] : []),
@@ -711,9 +733,12 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   if (trip?.incident?.option !== null && trip?.incident && !incidentLog.some(item =>
     item.tripId === trip!.tripId && item.incidentId === trip!.incident!.incidentId && item.option === trip!.incident!.option)) return invalid;
   if (trip && (trip.incident?.option ?? null) === null && incidentLog.some(item => item.tripId === trip!.tripId)) return invalid;
+  const arrivalClockV8 = inspectChronologyArrivalClockV8(raw.arrivalClockV8, raw, ownerCreatedAt);
+  if (Object.hasOwn(raw, 'arrivalClockV8') && arrivalClockV8.status !== 'valid') return invalid;
   return { status: 'valid', state: {
     version: 1, ownerCreatedAt, tripSequence: sequence, location, currentSystemId: raw.currentSystemId,
     trip, incidentLog, arrivals, ...(w3S18Passage ? { w3S18Passage } : {}), ...(orbitalSignals ? { orbitalSignals } : {}),
+    ...(arrivalClockV8.state ? { arrivalClockV8: arrivalClockV8.state } : {}),
     ...(galaxySurveys ? { galaxySurveys } : {}),
     ...(trafficWatchV3 ? { trafficWatchV3 } : {}),
     ...(stationReconV3 ? { stationReconV3 } : {}),
@@ -868,6 +893,8 @@ export interface SpaceRoutesContextV159 {
   clanMarks?: number;
   /** A verified in-game epoch only; never inferred from the browser clock. */
   confirmedYear?: number | null;
+  /** Trusted campaign clock sample, never a timestamp supplied by the action. */
+  elapsedGameMs?: number;
   stationEconomyV6?: Pick<StationPortContextV6,'marks'|'honor'|'unlockedGearIds'|'gearUpgrades'|'completedMissionIds'>;
 }
 
@@ -886,6 +913,11 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   if (!action || typeof action !== 'object' || !('kind' in action) || typeof action.kind !== 'string')
     return deny('Commande de route illisible.');
   const state = structuredClone(inspected.state ?? createSpaceRoutesV159(context.ownerCreatedAt));
+  // Only an accepted action returns this private migration. Reading an old
+  // save, a rejected command, or previewing a departure does not rewrite it.
+  const arrivalClockV8 = migrateChronologyArrivalClockV8(state, context.ownerCreatedAt);
+  if (!arrivalClockV8) return deny('Le compteur des arrivées est illisible : le carnet est conservé.');
+  state.arrivalClockV8 = arrivalClockV8;
   const recovery=currentRescueRecoveryR1EH(state);
   if (action.kind !== 'rescue-recovery' && recovery && !rescueRecoveryClosedR1EH(recovery.readout))
     return deny('La récupération est engagée : retrouve la coque et confirme le retour à vide du cotre avant une autre opération.');
@@ -911,6 +943,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       systemId: state.currentSystemId,
       shipId: context.ship.shipId,
       confirmedYear: context.confirmedYear ?? null,
+      elapsedGameMs: context.elapsedGameMs,
       stationRecon: state.stationReconV3 ?? [],
       marks: context.stationEconomyV6?.marks ?? -1,
       honor: context.stationEconomyV6?.honor ?? -1,
@@ -944,6 +977,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
         currentSystemId: state.currentSystemId,
         shipId: context.ship.shipId,
         confirmedYear: context.confirmedYear ?? null,
+        elapsedGameMs: context.elapsedGameMs,
         surveyRecords: state.galaxySurveys ?? [],
         stationReceipts: state.stationReconV3 ?? [],
       },
@@ -962,7 +996,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     if (state.location.kind !== 'system' || state.currentSystemId !== action.systemId)
       return deny('Le vaisseau doit être présent dans le système de cette station.');
     const recorded = performStationReconV3(
-      state.stationReconV3 ?? [], action, context.confirmedYear ?? null,
+      state.stationReconV3 ?? [], action, context.confirmedYear ?? null, context.elapsedGameMs,
     );
     if (!recorded.accepted) return deny(recorded.message);
     state.stationReconV3 = recorded.journal;
@@ -995,7 +1029,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       return deny('Rejoins réellement ce système avant d’activer les capteurs.');
     const forbiddenApproach = spaceRoutesFromV159(action.systemId).some(route => route.type === 'interdite');
     const surveyed = action.kind === 'survey-pulse'
-      ? scanGalaxySurveyV1(state.galaxySurveys ?? [], action, forbiddenApproach ? 32 : 16)
+      ? scanGalaxySurveyV1(state.galaxySurveys ?? [], action, forbiddenApproach ? 32 : 16, context.elapsedGameMs)
       : silenceGalaxySurveyV1(state.galaxySurveys ?? [], action.systemId);
     if (!surveyed.accepted) return deny(surveyed.message);
     state.galaxySurveys = surveyed.journal;
@@ -1455,6 +1489,8 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   state.arrivals = [...state.arrivals, { tripId: trip.tripId, routeId: trip.routeId, fromSystemId: trip.fromSystemId,
     toSystemId: trip.toSystemId, legs: trip.legsTotal,
     ...(trip.manifest.w3S18Passage ? { w3S18Passage: trip.manifest.w3S18Passage } : {}) }].slice(-LOG_LIMIT);
+  state.arrivalClockV8 = { ...arrivalClockV8,
+    arrivalsSinceMigration: arrivalClockV8.arrivalsSinceMigration + 1, lastArrivalTripId: trip.tripId };
   state.currentSystemId = trip.toSystemId;
   state.location = { kind: 'system', systemId: trip.toSystemId };
   state.trip = null;

@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "createdAtUtc": "2026-12-10T14:26:03.868031+00:00",
+  "sourceBase": "2d498d035e70fd456f2ab68c42fe43edf84d16bf",
+  "status": "IMPLEMENTED_TARGETED_TESTS_PASS_OFFICIAL_GATES_PENDING",
+  "cpu": {
+    "distinctPassedCases": 181,
+    "files": 16,
+    "receipt": "test-count-final.json",
+    "notAGlobalGreenSuite": true
+  },
+  "browser": {
+    "crossbolt": {
+      "passed": 17,
+      "report": "crossbolt/browser/report.json",
+      "carriedStates": 34,
+      "projectileVisions": 4
+    },
+    "audio": {
+      "passed": 11,
+      "report": "audio/native-live-mask.json"
+    },
+    "islesBeforeFinalCollisionCallback": {
+      "passed": 8,
+      "report": "isles/browser-before-collision/verification.json"
+    },
+    "islesFinalSource": {
+      "status": "INCOMPLETE_LOCAL_BROWSER_CRASH",
+      "passed": 0,
+      "report": "isles/browser-after-collision-crash/verification.json",
+      "ciRecipe": "scripts/qa-isles-phg-v283.mjs"
+    }
+  },
+  "legacyComparison": {
+    "file": "tests/isles-parity-v268.test.mjs",
+    "beforePassed": 39,
+    "afterPassed": 39,
+    "beforeFailed": 4,
+    "afterFailed": 4,
+    "assertionsUnchanged": true
+  },
+  "static": {
+    "strictTargetedAudioModules": 2,
+    "targetedIslesModules": 2,
+    "strictPhysicalCollisionHelper": true,
+    "largeSceneLint": "INTERRUPTED_OOM_OR_SIGKILL",
+    "globalTypecheck": "NOT_CLAIMED"
+  },
+  "officialAdmission": "PENDING_OWN_COMMIT_ARTIFACT_AND_TWO_REVIEWS",
+  "deployment": "NOT_PERFORMED_VERCEL_QUOTA_OBSERVED_ON_V282",
+  "sourceSha256": {
+    ".github/workflows/modular-weapons-gameplay.yml": "80013589188ece655b1d5ef6a051e6e0b6ca7b73a441e8da0db1873f75e38980",
+    "app/game/HuntCanvas.tsx": "f187251ad32c657174897abdc5a59d57e6b799fc3f87937e51d806efa7bdb41f",
+    "app/game/IslesModeV1.tsx": "547fb09690adbff27a9c03fd5a2275208622b578d5687f7a6e65fd96bdd4ff3a",
+    "app/game/isles/islesEquipmentV268.ts": "4dd98e2e54a551e17aab2f8d66998b63659f335ace988fe8eb18ef0f6ff6fa2e",
+    "app/game/isles/islesHunterSupportV268.ts": "39d21c8c8a6cc6aa569c6153f2287b3ff4bf8e62b66324c3456f99723481ac8d",
+    "app/game/isles/islesProjectileCollisionV283.ts": "08820af62bddf81b3c14a95b5691e40172e08ef425af711099f63aa7bfd9d0a6",
+    "app/game/isles/islesRemoteAudioV270.ts": "4b847bed23ae53255a63a600ca672180b5ea0b12255e8b1c95edfcbe48a55f8b",
+    "app/game/isles/islesSceneV1.ts": "754bbd235e63c42b32201901c55fed7061418e8c92da2c319ae16230d4a982cd",
+    "app/game/systems/phgCrossboltV282.ts": "9c4bce134d221a93613abab4f919b0ad11a87a2baed0dba1d42986057ef938ff",
+    "app/game/systems/sceneAudio.ts": "4d3be365bf86de3a81b8425f95a8251b9c5439d36ffc36193b8935d4c3d06c49",
+    "app/game/systems/yautjaVocalAudio.ts": "a449674f6ece43f4afe5bd18fae187def6442a8552a702e4532470bca6c47782",
+    "scripts/qa-isles-phg-v283.mjs": "af7d6094a9bfa2a4920e1c921c4eeab08e7a046a336d4c89b6b078a18034986f",
+    "scripts/qa-phg-crossbolt-v282.mjs": "970451f36ebdc2cc801aea100937cb8d3b06a395fd85cd30c2dabeb7a70eee10",
+    "scripts/qa-yautja-live-mask-v283.mjs": "3f4e25ab77b632389b27d3b34f2098d5c2826fbd13ae5702194d647c7fa84bee",
+    "scripts/test-phg-continuation-v276.mjs": "ba68ac633d848deda517930cc6fa2f996eef8f7de782a2475d75e12fc0ca27f5",
+    "tests/browser/isles-phg-v283.fixture.tsx": "d6a73b84b5db2880a1bf04a0d76a8cbf523f985a11c5df0015d2b4e5b3ab114d",
+    "tests/browser/phg-crossbolt-v282.fixture.jsx": "1e7003dd23847046370f406f8c7ad05a92367bd106cc87e692927368ce8644e7",
+    "tests/hunt-face-actor-lifecycle-v283.test.mjs": "1c2ae8744407fc226433578a7c1df3fd2f1af4fb7fca850d9da80095fa483a9a",
+    "tests/isles-phg-models-v283.test.mjs": "de01ab3533d21add4c16300aaa5d7df999e284e4d5f925b209c23777495db2b5",
+    "tests/isles-projectile-collision-v283.test.mjs": "354594b8cab4de5470af3b575d44291485d14417a3b5f039116a7fb02576f617",
+    "tests/phg-crossbolt-native-v282.test.mjs": "e68c64312198445b54d09be10c3c28a8211ae44756d0f4039313362977a38d5c",
+    "tests/yautja-live-mask-v283.test.mjs": "9ddf1d5bdcd68e46c4de0d58a8a968f07f95ec7d77f807a82679a5d14e694002",
+    "tests/yautja-vocal-restoration.test.mjs": "9d226d74f217774a639f33e8f43908c9682a010daf2f6b5d8a793f61b02e627b"
+  },
+  "artStatus": "NO_NEW_ASSET_OR_EQUIPMENT_IDENTITY_NO_1_TO_1_CERTIFICATION",
+  "openWork": [
+    "User variant facial landmarks",
+    "Isles burn and bleed chains",
+    "Jotun sonic, shields, drones and targeting activations",
+    "Remaining PHG artistic lots"
+  ],
+  "interruptedAttemptsRetained": true
+}

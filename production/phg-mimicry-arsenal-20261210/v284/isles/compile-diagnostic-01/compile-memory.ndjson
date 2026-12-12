@@ -1,0 +1,3 @@
+{"at":"2026-12-10T14:45:49.397Z","rootPid":17,"available":true,"entries":[{"pid":17,"name":"node","rssBytes":700416,"peakRssBytes":700416}],"sampledTreeRssBytes":700416,"hostFreeBytes":1971642368}
+{"at":"2026-12-10T14:45:50.417Z","rootPid":17,"available":true,"entries":[{"pid":17,"name":"MainThread","rssBytes":91922432,"peakRssBytes":91922432}],"sampledTreeRssBytes":91922432,"hostFreeBytes":1506181120}
+{"at":"2026-12-10T14:45:51.417Z","rootPid":17,"available":true,"entries":[{"pid":17,"name":"MainThread","rssBytes":114712576,"peakRssBytes":114712576}],"sampledTreeRssBytes":114712576,"hostFreeBytes":1335566336}

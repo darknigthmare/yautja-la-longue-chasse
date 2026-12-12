@@ -7,9 +7,10 @@ import ts from "typescript";
 import * as rig from "../app/game/hunterRig.ts";
 import * as accessories from "../app/game/hunterNativeAccessories.ts";
 import { HUNTER_EQUIPMENT_V3, HUNTER_GAUNTLET_HINGE, HUNTER_WRISTBLADE_REGISTRATION,
-  hunterWristbladeRegistrationMatrix } from "../app/game/hunterVisuals.ts";
-import { gauntletFrontArmMatrixV145, gauntletRigSpriteV139 } from "../app/game/systems/gauntletRigSpritesV139.ts";
-import { loadGauntletRigPartV141 } from "../app/game/systems/gauntletMissionVisualV141.ts";
+  hunterWristbladeRegistrationMatrix } from "./helpers/gauntlet-visual-runtime-v141.mjs";
+import { gauntletFrontArmMatrixV145, gauntletRigSpriteV139 } from "./helpers/gauntlet-visual-runtime-v141.mjs";
+import { loadGauntletRigPartV141 } from "./helpers/gauntlet-visual-runtime-v141.mjs";
+import { registeredHunterVisionPartV269, withHunterVisionPartV269 } from "./helpers/gauntlet-visual-runtime-v141.mjs";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 
 const master = JSON.parse(readFileSync("production/native-outfits-20261206/manifest.json", "utf8"));
@@ -66,13 +67,14 @@ test("source selection preserves other gauntlet identities, custom SVGs and the 
 
 const source = readFileSync("app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const names = ["applyAffine", "drawRegisteredLayer"];
+const names = ["applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer"];
 const code = ts.transpileModule(names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name);
   assert.ok(node, name); return node.getText(ast);
 }).join("\n"), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
 const canvasRuntime = runInNewContext(`${code}\n({drawRegisteredLayer})`, {
   ...rig, ...accessories, HUNTER_BIND_FRAME: bind,
+  registeredHunterVisionPartV269, withHunterVisionPartV269,
   pieceZoneColorsV148: () => null, casterZoneColorsV188: () => null,
 });
 function recorder() {

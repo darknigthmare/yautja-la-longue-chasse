@@ -1,0 +1,410 @@
+{
+  "version": 3,
+  "baselineCommit": "5660c429a5a6b46d7b8f767a2421b8f85d2b2757",
+  "verifiedSourceCount": 50,
+  "verifiedTotalBytes": 94998802,
+  "newSourceCount": 5,
+  "newSourceBytes": 9006919,
+  "rawSourceCopiesIdentical": true,
+  "sourcePixelsEdited": false,
+  "newSources": [
+    {
+      "id": "skinner-rat-mouth-cover-front-v1",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+      "bytes": 1563221,
+      "sha256": "265f4218d7d3d8a6e904ec7054e5beab2240a239b8b372270b27b40e184222f0",
+      "width": 1254,
+      "height": 1254,
+      "alphaBounds": {
+        "x": 75,
+        "y": 134,
+        "width": 1097,
+        "height": 959
+      },
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.60926185,
+      "edgePixelsAbove10BySide": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "maximumEdgeAlpha": 1,
+      "identicalToGeneratedSource": true,
+      "runtimeUse": "active-modular-neck-wrap-head"
+    },
+    {
+      "id": "skinner-rat-outfit-full-v3",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v3.png",
+      "bytes": 2625175,
+      "sha256": "c590ecf8d488e649f5dca495b4dab302399e42f075f552f7cb7d8b3ab7baf34d",
+      "width": 1024,
+      "height": 1536,
+      "alphaBounds": {
+        "x": 116,
+        "y": 5,
+        "width": 756,
+        "height": 1529
+      },
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixelRatio": 0.5559686,
+      "edgePixelsAbove10BySide": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "maximumEdgeAlpha": 2,
+      "identicalToGeneratedSource": true,
+      "runtimeUse": "active-full-body-preview"
+    },
+    {
+      "id": "skinner-rat-cape-back-v1",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-cape-back-v1.png",
+      "bytes": 1697092,
+      "sha256": "697b0f9b4125935500cd4578037b3c84952e6ea55026e3d8a44f001ddcb1fcd3",
+      "width": 1254,
+      "height": 1254,
+      "alphaBounds": {
+        "x": 76,
+        "y": 23,
+        "width": 1096,
+        "height": 1215
+      },
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.59201242,
+      "edgePixelsAbove10BySide": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "maximumEdgeAlpha": 0,
+      "identicalToGeneratedSource": true,
+      "runtimeUse": "static-reference-preview-only"
+    },
+    {
+      "id": "human-obscured-portrait-v1",
+      "src": "/assets/comics/spiderman-skinner/human-obscured-portrait-v1.png",
+      "bytes": 1735194,
+      "sha256": "d9c4357919858e9e9f8cf66d3cb96920d43f9f2a079515c5682db1738b6ec430",
+      "width": 1261,
+      "height": 1247,
+      "alphaBounds": {
+        "x": 14,
+        "y": 6,
+        "width": 1229,
+        "height": 1240
+      },
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.47970164,
+      "edgePixelsAbove10BySide": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "maximumEdgeAlpha": 5,
+      "identicalToGeneratedSource": true,
+      "runtimeUse": "static-reference-preview-only"
+    },
+    {
+      "id": "hanging-shrouded-silhouettes-v1",
+      "src": "/assets/comics/spiderman-skinner/hanging-shrouded-silhouettes-v1.png",
+      "bytes": 1386237,
+      "sha256": "a85845f2efe352c4070119f5fc2245705e22900dc781c78f516b739351e4a764",
+      "width": 1199,
+      "height": 1312,
+      "alphaBounds": {
+        "x": 187,
+        "y": 0,
+        "width": 849,
+        "height": 1310
+      },
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.67356753,
+      "edgePixelsAbove10BySide": {
+        "top": 128,
+        "bottom": 0,
+        "left": 0,
+        "right": 0
+      },
+      "maximumEdgeAlpha": 255,
+      "identicalToGeneratedSource": true,
+      "runtimeUse": "static-reference-preview-only"
+    }
+  ],
+  "allSources": [
+    {
+      "id": "hunter-01-full-v3",
+      "sha256": "6f0db34554baad8507257963fdffde5e10a05f625e71ad773f4c481dc4d5fc19",
+      "bytes": 2024302
+    },
+    {
+      "id": "hunter-02-full-v2",
+      "sha256": "4d7cfc2c66d353e841b2a43e7c73199e954692e92650eab8977d1ce28f96816c",
+      "bytes": 2202800
+    },
+    {
+      "id": "hunter-03-full-v2",
+      "sha256": "269be4de17528fde02d44209fd70431851ce8bbee90ff5437ec2c10aad92be7a",
+      "bytes": 2403664
+    },
+    {
+      "id": "skinner-full-v2",
+      "sha256": "e0f87474020c9afc1caa832aa08bf31344d9c2e2c33b67be6ffef0c286fcb755",
+      "bytes": 2508760
+    },
+    {
+      "id": "skinner-rat-outfit-full",
+      "sha256": "2ac5e66a65b2e6b46571cd7724e49c47a21239ac49ed741f660d5486081f4c40",
+      "bytes": 3377518
+    },
+    {
+      "id": "hunters-shared-anatomy-clean",
+      "sha256": "7de18d74bc926983643a60dea7c49507eeb7886f92e2a14931276aa90cba7647",
+      "bytes": 1174116
+    },
+    {
+      "id": "skinner-anatomy-clean-v2",
+      "sha256": "7685846b969d40c956f9b8151cca2bdebf44a438198f85c4662a81ba3d0f4551",
+      "bytes": 1444877
+    },
+    {
+      "id": "hunter-01-equipment-v2",
+      "sha256": "c217c315313eea17d667776e5daea57e02ad50197586bc2e405ab9cd6c4d7879",
+      "bytes": 1833052
+    },
+    {
+      "id": "hunter-02-equipment-v2",
+      "sha256": "8978505589ee594c157db62f7638daf40f14b77550e1d64419c6434e7513ff24",
+      "bytes": 1836532
+    },
+    {
+      "id": "hunter-03-equipment",
+      "sha256": "52e4e78aadda00707f9842b76897bf2488ac24df4856b1073ec0f5dd86f2450e",
+      "bytes": 1738803
+    },
+    {
+      "id": "skinner-equipment",
+      "sha256": "9f4a3ed0ed5f147f489a148604d6674d4b42cd4a8220150aef778a3aad992888",
+      "bytes": 1939040
+    },
+    {
+      "id": "skinner-mask",
+      "sha256": "21e70e27d57eb2ecc44be254cbefc5b0639199a6297aa55755c8a2889fe53656",
+      "bytes": 1026568
+    },
+    {
+      "id": "hunter-03-mask",
+      "sha256": "2cd4020bfd092814fa9f48d74d539f2295931ec87341a594d8741fd52dad429f",
+      "bytes": 1572448
+    },
+    {
+      "id": "skinner-rat-hood",
+      "sha256": "7824c1566586bcca874a6861d7838c6d09e56fe252a248afe6f5e32ce538aaea",
+      "bytes": 2598275
+    },
+    {
+      "id": "skinner-rat-cape",
+      "sha256": "ba2b7ce11f210a30f5f6ad34fb1ef13eed8fea6c1be5f2c754c39cb6f9178009",
+      "bytes": 2540940
+    },
+    {
+      "id": "skinner-dreads-atlas",
+      "sha256": "fd8939cae5e6ce256bc0c657a847dfade2a7b5a50c7275f6340291fc34dee40c",
+      "bytes": 1634529
+    },
+    {
+      "id": "skinner-face-pelt-torso",
+      "sha256": "5e5e67adba86d4746f4d40979c4eabee7bff7bafb9ad2ff65dc4343893f9dcfe",
+      "bytes": 2692652
+    },
+    {
+      "id": "skinner-sword",
+      "sha256": "36d66993e17996396853b61196e7eb0d5a4c61db425c7bf1550b01f96e04d393",
+      "bytes": 1210742
+    },
+    {
+      "id": "kraven-skinner-mark",
+      "sha256": "ff002bf1f49cf671945ff998eb20894589745405a4430e237384e8a66076bffc",
+      "bytes": 356541
+    },
+    {
+      "id": "skinner-wristblade",
+      "sha256": "b940e9ba7aade9aed8c804be19901ad345d5ed7161f8cab509fabde81a57c738",
+      "bytes": 1188195
+    },
+    {
+      "id": "hunter-01-wristblades",
+      "sha256": "eaa7eec8a4b145aa29ef8eacf70a8851cbc32e0e84ea9502a1078d3dd24cd4e7",
+      "bytes": 1797876
+    },
+    {
+      "id": "hunter-03-polearm",
+      "sha256": "ea92bde92370a1fcfb3445c7cda8bbcfa9490cd1d7924a5037526b9347b28175",
+      "bytes": 1125401
+    },
+    {
+      "id": "yautja-flayed-body-head-v2",
+      "sha256": "6a5942c02bcb3cac95c5031d8e212ea65c95c2f13f4f946f6a8379ba66204130",
+      "bytes": 2236827
+    },
+    {
+      "id": "human-face-biomask",
+      "sha256": "50738c1af80d85a73c4fdad2f774eb7fb1399fd7fe7147289363ebf14a87d11b",
+      "bytes": 1461662
+    },
+    {
+      "id": "hunter-02-multiblade-v2",
+      "sha256": "5f541fa8d8ca81a05fa09bbc9ac4e403a991830f401bf9c83a82ac9ca512ce5f",
+      "bytes": 902986
+    },
+    {
+      "id": "human-face-mask",
+      "sha256": "8561780e0f810203da1b2c5ec23252d3b578d8bea299a57f9bdda489c6f823ae",
+      "bytes": 1854636
+    },
+    {
+      "id": "skinner-head-corrected",
+      "sha256": "2eb48a557fd295809a81d79673e355bde0193fce0e609b03341d1eb6a755573f",
+      "bytes": 1450589
+    },
+    {
+      "id": "bone-throne",
+      "sha256": "f9f2936dd81e3d08add68f02382c3ca4ec4181e56c9408902073c4c986400030",
+      "bytes": 3061374
+    },
+    {
+      "id": "bone-wall",
+      "sha256": "0fb552112187e189cc1ce7c9bb1a42e5b3d3d0e26d5132ce3ed10e9a5ac3aa06",
+      "bytes": 2402874
+    },
+    {
+      "id": "skinner-full-v3",
+      "sha256": "47ace72be23284d0c74a9146c887d98e91248cad73f591d568d554bd853e7e6d",
+      "bytes": 2503103
+    },
+    {
+      "id": "ship-cloaked",
+      "sha256": "57754ed8ed31a8a579240e76fecb118245405ba96a0051f82edac61a4f8285be",
+      "bytes": 2244814
+    },
+    {
+      "id": "substation",
+      "sha256": "2ef2c31ef57e9dba54b350dfba2a676017cfed3ce4ba535b0fb37582fedb095d",
+      "bytes": 2442287
+    },
+    {
+      "id": "hide-canopy",
+      "sha256": "613c506bbc8008efbd07b7ab9aeb383f9fcf11b0c23c6171b928af4e0a04c203",
+      "bytes": 2121627
+    },
+    {
+      "id": "lair-background",
+      "sha256": "6df42004b4465db83d747e6a8bf11b66a003b82ba40e5555408ea985c85b6242",
+      "bytes": 3100122
+    },
+    {
+      "id": "bone-props",
+      "sha256": "ccc0e0b37ec66d87522b45a4f69cfb78aa3b8f5b419c3850bf763b38dfa53098",
+      "bytes": 1370228
+    },
+    {
+      "id": "skinner-rat-hood-front",
+      "sha256": "252636e7078af72dcd7e6315c250ba793e4f0958b98abf5242d7223d4e0c8ae1",
+      "bytes": 2027916
+    },
+    {
+      "id": "skinner-single-braid",
+      "sha256": "9834efd1ec59691dcc3188dc2a6bb87a4e75d80158f757e396ce7decc8441aa9",
+      "bytes": 1207078
+    },
+    {
+      "id": "city-background",
+      "sha256": "4d06132ae20feef839501fa96e2ba2a492e9157215c3fea46360b1c57ca39912",
+      "bytes": 3223885
+    },
+    {
+      "id": "trophy-rack",
+      "sha256": "77791ed71935274fe809aa23d08dbd5661df364e3e727b1fe14ccea81a9645c2",
+      "bytes": 941191
+    },
+    {
+      "id": "skinner-rat-hood-front-v2",
+      "sha256": "31f06077de1e378fe45d0a36d2c09b5dc9c9aee3a0bb415040e46d7e5199aa26",
+      "bytes": 1913876
+    },
+    {
+      "id": "skinner-rat-cape-v2",
+      "sha256": "1c77e546a4a8e0024c59828fd51fb53d0e583050e2a8a3e3a6e934590d04fdf4",
+      "bytes": 1941217
+    },
+    {
+      "id": "skinner-rat-outfit-full-v2",
+      "sha256": "dc6a1543964c54f9112d337e174a72302afebe6522199ade8331102e8c308e5c",
+      "bytes": 2633711
+    },
+    {
+      "id": "human-face-biomask-v2",
+      "sha256": "f83742f9063a7f4308b985bea447abb813a48e998c106a6c4d82d82ef9bc12b3",
+      "bytes": 1734040
+    },
+    {
+      "id": "human-face-mask-v2",
+      "sha256": "171c426858f1c427045676ec5351e1e3604dcc26309f1bcb3fa9c778e89cf022",
+      "bytes": 2077576
+    },
+    {
+      "id": "skinner-curved-hand-blade",
+      "sha256": "1499a5a04db58cbe81f9af3118052addd06a148a2534a5a9079b42cff0b3ce91",
+      "bytes": 910633
+    },
+    {
+      "id": "skinner-rat-mouth-cover-front-v1",
+      "sha256": "265f4218d7d3d8a6e904ec7054e5beab2240a239b8b372270b27b40e184222f0",
+      "bytes": 1563221
+    },
+    {
+      "id": "skinner-rat-outfit-full-v3",
+      "sha256": "c590ecf8d488e649f5dca495b4dab302399e42f075f552f7cb7d8b3ab7baf34d",
+      "bytes": 2625175
+    },
+    {
+      "id": "skinner-rat-cape-back-v1",
+      "sha256": "697b0f9b4125935500cd4578037b3c84952e6ea55026e3d8a44f001ddcb1fcd3",
+      "bytes": 1697092
+    },
+    {
+      "id": "human-obscured-portrait-v1",
+      "sha256": "d9c4357919858e9e9f8cf66d3cb96920d43f9f2a079515c5682db1738b6ec430",
+      "bytes": 1735194
+    },
+    {
+      "id": "hanging-shrouded-silhouettes-v1",
+      "sha256": "a85845f2efe352c4070119f5fc2245705e22900dc781c78f516b739351e4a764",
+      "bytes": 1386237
+    }
+  ],
+  "limitations": [
+    "Generated art has not received human 1:1 certification.",
+    "The hanging shrouds image intentionally continues six chains at the top frame edge; it is not transparent on all four borders.",
+    "Three static additions have no gameplay or corpse-state consumer.",
+    "Both exact graphic requests remain supplied=false; their non-graphic adaptations are separate entries."
+  ]
+}

@@ -1,0 +1,2514 @@
+{
+  "commit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+  "mode": "source-evaluation-from-immutable-git-objects",
+  "browser_executed": false,
+  "totals": {
+    "referenceCount": 408,
+    "runtimeModuleCount": 72,
+    "modularReferenceCount": 6,
+    "arsenalReferenceCount": 73,
+    "accessoryReferenceCount": 5,
+    "tintStudyCount": 13,
+    "materialStudyCount": 15,
+    "referenceOnlyCount": 224,
+    "producedStudyCount": 4,
+    "missingArtCount": 220
+  },
+  "rows": [
+    {
+      "slot": "biomask",
+      "referenceCount": 60,
+      "runtimeModuleCount": 60,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 0,
+      "producedStudyCount": 0,
+      "missingArtCount": 0
+    },
+    {
+      "slot": "masque-teinte",
+      "referenceCount": 11,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 3,
+      "materialStudyCount": 8,
+      "referenceOnlyCount": 0,
+      "producedStudyCount": 0,
+      "missingArtCount": 0
+    },
+    {
+      "slot": "predlocks",
+      "referenceCount": 17,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 17,
+      "producedStudyCount": 0,
+      "missingArtCount": 17
+    },
+    {
+      "slot": "dreads-teinte",
+      "referenceCount": 2,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 1,
+      "referenceOnlyCount": 1,
+      "producedStudyCount": 0,
+      "missingArtCount": 1
+    },
+    {
+      "slot": "peau-motif",
+      "referenceCount": 9,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 5,
+      "referenceOnlyCount": 4,
+      "producedStudyCount": 0,
+      "missingArtCount": 4
+    },
+    {
+      "slot": "peau-teinte",
+      "referenceCount": 11,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 1,
+      "referenceOnlyCount": 10,
+      "producedStudyCount": 0,
+      "missingArtCount": 10
+    },
+    {
+      "slot": "armure-teinte",
+      "referenceCount": 10,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 10,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 0,
+      "producedStudyCount": 0,
+      "missingArtCount": 0
+    },
+    {
+      "slot": "armure-piece",
+      "referenceCount": 49,
+      "runtimeModuleCount": 5,
+      "modularReferenceCount": 1,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 1,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 42,
+      "producedStudyCount": 0,
+      "missingArtCount": 42
+    },
+    {
+      "slot": "visage",
+      "referenceCount": 20,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 1,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 19,
+      "producedStudyCount": 0,
+      "missingArtCount": 19
+    },
+    {
+      "slot": "peinture",
+      "referenceCount": 11,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 11,
+      "producedStudyCount": 0,
+      "missingArtCount": 11
+    },
+    {
+      "slot": "prosthetique",
+      "referenceCount": 3,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 3,
+      "producedStudyCount": 0,
+      "missingArtCount": 3
+    },
+    {
+      "slot": "gauntlet",
+      "referenceCount": 14,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 5,
+      "accessoryReferenceCount": 2,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 7,
+      "producedStudyCount": 0,
+      "missingArtCount": 7
+    },
+    {
+      "slot": "plasmacaster",
+      "referenceCount": 12,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 5,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 7,
+      "producedStudyCount": 0,
+      "missingArtCount": 7
+    },
+    {
+      "slot": "dos",
+      "referenceCount": 15,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 1,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 14,
+      "producedStudyCount": 0,
+      "missingArtCount": 14
+    },
+    {
+      "slot": "trophee",
+      "referenceCount": 18,
+      "runtimeModuleCount": 2,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 1,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 15,
+      "producedStudyCount": 0,
+      "missingArtCount": 15
+    },
+    {
+      "slot": "arme",
+      "referenceCount": 38,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 32,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 6,
+      "producedStudyCount": 0,
+      "missingArtCount": 6
+    },
+    {
+      "slot": "faceplates",
+      "referenceCount": 3,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 3,
+      "producedStudyCount": 0,
+      "missingArtCount": 3
+    },
+    {
+      "slot": "masque-accessoire",
+      "referenceCount": 14,
+      "runtimeModuleCount": 5,
+      "modularReferenceCount": 1,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 8,
+      "producedStudyCount": 0,
+      "missingArtCount": 8
+    },
+    {
+      "slot": "main-alternative",
+      "referenceCount": 13,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 13,
+      "producedStudyCount": 1,
+      "missingArtCount": 12
+    },
+    {
+      "slot": "arme-secondaire",
+      "referenceCount": 15,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 12,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 3,
+      "producedStudyCount": 0,
+      "missingArtCount": 3
+    },
+    {
+      "slot": "gadget",
+      "referenceCount": 8,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 3,
+      "accessoryReferenceCount": 1,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 4,
+      "producedStudyCount": 0,
+      "missingArtCount": 4
+    },
+    {
+      "slot": "bouclier",
+      "referenceCount": 3,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 3,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 0,
+      "producedStudyCount": 0,
+      "missingArtCount": 0
+    },
+    {
+      "slot": "mandibules",
+      "referenceCount": 2,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 2,
+      "producedStudyCount": 0,
+      "missingArtCount": 2
+    },
+    {
+      "slot": "tete-alternative",
+      "referenceCount": 12,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 2,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 10,
+      "producedStudyCount": 0,
+      "missingArtCount": 10
+    },
+    {
+      "slot": "plastron",
+      "referenceCount": 3,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 3,
+      "producedStudyCount": 0,
+      "missingArtCount": 3
+    },
+    {
+      "slot": "armure-dos",
+      "referenceCount": 3,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 3,
+      "producedStudyCount": 1,
+      "missingArtCount": 2
+    },
+    {
+      "slot": "lames-poignet",
+      "referenceCount": 5,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 5,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 0,
+      "producedStudyCount": 0,
+      "missingArtCount": 0
+    },
+    {
+      "slot": "anatomie",
+      "referenceCount": 13,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 13,
+      "producedStudyCount": 0,
+      "missingArtCount": 13
+    },
+    {
+      "slot": "bras-gauche",
+      "referenceCount": 3,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 2,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 1,
+      "producedStudyCount": 0,
+      "missingArtCount": 1
+    },
+    {
+      "slot": "bras-droit",
+      "referenceCount": 3,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 2,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 1,
+      "producedStudyCount": 1,
+      "missingArtCount": 0
+    },
+    {
+      "slot": "epaule-gauche",
+      "referenceCount": 1,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 1,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 0,
+      "producedStudyCount": 0,
+      "missingArtCount": 0
+    },
+    {
+      "slot": "epaule-droite",
+      "referenceCount": 1,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 1,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 0,
+      "producedStudyCount": 0,
+      "missingArtCount": 0
+    },
+    {
+      "slot": "dos-ornement",
+      "referenceCount": 5,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 1,
+      "arsenalReferenceCount": 1,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 3,
+      "producedStudyCount": 1,
+      "missingArtCount": 2
+    },
+    {
+      "slot": "projectile",
+      "referenceCount": 1,
+      "runtimeModuleCount": 0,
+      "modularReferenceCount": 0,
+      "arsenalReferenceCount": 0,
+      "accessoryReferenceCount": 0,
+      "tintStudyCount": 0,
+      "materialStudyCount": 0,
+      "referenceOnlyCount": 1,
+      "producedStudyCount": 0,
+      "missingArtCount": 1
+    }
+  ],
+  "reference_ids": [
+    "biomask-necajungle-jungle-hunter-1987",
+    "biomask-phgbase-city-hunter-1990",
+    "biomask-phgbase-scar-avp-2004",
+    "biomask-phgbase-celtic-avp-2004",
+    "biomask-phgbase-chopper-avp-2004",
+    "biomask-phgbase-wolf-avpr-2007",
+    "biomask-phgsteam-feral-prey",
+    "biomask-necaother-boar-lost-tribe",
+    "biomask-necasnake-snake-lost-tribe",
+    "biomask-phgbase-falconer",
+    "biomask-phgbase-mr-black-berserker",
+    "biomask-phgsteam-fugitive-2018",
+    "biomask-necadek-dek-entrainement",
+    "biomask-phgbase-enforcer-etude",
+    "biomask-phg10-default-phg",
+    "biomask-phg10-eclipse",
+    "biomask-phg10-immortal",
+    "biomask-phg10-inferno",
+    "biomask-phg10-journeyman",
+    "biomask-phg10-nocturne",
+    "biomask-phg10-phalanx",
+    "biomask-phg10-plague",
+    "biomask-phg10-phoenix",
+    "biomask-phg10-prophet",
+    "biomask-phg14-wretch",
+    "biomask-phg14-haze",
+    "biomask-phg14-rival",
+    "biomask-phg28-salamander",
+    "biomask-phg28-mors",
+    "biomask-phg28-foxtrot",
+    "biomask-phg40-tank",
+    "biomask-avp2010-lord-avp-2010",
+    "biomask-avp2010-spartan-avp-2010",
+    "biomask-avp2010-stalker-demi-masque-avp-2010",
+    "biomask-avp2010-serpent-alien-avp-2010-precommande",
+    "biomask-avp2010-claw-avp-2010",
+    "biomask-necalaser-lasershot-kenner-neca",
+    "biomask-necadek-dek-bone-bison",
+    "biomask-necasamurai-samurai-phg-neca",
+    "biomask-necaother-shaman-lost-tribe",
+    "biomask-necalost-warrior-lost-tribe",
+    "biomask-necalost-scout-lost-tribe",
+    "biomask-phgfather-father-njohrr",
+    "biomask-phganubis-anubis",
+    "biomask-phgoni-oni",
+    "biomask-phgjotun-jotun",
+    "predlocks-phg39-tank-meches-massives",
+    "predlocks-phg39-exiled-teinte-de-meches",
+    "predlocks-phg32-mr-black-implantation-cranienne",
+    "predlocks-phg32-falconer-meches-de-chasse",
+    "predlocks-phgbase-wolf-meches-longues",
+    "predlocks-phgsteam-feral-predlocks-courtes",
+    "predlocks-phgjotun-jotun-dreadlocks-nordiques",
+    "predlocks-phgoni-oni-dreads-de-furtivite",
+    "predlocks-necaother-elder-dreadlocks-vieillies",
+    "predlocks-necasnake-snake-dreadlocks-de-clan",
+    "predlocks-necaother-shaman-arriere-sous-cape",
+    "predlocks-necalaser-lasershot-cheveux-autour-de-loptique",
+    "predlocks-necasamurai-samurai-coiffure-derriere-le-casque",
+    "predlocks-necadek-dek-tresses-et-meches",
+    "dreads-teinte-phg39-exiled-predlocks-teintees",
+    "peau-motif-phg08-terror",
+    "peau-motif-phg08-slice",
+    "peau-motif-phg08-virus",
+    "peau-motif-phg39-aurora",
+    "peau-motif-phg10-mottle",
+    "peau-motif-phg10-raptor",
+    "peau-motif-phg05-shatter",
+    "peau-motif-phg19-waves-gator",
+    "peau-teinte-phg10-ivy-default",
+    "peau-teinte-phg10-hydra-raptor",
+    "peau-teinte-phg08-mottle-grape",
+    "peau-teinte-phg08-mottle-dread",
+    "peau-teinte-phg05-mottle-ash",
+    "peau-teinte-phg05-raptor-putrid",
+    "peau-teinte-phg05-shatter-bleak",
+    "peau-teinte-phg05-shatter-tsunami",
+    "peau-teinte-phg19-waves-gator",
+    "peinture-phg08-rise",
+    "peinture-phg05-ire",
+    "peinture-phg05-fury",
+    "peinture-phg32-cicatrices-de-biomask-phg",
+    "armure-teinte-phgplaystation-obsidian",
+    "armure-teinte-phgplaystation-platinum",
+    "armure-teinte-phgplaystation-gold",
+    "armure-teinte-phgplaystation-crimson",
+    "armure-teinte-phgplaystation-sage",
+    "armure-teinte-phg19-requiem",
+    "armure-teinte-phg19-nova",
+    "armure-teinte-phg05-paroxysm",
+    "armure-teinte-phg05-tyrant",
+    "armure-teinte-phg05-warlord",
+    "masque-teinte-phg10-obsidian",
+    "masque-teinte-phgplaystation-platinum",
+    "masque-teinte-phgplaystation-gold",
+    "masque-teinte-phg19-requiem",
+    "masque-teinte-phg19-nova",
+    "masque-teinte-phg19-ogre",
+    "masque-teinte-phg19-instinct",
+    "masque-teinte-phg19-glypic",
+    "masque-teinte-phg19-tyrant",
+    "masque-teinte-phg19-warlord",
+    "masque-teinte-phg19-paroxysm",
+    "armure-piece-necajungle-jungle-hunter-plastron-classique",
+    "armure-piece-phgbase-city-hunter-cuirasse-asymetrique",
+    "armure-piece-phgbase-youngblood-avp-armure-lourde",
+    "armure-piece-phgbase-super-predator-plaques-legeres",
+    "armure-piece-phgsteam-feral-cuir-os-et-peau",
+    "armure-piece-necasamurai-samurai-plaques-laquees",
+    "armure-piece-phgsteam-viking-bronze-et-fourrure",
+    "armure-piece-phgvalkyrie-valkyrie-plaques-nordiques",
+    "armure-piece-phgsteam-cleopatra-plaques-egyptiennes",
+    "armure-piece-phganubis-anubis-casque-et-plastron",
+    "armure-piece-phgsteam-exalted-silhouette-rituelle",
+    "armure-piece-phgoni-oni-armure-furtive",
+    "armure-piece-phgjotun-jotun-cuirasse-lourde",
+    "armure-piece-phgfather-father-armure-dancien",
+    "armure-piece-phg39-exiled-tenue-de-clan",
+    "armure-piece-phg39-emissary-plaques-dinspiration-militaire",
+    "armure-piece-phgsteam-bionic-corps-reconstruit",
+    "armure-piece-phgsteam-gladiator-cuirasse",
+    "armure-piece-phgbase-pirate-cuirasse-maritime",
+    "armure-piece-phgbase-amazon-tenue-de-jungle",
+    "armure-piece-phgsteam-witch-silhouette-rituelle",
+    "armure-piece-avp2010-claw-protection-legere-avp-2010",
+    "armure-piece-avp2010-stalker-armure-minimaliste-avp-2010",
+    "armure-piece-avp2010-spartan-armure-dancien-avp-2010",
+    "armure-piece-avp2010-lord-plaque-honorifique-avp-2010",
+    "armure-piece-necaother-shaman-cape-textile",
+    "armure-piece-necaother-boar-plastron-amovible-neca",
+    "armure-piece-necaother-warrior-lost-tribe-armure-neca",
+    "armure-piece-necadek-dek-armure-bone-bison",
+    "armure-piece-necalaser-lasershot-cuirasse-kenner-neca",
+    "visage-necaother-boar-tete-decouverte",
+    "visage-necaother-shaman-tete-decouverte",
+    "visage-necasnake-snake-tete-decouverte",
+    "visage-necasamurai-samurai-tete-decouverte",
+    "visage-necajungle-jungle-hunter-tete-decouverte",
+    "visage-necadek-dek-plaque-dexpression",
+    "visage-phgsteam-feral-crane-sans-biomask",
+    "visage-phgjotun-jotun-tete-et-mandibules",
+    "visage-phganubis-anubis-crane-yeux-et-mandibules",
+    "visage-phgbase-wolf-visage-blesse",
+    "visage-phgfather-father-visage-dancien",
+    "prosthetique-phgsteam-bionic-augmentation-et-reparation",
+    "prosthetique-phgjotun-jotun-main-cybernetique-de-remplacement",
+    "prosthetique-necalaser-lasershot-il-de-ciblage-led",
+    "dos-necajungle-jungle-hunter-backpack-amovible",
+    "dos-necasnake-snake-dos-et-ratelier-de-trophees",
+    "dos-necaother-shaman-cape-et-collier-osseux",
+    "dos-necadek-dek-harnais-bone-bison",
+    "dos-phgbase-wolf-harnais-de-chasse-xenomorphe",
+    "dos-necasamurai-samurai-attaches-de-cuirasse-dorsale",
+    "dos-necalaser-lasershot-support-de-canon-dorsal",
+    "dos-phgfather-father-fixations-du-plastron-dancien",
+    "gauntlet-necajungle-jungle-hunter-gauntlet-ouvrant",
+    "gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable",
+    "gauntlet-phgjotun-jotun-shock-gauntlet",
+    "gauntlet-phgoni-oni-systeme-de-furtivite",
+    "gauntlet-necasamurai-samurai-protections-davant-bras",
+    "gauntlet-phgbase-wolf-gauntlet-de-chasse-xenomorphe",
+    "gauntlet-phgsteam-feral-avant-bras-et-mecanisme-de-bouclier",
+    "plasmacaster-necajungle-jungle-hunter-canon-articule-blast",
+    "plasmacaster-necasamurai-samurai-plasmacaster-articule",
+    "plasmacaster-necalaser-lasershot-assault-cannon-et-cable-grappin",
+    "plasmacaster-necaother-boar-canon-depaule-amovible",
+    "plasmacaster-phgsteam-falconer-cannon-mount-et-articulations",
+    "plasmacaster-phg39-emissary-teinte-de-plasmacaster",
+    "plasmacaster-phgjotun-jotun-kit-sans-plasma-avance",
+    "trophee-necajungle-jungle-hunter-crane-et-colonne",
+    "trophee-necasnake-snake-crane-et-colonne",
+    "trophee-necaother-boar-collier-de-trophees",
+    "trophee-necaother-shaman-crane-fendu",
+    "trophee-necaother-shaman-collier-dos",
+    "trophee-phg19-massacre-machete-phg",
+    "trophee-phg19-russian-pernach-phg",
+    "trophee-phg19-lorenas-amorcito-phg",
+    "trophee-necasamurai-samurai-sabre-honorifique",
+    "trophee-necalaser-lasershot-griffes-amovibles",
+    "arme-necasnake-snake-faux-double-lame",
+    "arme-necaother-warrior-fleau-et-hache-neca",
+    "arme-necaother-shaman-baton-rituel",
+    "arme-necasamurai-samurai-katana",
+    "arme-phgjotun-jotun-shock-gauntlet",
+    "arme-phgoni-oni-chain-whip",
+    "arme-phganubis-anubis-eye-of-ra",
+    "arme-phgfather-father-yautja-sword",
+    "arme-phgvalkyrie-valkyrie-norse-hammer",
+    "arme-phgsteam-feral-equipement-special",
+    "arme-necalaser-lasershot-grappin-du-cannon",
+    "arme-necadek-neca-dek-fouet-de-razor-grass",
+    "film-predator-1987-visage-jungle-hunter-mandibules-et-arcades",
+    "film-predator-1987-dos-jungle-hunter-backpack-et-epaulieres",
+    "film-predator-1987-plasmacaster-jungle-hunter-ancrages-de-larme",
+    "film-predator-1987-armure-piece-jungle-hunter-filet-et-plaques",
+    "film-predators-2010-biomask-tracker-silhouette-de-masque",
+    "film-predators-2010-dos-falconer-module-associe-au-faucon",
+    "film-predators-2010-armure-piece-berserker-plastron-et-epaules",
+    "film-predators-2010-visage-classic-captive-tete-decouverte",
+    "film-avp-2004-armure-piece-celtic-plastron-depreuve",
+    "film-avp-2004-armure-piece-chopper-lame-et-protection-de-bras",
+    "film-avp-2004-peinture-scar-marque-de-sang-acide",
+    "film-avp-2004-visage-ancien-visage-sans-biomask",
+    "film-avpr-2007-visage-wolf-visage-endommage",
+    "film-avpr-2007-biomask-wolf-usure-et-degats-du-casque",
+    "film-avpr-2007-dos-wolf-armure-dorsale-et-support",
+    "film-avpr-2007-gauntlet-wolf-outils-dextermination",
+    "film-predator-2018-armure-piece-fugitive-plaques-darmure",
+    "film-predator-2018-visage-assassin-morphologie-augmentee",
+    "film-predator-2018-dos-assassin-carapace-dorsale",
+    "film-prey-2022-biomask-feral-masque-en-materiaux-organiques",
+    "film-prey-2022-visage-feral-tete-et-mandibules",
+    "film-prey-2022-gauntlet-feral-bouclier-de-bras",
+    "film-prey-2022-armure-piece-feral-cuir-et-os",
+    "film-kok-2025-biomask-chasseur-viking-masque",
+    "film-kok-2025-biomask-chasseur-feodal-masque",
+    "film-kok-2025-visage-warlord-morphologie-et-crete",
+    "film-kok-2025-armure-piece-gardes-darene-protections",
+    "film-badlands-2025-visage-dek-traits-et-plaques-faciales",
+    "film-badlands-2025-armure-piece-dek-armure-et-accessoires",
+    "film-badlands-2025-dos-dek-harnais-et-equipements-dorsaux",
+    "film-badlands-2025-biomask-kwei-casque-et-silhouette",
+    "official-v181-peinture-warpaint-phg-waves",
+    "official-v181-peinture-warpaint-phg-sun",
+    "official-v181-peinture-warpaint-phg-erode",
+    "official-v181-peinture-warpaint-phg-cortex",
+    "official-v181-peinture-warpaint-phg-retch",
+    "official-v181-peinture-warpaint-phg-attend",
+    "official-v181-biomask-mr-black-forme-exacte-de-masque-phg",
+    "official-v181-biomask-city-hunter-rebreather-phg",
+    "official-v181-biomask-saber-dutch-shoulder-pauldron-biomask-phg",
+    "official-v181-arme-exalted-dual-swords",
+    "official-v181-arme-witch-drone",
+    "official-v181-predlocks-exalted-implantation-des-dreadlocks",
+    "dreads-teinte-phg40-tank-surface-etude-v129",
+    "v182-kwei-faceplates-kwei-plaques-d-expression-interchangeables",
+    "v182-kwei-masque-accessoire-kwei-plaque-de-biomask-amovible",
+    "v182-kwei-main-alternative-kwei-mains-alternatives",
+    "v182-kwei-arme-secondaire-kwei-epee-yautja-repliee",
+    "v182-kwei-arme-kwei-epee-yautja-deployee",
+    "v182-kwei-gadget-kwei-jouet-yautja",
+    "v182-kwei-bouclier-kwei-bouclier",
+    "v182-dek-gauntlet-dek-gauntlet-a-bec-de-vautour",
+    "v182-dek-masque-accessoire-dek-masque-bone-bison-amovible",
+    "v182-dek-faceplates-dek-plaques-d-expression",
+    "v182-dek-arme-secondaire-dek-fouet-razor-grass-enroule",
+    "v182-dek-arme-dek-fouet-razor-grass-deploye",
+    "v182-dek-gadget-dek-squirt",
+    "v182-stone-mandibules-stone-heart-mandibules-interchangeables",
+    "v182-stone-tete-alternative-stone-heart-tete-illuminee-led",
+    "v182-stone-plastron-stone-heart-plastron-lumineux",
+    "v182-stone-armure-dos-stone-heart-module-dorsal-lumineux",
+    "v182-stone-lames-poignet-stone-heart-blades-deployees-a-enficher",
+    "v182-stone-main-alternative-stone-heart-mains-ouvertes-et-fermees",
+    "v182-stone-anatomie-stone-heart-geometrie-de-cyborg-borgia",
+    "v182-viper-bras-gauche-viper-gauntlet-lame-gauche",
+    "v182-viper-bras-droit-viper-gauntlet-lame-droit",
+    "v182-viper-masque-accessoire-viper-biomask-amovible",
+    "v182-viper-main-alternative-viper-deux-jeux-de-mains",
+    "v182-viper-anatomie-viper-silhouette-serpent-clan",
+    "v182-clan-epaule-gauche-clan-leader-tentacules-fixables-a-l-epaule-gauche",
+    "v182-clan-epaule-droite-clan-leader-tentacules-fixables-a-l-epaule-droite",
+    "v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche",
+    "v182-clan-bras-droit-clan-leader-tentacules-au-poignet-droit",
+    "v182-clan-masque-accessoire-clan-leader-casque-amovible",
+    "v182-clan-arme-clan-leader-baton-unique",
+    "v182-clan-anatomie-clan-leader-corpulence-geante-kenner",
+    "v182-scarface-tete-alternative-scarface-deux-sculptures-de-tete",
+    "v182-scarface-arme-scarface-spear-gun",
+    "v182-scarface-arme-secondaire-scarface-maul",
+    "v182-kenner13-anatomie-renegade-silhouette-kenner",
+    "v182-kenner13-arme-renegade-armes-kenner-reinventees",
+    "v182-kenner13-anatomie-cracked-tusk-corps-kenner",
+    "v182-kenner13-arme-cracked-tusk-lance",
+    "v182-kenner13-arme-secondaire-cracked-tusk-disque-de-lancer",
+    "v182-kenner13-anatomie-scavage-corps-kenner",
+    "v182-kenner13-masque-accessoire-scavage-biomask-amovible",
+    "v182-kenner10-anatomie-lava-planet-corps-de-figurine-kenner",
+    "v182-kenner10-anatomie-hive-wars-corps-de-figurine-kenner",
+    "v182-kenner10-anatomie-nightstorm-corps-de-figurine-kenner",
+    "v182-golden-tete-alternative-golden-angel-trois-tetes",
+    "v182-golden-main-alternative-golden-angel-mains-de-ceremonie",
+    "v182-golden-trophee-golden-angel-collier-de-trophees",
+    "v182-golden-arme-secondaire-golden-angel-smart-disc",
+    "v182-golden-plasmacaster-golden-angel-canon-d-epaule",
+    "v182-golden-dos-ornement-golden-angel-fourreau-dorsal",
+    "v182-golden-arme-golden-angel-epee",
+    "v182-golden-gadget-golden-angel-pistolet-a-silex",
+    "v182-badblood-masque-accessoire-bad-blood-nouvelle-tete-casquee",
+    "v182-badblood-tete-alternative-enforcer-nouvelle-tete-demasquee",
+    "v182-badblood-armure-piece-bad-blood-armure-ultimate-revisee",
+    "v182-badblood-armure-piece-enforcer-armure-ultimate-revisee",
+    "v182-avp2010-biomask-serpent-predator-masque-exclusif-de-precommande-avp-2010",
+    "v182-arcade1994-anatomie-predator-warrior-silhouette-2d-arcade",
+    "v182-arcade1994-anatomie-predator-hunter-silhouette-2d-arcade",
+    "v182-illfonic-arme-viking-battle-axe",
+    "v182-illfonic-arme-valkyrie-norse-hammer",
+    "v182-illfonic-arme-samurai-katana",
+    "v182-illfonic-arme-secondaire-city-hunter-97-classic-combistick",
+    "v182-illfonic-gauntlet-city-hunter-97-wrist-launcher",
+    "v182-illfonic-arme-exiled-hook",
+    "v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc",
+    "v183-ahab-arme-ahab-engineer-gun-tenue-en-main",
+    "v183-ahab-dos-ornement-ahab-support-dorsal-pour-engineer-gun",
+    "v183-ahab-trophee-ahab-crane-d-engineer",
+    "v183-ahab-armure-piece-ahab-pagne-et-jupe-d-armure",
+    "v183-ahab-armure-piece-ahab-genouilleres-ultimate",
+    "v183-ahab-bras-droit-ahab-gauntlet-droit-ultimate",
+    "v183-ahab-lames-poignet-ahab-gauntlet-a-2-lames",
+    "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames",
+    "v183-ahab-armure-dos-ahab-cape-textile",
+    "v183-ahab-main-alternative-ahab-mains-alternatives",
+    "v183-ahab-gadget-ahab-spear",
+    "v183-city-tete-alternative-city-hunter-deux-tetes-interchangeables",
+    "v183-city-main-alternative-city-hunter-cinq-mains-alternatives",
+    "v183-city-trophee-city-hunter-crane-ensanglante-avec-colonne",
+    "v183-city-gauntlet-city-hunter-gauntlet-ouvrant",
+    "v183-city-gadget-city-hunter-lance-filet-amovible",
+    "v183-city-plasmacaster-city-hunter-effet-d-explosion-du-canon",
+    "v183-city-arme-secondaire-city-hunter-lance-repliee",
+    "v183-city-arme-city-hunter-lance-deployee",
+    "v183-city-dos-city-hunter-smart-disc-a-accrocher",
+    "v183-fugitive-tete-alternative-fugitive-lab-escape-bouche-fermee-sans-masque",
+    "v183-fugitive-masque-accessoire-fugitive-lab-escape-masque-yeux-rouges-led",
+    "v183-fugitive-faceplates-fugitive-lab-escape-biomask-endommage",
+    "v183-fugitive-main-alternative-fugitive-lab-escape-cinq-mains",
+    "v183-fugitive-arme-secondaire-fugitive-lab-escape-shuriken",
+    "v183-fugitive-arme-fugitive-lab-escape-rifle",
+    "v183-assassin-anatomie-assassin-carapace-blindee-exoskin",
+    "v183-assassin-tete-alternative-assassin-deux-tetes",
+    "v183-assassin-main-alternative-assassin-deux-jeux-de-mains",
+    "v183-assassin-lames-poignet-assassin-wristblade-amovible",
+    "v183-assassin-gauntlet-assassin-wrist-cannon-amovible",
+    "v183-assassin-plastron-assassin-cuirasse-biologique",
+    "v183-assassin-armure-dos-assassin-carapace-dorsale-blindee",
+    "v183-emissary1-tete-alternative-emissary-1-tetes-masquee-et-demasquee",
+    "v183-emissary1-main-alternative-emissary-1-deux-paires-de-mains",
+    "v183-emissary1-arme-emissary-1-rifle",
+    "v183-emissary1-armure-piece-emissary-1-protections-de-terrain",
+    "v183-emissary2-tete-alternative-emissary-2-tetes-masquee-et-demasquee",
+    "v183-emissary2-main-alternative-emissary-2-deux-paires-de-mains",
+    "v183-emissary2-arme-emissary-2-rifle",
+    "v183-emissary2-armure-piece-emissary-2-protections-de-terrain",
+    "v183-sinestro-tete-alternative-sinestro-corps-predator-deux-tetes",
+    "v183-sinestro-dos-ornement-sinestro-corps-predator-backpack-detachable",
+    "v183-sinestro-main-alternative-sinestro-corps-predator-mains-alternatives",
+    "v183-sinestro-arme-sinestro-corps-predator-sword",
+    "v183-sinestro-arme-secondaire-sinestro-corps-predator-spear",
+    "v183-sinestro-gadget-sinestro-corps-predator-anneau-de-pouvoir",
+    "v183-sinestro-armure-piece-sinestro-corps-predator-armure-de-corps",
+    "v184-masks-biomask-abyss-biomask-phg",
+    "v184-masks-biomask-cyclone-biomask-phg",
+    "v184-masks-biomask-vapor-biomask-phg",
+    "v184-trophies-trophee-prehistoric-mace-trophee-phg",
+    "v184-trophies-trophee-prehistoric-knife-trophee-phg",
+    "v184-trophies-trophee-alien-hunter-s-trophy-trophee-phg",
+    "v184-feral-arme-feral-crossbolt-gun",
+    "v184-feral-projectile-feral-crossbolt-arrow",
+    "v184-feral-bouclier-feral-bouclier-replie",
+    "v184-feral-bouclier-feral-bouclier-deploye",
+    "v184-feral-bras-gauche-feral-support-du-bouclier-sur-bras-gauche",
+    "v184-feral-arme-secondaire-feral-feral-spear",
+    "v185-spiked-tail-kenner-tete-alternative-spiked-tail-crete-et-pointes-craniennes",
+    "v185-spiked-tail-kenner-masque-accessoire-spiked-tail-biomask-orne-de-pointes",
+    "v185-spiked-tail-kenner-predlocks-spiked-tail-dreadlocks-en-grosse-tresse",
+    "v185-spiked-tail-kenner-dos-ornement-spiked-tail-masse-terminale-fixee-aux-meches",
+    "v185-spiked-tail-kenner-visage-spiked-tail-masque-respiratoire-inferieur",
+    "v185-spiked-tail-kenner-armure-piece-spiked-tail-armure-de-jambe-a-pistons",
+    "v185-spiked-tail-kenner-peau-motif-spiked-tail-motif-dermique-de-la-figurine",
+    "v185-hornhead-life-and-death-tete-alternative-hornhead-tete-demasquee-de-figurine",
+    "v185-hornhead-life-and-death-masque-accessoire-hornhead-biomask-amovible",
+    "v185-hornhead-life-and-death-arme-hornhead-epee-de-champion",
+    "v185-hornhead-life-and-death-dos-ornement-hornhead-fourreau-dorsal-de-l-epee",
+    "v185-alpha-neca-founder-masque-accessoire-alpha-biomask-a-silhouette-insectoide",
+    "v185-alpha-neca-founder-plastron-alpha-plastron-organique-amengi",
+    "v185-alpha-neca-founder-lames-poignet-alpha-lames-de-poignet-en-os",
+    "v185-alpha-neca-founder-arme-alpha-staff-de-chasse",
+    "v185-alpha-neca-founder-arme-secondaire-alpha-shuriken-osseux",
+    "v185-alpha-neca-founder-gadget-alpha-hook-osseux",
+    "v185-alpha-neca-founder-main-alternative-alpha-trois-paires-de-mains",
+    "v185-feral-prey-screen-mandibules-feral-neca-mandibules-interchangeables",
+    "v185-feral-prey-screen-arme-feral-neca-spear-gun-distinct-du-plasmacaster",
+    "v185-feral-prey-screen-arme-secondaire-feral-neca-lance-repliee",
+    "v185-feral-prey-screen-masque-accessoire-feral-neca-masque-osseux-detachable",
+    "v185-feral-prey-screen-main-alternative-feral-neca-mains-de-pose",
+    "v185-feral-prey-screen-dos-feral-camo-reveal-backpack-magnetique",
+    "v185-feral-prey-screen-trophee-feral-camo-reveal-tete-de-loup-et-colonne",
+    "v185-feral-prey-screen-peau-teinte-feral-camo-reveal-apparence-translucide",
+    "v185-feral-prey-screen-gadget-feral-camo-reveal-dispositif-medical",
+    "v185-feral-prey-screen-gauntlet-feral-camo-reveal-gauntlet-a-attaches",
+    "v185-stalker-kenner-glow-peau-teinte-stalker-neca-matiere-phosphorescente",
+    "v185-stalker-kenner-glow-predlocks-stalker-dreadlocks-translucides-de-la-figurine",
+    "v185-stalker-kenner-glow-masque-accessoire-stalker-kenner-biomask-amovible",
+    "v185-ghost-kenner-series16-masque-accessoire-ghost-kenner-biomask-amovible",
+    "v185-ghost-kenner-series16-armure-piece-ghost-kenner-armure-sculptee-series-16",
+    "v185-nightstorm-kenner-masque-accessoire-nightstorm-biomask-series-10",
+    "v185-nightstorm-kenner-armure-piece-nightstorm-armure-kenner-series-10",
+    "v185-broken-tusk-dachande-arme-broken-tusk-grande-lame-neca",
+    "v185-broken-tusk-dachande-arme-secondaire-broken-tusk-arme-a-feu-neca",
+    "v186-wasp-neca-dead-end-anatomie-wasp-silhouette-de-la-figurine-series-11",
+    "v186-wasp-neca-dead-end-arme-wasp-staff-avec-trophee-de-xenomorphe",
+    "v186-wasp-neca-dead-end-trophee-wasp-tete-d-alien-fixee-sur-le-staff",
+    "v186-armored-lost-neca-variant-biomask-armored-lost-nouveau-biomask-neca",
+    "v186-armored-lost-neca-variant-dos-armored-lost-nouveau-backpack-neca",
+    "v186-armored-lost-neca-variant-armure-piece-armored-lost-plaques-et-armure-neca",
+    "v186-armored-lost-neca-variant-arme-armored-lost-armement-series-11-a-preciser",
+    "city-plasma-caster-reference",
+    "city-neca-short-mount-study-v261-reference"
+  ],
+  "arsenal_reference_ids": [
+    "gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable",
+    "gauntlet-phgjotun-jotun-shock-gauntlet",
+    "plasmacaster-necajungle-jungle-hunter-canon-articule-blast",
+    "plasmacaster-necalaser-lasershot-assault-cannon-et-cable-grappin",
+    "plasmacaster-necaother-boar-canon-depaule-amovible",
+    "trophee-necalaser-lasershot-griffes-amovibles",
+    "arme-necasnake-snake-faux-double-lame",
+    "arme-necaother-warrior-fleau-et-hache-neca",
+    "arme-necaother-shaman-baton-rituel",
+    "arme-necasamurai-samurai-katana",
+    "arme-phgjotun-jotun-shock-gauntlet",
+    "arme-phgoni-oni-chain-whip",
+    "arme-phganubis-anubis-eye-of-ra",
+    "arme-phgfather-father-yautja-sword",
+    "arme-phgvalkyrie-valkyrie-norse-hammer",
+    "arme-necalaser-lasershot-grappin-du-cannon",
+    "arme-necadek-neca-dek-fouet-de-razor-grass",
+    "official-v181-arme-witch-drone",
+    "v182-kwei-arme-secondaire-kwei-epee-yautja-repliee",
+    "v182-kwei-arme-kwei-epee-yautja-deployee",
+    "v182-kwei-bouclier-kwei-bouclier",
+    "v182-dek-arme-secondaire-dek-fouet-razor-grass-enroule",
+    "v182-dek-arme-dek-fouet-razor-grass-deploye",
+    "v182-stone-lames-poignet-stone-heart-blades-deployees-a-enficher",
+    "v182-viper-bras-gauche-viper-gauntlet-lame-gauche",
+    "v182-viper-bras-droit-viper-gauntlet-lame-droit",
+    "v182-clan-epaule-gauche-clan-leader-tentacules-fixables-a-l-epaule-gauche",
+    "v182-clan-epaule-droite-clan-leader-tentacules-fixables-a-l-epaule-droite",
+    "v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche",
+    "v182-clan-bras-droit-clan-leader-tentacules-au-poignet-droit",
+    "v182-clan-arme-clan-leader-baton-unique",
+    "v182-scarface-arme-scarface-spear-gun",
+    "v182-scarface-arme-secondaire-scarface-maul",
+    "v182-golden-arme-secondaire-golden-angel-smart-disc",
+    "v182-golden-dos-ornement-golden-angel-fourreau-dorsal",
+    "v182-golden-arme-golden-angel-epee",
+    "v182-illfonic-arme-viking-battle-axe",
+    "v182-illfonic-arme-valkyrie-norse-hammer",
+    "v182-illfonic-arme-samurai-katana",
+    "v182-illfonic-gauntlet-city-hunter-97-wrist-launcher",
+    "v182-illfonic-arme-exiled-hook",
+    "v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc",
+    "v183-ahab-arme-ahab-engineer-gun-tenue-en-main",
+    "v183-ahab-lames-poignet-ahab-gauntlet-a-2-lames",
+    "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames",
+    "v183-ahab-gadget-ahab-spear",
+    "v183-city-gadget-city-hunter-lance-filet-amovible",
+    "v183-city-arme-secondaire-city-hunter-lance-repliee",
+    "v183-city-arme-city-hunter-lance-deployee",
+    "v183-city-dos-city-hunter-smart-disc-a-accrocher",
+    "v183-fugitive-arme-secondaire-fugitive-lab-escape-shuriken",
+    "v183-fugitive-arme-fugitive-lab-escape-rifle",
+    "v183-assassin-lames-poignet-assassin-wristblade-amovible",
+    "v183-assassin-gauntlet-assassin-wrist-cannon-amovible",
+    "v183-emissary1-arme-emissary-1-rifle",
+    "v183-emissary2-arme-emissary-2-rifle",
+    "v183-sinestro-arme-sinestro-corps-predator-sword",
+    "v183-sinestro-arme-secondaire-sinestro-corps-predator-spear",
+    "v184-feral-arme-feral-crossbolt-gun",
+    "v184-feral-bouclier-feral-bouclier-replie",
+    "v184-feral-bouclier-feral-bouclier-deploye",
+    "v185-hornhead-life-and-death-arme-hornhead-epee-de-champion",
+    "v185-alpha-neca-founder-lames-poignet-alpha-lames-de-poignet-en-os",
+    "v185-alpha-neca-founder-arme-alpha-staff-de-chasse",
+    "v185-alpha-neca-founder-arme-secondaire-alpha-shuriken-osseux",
+    "v185-alpha-neca-founder-gadget-alpha-hook-osseux",
+    "v185-feral-prey-screen-arme-feral-neca-spear-gun-distinct-du-plasmacaster",
+    "v185-feral-prey-screen-arme-secondaire-feral-neca-lance-repliee",
+    "v185-feral-prey-screen-gauntlet-feral-camo-reveal-gauntlet-a-attaches",
+    "v185-broken-tusk-dachande-arme-broken-tusk-grande-lame-neca",
+    "v185-broken-tusk-dachande-arme-secondaire-broken-tusk-arme-a-feu-neca",
+    "city-plasma-caster-reference",
+    "city-neca-short-mount-study-v261-reference"
+  ],
+  "unlinked_reference_ids": [
+    "predlocks-phg39-tank-meches-massives",
+    "predlocks-phg39-exiled-teinte-de-meches",
+    "predlocks-phg32-mr-black-implantation-cranienne",
+    "predlocks-phg32-falconer-meches-de-chasse",
+    "predlocks-phgbase-wolf-meches-longues",
+    "predlocks-phgsteam-feral-predlocks-courtes",
+    "predlocks-phgjotun-jotun-dreadlocks-nordiques",
+    "predlocks-phgoni-oni-dreads-de-furtivite",
+    "predlocks-necaother-elder-dreadlocks-vieillies",
+    "predlocks-necasnake-snake-dreadlocks-de-clan",
+    "predlocks-necaother-shaman-arriere-sous-cape",
+    "predlocks-necalaser-lasershot-cheveux-autour-de-loptique",
+    "predlocks-necasamurai-samurai-coiffure-derriere-le-casque",
+    "predlocks-necadek-dek-tresses-et-meches",
+    "dreads-teinte-phg39-exiled-predlocks-teintees",
+    "peau-motif-phg10-mottle",
+    "peau-motif-phg10-raptor",
+    "peau-motif-phg05-shatter",
+    "peau-teinte-phg10-ivy-default",
+    "peau-teinte-phg10-hydra-raptor",
+    "peau-teinte-phg08-mottle-grape",
+    "peau-teinte-phg05-mottle-ash",
+    "peau-teinte-phg05-raptor-putrid",
+    "peau-teinte-phg05-shatter-bleak",
+    "peau-teinte-phg05-shatter-tsunami",
+    "peau-teinte-phg19-waves-gator",
+    "peinture-phg08-rise",
+    "peinture-phg05-ire",
+    "peinture-phg05-fury",
+    "peinture-phg32-cicatrices-de-biomask-phg",
+    "armure-piece-necasamurai-samurai-plaques-laquees",
+    "armure-piece-phgsteam-viking-bronze-et-fourrure",
+    "armure-piece-phgvalkyrie-valkyrie-plaques-nordiques",
+    "armure-piece-phgsteam-cleopatra-plaques-egyptiennes",
+    "armure-piece-phganubis-anubis-casque-et-plastron",
+    "armure-piece-phgsteam-exalted-silhouette-rituelle",
+    "armure-piece-phgoni-oni-armure-furtive",
+    "armure-piece-phgjotun-jotun-cuirasse-lourde",
+    "armure-piece-phgfather-father-armure-dancien",
+    "armure-piece-phg39-exiled-tenue-de-clan",
+    "armure-piece-phg39-emissary-plaques-dinspiration-militaire",
+    "armure-piece-phgsteam-bionic-corps-reconstruit",
+    "armure-piece-phgsteam-gladiator-cuirasse",
+    "armure-piece-phgbase-pirate-cuirasse-maritime",
+    "armure-piece-phgbase-amazon-tenue-de-jungle",
+    "armure-piece-phgsteam-witch-silhouette-rituelle",
+    "armure-piece-avp2010-claw-protection-legere-avp-2010",
+    "armure-piece-avp2010-stalker-armure-minimaliste-avp-2010",
+    "armure-piece-avp2010-spartan-armure-dancien-avp-2010",
+    "armure-piece-avp2010-lord-plaque-honorifique-avp-2010",
+    "armure-piece-necaother-shaman-cape-textile",
+    "armure-piece-necaother-warrior-lost-tribe-armure-neca",
+    "armure-piece-necadek-dek-armure-bone-bison",
+    "armure-piece-necalaser-lasershot-cuirasse-kenner-neca",
+    "visage-necaother-boar-tete-decouverte",
+    "visage-necaother-shaman-tete-decouverte",
+    "visage-necasnake-snake-tete-decouverte",
+    "visage-necasamurai-samurai-tete-decouverte",
+    "visage-necajungle-jungle-hunter-tete-decouverte",
+    "visage-necadek-dek-plaque-dexpression",
+    "visage-phgsteam-feral-crane-sans-biomask",
+    "visage-phgjotun-jotun-tete-et-mandibules",
+    "visage-phganubis-anubis-crane-yeux-et-mandibules",
+    "visage-phgbase-wolf-visage-blesse",
+    "visage-phgfather-father-visage-dancien",
+    "prosthetique-phgsteam-bionic-augmentation-et-reparation",
+    "prosthetique-phgjotun-jotun-main-cybernetique-de-remplacement",
+    "prosthetique-necalaser-lasershot-il-de-ciblage-led",
+    "dos-necajungle-jungle-hunter-backpack-amovible",
+    "dos-necasnake-snake-dos-et-ratelier-de-trophees",
+    "dos-necaother-shaman-cape-et-collier-osseux",
+    "dos-necadek-dek-harnais-bone-bison",
+    "dos-phgbase-wolf-harnais-de-chasse-xenomorphe",
+    "dos-necasamurai-samurai-attaches-de-cuirasse-dorsale",
+    "dos-necalaser-lasershot-support-de-canon-dorsal",
+    "dos-phgfather-father-fixations-du-plastron-dancien",
+    "gauntlet-phgoni-oni-systeme-de-furtivite",
+    "gauntlet-necasamurai-samurai-protections-davant-bras",
+    "gauntlet-phgbase-wolf-gauntlet-de-chasse-xenomorphe",
+    "gauntlet-phgsteam-feral-avant-bras-et-mecanisme-de-bouclier",
+    "plasmacaster-necasamurai-samurai-plasmacaster-articule",
+    "plasmacaster-phgsteam-falconer-cannon-mount-et-articulations",
+    "plasmacaster-phg39-emissary-teinte-de-plasmacaster",
+    "plasmacaster-phgjotun-jotun-kit-sans-plasma-avance",
+    "trophee-necaother-boar-collier-de-trophees",
+    "trophee-necaother-shaman-crane-fendu",
+    "trophee-necaother-shaman-collier-dos",
+    "trophee-phg19-massacre-machete-phg",
+    "trophee-phg19-russian-pernach-phg",
+    "trophee-phg19-lorenas-amorcito-phg",
+    "trophee-necasamurai-samurai-sabre-honorifique",
+    "arme-phgsteam-feral-equipement-special",
+    "film-predator-1987-visage-jungle-hunter-mandibules-et-arcades",
+    "film-predator-1987-dos-jungle-hunter-backpack-et-epaulieres",
+    "film-predator-1987-plasmacaster-jungle-hunter-ancrages-de-larme",
+    "film-predator-1987-armure-piece-jungle-hunter-filet-et-plaques",
+    "film-predators-2010-dos-falconer-module-associe-au-faucon",
+    "film-predators-2010-armure-piece-berserker-plastron-et-epaules",
+    "film-predators-2010-visage-classic-captive-tete-decouverte",
+    "film-avp-2004-armure-piece-celtic-plastron-depreuve",
+    "film-avp-2004-armure-piece-chopper-lame-et-protection-de-bras",
+    "film-avp-2004-peinture-scar-marque-de-sang-acide",
+    "film-avp-2004-visage-ancien-visage-sans-biomask",
+    "film-avpr-2007-visage-wolf-visage-endommage",
+    "film-avpr-2007-dos-wolf-armure-dorsale-et-support",
+    "film-avpr-2007-gauntlet-wolf-outils-dextermination",
+    "film-predator-2018-armure-piece-fugitive-plaques-darmure",
+    "film-predator-2018-visage-assassin-morphologie-augmentee",
+    "film-predator-2018-dos-assassin-carapace-dorsale",
+    "film-prey-2022-visage-feral-tete-et-mandibules",
+    "film-prey-2022-gauntlet-feral-bouclier-de-bras",
+    "film-prey-2022-armure-piece-feral-cuir-et-os",
+    "film-kok-2025-visage-warlord-morphologie-et-crete",
+    "film-kok-2025-armure-piece-gardes-darene-protections",
+    "film-badlands-2025-visage-dek-traits-et-plaques-faciales",
+    "film-badlands-2025-armure-piece-dek-armure-et-accessoires",
+    "film-badlands-2025-dos-dek-harnais-et-equipements-dorsaux",
+    "official-v181-peinture-warpaint-phg-waves",
+    "official-v181-peinture-warpaint-phg-sun",
+    "official-v181-peinture-warpaint-phg-erode",
+    "official-v181-peinture-warpaint-phg-cortex",
+    "official-v181-peinture-warpaint-phg-retch",
+    "official-v181-peinture-warpaint-phg-attend",
+    "official-v181-arme-exalted-dual-swords",
+    "official-v181-predlocks-exalted-implantation-des-dreadlocks",
+    "v182-kwei-faceplates-kwei-plaques-d-expression-interchangeables",
+    "v182-kwei-masque-accessoire-kwei-plaque-de-biomask-amovible",
+    "v182-kwei-main-alternative-kwei-mains-alternatives",
+    "v182-kwei-gadget-kwei-jouet-yautja",
+    "v182-dek-gauntlet-dek-gauntlet-a-bec-de-vautour",
+    "v182-dek-masque-accessoire-dek-masque-bone-bison-amovible",
+    "v182-dek-faceplates-dek-plaques-d-expression",
+    "v182-dek-gadget-dek-squirt",
+    "v182-stone-mandibules-stone-heart-mandibules-interchangeables",
+    "v182-stone-tete-alternative-stone-heart-tete-illuminee-led",
+    "v182-stone-plastron-stone-heart-plastron-lumineux",
+    "v182-stone-armure-dos-stone-heart-module-dorsal-lumineux",
+    "v182-stone-main-alternative-stone-heart-mains-ouvertes-et-fermees",
+    "v182-stone-anatomie-stone-heart-geometrie-de-cyborg-borgia",
+    "v182-viper-main-alternative-viper-deux-jeux-de-mains",
+    "v182-viper-anatomie-viper-silhouette-serpent-clan",
+    "v182-clan-masque-accessoire-clan-leader-casque-amovible",
+    "v182-clan-anatomie-clan-leader-corpulence-geante-kenner",
+    "v182-scarface-tete-alternative-scarface-deux-sculptures-de-tete",
+    "v182-kenner13-anatomie-renegade-silhouette-kenner",
+    "v182-kenner13-arme-renegade-armes-kenner-reinventees",
+    "v182-kenner13-anatomie-cracked-tusk-corps-kenner",
+    "v182-kenner13-arme-cracked-tusk-lance",
+    "v182-kenner13-arme-secondaire-cracked-tusk-disque-de-lancer",
+    "v182-kenner13-anatomie-scavage-corps-kenner",
+    "v182-kenner10-anatomie-lava-planet-corps-de-figurine-kenner",
+    "v182-kenner10-anatomie-hive-wars-corps-de-figurine-kenner",
+    "v182-kenner10-anatomie-nightstorm-corps-de-figurine-kenner",
+    "v182-golden-tete-alternative-golden-angel-trois-tetes",
+    "v182-golden-main-alternative-golden-angel-mains-de-ceremonie",
+    "v182-golden-trophee-golden-angel-collier-de-trophees",
+    "v182-golden-plasmacaster-golden-angel-canon-d-epaule",
+    "v182-golden-gadget-golden-angel-pistolet-a-silex",
+    "v182-badblood-masque-accessoire-bad-blood-nouvelle-tete-casquee",
+    "v182-badblood-tete-alternative-enforcer-nouvelle-tete-demasquee",
+    "v182-badblood-armure-piece-bad-blood-armure-ultimate-revisee",
+    "v182-badblood-armure-piece-enforcer-armure-ultimate-revisee",
+    "v182-arcade1994-anatomie-predator-warrior-silhouette-2d-arcade",
+    "v182-arcade1994-anatomie-predator-hunter-silhouette-2d-arcade",
+    "v182-illfonic-arme-secondaire-city-hunter-97-classic-combistick",
+    "v183-ahab-dos-ornement-ahab-support-dorsal-pour-engineer-gun",
+    "v183-ahab-trophee-ahab-crane-d-engineer",
+    "v183-ahab-armure-piece-ahab-pagne-et-jupe-d-armure",
+    "v183-ahab-armure-piece-ahab-genouilleres-ultimate",
+    "v183-ahab-bras-droit-ahab-gauntlet-droit-ultimate",
+    "v183-ahab-armure-dos-ahab-cape-textile",
+    "v183-ahab-main-alternative-ahab-mains-alternatives",
+    "v183-city-tete-alternative-city-hunter-deux-tetes-interchangeables",
+    "v183-city-main-alternative-city-hunter-cinq-mains-alternatives",
+    "v183-city-trophee-city-hunter-crane-ensanglante-avec-colonne",
+    "v183-city-plasmacaster-city-hunter-effet-d-explosion-du-canon",
+    "v183-fugitive-tete-alternative-fugitive-lab-escape-bouche-fermee-sans-masque",
+    "v183-fugitive-masque-accessoire-fugitive-lab-escape-masque-yeux-rouges-led",
+    "v183-fugitive-faceplates-fugitive-lab-escape-biomask-endommage",
+    "v183-fugitive-main-alternative-fugitive-lab-escape-cinq-mains",
+    "v183-assassin-anatomie-assassin-carapace-blindee-exoskin",
+    "v183-assassin-tete-alternative-assassin-deux-tetes",
+    "v183-assassin-main-alternative-assassin-deux-jeux-de-mains",
+    "v183-assassin-plastron-assassin-cuirasse-biologique",
+    "v183-assassin-armure-dos-assassin-carapace-dorsale-blindee",
+    "v183-emissary1-tete-alternative-emissary-1-tetes-masquee-et-demasquee",
+    "v183-emissary1-main-alternative-emissary-1-deux-paires-de-mains",
+    "v183-emissary1-armure-piece-emissary-1-protections-de-terrain",
+    "v183-emissary2-tete-alternative-emissary-2-tetes-masquee-et-demasquee",
+    "v183-emissary2-main-alternative-emissary-2-deux-paires-de-mains",
+    "v183-emissary2-armure-piece-emissary-2-protections-de-terrain",
+    "v183-sinestro-tete-alternative-sinestro-corps-predator-deux-tetes",
+    "v183-sinestro-dos-ornement-sinestro-corps-predator-backpack-detachable",
+    "v183-sinestro-main-alternative-sinestro-corps-predator-mains-alternatives",
+    "v183-sinestro-gadget-sinestro-corps-predator-anneau-de-pouvoir",
+    "v183-sinestro-armure-piece-sinestro-corps-predator-armure-de-corps",
+    "v184-trophies-trophee-prehistoric-mace-trophee-phg",
+    "v184-trophies-trophee-prehistoric-knife-trophee-phg",
+    "v184-trophies-trophee-alien-hunter-s-trophy-trophee-phg",
+    "v184-feral-projectile-feral-crossbolt-arrow",
+    "v184-feral-bras-gauche-feral-support-du-bouclier-sur-bras-gauche",
+    "v184-feral-arme-secondaire-feral-feral-spear",
+    "v185-spiked-tail-kenner-predlocks-spiked-tail-dreadlocks-en-grosse-tresse",
+    "v185-spiked-tail-kenner-dos-ornement-spiked-tail-masse-terminale-fixee-aux-meches",
+    "v185-spiked-tail-kenner-peau-motif-spiked-tail-motif-dermique-de-la-figurine",
+    "v185-alpha-neca-founder-masque-accessoire-alpha-biomask-a-silhouette-insectoide",
+    "v185-alpha-neca-founder-plastron-alpha-plastron-organique-amengi",
+    "v185-alpha-neca-founder-main-alternative-alpha-trois-paires-de-mains",
+    "v185-feral-prey-screen-mandibules-feral-neca-mandibules-interchangeables",
+    "v185-feral-prey-screen-masque-accessoire-feral-neca-masque-osseux-detachable",
+    "v185-feral-prey-screen-main-alternative-feral-neca-mains-de-pose",
+    "v185-feral-prey-screen-trophee-feral-camo-reveal-tete-de-loup-et-colonne",
+    "v185-feral-prey-screen-peau-teinte-feral-camo-reveal-apparence-translucide",
+    "v185-stalker-kenner-glow-peau-teinte-stalker-neca-matiere-phosphorescente",
+    "v185-stalker-kenner-glow-predlocks-stalker-dreadlocks-translucides-de-la-figurine",
+    "v185-ghost-kenner-series16-armure-piece-ghost-kenner-armure-sculptee-series-16",
+    "v185-nightstorm-kenner-masque-accessoire-nightstorm-biomask-series-10",
+    "v185-nightstorm-kenner-armure-piece-nightstorm-armure-kenner-series-10",
+    "v186-wasp-neca-dead-end-anatomie-wasp-silhouette-de-la-figurine-series-11",
+    "v186-wasp-neca-dead-end-arme-wasp-staff-avec-trophee-de-xenomorphe",
+    "v186-wasp-neca-dead-end-trophee-wasp-tete-d-alien-fixee-sur-le-staff",
+    "v186-armored-lost-neca-variant-dos-armored-lost-nouveau-backpack-neca",
+    "v186-armored-lost-neca-variant-armure-piece-armored-lost-plaques-et-armure-neca",
+    "v186-armored-lost-neca-variant-arme-armored-lost-armement-series-11-a-preciser"
+  ],
+  "remaining_studies": [
+    {
+      "reference": {
+        "id": "v183-ahab-dos-ornement-ahab-support-dorsal-pour-engineer-gun",
+        "slot": "dos-ornement",
+        "label": "Ahab — support dorsal pour Engineer Gun",
+        "sourceTitle": "NECA · Ultimate Ahab Predator (Dark Horse)",
+        "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+        "media": "figurine",
+        "sourceLevel": "editeur-ou-fabricant",
+        "integration": "reference-a-illustrer",
+        "continuityV183": "comic-expanded",
+        "note": "NECA confirme que l'Engineer Gun peut être portée ou clipsée au dos Plaque source fabricant, asset 2D dédié et animation encore à produire et valider."
+      },
+      "study": {
+        "referenceId": "v183-ahab-dos-ornement-ahab-support-dorsal-pour-engineer-gun",
+        "label": "Ahab — support dorsal pour Engineer Gun",
+        "slot": "dos-ornement",
+        "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+        "sourceWidth": 1536,
+        "sourceHeight": 1024,
+        "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        "previewPivot": {
+          "x": 256,
+          "y": 256
+        },
+        "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+        "status": "generated-study",
+        "rigReady": false,
+        "humanArtValidated": false,
+        "canonicalFidelity": "not-certified-1-to-1",
+        "studyNote": "Assemblage visible de l’arme portée au dos ; la fixation masquée reste à relever."
+      }
+    },
+    {
+      "reference": {
+        "id": "v183-ahab-bras-droit-ahab-gauntlet-droit-ultimate",
+        "slot": "bras-droit",
+        "label": "Ahab — gauntlet droit Ultimate",
+        "sourceTitle": "NECA · Ultimate Ahab Predator (Dark Horse)",
+        "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+        "media": "figurine",
+        "sourceLevel": "editeur-ou-fabricant",
+        "integration": "reference-a-illustrer",
+        "continuityV183": "comic-expanded",
+        "note": "Nouveau gauntlet de bras droit, indépendant du droit universel Plaque source fabricant, asset 2D dédié et animation encore à produire et valider."
+      },
+      "study": {
+        "referenceId": "v183-ahab-bras-droit-ahab-gauntlet-droit-ultimate",
+        "label": "Ahab — gauntlet droit Ultimate",
+        "slot": "bras-droit",
+        "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+        "sourceWidth": 1536,
+        "sourceHeight": 1024,
+        "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+        "crop": {
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        "previewPivot": {
+          "x": 256,
+          "y": 256
+        },
+        "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+        "status": "generated-study",
+        "rigReady": false,
+        "humanArtValidated": false,
+        "canonicalFidelity": "not-certified-1-to-1"
+      }
+    },
+    {
+      "reference": {
+        "id": "v183-ahab-armure-dos-ahab-cape-textile",
+        "slot": "armure-dos",
+        "label": "Ahab — cape textile",
+        "sourceTitle": "NECA · Ultimate Ahab Predator (Dark Horse)",
+        "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+        "media": "figurine",
+        "sourceLevel": "editeur-ou-fabricant",
+        "integration": "reference-a-illustrer",
+        "continuityV183": "comic-expanded",
+        "note": "Cape en tissu, système de tombé et front/back nécessaire Plaque source fabricant, asset 2D dédié et animation encore à produire et valider."
+      },
+      "study": {
+        "referenceId": "v183-ahab-armure-dos-ahab-cape-textile",
+        "label": "Ahab — cape textile",
+        "slot": "armure-dos",
+        "src": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+        "sourceWidth": 1536,
+        "sourceHeight": 1024,
+        "sourceGitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+        "crop": {
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        "previewPivot": {
+          "x": 256,
+          "y": 256
+        },
+        "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+        "status": "generated-study",
+        "rigReady": false,
+        "humanArtValidated": false,
+        "canonicalFidelity": "not-certified-1-to-1"
+      }
+    },
+    {
+      "reference": {
+        "id": "v183-city-main-alternative-city-hunter-cinq-mains-alternatives",
+        "slot": "main-alternative",
+        "label": "City Hunter — cinq mains alternatives",
+        "sourceTitle": "NECA · Ultimate City Hunter (Predator 2)",
+        "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+        "media": "figurine",
+        "sourceLevel": "editeur-ou-fabricant",
+        "integration": "reference-a-illustrer",
+        "continuityV183": "screen-film",
+        "note": "Cinq mains de la figurine, poses de prise/de lancer Plaque source fabricant, asset 2D dédié et animation encore à produire et valider."
+      },
+      "study": {
+        "referenceId": "v183-city-main-alternative-city-hunter-cinq-mains-alternatives",
+        "label": "City Hunter — main alternative ouverte à cinq doigts",
+        "slot": "main-alternative",
+        "src": "/assets/produced-customisation/city-hand-open-lot08-r2.png",
+        "sourceWidth": 1199,
+        "sourceHeight": 1312,
+        "sourceGitBlob": "81d252ac56a2cc5a72a0efa475780ee984169a98",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1199,
+          "height": 1312
+        },
+        "previewPivot": {
+          "x": 599.5,
+          "y": 656
+        },
+        "sourceUrl": "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+        "status": "generated-study",
+        "rigReady": false,
+        "humanArtValidated": false,
+        "canonicalFidelity": "not-certified-1-to-1",
+        "studyNote": "Une pose de main ouverte illustrée parmi les cinq alternatives de la fiche. Correction anatomique à cinq doigts : un pouce et quatre doigts, avec quatre plots aux articulations. Pose et textures réinterprétées ; côté, verso, échelle et raccord au poignet à valider. Aperçu du composant uniquement ; les autres poses restent à produire."
+      }
+    }
+  ],
+  "total_study_records": 6,
+  "technical_arsenal_record_count": 242,
+  "inputs": [
+    {
+      "path": "app/game/badlandsFaunaV1.ts",
+      "bytes": 2081,
+      "git_blob_sha1": "c97c29639929cbb3eef81bc7bd622eb2895a0060",
+      "sha256": "a46ab284f775371aa441a8afce5654ee4a915f58e0e27e40f931adc9eb0e3de8"
+    },
+    {
+      "path": "app/game/biomaskCatalogueV62.ts",
+      "bytes": 4950,
+      "git_blob_sha1": "cfb3fee887c499727f17e6610a5efbd9e55ed476",
+      "sha256": "f3f32609f9eb67d92ab1f1cccfacedd8c06dcb530cafcb3bb80b5d6440b8359b"
+    },
+    {
+      "path": "app/game/biomaskEditions.ts",
+      "bytes": 1541,
+      "git_blob_sha1": "c943c04457f8053bc6e0bbee1f2187cfb35621cc",
+      "sha256": "3334ce3d51846a571e7ad29874116d0f61620d24cd5b7ebdacf5fa9e760e8041"
+    },
+    {
+      "path": "app/game/biomaskFitProfilesV1.ts",
+      "bytes": 7004,
+      "git_blob_sha1": "6034055ebe65d0d0467c44e12b74925a9cd0571a",
+      "sha256": "8d264a8e24e4b09dfb731b257b56e39f8172c1eef01a646912cce488d1783cfc"
+    },
+    {
+      "path": "app/game/conceptBiomasksV133.ts",
+      "bytes": 408,
+      "git_blob_sha1": "fdc147e0bb019cd4a7c32311f70b03a177ea5805",
+      "sha256": "0604a2a5d9572c2b5eb448a82150005e4972a7548885e284d525b3ab933c2d60"
+    },
+    {
+      "path": "app/game/conceptMaskFitV137.ts",
+      "bytes": 1406,
+      "git_blob_sha1": "75dde3176a69daf27d59736c7243c9288da40290",
+      "sha256": "cd93ef3e19eb8d78b91bd06d0d2cd9b015f3ba57f7362f16caeb5cf1c737afc3"
+    },
+    {
+      "path": "app/game/data.ts",
+      "bytes": 71997,
+      "git_blob_sha1": "ce34be2f87ed49640375f187f5961e884993505f",
+      "sha256": "b9a1f74bb0824a92f73e2d73ba10f91c0efb3d17c3932542642abb99fa1e7846"
+    },
+    {
+      "path": "app/game/data/biomaskEditions.json",
+      "bytes": 447110,
+      "git_blob_sha1": "ea872545443a44b998d25c609bd8afe530331e05",
+      "sha256": "b45049490cae09d6f4690e5b971edd3a45190005fbdcb7fc6256d52eaba70ead"
+    },
+    {
+      "path": "app/game/data/biomaskEditionsArchives.json",
+      "bytes": 131935,
+      "git_blob_sha1": "8f2c770eb44b7cc09506ec434ac070cad5bc6618",
+      "sha256": "cf7eb9652ef6d2a8e97ce1303c6e2b5b7a85bfb562bb89d6336b7c0121880e21"
+    },
+    {
+      "path": "app/game/data/biomaskFitCatalogueV1.json",
+      "bytes": 43,
+      "git_blob_sha1": "039eb8f703530659f7001fbaa8834400935e268b",
+      "sha256": "74c84379139321d7e25daf6075bab596ad85bdd7d8f669a4b0ed702630f56b20"
+    },
+    {
+      "path": "app/game/data/biomaskSocket.json",
+      "bytes": 46146,
+      "git_blob_sha1": "038477f83015c935985f9b7e4a9b81f1c6c5c603",
+      "sha256": "3a37f03160c878577028d40fe045455cd4baa6cbf5928304ff1b68d4cb637bd5"
+    },
+    {
+      "path": "app/game/data/clanWarGauntletCatalogV132.json",
+      "bytes": 29320,
+      "git_blob_sha1": "9b4159baae95563a0a42d9549e47a5f6d12f8a6f",
+      "sha256": "575a678a1d3f9e954b976638922d9b29b40036a029c04bc767113b2d1ffcfcd6"
+    },
+    {
+      "path": "app/game/data/conceptBiomasksV133.json",
+      "bytes": 3575,
+      "git_blob_sha1": "66cc1c71a868bbc871f313cf8e54cc2c0b78686b",
+      "sha256": "6c827ff1ad772883c74cffc3158f5558feec8a42f12ec1ddbaea34a15b5c040b"
+    },
+    {
+      "path": "app/game/data/decalCatalogV133.json",
+      "bytes": 23194,
+      "git_blob_sha1": "337c68eafea9982c9e1d3ea3ea01401025b021a3",
+      "sha256": "96e234f6d88e067aecb1543d0db56d1dcc88c94e3b7830164a26eb945ead886e"
+    },
+    {
+      "path": "app/game/data/feralBackpackV253.json",
+      "bytes": 1797,
+      "git_blob_sha1": "3c007957be1bb40bac7ef9bd94af47f9b4058aab",
+      "sha256": "731c94afe8a290d86c22b933ef433626a3d5f330d9be509bcffb8ba7502de5ad"
+    },
+    {
+      "path": "app/game/data/feralMedicompV258.json",
+      "bytes": 965,
+      "git_blob_sha1": "08d2257e8d8ec5309af941f985c3107c4cc6cdc2",
+      "sha256": "41008d49d12cabb7d21a33f2bf99241ff77773fa5fd5cbf8db84ca06de257afc"
+    },
+    {
+      "path": "app/game/data/goldenAngelScabbardV252.json",
+      "bytes": 1773,
+      "git_blob_sha1": "fbcff0c834eeb9bf97e9632e94cae9b7061fe1f0",
+      "sha256": "820d3d38e55593400a8eec5f4db0f4c43510e5f1ace02ea2e1ddbd08d43bc140"
+    },
+    {
+      "path": "app/game/data/hunterHeadDistinctRegistrationV1.json",
+      "bytes": 4112,
+      "git_blob_sha1": "8e9444b10eada87e9cb418a2e1968e54cc9f9f72",
+      "sha256": "8b08519f116b0bc28820c15ed7b7b75207e1ca781c01fe35f0c7e171cc9102bc"
+    },
+    {
+      "path": "app/game/data/hunterOfficialPartArtV215.json",
+      "bytes": 10950,
+      "git_blob_sha1": "c924a1f6f54000e757fff1320a0123a92ad4e81c",
+      "sha256": "86917c740ba665b7e3d399168413e668f29fb82c0651e66d79a62b14e1909c2d"
+    },
+    {
+      "path": "app/game/data/modularWeaponKits.json",
+      "bytes": 220158,
+      "git_blob_sha1": "654a3dcf98e71c74e642d6f720fec9b44148c4ca",
+      "sha256": "c0ae01a6ba47cb7c1683378421b8b2eb212c803374a9c54ec965f86767925137"
+    },
+    {
+      "path": "app/game/data/officialArsenalReferenceLinksV260.json",
+      "bytes": 9006,
+      "git_blob_sha1": "9935d79089450b295ad04376ebb2a260d3f89a52",
+      "sha256": "9343cbfc95f465de66144cb7b2ce930468b58d7b1f9bb16518c3f5b1bd43c1db"
+    },
+    {
+      "path": "app/game/data/officialArsenalReferenceLinksV263.json",
+      "bytes": 17413,
+      "git_blob_sha1": "468b74ad71587c15179569bc5350a2af3ab17ff7",
+      "sha256": "5b9631ff79a3b0ca883164c4d82b8cc0898b9464f8d451a8541cdfd9515e170c"
+    },
+    {
+      "path": "app/game/data/officialArsenalReferenceLinksV264.json",
+      "bytes": 2372,
+      "git_blob_sha1": "2603c30ee49873056174a07b1cd87257ba242254",
+      "sha256": "e060ea24124f8df9a2cc90db50dfc79be77959eb048ee1f53147971f4716766e"
+    },
+    {
+      "path": "app/game/data/officialArsenalReferenceLinksV265.json",
+      "bytes": 12282,
+      "git_blob_sha1": "859dd5ca24c571c208a89d59f385814d0ca18529",
+      "sha256": "86f1aca5461bc23a8543f47828d62319d978fb366f205bcf613b3cc92f5995dd"
+    },
+    {
+      "path": "app/game/data/officialEquipmentArsenalLinksV258.json",
+      "bytes": 1806,
+      "git_blob_sha1": "ad47b3b65c8d3cfb3023476a8b457e5c198cfd17",
+      "sha256": "366a524d6a7708df6fb2d8967f8a8dd38ecd866957a827fcc8de2c2091931a2e"
+    },
+    {
+      "path": "app/game/data/officialEquipmentV258.json",
+      "bytes": 15161,
+      "git_blob_sha1": "d3cabed8220049674dcb727806934b7b1b947abe",
+      "sha256": "a225327c986ab50e6bca5428a685c1d392ac857c4b392c4f8a157536b7959eb7"
+    },
+    {
+      "path": "app/game/data/phgBiomaskV132Catalog.json",
+      "bytes": 1486,
+      "git_blob_sha1": "8f48c5c9bf23e353be2dfb446c829b666900308a",
+      "sha256": "15be8e3a86cc4ecb94d654f427eb7ef5e46871ee30d02d18e637ea8b08f02c81"
+    },
+    {
+      "path": "app/game/data/phgBiomaskV132Installed.json",
+      "bytes": 263,
+      "git_blob_sha1": "9fc603fc74ee2a5e24168f7dd3f0d9fce2ca6a30",
+      "sha256": "af3296695e42490273a109be97d9daf4f0b72bfb4077cc2ccb3825cfbecb6dc8"
+    },
+    {
+      "path": "app/game/data/phgDriveV120Catalog.json",
+      "bytes": 98166,
+      "git_blob_sha1": "41f8d35bad7507bce57ac6ece542777930518f61",
+      "sha256": "57e2c6adc17e632287600392aabbcd6e477dd5ec39eda33ff4fb24bf54ad5e0f"
+    },
+    {
+      "path": "app/game/data/phgDriveV120Installed.json",
+      "bytes": 76,
+      "git_blob_sha1": "4c1fe259cbc18563e56aad5cc6e85942cebeae2c",
+      "sha256": "cdce8eb35001650de1739e6c275f3f121ed333dcdadb169fd48b982c4e4541eb"
+    },
+    {
+      "path": "app/game/data/phgPatchV129References.json",
+      "bytes": 2405,
+      "git_blob_sha1": "7c02de90ba7e5382a92ca59700dc3ea235ff1173",
+      "sha256": "3982538a2582241b68eef0e7f309431c51f34ddc118cd7894f786a519b06af25"
+    },
+    {
+      "path": "app/game/data/phgRecentV126Catalog.json",
+      "bytes": 2401,
+      "git_blob_sha1": "62246d93a432502d6908125c897a411631d226b4",
+      "sha256": "6d1e2b5e5930ee384a52e2a69663aeefd5b3d2e744ca795f16ad978de18be9e7"
+    },
+    {
+      "path": "app/game/data/phgRecentV126Installed.json",
+      "bytes": 277,
+      "git_blob_sha1": "c3bb9ddd3c7177207999b92e02cf19548764c6f8",
+      "sha256": "2d212ba3b24e253675c4b480c1382fc051e9b64aec39b3e6b05948ab7b10ab59"
+    },
+    {
+      "path": "app/game/data/producedArsenal.json",
+      "bytes": 557110,
+      "git_blob_sha1": "a12c1c47cd80efabb6f0bcd9e09cf44076840e9e",
+      "sha256": "6f6d85e3dee26cd738b89e554aa381d13a8108119550072dec1d85c5cecc3d73"
+    },
+    {
+      "path": "app/game/data/shipAcquisitionSourceV89.json",
+      "bytes": 67980,
+      "git_blob_sha1": "07ca520a3d024cff638ffa65347a5ab3f84a2090",
+      "sha256": "7db6ac73fdace045ed24b8dc9724db3e1104268bf0aab886e77f9f5c15c62fd8"
+    },
+    {
+      "path": "app/game/data/shipBoardingV1.json",
+      "bytes": 31239,
+      "git_blob_sha1": "e6407951716f139a0e1cb8dcbc92ea3f73dc2428",
+      "sha256": "1b830b0b0fd899e4c71c5fd607b50cb518fab786828b79e4720cb7dbeb695f67"
+    },
+    {
+      "path": "app/game/data/spaceRoutesSourceV159.json",
+      "bytes": 87675,
+      "git_blob_sha1": "07cea289f1ecd379c5c0f0b117b2de9dadaa52bc",
+      "sha256": "33b93a14e721c08a22a76d7dcd79090e02663b786f53506da924b4e3eace201a"
+    },
+    {
+      "path": "app/game/data/spidermanSkinnerArsenalV1.json",
+      "bytes": 18223,
+      "git_blob_sha1": "3aa8e6f11a6c316d17756bd620fe0999394c1cfc",
+      "sha256": "6bc13034ba3596278080c0f17cc0038d28ec72ad35d635610407d3e61ca18032"
+    },
+    {
+      "path": "app/game/data/spidermanSkinnerVariantsV1.json",
+      "bytes": 125936,
+      "git_blob_sha1": "50d70eeff3c0bd925a981c65061b2693d15d2176",
+      "sha256": "37a1245a21aaf5c71876a4d4006932cc1fa30dff89fc92c0f6f5b152c8160c21"
+    },
+    {
+      "path": "app/game/data/userHunterVariants.json",
+      "bytes": 1496301,
+      "git_blob_sha1": "738f1d2ee3b1da0fce3172271120a9d814be0a75",
+      "sha256": "aaf7c4756dfc21827b4f2c43cc0bb25f6949a005e5d4d87b13152d8cb6e5620e"
+    },
+    {
+      "path": "app/game/ecologyV8.ts",
+      "bytes": 48420,
+      "git_blob_sha1": "286ae2e230f6f2edfefcdf85aa8d4dded001d029",
+      "sha256": "b0d80a52defadd019591933408a753bc281cb683d7eec07a3dc77cc2e71b0339"
+    },
+    {
+      "path": "app/game/facialPerformanceV267.ts",
+      "bytes": 10221,
+      "git_blob_sha1": "f233e015a03c48080786ceffbf6bf65e59c8b6a8",
+      "sha256": "0d997739988f830863ec11a75505859c1788bff8be6c506a344bde66a976482e"
+    },
+    {
+      "path": "app/game/feralMedicompV258.ts",
+      "bytes": 5452,
+      "git_blob_sha1": "909389b0dd6cafd822a4d7168ec4de9dfb522806",
+      "sha256": "b5692ab01b85de1dd17276eabde228d9fe89c165771e54e1870dc66ee3fc8189"
+    },
+    {
+      "path": "app/game/galaxyFlight.ts",
+      "bytes": 16511,
+      "git_blob_sha1": "031a891b613dba88b7fe52c7c7c4fae6d51da7cc",
+      "sha256": "730979e6d7bdcfde32734a9e8660a0490c156c12aad350e0a4b464e5d57b2bec"
+    },
+    {
+      "path": "app/game/galaxyRegistry.ts",
+      "bytes": 38392,
+      "git_blob_sha1": "29b1e2c42985eb9bc642fdd5dc12a7cd405c0f40",
+      "sha256": "eb0f3f9db1b7cfd175c01554f4feb2b0ea830c719a610fa141e553041533b32e"
+    },
+    {
+      "path": "app/game/gauntletRigArtV139.ts",
+      "bytes": 6029,
+      "git_blob_sha1": "cc80360d44f4ee12a0253a94af5c808e60c04784",
+      "sha256": "c81c77fbbbac2e945d650ac3169f3ed765ec26464528c14d8390e1c8bc6725dc"
+    },
+    {
+      "path": "app/game/hunterAppearanceControlsV178.ts",
+      "bytes": 2851,
+      "git_blob_sha1": "acf6c7cb70a619adffa4d7614fd289e9f08afd6b",
+      "sha256": "9dd9885275679dfaaf6d3e87a29328003e87102394920f5d7bfc939861184731"
+    },
+    {
+      "path": "app/game/hunterBiomaskAnatomyV264.ts",
+      "bytes": 3620,
+      "git_blob_sha1": "7c5c3280165bfb2bb6a9cfebe2e38d079fb995e4",
+      "sha256": "b56b03e0cd29f80e2c0e9544c629261ed6c2dae3ba2ff574b4b336a663b6c093"
+    },
+    {
+      "path": "app/game/hunterBodyIdentityV253.ts",
+      "bytes": 1990,
+      "git_blob_sha1": "3952d733d457f311ed8497bf77682c2420cec4ba",
+      "sha256": "3a7f95d7a364799515af623531e2231bb3c4ba852247a2b38ce443adea313208"
+    },
+    {
+      "path": "app/game/hunterChromaticsV113.ts",
+      "bytes": 28651,
+      "git_blob_sha1": "314118017a20691bab83ec4820216e71306375fc",
+      "sha256": "de376a5e48991493ef462cba96446bec2f80670e6265a591df4d5cb09d0be0d4"
+    },
+    {
+      "path": "app/game/hunterClanLeaderTentacleV264.ts",
+      "bytes": 4756,
+      "git_blob_sha1": "bad34f2a15e17dc50200618560dee95f01f2e098",
+      "sha256": "a7f5a33fe8f9840039b36e10b24cd30dc3910a7dd905796cdf3c0d67d7ffd538"
+    },
+    {
+      "path": "app/game/hunterClanLeaderTentacleV265.ts",
+      "bytes": 6783,
+      "git_blob_sha1": "96c4c53f558484a8692f7b161e6087deb7849fde",
+      "sha256": "1e27dc353dc1257eef8c2ed48470f9e0e92930a7c0a80859878865f4486bb864"
+    },
+    {
+      "path": "app/game/hunterClanLeaderTentacleV266.ts",
+      "bytes": 5912,
+      "git_blob_sha1": "43cc5864e9c2327301b3595038fbe9f51e9cc763",
+      "sha256": "448e53a83502562b8e730063af66cc6cbdf914587821f964bb29d2ca50e1ffd2"
+    },
+    {
+      "path": "app/game/hunterCustomizationCoverageV249.ts",
+      "bytes": 5353,
+      "git_blob_sha1": "beded2ad49cf74243362d394417a72292712b78a",
+      "sha256": "2189ec19e8b97eb77d02352aa1aae121ffbd0addaabba1b6f5c6aa45d5bbf303"
+    },
+    {
+      "path": "app/game/hunterCustomizationV180.ts",
+      "bytes": 8389,
+      "git_blob_sha1": "19ab0cd2a47bd14577170af5bfc081528e4f0923",
+      "sha256": "7bded799f3098abdb33299d1b28609227527c38647258046b70f871e11721d9d"
+    },
+    {
+      "path": "app/game/hunterDreadColorsV145.ts",
+      "bytes": 4464,
+      "git_blob_sha1": "7a221e1c849952db00df38ee7cda6bdf5c7ddc13",
+      "sha256": "047eecf6310347c9d81126cd86f4ed655581334a3c936d9f5336bf3f21c13c82"
+    },
+    {
+      "path": "app/game/hunterDreadStylesV264.ts",
+      "bytes": 2845,
+      "git_blob_sha1": "590096a4ec57ac457ae66708784bdbc8635e8dd2",
+      "sha256": "a79c5da30316ab64cfee009cf191d7b99fcf0da89452d470184681327acc6bd1"
+    },
+    {
+      "path": "app/game/hunterFaceAnatomyV264.ts",
+      "bytes": 2744,
+      "git_blob_sha1": "0cbed75007bd1bc200ae54616040c8fc02ad7d2e",
+      "sha256": "9529d45e865e3794ed574805dc062f2f7b13b954ecaaf0076ef326b076f482f3"
+    },
+    {
+      "path": "app/game/hunterFeralBackpackV253.ts",
+      "bytes": 6337,
+      "git_blob_sha1": "8f316d931141db18a713f1be28d14b4417887a66",
+      "sha256": "f4eb3e9edb852404b3c2c77e51a75e1976ffeaa95ea752ca23d2a9ea5dcbd2c9"
+    },
+    {
+      "path": "app/game/hunterGoldenAngelScabbardV252.ts",
+      "bytes": 9279,
+      "git_blob_sha1": "d5be952f92a4b2606f141004e06cd676b5f1d255",
+      "sha256": "bcc8db759f78405b955469aa8f5b946e0582efc29ddd16ffe0d4bd18ffe27bb0"
+    },
+    {
+      "path": "app/game/hunterHeadArtV62.ts",
+      "bytes": 6744,
+      "git_blob_sha1": "9ad113b36a7b2796d1942151134fb583be9b6d73",
+      "sha256": "686b7f9654dec8b65254f3e9a741ebc60a8924b6aad365f0d05f3126a82d9de5"
+    },
+    {
+      "path": "app/game/hunterMaterialsV113.ts",
+      "bytes": 16576,
+      "git_blob_sha1": "6d9bd943e647549f5d3aee8af430842363c7d492",
+      "sha256": "5349e6cded5287ca3ccded1b2a1935767152e651e7d1388c9595e2dcc81c5531"
+    },
+    {
+      "path": "app/game/hunterMorphologyAssetsV250.ts",
+      "bytes": 660,
+      "git_blob_sha1": "68c1724ed790ca74bbcf54665669888355bd282c",
+      "sha256": "9193f9916ac6514716e5abc4a17135b340bc87252321de43c7efab2392ea867b"
+    },
+    {
+      "path": "app/game/hunterMorphologyProfilesV185.ts",
+      "bytes": 17850,
+      "git_blob_sha1": "b5fb69312a92dd25e69f49c08e80823274158ac8",
+      "sha256": "758b89fdc1d40a56939b2ff36c630906e2f34dc4ddf49a130d07f6ca4075e542"
+    },
+    {
+      "path": "app/game/hunterMorphologyProfilesV186.ts",
+      "bytes": 2128,
+      "git_blob_sha1": "5062e2c0c3a6f810fe1deca04aff56d6f3703649",
+      "sha256": "d1a3654856b96c84f1bdbfad686003897cbbefd0688b0497530c524ba260a184"
+    },
+    {
+      "path": "app/game/hunterMorphologyProfilesV249.ts",
+      "bytes": 3470,
+      "git_blob_sha1": "fb40a1e705f66e1475285873e8846f4d67dbc71d",
+      "sha256": "82b27904746cc68d148a5ad69212ecb2cc3799e929038f5aa26bc87cd52ac31a"
+    },
+    {
+      "path": "app/game/hunterMorphologyProfilesV250.ts",
+      "bytes": 1183,
+      "git_blob_sha1": "f0bcf78e2e28e3e2f311e6950ce479d2162522a8",
+      "sha256": "1c6bab8a9c3831d65ae1f42b8b5d6671b2a3948f17169884cac8bf12f72d8370"
+    },
+    {
+      "path": "app/game/hunterOfficialAdditionsV182.ts",
+      "bytes": 42963,
+      "git_blob_sha1": "1c3b05a3ad4c085921caf1949b287b0efa9070db",
+      "sha256": "eff18983836617106094b2d9b9f2fe5b066ae8b14daa5546065e953213f17dd1"
+    },
+    {
+      "path": "app/game/hunterOfficialAdditionsV183.ts",
+      "bytes": 32791,
+      "git_blob_sha1": "161dad85b7c8e5ca4d85dd99697bb89a455aa8b4",
+      "sha256": "2ca0b9126d8629755ce6e00285fa38553d95bedd58c4d527c95a00c9d5ea9f82"
+    },
+    {
+      "path": "app/game/hunterOfficialAdditionsV184.ts",
+      "bytes": 8387,
+      "git_blob_sha1": "4d73a3348b98502a9761e08654cc8fc070120747",
+      "sha256": "d069e6b3d493f0aa07b9e128cc683ea622226afe3e930fbc7cc5301950b058b1"
+    },
+    {
+      "path": "app/game/hunterOfficialAdditionsV185.ts",
+      "bytes": 26895,
+      "git_blob_sha1": "40c4757b7ca21b08eac1ca337d9890e9569035d4",
+      "sha256": "dd2e8110d55db897a49530e0b3127e46c3a003bd6b2436e8505b9e1b983df03e"
+    },
+    {
+      "path": "app/game/hunterOfficialAdditionsV186.ts",
+      "bytes": 6281,
+      "git_blob_sha1": "ef3085fe8c1f1bcb79f013c294b848d22bd683d7",
+      "sha256": "1cb25cdd8e841537d0621875262acb09e42d182c1f126a33418b729e3adae4b7"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalLinksV251.ts",
+      "bytes": 6413,
+      "git_blob_sha1": "d6ea1f5152c904f8274cba0212d4b04e4919a9c4",
+      "sha256": "da2f109422117f19c3979aa0c29d012e0d42d2274a07bd21b28df25f0c3a11f3"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalReferencesV260.ts",
+      "bytes": 2884,
+      "git_blob_sha1": "7f6edd29892fc106d31c1ebb7e46c8d6b5ebc579",
+      "sha256": "c30a5e8e8391c4c67c2c9b29c3b169e5018cc6811df1bfb0d2aaf3780d114f95"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalReferencesV263.ts",
+      "bytes": 3449,
+      "git_blob_sha1": "1fa5bb6305a54c1526ebf702115ab3faccac1850",
+      "sha256": "69ba09e4fdcab6789f0105529f7d909a747b099e94e30f683e58ad52118c1a43"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalReferencesV264.ts",
+      "bytes": 2685,
+      "git_blob_sha1": "a63acb9551e7da82347a38c1f0b6dbcdd49fc831",
+      "sha256": "e87bb22705dcd72b77e63f0a40fc77ec1ef1ef570b98fa9b473f35f21c4ae776"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalReferencesV265.ts",
+      "bytes": 4747,
+      "git_blob_sha1": "e5202ec834fc4a9e64193c6b20f0d49b61498828",
+      "sha256": "c8c9b5be500dadbffdfcf8b557f061632791ef3e8090f5ae48046c68421b928f"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalReferencesV266.ts",
+      "bytes": 2067,
+      "git_blob_sha1": "7d24549aa4b6d77fc430bf9f66ca4e8a7257219b",
+      "sha256": "09bc2090a2ecee5cdfa8b7b9f607d60454933cc545954f3d88afefcbd4f76c64"
+    },
+    {
+      "path": "app/game/hunterOfficialCityCasterV259.ts",
+      "bytes": 1338,
+      "git_blob_sha1": "6d019701db5bf3269b789d0ab4c77b3a72c1ceee",
+      "sha256": "13d93cd555448f00cb61f8f699c44286593feb73f3702ef74d634a16a34dc990"
+    },
+    {
+      "path": "app/game/hunterOfficialCityReferenceV262.ts",
+      "bytes": 1844,
+      "git_blob_sha1": "ac0045341037584060def0f2613002bb83f2890b",
+      "sha256": "4a9093eed218f49bbd8e30f9c5074794bb7937f8c50cc88968a49fb2fa532e4f"
+    },
+    {
+      "path": "app/game/hunterOfficialCitySupportV261.ts",
+      "bytes": 1265,
+      "git_blob_sha1": "6409b6980026d122114376d74b56eaed77aa11b2",
+      "sha256": "513b8d27d448c94887f94cbafa037ac91cff4d6f3e8450ba3a5f9396fe352337"
+    },
+    {
+      "path": "app/game/hunterOfficialEquipmentArsenalV258.ts",
+      "bytes": 7306,
+      "git_blob_sha1": "accd5894cf9c721784ac2d8c88311059c9175d87",
+      "sha256": "f162856a0f68be5226aaedc3f5f0d115c7e308118e48718a0bc3d33514122156"
+    },
+    {
+      "path": "app/game/hunterOfficialEquipmentV258.ts",
+      "bytes": 14999,
+      "git_blob_sha1": "ad267e7ba936e7d37454fb762970a147d959aaa2",
+      "sha256": "e6b3d5b3b5daf2738c56ac181b51c83c78d43d447b9ec41908a68e0987ee85c3"
+    },
+    {
+      "path": "app/game/hunterOfficialModularPartsV250.ts",
+      "bytes": 5762,
+      "git_blob_sha1": "4d3727eddc4987112eee7810ab1ecc661607f673",
+      "sha256": "ff599be8790c73d3c4bcecfbeac16eb58ded94b284acebbc4712e29f1a3ee9f5"
+    },
+    {
+      "path": "app/game/hunterOfficialNativeSelectionV251.ts",
+      "bytes": 1296,
+      "git_blob_sha1": "05648272a733d2007b9eafd37be4f836e1b6f891",
+      "sha256": "8a6675ee57a739e00176c6b4d979bc69a1ac711ec5180b02440fcfe77b1f6212"
+    },
+    {
+      "path": "app/game/hunterOfficialPartArtV215.ts",
+      "bytes": 3582,
+      "git_blob_sha1": "67103e71ddbaa7055186e36b07d68124b2d42ea9",
+      "sha256": "53fc20ac351037cc0197e431ece8f25e5be9488cbb2198492a850f586c99243a"
+    },
+    {
+      "path": "app/game/hunterOfficialVariantsV181.ts",
+      "bytes": 135294,
+      "git_blob_sha1": "658d60e1d2a260dee8ac613f646b21322040ff76",
+      "sha256": "189841810ce29eb01a5ddd7057d06d6863c6ae120580f285b34ef619c19a6ebd"
+    },
+    {
+      "path": "app/game/hunterPiecesV146.ts",
+      "bytes": 17977,
+      "git_blob_sha1": "7fd910d14d085cc8beb8f464e153e8470e6301ee",
+      "sha256": "d1684d19ac5061983c3609d6309a475f1627dbb28b4e82efbab32b38fec872a7"
+    },
+    {
+      "path": "app/game/hunterPieceZonesV148.ts",
+      "bytes": 11925,
+      "git_blob_sha1": "fe169c74e811aae91fad54393e0c9f11fe7cf3a0",
+      "sha256": "e59b7097ec1b0419a531f1b0ee8b12d27da9249ef5eed637c28ce1f471becc61"
+    },
+    {
+      "path": "app/game/hunterRig.ts",
+      "bytes": 21007,
+      "git_blob_sha1": "d4c2ac6162bbdf2e59b43491c14a00102df191fe",
+      "sha256": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64"
+    },
+    {
+      "path": "app/game/hunterSkinPigmentV264.ts",
+      "bytes": 1209,
+      "git_blob_sha1": "aa9f53ad4b4f5842879607f838052f2ef140dd29",
+      "sha256": "810e3a96a0034e918f4fa6cfc62d8015ec12f22f86c26b2e569ac976bf5f9722"
+    },
+    {
+      "path": "app/game/hunterSkinTones.ts",
+      "bytes": 4200,
+      "git_blob_sha1": "339cb02041aae5d4810c1a034d0622164f9831a6",
+      "sha256": "ce6af68185b0ac609340c9bfb685fcbb65aa5ea31a8bc357205f4d6c4e8e312d"
+    },
+    {
+      "path": "app/game/hunterVisionV269.ts",
+      "bytes": 5712,
+      "git_blob_sha1": "9c5826704ae230caa57b8d7a59f18302405ea634",
+      "sha256": "9a39b05d75df96b6be2473f3fa49c208af8bca62116f2b2722af80b179c9333f"
+    },
+    {
+      "path": "app/game/hunterVisuals.ts",
+      "bytes": 19816,
+      "git_blob_sha1": "d00d2ac6f5b39d79706356bebeab1b592aedf096",
+      "sha256": "97321fa72b3841a803bc49ff33d1c9e48614a6ef72e4a3f9ac1eadc32d6c1491"
+    },
+    {
+      "path": "app/game/huntPlanetaryFaunaSpriteV3.ts",
+      "bytes": 4903,
+      "git_blob_sha1": "2c014e5e247c2de93b3b66dc8ddc4ca79cccaeb2",
+      "sha256": "dd363799cce722ddfee91b20837755bc1a0296f520022f4c1531155dfc96a640"
+    },
+    {
+      "path": "app/game/huntPlanetaryFaunaSpriteV4.ts",
+      "bytes": 5123,
+      "git_blob_sha1": "41377cb8c4726a8579ea69ddd477b4c4eaac0393",
+      "sha256": "309689447a9af6e6d3339b6f9595a02c1f7f980d731a0967cce5938cc620d10e"
+    },
+    {
+      "path": "app/game/modularWeapons.ts",
+      "bytes": 7129,
+      "git_blob_sha1": "4d41d9c12c5478dec93c7cea76f955eaaeeec3ff",
+      "sha256": "a27b561b0f703d2e13bf55eeadd3ecb94ee6cc7d0940c0b7b65e98095f859cfe"
+    },
+    {
+      "path": "app/game/phgBiomaskStudiesV132.ts",
+      "bytes": 3213,
+      "git_blob_sha1": "eb6f167936476542a4f25891b53826590faf0884",
+      "sha256": "e250e4a9d49607b5351e941c3aca4618e82d1072e192bee5f48873efc196141e"
+    },
+    {
+      "path": "app/game/phgBiomaskTintsV131.ts",
+      "bytes": 2383,
+      "git_blob_sha1": "9b66ea21a3e7bc5639e0e9f018e8564ef7fc9dce",
+      "sha256": "ccb01eef1230fc2c2d24d3645272f82010a608f3a3c38c27409835b48ca8c4bb"
+    },
+    {
+      "path": "app/game/phgHistoricalMaterialsV127.ts",
+      "bytes": 3657,
+      "git_blob_sha1": "cb824b57f4af694a881377cee55b67720b5f13c1",
+      "sha256": "c7aebba801e5e74b2cc48f072ca62a1603bcf27d86fb3f88e9f256c21bf6d999"
+    },
+    {
+      "path": "app/game/phgPatchStudiesV129.ts",
+      "bytes": 1517,
+      "git_blob_sha1": "230e2c4bcb1b8dcf01e0627b4cbf21e680da96c6",
+      "sha256": "22f7c329322412ca1f54b4cde9e20dfe990afb5973a3866418cd10d1d618f063"
+    },
+    {
+      "path": "app/game/phgPlatformStudiesV128.ts",
+      "bytes": 2332,
+      "git_blob_sha1": "da00afb13ad3dbdd30b2d9ad9369ae4d2b33dd58",
+      "sha256": "f0e271430f87b0975609fa1ff65814548ad5df6076e98c28ff2dd9174b3e5c89"
+    },
+    {
+      "path": "app/game/phgRecentMaterialsV126.ts",
+      "bytes": 1864,
+      "git_blob_sha1": "d772cce057d4c6e50adb22d2e863622a0b147e99",
+      "sha256": "cff95e2b5a506f09d7da72c8b9f804b3240236fc2a613c84c2d85278d3c8d4dc"
+    },
+    {
+      "path": "app/game/producedArsenal.ts",
+      "bytes": 30248,
+      "git_blob_sha1": "8cb1f5158c4a01851a3e140634616663c7f212d0",
+      "sha256": "a748de0a33d099da646fc730021707c88ed133cdd7ee32d19e4a4349e8607428"
+    },
+    {
+      "path": "app/game/shipCatalogue.ts",
+      "bytes": 38045,
+      "git_blob_sha1": "f27b16f90597409f0920ed072a7b614c06ac1834",
+      "sha256": "be2238f785d100b4f10b6cf450f943553ed7468d684361c5713e7d6e0d8cf8a5"
+    },
+    {
+      "path": "app/game/systems/additionalCanonicalHeroesV20.ts",
+      "bytes": 170454,
+      "git_blob_sha1": "7793aca7f34e26804698859d7711daa189fe0651",
+      "sha256": "a8cc6e00efb72895bf66305de9e4dece9092f33a8d4a5ad0996032f63bb70614"
+    },
+    {
+      "path": "app/game/systems/badlandsEquipmentEraV1.ts",
+      "bytes": 1314,
+      "git_blob_sha1": "2962669004eae7f82907f07ff82b3d1905ba52ab",
+      "sha256": "909b328e4b534b313302d8f30676178938f571619f6f0d8fd7dde096342f56d4"
+    },
+    {
+      "path": "app/game/systems/canopyGripPresentationV112.ts",
+      "bytes": 2862,
+      "git_blob_sha1": "2b63a06a0381c23f6d001b2b9a616d0639fe2b57",
+      "sha256": "b4970ee573f97020df36173b3047040e8a2382c950070e68d97ae8fe57bfe061"
+    },
+    {
+      "path": "app/game/systems/canopyTraversalV112.ts",
+      "bytes": 13284,
+      "git_blob_sha1": "bbc46848cb09e0c71354760b88baf498e170ba27",
+      "sha256": "36bb5a753d6b2a5ecf04d793acfe5ac4a036808196f266c6aa4e2289f5c6ed01"
+    },
+    {
+      "path": "app/game/systems/chronologyArrivalClockV8.ts",
+      "bytes": 11331,
+      "git_blob_sha1": "9673c2f1c68cfb9e8f506058d9ce53565ddcdfea",
+      "sha256": "0c9d5aaf697b3bf78ebe2695d2425f2f3517822f640ad8e6c26befac5f810fe5"
+    },
+    {
+      "path": "app/game/systems/clanChronicle.ts",
+      "bytes": 25185,
+      "git_blob_sha1": "70d149f7e5a15d6bdad930dc991990c51af3466f",
+      "sha256": "36d5cbf7faba91a4599c4797b668e22a1bd8f6f1e14b82fed15a5f4a5383dd77"
+    },
+    {
+      "path": "app/game/systems/clanShipDocking.ts",
+      "bytes": 13030,
+      "git_blob_sha1": "bbde0d67ad9bacdfa11a0950ba4381022cf104bb",
+      "sha256": "6b884c585170865a8c621e4d43f7ab6876fa9901a63de2065658231a80e26c8b"
+    },
+    {
+      "path": "app/game/systems/clanShipInterior.ts",
+      "bytes": 26769,
+      "git_blob_sha1": "03c5251911f02481c2531564ad3edd23f2959252",
+      "sha256": "3621ce6e04f8a20a3ada7058b540c5964d9d194e70f723fcf3371e1576d79219"
+    },
+    {
+      "path": "app/game/systems/clanWarGauntletCatalogV132.ts",
+      "bytes": 7982,
+      "git_blob_sha1": "d7ceb7eee7d18b9fbb797831e96a37320d1f1a2d",
+      "sha256": "6092d66c8745dc1137fa03880ff47ded0e62527f765b143d66bc879543de96a4"
+    },
+    {
+      "path": "app/game/systems/earthPowerGridV1.ts",
+      "bytes": 19428,
+      "git_blob_sha1": "a86a23889d20f7e5d7ec5169142927bddb81a621",
+      "sha256": "1070c7719b80bc5748e537efe0041926869c1c62c5b2b0cbf87fa6140c2be486"
+    },
+    {
+      "path": "app/game/systems/expansionExplorationRegions.ts",
+      "bytes": 32609,
+      "git_blob_sha1": "d8e7b1a3888cb2aa3eea5e1fa4391b1b5b8a6240",
+      "sha256": "68fdd79d727f8f9dc27386825360c30d3a311f2b1d076f6938c1582b09a12a4a"
+    },
+    {
+      "path": "app/game/systems/explorationProgress.ts",
+      "bytes": 8106,
+      "git_blob_sha1": "b65535def3354d3b72902b16d6ecf92ebe67beea",
+      "sha256": "8c53f0c6295ab468231ab267bad6c0e71639d331c77c45a403d46b69164f5bd5"
+    },
+    {
+      "path": "app/game/systems/explorationRegions.ts",
+      "bytes": 3706,
+      "git_blob_sha1": "eadb8fe3c7de77f44aab43d61c9935904ff93dab",
+      "sha256": "df46a720f65ff45d182ad8a142b5530f42b292a10dd673775a521a429d4aaabc"
+    },
+    {
+      "path": "app/game/systems/galacticChronologyV1.ts",
+      "bytes": 6398,
+      "git_blob_sha1": "e962316737f98306967c91afa9a9d916e1aede09",
+      "sha256": "7b0b5d91116a6124dbae0661428a3b67c478d0c2027f0890c16ab63383156649"
+    },
+    {
+      "path": "app/game/systems/galaxySurveyV1.ts",
+      "bytes": 7141,
+      "git_blob_sha1": "4ba166c707a90d88f901ebf29e8d317d3b85c89c",
+      "sha256": "fea5efc9a801654208cd1d66f89ed474e5b86030c8bc2ae1793935127016209a"
+    },
+    {
+      "path": "app/game/systems/gauntletRigSpritesV139.ts",
+      "bytes": 5156,
+      "git_blob_sha1": "55c210e5fe364369f4b8a40e7b6c01a308db5c61",
+      "sha256": "c3efc9436b5593f22278a5981a7a3992470bd0969a7ae99b40e67cd38216904b"
+    },
+    {
+      "path": "app/game/systems/homeworldGeometryV64.ts",
+      "bytes": 13103,
+      "git_blob_sha1": "74105d52a10343758af3a1ce18908ec244e1b649",
+      "sha256": "2ba2b827f2b541e3cc276825de339bcd9a51e9c723bd6116c7a5b0ab419ccbf3"
+    },
+    {
+      "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+      "bytes": 21242,
+      "git_blob_sha1": "20e1b4b6abeb211dfda547f0e0d30081bb93ec36",
+      "sha256": "f2723120a8c20cebd695952839175117bc3295c71c8257b5d8465c53396d8556"
+    },
+    {
+      "path": "app/game/systems/huntCustomLevelV1.ts",
+      "bytes": 60219,
+      "git_blob_sha1": "120b0f84994b280496f4199aab51c6543cff5492",
+      "sha256": "f5188eb42fd19c11e8dd274c0704096c77531d723e19f7ff76b314b135a47299"
+    },
+    {
+      "path": "app/game/systems/huntExpansionLayoutsV157.ts",
+      "bytes": 21597,
+      "git_blob_sha1": "832bfc872f69ad6d6a133a28ee7b0278a19f2fb9",
+      "sha256": "701e9dc4cc200f6a612aa68642e66e4fb4f0d71bf70b17c416c5715a9f2ea46e"
+    },
+    {
+      "path": "app/game/systems/huntLevelCoherenceV157.ts",
+      "bytes": 6967,
+      "git_blob_sha1": "dd7175724017d2398f16ac92bc96a8baa070f922",
+      "sha256": "9e3f50ed47108e37c84ae6b8070f748a81fd9fc9c926ff13b52a0d33b1191d75"
+    },
+    {
+      "path": "app/game/systems/huntSystems.ts",
+      "bytes": 75469,
+      "git_blob_sha1": "28952435960b9fd5f4d211ac9a07bfb9d6e93827",
+      "sha256": "4540ae7235d7708446a7607db9121f2b3bf79e496d24ccfa3f291f6f913753d2"
+    },
+    {
+      "path": "app/game/systems/iceExplorationRegion.ts",
+      "bytes": 11145,
+      "git_blob_sha1": "2ec80f8e3f4e7bdbe8e9544ba12f880cf0381046",
+      "sha256": "489e60132017385dd522f37c95e6075cbdae5e147b525ace3945fd5e984c4e71"
+    },
+    {
+      "path": "app/game/systems/interstellarTrafficV2.ts",
+      "bytes": 6657,
+      "git_blob_sha1": "ec0a942fed2bd97889cb428edd640e997442d752",
+      "sha256": "642e8d07e1273fadda29e7db8c232e54d2661419fcf120a7a62564ebb2137075"
+    },
+    {
+      "path": "app/game/systems/medicompPresentationV270.ts",
+      "bytes": 14594,
+      "git_blob_sha1": "da7f9cfa0146eebf8d8075de25d90b40961ad358",
+      "sha256": "797de8e106346649312d0f93d4011771e9141be09c31f90e4622246c583a3413"
+    },
+    {
+      "path": "app/game/systems/metroidvaniaPilot.ts",
+      "bytes": 10114,
+      "git_blob_sha1": "860b1fd0e22cf1f377d02583b2f3289538c4dcbd",
+      "sha256": "a6c8d1157217d254e1b8bfeaf4de791d03eb33117605f6ddb9413ba6ab92ee8a"
+    },
+    {
+      "path": "app/game/systems/orbitalSignalsV175.ts",
+      "bytes": 11552,
+      "git_blob_sha1": "0cad9ea6a9e1205f94fd9ed13b85bc7d2dece01c",
+      "sha256": "8a2cd09257933a997e9b453b85f361ff9cf62a9a5faf41aab9cff22c2fe473ed"
+    },
+    {
+      "path": "app/game/systems/oserisLevelDesign.ts",
+      "bytes": 10561,
+      "git_blob_sha1": "4a50e0e8aef407ac1e5dc18ddf3509df14f04572",
+      "sha256": "729c95996eb23391414f8e7e142e218ed059525e8d154ca167837e6d132e6d58"
+    },
+    {
+      "path": "app/game/systems/planetaryClockV1.ts",
+      "bytes": 4306,
+      "git_blob_sha1": "18f605a328cd1ee3a270b81661f2bbdaf25cad9d",
+      "sha256": "e88c4159be1c0f1abbb5609bd91d3465c1602d44d8cd3d4851a7ea8b88efb798"
+    },
+    {
+      "path": "app/game/systems/planetaryDestinationsV1.ts",
+      "bytes": 52816,
+      "git_blob_sha1": "49df0e7c3c2c35499eb43b2a098dfc16fa71fa00",
+      "sha256": "80a9a78e63a0755a98b90ee3fddbcbffa546a326d47fd7f3d801fd081a232e9f"
+    },
+    {
+      "path": "app/game/systems/planetaryOrbitCatalogueV1.ts",
+      "bytes": 2698,
+      "git_blob_sha1": "e4750c475cddc320cd73fc842259865f085636c8",
+      "sha256": "94465adbf6f19c4e82fe4b6488d2eccddd37cbae0241209889b4245f726dbfe0"
+    },
+    {
+      "path": "app/game/systems/planetaryOrbitV1.ts",
+      "bytes": 8012,
+      "git_blob_sha1": "e85b7fc4fd96470e286f1d7c72e2c083e2aabaeb",
+      "sha256": "64c83b898d5d3ccc7556073f8877662efca932ab294caaec3a4ad3e65cd306fb"
+    },
+    {
+      "path": "app/game/systems/platformCollision.ts",
+      "bytes": 9706,
+      "git_blob_sha1": "93cd00a4baab245b872cd992c46116d62e6b5c81",
+      "sha256": "9d385082c94c8f878eefd61b5216f93dd25db8b0a7f13008a30d86d92b767527"
+    },
+    {
+      "path": "app/game/systems/platformMotionTraceV13.ts",
+      "bytes": 2403,
+      "git_blob_sha1": "e866cc255d443f874e6aac73bb095f9f71638f3d",
+      "sha256": "6412ff345f23cca68987280066effb3f5173b668cf235ad946d35f4e500d26dd"
+    },
+    {
+      "path": "app/game/systems/shipAcquisitionV89.ts",
+      "bytes": 33840,
+      "git_blob_sha1": "7ef3b297fc377fd7d88ccbcfb9a67d224020c9fa",
+      "sha256": "3ae781adfdb217ca8a5dff01e1bbac6cf3efa4f151dffbc532af466cef7cae9b"
+    },
+    {
+      "path": "app/game/systems/shipBoardingAftermathV9.ts",
+      "bytes": 2671,
+      "git_blob_sha1": "62eb4694d76b0a0268f6569ec11e829f3679ac04",
+      "sha256": "7e7bcd3a9f04d5d17ebe718e7dd6b1916e2d524dd9acd823aa6045f2e4eb45e7"
+    },
+    {
+      "path": "app/game/systems/shipBoardingCaptiveNavigationV11.ts",
+      "bytes": 1630,
+      "git_blob_sha1": "e471920595d0a1e284b5e325931c19c6230dca6f",
+      "sha256": "99cd4e5e281acd46bcaee0e44efdfbbc8c98b478dc155af0d6f50c099376101e"
+    },
+    {
+      "path": "app/game/systems/shipBoardingCaptivesV10.ts",
+      "bytes": 17395,
+      "git_blob_sha1": "5601b17f80ebb23a73a2e8d4663251f4d8311f72",
+      "sha256": "8445b16f332e4ff66330b5c1e95fdb181eec883b1cb64dd80b79bc7d0813d7aa"
+    },
+    {
+      "path": "app/game/systems/shipBoardingContinuityV12.ts",
+      "bytes": 4984,
+      "git_blob_sha1": "a4acfb2c8149cb159f7da16a2328d899f41cde96",
+      "sha256": "9876c889bdaed54930cd17c8f6343d45a2abdc33232560c19ec70d62494357a8"
+    },
+    {
+      "path": "app/game/systems/shipBoardingDeckNavigationV16.ts",
+      "bytes": 12194,
+      "git_blob_sha1": "188f8fbc16409e2a4c3d1d3992a5049ff2d43d32",
+      "sha256": "b1f49b36afbb60a76a10d82abd737e20487e18b983e88f4b63cd776daf37c796"
+    },
+    {
+      "path": "app/game/systems/shipBoardingEcologyV6.ts",
+      "bytes": 2794,
+      "git_blob_sha1": "55eb7f00d1c5b07cff18c5816d9f7232c56fd98f",
+      "sha256": "dffd5b07b6a0c8018937f925e430691b83c03bfd46b0727300528a50ec1b7bcb"
+    },
+    {
+      "path": "app/game/systems/shipBoardingEscapeV9.ts",
+      "bytes": 18086,
+      "git_blob_sha1": "82f4107efe820b2906790735033c3c41f9a01df8",
+      "sha256": "e3df467e95911b2b865b27de95d542f84fedf171727743f3b7e8006144aa6059"
+    },
+    {
+      "path": "app/game/systems/shipBoardingFollowerNavigationV12.ts",
+      "bytes": 7530,
+      "git_blob_sha1": "50e7f7d53a598ef07513cea560c4727418e71e2a",
+      "sha256": "d35f35b8ea0314c15a04723bbe0ce383538b89288939270bf61925bae1c65e02"
+    },
+    {
+      "path": "app/game/systems/shipBoardingInteriorsV5.ts",
+      "bytes": 13547,
+      "git_blob_sha1": "af2efae243f3930b80cf9c7d6aa9bb70384d0514",
+      "sha256": "905627d34cb9c4c7ed9e2ce653b60d68b3ccf0a9fefe214d8942c2fe7a92fc35"
+    },
+    {
+      "path": "app/game/systems/shipBoardingProtectionV17.ts",
+      "bytes": 10853,
+      "git_blob_sha1": "bbb9a0f89b50eee5b846f4cc462292a0513f11c5",
+      "sha256": "22aafc788b1a16dfbe3453e9fa347a253d7388968708fa26660f642664f70b79"
+    },
+    {
+      "path": "app/game/systems/shipBoardingReturnPhysicsV7.ts",
+      "bytes": 12776,
+      "git_blob_sha1": "79a417cba26fc12970a4df483436929cc029dbed",
+      "sha256": "4944e3a682ca7d6c1147b00f840cbefeff00abda080ce142b74c54f4ce9832d1"
+    },
+    {
+      "path": "app/game/systems/shipBoardingV1.ts",
+      "bytes": 37145,
+      "git_blob_sha1": "bfc02caa452d75e66c8f2278cc8e74c9ee8822f4",
+      "sha256": "1dfc38439fa362358670289d50efbb479faeddfc2e7936dd9b99b19b7ca4329d"
+    },
+    {
+      "path": "app/game/systems/shipElevatorCabinV8.ts",
+      "bytes": 3917,
+      "git_blob_sha1": "3239e843a7add13d49b1481ffca48db2884e39ea",
+      "sha256": "10d4cfe470616107865defb7e0f52562def72a28bd96f6ed48f46e21f88d15e0"
+    },
+    {
+      "path": "app/game/systems/shipEscapeBulkheadVisionV13.ts",
+      "bytes": 1652,
+      "git_blob_sha1": "7424ad7c15b2abc8607835f06b66d60b317f0a0a",
+      "sha256": "650b2dc8651a9fad3e890326a248a6ad71cff2ee75765afd75f9e4b654dc655d"
+    },
+    {
+      "path": "app/game/systems/shipEscapeCloakV14.ts",
+      "bytes": 3133,
+      "git_blob_sha1": "1d83d2b820fec7c47f8029761a78d1f4bf822e8e",
+      "sha256": "fff1743c913a1a0a99d872dfa013fbb160c0df892bd5650115daa14bbccff8e6"
+    },
+    {
+      "path": "app/game/systems/shipEscapeCrewV10.ts",
+      "bytes": 3919,
+      "git_blob_sha1": "7f59be4e3994c788cf4d951899e53c3d478cff36",
+      "sha256": "75fe186cbc3e11493447e5700ee3542f2b2da40a5ca935a446b8b5401248a062"
+    },
+    {
+      "path": "app/game/systems/shipEscapeDeckV11.ts",
+      "bytes": 7292,
+      "git_blob_sha1": "9d5b8599c6fb85abe6ee0b0d16a0d69d357b3411",
+      "sha256": "0af27ff85b6262f175feaf2feb104123b0339f32feb73dada472fdf167284633"
+    },
+    {
+      "path": "app/game/systems/shipInterior25d.ts",
+      "bytes": 22737,
+      "git_blob_sha1": "493756371c98c90824fd33285840b044790d62fb",
+      "sha256": "3b01f103a599ebd2152c47700be7f2f838c0403adfb2c7534d0b3cafc9f9a9c1"
+    },
+    {
+      "path": "app/game/systems/shipInteriorPlanV5.ts",
+      "bytes": 4743,
+      "git_blob_sha1": "b62032866d78a6e8ca7170c931ebf1cf1649543c",
+      "sha256": "e6a3920e83c5cfe439a15d6215e2680fb28d6aaa771f067a4318dd7cc3a977b3"
+    },
+    {
+      "path": "app/game/systems/shipPressureNetworkV8.ts",
+      "bytes": 5440,
+      "git_blob_sha1": "c57e7101fef72ee0ba67b103d52356896726b0c5",
+      "sha256": "a868fc8093f764d9775527c5265d29e053ea7e0a2bb0ecdbd41420de5abe50db"
+    },
+    {
+      "path": "app/game/systems/shipReceiptV161.ts",
+      "bytes": 4931,
+      "git_blob_sha1": "cab5fc6b72ec641cca178fd73cdeb4dbafb0564a",
+      "sha256": "682aad133a60d4b73b5dfeaf7e3f3e7d7f9f568f55215fbbdf71635db8494115"
+    },
+    {
+      "path": "app/game/systems/spaceHullSupplyR1D.ts",
+      "bytes": 7624,
+      "git_blob_sha1": "780f6b13fb5ba350e67bebceb9d1d245ca739f45",
+      "sha256": "e0ec626c22d5c1e704d5fbedc3e8c412223d4d23fe62dd9c34446b11f04e9269"
+    },
+    {
+      "path": "app/game/systems/spaceHuntCampaignV4.ts",
+      "bytes": 12621,
+      "git_blob_sha1": "fc21850c2d473690a4c2242f58451884fe7e68b1",
+      "sha256": "728d314e8d5da71a980f369015b24a4302c80c44cd74e44e54bb2ba71e7eba86"
+    },
+    {
+      "path": "app/game/systems/spaceHuntPlayableV4.ts",
+      "bytes": 10652,
+      "git_blob_sha1": "77a6f5ee9cd6cc1b7c9a0d5f04ff3ef80ba7f30d",
+      "sha256": "3f7cdf60c19b8b45a4c5ab1372564a2dfeeacf9c87d7f3b14e069641a29b3018"
+    },
+    {
+      "path": "app/game/systems/spaceHuntSitesV4.ts",
+      "bytes": 18684,
+      "git_blob_sha1": "5182a4a3a80521f4e31d1841a870c71132c30307",
+      "sha256": "61315e8b3209b65d4727b12d99d5c985b9b62e605ba21e2cd3c244842ab7905d"
+    },
+    {
+      "path": "app/game/systems/spaceRescueDockingR1ED.ts",
+      "bytes": 5377,
+      "git_blob_sha1": "ab0226b087dceea88d55a6e3094fb899d471513c",
+      "sha256": "662737ac83ac79d7f9b1eee087706f0c61ab0b05ccaea00167dec5705aa2a623"
+    },
+    {
+      "path": "app/game/systems/spaceRescueHomingR1E.ts",
+      "bytes": 7854,
+      "git_blob_sha1": "073f477d0c86fa2d13912b23c609db1f939041c6",
+      "sha256": "b51df26e527c7e93fc7e5d8a851f95a517eaabf46bd86eb3fb13d7bc63aa3f4d"
+    },
+    {
+      "path": "app/game/systems/spaceRescueInterventionR1EF.ts",
+      "bytes": 17349,
+      "git_blob_sha1": "2ed182d2da74964bc93b4c5923e9cb4643c7375d",
+      "sha256": "9fbc6f44c42d3009ea9883faff8fc5ba109a2a77d3a0959e1668de019c6eeb4d"
+    },
+    {
+      "path": "app/game/systems/spaceRescuePilotR1EC.ts",
+      "bytes": 5590,
+      "git_blob_sha1": "73e007910b05dea2d9e1803a0925d1116ec7c352",
+      "sha256": "4fa8ce67ca9c49524250aeb2e33ebc61c5c91aacdb81981c603042b7d7993576"
+    },
+    {
+      "path": "app/game/systems/spaceRescuePresenceR1EF.ts",
+      "bytes": 8714,
+      "git_blob_sha1": "2ed7b9e81f0c9b8d70bcd869dac14441bed22cd0",
+      "sha256": "04571aa3bbe479efb7c94df5d92b2e86bb3ef208eabb8a269116d3afdd43e4bd"
+    },
+    {
+      "path": "app/game/systems/spaceRescueRecoveryR1EH.ts",
+      "bytes": 17119,
+      "git_blob_sha1": "155721ceb60e150ba0590f4d0eb0d1f934a9a90f",
+      "sha256": "4fec10a3de96c43487231849f28281e2b092fe43abb6d49662f31ac53e886165"
+    },
+    {
+      "path": "app/game/systems/spaceRescueSafeReturnR1E.ts",
+      "bytes": 7201,
+      "git_blob_sha1": "da4513fe61b418ec053a79dc1590baae2ccda32d",
+      "sha256": "155dad2d7bef4b4334f279e5be35efe9d2772a80ed7537bdf4519da73d43ad09"
+    },
+    {
+      "path": "app/game/systems/spaceRescueSortieR1EB.ts",
+      "bytes": 28177,
+      "git_blob_sha1": "550d4626cc8a93ef3a696befb19ad0fd2d05c0b8",
+      "sha256": "ea05f41879d9e1936034a72bb28fbaef145fbf61341fa426116fc6841866bfe3"
+    },
+    {
+      "path": "app/game/systems/spaceRescueTransferR1EE.ts",
+      "bytes": 7215,
+      "git_blob_sha1": "dee002349a06605727598b01e47474209b60b3e3",
+      "sha256": "2ec486a4fd6aedcd494a2424ccb6951148f1743103bbe870903e39f3a3aaecd8"
+    },
+    {
+      "path": "app/game/systems/spaceRescueTransportR1EG.ts",
+      "bytes": 10147,
+      "git_blob_sha1": "cf45ea3a5b0aa4a830dc15947038422ca5aa0434",
+      "sha256": "0de9944f846cb3267b969263005b92e58ebcd0e8c39f250ff813c2b6f9bd8035"
+    },
+    {
+      "path": "app/game/systems/spaceRescueWalkR1EE.ts",
+      "bytes": 8872,
+      "git_blob_sha1": "1f7944c23f4b36f13274180fa4402af9979290df",
+      "sha256": "3d58c9f4a1fd1ee3657acf1fa5dcdd27f0545dedc3968251c8b8fd86dfd5945b"
+    },
+    {
+      "path": "app/game/systems/spaceRouteHullR1C.ts",
+      "bytes": 7542,
+      "git_blob_sha1": "73ba2b967864ae1723b6e02527851ea6a8f9f0dd",
+      "sha256": "aca294b3de22a08eb0d768201c6f11fae5288bd8e70990605d48c47abe693462"
+    },
+    {
+      "path": "app/game/systems/spaceRoutesV159.ts",
+      "bytes": 100647,
+      "git_blob_sha1": "5cebe03480c55036bdef8fe6beba55b1419bcbb3",
+      "sha256": "e373fc983244a784b2bb0b210903762691e3527ac7b8818bab614a7489c04a87"
+    },
+    {
+      "path": "app/game/systems/spaceStationOpsV3.ts",
+      "bytes": 10425,
+      "git_blob_sha1": "a38c62f0c5c00c5dc1df01bfb7ac10bce3560ed7",
+      "sha256": "44256f631d3b2e771df321a4ca442feabc82807c0229914cc1f3470b0c269178"
+    },
+    {
+      "path": "app/game/systems/spaceStationPortV6.ts",
+      "bytes": 19274,
+      "git_blob_sha1": "e639b8010167cf2b3bc521d6a0bd19c0e6f30077",
+      "sha256": "3e48d89d4bc52b52784a47b454fc4918ac3f12a0e66dfdf95c2cdaa13470d90f"
+    },
+    {
+      "path": "app/game/systems/spaceTrafficPatrolV3.ts",
+      "bytes": 14091,
+      "git_blob_sha1": "0a950a9094381bf9311d2781093851c5d3b7c8bd",
+      "sha256": "dcf82c494e8d6bc78246633799bf47b5469b03f6992f3d3076cfcb7d0d7d1957"
+    },
+    {
+      "path": "app/game/systems/stationInteriorTraversalV7.ts",
+      "bytes": 7303,
+      "git_blob_sha1": "3a6131a0b662fa1ea0a681081d98355078d8f123",
+      "sha256": "6a2e4f3c42cc79df5352c18e648d4e552fd74d6d46c8be8bf833afb2e45145f5"
+    },
+    {
+      "path": "app/game/systems/stationRoomServicesV7.ts",
+      "bytes": 5805,
+      "git_blob_sha1": "811626a03a12b6fec4bec71d6bd1950ad4f28371",
+      "sha256": "f6c812a80924dd434f0be68e9ffb0eca75388025e08b066b4aaba9d8ef3b7bf1"
+    },
+    {
+      "path": "app/game/systems/trophyWallHuntsV5.ts",
+      "bytes": 3582,
+      "git_blob_sha1": "776c85934fdbf7d3920236fdc34a553d25badf6f",
+      "sha256": "dde1e792e67e5e2441804a4064506a5ca66d6c9b444fb9090bda18abecd50b18"
+    },
+    {
+      "path": "app/game/systems/trophyWallPreyProfilesV5.ts",
+      "bytes": 4667,
+      "git_blob_sha1": "dd7de12be3792fe17f6daea5d225648534b4d947",
+      "sha256": "04343f72672988d2b6d057dfd82ca617a026c4532125f74ad8b8d487bc06961f"
+    },
+    {
+      "path": "app/game/systems/trophyWallPreyV5.ts",
+      "bytes": 13879,
+      "git_blob_sha1": "c2ef28e92213d40fd4a0b8aac6255aa5cd8bc95a",
+      "sha256": "908269b813435f3115586f455a9585d9ab8e0536d16300468be63351f3bfa87c"
+    },
+    {
+      "path": "app/game/systems/w3S18RoutePost.ts",
+      "bytes": 727,
+      "git_blob_sha1": "cdb650473a17afeecc2a17b08067845b707a9247",
+      "sha256": "cfd37e5b4339114956147d749c7f0f8d6a29a9e63c432d3bc6f119d2a9989705"
+    },
+    {
+      "path": "app/game/systems/worldBlueprints.ts",
+      "bytes": 69196,
+      "git_blob_sha1": "6f16a0ce89de2f06fb16494254e585b814c09e46",
+      "sha256": "85908c5e64d5633e67600ed8956739a422f32dd49aaec37046e8a2403f60d949"
+    },
+    {
+      "path": "app/game/trophyWallCreatureV6.ts",
+      "bytes": 9926,
+      "git_blob_sha1": "94515451c44550d249788ca4c065615c95b9bcf1",
+      "sha256": "adf73070ff9224e7e81dbf7bc91f308e1c25d7cbb57b25791c37c252d3ee17fe"
+    },
+    {
+      "path": "app/game/userHunterPartFitV251.ts",
+      "bytes": 2175,
+      "git_blob_sha1": "7af02f60f714f9c3d98c6b3f832db986f595b593",
+      "sha256": "435e6e82c0277f46b518e51f6bcf35f5d9bd02f38635090c2aa97fdceb601eb9"
+    },
+    {
+      "path": "app/game/userHunterSourceRectV1.ts",
+      "bytes": 2528,
+      "git_blob_sha1": "709174ef0882fb0b10a95ab447d4de573c398af6",
+      "sha256": "653f80a78520164676fcd59f94b1822c72692e7b92378e46aeac92f0d0684bc1"
+    },
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "bytes": 37648,
+      "git_blob_sha1": "058a1e7b5be154f03c63568fb4893ec4e69474c8",
+      "sha256": "ad2200de7e378b42170085a71561ace28e26f7761fb7279cc3c1361ab67e76d4"
+    },
+    {
+      "path": "app/game/visionCanvas.ts",
+      "bytes": 15102,
+      "git_blob_sha1": "c438cd90bfd20d10c53e182876450c7a3c8d5659",
+      "sha256": "06ad329481c50e9245b7b3a2d9216d3ade65ae634fda91c061aea6f1a87e44e7"
+    },
+    {
+      "path": "app/game/visionMaterials.ts",
+      "bytes": 8387,
+      "git_blob_sha1": "150db2b3387edc0e615b4216778d6561d60a5ad1",
+      "sha256": "fafa484f368782d617fd31435e9d790ab5b443e97eb36cdc61a44f5a26411777"
+    },
+    {
+      "path": "app/game/visionPaintV271.ts",
+      "bytes": 3661,
+      "git_blob_sha1": "26a76d707048057abcfdd9d594c68f078bbe8a95",
+      "sha256": "835a6d2e307e26f627b8963e17bd7047167f746b3076a6e791acad3b5d83d839"
+    },
+    {
+      "path": "app/game/worldScreens.ts",
+      "bytes": 37207,
+      "git_blob_sha1": "b7fe92dd48beee0f2604113e6acf0949a9dfef7a",
+      "sha256": "04854a87a575630fedcc6b0ac641de942c7f04e87e448da0767ef558e930d495"
+    },
+    {
+      "path": "app/game/yautjaDecalsV133.ts",
+      "bytes": 3508,
+      "git_blob_sha1": "3d2f346c59b8f640b0a410b6afec036d0c05b339",
+      "sha256": "42721b8ece6aec3047b9f9803847bebe0ce6725d005924ab1ced3ec091335f40"
+    }
+  ]
+}

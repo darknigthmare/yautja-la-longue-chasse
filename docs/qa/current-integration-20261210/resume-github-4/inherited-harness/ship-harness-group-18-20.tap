@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: the real departure refuses an absent, incomplete, reassigned or recovering triad before any write
+ok 1 - the real departure refuses an absent, incomplete, reassigned or recovering triad before any write
+  ---
+  duration_ms: 6170.989703
+  type: 'test'
+  ...
+# Subtest: a cloaked departure commits its energy receipt with the frozen run and never pays again on mounting or autosave
+ok 2 - a cloaked departure commits its energy receipt with the frozen run and never pays again on mounting or autosave
+  ---
+  duration_ms: 1421.509621
+  type: 'test'
+  ...
+# Subtest: refused owner or departure storage never spends the campaign auxiliary budget
+ok 3 - refused owner or departure storage never spends the campaign auxiliary budget
+  ---
+  duration_ms: 2512.105574
+  type: 'test'
+  ...
+# Subtest: the real paid departure recovers before-setItem without a second charge or an arrival substitution
+ok 4 - the real paid departure recovers before-setItem without a second charge or an arrival substitution
+  ---
+  duration_ms: 1661.26058
+  type: 'test'
+  ...
+# Subtest: the real paid departure recovers after-setItem-before-confirmation without a second charge or an arrival substitution
+ok 5 - the real paid departure recovers after-setItem-before-confirmation without a second charge or an arrival substitution
+  ---
+  duration_ms: 1270.055957
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14181.81163

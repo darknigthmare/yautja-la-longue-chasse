@@ -193,7 +193,11 @@ test('un Bad Blood Homeworld conserve sa vraie fenêtre native V74, sans montrer
   const width = Number(window.match(/(?:^|;)width:([\d.]+)px/)?.[1] ?? window.match(/style="width:([\d.]+)px/)?.[1]);
   const height = Number(window.match(/(?:^|;)height:([\d.]+)px/)?.[1]);
   assert(Math.abs(width / height - 200 / 502) < 1e-8, 'Les proportions du corps natif restent exactes.');
-  assert.equal(height, 160, 'La découpe reste à l’échelle de l’acteur sur le terrain.');
-  assert.match(window, /background-position:-[\d.]+px -[\d.]+px/);
+  // Le cadre Yautja V3 (278 × 210) limite la hauteur de cette cellule verticale.
+  assert.equal(height, 210, 'La découpe reste à l’échelle de l’acteur sur le terrain.');
+  assert(Math.abs(width - 200 * (210 / 502)) < 1e-8, 'La cellule native V74 garde sa largeur à cette échelle.');
+  const cropped = body.match(/<span\b[^>]*data-reserve-art-window-v5="173:10:200:502"[^>]*>/)?.[0];
+  assert(cropped, 'La fenêtre native est distincte du cadre corporel stable.');
+  assert.match(cropped, /background-position:-[\d.]+px -[\d.]+px/);
   assert.doesNotMatch(body, /<img[^>]*src="\/game\/homeworld\/v74\/youth\/unblooded-e\.png"/);
 });

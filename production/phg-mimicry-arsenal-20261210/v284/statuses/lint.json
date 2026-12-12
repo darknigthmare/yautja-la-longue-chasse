@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-10T14:48:11.769281+00:00",
+  "finishedAt": "2026-12-10T14:48:14.396884+00:00",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/isles/islesWeaponStatusesV284.ts",
+    "tests/isles-weapon-statuses-v284.test.mjs"
+  ],
+  "exitCode": 0,
+  "sourceSha256": {
+    "app/game/isles/islesWeaponStatusesV284.ts": "e12360aa71563210c1d6094d2a4f5f53e9b4633da2e73914df6254d8224cb148",
+    "tests/isles-weapon-statuses-v284.test.mjs": "e47fd870edc80860727ab20f6c39117fd91bf2adc662e885d2c617b49799d22f"
+  }
+}

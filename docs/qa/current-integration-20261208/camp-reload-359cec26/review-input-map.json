@@ -1,0 +1,26 @@
+{
+  "purpose": "Map original review inputs to their unchanged published bytes; review scripts and reports preserve the original review workspace layout.",
+  "pathsRelativeToThisProofDirectory": {
+    "runtime-inputs.candidate.json": "../runtime-inputs.json",
+    "previous-admitted-runtime-inputs.json": "../history/323774a6/runtime-inputs.json",
+    "runtime-generator-receipt.json": "../runtime-generator-receipt.json",
+    "runtime-generator.log": "../runtime-generator.log",
+    "official-job.log": {
+      "gzip": "official-job.log.gz",
+      "decode": "gzip lossless"
+    },
+    "secondary-api-evidence.json": {
+      "gzip": "secondary-api-evidence.json.gz",
+      "decode": "gzip lossless"
+    },
+    "../planetary-camp-reload-publication-freeze.json": "source-publication-freeze.json"
+  },
+  "sourceRepository": {
+    "nameAtReview": "../yautja-planets",
+    "commit": "359cec2608c572e363d158f4eb7e42177fb87166",
+    "tree": "573c232f6075cb2fe12ad6651afbdddae23a7c33",
+    "gitLazyFetchDisabled": true
+  },
+  "reviewReportsRemainHistorical": true,
+  "replayMustUseSeparateScratchCopies": true
+}

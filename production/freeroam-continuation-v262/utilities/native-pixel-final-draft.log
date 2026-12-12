@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "model": "trophy_thief_sled",
+      "restDifferent": 0,
+      "opaqueLost": 0,
+      "changed": 14222,
+      "oldSurfacePixels": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ],
+      "newSurfacePixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "model": "mobile_forge",
+      "restDifferent": 0,
+      "opaqueLost": 0,
+      "changed": 20807,
+      "oldSurfacePixels": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ],
+      "newSurfacePixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "model": "grand_trophy_hauler",
+      "restDifferent": 0,
+      "opaqueLost": 0,
+      "changed": 12783,
+      "oldSurfacePixels": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ],
+      "newSurfacePixels": [
+        [
+          255,
+          0,
+          0,
+          255
+        ],
+        [
+          255,
+          255,
+          0,
+          255
+        ]
+      ]
+    }
+  ],
+  "captures": [
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-41-34.463Z/trophy_thief_sled-moving.png",
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-41-34.463Z/trophy_thief_sled-detail.png",
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-41-34.463Z/mobile_forge-moving.png",
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-41-34.463Z/mobile_forge-detail.png",
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-41-34.463Z/grand_trophy_hauler-moving.png",
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-41-34.463Z/grand_trophy_hauler-detail.png"
+  ],
+  "sourceHashes": {
+    "app/game/homeworldUtilityFootplatesV262.ts": "98bb559e755f52528b79030526d42ed31c76cf312e90084a1370d774656633e5",
+    "app/game/data/homeworldUtilityFootplatesV262.json": "f5b89d91e91f57579c5096fc1943692e1c4bb429c8afff19cb01ec7cb9b1cd2f"
+  },
+  "scope": "Native surface pixels and mechanical parts only; no character anatomy or gameplay claim."
+}

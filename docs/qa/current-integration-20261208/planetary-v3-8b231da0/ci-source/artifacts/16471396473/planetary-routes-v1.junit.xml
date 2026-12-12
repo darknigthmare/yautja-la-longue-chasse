@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="all eighteen systems are connected through twenty-four distinct real links and return paths" time="0.007454" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-routes-v1.test.mjs"/>
+	<testcase name="historical route identities, costs and shortest travel distances are unchanged" time="0.003298" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-routes-v1.test.mjs"/>
+	<testcase name="native journeys reach every system and return to Oseris with reloaded manifests at every step" time="0.040972" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-routes-v1.test.mjs"/>
+	<testcase name="frontier routes preserve acquisition, presence, owner and active-trip guards" time="0.006548" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-routes-v1.test.mjs"/>
+	<!-- tests 4 -->
+	<!-- suites 0 -->
+	<!-- pass 4 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 1267.062999 -->
+</testsuites>

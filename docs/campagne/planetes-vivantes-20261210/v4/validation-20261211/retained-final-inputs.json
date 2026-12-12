@@ -1,0 +1,433 @@
+{
+  "status": "LOCAL_SOURCE_FREEZE_UNIT_LINT_PASS_BROWSER_AND_CI_PENDING",
+  "baseCommit": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+  "sourceFilesMatchRetainedHashes": true,
+  "nativeSourcePaths": {
+    "huntCanvas": "app/game/HuntCanvas.tsx",
+    "domain": "app/game/systems/planetaryExpeditionV4.ts",
+    "contacts": "app/game/systems/planetaryFaunaV4.ts",
+    "codec": "app/game/systems/planetarySceneCheckpointV4.ts",
+    "nativeDecoder": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+    "sprites": "app/game/huntPlanetaryFaunaSpriteV4.ts",
+    "helper": "tests/helpers/planetary-native-v4.mjs",
+    "test": "tests/planetary-native-fauna-v4.test.mjs"
+  },
+  "files": [
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-compat-01.log",
+      "storedPath": "compatibility/tests.log.gz",
+      "originalBytes": 8992,
+      "originalSHA256": "61e061207afffad0629aa6db8b30252858127398d2bfb4626754cd64cfe13ec9",
+      "storedBytes": 3853,
+      "storedSHA256": "4de9afb467ca437b0159b0591a227ef1f159dc36fdc604c8b266c2c055bb7b6c",
+      "gzipLossless": true
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-fauna-v4-browser-20261211-01/summary.json",
+      "storedPath": "diagnostics/browser-local/attempt-01-summary.json.gz",
+      "originalBytes": 690234,
+      "originalSHA256": "e3700011587f20e7bd0cc0834d7070ba5cea2e656816ab3acbc69549e15df2ff",
+      "storedBytes": 64657,
+      "storedSHA256": "f959bb81e5e52362f45b5a22da1b0cfc98b977e2303872ee5b2f07c4243630c3",
+      "gzipLossless": true,
+      "classification": "Non-qualifying browser diagnostic. No complete V4 browser pass and no established cause."
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-fauna-v4-browser-20261211-02/interruption-receipt.json",
+      "storedPath": "diagnostics/browser-local/attempt-02-interruption.json",
+      "originalBytes": 3366,
+      "originalSHA256": "bb4cb68489160bea3f19b4c2b4b47b21de96cd20b72bcb415862fa8dd92ece1e",
+      "storedBytes": 3366,
+      "storedSHA256": "bb4cb68489160bea3f19b4c2b4b47b21de96cd20b72bcb415862fa8dd92ece1e",
+      "gzipLossless": false,
+      "classification": "Non-qualifying browser diagnostic. No complete V4 browser pass and no established cause."
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-fauna-v4-browser-20261211-02.log",
+      "storedPath": "diagnostics/browser-local/attempt-02.log.gz",
+      "originalBytes": 2616,
+      "originalSHA256": "d694a8b6e0215df19f5b6259ac91a587f60281ec12a10e0b333937faa20d7189",
+      "storedBytes": 838,
+      "storedSHA256": "0b552b8f2e5aaca8b06d4bcb3fdc45ad04748b2c60f28680fd63420aaf18c32a",
+      "gzipLossless": true,
+      "classification": "Non-qualifying browser diagnostic. No complete V4 browser pass and no established cause."
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-fauna-v4-browser-20261211-03/run-receipt.json",
+      "storedPath": "diagnostics/browser-local/attempt-03-receipt.json",
+      "originalBytes": 4938,
+      "originalSHA256": "8d7c60702608556d2003646b00e346d8ac09a6950ea1db3570f0b7d3211f0b4c",
+      "storedBytes": 4938,
+      "storedSHA256": "8d7c60702608556d2003646b00e346d8ac09a6950ea1db3570f0b7d3211f0b4c",
+      "gzipLossless": false,
+      "classification": "Failed local supervised browser run receipt; source and artifact hashes retained, captures not copied."
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-fauna-v4-browser-20261211-03/summary.json",
+      "storedPath": "diagnostics/browser-local/attempt-03-summary.json.gz",
+      "originalBytes": 366113,
+      "originalSHA256": "ae4b9b5b88c6073bc9eb495ec1ce2fcc413bd5f298d33a8c37edc006709b74ee",
+      "storedBytes": 57673,
+      "storedSHA256": "f81175893238dec98a110a2ea76ff797ce271ad758d42bf6ddc6b9f471052e4f",
+      "gzipLossless": true,
+      "classification": "Failed local supervised browser run; Nivalis passed, Ferrum crashed, two remaining scenarios not run; not complete V4 qualification."
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-fauna-v4-browser-20261211-03/supervisor.json",
+      "storedPath": "diagnostics/browser-local/attempt-03-supervisor.json.gz",
+      "originalBytes": 8459,
+      "originalSHA256": "9f721811146fc18adf61aa069e41cced290fec197df243a08ee8cb01a1621838",
+      "storedBytes": 1218,
+      "storedSHA256": "7d607fcfac7b0f547e8c0794b69ee2b244af077529ddddadcd208e8619e544f7",
+      "gzipLossless": true,
+      "classification": "Failed local supervised browser run; Nivalis passed, Ferrum crashed, two remaining scenarios not run; not complete V4 qualification."
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-fauna-v4-browser-20261211-03.log",
+      "storedPath": "diagnostics/browser-local/attempt-03.log.gz",
+      "originalBytes": 4249,
+      "originalSHA256": "9a44cfff57bcd46ba82e6a15facdbe30c545056b1ea45ae0603ba34bc7b07faa",
+      "storedBytes": 1330,
+      "storedSHA256": "13350749bd8722a0e1eefee0f125c672e6e4d8aa60e60de99410374b66fe08e8",
+      "gzipLossless": true,
+      "classification": "Failed local supervised browser run; Nivalis passed, Ferrum crashed, two remaining scenarios not run; not complete V4 qualification."
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-double-patrol-native-a5h3mzs3/SHA256SUMS",
+      "storedPath": "diagnostics/double-patrol-native/SHA256SUMS",
+      "originalBytes": 319,
+      "originalSHA256": "9c37c8408f84a0aa6c19b53552bb698e93df7aadae27c86de9cf5e20eb899e97",
+      "storedBytes": 319,
+      "storedSHA256": "9c37c8408f84a0aa6c19b53552bb698e93df7aadae27c86de9cf5e20eb899e97",
+      "gzipLossless": false,
+      "classification": "Native diagnostic only; not added to distinct unit suites or browser qualification."
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-double-patrol-native-a5h3mzs3/diagnostic.json",
+      "storedPath": "diagnostics/double-patrol-native/diagnostic.json",
+      "originalBytes": 45040,
+      "originalSHA256": "b77cf038669d6975cb0b390b83a7603956c37d3f69f29b9798f593ea1bfc9e15",
+      "storedBytes": 45040,
+      "storedSHA256": "b77cf038669d6975cb0b390b83a7603956c37d3f69f29b9798f593ea1bfc9e15",
+      "gzipLossless": false,
+      "classification": "Native diagnostic only; not added to distinct unit suites or browser qualification."
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-double-patrol-native-a5h3mzs3/diagnostic.mjs",
+      "storedPath": "diagnostics/double-patrol-native/diagnostic.mjs",
+      "originalBytes": 17931,
+      "originalSHA256": "bfcf6c06a6af000c55d65241467179b56aae5303827ff21aec637b9e8f27ff3c",
+      "storedBytes": 17931,
+      "storedSHA256": "bfcf6c06a6af000c55d65241467179b56aae5303827ff21aec637b9e8f27ff3c",
+      "gzipLossless": false,
+      "classification": "Native diagnostic only; not added to distinct unit suites or browser qualification."
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-double-patrol-native-a5h3mzs3/native.log",
+      "storedPath": "diagnostics/double-patrol-native/native.log.gz",
+      "originalBytes": 15947,
+      "originalSHA256": "10158476a8684d74dcf49b5d10394d416821e31da4db89692707f608c573b260",
+      "storedBytes": 1574,
+      "storedSHA256": "c57c22aeb5fa116acc8ad299e615df4c8eea46e7e1806e58396e19cafd86560b",
+      "gzipLossless": true,
+      "classification": "Native diagnostic only; not added to distinct unit suites or browser qualification."
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-double-patrol-native-a5h3mzs3/summary.json",
+      "storedPath": "diagnostics/double-patrol-native/summary.json",
+      "originalBytes": 844,
+      "originalSHA256": "56e8f3d9e617553375d9009c3e60a759422113de3c32daf5e4e43ebbcaeafba5",
+      "storedBytes": 844,
+      "storedSHA256": "56e8f3d9e617553375d9009c3e60a759422113de3c32daf5e4e43ebbcaeafba5",
+      "gzipLossless": false,
+      "classification": "Native diagnostic only; not added to distinct unit suites or browser qualification."
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-domain-20261211-uPWwW3/domain-02.log",
+      "storedPath": "domain/domain-02.log.gz",
+      "originalBytes": 1511,
+      "originalSHA256": "b04e45c704d5f79b534c712c758d4f48afd8f7acd5834713612fb5e670bc333a",
+      "storedBytes": 818,
+      "storedSHA256": "dd72bc47c8f720187bb0f6d0ae34c2990046b5424de90a44c19149a3ef9e6bee",
+      "gzipLossless": true
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-domain-20261211-uPWwW3/lint-02.log",
+      "storedPath": "domain/lint-02.log.gz",
+      "originalBytes": 0,
+      "originalSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storedBytes": 20,
+      "storedSHA256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "gzipLossless": true
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-domain-20261211-uPWwW3/summary.json",
+      "storedPath": "domain/summary.json",
+      "originalBytes": 2660,
+      "originalSHA256": "253c41712bfe4d5c8422a1b5608f37f4b338845ccfd2daab450d92656c854ee2",
+      "storedBytes": 2660,
+      "storedSHA256": "253c41712bfe4d5c8422a1b5608f37f4b338845ccfd2daab450d92656c854ee2",
+      "gzipLossless": false
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-missing-assets-20261211-T9e5kf/manifest.json",
+      "storedPath": "historical-assets/manifest.json",
+      "originalBytes": 33922,
+      "originalSHA256": "4cea3e6f662fecfbad8da80c0fc2d5c2639ed9d8acb14d2ed5fc04785e928e75",
+      "storedBytes": 33922,
+      "storedSHA256": "4cea3e6f662fecfbad8da80c0fc2d5c2639ed9d8acb14d2ed5fc04785e928e75",
+      "gzipLossless": false
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-missing-assets-20261211-T9e5kf/materialized.jsonl",
+      "storedPath": "historical-assets/materialized.jsonl",
+      "originalBytes": 19168,
+      "originalSHA256": "ff3549f8e5bdb5f6b43b5aa6f27d2cddb5b93344a2278421ab0f3ed4c5fa22cf",
+      "storedBytes": 19168,
+      "storedSHA256": "ff3549f8e5bdb5f6b43b5aa6f27d2cddb5b93344a2278421ab0f3ed4c5fa22cf",
+      "gzipLossless": false
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-missing-assets-20261211-T9e5kf/sparse-paths.txt",
+      "storedPath": "historical-assets/sparse-paths.txt",
+      "originalBytes": 4798,
+      "originalSHA256": "bbb87622b9587e5efc3449286423f15798236bd4780dcf069c30939d48a25381",
+      "storedBytes": 4798,
+      "storedSHA256": "bbb87622b9587e5efc3449286423f15798236bd4780dcf069c30939d48a25381",
+      "gzipLossless": false
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-missing-assets-20261211-T9e5kf/summary.json",
+      "storedPath": "historical-assets/summary.json",
+      "originalBytes": 436,
+      "originalSHA256": "4f1c47ca8920e7deeadf64a59b48aaa6f6303b0b74cd18605be74fdf69a60f28",
+      "storedBytes": 436,
+      "storedSHA256": "4f1c47ca8920e7deeadf64a59b48aaa6f6303b0b74cd18605be74fdf69a60f28",
+      "gzipLossless": false
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-dev-lint-01.log",
+      "storedPath": "lint/dev-entry.log.gz",
+      "originalBytes": 0,
+      "originalSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storedBytes": 20,
+      "storedSHA256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "gzipLossless": true
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-engine-lint-02.log",
+      "storedPath": "lint/native-engine.log.gz",
+      "originalBytes": 167,
+      "originalSHA256": "5c96be35f0365fe5c8690f166f6e73025e0ff6d325cfc880a5ac9da4abca1e18",
+      "storedBytes": 160,
+      "storedSHA256": "8ab790f4ccf74e7c9d13d4a38836faa72a15327814d8d0b3c149f2fba2c5869a",
+      "gzipLossless": true
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-small-lint-01.log",
+      "storedPath": "lint/native-small.log.gz",
+      "originalBytes": 0,
+      "originalSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storedBytes": 20,
+      "storedSHA256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "gzipLossless": true
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-browser-syntax-04.log",
+      "storedPath": "lint/supervised-recipe-syntax.log.gz",
+      "originalBytes": 0,
+      "originalSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storedBytes": 20,
+      "storedSHA256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "gzipLossless": true
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-browser-lint-04.log",
+      "storedPath": "lint/supervised-recipe.log.gz",
+      "originalBytes": 0,
+      "originalSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storedBytes": 20,
+      "storedSHA256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "gzipLossless": true
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-ui-lint-02.log",
+      "storedPath": "lint/ui-and-recipe.log.gz",
+      "originalBytes": 0,
+      "originalSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "storedBytes": 20,
+      "storedSHA256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "gzipLossless": true
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-native-v4-01.json",
+      "storedPath": "native/report.json",
+      "originalBytes": 8414,
+      "originalSHA256": "9cb8a87bc19e87972164b82e6ba96bb64eb286a1dca1f7d2664a2cd00e73ab35",
+      "storedBytes": 8414,
+      "storedSHA256": "9cb8a87bc19e87972164b82e6ba96bb64eb286a1dca1f7d2664a2cd00e73ab35",
+      "gzipLossless": false
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-native-v4-01.log",
+      "storedPath": "native/tests.log.gz",
+      "originalBytes": 2249,
+      "originalSHA256": "e066fd0064da7fb398e4a50147c32f6ae5b54b73e5d0dd55debad33b8c6b3d57",
+      "storedBytes": 1286,
+      "storedSHA256": "aec76465462b3a6fecc2a996843f6e0d78173090a2d29693a091614a4990908f",
+      "gzipLossless": true
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-root-frozen-code.json",
+      "storedPath": "source-code-freeze.json",
+      "originalBytes": 5910,
+      "originalSHA256": "297257eb999a7c8310c012813649e509899102b1d16b7c9748c3ee84f9690ff0",
+      "storedBytes": 5910,
+      "storedSHA256": "297257eb999a7c8310c012813649e509899102b1d16b7c9748c3ee84f9690ff0",
+      "gzipLossless": false
+    },
+    {
+      "originalPath": "/workspace/scratch/4d274cd880e5/planetary-v4-sprites-final.log",
+      "storedPath": "sprites/tests.log.gz",
+      "originalBytes": 632,
+      "originalSHA256": "54d98a3a904be498d7edee4dd70e6d084cbfcc5f3727090b3fc960f93b1345da",
+      "storedBytes": 408,
+      "storedSHA256": "86b73a22bb7cd55af1d03b5f35fd12d3782b6bac3b6032fb59b6cf64fa1f9f93",
+      "gzipLossless": true
+    }
+  ],
+  "browserAndFullQualificationPending": true,
+  "intermediateRunsNotCopied": true,
+  "distinctUnitCounts": {
+    "domainV4": 11,
+    "nativeV4": 7,
+    "spritesV4": 5,
+    "combinedIntegrationAndCompatibility": 69,
+    "total": 92
+  },
+  "combinedCompatibilityReplacesEarlierRuns": {
+    "source": "planetary-v4-compat-01.log",
+    "retainedTests": 69,
+    "notAddedAgain": [
+      23,
+      46
+    ],
+    "originalEarlierScratchLogsUntouched": true
+  },
+  "localSourceBinding": "baseCommit is HEAD before V4 publication; source hashes in the raw reports and the frozen tree bind the uncommitted V4 content. No V4 result is attributed to the base commit.",
+  "lintCommands": [
+    {
+      "log": "domain/lint-02.log.gz",
+      "source": "domain/summary.json",
+      "exitCodeReported": 0
+    },
+    {
+      "log": "lint/native-small.log.gz",
+      "exitCodeReported": 0,
+      "reportedBy": "root",
+      "tool": "eslint",
+      "files": [
+        "app/game/types.ts",
+        "app/game/huntPlanetaryFaunaSpriteV4.ts",
+        "app/game/systems/huntAuthoredObjectivesV1.ts",
+        "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+        "tests/helpers/planetary-native-v4.mjs",
+        "tests/planetary-native-fauna-v4.test.mjs",
+        "tests/planetary-fauna-sprites-v4.test.mjs"
+      ]
+    },
+    {
+      "log": "lint/native-engine.log.gz",
+      "exitCodeReported": 0,
+      "reportedBy": "root",
+      "note": "Babel generator note for source larger than 500KB; initial 768MiB OOM was not retained as a qualifying run.",
+      "tool": "eslint",
+      "files": [
+        "app/game/HuntCanvas.tsx"
+      ],
+      "nodeHeapMiB": 1536
+    },
+    {
+      "log": "lint/ui-and-recipe.log.gz",
+      "command": [
+        "node",
+        "--max-old-space-size=768",
+        "node_modules/eslint/bin/eslint.js",
+        "app/game/PlanetaryExpeditionV1.tsx",
+        "app/game/systems/planetaryJournalV2.ts",
+        "app/game/systems/planetaryPersistenceV1.ts",
+        "app/game/systems/planetaryCampCargoV1.ts",
+        "tests/browser/planetary-fauna-v4.fixture.tsx",
+        "scripts/qa-planetary-fauna-browser-v4.mjs"
+      ],
+      "exitCodeReported": 0,
+      "reportedBy": "planet_reload_browser",
+      "supersededFor": [
+        "scripts/qa-planetary-fauna-browser-v4.mjs"
+      ],
+      "currentCoverageFiles": [
+        "app/game/PlanetaryExpeditionV1.tsx",
+        "app/game/systems/planetaryJournalV2.ts",
+        "app/game/systems/planetaryPersistenceV1.ts",
+        "app/game/systems/planetaryCampCargoV1.ts",
+        "tests/browser/planetary-fauna-v4.fixture.tsx"
+      ]
+    },
+    {
+      "log": "lint/dev-entry.log.gz",
+      "command": [
+        "node",
+        "--max-old-space-size=768",
+        "node_modules/eslint/bin/eslint.js",
+        "app/dev/recent-additions.ts"
+      ],
+      "exitCodeObserved": 0,
+      "observedBy": "planet_pr_audit"
+    },
+    {
+      "log": "lint/supervised-recipe.log.gz",
+      "tool": "eslint",
+      "files": [
+        "scripts/qa-planetary-fauna-browser-v4.mjs"
+      ],
+      "sourceSha256": "5e18755238e41502d73a44483af50b121f166006d67fb0ed2a479f53ba1c63da",
+      "exitCodeReported": 0,
+      "reportedBy": "planet_reload_browser"
+    }
+  ],
+  "additionalDiagnostic": {
+    "path": "diagnostics/double-patrol-native/summary.json",
+    "nativeStages": 12,
+    "wallSeconds": 3.119789527001558,
+    "addedToUnitTestCount": false,
+    "browserRenderingExercised": false,
+    "browserHangCauseEstablished": false
+  },
+  "finalRecipeLintPending": false,
+  "finalRecipeSha256": "5e18755238e41502d73a44483af50b121f166006d67fb0ed2a479f53ba1c63da",
+  "syntaxCheck": {
+    "log": "lint/supervised-recipe-syntax.log.gz",
+    "command": [
+      "node",
+      "--check",
+      "scripts/qa-planetary-fauna-browser-v4.mjs"
+    ],
+    "sourceSha256": "5e18755238e41502d73a44483af50b121f166006d67fb0ed2a479f53ba1c63da",
+    "exitCodeReported": 0,
+    "reportedBy": "planet_reload_browser"
+  },
+  "rootCodeFreeze": {
+    "path": "source-code-freeze.json",
+    "sha256": "297257eb999a7c8310c012813649e509899102b1d16b7c9748c3ee84f9690ff0",
+    "codePaths": 25,
+    "bytes": 2399599,
+    "comparedToWorktree": true
+  },
+  "browserAtFreeze": {
+    "qualifyingLocalPass": false,
+    "attempt01": "Incomplete; 3 scenarios and 65 partial checks.",
+    "attempt02": "Interrupted; 31 partial checks; no final report or established cause.",
+    "attempt03": "FAILED overall: Nivalis passed 29 checks, Ferrum/synth crashed after 2 checks, other two cases not run. Cause undetermined; 31 partial checks are not a full V4 pass.",
+    "futureSourceCi": "Pending"
+  }
+}

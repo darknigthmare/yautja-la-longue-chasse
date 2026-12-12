@@ -1,0 +1,27 @@
+✔ native 384×512 hunter projection preserves body scale, foot contact and the optical UV plane (345.99333ms)
+✖ native 512×512 hunter projection preserves body scale, foot contact and the optical UV plane (770.74826ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1765.024127
+
+✖ failing tests:
+
+test at tests/phg-crossbolt-projector-native-v280.test.mjs:51:33
+✖ native 512×512 hunter projection preserves body scale, foot contact and the optical UV plane (770.74826ms)
+  AssertionError [ERR_ASSERTION]: canvas aspect defines the true geometry width: 2.4000000000000004 != 3.2
+      at close (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/phg-crossbolt-projector-native-v280.test.mjs:49:53)
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/phg-crossbolt-projector-native-v280.test.mjs:72:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

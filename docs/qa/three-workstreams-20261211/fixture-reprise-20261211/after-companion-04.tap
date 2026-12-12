@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: a native loss is admitted only by its completed departure, and an older campaign cannot resurrect it
+ok 1 - a native loss is admitted only by its completed departure, and an older campaign cannot resurrect it
+  ---
+  duration_ms: 89.469628
+  type: 'test'
+  ...
+# Subtest: resuming a real casualty keeps the survivor field mastery, excludes the dead and forbids a new departure
+ok 2 - resuming a real casualty keeps the survivor field mastery, excludes the dead and forbids a new departure
+  ---
+  duration_ms: 107.714415
+  type: 'test'
+  ...
+# Subtest: the real GameClient return section distinguishes the dead apprentice from the extracted survivor
+ok 3 - the real GameClient return section distinguishes the dead apprentice from the extracted survivor
+  ---
+  duration_ms: 44.314607
+  type: 'test'
+  ...
+# Subtest: the actual GameClient commits the permanent fact before the sidecar and can retry a refused sidecar
+ok 4 - the actual GameClient commits the permanent fact before the sidecar and can retry a refused sidecar
+  ---
+  duration_ms: 279.540348
+  type: 'test'
+  ...
+# Subtest: failed and uncertain campaign writes keep the old live state until the identical fact is confirmed
+ok 5 - failed and uncertain campaign writes keep the old live state until the identical fact is confirmed
+  ---
+  duration_ms: 500.859945
+  type: 'test'
+  ...
+# Subtest: the actual casualty callback rejects wrong attempt, terminal settlement and corrupt native proof without writes
+ok 6 - the actual casualty callback rejects wrong attempt, terminal settlement and corrupt native proof without writes
+  ---
+  duration_ms: 1201.165663
+  type: 'test'
+  ...
+# Subtest: a rotated writer persists a native casualty against its original departure while the superseded writer cannot
+ok 7 - a rotated writer persists a native casualty against its original departure while the superseded writer cannot
+  ---
+  duration_ms: 233.447108
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7170.146848

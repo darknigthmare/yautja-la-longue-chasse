@@ -1,0 +1,31 @@
+{
+  "version": 262,
+  "status": "generated-unvalidated",
+  "sourceClass": "original-project-design",
+  "generator": "image_gen built-in",
+  "prompt": "Use case: precise-object-edit. Asset type: transparent game-sprite clean deck underlay for an original project vehicle, Trophy Thief Sled V262. Input image is the edit target, the existing Sled V261 sprite. Preserve its exact 1536 by 1024 canvas, three-quarter left view, vehicle silhouette, original seat position and cushion, both handgrip controls and their control stalks, twin cargo claws, empty trophy cage, lighting, texture and colors. Change only the two small ribbed driver footrest plates in front of the seat and their own short footrest support brackets: remove those plates and their footrest-only brackets, revealing a continuous matching metal cockpit floor beneath them. The affected original source region is approximately x=455..685, y=495..575. Keep the two handgrips and the long separate upright control stalks behind them; those are not footrest brackets. The cockpit floor should be a plausible original continuation of the adjacent visible worn metal deck, without new pedals, levers, rails, feet or characters. This newly drawn uncovered floor is original concept art, not recovered canonical geometry. No changes to the cage, claws, chassis or other vehicle features. Keep the whole vehicle in precisely the same location and scale so this can be used as a registered local underlay. Actual transparent background outside the vehicle; no solid backdrop, no scene, no text, no labels, no border.",
+  "transparentBackgroundRequested": true,
+  "sourceDimensions": [
+    1536,
+    1024
+  ],
+  "outputSha256": "50e6b6edf62ac9568d9d2d9028697d917b3bdb439740ba66cd705cdf75530421",
+  "zeroAlphaPixels": 0,
+  "generatedOriginal": "/workspace/scratch/56aaaa6e9a3c/generated_images/exec-23484e66-f64e-4e28-97c1-83531d021ebc.png",
+  "sourceCopy": "art-source/mobility/utility-v262/trophy-thief-sled-floor-r1.png",
+  "publicCopy": "/game/mobility/utility-v262/trophy-thief-sled-floor-r1.png",
+  "references": [
+    {
+      "source": "art-source/mobility/utility-v261/trophy-thief-sled-r1.png",
+      "sha256": "2e87ae6afc123544f86d25760a3ba1c5a13805c3b10828ed858dab7e004a9c11"
+    }
+  ],
+  "scope": "Only newly exposed local cockpit-floor regions under moving V261 footplates; never the full replacement vehicle.",
+  "pixelOperations": "Source and public copies are byte-identical to the generated output. No manual raster retouch, recolour or alpha extraction.",
+  "limits": [
+    "Original project creation; no 1:1 franchise certification.",
+    "Human artistic validation remains open.",
+    "V261 source PNGs and their provenance remain intact.",
+    "The Sled clean-floor output has no fully transparent exterior; only its fully opaque interior floor patches are sampled. Its exterior checkerboard is never drawn."
+  ]
+}

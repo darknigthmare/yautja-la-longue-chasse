@@ -1,0 +1,189 @@
+{
+  "reviewedAtUTC": "2026-12-11T01:14:41.714101+00:00",
+  "sourceCommit": "e50e74396db848d02850e6fceccf8decec92fc01",
+  "sourceTree": "cf038fb3235ded299612d1c9682b6dd4fdd7f659",
+  "runId": 48685204524,
+  "jobId": 149646022690,
+  "jobConclusion": "success",
+  "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48685204524/job/149646022690",
+  "sourceBindings": [
+    {
+      "path": ".github/workflows/pod-systems.yml",
+      "expected": "eec69cb1bf952a5708821d72d10efc91c399f5cc117dcc98a398093940c51a73",
+      "actual": "eec69cb1bf952a5708821d72d10efc91c399f5cc117dcc98a398093940c51a73",
+      "matches": true
+    },
+    {
+      "path": "app/dev/destinations.ts",
+      "expected": "f93883bf90e2d8019972adde451bbbad266cc6d71d0e67aada7fd7ef9a0aa1dd",
+      "actual": "f93883bf90e2d8019972adde451bbbad266cc6d71d0e67aada7fd7ef9a0aa1dd",
+      "matches": true
+    },
+    {
+      "path": "app/dev/session.tsx",
+      "expected": "4026240e44a8d5e371c0930d9fb3f0945612c7d9d35385c18f14247010d71518",
+      "actual": "4026240e44a8d5e371c0930d9fb3f0945612c7d9d35385c18f14247010d71518",
+      "matches": true
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "expected": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+      "actual": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+      "matches": true
+    },
+    {
+      "path": "app/game/PlanetArrivalCinematic.module.css",
+      "expected": "41476d5e4761d9cec9c39ca9ed8352a56efb9ec11b8a1a610a93dabebd3716c8",
+      "actual": "41476d5e4761d9cec9c39ca9ed8352a56efb9ec11b8a1a610a93dabebd3716c8",
+      "matches": true
+    },
+    {
+      "path": "app/game/PlanetArrivalCinematic.tsx",
+      "expected": "db756ea0eb472fba973a2d5e825887ef35833cde9423fef61065db3d4c531bf1",
+      "actual": "db756ea0eb472fba973a2d5e825887ef35833cde9423fef61065db3d4c531bf1",
+      "matches": true
+    },
+    {
+      "path": "app/game/sound.ts",
+      "expected": "ba6e67bd78c5844e6f2d9c238e31ef818bdf99995a783eb72f7197116aaa83db",
+      "actual": "ba6e67bd78c5844e6f2d9c238e31ef818bdf99995a783eb72f7197116aaa83db",
+      "matches": true
+    },
+    {
+      "path": "app/game/systems/controlBindings.ts",
+      "expected": "b90d2019b6bd7cf4ad856d242314178c71ac532912c25f06a472bb1ce6d38904",
+      "actual": "b90d2019b6bd7cf4ad856d242314178c71ac532912c25f06a472bb1ce6d38904",
+      "matches": true
+    },
+    {
+      "path": "app/game/systems/huntInsertion.ts",
+      "expected": "2efa382121d21c4874886bf31ce0a64d9b8a1b1977e09aabc34caefa0aa10229",
+      "actual": "2efa382121d21c4874886bf31ce0a64d9b8a1b1977e09aabc34caefa0aa10229",
+      "matches": true
+    },
+    {
+      "path": "app/game/systems/huntPodRecovery.ts",
+      "expected": "0d01e903b4628e3005c7eb4ea851dde118a8789aaa2af6f5ecd3e3053638a9b4",
+      "actual": "0d01e903b4628e3005c7eb4ea851dde118a8789aaa2af6f5ecd3e3053638a9b4",
+      "matches": true
+    },
+    {
+      "path": "app/game/systems/planetArrival.ts",
+      "expected": "5c1fd9cc0fd8cafea2a80a547113b9252b044d8cc0ae6a4e99f7504cbbf66521",
+      "actual": "5c1fd9cc0fd8cafea2a80a547113b9252b044d8cc0ae6a4e99f7504cbbf66521",
+      "matches": true
+    },
+    {
+      "path": "app/game/systems/planetArrivalPodArt.ts",
+      "expected": "d056258f7aef9421f8a6c777e6c657c1d3917be7d691bbbfe00a97a56889f5c7",
+      "actual": "d056258f7aef9421f8a6c777e6c657c1d3917be7d691bbbfe00a97a56889f5c7",
+      "matches": true
+    },
+    {
+      "path": "app/game/systems/planetArrivalPodFlight.ts",
+      "expected": "991ee6e31a3b0a25e59c7e89296a69e5073159e7fa98158c777ddb2c0f77d3dd",
+      "actual": "991ee6e31a3b0a25e59c7e89296a69e5073159e7fa98158c777ddb2c0f77d3dd",
+      "matches": true
+    },
+    {
+      "path": "app/game/systems/planetInsertion.ts",
+      "expected": "47b9799df6a4c9fe571cbeb047394184fd33bcee02e4152ca2b667e46ac58544",
+      "actual": "47b9799df6a4c9fe571cbeb047394184fd33bcee02e4152ca2b667e46ac58544",
+      "matches": true
+    },
+    {
+      "path": "app/game/systems/worldBlueprints.ts",
+      "expected": "85908c5e64d5633e67600ed8956739a422f32dd49aaec37046e8a2403f60d949",
+      "actual": "85908c5e64d5633e67600ed8956739a422f32dd49aaec37046e8a2403f60d949",
+      "matches": true
+    },
+    {
+      "path": "scripts/qa-pod-systems.mjs",
+      "expected": "00ee2fd344bd0dfa734e46c659a3c076000160b77dc04e26b63e0132bbee0e9e",
+      "actual": "00ee2fd344bd0dfa734e46c659a3c076000160b77dc04e26b63e0132bbee0e9e",
+      "matches": true
+    }
+  ],
+  "applicationTrees": {
+    "e50e74396db848d02850e6fceccf8decec92fc01": "12ddd4dc0f8e8982f97bebbc3c972cbd31496f21",
+    "8b231da0f4eb6768df0185f0a6de7b266b076617": "12ddd4dc0f8e8982f97bebbc3c972cbd31496f21"
+  },
+  "applicationTreeUnchangedFromV3": true,
+  "officialInventory": {
+    "bytes": 1301124,
+    "sha256": "cb66dfb4a797a90f34fcd1776b7b94ed7c49eb76b24716ec7d20ef1a9d87398d",
+    "matchesAdmittedCanonicalBytes": true,
+    "checkPassed": true,
+    "candidateGeneratedByOfficialScript": true
+  },
+  "typecheckAndLint": "success",
+  "regressions": {
+    "behaviorSaveTests": 316,
+    "dlcProducerTests": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "nextProduction": {
+    "command": "npm run build:production -> node scripts/build-production-v94.mjs -> installed next build --webpack",
+    "nextVersion": "16.3.5",
+    "compiler": "webpack",
+    "compileSeconds": 74,
+    "staticPagesGenerated": 16,
+    "completed": true,
+    "nextServerObserved": "▲ Next.js 16.3.5\n- Local:         http://127.0.0.1:4199\n- Network:       http://127.0.0.1:4199\n✓ Ready in 101ms\n✓ Running next.config.ts took 33ms\n"
+  },
+  "browser": {
+    "passed": true,
+    "checks": 10,
+    "failedChecks": 0,
+    "captures": 8,
+    "runtime": "Production Next /dev, native arrival and HuntCanvas; no injected gameplay state or clock",
+    "scope": "Atmospheric shutters and heating, natural triad handoff, safe remote pod controls, native in-memory suspend/resume, single-pod and ship exclusions, isolated reset/reload. No campaign durability, art approval or performance qualification.",
+    "errors": [],
+    "consoleErrors": [],
+    "missingAssets": [],
+    "workingTreeDirty": false,
+    "sourceCommit": "e50e74396db848d02850e6fceccf8decec92fc01",
+    "checkoutCommit": "e50e74396db848d02850e6fceccf8decec92fc01",
+    "startedAt": "2026-12-11T01:03:49.835Z",
+    "finishedAt": "2026-12-11T01:11:51.595Z",
+    "browserVersion": "153.0.8010.12"
+  },
+  "artifact": {
+    "id": 16474704680,
+    "bytes": 45794029,
+    "sha256": "443419daf2175201a54b623d29fe1575cb85b64d0ec6333cd23b7ef979238c8b",
+    "matchesGitHubDigest": true,
+    "zipCrcFailure": null,
+    "members": 13,
+    "selectedTextMembers": [
+      {
+        "path": "next-server.log",
+        "bytes": 153,
+        "sha256": "a2a7c32d708796db968cc1f3ed562c5f61d47dd69fa3eaf7205d4e850949b532"
+      },
+      {
+        "path": "report.json",
+        "bytes": 875711,
+        "sha256": "c404fd2290c5bc18119d10f88d031683204ce13458eef99127531f115d673947"
+      },
+      {
+        "path": "report.partial.json",
+        "bytes": 113403,
+        "sha256": "13b1b3fd3e99f9ac626f943b625bf9f1737fe10e9e6078e8217f6ae54a2fbe3d"
+      },
+      {
+        "path": "runtime-inputs.candidate.json",
+        "bytes": 1301124,
+        "sha256": "cb66dfb4a797a90f34fcd1776b7b94ed7c49eb76b24716ec7d20ef1a9d87398d"
+      }
+    ],
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48685204524/artifacts/16474704680"
+  },
+  "limitations": [
+    "The browser recipe uses isolated /dev trials and checks in-memory suspension/resume, not durable campaign saves.",
+    "No human artistic 1:1 approval or performance qualification is claimed.",
+    "The original report.partial.json remains the last intermediate running snapshot; report.json is the completed final result.",
+    "These results qualify e50e7439 and its unchanged application tree. A future source revision still requires its own qualification."
+  ]
+}

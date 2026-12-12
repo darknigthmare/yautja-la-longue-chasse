@@ -1,0 +1,102 @@
+{
+  "version": 262,
+  "status": "generated-unvalidated",
+  "sourceClass": "original-project-design",
+  "mechanism": "V261 footplate pixels translated rigidly; new articulated actuator artwork; newly illustrated floor revealed only in vacated source footprints. No recovered hidden canonical surface is claimed.",
+  "actuator": {
+    "src": "/game/mobility/utility-v262/footrest-actuator-parts-r1.png",
+    "sourcePath": "art-source/mobility/utility-v262/footrest-actuator-parts-r1.png",
+    "dimensions": [1536, 1024],
+    "sha256": "010f02f6fe8a259c8f2647e5508f417d3433e28a59fb4597c251bce76ec0b3fc",
+    "fixedEye": { "rect": [165, 247, 257, 192], "pivot": [245, 346] },
+    "movingEye": { "rect": [1157, 654, 224, 177], "pivot": [1305, 745] },
+    "sleeve": [422, 263, 741, 161],
+    "rod": [240, 727, 740, 56],
+    "eyeScale": 0.045,
+    "sleeveHeight": 8,
+    "rodHeight": 2.8
+  },
+  "profiles": [
+    {
+      "id": "trophy_thief_sled",
+      "source": "/game/mobility/utility-v261/trophy-thief-sled-r1.png",
+      "sourceSha256": "2e87ae6afc123544f86d25760a3ba1c5a13805c3b10828ed858dab7e004a9c11",
+      "dimensions": [1536, 1024],
+      "floor": "/game/mobility/utility-v262/trophy-thief-sled-floor-r1.png",
+      "floorSourcePath": "art-source/mobility/utility-v262/trophy-thief-sled-floor-r1.png",
+      "floorSha256": "50e6b6edf62ac9568d9d2d9028697d917b3bdb439740ba66cd705cdf75530421",
+      "retainedForegroundIndices": [0],
+      "nativeObservation": "Two thick ribbed plates are visible. Their nearby long control stalks belong to the hands and remain untouched. The articulated foot actuators are an explicit new mechanism.",
+      "plates": [
+        {
+          "contact": "footFront", "sourceContact": [608, 537],
+          "surface": [[556,540],[558,533],[591,518],[608,515],[652,525],[663,530],[664,540],[658,552],[617,572],[607,575],[560,557],[555,549]],
+          "rim": [[557,541],[609,558],[661,534],[658,552],[617,572],[607,575],[560,557]],
+          "removedBrackets": [],
+          "supports": [{"fixed":[578,567],"dock":[581,552]},{"fixed":[648,558],"dock":[641,542]}]
+        },
+        {
+          "contact": "footBack", "sourceContact": [512, 520],
+          "surface": [[466,525],[474,517],[503,503],[516,499],[543,505],[556,513],[560,519],[558,530],[550,541],[512,556],[500,553],[468,542],[464,533]],
+          "rim": [[466,527],[504,542],[558,518],[558,530],[550,541],[512,556],[500,553],[468,542]],
+          "removedBrackets": [],
+          "supports": [{"fixed":[483,551],"dock":[485,535]},{"fixed":[545,546],"dock":[541,530]}]
+        }
+      ]
+    },
+    {
+      "id": "mobile_forge",
+      "source": "/game/mobility/utility-v261/mobile-forge-r1.png",
+      "sourceSha256": "4ca1b378d0e992c4fdea17838f02a573c12aeba2282a5856a6a82ef900635dc3",
+      "dimensions": [1536, 1024],
+      "floor": "/game/mobility/utility-v262/mobile-forge-floor-r1.png",
+      "floorSourcePath": "art-source/mobility/utility-v262/mobile-forge-floor-r1.png",
+      "floorSha256": "a339f9142cd3d4d49fcd5efe5b855a17345270475367a3fe86d0298ef21ac080",
+      "retainedForegroundIndices": [0],
+      "nativeObservation": "Two ribbed platforms, short brackets, floor pads and circular side hinges are visible. Platform and bracket footprints are separated; the floor pads remain on the chassis.",
+      "plates": [
+        {
+          "contact": "footFront", "sourceContact": [349, 770],
+          "surface": [[286,781],[321,742],[333,737],[396,746],[409,751],[415,763],[409,781],[351,812],[288,798]],
+          "rim": [[287,782],[349,797],[411,757],[409,781],[351,812],[288,798]],
+          "removedBrackets": [[[303,799],[320,805],[317,815],[300,811]],[[388,790],[405,793],[400,817],[384,816]]],
+          "supports": [{"fixed":[306,817],"dock":[307,795]},{"fixed":[399,803],"dock":[387,786]}]
+        },
+        {
+          "contact": "footBack", "sourceContact": [230, 752],
+          "surface": [[171,776],[181,759],[213,728],[227,726],[281,735],[291,740],[291,751],[283,769],[233,797],[174,784]],
+          "rim": [[172,777],[230,787],[288,738],[291,751],[283,769],[233,797],[174,784]],
+          "removedBrackets": [[[181,783],[196,789],[196,797],[179,792]],[[264,773],[278,777],[269,800],[258,798]]],
+          "supports": [{"fixed":[187,799],"dock":[188,781]},{"fixed":[275,789],"dock":[264,770]}]
+        }
+      ]
+    },
+    {
+      "id": "grand_trophy_hauler",
+      "source": "/game/mobility/utility-v261/grand-trophy-hauler-r1.png",
+      "sourceSha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5",
+      "dimensions": [1536, 1024],
+      "floor": "/game/mobility/utility-v262/grand-trophy-hauler-floor-r1.png",
+      "floorSourcePath": "art-source/mobility/utility-v262/grand-trophy-hauler-floor-r1.png",
+      "floorSha256": "1c5ba5ea6f9bc34601ae5f05a0d47833d61869bae78f248125df63fab0f14493",
+      "retainedForegroundIndices": [0, 2],
+      "nativeObservation": "Two patterned plates and their paired short diagonal legs are visible above the grating. The legs are replaced by the explicit articulated mechanism only when that plate moves.",
+      "plates": [
+        {
+          "contact": "footFront", "sourceContact": [407, 628],
+          "surface": [[356,635],[365,625],[391,610],[407,608],[446,618],[457,626],[453,639],[411,659],[401,661],[356,649]],
+          "rim": [[358,638],[406,649],[455,626],[453,639],[411,659],[401,661],[356,649]],
+          "removedBrackets": [[[364,651],[378,647],[366,671],[356,671]],[[412,656],[429,651],[410,682],[397,681]]],
+          "supports": [{"fixed":[360,671],"dock":[373,648]},{"fixed":[404,680],"dock":[421,655]}]
+        },
+        {
+          "contact": "footBack", "sourceContact": [328, 614],
+          "surface": [[281,625],[304,608],[318,599],[337,601],[366,607],[375,615],[370,628],[333,646],[325,647],[283,634]],
+          "rim": [[282,626],[327,636],[374,612],[370,628],[333,646],[325,647],[283,634]],
+          "removedBrackets": [[[287,636],[300,639],[287,657],[281,655]],[[325,646],[336,642],[325,665],[317,665]]],
+          "supports": [{"fixed":[284,657],"dock":[295,635]},{"fixed":[323,665],"dock":[334,643]}]
+        }
+      ]
+    }
+  ]
+}

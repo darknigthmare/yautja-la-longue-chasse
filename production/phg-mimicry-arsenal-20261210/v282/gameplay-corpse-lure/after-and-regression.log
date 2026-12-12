@@ -1,0 +1,37 @@
+✔ picking up the real prepared body keeps its initial anchor and advances it only once per simulation tick (103.929624ms)
+✔ a native direction reversal moves the carried body continuously while the hunter still has forward inertia (131.50288ms)
+✔ turning toward a wall or a low overhang drops the same body before its bounds pass through the obstacle (100.681384ms)
+✔ jumping releases the carried actor onto real ground and recovering it preserves its already harvested skull (179.160647ms)
+✔ real audio and snare slots debit once and freeze independent recordings for the deployed devices (11.411781ms)
+✔ a proximity lure remains silent through arming, then emits from its own position (3.708705ms)
+✔ the native snare restrains once after arming and its selected sound is not redirected to the player (2.580715ms)
+✔ unsupported ground and unreachable bodies refuse placement without debiting a native charge (14.54916ms)
+✔ a real corpse carries the attached lure, rejects a second anchor and loses the device when erased (2.719773ms)
+✔ native arced flight stops at a solid wall and cannot activate against a prey behind it (2.495377ms)
+✔ the native thrown detector samples moving living prey with line of sight and only temporarily reveals it (2.759193ms)
+✔ pause freezes native devices and resume restores their ledgers without persisting or replaying the audio queue (14.306337ms)
+✔ native semantic archive validation rejects malformed device snapshots and accepts legacy archives (40.851632ms)
+✔ native archives reject colliding device IDs and clocks later than their enclosing simulation (17.25395ms)
+✔ losing a support preserves played lure and detector ledgers through falling, archive and restore (13.729643ms)
+✔ already armed devices expire while falling instead of extending their useful lifetime (2.241968ms)
+✔ native carry, keyboard movement, turn and drop preserve the paid body lure and its current acoustic anchor (92.734387ms)
+✔ a cold native archive preserves carrying, the original pulse and paid identity without queued playback replay (63.828104ms)
+✔ occupied hands still block new placement and management; after dropping an unused lure refunds exactly once (197.966674ms)
+✔ physical contact destroys the same carried speaker without refund or resurrection on transport and resume (53.777328ms)
+✔ a completed native body erasure still retires its attached lure and acoustic source after transport (136.331362ms)
+✔ paused neutralization stops further AI hearing but preserves remembered contact and unrelated noise (23.404491ms)
+✔ a physical projectile contact removes the device noise before another actor perceives it (2.97117ms)
+✔ gap removes the ongoing call without refund or a phantom AI source (2.460535ms)
+✔ expired removes the ongoing call without refund or a phantom AI source (2.393625ms)
+✔ a removed corpse anchor stops the lure while leaving the corpse and unrelated sound ledger intact (4.574541ms)
+✔ a continuous recorded call follows its physical corpse speaker without resetting its pulse or creating another event (2.778902ms)
+✔ restoring an older archive drops its extinct programmable speaker but preserves legacy pulses and real footprints (8.940659ms)
+✔ the just-armed detector can be recovered before its first pulse and its exact receipt survives the native archive codec (9.614969ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11920.545478

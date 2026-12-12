@@ -1,0 +1,43 @@
+✔ every selectable native mask has twelve independent keys without changing inherited art registration (29.026743ms)
+✔ one mask/head adjustment never changes another body, head style, mask or edition (1.318347ms)
+✔ pivot is resolution independent and remains fixed under rotation/scale before translation (0.44722ms)
+✔ all three laser ports follow the corrected mask in animated poses and either facing (8.934227ms)
+✔ legacy saves and absent/corrupt fits retain the previous registration (1.90076ms)
+✔ invalid input cannot introduce non-finite transforms, prototype entries or out-of-range settings (0.467562ms)
+✔ reset affects only the active pair and editing does not mutate an older appearance (0.341011ms)
+✔ a shared catalogue fit applies without a player save and personal settings override it independently (0.217066ms)
+✔ body/head choices and complete preset/outfit changes preserve inactive fitting records (0.867481ms)
+✔ campaign storage, export/import and normalization retain exact fits for inactive heads too (613.791377ms)
+✔ a failed storage write preserves the adjusted draft and reports failure (1.98066ms)
+✔ outfits and portable share codes retain independent fitting records (2.135202ms)
+✔ native inspection keeps the exact anatomy and fit across six morphs, head styles, masks and facings (64.909557ms)
+✔ modular inspection keeps the selected native pixels, including baked clothing, and excludes separate equipment (37.487145ms)
+✔ Canvas inspection draws each selected original image once with no painting or decorative pass (10.168318ms)
+✔ the real DOM inspection emits only the same registered anatomy and mask as Canvas (47.882074ms)
+✔ hidden accessory failures cannot force a new body and missing anatomy remains the selected source (29.404645ms)
+✔ inspection ignores temporary mounted views and mask-frame substitutes while retaining the same selected sources (39.488957ms)
+✔ the shared jaw notch removes exactly the audited Elder/Feral islands and preserves every anatomical arm pixel (162.252026ms)
+✔ a modular fit identifies the actually selected mask, head and body preset (19.806591ms)
+✔ uncalibrated modular kits preserve their historical bone registrations exactly (78.249182ms)
+✔ changing a modular head, mask or body selects independent fit records (80.624888ms)
+✔ source pivot, rotation and non-uniform scale follow the head in both directions and poses (66.716172ms)
+✔ depth reorders the worn layer without mutating catalogue parts or another character (17.017559ms)
+✔ removing and re-equipping a mask keeps the pair profile and the selected head (24.951517ms)
+✔ the Canvas draw call receives the same fitted layer matrix and source rectangle (10.357151ms)
+✔ Homeworld Canvas corrects only the selected biomask and keeps its native source (23.464664ms)
+✔ Homeworld Canvas carries the correction through both facings and moving head poses (4.116733ms)
+✔ THE PIT invalidates the active fit plan while preserving unrelated saved settings (1.866308ms)
+✔ THE PIT pose uses the same fitted head matrix without changing combat state (1.89468ms)
+✔ complete source kits retain their owner registration and linked shoulder contacts in both directions (1135.041501ms)
+✔ borrowed limbs reach both recipient joints through locomotion, airborne poses and mirrored world scaling (1316.321221ms)
+✔ limb armour uses the same fit as its borrowed anatomy; head and torso keep their source registration (51.983607ms)
+✔ a saved mixed body keeps its selection and both production renderers consume the fitted transforms (65.96469ms)
+✔ degenerate foreign segment measurements keep a finite legacy registration (0.348142ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9626.440694

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "--stdin",
+    "--stdin-filename",
+    "tests/produced-arsenal-hunt-runtime.test.mjs",
+    "--max-warnings=0"
+  ],
+  "stdin": "git show HEAD:tests/produced-arsenal-hunt-runtime.test.mjs",
+  "exitCode": 1,
+  "seconds": 2.015,
+  "sourceSha256": "bb87326a23fbaa2f4be2e3fa18108d9c9cbb305ee3a557b0ac26bf7cc153a2c6",
+  "logSha256": "68cadc59fe1d6050e9856116d629245beb076406ed1c40bcc3750cd724fbcdad"
+}

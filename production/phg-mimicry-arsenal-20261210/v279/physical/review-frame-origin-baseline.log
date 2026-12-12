@@ -1,0 +1,31 @@
+✖ grace stays at the actual launch origin when a flying device reaches a later frame, including after resume (16.992953ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2672.43685
+
+✖ failing tests:
+
+test at tests/phg-device-contact-native-v279.test.mjs:148:1
+✖ grace stays at the actual launch origin when a flying device reaches a later frame, including after resume (16.992953ms)
+  AssertionError [ERR_ASSERTION]: another device entering the current position never inherits the original launch grace
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/phg-device-contact-native-v279.test.mjs:160:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

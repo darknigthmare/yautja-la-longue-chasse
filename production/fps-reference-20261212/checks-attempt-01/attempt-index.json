@@ -1,0 +1,18 @@
+{
+  "archivedAt": "2026-12-12T08:51:31.055907+00:00",
+  "qualification": "NOT_FINAL_AFTER_UI_REVIEW",
+  "reason": "Sourcebuild,typegen,TSC,lint and386tests all passed with no drift; final52presentations/15inputchecks passed technically. Pixel review found charge rail overlapped by Islesfooter andnativeannouncement. OnlyHUDbottomreservedarea is being corrected; final source/UI must be requalified.",
+  "files": [
+    "source-build.log",
+    "source-build-result.json",
+    "typegen.log",
+    "typegen-result.json",
+    "typecheck.log",
+    "typecheck-result.json",
+    "lint.log",
+    "lint-result.json",
+    "regressions.log",
+    "regressions-result.json",
+    "regressions-command.txt"
+  ]
+}

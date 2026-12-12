@@ -1,0 +1,37 @@
+✔ all 18 launch hints occupy real clear terrace rims with a sufficient physical drop (1606.945423ms)
+✔ the actual fixed step flies without energy, retains unique ownership and lands; each source state stays immutable (417.226558ms)
+✔ a ground raider cannot bite or be rammed by a glider flying above its contact envelope (45.635056ms)
+✖ launch bit belongs only to its opted-in replay and all recording limits remain enforced (1.186421ms)
+✔ full-world input replay reproduces refused flat-ground launches and preserves all flight/resource fields (82.126879ms)
+✔ a real flight trajectory reproduces from its fixed exercise seed using only recorded commands (1331.87913ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4358.936458
+
+✖ failing tests:
+
+test at tests/canopy-flight-world-v262.test.mjs:36:1
+✖ launch bit belongs only to its opted-in replay and all recording limits remain enforced (1.186421ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/canopy-flight-world-v262.test.mjs:37:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

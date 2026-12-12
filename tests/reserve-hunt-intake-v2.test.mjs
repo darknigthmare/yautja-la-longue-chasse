@@ -65,7 +65,9 @@ test('the Endgame interface exposes each admitted source and crops the real reef
   assert(!html.includes('data-reserve-intake-start-v2="civilian"'));
   const state = play(null, 'reef-stalker', c.game.save.createdAt), save = { ...c.game.save, endgameV213: state };
   const card = qa.render('app/game/ReserveHuntIntakePanelV1.tsx', { intake: R.getReserveHuntView(save).intake, onAdmit: () => assert.fail('render is read only') });
-  assert.match(card, /viewBox="0 0 256 256"/);
+  assert.match(card, /viewBox="1024 0 256 192"/);
+  assert.match(card, /data-reserve-art-fallback="living-native-hurt"/);
+  assert.doesNotMatch(card, /preserveAspectRatio="none"/);
   assert.match(card, /reef-stalker-sheet\.png/);
   assert.match(card, /width="1536"/);
 });

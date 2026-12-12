@@ -1,0 +1,19 @@
+{
+  "kind": "observed-assets-reporting-addendum",
+  "sourceReport": "report.json",
+  "sourceReportSha256": "b17c39ecd34bc66add671424207cefde8b510e2a4373242e0f6b98595e894fd4",
+  "sourceReportUnchanged": true,
+  "explanation": "Original historical manifest omitted /assets/ paths. This complete manifest is derived solely from the raw HTTP requests in the passed report. It is not a new browser run.",
+  "originalAssetCount": 123,
+  "completeAssetCount": 127,
+  "addedAssets": [
+    "public/assets/hunt-support-v1/wolf-cleaner.png",
+    "public/assets/hunt-support-v1/wolf-trace-syringe.png",
+    "public/assets/produced-arsenal/wolf-cleaner.png",
+    "public/assets/produced-arsenal/wolf-trace-syringe.png"
+  ],
+  "browserRunScriptSha256": "2ff28f75170e0b0bf9a681489a06db1a9d3e2ca0e78c5b9e8714582212df0028",
+  "currentScriptSha256": "5b60509486611974963bb051755c8dab68330afeccdd56b3f126ff8c9449eab3",
+  "scriptChangeAfterRun": "Only observedAssets regex adds assets to the path alternatives.",
+  "verification": "node --check passed after the reporting correction."
+}

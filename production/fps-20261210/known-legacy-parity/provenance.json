@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "historicalSource": "../legacy-parity/SOURCE.txt",
+  "historicalCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "historicalGitBlobSha1": "dd168182b2a1805d657ec9bfaee792284972c5b7",
+  "historicalSourceSha256": "dbd478b4c1c4f5cd35edc223ebcaedaa5ef4a304fec6124b93c68b753df8d9c1",
+  "currentAdapter": "app/game/isles/islesEquipmentV268.ts",
+  "originalTest": "tests/isles-parity-v268.test.mjs",
+  "originalTestArchive": "TEST-SOURCE.txt",
+  "originalTestSha256": "27f1027cdc92225cb84b624cb1f9a8d5676151090d2aab6e1b329876ec1078f5",
+  "caseArchive": "CASE-SOURCE.txt",
+  "caseSha256": "05e0039f7c8b68c1919adf2cc5757227c037c284b1b1d79232701a839781a97b",
+  "caseStartLine": 28,
+  "caseEndLine": 57,
+  "originalFailingAssertionLine": 53,
+  "families": [
+    "wrist-gauntlet",
+    "wrist-shield",
+    "articulated-arm",
+    "recon-drone"
+  ],
+  "scope": "The exact original test body and fixtures run against historical SOURCE47 and current equipment, with modelSelections omitted. Assertions remain unchanged and their failures are archived; reproducer exit zero means reproduction matched, not that those tests passed. Both builds share the actual current dependencies."
+}

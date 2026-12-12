@@ -1,0 +1,273 @@
+{
+  "file": "tests/game-client-ship-flow.test.mjs",
+  "baseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "before": {
+    "bytes": 116385,
+    "sha256": "a0700baa826672e7d55b40b698f22208d30d1653edc860cb669ca99ade82e48b"
+  },
+  "after": {
+    "bytes": 117068,
+    "sha256": "a31d555b318838c07e08adb8ca753e06cf60201e5bdab82a2e9c8f320f1f739e"
+  },
+  "testDeclarations": 59,
+  "testCallsIdentical": true,
+  "assertionCalls": 542,
+  "assertionCallsIdentical": true,
+  "forOfExpressionsIdentical": true,
+  "testCallSha256": [
+    {
+      "index": 0,
+      "sha256": "ddb1887308cde373f16a55dc215f30f042bf8cf2f7be9b4f91ae8088b9386a92"
+    },
+    {
+      "index": 1,
+      "sha256": "9b10519bb106eb65bf523546f17e13af110ef09b80109afc5bd3eaa014acf80f"
+    },
+    {
+      "index": 2,
+      "sha256": "607b66170c1294fc04c9c3c1cdddedd5247eaf76a933ddff187ce0836cae07eb"
+    },
+    {
+      "index": 3,
+      "sha256": "49ebb79b446af89ae0796ce12a481b795dc8721c700aeaf53e25fee8f1979af6"
+    },
+    {
+      "index": 4,
+      "sha256": "05c90217e92d69bd2cc73551dbe2e2103cb6230a1049ae4589706652a17b7fae"
+    },
+    {
+      "index": 5,
+      "sha256": "55be660e7295e2b9ec794b734b424a1a324900055be7e06ab5a652642f861cbe"
+    },
+    {
+      "index": 6,
+      "sha256": "48b809336c6970acc8b475172b2862acac3b3d31a0ee949d3a695af000ceefc5"
+    },
+    {
+      "index": 7,
+      "sha256": "a40425e6cbc205cd73597b83494331cfcab062b34b78ee773cbe584613c09e81"
+    },
+    {
+      "index": 8,
+      "sha256": "35389f1c68964b207be9ae5a97fb91fa89dcfe494fa1b53df72804482c961e77"
+    },
+    {
+      "index": 9,
+      "sha256": "5278eb25b209f5e4bbe479a41101b7dfdead8270e914aa58983482de2a32aa13"
+    },
+    {
+      "index": 10,
+      "sha256": "053b84df2bc88f98d6d13506d53472a84f99560d9cd3cc492d5c20aa71e0ecf4"
+    },
+    {
+      "index": 11,
+      "sha256": "233bceebc59ef052f939fca33526a4b213ece9ee03b768832598af2b9dbe43dd"
+    },
+    {
+      "index": 12,
+      "sha256": "dc1777761b5c7c522b21d0497b8cfd38e5b6756e36e30a0a8372de82fecab02d"
+    },
+    {
+      "index": 13,
+      "sha256": "390c9454cdaf9f1b8feb5339f255a5e69c7ef95fa991b3be405b73683c24869f"
+    },
+    {
+      "index": 14,
+      "sha256": "75983117e079e352090d1c8513663dc1de082f2ea028c142afb6da4d798cd0a1"
+    },
+    {
+      "index": 15,
+      "sha256": "c9ecc5be7555446093011642166eef835b7f1764ac056b9059655d26fbd44c39"
+    },
+    {
+      "index": 16,
+      "sha256": "a4c0d734ae088e8a4a59ccfbb5ffbebf7dd848b42111b4a7ea98d0dbfdaf370d"
+    },
+    {
+      "index": 17,
+      "sha256": "41c38503b3334cc059eb8f88f6052605b5ebc88ae648d5f37915be831afd5029"
+    },
+    {
+      "index": 18,
+      "sha256": "fa55422ef7b07e14a8a2e7cbfe72b1aa9e8f36806d8565bdb9e8b45bd705f1f3"
+    },
+    {
+      "index": 19,
+      "sha256": "5b83075458b34814543c997ee2739d92ca2a21317b05d1a02c00b49cb97e43eb"
+    },
+    {
+      "index": 20,
+      "sha256": "d05a9db73dd455d4dbe6764ae8b35c6e8fd9d8df822d1fbfd060d31b43533562"
+    },
+    {
+      "index": 21,
+      "sha256": "7d91c3d91cf4de3a932b61ddaeeb3031fefba95340d85d08be231d58d57931e4"
+    },
+    {
+      "index": 22,
+      "sha256": "5f09c0107e6ec344c50bca73dbeb799777d0ee430b1793a594e5ef2d5cae2d81"
+    },
+    {
+      "index": 23,
+      "sha256": "98c1617972316015843dcd6a2860a9e821677c47ed4ddbf196d6e1006b026c51"
+    },
+    {
+      "index": 24,
+      "sha256": "29a3d13e3002f6c676d283f0bece610e6d1d4b00ad027392a214b1b967b7beb4"
+    },
+    {
+      "index": 25,
+      "sha256": "0b5f1fb04e4a053a88a3ab7c12a497b3090c9af8e2a77f32fbf2b20ae0e41764"
+    },
+    {
+      "index": 26,
+      "sha256": "2bbca7c690d91cecd1f137d644f2790aec7ee66c4c0f171e4a8849b57837e54e"
+    },
+    {
+      "index": 27,
+      "sha256": "be3a32bfd0a479064484da56c0656efa62850ed50407a2eda628ddc3d7d5a29f"
+    },
+    {
+      "index": 28,
+      "sha256": "f4032215c0d2c7d0d9ccddb7b4deedbd768540424806ddc44b4296b87c47ee45"
+    },
+    {
+      "index": 29,
+      "sha256": "5efa508ab583d672f239d549d5bbbbb387c231902c20e31565b5f5b83d21ce1a"
+    },
+    {
+      "index": 30,
+      "sha256": "489fe6ed4bda01f81276e241886f52c5e86a88232160acfff9de7c482d728b51"
+    },
+    {
+      "index": 31,
+      "sha256": "33359d5a7b945d6fc9069ce4dab9ac4c1e75f294c4899bd5e0bba0dda22c69bb"
+    },
+    {
+      "index": 32,
+      "sha256": "cf1a2c1e3b03aee46a8dd9488958985c5382c2174ab64c284553bde2429a802c"
+    },
+    {
+      "index": 33,
+      "sha256": "b336a8f84fa79560c9d46239df34086a75fe66e75d44992847d433e5cb0fc863"
+    },
+    {
+      "index": 34,
+      "sha256": "517804866a5b00f6bf76c50bf5e3a384b4233017e556f6a6e152dbb87825128e"
+    },
+    {
+      "index": 35,
+      "sha256": "d08b8b0f3fbe8628d1a35af60750c82ab20be1e6f1ef6c13f5caf1784a3283e1"
+    },
+    {
+      "index": 36,
+      "sha256": "dcbf9e78799c6251054ff26200dc0333c2740361323805f8fa269f41459c813c"
+    },
+    {
+      "index": 37,
+      "sha256": "5fb254fa97d0e2239a7f4466dbdebdffb6a0dc429ff1bc78ca1d45265fb0ec93"
+    },
+    {
+      "index": 38,
+      "sha256": "ff93501928f4e34952e3e6263f7d4b798ba3fa9f29dc2adbd96eaf182060029e"
+    },
+    {
+      "index": 39,
+      "sha256": "d7bef512196728ee0f67792fd85b323bf45797fdc1015062cdfc4ee9ba4743fd"
+    },
+    {
+      "index": 40,
+      "sha256": "1902c065f14faada00977e4a5183defad3f64163f4fb9f0e99790dcb668984ef"
+    },
+    {
+      "index": 41,
+      "sha256": "24c9781501a47e35bde7feb2d1ffc767442a4812e1bf125029a266e3a83464ef"
+    },
+    {
+      "index": 42,
+      "sha256": "16b2076929fc33049b03e819c7ae37283f7cb2bf22954f74106b0db2dcb50ef8"
+    },
+    {
+      "index": 43,
+      "sha256": "6b628f9df1fd3004ae4faac12af9dc6ceb57b647987d25b3d1d26618c86e443d"
+    },
+    {
+      "index": 44,
+      "sha256": "75a80ab4398190f6f778451503b3f36f40a9fb447f1cd2426ad4e28e71747318"
+    },
+    {
+      "index": 45,
+      "sha256": "758104fcd9ee227426ef0d02a5b2b67d7d07ad5bdf3d942de5bda090127b417b"
+    },
+    {
+      "index": 46,
+      "sha256": "c58adb6f72c3985b53fb7581f2173f211c605c340bdf845c8f67d26d1a27f664"
+    },
+    {
+      "index": 47,
+      "sha256": "5537111eee018a290566864c09893cd9f666a519df7d365961751f78cdf83354"
+    },
+    {
+      "index": 48,
+      "sha256": "693391faee28642d26f47ff645d712214dd44313f2785564791278e529ed9df3"
+    },
+    {
+      "index": 49,
+      "sha256": "82a6b8957d699188734327048f36eaf63315b0379d5a0ef573e561d149b9e17f"
+    },
+    {
+      "index": 50,
+      "sha256": "3c901c9f7c6a6cf07e6dc2056b78b6f4c97101276bd00f8c4b50a24c5e9f1190"
+    },
+    {
+      "index": 51,
+      "sha256": "4b1ead090db62c961cbd547598fcad9b9f8b17ed3fb23cdb136b75344c749f94"
+    },
+    {
+      "index": 52,
+      "sha256": "924770e445b3bb4cc788a128fbd456a2bf9d162f1c6cb18bdc1eea506006939d"
+    },
+    {
+      "index": 53,
+      "sha256": "b93b723514e057bc63fb77280cbcf63ff6e1a883370c6bde528371d59efe79e6"
+    },
+    {
+      "index": 54,
+      "sha256": "9f223a15d80a50587069c4caac3496efb4acebeaea0395e59958f2697d04ef76"
+    },
+    {
+      "index": 55,
+      "sha256": "be786abade07b52312409a4f0bdc2a125762295187244f7b0efa0504414e3c72"
+    },
+    {
+      "index": 56,
+      "sha256": "f3f975da38f0eb510541f5766398402b6799c1e903e5580c994af89fc6f9a896"
+    },
+    {
+      "index": 57,
+      "sha256": "466fa997c6eaa51129a430a3422c257edbe424b1598243f1117c34e225f791ec"
+    },
+    {
+      "index": 58,
+      "sha256": "10b3ba5b33c443169a9b4cbef295338546c1e6b57bfb2b187644f6aeb333ecac"
+    }
+  ],
+  "entireTailFromMakeHuntResultIdentical": true,
+  "expandedTests": 64,
+  "registrationVariants": [
+    {
+      "titleExpression": "`Wolf departure and return remain atomic across ${mode}`",
+      "cases": 2
+    },
+    {
+      "titleExpression": "`roster ${command}: ${failureMode} preserves the previous confirmed state then recovers one durable transition`",
+      "cases": 4
+    },
+    {
+      "titleExpression": "`the real paid departure recovers ${failureMode} without a second charge or an arrival substitution`",
+      "cases": 2
+    }
+  ],
+  "dependencyBundleInputIdentical": true,
+  "fixtureEnvironmentConstructionIdentical": true
+}

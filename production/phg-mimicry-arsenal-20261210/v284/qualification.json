@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-10T15:32:01.510651+00:00",
+  "status": "IMPLEMENTATION_PUBLISHED_LOCAL_TARGETED_QUALIFICATION_PASS_REMOTE_GATES_PENDING",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": 312,
+  "checkpoint": {
+    "implementationCommit": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+    "tree": "7e7b3683da43ce356f5fa04fd100b4dd2c78838e",
+    "changedFiles": 84,
+    "remoteGitObjectsVerified": true,
+    "parentVerified": true,
+    "baseCommit": "8c5957a4c5715af5f26e43a6c998057f0d9fb5e4"
+  },
+  "productionSnapshot": {
+    "checkedAtUtc": "2026-12-10T15:30:27.581897+00:00",
+    "sourceSha256": {
+      "app/game/HuntCanvas.tsx": "67c4d709d52fc1d89dbcdfdead36e117aa218f74a9c2c5671742735094c172ff",
+      "app/game/IslesModeV1.tsx": "eb4497f54a03bfd0fc30f9d2a1d0ab2a079eb481e71fe2f9e74c855a99b2ad2d",
+      "app/game/isles/islesBossV1.ts": "222ce9d9d6f56744e72f58646bb0d5110312596f6e9d9e3a6123839e10c009bf",
+      "app/game/isles/islesCompanionTargetV268.ts": "6cdfe0c458000e7bfdf7cef611a977515219f330fc3d3ec776e395c94a1c436e",
+      "app/game/isles/islesEquipmentV268.ts": "d7fc8d62b7211af17388e0cfa0b1f7b9960678388731d6d95e3f4ef7b1c6932d",
+      "app/game/isles/islesPeopleV1.ts": "965833e83c078702f521fdd35cbce8fb46d375a3847be6e31f7ac4df0ef4c358",
+      "app/game/isles/islesPlasmaLockV284.ts": "8aed538a3ed36c987b8ce0f7102eb83d4b6a24ea0c2d81015d520b6716b29798",
+      "app/game/isles/islesSceneV1.ts": "b9dd60d4fde1b85cb251c11d4a72f11ec1f68f5e814ee7a063c0a0844b9818cc",
+      "app/game/isles/islesWeaponActivationsV284.ts": "4bc8c680991211ebbe976b0a30231cbeb08bb258624c60602d43315007367ee0",
+      "app/game/isles/islesWeaponEffectMeshV284.ts": "6f8aefeb30de69c7ae7d3d82de68a71cce7b2cca484bd02dce0f7811b21fdc50",
+      "app/game/isles/islesWeaponFeedbackV284.ts": "74a95735f0080ed8f60856262da64abf71431ad77073ca13eb0e507802397526",
+      "app/game/isles/islesWeaponStatusesV284.ts": "e12360aa71563210c1d6094d2a4f5f53e9b4633da2e73914df6254d8224cb148"
+    },
+    "filesRechecked": 12,
+    "changedSinceCheckpoint": []
+  },
+  "behavior": {
+    "newCases": 57,
+    "newSuiteComposition": {
+      "activations": 22,
+      "statuses": 16,
+      "sceneFeedback": 6,
+      "plasmaLock": 4,
+      "reconHeight": 9
+    },
+    "evidence": "test-count-final.json",
+    "scope": "Separate bounded native CPU runs; not a whole-project test/build claim.",
+    "targetedCasesIncludingCheckpointHarnessAndParity": 111,
+    "targetedFiles": 7,
+    "additionalRegressions": 69,
+    "additionalRegressionsQualification": "Separate evidence, including model/collision runs predating final observation eviction; not one combined final-source run.",
+    "parityEvidence": "test-count-legacy-parity-addendum.json"
+  },
+  "checkpointHarness": {
+    "before": {
+      "passed": 3,
+      "failed": 8
+    },
+    "after": {
+      "passed": 11,
+      "failed": 0
+    },
+    "change": "Expose existing reconcileHuntMimicryNoiseV281 in the native extraction bundle; assertions unchanged.",
+    "evidence": "harness-restore/verification.json",
+    "sourceSha256": "12f019774bb2b05883df39316e7e3c3305e239f5e58caf43ff311b84a81afa25"
+  },
+  "nativeBrowser": {
+    "status": "FIVE_NATIVE_SCENARIOS_PASS_ACROSS_THREE_EXECUTIONS",
+    "harness": "scripts/qa-isles-phg-v284.mjs",
+    "cases": [
+      "crossbolt",
+      "jotun",
+      "shield",
+      "drone",
+      "burn"
+    ],
+    "priorAttempts": [
+      {
+        "path": "isles/browser-final-01/startup-failure.json",
+        "status": "INCOMPLETE_BEFORE_COMPILATION",
+        "completedBrowserChecks": 0
+      },
+      {
+        "path": "isles/browser-final-02/recovery.json",
+        "status": "INCOMPLETE_DURING_COMPILATION",
+        "completedBrowserChecks": 0,
+        "lostRamEvidenceNotReconstructed": true
+      },
+      {
+        "path": "isles/browser-final-03/run.json",
+        "status": "CROSSBOLT_PASS_JOTUN_FAIL_MISSING_KIT_PARTS",
+        "doNotCountAsFullRunPass": true
+      },
+      {
+        "path": "isles/browser-final-04/burn/verification.json",
+        "status": "FIVE_GAMEPLAY_CHECKS_PASSED_FINAL_ASSET_GATE_FAILED",
+        "failure": "One net::ERR_ABORTED for /audio/manifest.json. No historical timing evidence to distinguish manifest timeout from disposal cancellation.",
+        "doNotCountAsCompleteBurnPass": true
+      }
+    ],
+    "successfulCases": [
+      {
+        "case": "crossbolt",
+        "checks": 8,
+        "report": "isles/browser-final-03/crossbolt/verification.json",
+        "sha256": "2dcc19c58418605b0269c838ffd607c0b927bd02aefd5074a2e8db2ad070d8a8",
+        "status": "PASS"
+      },
+      {
+        "case": "jotun",
+        "checks": 6,
+        "report": "isles/browser-final-04/jotun/verification.json",
+        "sha256": "a9d54894b24bdff57f3bf8aaf529e8e8ba60dfc7c66776faa66314ef97fdb9a6",
+        "status": "PASS"
+      },
+      {
+        "case": "shield",
+        "checks": 6,
+        "report": "isles/browser-final-04/shield/verification.json",
+        "sha256": "9052416621c03eb1e4afa8e5c1b609ed634b0ad34af92995e6d6822619489058",
+        "status": "PASS"
+      },
+      {
+        "case": "drone",
+        "checks": 8,
+        "report": "isles/browser-final-04/drone/verification.json",
+        "sha256": "eda148c2de042699b2930803995399c84cc68457c8046e7fabd23bf3c8011efa",
+        "status": "PASS"
+      },
+      {
+        "case": "burn",
+        "checks": 6,
+        "report": "isles/browser-final-05/burn/verification.json",
+        "sha256": "e447a15bff61de7654942db95a5bda8f006083f5924c6bc05fc757d457aae16f",
+        "status": "PASS"
+      }
+    ],
+    "distinctSuccessfulChecks": 34,
+    "identicalCompiledApplicationOutputs": {
+      "fixture.js": {
+        "bytes": 18531975,
+        "sha256": "1e5cd8395c322530e5367b8e8d83467541927df371b7b4437f94dca6f09693f8"
+      },
+      "fixture.css": {
+        "bytes": 66948,
+        "sha256": "ac638978f7f7200d34b92ab9c20b345c1c3c8f3b256f597db1a38fc40c7f859a"
+      }
+    },
+    "doesNotClaimSingleFullGreenFiveCaseExecution": true,
+    "visualLimit": "Jotun effect was observed ready, but its delayed screenshot does not clearly show the fleeting wave; this is not artistic certification.",
+    "coverageEvidence": "isles/native-qualification/verification.json",
+    "distinctNativeAssetsCovered": 118,
+    "distinctNativeAssetsObserved": 118,
+    "independentReview": "Production and QA contracts, native Git kit hashes, sparse CI asset coverage, bounded pre-read and unchanged strict request-error guards were reviewed independently."
+  },
+  "typeAndBuild": {
+    "projectBuild": "NOT_QUALIFIED",
+    "targetedTypecheck": "INCOMPLETE_SIGKILL",
+    "reconAltitudeLint": "INCOMPLETE",
+    "receipts": [
+      "activations/typecheck-process.json",
+      "statuses/types-targeted.json",
+      "statuses/recon-height-lint-retry-interrupted.json"
+    ],
+    "successfulTargetedLint": [
+      "activations/lint-release.json",
+      "statuses/lint.json",
+      "feedback/lint-final.json",
+      "feedback/plasma-lock-lint.json"
+    ]
+  },
+  "legacyParity": {
+    "testFile": "tests/isles-parity-v268.test.mjs",
+    "before": {
+      "cases": 43,
+      "passed": 39,
+      "failed": 4
+    },
+    "after": {
+      "cases": 43,
+      "passed": 43,
+      "failed": 0
+    },
+    "casesPreserved": true,
+    "productionUnchangedBetweenRuns": true,
+    "sourceSha256": "3034973573572f3dafc8e7c3fb41e19a7eaf4a0df563100ce498803e40455138",
+    "evidence": "legacy-parity/verification.json",
+    "change": "Correct four support-family contracts: require true wristblade fallback plus real native primary support actions, costs, denial conditions and expiry. No fake offensive support damage."
+  },
+  "art": {
+    "newSprites": 0,
+    "catalogueStatusUnchanged": [
+      "generated-unvalidated",
+      "not-certified-1-to-1"
+    ],
+    "runtimeVfxDoNotCertifyReferenceArt": true,
+    "colorsOrComponentsDoNotCreateInventoryIdentities": true
+  },
+  "release": {
+    "draft": true,
+    "mergePerformed": false,
+    "deploymentEstablished": false,
+    "workflowStatusEvidencePending": false,
+    "workflowStatusEvidence": "ci-v284-checkpoint-observed.json"
+  },
+  "limits": [
+    "Controlled scenes and focused tests do not certify a complete campaign.",
+    "Scout commands use bounded physical segments, not the entire lateral route-graph pathfinder.",
+    "Official V113 inventory admission remains a separate required gate; historical receipts are unchanged.",
+    "Interrupted or lost infrastructure evidence is retained as incomplete, never counted as a pass."
+  ],
+  "qualificationInputs": {
+    "checkedAtUtc": "2026-12-10T15:30:27.581897+00:00",
+    "sourceSha256": {
+      "scripts/qa-isles-phg-v284.mjs": "7880b83dd45766bf787b2553372694df985fea5e2d08284ed310c6b464137f26",
+      ".github/workflows/modular-weapons-gameplay.yml": "8c5c4ca6529d6b59fb8c41f19a6921d4dc8d7f2ae7a5e58df83605ada2bdc1f6",
+      "tests/fixtures/isles-phg-assets-v284.json": "5ba2dd23a494b0f0b311ea7bf67f3796d861e3b0fb162db2af619bb3e4ef74b2",
+      "tests/hunt-exploration-save-runtime.test.mjs": "12f019774bb2b05883df39316e7e3c3305e239f5e58caf43ff311b84a81afa25",
+      "tests/isles-parity-v268.test.mjs": "3034973573572f3dafc8e7c3fb41e19a7eaf4a0df563100ce498803e40455138"
+    },
+    "note": "Qualification/test assets changed after the application checkpoint; production modules remained identical."
+  }
+}

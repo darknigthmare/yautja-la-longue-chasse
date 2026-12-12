@@ -1,0 +1,557 @@
+TAP version 13
+# Subtest: 24 cancelled departures and three real arrivals do not trigger the fourth-arrival historical warning
+not ok 1 - 24 cancelled departures and three real arrivals do not trigger the fourth-arrival historical warning
+  ---
+  duration_ms: 224.518602
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:66:1'
+  failureType: 'testCodeFailure'
+  error: 'planetaryClockRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as onSpaceRouteActionV159] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:99:24)
+    Object.act (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:85:32)
+    chronologyActV8 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:104:65)
+    atThreeArrivals (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:16:7)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:67:16)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.start (node:internal/test_runner/test:1292:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+  ...
+# Subtest: the real fourth-arrival warning can be cancelled without consuming a voyage or removing its companion
+not ok 2 - the real fourth-arrival warning can be cancelled without consuming a voyage or removing its companion
+  ---
+  duration_ms: 213.371131
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:77:1'
+  failureType: 'testCodeFailure'
+  error: 'planetaryClockRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as onSpaceRouteActionV159] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:99:24)
+    Object.act (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:85:32)
+    chronologyActV8 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:104:65)
+    atThreeArrivals (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:16:7)
+    fourth (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:33:55)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:78:19)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+  ...
+# Subtest: confirmed launch retries quota without changing trip identity or duplicating the arrival clock
+not ok 3 - confirmed launch retries quota without changing trip identity or duplicating the arrival clock
+  ---
+  duration_ms: 427.062349
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:92:3'
+  failureType: 'testCodeFailure'
+  error: 'planetaryClockRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as onSpaceRouteActionV159] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:99:24)
+    Object.act (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:85:32)
+    chronologyActV8 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:104:65)
+    atThreeArrivals (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:16:7)
+    fourth (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:33:55)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:93:21)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+  ...
+# Subtest: confirmed launch retries readback without changing trip identity or duplicating the arrival clock
+not ok 4 - confirmed launch retries readback without changing trip identity or duplicating the arrival clock
+  ---
+  duration_ms: 209.143006
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:92:3'
+  failureType: 'testCodeFailure'
+  error: 'planetaryClockRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as onSpaceRouteActionV159] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:99:24)
+    Object.act (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:85:32)
+    chronologyActV8 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:104:65)
+    atThreeArrivals (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:16:7)
+    fourth (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:33:55)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:93:21)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+  ...
+# Subtest: arrival and historical roster loss remain one transaction through quota and retry
+not ok 5 - arrival and historical roster loss remain one transaction through quota and retry
+  ---
+  duration_ms: 199.934615
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:127:3'
+  failureType: 'testCodeFailure'
+  error: 'planetaryClockRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as onSpaceRouteActionV159] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:99:24)
+    Object.act (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:85:32)
+    chronologyActV8 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:104:65)
+    atThreeArrivals (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:16:7)
+    fourth (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:33:55)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:128:21)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+  ...
+# Subtest: arrival and historical roster loss remain one transaction through readback and retry
+not ok 6 - arrival and historical roster loss remain one transaction through readback and retry
+  ---
+  duration_ms: 208.662083
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:127:3'
+  failureType: 'testCodeFailure'
+  error: 'planetaryClockRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as onSpaceRouteActionV159] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:99:24)
+    Object.act (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:85:32)
+    chronologyActV8 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:104:65)
+    atThreeArrivals (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:16:7)
+    fourth (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:33:55)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:128:21)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+  ...
+# Subtest: ordinary campaign writes refuse clock removal, route deletion, a rewritten anchor and a stale rewind
+not ok 7 - ordinary campaign writes refuse clock removal, route deletion, a rewritten anchor and a stale rewind
+  ---
+  duration_ms: 204.050951
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:156:1'
+  failureType: 'testCodeFailure'
+  error: 'planetaryClockRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as onSpaceRouteActionV159] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:99:24)
+    Object.act (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:85:32)
+    chronologyActV8 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:104:65)
+    atThreeArrivals (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:16:7)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:157:19)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+  ...
+# Subtest: an unrelated ordinary save keeps the clock while explicit same-owner import or replacement remains available
+not ok 8 - an unrelated ordinary save keeps the clock while explicit same-owner import or replacement remains available
+  ---
+  duration_ms: 208.861562
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:180:1'
+  failureType: 'testCodeFailure'
+  error: 'planetaryClockRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as onSpaceRouteActionV159] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:99:24)
+    Object.act (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:85:32)
+    chronologyActV8 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:104:65)
+    atThreeArrivals (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:16:7)
+    fourth (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:33:55)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:181:19)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+  ...
+# Subtest: a legacy in-flight consent for 2025 is reviewed again before its real next arrival in 2004
+not ok 9 - a legacy in-flight consent for 2025 is reviewed again before its real next arrival in 2004
+  ---
+  duration_ms: 223.579879
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:196:1'
+  failureType: 'testCodeFailure'
+  error: 'planetaryClockRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as onSpaceRouteActionV159] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:99:24)
+    Object.act (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:85:32)
+    chronologyActV8 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:104:65)
+    chronologySailV8 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:121:5)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:220:18)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+  ...
+# Subtest: malformed clock writes are refused and a future primary cannot recover an older backup silently
+not ok 10 - malformed clock writes are refused and a future primary cannot recover an older backup silently
+  ---
+  duration_ms: 212.243744
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:247:1'
+  failureType: 'testCodeFailure'
+  error: 'planetaryClockRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as onSpaceRouteActionV159] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:99:24)
+    Object.act (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:85:32)
+    chronologyActV8 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:104:65)
+    atThreeArrivals (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:16:7)
+    fourth (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:33:55)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-campaign-v8.test.mjs:252:21)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+  ...
+# Subtest: a native historical casualty remains a death before and after the authored film threshold
+ok 11 - a native historical casualty remains a death before and after the authored film threshold
+  ---
+  duration_ms: 91.2207
+  type: 'test'
+  ...
+# Subtest: real route callbacks cross 1987 repeatedly without losing, resurrecting or departing the fallen companion
+not ok 12 - real route callbacks cross 1987 repeatedly without losing, resurrecting or departing the fallen companion
+  ---
+  duration_ms: 240.731319
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/chronology-deceased-v9.test.mjs:111:1'
+  failureType: 'testCodeFailure'
+  error: 'planetaryClockRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as onSpaceRouteActionV159] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:99:24)
+    Object.act (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:85:32)
+    chronologyActV8 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/chronology-campaign-v8.mjs:104:65)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/chronology-deceased-v9.test.mjs:116:5)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: the departure fix keeps the existing guard against deleting or resurrecting a native casualty
+ok 13 - the departure fix keeps the existing guard against deleting or resurrecting a native casualty
+  ---
+  duration_ms: 22.433357
+  type: 'test'
+  ...
+# Subtest: unresolved absence and recovery still block a living historical companion at the threshold
+ok 14 - unresolved absence and recovery still block a living historical companion at the threshold
+  ---
+  duration_ms: 15.595925
+  type: 'test'
+  ...
+# Subtest: a living historical companion keeps the ordinary warned departure and cabin release
+ok 15 - a living historical companion keeps the ordinary warned departure and cabin release
+  ---
+  duration_ms: 7.139006
+  type: 'test'
+  ...
+# Subtest: foreign, future or incomplete casualty registers never become a known death or an accepted era crossing
+ok 16 - foreign, future or incomplete casualty registers never become a known death or an accepted era crossing
+  ---
+  duration_ms: 33.347557
+  type: 'test'
+  ...
+# Subtest: the production chronology panel shows the recorded death without a living claim or a departure task
+ok 17 - the production chronology panel shows the recorded death without a living claim or a departure task
+  ---
+  duration_ms: 17.468635
+  type: 'test'
+  ...
+# /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1230
+#       if (error) return callback(new Error(error), null);
+#                                  ^
+# Error: The service was stopped
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1230:34
+#     at responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+#     at Socket.afterClose (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:875:28)
+#     at Socket.emit (node:events:526:24)
+#     at endReadableNT (node:internal/streams/readable:1965:12)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+# Node.js v24.24.0
+# Subtest: tests/companion-death-campaign-v4.test.mjs
+not ok 3 - tests/companion-death-campaign-v4.test.mjs
+  ---
+  duration_ms: 1108.343144
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/companion-death-campaign-v4.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: fresh insertion gate refuses legacy/retry/passage checkpoint and dismissed encounter
+ok 19 - fresh insertion gate refuses legacy/retry/passage checkpoint and dismissed encounter
+  ---
+  duration_ms: 114.062061
+  type: 'test'
+  ...
+# Subtest: actual briefing frame returns before AI, elapsed, objective and checkpoint stepping
+ok 20 - actual briefing frame returns before AI, elapsed, objective and checkpoint stepping
+  ---
+  duration_ms: 68.398005
+  type: 'test'
+  ...
+# Subtest: consent clears held inputs and pending time without cancelling a real focus-loss pause
+ok 21 - consent clears held inputs and pending time without cancelling a real focus-loss pause
+  ---
+  duration_ms: 14.331974
+  type: 'test'
+  ...
+# Subtest: real keyboard dispatch gives the briefing native activation and then restores bindings
+ok 22 - real keyboard dispatch gives the briefing native activation and then restores bindings
+  ---
+  duration_ms: 12.636531
+  type: 'test'
+  ...
+# Subtest: new disclosure controls are interactive and do not queue a jump on native activation
+ok 23 - new disclosure controls are interactive and do not queue a jump on native activation
+  ---
+  duration_ms: 16.534919
+  type: 'test'
+  ...
+# Subtest: native direct and cycled Pister never query a living prey's coordinates and clear the old live mark
+ok 24 - native direct and cycled Pister never query a living prey's coordinates and clear the old live mark
+  ---
+  duration_ms: 26.940021
+  type: 'test'
+  ...
+# Subtest: native moving prey without new footprints leaves the dog at the evidence and ends in trail loss
+ok 25 - native moving prey without new footprints leaves the dog at the evidence and ends in trail loss
+  ---
+  duration_ms: 32.899142
+  type: 'test'
+  ...
+# Subtest: native tracking and recall keep the whole hound body behind a solid beam while allowing one-way ledges
+ok 26 - native tracking and recall keep the whole hound body behind a solid beam while allowing one-way ledges
+  ---
+  duration_ms: 50.538502
+  type: 'test'
+  ...
+# Subtest: native checkpoint round trip restores the same hound and exact proof while discarding transient pose/target editor
+ok 27 - native checkpoint round trip restores the same hound and exact proof while discarding transient pose/target editor
+  ---
+  duration_ms: 20.829944
+  type: 'test'
+  ...
+# Subtest: native resume refuses an invented evidence point and foreign hound/run even with a recomputed archive checksum
+ok 28 - native resume refuses an invented evidence point and foreign hound/run even with a recomputed archive checksum
+  ---
+  duration_ms: 18.544023
+  type: 'test'
+  ...
+# Subtest: pre-resume hound proof gate accepts exact/legacy evidence and rejects forged or unavailable ownership
+ok 29 - pre-resume hound proof gate accepts exact/legacy evidence and rejects forged or unavailable ownership
+  ---
+  duration_ms: 5.47478
+  type: 'test'
+  ...
+# Subtest: actual initialization guard reports invalid tracking before resume for either archive and preserves legacy saves
+ok 30 - actual initialization guard reports invalid tracking before resume for either archive and preserves legacy saves
+  ---
+  duration_ms: 87.52157
+  type: 'test'
+  ...
+# Subtest: native retry removes transient traces and resumes Pister seeking actual new evidence
+ok 31 - native retry removes transient traces and resumes Pister seeking actual new evidence
+  ---
+  duration_ms: 12.072948
+  type: 'test'
+  ...
+# Subtest: native canvas callback scales CSS coordinates with the live camera and consumes selection before melee
+ok 32 - native canvas callback scales CSS coordinates with the live camera and consumes selection before melee
+  ---
+  duration_ms: 10.073733
+  type: 'test'
+  ...
+# Subtest: native center selection reads the camera at click time and direct numeric edits use world bounds
+ok 33 - native center selection reads the camera at click time and direct numeric edits use world bounds
+  ---
+  duration_ms: 2.465631
+  type: 'test'
+  ...
+# Subtest: native point confirmation changes the actual flight once, without another launch debit or new disposable unit
+ok 34 - native point confirmation changes the actual flight once, without another launch debit or new disposable unit
+  ---
+  duration_ms: 20.892749
+  type: 'test'
+  ...
+# Subtest: pause in the same frame cancels a queued point order and clears preview without consuming support
+ok 35 - pause in the same frame cancels a queued point order and clears preview without consuming support
+  ---
+  duration_ms: 4.489858
+  type: 'test'
+  ...
+# Subtest: the actual blur callback clears selected point, pending commands and held inputs before freezing the native scene
+ok 36 - the actual blur callback clears selected point, pending commands and held inputs before freezing the native scene
+  ---
+  duration_ms: 7.809656
+  type: 'test'
+  ...
+# Subtest: native focus polling also discards a queued point order before a hidden page can advance it
+ok 37 - native focus polling also discards a queued point order before a hidden page can advance it
+  ---
+  duration_ms: 4.088925
+  type: 'test'
+  ...
+# Subtest: native point editor gates dead/finished states, missing equipment and a different sortie model
+ok 38 - native point editor gates dead/finished states, missing equipment and a different sortie model
+  ---
+  duration_ms: 9.40095
+  type: 'test'
+  ...
+# Subtest: the actual departure callback publishes no scene or stale temporal consent until both warrant and interception are durable
+not ok 39 - the actual departure callback publishes no scene or stale temporal consent until both warrant and interception are durable
+  ---
+  duration_ms: 262.606795
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/life-campaign-v5.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: 'planetaryWriterOwnsRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as writeCampaignAfterMimicryV276] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:4:5)
+    Object.callback [as persistSocialProgress] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:118:20)
+    Object.callback [as checkEnforcerDepartureV5] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:26:10)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/life-campaign-v5.test.mjs:33:26)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.start (node:internal/test_runner/test:1292:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: focus, owner, overlay and active hunt guards prevent a new interception and preserve its previous destination
+ok 40 - focus, owner, overlay and active hunt guards prevent a new interception and preserve its previous destination
+  ---
+  duration_ms: 1301.015903
+  type: 'test'
+  ...
+# Subtest: the actual mission launch is intercepted before it can create an arrival or deploy a companion
+not ok 41 - the actual mission launch is intercepted before it can create an arrival or deploy a companion
+  ---
+  duration_ms: 223.822749
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/life-campaign-v5.test.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: 'planetaryWriterOwnsRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as writeCampaignAfterMimicryV276] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:4:5)
+    Object.callback [as persistSocialProgress] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:118:20)
+    Object.callback [as checkEnforcerDepartureV5] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:26:10)
+    Object.callback [as launchMission] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:81:9)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/life-campaign-v5.test.mjs:66:11)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+  ...
+# Subtest: the actual field callback refuses portable start/clearance and settles surrender only after confirmed storage
+not ok 42 - the actual field callback refuses portable start/clearance and settles surrender only after confirmed storage
+  ---
+  duration_ms: 169.655113
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/life-campaign-v5.test.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: 'planetaryWriterOwnsRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as writeCampaignAfterMimicryV276] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:4:5)
+    Object.callback [as persistSocialProgress] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:118:20)
+    Object.callback [as checkEnforcerDepartureV5] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:26:10)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/life-campaign-v5.test.mjs:77:11)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: a tampered incident, foreign owner or missing warrant cannot turn the persistent interception into a cleared departure
+not ok 43 - a tampered incident, foreign owner or missing warrant cannot turn the persistent interception into a cleared departure
+  ---
+  duration_ms: 161.407051
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/life-campaign-v5.test.mjs:96:1'
+  failureType: 'testCodeFailure'
+  error: 'planetaryWriterOwnsRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as writeCampaignAfterMimicryV276] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:4:5)
+    Object.callback [as persistSocialProgress] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:118:20)
+    Object.callback [as checkEnforcerDepartureV5] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:26:10)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/life-campaign-v5.test.mjs:97:64)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: the portable mentor callback cannot assemble witnesses, mark Blooded or fabricate a return
+ok 44 - the portable mentor callback cannot assemble witnesses, mark Blooded or fabricate a return
+  ---
+  duration_ms: 161.261978
+  type: 'test'
+  ...
+# Subtest: actual archive commands assemble both returned bodies and confirm Blooded only after a durable ceremony
+not ok 45 - actual archive commands assemble both returned bodies and confirm Blooded only after a durable ceremony
+  ---
+  duration_ms: 812.067432
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/life-campaign-v5.test.mjs:117:1'
+  failureType: 'testCodeFailure'
+  error: 'planetaryWriterOwnsRefV1 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.callback [as writeCampaignAfterMimicryV276] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:4:5)
+    Object.callback [as persistSocialProgress] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:118:20)
+    Object.callback [as onApprenticeTrialActionV5] (eval at nativeLifeCallbackV5 (file:///dev/shm/yautja-integration-51b6b89c6452/tests/helpers/game-client-life-v5.mjs:23:10), <anonymous>:24:10)
+    TestContext.<anonymous> (file:///dev/shm/yautja-integration-51b6b89c6452/tests/life-campaign-v5.test.mjs:123:26)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: the actual archive callback requires the owned present hull, real archive location and unobstructed campaign
+ok 46 - the actual archive callback requires the owned present hull, real archive location and unobstructed campaign
+  ---
+  duration_ms: 2024.634608
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 29
+# fail 17
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35383.863696

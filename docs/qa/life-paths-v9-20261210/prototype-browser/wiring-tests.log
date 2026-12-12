@@ -1,0 +1,11 @@
+✔ the native Warp wrapper preserves the module, branch, trips and all old journal facts (7.615729ms)
+✔ old Warp archives remain absent and nested future or foreign leads are protected (0.35258ms)
+✔ the wrapper honors an explicit competing campaign activity (0.251588ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 931.821728

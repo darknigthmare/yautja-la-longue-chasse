@@ -1,0 +1,57 @@
+[
+  {
+    "path": "qa-asset-raccords-20261120/catalogue-presence.json",
+    "bytes": 604820,
+    "sha256": "9dab7276be6ff5c20cab6d3132a06b072ff5b6c951dbf234f48e8c36e00e5341"
+  },
+  {
+    "path": "qa-asset-raccords-20261120/current-catalogue-inputs-20261203.json",
+    "bytes": 823291,
+    "sha256": "3b27234e7758d6a7f18d39b77b0ea4115c8753104e79b55589c84a8f0f7e872d"
+  },
+  {
+    "path": "qa-asset-raccords-20261120/consolidation-regressions.log",
+    "bytes": 10187,
+    "sha256": "ed700fdf4538342c49eab60e5f4354d6852db036bfa9b4cb7363d5730c3ffae7"
+  },
+  {
+    "path": "qa-asset-raccords-20261120/current-source-check.log",
+    "bytes": 300,
+    "sha256": "f2c40986e2629f965a9a2356a88991adfd2ae20936f555037996d616789098b6"
+  },
+  {
+    "path": "qa-asset-raccords-20261120/materialization-candidate.json",
+    "bytes": 824941,
+    "sha256": "5408d2838685eee0f12fb94c81468e50ef3f1cbe3ff506eb074d809bbbdc2227"
+  },
+  {
+    "path": "qa-asset-raccords-20261120/materialization-catalogue.json",
+    "bytes": 823291,
+    "sha256": "3b27234e7758d6a7f18d39b77b0ea4115c8753104e79b55589c84a8f0f7e872d"
+  },
+  {
+    "path": "qa-asset-raccords-20261120/runtime-generator-receipt.json",
+    "bytes": 1437,
+    "sha256": "133d2e029fedaf027943e69e036149bfb34bfbe3d3734614d0d2c26ffd936270"
+  },
+  {
+    "path": "qa-asset-raccords-20261120/runtime-generator.log",
+    "bytes": 262,
+    "sha256": "c1f259845b4ee2875798f16d569ae708df35b83afda8a8d4e57f72a160c17558"
+  },
+  {
+    "path": "qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+    "bytes": 1296281,
+    "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88"
+  },
+  {
+    "path": "qa-asset-raccords-20261120/runtime-reproduction.log",
+    "bytes": 184,
+    "sha256": "11983b9b5cd13c191e2f23419df5a8d79879365159854792018ca5caade35f93"
+  },
+  {
+    "path": "qa-bible-final-20261203/runtime-materialization.json",
+    "bytes": 790687,
+    "sha256": "daeaad08c59f7abf879105830441fafecef6f1d6f6d8b9a68fcf3029d9894e13"
+  }
+]

@@ -1,0 +1,380 @@
+{
+  "version": 263,
+  "status": "PASS_TARGETED_SCOPE_WITH_DECLARED_ART_LIMITS",
+  "checkedAt": "2026-12-10T22:56:43.234312+00:00",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": 318,
+  "publicationTarget": "existing draft PR; no merge or deployment requested",
+  "localBase": "062d30f021debca899d7c9244111a1809ca74f0f",
+  "remoteBase": "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+  "commonBaseTree": "74958b1d5e2ac30d44cde7f7259ffa6a5aadf291",
+  "scope": [
+    "Native-scale compact Canopy articulation with atomic V262 image fallback",
+    "Explicit passive ground behavior for new V263 journeys; V262 replay unchanged",
+    "Native modular workers at the real Garage and exact native transaction receipts",
+    "Ten existing arsenal reference links, no new physical weapon model",
+    "Committed callback publication and event-driven cached navigation"
+  ],
+  "tests": {
+    "distinctPassed": 80,
+    "failedInCompletedFinalRuns": 0,
+    "counts": {
+      "commonRegression": 61,
+      "compactRig": 4,
+      "utilityDomainAndPoses": 6,
+      "arsenalReferences": 7,
+      "aimAndAttachments": 2
+    },
+    "historicalScenariosWithPreEditFullStateHashes": 4,
+    "note": "Unique completed targeted tests, counted once. Initial failed/incomplete attempts and browser observations are not added to this total.",
+    "utilityFinalRerun": {
+      "path": "production/freeroam-continuation-v263/verification/utility-tests-resume.json",
+      "bytes": 872,
+      "sha256": "f0178c3e7abea85029eedf4f87809d3f71cee2e7b5d3b0e76494507abadc053e"
+    }
+  },
+  "browser": {
+    "canopyInterface": {
+      "status": "PASS",
+      "captures": 12,
+      "sources": 852,
+      "assets": 59,
+      "separateProcessesWithExactCheckpointHandoff": 4
+    },
+    "compact": {
+      "status": "PASS_RECONCILED",
+      "compositions": 48,
+      "bodies": 8,
+      "directions": 2,
+      "phases": 3,
+      "rasterPhases": 101,
+      "captures": 8,
+      "exactV262Fallbacks": 2
+    },
+    "utility": {
+      "status": "PASS_RECONCILED",
+      "initialGarageChecks": 10,
+      "finalPaidQuoteChecks": 3,
+      "captures": 5,
+      "poseSamples": 808,
+      "expectedSourceDifferences": 2
+    },
+    "arsenal": {
+      "status": "PASS_WITH_SEPARATE_AUXILIARY_RECONCILIATION",
+      "selectionsAndReloads": 30,
+      "views": 12,
+      "finalAuxiliaryCase": 1,
+      "originalWholeRunStatus": "FAIL (historical Ahab thumbnail absent locally)",
+      "originalFailurePreserved": true
+    }
+  },
+  "staticChecks": {
+    "typescript": {
+      "status": "PASS",
+      "graphFiles": 1669,
+      "changedProductionFilesCovered": 16,
+      "diagnostics": 0,
+      "scope": "Strict complete transitive graph selected by the existing scoped project roots, with actual inherited project options; noEmit. Not the entire repository build.",
+      "receipt": {
+        "path": "production/freeroam-continuation-v263/verification/typescript-resume-final.json",
+        "bytes": 4300,
+        "sha256": "898469f8b3aa7fec74678776d8d88575b44b1a286b41a6ccc6f100491d061994"
+      }
+    },
+    "eslint": {
+      "status": "PASS",
+      "files": 38,
+      "errors": 0,
+      "warnings": 0,
+      "receipt": {
+        "path": "production/freeroam-continuation-v263/verification/eslint-resume-verification.json",
+        "bytes": 4701,
+        "sha256": "c5a0e40eae49e7ccfb432a9d439ca2f9cb241cb6b603ccfbdef42d82c54b66d9"
+      }
+    },
+    "previousAttemptsPreserved": true,
+    "noRulesOrTypeFlagsWeakened": true
+  },
+  "coverage": {
+    "referenceCount": 408,
+    "runtimeModuleCount": 72,
+    "modularReferenceCount": 6,
+    "arsenalReferenceCount": 69,
+    "accessoryReferenceCount": 5,
+    "tintStudyCount": 13,
+    "materialStudyCount": 15,
+    "referenceOnlyCount": 228,
+    "producedStudyCount": 5,
+    "missingArtCount": 223
+  },
+  "referenceInterpretation": {
+    "newPhysicalArsenalModels": 0,
+    "newArsenalAssets": 0,
+    "newLinks": 10,
+    "unlinkedArtReferences": 223,
+    "explicitNonPhysicalRemainingReferences": 4,
+    "otherUnclassifiedOrPhysicalReferences": 219,
+    "uniquePhysicalModelCountNotEstablished": true
+  },
+  "art": {
+    "status": "generated-unvalidated",
+    "humanOneToOneCertification": false,
+    "auxiliaryAtlas": {
+      "path": "public/game/mobility/canopy-v263/compact-auxiliary.png",
+      "bytes": 2389973,
+      "sha256": "3ce302cd35007e614b73ccb39e1b3aaf4dd889d4e88d28d925fe2af21a9a65de"
+    },
+    "rawAtlasSameBytes": true,
+    "existingMastersModified": false,
+    "compactVisibleWidthUnits": 56.145833333333336,
+    "compactProjectedHeightUnits": 72.47395833333333,
+    "threeDimensionalDepthMeasured": false
+  },
+  "evidenceChecks": [
+    {
+      "receipt": {
+        "path": "production/freeroam-continuation-v263/canopy-carry/ui/latest-report.json",
+        "bytes": 647031,
+        "sha256": "497cfdde5e39543898ee9b6d0230e707ec5169ce3540f18b64c8e807ac90d82f"
+      },
+      "sourceFingerprints": 852,
+      "allSourcesAccountedFor": true,
+      "allMatchFinalDisk": false,
+      "declarationOnlyChanges": [
+        "app/game/homeworldTraversalRendererV231.ts"
+      ],
+      "captureHashesRechecked": 12
+    },
+    {
+      "receipt": {
+        "path": "production/freeroam-continuation-v263/canopy-compact/gallery/latest-report.json",
+        "bytes": 343956,
+        "sha256": "2ebe8bcc72c3a330e774d3e44d7e064137dcd98d29a52a377b3c0f7998481c36"
+      },
+      "sourceFingerprints": 776,
+      "allSourcesAccountedFor": true,
+      "allMatchFinalDisk": true,
+      "declarationOnlyChanges": [],
+      "captureHashesRechecked": 8
+    },
+    {
+      "receipt": {
+        "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/report.json",
+        "bytes": 560735,
+        "sha256": "4e0d687e206ff4b08ae237d22190fb471518f6cdf78157423e10cec17e41202f"
+      },
+      "sourceFingerprints": 845,
+      "allSourcesAccountedFor": true,
+      "allMatchFinalDisk": true,
+      "declarationOnlyChanges": [],
+      "captureHashesRechecked": 29
+    },
+    {
+      "receipt": {
+        "path": "production/freeroam-continuation-v263/utility-crews/quotation-fix/browser.json",
+        "bytes": 183353,
+        "sha256": "dadb95852f8a89e7715a60c1181ab98815718ea73dec5834dc9234830ecb2430"
+      },
+      "sourceFingerprints": 910,
+      "allSourcesAccountedFor": true,
+      "allMatchFinalDisk": false,
+      "declarationOnlyChanges": [
+        "app/game/homeworldTraversalRendererV231.ts"
+      ],
+      "captureHashesRechecked": 1
+    },
+    {
+      "manifest": {
+        "path": "production/freeroam-continuation-v263/canopy-compact/verification/manifest.json",
+        "bytes": 127567,
+        "sha256": "3d828664292125066dce231a821d0b8f28c581772303d5fbc9467bc30bf82eef"
+      },
+      "filesRechecked": 44,
+      "allFilesAccountedFor": true,
+      "allMatchFinalDisk": true,
+      "reconciledChanges": []
+    },
+    {
+      "manifest": {
+        "path": "production/freeroam-continuation-v263/arsenal-references/manifest.json",
+        "bytes": 44270,
+        "sha256": "cb0a9c51664619ab8a934bc1673085d49b7bef6b9e6bfbf5af9dd99d9edfe4ff"
+      },
+      "filesRechecked": 74,
+      "allFilesAccountedFor": true,
+      "allMatchFinalDisk": true,
+      "reconciledChanges": []
+    },
+    {
+      "manifest": {
+        "path": "production/freeroam-continuation-v263/utility-crews/manifest.json",
+        "bytes": 7132,
+        "sha256": "79d5e543e119de6a5f80520c65e0b2c4148d6213085e575a23f81b85aee7bdd0"
+      },
+      "filesRechecked": 30,
+      "allFilesAccountedFor": true,
+      "allMatchFinalDisk": false,
+      "reconciledChanges": [
+        "tests/homeworld-utility-work-v263.test.mjs"
+      ],
+      "sourceFilesRechecked": 10,
+      "evidenceFilesRechecked": 20
+    }
+  ],
+  "productionFiles": [
+    {
+      "path": "app/game/HomeworldOpenWorldV225.tsx",
+      "bytes": 98077,
+      "sha256": "66928848b7d2d47f5a1ee5a124da61077373af92c58cdba67af9a3a11ed4c533"
+    },
+    {
+      "path": "app/game/MobilityGarage.tsx",
+      "bytes": 57644,
+      "sha256": "97f95d8711569a4237ff8d40d1ea79af900bf2aafacafe0b82195a65295714c8"
+    },
+    {
+      "path": "app/game/UtilityCrewWorkshopV263.module.css",
+      "bytes": 1323,
+      "sha256": "2ae9ec9c594207413c04f5795941be2ce2668deddd68d3c42913ee60773a37e4"
+    },
+    {
+      "path": "app/game/UtilityCrewWorkshopV263.tsx",
+      "bytes": 12045,
+      "sha256": "37994e4dc05f9d05ea0d8ba0b6fb1aabe21a825917dba65ce5b7ad6603245539"
+    },
+    {
+      "path": "app/game/canopyCompactRigV263.ts",
+      "bytes": 11651,
+      "sha256": "17b8c8c889250e0cc924ddd3c4333dbee6a3b9acb49c1ccd9c291e1370ff6d5c"
+    },
+    {
+      "path": "app/game/data/canopyCompactRigV263.json",
+      "bytes": 2846,
+      "sha256": "9975c1607f5b7ae881a16dc28a5449d112c4e9422d5e7a3acc14297c60f94cd6"
+    },
+    {
+      "path": "app/game/data/homeworldUtilityCrewsV263.json",
+      "bytes": 5249,
+      "sha256": "f75a711df1bb7c08bc4efd4709a03b080052a06c512f13d76c0622e4a97c1dff"
+    },
+    {
+      "path": "app/game/data/officialArsenalReferenceLinksV263.json",
+      "bytes": 15905,
+      "sha256": "058bc8098ce435372588b35acba9597c53198c8ebcf08c37ac08290ce6458b22"
+    },
+    {
+      "path": "app/game/homeworldCanopyCarryPresentationV263.ts",
+      "bytes": 2914,
+      "sha256": "af9054e9499ed1db1ab2a84b7590bea683bcf58df2b7a150c32be4e819451e6a"
+    },
+    {
+      "path": "app/game/homeworldTraversalRendererV231.ts",
+      "bytes": 118015,
+      "sha256": "c28acaab8260b8750bd10586cb99aa7fc249f9139c52771df3f02ebeefe8cb99"
+    },
+    {
+      "path": "app/game/homeworldUtilityCrewPresentationV263.ts",
+      "bytes": 13158,
+      "sha256": "8c4bd733aa57f170a95bec83e6ee0eb7178a6530eee59f094065af87cb125881"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalLinksV251.ts",
+      "bytes": 4281,
+      "sha256": "b6a946ac08519bdf534c7dc400e9aa650050af5882425e8e3b0c1b9ba52be7c9"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalReferencesV263.ts",
+      "bytes": 2841,
+      "sha256": "74c472cf426a82c07b8045a9231a3a6ebc5d773746b452665e78420752e39f3e"
+    },
+    {
+      "path": "app/game/systems/homeworldCanopyFlightModelV262.ts",
+      "bytes": 9328,
+      "sha256": "ed6690e460f7a50ec7e9f23cad1282447e02b8d7a31c2aa9f04737824a59ebd0"
+    },
+    {
+      "path": "app/game/systems/homeworldCanopyGroundV263.ts",
+      "bytes": 2332,
+      "sha256": "44650ffee68c8aab5589396aa2b4e191e5cde5297fa6534bc7e10c336b1aff02"
+    },
+    {
+      "path": "app/game/systems/homeworldNavigationCacheV263.ts",
+      "bytes": 4118,
+      "sha256": "f97bd16d69f441388f01d11f3f34c32a8e1013f4611e7ac345e9198728342d9b"
+    },
+    {
+      "path": "app/game/systems/homeworldOpenWorldV225.ts",
+      "bytes": 83037,
+      "sha256": "c3d1e500380fd75cebd24c778581a0a6758083bb48635aff6efc6d743cbb6e18"
+    },
+    {
+      "path": "app/game/systems/homeworldTraversalCheckpointV236.ts",
+      "bytes": 25572,
+      "sha256": "d48e4a5dfad22af35e7c79fb1e7812bbfbd35ab916a9273df64d8ad4ac7ca306"
+    },
+    {
+      "path": "app/game/systems/homeworldUtilityWorkV263.ts",
+      "bytes": 9366,
+      "sha256": "87c9cbc85fdab16e13722e770574575cf63c6805ecc7df905c0e56e7ed7d5580"
+    },
+    {
+      "path": "app/game/systems/mobility/ledger.ts",
+      "bytes": 59741,
+      "sha256": "95b9b2603ec65d3087089a082d5e9b5b6bd553b13b9776b6cd6a343df83d9115"
+    }
+  ],
+  "limits": [
+    "Scoped strict TypeScript and final ESLint pass. No entire-repository production build or full campaign run is claimed; PR remains draft.",
+    "Browser recipes use bounded virtual-time batches and separate fresh processes; no full campaign, extended-session memory or FPS guarantee.",
+    "Young compact pack remains bulky and low in the final pose; fixed compositions do not validate every walking phase.",
+    "City lateral articulated view and Assassin anatomy remain open; previously refused image generation was not retried.",
+    "No new rear view, measured 3D pack depth, narrow-instance access, branch landing, foliage camouflage or airborne light-weapon use.",
+    "Utility acquisition, mobile crews and Colossus extraction require real ownership, hunt proof, load, route, transaction and art contracts.",
+    "Incomplete edition pairs and anatomical mounts remain open; color, camouflage, pose and effect references are not counted as new models."
+  ],
+  "previousStaticChecks": {
+    "typescript": {
+      "status": "INCOMPLETE",
+      "receipt": {
+        "path": "production/freeroam-continuation-v263/verification/typescript-changed-files.json",
+        "bytes": 9555,
+        "sha256": "68ecd6725e1bfca55cc6e7b7c32c1870a305ad374d6a8da284cece1a7af73a21"
+      },
+      "finalIsolatedTargetsCompleted": 0,
+      "targets": 16,
+      "reason": "Grouped process killed137; first isolated strict real-dependency check also SIGKILL before diagnostics. Remaining targets intentionally not executed. Earlier nullable diagnostic was corrected; no final strict pass or full build claimed."
+    },
+    "eslint": {
+      "status": "INCOMPLETE",
+      "attempts": [
+        {
+          "path": "production/freeroam-continuation-v263/verification/eslint-grouped-incomplete.json",
+          "bytes": 112,
+          "sha256": "1f67db8943d43afee47745a80427cacd5fd47c6218f1195a948f2da22bcb8c49"
+        },
+        {
+          "path": "production/freeroam-continuation-v263/verification/eslint-homeworld-resource-first.json",
+          "bytes": 188,
+          "sha256": "ed5e4f6a7080e728d32e785bdc730824e2116b35ffb5da0e3a427d7383728e13"
+        },
+        {
+          "path": "production/freeroam-continuation-v263/verification/eslint-homeworld-resource-256.json",
+          "bytes": 187,
+          "sha256": "d5e3c594434f1d4e5b63589c508506953a212163f56ad64242071816e76558d5"
+        },
+        {
+          "path": "production/freeroam-continuation-v263/verification/eslint-homeworld-resource.json",
+          "bytes": 201,
+          "sha256": "54570bc7b52b54d3295aec1831008c9f8498c97b48da7de2169551f515de9551"
+        }
+      ],
+      "reason": "Final grouped run and bounded single-file attempts interrupted by SIGKILL/OOM. Earlier scoped checks are preserved; they are not presented as a complete final lint. No rules disabled."
+    },
+    "independentStaticReview": "No blocking regression found in the six ground/navigation/version/checkpoint/ledger modules; this is not a compiler result."
+  },
+  "resumeReconciliation": {
+    "path": "production/freeroam-continuation-v263/verification/resume-reconciliation.json",
+    "bytes": 4564,
+    "sha256": "90f401598fcffef7b22184f27a9744d8690225ca9b7cf3fdc480ed569068bd20"
+  }
+}

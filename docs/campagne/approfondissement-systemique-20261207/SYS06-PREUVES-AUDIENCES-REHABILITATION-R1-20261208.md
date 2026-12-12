@@ -195,3 +195,48 @@ Toutes ont le statut **À IMPLÉMENTER**. « Dépendances » désigne un ordre d
 [SYS06-SCENARIOS-R1-20261208.json](SYS06-SCENARIOS-R1-20261208.json) contient **12 scénarios déclaratifs non exécutés** : rumeur, doublons, transmission, ordre, contradiction, récidive, exil, réparation, preuve tardive, reprise, juridiction et sortie d'audience.
 
 Le passage à PARTIEL exige une boucle jouable identifiée, ses raccords et ses limites. TESTÉ exige résultats exécutés sur un commit et un environnement précis. VALIDÉ ART exige revue des sources et apparences ; une recette de données ne suffit pas. Le document et son JSON constituent une conception auditable, sans certification de gameplay, sans nouveau rang, sans scène ou sprite réputé livré.
+
+
+## Raccord partiel du 10 décembre 2026 — SYS06-R1-07
+
+Le panneau existant permet désormais d’ajourner et reprendre une audience en conservant son dossier. Une révision persistante empêche une sauvegarde périmée de réactiver l’audience. Aucun verdict ni sanction ne résulte de l’ajournement. [Implémentation, tests et limites](../../tribunal-ajournement-sys06-20261210.md).
+
+Le point devient `partially-implemented` dans le cumul R7. L’audience au lieu réel, le parcours naturel complet et l’équivalence manette/tactile restent ouverts. Les constats de conception précédents restent datés; ce raccord ne clôt ni SYS-06 ni les autres lignes du registre.
+
+## 12 décembre 2026 — Rappel du pack et responsabilité au tribunal
+
+Les constats de la section 1 décrivent la version du 8 décembre. Sur la base `b4d823e2`, la récidive exige déjà un verdict lié et non acquitté. Les nouveaux exils portent une déclaration distincte et la réparation exige un départ et un retour rattachés à la peine. Ces règles restent propres à la campagne. Cette suite ajoute le rappel, la provenance et le traitement des pièces au tribunal.
+
+### Jouer les deux issues
+
+Depuis la Terre, lancer la sortie de pack T-CT-P3 au Pantanal. Avancer deux fois, puis attendre la rupture de discipline. Le meneur cherche à faire rentrer les jeunes avec leurs prises de faune. Lui seul doit écarter le danger humain.
+
+1. Au premier tour de l’alerte, choisir **Rappeler Unblooded** avec le numéro du jeune. Le signal exige au plus une station d’écart. Le pack se déplace d’une station vers le couvert. Le passage reste dangereux jusqu’à l’intervention personnelle de l’Adjutant. Le rappel vise ce jeune à ce tour précis, sans modifier la signification des anciens ordres.
+2. Sur un autre essai, attendre un tour. Le signal ne laisse plus le temps de regagner le couvert. Intervenir sur place ou se replier reste possible. Si le jeune agit seul au terme du deuxième tour, la sortie échoue. Ouvrir Justice → Tribunal → Comparaître. Examiner les pièces, entendre le jeune ou clore les auditions, puis demander le verdict. L’acte reste inscrit. Il ne prouve aucun ordre de frapper et ne déclenche ni sanction du meneur ni seconde faute après réhabilitation.
+
+### Origines locales du tribunal V147
+
+| Propriétaire | Fait disponible | Limite de connaissance |
+| --- | --- | --- |
+| `save.ts / withDefenselessInfractionsV147` | Mission, cible et heure de clôture du rapport de chasse | La chasse fige l’état des capteurs pour chaque cible au moment de l’acte. Le résultat de mission reste distinct de la peine. |
+| `earthHuntInfractionV171` | Duel terrestre, contrat et ordre après désarmement | Seul le nouvel acte constaté avec le masque ouvre cette affaire. |
+| `endgameArenaInfractionV213` | Rencontre de réserve et compteur de l’acte | La transition de l’arène doit correspondre au civil présent. |
+| `earthPackInfraction` | Sortie, numéro de l’ordre terrestre, tour et jeune concerné | Le jeune peut témoigner. Sans masque porté, aucune trace de masque n’est ajoutée. |
+
+Pendant une chasse, le masque peut encore être porté après la déconnexion des capteurs. Dans ce cas, le jeu signale l’infraction sans ajouter de relevé. À l’inverse, retirer le masque après un constat ne supprime pas sa trace. Le champ `maskRecordingV147` conserve cette distinction à la reprise. Seuls les anciens rapports sans ce champ consultent le masque de la tenue au règlement. La perte d’honneur prévue par la chasse reste la même dans les deux cas.
+
+Le format 4 de `honorTribunalV147` préserve les dossiers 1 à 3, leurs verdicts et leurs affaires en attente sans déduire une origine d’un texte ancien. La nouvelle règle de responsabilité du pack exige l’origine explicite. Un dossier historique sans origine garde son interprétation antérieure. Le format futur est refusé. Un événement déjà enregistré ne crée pas une deuxième affaire. Dans un même dossier, une copie renvoie directement à son original. Une réfutation ciblée écarte cet original et ses copies. Les témoins indépendants et les autres observations restent examinés. Les anciennes preuves contraires sans cible conservent leur portée globale. Le panneau affiche quatre affaires prioritaires, les suivantes restent accessibles. La campagne contrôle la succession des étapes et refuse le recul d’une audience active.
+
+**Portée partielle** pour SYS06-R1-01, 02, 04, 05 et 06. Le signal est local aux six sorties. Les quatre producteurs réels ne fournissent pas encore de contradictions ciblées ni de copies à collecter sur le terrain. Le traitement de ces deux formes est couvert par des cas de procès préparés. Transmission interjuridictionnelle, responsabilité des autres compagnons et chaînes d’ordres à distance restent ouvertes. Aucun changement de C-37 ni du registre de justice scénarisée.
+
+**Recette à exécuter sur la composition** avec `node --experimental-strip-types --test --test-concurrency=1 tests/earth-pack-outing.test.mjs tests/tribunal-adjournment-v147.test.mjs tests/honor-tribunal-v147.test.mjs tests/hunt-code-tribunal-v1.test.mjs tests/earth-hunt-tribunal.test.mjs tests/reserve-tribunal-culture-v19.test.mjs tests/tribunal-reparation-save.test.mjs`. La recette navigateur d’ajournement porte sur le panneau, pas sur la sortie entière.
+
+### 12 décembre 2026 — SYS06-R1-03 · Remise au juge et accusé conservé
+
+Le relais appartient au dossier V147. Dans Justice → Tribunal, ouvrir **Relais du dossier** sur un constat de chasse, de duel, de la réserve ou du pack. Choisir le destinataire, puis **Transmettre** sur une pièce. L’Elder du clan et l’Adjudicator tiennent chacun leurs accusés. Le jeu ne confie au destinataire que le relevé sélectionné avec son origine, sa portée et ses dates. Une copie de ce relevé revient au même accusé. Un témoin ne voyage pas avec le dossier.
+
+**Recette SYS06-QA-003** — Depuis une sortie du pack avec un masque, laisser le jeune agir de sa propre initiative. Envoyer seulement le constat de l’acte à l’Elder. Vérifier que la contrainte reste à remettre. Essayer de détruire le relais, annuler, puis confirmer. Recharger. L’Adjudicator n’a rien reçu. L’Elder conserve l’accusé et propose **Comparaître sur accusé**. Ajourner puis reprendre cette audience. Le numéro reste attaché à l’ouverture du procès. Les quatre étapes du jugement et le droit de présenter la défense sont conservés. Une remise à une autorité non compétente ou la seule réception d’une contrainte ne permettent pas cette comparution. La comparution sur place reste possible.
+
+Le format 5 relit les dossiers 1 à 4 sans fabriquer d’accusé. Sans origine établie ou sans relevé de masque, la remise à distance est indisponible. Une écriture refusée laisse intact le registre précédent. L’import contrôle les liens entre constat, copie, campagne et audience. Chaque écriture ordinaire accepte au plus une nouvelle remise ou destruction et ne peut pas restaurer un ancien relais.
+
+**Portée partielle.** Le relais se détruit dans le registre. Il n’existe pas encore d’objet à récupérer en déplacement. Aucune propagation vers les cinq juridictions de justice scénarisée, aucune nouvelle coutume de clan et aucune sanction automatique ne sont ajoutées. Les contrôles de stockage et de reprise complètent les tests Node ci-dessus. La recette `node scripts/qa-tribunal-adjournment-v147.mjs` vérifie le panneau sur dossier préparé à deux largeurs. Les contrôles de cette composition restent à exécuter.

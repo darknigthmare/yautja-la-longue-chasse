@@ -1126,6 +1126,7 @@ jobs:
             /public/game/sprites/v93/pit/scar/004-scar-masked-taunt-r2-v93.png
             /public/game/sprites/v93/pit/scar/006-scar-masked-idle-r2-v93.png
             /public/game/the-pit/campaign-rivals/
+            /production/fps-lock-arsenal-20261210/source-requests.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -1627,6 +1628,8 @@ jobs:
       - name: Verify the consolidated runtime inventory and every current V113 model
         if: ${{ matrix.audit_group == 'models' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: |
+          node scripts/materialize-current-source-inputs-v281.mjs outputs/qa-v94/declared-source-materialization.json
+          node --test tests/runtime-declared-source-ci-v281.test.mjs
           node scripts/materialize-current-prop-catalogue-20261203.mjs
           node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
           node --input-type=module <<'NODE'
@@ -1691,6 +1694,14 @@ jobs:
         if: ${{ matrix.audit_group == 'application' && (!cancelled() && steps.dependencies.outcome == 'success') }}
         run: node scripts/qa-training-browser-v94.mjs
 
+      - name: Preserve the models current-source materialization receipt
+        if: ${{ always() && matrix.audit_group == 'models' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: runtime-declared-source-models-${{ github.run_id }}-${{ github.run_attempt }}
+          path: outputs/qa-v94/declared-source-materialization.json
+          retention-days: 14
+          if-no-files-found: warn
       - name: Record successful completion of this application audit group
         if: ${{ success() }}
         env:

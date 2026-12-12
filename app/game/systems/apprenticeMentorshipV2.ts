@@ -2,6 +2,8 @@ import type { MissionId, SaveGame } from '../types';
 import { getChronicleRank, chronicleRankAtLeast } from './clanChronicle';
 import { getHunterSocialStandingV1 } from './hunterSocialStandingV1';
 import { inspectCompanionResidence, companionResidenceAvailability } from './companionResidence';
+import { actApprenticeTrialCommandV5, apprenticeTrialReturnSuccessorV5, inspectApprenticeTrialRecordV5,
+  validApprenticeTrialCommandV5, type ApprenticeTrialCommandV5, type ApprenticeTrialRecordV5 } from './apprenticeTrialV5';
 import { APPRENTICE_MISSION_IDS_V2, APPRENTICE_ROSTER_V2, APPRENTICE_TEACHING_STYLES_V2, apprenticeProfileV2, apprenticeFieldReportLabelV2,
   type ApprenticeProfileV2, type ApprenticeTeachingStyleV2 } from './apprenticeRosterV2';
 
@@ -15,7 +17,8 @@ export type ApprenticeMentorshipCommandV2 =
   | { type: 'enroll'; id: string; style: ApprenticeTeachingStyleV2; expectedRevision: number }
   | { type: 'release'; acknowledge: true; expectedRevision: number }
   | { type: 'start-lesson' | 'debrief' | 'abandon'; expectedRevision: number }
-  | { type: 'field'; action: ApprenticeFieldActionV2; expectedRevision: number };
+  | { type: 'field'; action: ApprenticeFieldActionV2; expectedRevision: number }
+  | ApprenticeTrialCommandV5;
 export type ApprenticeProofV2 =
   | { kind: 'mentor-report'; missionId: MissionId; encounterRun: number; completions: number; playedAt: string }
   | { kind: 'cadet-drill'; missionId: MissionId; encounterRun: number; runId: string; ordinal: number };
@@ -23,6 +26,7 @@ export interface ApprenticeLessonV2 { id: string; stage: number; proof: Apprenti
 export interface ApprenticeRecordV2 {
   id: string; style: ApprenticeTeachingStyleV2; acceptedRevision: number;
   baseline: Record<MissionId, number>; legacyBaseline: number; lessons: ApprenticeLessonV2[]; withdrawals: number;
+  trialV5?: ApprenticeTrialRecordV5;
 }
 export interface ApprenticeMentorshipStateV2 {
   version: 2; ownerCreatedAt: string; revision: number; activeId: string | null;
@@ -161,6 +165,7 @@ export function replayApprenticeFieldV2(id: string, stage: number, tape: unknown
 }
 
 function validCommand(value: unknown): value is ApprenticeMentorshipCommandV2 {
+  if (validApprenticeTrialCommandV5(value)) return true;
   if (!plain(value) || !count(value.expectedRevision)) return false;
   if (value.type === 'enroll') return exact(value, ['type', 'id', 'style', 'expectedRevision']) && !!apprenticeProfileV2(value.id) && isStyle(value.style);
   if (value.type === 'release') return exact(value, ['type', 'acknowledge', 'expectedRevision']) && value.acknowledge === true;
@@ -193,7 +198,10 @@ export function inspectApprenticeMentorshipV2(raw: unknown, ownerCreatedAt: stri
       raw.lastCommand.expectedRevision !== raw.revision - 1) return invalid;
   const records: ApprenticeRecordV2[] = [], used = new Set<string>();
   for (const value of raw.records) {
-    if (!plain(value) || !exact(value, ['id', 'style', 'acceptedRevision', 'baseline', 'legacyBaseline', 'lessons', 'withdrawals']) ||
+    if (plain(value) && plain(value.trialV5) && typeof value.trialV5.version === 'number' && value.trialV5.version > 1)
+      return { status: 'future-version', state: null };
+    if (!plain(value) || !exact(value, ['id', 'style', 'acceptedRevision', 'baseline', 'legacyBaseline', 'lessons', 'withdrawals',
+      ...(Object.hasOwn(value, 'trialV5') ? ['trialV5'] : [])]) ||
         !apprenticeProfileV2(value.id) || records.some(r => r.id === value.id) || !isStyle(value.style) || !count(value.acceptedRevision) || value.acceptedRevision < 1 || value.acceptedRevision > raw.revision ||
         !plain(value.baseline) || !exact(value.baseline, APPRENTICE_MISSION_IDS_V2) || !Object.values(value.baseline).every(count) ||
         !count(value.legacyBaseline) || value.legacyBaseline > 128 || !dense(value.lessons) || value.lessons.length > 3 || !count(value.withdrawals) || value.withdrawals > 999) return invalid;
@@ -202,6 +210,7 @@ export function inspectApprenticeMentorshipV2(raw: unknown, ownerCreatedAt: stri
       if (!validLesson(record.lessons[i], record, i, ownerCreatedAt, true)) return invalid;
       const key = proofKey(record.lessons[i].proof); if (used.has(key)) return invalid; used.add(key);
     }
+    if (Object.hasOwn(value, 'trialV5') && (record.lessons.length !== 3 || !inspectApprenticeTrialRecordV5(value.trialV5, record.id, ownerCreatedAt, raw.revision))) return invalid;
     records.push(JSON.parse(JSON.stringify(record)) as ApprenticeRecordV2);
   }
   if (raw.activeId !== null && (typeof raw.activeId !== 'string' || !records.some(r => r.id === raw.activeId))) return invalid;
@@ -274,10 +283,14 @@ export function getApprenticeMentorshipViewV2(save: SaveGame) {
   const candidates = APPRENTICE_ROSTER_V2.map(profile => {
     const record = state?.records.find(r => r.id === profile.id) ?? null;
     const blocked = [...(protectedReason ? [protectedReason] : []), ...reasons, ...cadetReasons(save, profile)];
+    if (record?.trialV5?.status === 'blooded') blocked.push('Son rite personnel Blooded est reconnu. Son dossier et ses retours restent consultables.');
     if (state?.activeId && state.activeId !== profile.id) blocked.push('Un apprenti reçoit déjà ton attention. Conclus ou suspends cet accord avant d’en accepter un autre.');
     if (state?.activeId === profile.id) blocked.push('Cet accord est déjà actif.');
     return { profile, record, trust: record ? apprenticeTrustV2(profile, record) : null, available: !blocked.length, reasons: blocked,
-      status: record?.lessons.length === 3 ? 'Prêt pour une épreuve personnelle · rite non attribué' : state?.activeId === profile.id ? 'Apprentissage actif' : record ? 'Accord suspendu · progression conservée' : 'Rencontre possible' };
+      status: record?.trialV5?.status === 'blooded' ? 'Blooded · épreuve et cérémonie personnelles reconnues'
+        : record?.trialV5?.status === 'awaiting-ceremony' ? 'Épreuve personnelle revenue · marque à choisir'
+          : record?.trialV5?.status === 'prepared' ? 'Épreuve personnelle acceptée · prochain départ'
+            : record?.lessons.length === 3 ? 'Prêt pour une épreuve personnelle · rite non attribué' : state?.activeId === profile.id ? 'Apprentissage actif' : record ? 'Accord suspendu · progression conservée' : 'Rencontre possible' };
   });
   const proof = activeRecord && activeRecord.lessons.length < 3 ? freshProof(save, state, activeRecord) : null;
   const sessionReasons = [...(protectedReason ? [protectedReason] : []), ...reasons, ...(activeProfile ? cadetReasons(save, activeProfile) : ['Choisis d’abord un apprenti.'])];
@@ -303,6 +316,7 @@ export function actApprenticeMentorshipV2(save: SaveGame, command: ApprenticeMen
     : { version: 2, ownerCreatedAt: save.createdAt, revision: 0, activeId: null, records: [], active: null, lastCommand: command };
   next.revision++; next.lastCommand = { ...command };
   const done = (message: string): ApprenticeMentorshipResultV2 => ({ ok: true, state: next, message });
+  if (validApprenticeTrialCommandV5(command)) return actApprenticeTrialCommandV5(save, prior, next, command);
   if (command.type === 'abandon') {
     if (!prior?.active) return refuse('Aucune séance engagée.');
     const record = next.records.find(r => r.id === prior.active!.id)!; record.withdrawals = Math.min(999, record.withdrawals + 1); next.active = null;
@@ -320,6 +334,7 @@ export function actApprenticeMentorshipV2(save: SaveGame, command: ApprenticeMen
     const profile = apprenticeProfileV2(command.id)!, locked = cadetReasons(save, profile); if (locked.length) return refuse(locked[0]);
     if (prior?.activeId || prior?.active) return refuse('Un seul accord d’apprentissage personnel peut être actif à la fois.');
     const existing = next.records.find(r => r.id === profile.id);
+    if (existing?.trialV5?.status === 'blooded') return refuse('Ce rite personnel est déjà reconnu. Choisis un autre apprentissage ; ses acquis restent conservés.');
     if (existing && existing.style !== command.style) return refuse('La méthode choisie et la progression de cet accord restent conservées à la reprise.');
     if (!existing) {
       const baseline = Object.fromEntries(APPRENTICE_MISSION_IDS_V2.map(mission => [mission, save.missionProgress[mission]?.completions ?? 0])) as Record<MissionId, number>;
@@ -357,6 +372,7 @@ export function apprenticeMentorshipSuccessorV2(previous: SaveGame, requested: S
   if (previous.createdAt !== requested.createdAt) return false;
   const inspection = inspectApprenticeMentorshipV2(requested.apprenticeMentorshipV2, previous.createdAt);
   if (!inspection.state) return false;
+  if (inspection.state.lastCommand.type === 'trial-return') return apprenticeTrialReturnSuccessorV5(previous, requested);
   const result = actApprenticeMentorshipV2(previous, inspection.state.lastCommand);
   return result.ok && JSON.stringify(result.state) === JSON.stringify(inspection.state);
 }

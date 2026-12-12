@@ -1,0 +1,356 @@
+{
+  "scope": "Actual source-window sampling and catalogue coverage for the composed PR329 candidate; no browser, art, main-merge or full-TypeScript qualification.",
+  "pr329Source": "112bc979b3a87de5b7ec384e0e5aa41f9b524c8a",
+  "historicalSamplerSourceCommit": "34b285db7748852b9740763ecfffce6175c590b1",
+  "files": [
+    {
+      "path": "scripts/build-yautja-color-library.py",
+      "sha256": "f91a330020e40553935be9949745da0904b7a4ba67d0e00ca9ceee6d360237aa",
+      "bytes": 20004
+    },
+    {
+      "path": "scripts/build-yautja-extended-pigments.py",
+      "sha256": "8e971fa49902398c1b728313eb9419f09e118671186a6bd67b77fbec5519a807",
+      "bytes": 15915
+    },
+    {
+      "path": "scripts/build-yautja-arsenal-colors.py",
+      "sha256": "c2dcfcff2d7df6fca66cb5a7791831f553dd2f54934defde2a215af9f4509c59",
+      "bytes": 14107
+    },
+    {
+      "path": "scripts/audit-yautja-color-coverage.mjs",
+      "sha256": "f8658f8e3cb72a0f7e964771b4a13c21fab08e179da2f5ef6b432d5bd4f25c40",
+      "bytes": 12068
+    },
+    {
+      "path": "tests/test_yautja_arsenal_colors.py",
+      "sha256": "4422765e8bd36045317f8c3128d4b9312175a198ff885ea9e438d8808f14650a",
+      "bytes": 5610
+    },
+    {
+      "path": "tests/hunter-color-library.test.mjs",
+      "sha256": "36d772f80a8a5635d24e85077a53c5811ca009b7ee8bce753ead42afdeb94bf0",
+      "bytes": 30039
+    },
+    {
+      "path": "tests/yautja-arsenal-colors.test.mjs",
+      "sha256": "33a19b5c52beedb0d22656a95def08cca33c9101aa8b04d9f548c2bd2bf27c5d",
+      "bytes": 16231
+    },
+    {
+      "path": "tests/yautja-extended-pigments.test.mjs",
+      "sha256": "2d02c1f3ac6b0de1cba2fa8130a5278c6b424cde4bbc81bb977c82a1997551ab",
+      "bytes": 10819
+    },
+    {
+      "path": ".github/workflows/yautja-universal-colors.yml",
+      "sha256": "f803f44d955a91ba43858a241bab62b85d31ee3238f879d04de19ae231952ec0",
+      "bytes": 12783
+    },
+    {
+      "path": "tests/test_yautja_color_source_windows.py",
+      "sha256": "33f6a0bee1dbf6ed0e2bc55fdc17c7df77aa82326d70c9b5e1fe07b5a7753071",
+      "bytes": 11602
+    },
+    {
+      "path": "tests/yautja-color-composed-coverage.test.mjs",
+      "sha256": "e49c16b42a038b214d2d22664a5c51de356566075649c7772ab85659eb1b0fc2",
+      "bytes": 3994
+    },
+    {
+      "path": "production/yautja-colors-20261211/source-rect-v1/legacy-extended-sampler.py",
+      "sha256": "55c9d41df0772e9f8f065bfcc4b458b8eb1903ba8422db14e76c4cd9315459d8",
+      "bytes": 13229
+    },
+    {
+      "path": "production/yautja-colors-20261211/source-rect-v1/README.md",
+      "sha256": "991ad92a0cd47ab9c7b8f756cbd7b49bc13c5a01a4f6d8c8fda2da28024b505d",
+      "bytes": 4381
+    },
+    {
+      "path": "app/game/data/yautjaColorLibrary.json",
+      "bytes": 428580,
+      "sha256": "8c9e21769a994fca01e6d05aa2196bcf388de87595a1f247b0a10b53201178c9"
+    },
+    {
+      "path": "app/game/data/yautjaArsenalColorPalettesV285.json",
+      "bytes": 277406,
+      "sha256": "0f4ead49b0d7ced8ea5236ab1176ac1f5393c37355f4f818fec29a7a7004f74a"
+    },
+    {
+      "path": "app/game/data/yautjaExtendedPigments.json",
+      "bytes": 3151838,
+      "sha256": "494fb1e5f075d595ee1938f960fecd1f95abe3013517c37ce3b56ac6c8ae9481"
+    },
+    {
+      "path": "production/yautja-colors-20261207/sampling-receipt.json",
+      "bytes": 221922,
+      "sha256": "0ef2fd09ef07a8349f0f640ac2d03852288faffaf7e1ad3df8749c24f1c502d3"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json",
+      "bytes": 219462,
+      "sha256": "26d2373d1cbc3f602e6d2aff413cfcd4731df344dd4d8d9dced823f0633b6cb1"
+    },
+    {
+      "path": "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json",
+      "bytes": 2170693,
+      "sha256": "cff27c638a041c9e07b9fac464af7cbd0ec3a2a55e467a9126e21d27575a41ff"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json",
+      "bytes": 663085,
+      "sha256": "a686b1458b1fd987d0f4d6f3a2247a8d842fbb90dc8b4462744e2ac392f84be9"
+    }
+  ],
+  "totals": {
+    "palettes": 935,
+    "sourceSamples": 4064,
+    "distinctHexPigments": 26505,
+    "distinctTripletHexPigments": 9426,
+    "supplementaryPigmentSwatches": 22012,
+    "modularCharacters": 89,
+    "modularParts": 2646,
+    "colorSlotBindings": 59,
+    "producedArsenalModels": 241,
+    "documentedReferences": 363,
+    "documentedSources": 216,
+    "referencesWithPalette": 295,
+    "referencesWithoutReviewedPigment": 68
+  },
+  "semanticDelta": {
+    "owners": {
+      "before": 324,
+      "after": 329,
+      "unchanged": 324,
+      "newIds": [
+        "user-spiderman-hunter-01",
+        "user-spiderman-hunter-02",
+        "user-spiderman-hunter-03",
+        "user-spiderman-skinner",
+        "user-spiderman-skinner-rat-outfit"
+      ]
+    },
+    "arsenal": {
+      "before": 243,
+      "after": 248,
+      "unchanged": 243,
+      "newIds": [
+        "arsenal-spiderman-hunter-01-wristblades",
+        "arsenal-spiderman-hunter-02-multiblade",
+        "arsenal-spiderman-hunter-03-polearm",
+        "arsenal-spiderman-skinner-sword",
+        "arsenal-spiderman-skinner-wristblade"
+      ]
+    },
+    "additionalPigments": {
+      "before": 3389,
+      "after": 3568,
+      "unchanged": 3389,
+      "priorAdditionalSamples": 1975,
+      "additionalSamples": 2108
+    },
+    "archives": {
+      "zipReceiptsUnchanged": 7,
+      "tripletProofsUnchanged": 156,
+      "additionalProofsUnchanged": 156,
+      "retainedSamplerSources": {
+        "production/yautja-colors-20261211/source-rect-v1/legacy-extended-sampler.py": "55c9d41df0772e9f8f065bfcc4b458b8eb1903ba8422db14e76c4cd9315459d8"
+      }
+    },
+    "newWindows": {
+      "owners": 5,
+      "parts": 170,
+      "exactWindows": 170,
+      "sourceImages": 18
+    },
+    "arsenalExtras": {
+      "historicalSourcesRetained": 260,
+      "additions": [
+        {
+          "id": "city-neca-short-mount-study-v261",
+          "path": "/assets/produced-arsenal/city-neca-short-mount-study-v261.png",
+          "window": null
+        },
+        {
+          "id": "spiderman-hunter-01-wristblades",
+          "path": "/assets/produced-arsenal/spiderman-hunter-01-wristblades.png",
+          "window": {
+            "x": 62,
+            "y": 168,
+            "width": 1419,
+            "height": 402,
+            "imageWidth": 1536,
+            "imageHeight": 1024
+          }
+        },
+        {
+          "id": "spiderman-hunter-01-wristblades-blade-a",
+          "path": "/assets/produced-arsenal/spiderman-hunter-01-wristblades-blade-a.png",
+          "window": {
+            "x": 207,
+            "y": 687,
+            "width": 1145,
+            "height": 102,
+            "imageWidth": 1536,
+            "imageHeight": 1024
+          }
+        },
+        {
+          "id": "spiderman-hunter-01-wristblades-blade-b",
+          "path": "/assets/produced-arsenal/spiderman-hunter-01-wristblades-blade-b.png",
+          "window": {
+            "x": 208,
+            "y": 797,
+            "width": 1144,
+            "height": 98,
+            "imageWidth": 1536,
+            "imageHeight": 1024
+          }
+        },
+        {
+          "id": "spiderman-hunter-02-multiblade",
+          "path": "/assets/produced-arsenal/spiderman-hunter-02-multiblade.png",
+          "window": {
+            "x": 107,
+            "y": 82,
+            "width": 1976,
+            "height": 515,
+            "imageWidth": 2172,
+            "imageHeight": 724
+          }
+        },
+        {
+          "id": "spiderman-hunter-03-polearm",
+          "path": "/assets/produced-arsenal/spiderman-hunter-03-polearm.png",
+          "window": {
+            "x": 27,
+            "y": 20,
+            "width": 977,
+            "height": 1495,
+            "imageWidth": 1024,
+            "imageHeight": 1536
+          }
+        },
+        {
+          "id": "spiderman-skinner-sword",
+          "path": "/assets/produced-arsenal/spiderman-skinner-sword.png",
+          "window": {
+            "x": 339,
+            "y": 97,
+            "width": 367,
+            "height": 1379,
+            "imageWidth": 1024,
+            "imageHeight": 1536
+          }
+        },
+        {
+          "id": "spiderman-skinner-wristblade",
+          "path": "/assets/produced-arsenal/spiderman-skinner-wristblade.png",
+          "window": {
+            "x": 53,
+            "y": 37,
+            "width": 2064,
+            "height": 363,
+            "imageWidth": 2172,
+            "imageHeight": 724
+          }
+        },
+        {
+          "id": "spiderman-skinner-wristblade-blade",
+          "path": "/assets/produced-arsenal/spiderman-skinner-wristblade-blade.png",
+          "window": {
+            "x": 696,
+            "y": 472,
+            "width": 1386,
+            "height": 204,
+            "imageWidth": 2172,
+            "imageHeight": 724
+          }
+        }
+      ]
+    },
+    "currentSamplerSha256": "8e971fa49902398c1b728313eb9419f09e118671186a6bd67b77fbec5519a807"
+  },
+  "newImageVerification": {
+    "count": 26,
+    "bytes": 41399401,
+    "allSha256AndGitBlobsExact": true,
+    "record": "/dev/shm/yautja-pr329-color-review/new-image-local-discovery.json"
+  },
+  "legacyImageVerification": {
+    "count": 2370,
+    "bytes": 1068035102,
+    "allSha256AndGitBlobsExact": true,
+    "record": "/dev/shm/yautja-pr329-color-review/legacy-source-git-verification.json"
+  },
+  "checks": {
+    "owner": {
+      "path": "/dev/shm/yautja-pr329-color-review/check-owner.log",
+      "sha256": "dbaf37633b67d63cbb64587bfc184e39083bce03b1d6432bd55d9f8fbece5b2b",
+      "exitCode": 0
+    },
+    "arsenal": {
+      "path": "/dev/shm/yautja-pr329-color-review/check-arsenal.log",
+      "sha256": "ed241cb8eaf72a56b1ea7e6995604ad768a2755c8347b91b620e011f9c401ee2",
+      "exitCode": 0
+    },
+    "extended": {
+      "path": "/dev/shm/yautja-pr329-color-review/check-extended.log",
+      "sha256": "f22949128c9fec019e674d2985ff5f5a16a7dcb20d4c417808929580d8d82427",
+      "exitCode": 0
+    },
+    "coverage": {
+      "path": "/dev/shm/yautja-pr329-color-review/check-coverage.log",
+      "sha256": "d554cb23279b7fe73d25087efe15aedbe43e469ec4950c788f6bebfd5e8baf79",
+      "exitCode": 0
+    }
+  },
+  "tests": {
+    "python": {
+      "sourceWindows": 15,
+      "arsenalSources": 8,
+      "extendedPixels": 6,
+      "allPassed": true
+    },
+    "node": {
+      "currentContractsCovered": 40,
+      "fullRunBeforeHistoricalAssertionFix": {
+        "pass": 39,
+        "fail": 1,
+        "log": "/dev/shm/yautja-pr329-color-review/generated-contracts.log"
+      },
+      "targetedFinalRerun": {
+        "pass": 6,
+        "fail": 0,
+        "log": "/dev/shm/yautja-pr329-color-review/extended-final-contracts.log"
+      },
+      "coverageNegativeCases": 5,
+      "fixtureBoundaryChanges": [
+        "Compose both exact catalogue authorities.",
+        "Compare exact source windows instead of path-only coverage.",
+        "Allow historical private receipts only with their exact published sampler bytes.",
+        "Bind Exalted URLs to the exact historical/current union, without inventing three duplicate URLs.",
+        "Apply historical-source assertions only to the three original PHG asset IDs; require exact equality for the already-present current V280 views."
+      ]
+    },
+    "lint": {
+      "newCoverageScriptAndTestAndOwnerExtendedContracts": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "arsenalContractExistingWarnings": 4
+    },
+    "whitespace": {
+      "exitCode": 0
+    }
+  },
+  "appliedWithoutIndexOrCommit": true,
+  "declaredNewRuntimeInputs": [
+    "tests/test_yautja_color_source_windows.py",
+    "tests/yautja-color-composed-coverage.test.mjs",
+    "production/yautja-colors-20261211/source-rect-v1/legacy-extended-sampler.py",
+    "production/yautja-colors-20261211/source-rect-v1/README.md"
+  ]
+}

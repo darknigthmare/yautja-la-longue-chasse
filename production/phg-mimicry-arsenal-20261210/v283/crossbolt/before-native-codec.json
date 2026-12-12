@@ -1,0 +1,17 @@
+{
+  "capturedAt": "2026-12-10T14:00:56.594213+00:00",
+  "sourceHashes": {
+    "app/game/HuntCanvas.tsx": "88069d653222d6b14224038bf4f7ed7bf175ea8ad2fdf950200afe66bb3a35fd",
+    "app/game/systems/phgCrossboltV282.ts": "cc30f2a9d8264e9492edfdcd7a86432d0ee1f5f0ee63916838b6dfd3bd4de803",
+    "tests/phg-crossbolt-native-v282.test.mjs": "febbee4e9b6b4e8ae2f4e49e95892da7ed522fe08b2fe81235a18a43c2040038"
+  },
+  "command": [
+    "node",
+    "--test",
+    "--test-name-pattern",
+    "V283:",
+    "tests/phg-crossbolt-native-v282.test.mjs"
+  ],
+  "fixtureCorrection": "JSON decoding occurs in the production VM realm as in the existing native PHG checkpoint harness; no serializer or schema changes.",
+  "exitCode": 1
+}

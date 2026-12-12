@@ -1,0 +1,428 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-10T20:39:08.328Z",
+  "kind": "mechanical-qa-preview-derivatives",
+  "sourceReport": "production/fps-lock-arsenal-20261210/gallery-families-final/browser-report.json",
+  "sourceRawCount": 26,
+  "method": "Exact raw PNGs checked by SHA256, uniformly reduced into labelled contact sheets. No generated content, repainting, stretching, gameplay change or editing of the raw images.",
+  "scriptSha256": "5b50f40acda6424afba8e6f0a03a2b9b2d1a514178d104d831ca53da90a3e470",
+  "sheets": [
+    {
+      "file": "production/fps-lock-arsenal-20261210/previews/gallery-families-final/families-weapons-1.png",
+      "sha256": "745a9bc07019039a479303b3e35eae0548ab619cebeea83568e4963d8bd9dd63",
+      "bytes": 597604,
+      "width": 996,
+      "height": 1728,
+      "sources": [
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-wristblades-desktop-rest.png",
+          "sha256": "fb8cd3b548dddbd23e90bc95c824943f2076148ee2e3e7e7324b8cdebaee58d5",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 76,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:wristblades",
+          "itemPixels": 28408
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-combistick-desktop-rest.png",
+          "sha256": "24a9b5327e51eb92b8b793e6bd37002eca7b024dbf4489d3d1bf6ed3f456fbe5",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 76,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:combistick",
+          "itemPixels": 9854
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-plasma-caster-desktop-rest.png",
+          "sha256": "af3027f1d780fef0175254d0c5d120c097a2dbde6b004ed03dabc5659ca9a6a1",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 404,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:plasma-caster",
+          "itemPixels": 177850
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-yautja-bow-desktop-rest.png",
+          "sha256": "b77db4a4846b84921313a7c3bb5be00e4d9f059a4759b0875fb269b276a75170",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 404,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:yautja-bow",
+          "itemPixels": 26480
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-smart-disc-desktop-rest.png",
+          "sha256": "827a2f80c988e42a0926b30baa23ca9277b71525d3b8b335db11e688ca675329",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 732,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:smart-disc",
+          "itemPixels": 27107
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-polearm-desktop-rest.png",
+          "sha256": "5266c99b9600f54349ea91d8adb7dd0952a16d5cb79cc8f3247cec1bc22f5efa",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 732,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:polearm",
+          "itemPixels": 8861
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-sword-desktop-rest.png",
+          "sha256": "bd3a87a9061db4eb34707529717abe6a3141d79054df4c2ae37a01e4f902ab66",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 1060,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:sword",
+          "itemPixels": 25238
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-heavy-melee-desktop-rest.png",
+          "sha256": "94f93aa52099b01e5f5eca3ff475a62365850b5a7472ef2c692e452fd4c028da",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 1060,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:heavy-melee",
+          "itemPixels": 41314
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-rifle-desktop-rest.png",
+          "sha256": "0e589aac3169bad007357467f316cc5b8662936b83f990759617b286dad1ccd4",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 1388,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:rifle",
+          "itemPixels": 41813
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-energy-rifle-desktop-rest.png",
+          "sha256": "c55f5e90b01694991ac5b05549c426b97ab56ad43d32ca80233049ae66726fdc",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 1388,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:energy-rifle",
+          "itemPixels": 24955
+        }
+      ]
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/previews/gallery-families-final/families-weapons-2.png",
+      "sha256": "633fe2ef70b5c741bc6b284a18860754a7761e8304039b16ef70351e08c26667",
+      "bytes": 507632,
+      "width": 996,
+      "height": 1728,
+      "sources": [
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-spear-gun-desktop-rest.png",
+          "sha256": "cba9f026f513dbb4d43ae1494864198e279ef20e22487e61d9f77a5c0fe604b0",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 76,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:spear-gun",
+          "itemPixels": 11966
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-shuriken-desktop-rest.png",
+          "sha256": "35b6a69511fce8c4ccb07506f3ce58a389239cfd0143da2b065b67617638aa9b",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 76,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:shuriken",
+          "itemPixels": 16366
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-hook-desktop-rest.png",
+          "sha256": "705c482173d4d4bc70e826c4eaa9552d05a721a22a0baa88133823b650fe6c24",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 404,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:hook",
+          "itemPixels": 21324
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-grappling-hook-desktop-rest.png",
+          "sha256": "3314b9fd427ba3a5a3befd2645002b959c88c412a4b8a6598bf66efa0a67d6e3",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 404,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:grappling-hook",
+          "itemPixels": 11018
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-whip-desktop-rest.png",
+          "sha256": "fe74dbd32720bec9df28da6d1666a3bab421786c41de5225e660ca4a010516d9",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 732,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:whip",
+          "itemPixels": 113855
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-wrist-cannon-desktop-rest.png",
+          "sha256": "65d01f116d341612fe931133996bbfa460f5acd4b2c2a987b2d9c92ff1ac97c5",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 732,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:wrist-cannon",
+          "itemPixels": 10978
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-wrist-gauntlet-desktop-rest.png",
+          "sha256": "31163d3d18f5623f6bb7fe0794e1796da556bc590d61f053f59ababf3637e760",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 1060,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:wrist-gauntlet",
+          "itemPixels": 20057
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-wrist-shield-desktop-rest.png",
+          "sha256": "ef5a19bf72b769721ff8f5685451f5463b40196c973e387253f76d2c99e35021",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 1060,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:wrist-shield",
+          "itemPixels": 60485
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-articulated-arm-desktop-rest.png",
+          "sha256": "6679784b2531f9ced72c24446136ee153f170a3b3f8ccb9ae366b12ba74c1c19",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 1388,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:articulated-arm",
+          "itemPixels": 8794
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-weapon-recon-drone-desktop-rest.png",
+          "sha256": "c4d8e313d51aa466d505372e1d40a5530199a00174fe9263f3746eecd7af8634",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 1388,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "weapon:recon-drone",
+          "itemPixels": 14050
+        }
+      ]
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/previews/gallery-families-final/families-gear.png",
+      "sha256": "eec5b5fb740f241a7cd66cd36ce5384c1ba2ac3a931ca7ac7429f110dac09a3a",
+      "bytes": 234000,
+      "width": 996,
+      "height": 1072,
+      "sources": [
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-gear-motion-sensor-desktop-rest.png",
+          "sha256": "279e1e88cea52468b194b3ffcf6d42ecced72e1518cb037fea12222b48eaa25e",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 76,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "gear:motion-sensor",
+          "itemPixels": 6160
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-gear-audio-decoy-desktop-rest.png",
+          "sha256": "d7ad7f2ac6582f3c5d89ec092789ac213e37496d388810f2b5fa50d9bfa76b3f",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 76,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "gear:audio-decoy",
+          "itemPixels": 11860
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-gear-netgun-desktop-rest.png",
+          "sha256": "b57639737872729429ee3cf05684d6b1dbb3533ffeba3bdeb47bfd6c05f86731",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 404,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "gear:netgun",
+          "itemPixels": 18379
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-gear-snare-desktop-rest.png",
+          "sha256": "2a3d0cd4d45620c9f8799c0ff044f6d5d174771d7396dadccd78edb80437052a",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 404,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "gear:snare",
+          "itemPixels": 15947
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-gear-wolf-trace-syringe-desktop-rest.png",
+          "sha256": "4134ac41fe7a8b526e8950400a4a9b9d8b219858791fd226e32d969a1277b375",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 12,
+            "top": 732,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "gear:wolf-trace-syringe",
+          "itemPixels": 4611
+        },
+        {
+          "file": "production/fps-lock-arsenal-20261210/gallery-families-final/gallery-gear-wolf-cleaner-desktop-rest.png",
+          "sha256": "40fca959ea7c6fff7cba731360f3866644f2b6373c73eb341afbc4a45a26a719",
+          "width": 1280,
+          "height": 720,
+          "previewRect": {
+            "left": 504,
+            "top": 732,
+            "width": 480,
+            "height": 270
+          },
+          "scale": 0.375,
+          "selected": "gear:wolf-cleaner",
+          "itemPixels": 15060
+        }
+      ]
+    }
+  ]
+}

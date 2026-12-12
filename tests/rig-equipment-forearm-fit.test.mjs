@@ -6,8 +6,8 @@ import {solveHunterRig,relativeBoneMatrix,multiplyAffine} from "../app/game/hunt
 import {
   HUNTER_GAUNTLET_HINGE,HUNTER_GAUNTLET_FIT_BY_MORPH,
   HUNTER_WRISTBLADE_REGISTRATION,hunterWristbladeRegistrationMatrix,
-} from "../app/game/hunterVisuals.ts";
-import {gauntletRigArmFitMatrixV139,gauntletFrontArmMatrixV145,isGauntletRigSpriteV139,gauntletRigSpriteV139} from "../app/game/systems/gauntletRigSpritesV139.ts";
+} from "./helpers/gauntlet-visual-runtime-v141.mjs";
+import {gauntletRigArmFitMatrixV139,gauntletFrontArmMatrixV145,isGauntletRigSpriteV139,gauntletRigSpriteV139} from "./helpers/gauntlet-visual-runtime-v141.mjs";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
 const read=relative=>readFileSync(root+relative,"utf8");
@@ -84,7 +84,7 @@ test("preview, hunt canvas, PIT and Homeworld share the same arm assignment and 
 });
 
 // V145: shoulder plate, greaves and side dreadlocks.
-import {hunterShoulderPlateMatrixV145,hunterGreaveMatrixV145,HUNTER_ARMOR_KEEP_CLIP_V145} from "../app/game/hunterVisuals.ts";
+import {hunterShoulderPlateMatrixV145,hunterGreaveMatrixV145,HUNTER_ARMOR_KEEP_CLIP_V145} from "./helpers/gauntlet-visual-runtime-v141.mjs";
 import {build} from "esbuild";
 const dreadsModule=build({
   entryPoints:[fileURLToPath(new URL("../app/game/hunterDreadsV63.ts",import.meta.url))],

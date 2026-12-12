@@ -1,0 +1,4 @@
+{"scenario":"native-arme-phganubis-anubis-eye-of-ra","stage":"start"}
+{"scenario":"native-arme-phganubis-anubis-eye-of-ra","status":"PASS"}
+{"scenario":"native-official-v181-arme-witch-drone","stage":"start"}
+{"status":"FAIL","scenarios":1,"views":0,"captures":2,"assets":50,"errors":[],"missing":[],"changedSources":[],"failure":"TypeError: Cannot read properties of undefined (reading 'recon-drone')"}

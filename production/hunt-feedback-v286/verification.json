@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-11T16:39:10.965366+01:00",
+  "status": "PASS",
+  "baseCommit": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+  "scope": "V286 exact partial trophy art, preserved parent scale/frame, native conservation and Hell-Hound partial-parent field encounter. Controlled fixtures, not a fully played campaign or a canonical art approval.",
+  "tests": {
+    "primary": {
+      "counts": {
+        "tests": 185,
+        "pass": 185,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "files": [
+        "tests/hunt-trophy-partial-art-v286.test.mjs",
+        "tests/hunt-trophy-sprite-art-v284.test.mjs",
+        "tests/hunt-corpse-source-work-points-v284.test.mjs",
+        "tests/hunt-anatomy-ui-v282.test.mjs",
+        "tests/trophy-conservation-presentation-v271.test.mjs",
+        "tests/hunt-corpse-source-fragments-v283.test.mjs",
+        "tests/anatomy-trophy-geometry-v282.test.mjs",
+        "tests/hunt-anatomy-native-v282.test.mjs",
+        "tests/harvest-inventory-v112.test.mjs",
+        "tests/conservation-persistence-ui-v112.test.mjs",
+        "tests/hunter-customization-v146.test.mjs",
+        "tests/hunt-trophy-conservation-v285.test.mjs",
+        "tests/hunt-harvest-runtime-v111.test.mjs",
+        "tests/hunt-field-stash-runtime-v112.test.mjs",
+        "tests/hunt-exploration-save-runtime.test.mjs"
+      ],
+      "command": "node --experimental-strip-types --test --test-reporter=tap --test-concurrency=1 tests/hunt-trophy-partial-art-v286.test.mjs tests/hunt-trophy-sprite-art-v284.test.mjs tests/hunt-corpse-source-work-points-v284.test.mjs tests/hunt-anatomy-ui-v282.test.mjs tests/trophy-conservation-presentation-v271.test.mjs tests/hunt-corpse-source-fragments-v283.test.mjs tests/anatomy-trophy-geometry-v282.test.mjs tests/hunt-anatomy-native-v282.test.mjs tests/harvest-inventory-v112.test.mjs tests/conservation-persistence-ui-v112.test.mjs tests/hunter-customization-v146.test.mjs tests/hunt-trophy-conservation-v285.test.mjs tests/hunt-harvest-runtime-v111.test.mjs tests/hunt-field-stash-runtime-v112.test.mjs tests/hunt-exploration-save-runtime.test.mjs",
+      "log": "tests.tap"
+    },
+    "finalPartialRerun": {
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "tests-partial-final.tap",
+      "reason": "Final test-only cleanup and explicit assertion of the five-donor honor quote15 and tool condition55; product sources unchanged. These6tests are a subset of the185, not additional unique tests."
+    },
+    "finalTestSourceSha256": {
+      "tests/hunt-trophy-partial-art-v286.test.mjs": "42a2dbc859aaedd6c5ef76c92026ae7471decf374f823ce6618a6c5d8262c423",
+      "tests/hunt-trophy-sprite-art-v284.test.mjs": "733be562447f57762d2fe66c72c4a305f32e7056e87270d416e3744f60c261af",
+      "tests/hunt-corpse-source-work-points-v284.test.mjs": "af345143aae5b80c7f3ee4cee7ae0363882d3663c21c8b7cc9df967b6f09e724",
+      "tests/hunt-anatomy-ui-v282.test.mjs": "c05359e43136770312d1bd1215c9881b0baf271e4b521d2e7f20a94c748725c6",
+      "tests/trophy-conservation-presentation-v271.test.mjs": "48d61f3a9f245e2cd4e25b835fca7a240848e2ff98a2ed3a1cf9850e822e08ee",
+      "tests/hunt-corpse-source-fragments-v283.test.mjs": "0a6feb3f0af82d695344d98d16808777bba11e813921a2a23010da1df73f9605",
+      "tests/anatomy-trophy-geometry-v282.test.mjs": "37a4b9d3406c44b6b535163959d54ac57378635574d9012cc2e39932cfa7d25b",
+      "tests/hunt-anatomy-native-v282.test.mjs": "b27196b1a51e51b9fb49b8ee62bd6f5a7f9d9ae17c4082218ac6d826afcdd0fa",
+      "tests/harvest-inventory-v112.test.mjs": "d066fb0c6a5f4e0d2c7573274fe4dd35877a1134428d86f4546c30583f7bc28f",
+      "tests/conservation-persistence-ui-v112.test.mjs": "7c3aa8ef093678bb3fd2bfe7e5e709dd8a6e29b36476ec67f701dd4021c44333",
+      "tests/hunter-customization-v146.test.mjs": "e08a8e441aa5cb59096609a0d38d8a226859ff83a13243b8a7ccc9517a61aa19",
+      "tests/hunt-trophy-conservation-v285.test.mjs": "721e15147e0ffdff3b8b5f6b902070d86c953529e7a121e687808994fd7f493b",
+      "tests/hunt-harvest-runtime-v111.test.mjs": "4f0178a385d4b16415f9adeca009287e4f187ceb7ebf2a7052bc5aa19bcbfac0",
+      "tests/hunt-field-stash-runtime-v112.test.mjs": "279f97912b124943a820bedb3fb0fe5b4411dcf7168472917ebeec7388434e95",
+      "tests/hunt-exploration-save-runtime.test.mjs": "c55a104693ce7026b44195d0dcbeb48e4fe16d00bd0fcdfc88115220d9d0eb02"
+    }
+  },
+  "typecheck": {
+    "targets": [
+      "app/game/AnatomyTrophyGlyphV282.tsx",
+      "app/game/systems/huntTrophySpriteArtV284.ts",
+      "app/game/systems/huntTrophySpriteDataV284.ts",
+      "app/game/systems/huntTrophySpriteDataV286.ts"
+    ],
+    "loadedSources": 1126,
+    "diagnostics": [],
+    "report": "typecheck/typescript-details.json",
+    "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies in sequential workers. Not a full repository tsc or production build."
+  },
+  "eslint": {
+    "files": 11,
+    "errors": 0,
+    "warnings": 0,
+    "report": "eslint-result.json"
+  },
+  "browser": {
+    "report": "conservation/attempt02/report.json",
+    "checks": 22,
+    "passed": 22,
+    "nativeChecks": 7,
+    "nativePassed": 7,
+    "sourceCount": 887,
+    "registeredPngs": 18,
+    "newPngs": 7,
+    "newPngsLoadedBeforeFieldPreload": 7,
+    "workshopGeneratedTotal": 10,
+    "servedAssets": 64,
+    "realSpecimens": 9,
+    "realDonors": 5,
+    "paidJobs": 20,
+    "acceptedGestures": 75,
+    "paidMarks": 70,
+    "remainingMarks": 130,
+    "archiveGroups": 5,
+    "separateChildrenRetained": 4,
+    "remainingJobsAfterArchive": 0,
+    "browserReloads": 2,
+    "returnedRiteHonorQuote": 15,
+    "fieldChildVictoryCompletedNaturally": true,
+    "fieldPartialPngDraws": [
+      0,
+      1,
+      1
+    ],
+    "maxHandPivotError": 3.0517578125e-05,
+    "errors": [],
+    "captures": [
+      {
+        "file": "01-real-return-raw.png",
+        "bytes": 975211,
+        "sha256": "287f73e924d928f51ebb0411313893a5860a5539acd08afada4ae1b6888961d6"
+      },
+      {
+        "file": "02-cleaning-paid-paused.png",
+        "bytes": 64568,
+        "sha256": "a16b4b34d9c0f65515f9f5471f2d6fd7d35c8412173d39696427879df56a7b11"
+      },
+      {
+        "file": "03-paused-after-browser-reload.png",
+        "bytes": 64619,
+        "sha256": "19f2e374de8eb4993a68a69b7e5946f40d4b6689db7f14e7ceb7d0df086e5af4"
+      },
+      {
+        "file": "04-real-stage-cleaned.png",
+        "bytes": 1008493,
+        "sha256": "094f7ccbc9d5f4cfa865832b715720f022da672ed7cf825a57f0dbcdecc898cc"
+      },
+      {
+        "file": "07-real-stage-mounted.png",
+        "bytes": 1046555,
+        "sha256": "190da1aee81e824648eb00d3dc4637fb3f94f079a62f0689f68d137be5f8d7c7"
+      },
+      {
+        "file": "08-full-and-partial-permanent-reserve.png",
+        "bytes": 1033773,
+        "sha256": "2ea0888e4f14f6dabd5fa23345da2f0fd751f82580e6b920c9de99e4d728c167"
+      },
+      {
+        "file": "09-permanent-reserve-after-reload.png",
+        "bytes": 1015776,
+        "sha256": "a54e201ec47374ca2b7171e8459ca9c5d57d07857ca7f0a703e233255c1fc240"
+      },
+      {
+        "file": "10-hellhound-partial-jaw-native-cut-held-victory.png",
+        "bytes": 138324,
+        "sha256": "7ff4b25629fa5d05824d5c82440ee1a741faa2f96496938a6c90f153fc6c1ca4"
+      }
+    ],
+    "visualReviewByRoot": [
+      "07-real-stage-mounted.png",
+      "09-permanent-reserve-after-reload.png",
+      "10-hellhound-partial-jaw-native-cut-held-victory.png"
+    ]
+  },
+  "finalSourceDriftCheck": [],
+  "finalArtDriftCheck": [],
+  "diagnosticsPreserved": {
+    "diagnostics/tests-attempt01.tap": "Two harness assertions corrected: bind the local HuntCanvas restoration helper rather than reexporting a non-existing system symbol; account for completed jobs retiring during archive.",
+    "diagnostics/tests-attempt02.tap": "esbuild service stopped while the partial test bundled the large campaign graph redundantly. Mock metadata fixtures were reduced to the art module; the subsequent full185-test run passed.",
+    "conservation/attempt01/report.json": "The copied V285 honor expectation20 was incorrect for five donors. The existing per-donor rule yields15; only the recipe and its explicit regression assertion changed."
+  },
+  "limitations": [
+    "Prepared stages share one cleaned base; no four-image stage sequence is claimed.",
+    "The flattened source body still lacks independently measured masks for some hidden children.",
+    "The controlled fixtures do not demonstrate a full played hunt, a complete campaign or audio listening approval.",
+    "All generated images remain generated-review-draft; minor texture/edge changes are documented.",
+    "Remote CI belongs to a published commit and is reported in the PR after publication; this file records local verified results."
+  ]
+}

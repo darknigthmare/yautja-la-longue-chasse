@@ -1,6 +1,7 @@
 import { GALAXY_SYSTEM_REGISTRY } from "../galaxyRegistry";
 import { galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint } from "../galaxyFlight";
 import { orbitalSignalsInV175 } from "./orbitalSignalsV175";
+import { projectPlanetarySystemV1, validPlanetaryGameTimeV1 } from './planetaryOrbitV1';
 
 /**
  * Cartographie active inspirée de la lecture tactique des cartes spatiales.
@@ -90,11 +91,12 @@ export function scanGalaxySurveyV1(
   existing: readonly GalaxySurveyRecordV1[],
   pulse: GalaxySurveyPulseV1,
   exposureCost: number,
+  elapsedGameMs?: number,
 ): GalaxySurveyResultV1 {
   const deny = (message: string): GalaxySurveyResultV1 =>
     ({ accepted: false, journal: [...existing], message, newBodyIds: [], newSignalIds: [] });
   const system = GALAXY_SYSTEM_REGISTRY.find(entry => entry.id === pulse.systemId);
-  if (!system || !record(pulse.position) ||
+  if ((elapsedGameMs !== undefined && !validPlanetaryGameTimeV1(elapsedGameMs)) || !system || !record(pulse.position) ||
       !validNumber(pulse.position.x, 0, 100) || !validNumber(pulse.position.y, 0, 100) ||
       !validNumber(pulse.aspect, 0.25, 10) ||
       !validInteger(exposureCost, 1, 100)) return deny("Coordonnées de balayage invalides.");
@@ -105,7 +107,8 @@ export function scanGalaxySurveyV1(
   const ship = galaxyFlightPointFromMapPosition(pulse.position, pulse.aspect);
   const closeTo = (point: GalaxyFlightPoint) =>
     isGalaxyFlightNear(ship, galaxyFlightPointFromMapPosition(point, pulse.aspect), GALAXY_SURVEY_RADIUS_V1);
-  const newBodyIds = system.bodies
+  const bodies = elapsedGameMs === undefined ? system.bodies : projectPlanetarySystemV1(system.bodies, elapsedGameMs);
+  const newBodyIds = bodies
     .filter(body => closeTo(body.position) && !old?.bodyIds.includes(body.id))
     .map(body => body.id);
   const newSignalIds = orbitalSignalsInV175(system.id)

@@ -1,0 +1,68 @@
+{
+  "artifactId": 16516050282,
+  "runId": 48768225846,
+  "sourceCommit": "b1b95cb70b925251f4edcd374646c47f3459d24c",
+  "bytes": 1365767,
+  "sha256": "af946aff34a6a032c530e6ef2db046cefbc2f98cb7ff3d2e16c7328a54443e6e",
+  "apiDigest": "sha256:af946aff34a6a032c530e6ef2db046cefbc2f98cb7ff3d2e16c7328a54443e6e",
+  "matchesApiDigest": true,
+  "crc": "PASS",
+  "members": [
+    {
+      "path": "qa-asset-raccords-20261120/catalogue-presence.json",
+      "bytes": 604820,
+      "crc32": "f8d2a8ec"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/current-catalogue-inputs-20261203.json",
+      "bytes": 823291,
+      "crc32": "e64ba7e7"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/consolidation-regressions.log",
+      "bytes": 10183,
+      "crc32": "d6f43316"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/current-source-check.log",
+      "bytes": 300,
+      "crc32": "197f51e2"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/materialization-candidate.json",
+      "bytes": 944232,
+      "crc32": "9b3e692f"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/materialization-catalogue.json",
+      "bytes": 823291,
+      "crc32": "e64ba7e7"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/runtime-generator-receipt.json",
+      "bytes": 1437,
+      "crc32": "81557c8b"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/runtime-generator.log",
+      "bytes": 262,
+      "crc32": "3a665e12"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+      "bytes": 1391312,
+      "crc32": "c9ceb339"
+    },
+    {
+      "path": "qa-asset-raccords-20261120/runtime-reproduction.log",
+      "bytes": 184,
+      "crc32": "de0d5f74"
+    },
+    {
+      "path": "qa-bible-final-20261203/runtime-materialization.json",
+      "bytes": 790687,
+      "crc32": "7bf53bc7"
+    }
+  ],
+  "reviewedAtUtc": "2026-12-11T11:03:13.816448+00:00"
+}

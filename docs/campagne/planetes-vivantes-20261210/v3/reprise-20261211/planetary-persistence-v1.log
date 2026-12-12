@@ -1,0 +1,15 @@
+✔ legacy saves migrate only the active clock and retain optional reconnaissance absence (22.282727ms)
+✔ foreign, future or malformed planetary fields are refused and never repaired into empty progress (4.396787ms)
+✔ invalid planetary journal preserves the primary and refuses an older automatic backup (2.58101ms)
+✔ failed confirmation retains the exact departure and another action cannot overwrite it (8.230606ms)
+✔ a concurrent campaign writer prevents the retained candidate from replacing foreign progress (2.626249ms)
+✔ ordinary writers cannot rewind astronomy, delete a sortie or mint a completed visit (4.901308ms)
+✔ a refused contract returning the previous save cannot be acknowledged as the requested action (0.367784ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1686.31543

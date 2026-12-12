@@ -1,0 +1,4117 @@
+[
+  {
+    "from": "scripts/build-preserve-history-v6-20261102.mjs",
+    "specifier": "../tests/helpers/preserve-legacy-snapshot-v6.mjs",
+    "to": "tests/helpers/preserve-legacy-snapshot-v6.mjs"
+  },
+  {
+    "from": "scripts/build-preserve-legacy-baseline.mjs",
+    "specifier": "../tests/helpers/preserve-legacy-snapshot-v6.mjs",
+    "to": "tests/helpers/preserve-legacy-snapshot-v6.mjs"
+  },
+  {
+    "from": "scripts/check-homeworld-publication-history-v112-r7.mjs",
+    "specifier": "./lib/historical-locked-dependencies-20261203.mjs",
+    "to": "scripts/lib/historical-locked-dependencies-20261203.mjs"
+  },
+  {
+    "from": "scripts/lib/historical-locked-dependencies-20261203.mjs",
+    "specifier": "./historical-git.mjs",
+    "to": "scripts/lib/historical-git.mjs"
+  },
+  {
+    "from": "scripts/check-homeworld-publication-history-v112-r7.mjs",
+    "specifier": "./lib/historical-git.mjs",
+    "to": "scripts/lib/historical-git.mjs"
+  },
+  {
+    "from": "scripts/check-homeworld-publication-history-v112-r7.mjs",
+    "specifier": "./lib/historical-node-dependencies.mjs",
+    "to": "scripts/lib/historical-node-dependencies.mjs"
+  },
+  {
+    "from": "scripts/lib/historical-node-dependencies.mjs",
+    "specifier": "./historical-git.mjs",
+    "to": "scripts/lib/historical-git.mjs"
+  },
+  {
+    "from": "scripts/check-homeworld-publication-history-v112.mjs",
+    "specifier": "./check-excel-history-v112.mjs",
+    "to": "scripts/check-excel-history-v112.mjs"
+  },
+  {
+    "from": "scripts/check-excel-history-v112.mjs",
+    "specifier": "./lib/historical-document-context-20261203.mjs",
+    "to": "scripts/lib/historical-document-context-20261203.mjs"
+  },
+  {
+    "from": "scripts/lib/historical-document-context-20261203.mjs",
+    "specifier": "./historical-locked-dependencies-20261203.mjs",
+    "to": "scripts/lib/historical-locked-dependencies-20261203.mjs"
+  },
+  {
+    "from": "scripts/lib/historical-document-context-20261203.mjs",
+    "specifier": "./historical-git.mjs",
+    "to": "scripts/lib/historical-git.mjs"
+  },
+  {
+    "from": "scripts/check-excel-history-v112.mjs",
+    "specifier": "./lib/historical-git.mjs",
+    "to": "scripts/lib/historical-git.mjs"
+  },
+  {
+    "from": "scripts/check-homeworld-publication-history-v112.mjs",
+    "specifier": "./lib/historical-git.mjs",
+    "to": "scripts/lib/historical-git.mjs"
+  },
+  {
+    "from": "scripts/check-homeworld-publication-history-v112.mjs",
+    "specifier": "./lib/historical-document-context-20261203.mjs",
+    "to": "scripts/lib/historical-document-context-20261203.mjs"
+  },
+  {
+    "from": "scripts/export-homeworld-npc-casting-v115.mjs",
+    "specifier": "./homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "scripts/export-homeworld-npc-casting-v115.mjs",
+    "specifier": "./homeworld-npc-browser-evidence-v115.mjs",
+    "to": "scripts/homeworld-npc-browser-evidence-v115.mjs"
+  },
+  {
+    "from": "scripts/helpers/npc-medical-view-v115.tsx",
+    "specifier": "../../app/game/ClanShipInterior",
+    "to": "app/game/ClanShipInterior.tsx"
+  },
+  {
+    "from": "scripts/helpers/npc-medical-view-v115.tsx",
+    "specifier": "../../app/game/ShipInterior25D",
+    "to": "app/game/ShipInterior25D.tsx"
+  },
+  {
+    "from": "scripts/helpers/npc-medical-view-v115.tsx",
+    "specifier": "../../app/game/systems/clanShipDocking",
+    "to": "app/game/systems/clanShipDocking.ts"
+  },
+  {
+    "from": "scripts/helpers/npc-medical-view-v115.tsx",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "scripts/helpers/npc-medical-view-v115.tsx",
+    "specifier": "../../app/game/shipCatalogue",
+    "to": "app/game/shipCatalogue.ts"
+  },
+  {
+    "from": "scripts/include-p0p1-ci-inputs-20261109.mjs",
+    "specifier": "./build-audio-manifest.mjs",
+    "to": "scripts/build-audio-manifest.mjs"
+  },
+  {
+    "from": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+    "specifier": "./runtime-audio-generation-20261208.mjs",
+    "to": "scripts/lib/runtime-audio-generation-20261208.mjs"
+  },
+  {
+    "from": "scripts/lib/runtime-audio-generation-20261208.mjs",
+    "specifier": "./runtime-audio-admission-20261208.mjs",
+    "to": "scripts/lib/runtime-audio-admission-20261208.mjs"
+  },
+  {
+    "from": "scripts/materialize-asset-raccords-20261120.mjs",
+    "specifier": "./lib/runtime-candidate-receipt-20261208.mjs",
+    "to": "scripts/lib/runtime-candidate-receipt-20261208.mjs"
+  },
+  {
+    "from": "scripts/materialize-asset-raccords-20261120.mjs",
+    "specifier": "./lib/exact-runtime-materialization-20261209.mjs",
+    "to": "scripts/lib/exact-runtime-materialization-20261209.mjs"
+  },
+  {
+    "from": "scripts/lib/exact-runtime-materialization-20261209.mjs",
+    "specifier": "./runtime-candidate-receipt-20261208.mjs",
+    "to": "scripts/lib/runtime-candidate-receipt-20261208.mjs"
+  },
+  {
+    "from": "scripts/materialize-bible-runtime-20261203.mjs",
+    "specifier": "./lib/runtime-audio-admission-20261208.mjs",
+    "to": "scripts/lib/runtime-audio-admission-20261208.mjs"
+  },
+  {
+    "from": "scripts/materialize-bible-runtime-20261203.mjs",
+    "specifier": "./lib/runtime-audio-generation-20261208.mjs",
+    "to": "scripts/lib/runtime-audio-generation-20261208.mjs"
+  },
+  {
+    "from": "scripts/materialize-bible-runtime-20261203.mjs",
+    "specifier": "./lib/runtime-audio-mimicry-20261209.mjs",
+    "to": "scripts/lib/runtime-audio-mimicry-20261209.mjs"
+  },
+  {
+    "from": "scripts/qa-asset-raccords-browser-20261120.mjs",
+    "specifier": "./lib/runtime-candidate-receipt-20261208.mjs",
+    "to": "scripts/lib/runtime-candidate-receipt-20261208.mjs"
+  },
+  {
+    "from": "scripts/qa-asset-raccords-browser-20261120.mjs",
+    "specifier": "./lib/native-rig-equipment-observation-20261208.mjs",
+    "to": "scripts/lib/native-rig-equipment-observation-20261208.mjs"
+  },
+  {
+    "from": "scripts/qa-asset-raccords-browser-20261120.mjs",
+    "specifier": "./lib/native-equipment-preloads-20261209.mjs",
+    "to": "scripts/lib/native-equipment-preloads-20261209.mjs"
+  },
+  {
+    "from": "scripts/qa-blooded-temple-v174.mjs",
+    "specifier": "../tests/helpers/blooded-temple-fixture-v174.mjs",
+    "to": "tests/helpers/blooded-temple-fixture-v174.mjs"
+  },
+  {
+    "from": "tests/helpers/blooded-temple-fixture-v174.mjs",
+    "specifier": "./homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/helpers/blooded-temple-fixture-v174.mjs",
+    "specifier": "./solo-v90-played-route.mjs",
+    "to": "tests/helpers/solo-v90-played-route.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v90-played-route.mjs",
+    "specifier": "../../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v90-played-route.mjs",
+    "specifier": "./solo-v70-played-route.mjs",
+    "to": "tests/helpers/solo-v70-played-route.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v70-played-route.mjs",
+    "specifier": "../../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v70-played-route.mjs",
+    "specifier": "./solo-v69-played-route.mjs",
+    "to": "tests/helpers/solo-v69-played-route.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v69-played-route.mjs",
+    "specifier": "../../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v69-played-route.mjs",
+    "specifier": "./solo-v68-played-route.mjs",
+    "to": "tests/helpers/solo-v68-played-route.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v68-played-route.mjs",
+    "specifier": "../../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v68-played-route.mjs",
+    "specifier": "./solo-v67-played-route.mjs",
+    "to": "tests/helpers/solo-v67-played-route.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v67-played-route.mjs",
+    "specifier": "../../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v68-played-route.mjs",
+    "specifier": "./solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v67-campaign-route.mjs",
+    "specifier": "./youth-cage-played-route.mjs",
+    "to": "tests/helpers/youth-cage-played-route.mjs"
+  },
+  {
+    "from": "tests/helpers/youth-cage-played-route.mjs",
+    "specifier": "./youth-patrol-played-route.mjs",
+    "to": "tests/helpers/youth-patrol-played-route.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v67-campaign-route.mjs",
+    "specifier": "./solo-v66-played-route.mjs",
+    "to": "tests/helpers/solo-v66-played-route.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v66-played-route.mjs",
+    "specifier": "../../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/helpers/solo-v67-campaign-route.mjs",
+    "specifier": "./solo-v67-played-route.mjs",
+    "to": "tests/helpers/solo-v67-played-route.mjs"
+  },
+  {
+    "from": "tests/helpers/blooded-temple-fixture-v174.mjs",
+    "specifier": "./quatza-triage-route.mjs",
+    "to": "tests/helpers/quatza-triage-route.mjs"
+  },
+  {
+    "from": "scripts/qa-clan-field-20261103.mjs",
+    "specifier": "./qa-native-public-server-v94-20261203.mjs",
+    "to": "scripts/qa-native-public-server-v94-20261203.mjs"
+  },
+  {
+    "from": "scripts/qa-clan-hull-rights-m044.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-clan-hull-rights-m044.mjs",
+    "specifier": "../tests/helpers/ship-receipt-v161.mjs",
+    "to": "tests/helpers/ship-receipt-v161.mjs"
+  },
+  {
+    "from": "scripts/qa-clan-ship-field-p0p1-20261109.mjs",
+    "specifier": "./lib/qa-hunt-campaign-input-v112.mjs",
+    "to": "scripts/lib/qa-hunt-campaign-input-v112.mjs"
+  },
+  {
+    "from": "scripts/qa-clan-ship-field-p0p1-20261109.mjs",
+    "specifier": "./lib/qa-native-hunt-inspection-20261109.mjs",
+    "to": "scripts/lib/qa-native-hunt-inspection-20261109.mjs"
+  },
+  {
+    "from": "scripts/qa-clan-ship-field-p0p1-20261109.mjs",
+    "specifier": "./lib/qa-clan-field-fixture-20261109.mjs",
+    "to": "scripts/lib/qa-clan-field-fixture-20261109.mjs"
+  },
+  {
+    "from": "scripts/qa-clan-ship-maintenance-20261109.mjs",
+    "specifier": "../tests/helpers/clan-ship-maintenance-fixtures-20261109.mjs",
+    "to": "tests/helpers/clan-ship-maintenance-fixtures-20261109.mjs"
+  },
+  {
+    "from": "scripts/qa-clan-war-command-operations-20261109.mjs",
+    "specifier": "./replay-clan-war-assault-v115.mjs",
+    "to": "scripts/replay-clan-war-assault-v115.mjs"
+  },
+  {
+    "from": "scripts/qa-clan-war-v115-multitab-v151.mjs",
+    "specifier": "./qa-native-public-server-v94-20261203.mjs",
+    "to": "scripts/qa-native-public-server-v94-20261203.mjs"
+  },
+  {
+    "from": "scripts/qa-culture-endgame-v20-20261206.mjs",
+    "specifier": "../tests/helpers/endgame-honor-fixture-v20.mjs",
+    "to": "tests/helpers/endgame-honor-fixture-v20.mjs"
+  },
+  {
+    "from": "tests/helpers/endgame-honor-fixture-v20.mjs",
+    "specifier": "./clan-ship-trophy-hearing-fixture.mjs",
+    "to": "tests/helpers/clan-ship-trophy-hearing-fixture.mjs"
+  },
+  {
+    "from": "tests/helpers/clan-ship-trophy-hearing-fixture.mjs",
+    "specifier": "./homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/helpers/endgame-honor-fixture-v20.mjs",
+    "specifier": "./long-memory-r2-m055.mjs",
+    "to": "tests/helpers/long-memory-r2-m055.mjs"
+  },
+  {
+    "from": "tests/helpers/long-memory-r2-m055.mjs",
+    "specifier": "./elder-workshop-fixture-v172.mjs",
+    "to": "tests/helpers/elder-workshop-fixture-v172.mjs"
+  },
+  {
+    "from": "tests/helpers/elder-workshop-fixture-v172.mjs",
+    "specifier": "./clan-ship-trophy-hearing-fixture.mjs",
+    "to": "tests/helpers/clan-ship-trophy-hearing-fixture.mjs"
+  },
+  {
+    "from": "tests/helpers/elder-workshop-fixture-v172.mjs",
+    "specifier": "./ship-receipt-v161.mjs",
+    "to": "tests/helpers/ship-receipt-v161.mjs"
+  },
+  {
+    "from": "tests/helpers/long-memory-r2-m055.mjs",
+    "specifier": "./clan-ship-trophy-hearing-fixture.mjs",
+    "to": "tests/helpers/clan-ship-trophy-hearing-fixture.mjs"
+  },
+  {
+    "from": "scripts/qa-culture-leader-v20-20261206.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-earth-okavango-browser-v171.mjs",
+    "specifier": "../tests/helpers/earth-okavango-fixture-v171.mjs",
+    "to": "tests/helpers/earth-okavango-fixture-v171.mjs"
+  },
+  {
+    "from": "tests/helpers/earth-okavango-fixture-v171.mjs",
+    "specifier": "./first-interstellar-fixture-v173.mjs",
+    "to": "tests/helpers/first-interstellar-fixture-v173.mjs"
+  },
+  {
+    "from": "tests/helpers/first-interstellar-fixture-v173.mjs",
+    "specifier": "./homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/helpers/first-interstellar-fixture-v173.mjs",
+    "specifier": "./ship-receipt-v161.mjs",
+    "to": "tests/helpers/ship-receipt-v161.mjs"
+  },
+  {
+    "from": "scripts/qa-earth-okavango-browser-v171.mjs",
+    "specifier": "../tests/helpers/earth-field-route.mjs",
+    "to": "tests/helpers/earth-field-route.mjs"
+  },
+  {
+    "from": "scripts/qa-elite-clan-rites-v175.mjs",
+    "specifier": "../tests/helpers/elite-recognition-played-v175.mjs",
+    "to": "tests/helpers/elite-recognition-played-v175.mjs"
+  },
+  {
+    "from": "tests/helpers/elite-recognition-played-v175.mjs",
+    "specifier": "./homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/helpers/elite-recognition-played-v175.mjs",
+    "specifier": "./ship-receipt-v161.mjs",
+    "to": "tests/helpers/ship-receipt-v161.mjs"
+  },
+  {
+    "from": "tests/helpers/elite-recognition-played-v175.mjs",
+    "specifier": "./buried-cradle-return-route.mjs",
+    "to": "tests/helpers/buried-cradle-return-route.mjs"
+  },
+  {
+    "from": "tests/helpers/elite-recognition-played-v175.mjs",
+    "specifier": "./blooded-temple-fixture-v174.mjs",
+    "to": "tests/helpers/blooded-temple-fixture-v174.mjs"
+  },
+  {
+    "from": "scripts/qa-elite-clan-rites-v175.mjs",
+    "specifier": "./qa-elder-mentoring-v168.mjs",
+    "to": "scripts/qa-elder-mentoring-v168.mjs"
+  },
+  {
+    "from": "scripts/qa-elder-mentoring-v168.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-capital-v115.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-capital-v115.mjs",
+    "specifier": "../tests/helpers/solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-childhood-v175.mjs",
+    "specifier": "../tests/helpers/homeworld-childhood-v175.mjs",
+    "to": "tests/helpers/homeworld-childhood-v175.mjs"
+  },
+  {
+    "from": "tests/helpers/homeworld-childhood-v175.mjs",
+    "specifier": "./homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-childhood-v175.mjs",
+    "specifier": "../tests/helpers/youth-patrol-played-route.mjs",
+    "to": "tests/helpers/youth-patrol-played-route.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-city-street-m003.mjs",
+    "specifier": "../tests/helpers/homeworld-childhood-v175.mjs",
+    "to": "tests/helpers/homeworld-childhood-v175.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-city-street-m003.mjs",
+    "specifier": "../tests/helpers/homeworld-city-places-m003.mjs",
+    "to": "tests/helpers/homeworld-city-places-m003.mjs"
+  },
+  {
+    "from": "tests/helpers/homeworld-city-places-m003.mjs",
+    "specifier": "./homeworld-childhood-v175.mjs",
+    "to": "tests/helpers/homeworld-childhood-v175.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-forge-fire-v113.mjs",
+    "specifier": "./homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-forge-fire-v113.mjs",
+    "specifier": "../tests/helpers/solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-marsh-ground-joints-v113.mjs",
+    "specifier": "./homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-marsh-ground-joints-v113.mjs",
+    "specifier": "../tests/helpers/solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-npcs-v115-20261202.mjs",
+    "specifier": "./homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-npcs-v115-20261202.mjs",
+    "specifier": "./homeworld-region-navigation-v68.mjs",
+    "to": "scripts/homeworld-region-navigation-v68.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-npcs-v115-20261202.mjs",
+    "specifier": "../tests/helpers/solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-campaign-browser-v112.mjs",
+    "specifier": "./lib/qa-hunt-campaign-input-v112.mjs",
+    "to": "scripts/lib/qa-hunt-campaign-input-v112.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-campaign-browser-v112.mjs",
+    "specifier": "./lib/qa-hunt-ground-policy-v112.mjs",
+    "to": "scripts/lib/qa-hunt-ground-policy-v112.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-feedback-mounted-v275.mjs",
+    "specifier": "./lib/fixture-global-css-v94.mjs",
+    "to": "scripts/lib/fixture-global-css-v94.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-feedback-mounted-v276.mjs",
+    "specifier": "./lib/fixture-global-css-v94.mjs",
+    "to": "scripts/lib/fixture-global-css-v94.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-feedback-mounted-v277.mjs",
+    "specifier": "./lib/fixture-global-css-v94.mjs",
+    "to": "scripts/lib/fixture-global-css-v94.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+    "specifier": "./qa-native-public-server-v94-20261203.mjs",
+    "to": "scripts/qa-native-public-server-v94-20261203.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-mechanics-browser-v112.mjs",
+    "specifier": "./qa-native-public-server-v94-20261203.mjs",
+    "to": "scripts/qa-native-public-server-v94-20261203.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-mechanics-browser-v112.mjs",
+    "specifier": "./lib/qa-hunt-accessibility-v112.mjs",
+    "to": "scripts/lib/qa-hunt-accessibility-v112.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-mechanics-browser-v112.mjs",
+    "specifier": "./lib/qa-hunt-field-guide-v112.mjs",
+    "to": "scripts/lib/qa-hunt-field-guide-v112.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-mimicry-management-v276.mjs",
+    "specifier": "../tests/helpers/mimicry-native-writer-v276.mjs",
+    "to": "tests/helpers/mimicry-native-writer-v276.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-mimicry-management-v276.mjs",
+    "specifier": "../postcss.config.mjs",
+    "to": "postcss.config.mjs"
+  },
+  {
+    "from": "scripts/qa-hunter-forge-wear-20261121.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-multiclient-v272.mjs",
+    "specifier": "./qa-isles-runtime-observer-v272.mjs",
+    "to": "scripts/qa-isles-runtime-observer-v272.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-multiclient-v272.mjs",
+    "specifier": "./qa-isles-browser-barrier-v272.mjs",
+    "to": "scripts/qa-isles-browser-barrier-v272.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-multiclient-v272.mjs",
+    "specifier": "./qa-native-public-server-v94-20261203.mjs",
+    "to": "scripts/qa-native-public-server-v94-20261203.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-multiclient-v272.mjs",
+    "specifier": "./qa-native-audio-server-20261208.mjs",
+    "to": "scripts/qa-native-audio-server-20261208.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-multiclient-v272.mjs",
+    "specifier": "./serve-isles-room-v1.mjs",
+    "to": "scripts/serve-isles-room-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-multiclient-v272.mjs",
+    "specifier": "./qa-isles-realtime-relay-v269.mjs",
+    "to": "scripts/qa-isles-realtime-relay-v269.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-realtime-relay-v269.mjs",
+    "specifier": "./serve-isles-room-v1.mjs",
+    "to": "scripts/serve-isles-room-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-runtime-observer-v277.test.mjs",
+    "specifier": "./qa-isles-runtime-observer-v272.mjs",
+    "to": "scripts/qa-isles-runtime-observer-v272.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v274.mjs",
+    "specifier": "./qa-isles-three-cost-v274-instrument.mjs",
+    "to": "scripts/qa-isles-three-cost-v274-instrument.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v274-instrument.mjs",
+    "specifier": "./qa-isles-v273-render-profile-instrument.mjs",
+    "to": "scripts/qa-isles-v273-render-profile-instrument.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v274.mjs",
+    "specifier": "./qa-isles-three-cost-v274-runtime.mjs",
+    "to": "scripts/qa-isles-three-cost-v274-runtime.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v274.mjs",
+    "specifier": "./qa-isles-v273-render-profile-runtime.mjs",
+    "to": "scripts/qa-isles-v273-render-profile-runtime.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v274.mjs",
+    "specifier": "./qa-native-public-server-v94-20261203.mjs",
+    "to": "scripts/qa-native-public-server-v94-20261203.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v274.mjs",
+    "specifier": "./qa-native-audio-server-20261208.mjs",
+    "to": "scripts/qa-native-audio-server-20261208.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v274.mjs",
+    "specifier": "./qa-isles-realtime-relay-v269.mjs",
+    "to": "scripts/qa-isles-realtime-relay-v269.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v277.mjs",
+    "specifier": "./qa-isles-three-cost-v274-instrument.mjs",
+    "to": "scripts/qa-isles-three-cost-v274-instrument.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v277.mjs",
+    "specifier": "./qa-isles-three-cost-v274-runtime.mjs",
+    "to": "scripts/qa-isles-three-cost-v274-runtime.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v277.mjs",
+    "specifier": "./qa-isles-v273-render-profile-runtime.mjs",
+    "to": "scripts/qa-isles-v273-render-profile-runtime.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v277.mjs",
+    "specifier": "./qa-native-public-server-v94-20261203.mjs",
+    "to": "scripts/qa-native-public-server-v94-20261203.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v277.mjs",
+    "specifier": "./qa-native-audio-server-20261208.mjs",
+    "to": "scripts/qa-native-audio-server-20261208.mjs"
+  },
+  {
+    "from": "scripts/qa-isles-three-cost-v277.mjs",
+    "specifier": "./qa-isles-realtime-relay-v269.mjs",
+    "to": "scripts/qa-isles-realtime-relay-v269.mjs"
+  },
+  {
+    "from": "scripts/qa-m015-ceremony-audio-20261128.mjs",
+    "specifier": "../tests/helpers/solo-v68-played-route.mjs",
+    "to": "tests/helpers/solo-v68-played-route.mjs"
+  },
+  {
+    "from": "scripts/qa-m015-ceremony-audio-20261128.mjs",
+    "specifier": "../tests/helpers/solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "scripts/qa-mobility-campaign-20261109.mjs",
+    "specifier": "./mobility-qa-driver.mjs",
+    "to": "scripts/mobility-qa-driver.mjs"
+  },
+  {
+    "from": "scripts/qa-mobility-convoys-20261128.mjs",
+    "specifier": "./mobility-qa-driver.mjs",
+    "to": "scripts/mobility-qa-driver.mjs"
+  },
+  {
+    "from": "scripts/qa-npc-medical-v115-20261202.mjs",
+    "specifier": "./helpers/npc-medical-fixture-v115.mjs",
+    "to": "scripts/helpers/npc-medical-fixture-v115.mjs"
+  },
+  {
+    "from": "scripts/qa-o6-novice-departure-r2.mjs",
+    "specifier": "../tests/helpers/legacy-finale-r2.mjs",
+    "to": "tests/helpers/legacy-finale-r2.mjs"
+  },
+  {
+    "from": "tests/helpers/legacy-finale-r2.mjs",
+    "specifier": "./homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/helpers/legacy-finale-r2.mjs",
+    "specifier": "./origin-training-yard-o6.mjs",
+    "to": "tests/helpers/origin-training-yard-o6.mjs"
+  },
+  {
+    "from": "tests/helpers/origin-training-yard-o6.mjs",
+    "specifier": "./homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/helpers/legacy-finale-r2.mjs",
+    "specifier": "./origin-continuation-o6.mjs",
+    "to": "tests/helpers/origin-continuation-o6.mjs"
+  },
+  {
+    "from": "tests/helpers/origin-continuation-o6.mjs",
+    "specifier": "./elite-recognition-played-v175.mjs",
+    "to": "tests/helpers/elite-recognition-played-v175.mjs"
+  },
+  {
+    "from": "tests/helpers/origin-continuation-o6.mjs",
+    "specifier": "./origin-training-yard-o6.mjs",
+    "to": "tests/helpers/origin-training-yard-o6.mjs"
+  },
+  {
+    "from": "tests/helpers/legacy-finale-r2.mjs",
+    "specifier": "./senior-rite-campaign.mjs",
+    "to": "tests/helpers/senior-rite-campaign.mjs"
+  },
+  {
+    "from": "tests/helpers/senior-rite-campaign.mjs",
+    "specifier": "./elite-recognition-played-v175.mjs",
+    "to": "tests/helpers/elite-recognition-played-v175.mjs"
+  },
+  {
+    "from": "tests/helpers/senior-rite-campaign.mjs",
+    "specifier": "./clan-ship-trophy-hearing-fixture.mjs",
+    "to": "tests/helpers/clan-ship-trophy-hearing-fixture.mjs"
+  },
+  {
+    "from": "tests/helpers/senior-rite-campaign.mjs",
+    "specifier": "./long-memory-r2-m055.mjs",
+    "to": "tests/helpers/long-memory-r2-m055.mjs"
+  },
+  {
+    "from": "tests/helpers/legacy-finale-r2.mjs",
+    "specifier": "./ship-receipt-v161.mjs",
+    "to": "tests/helpers/ship-receipt-v161.mjs"
+  },
+  {
+    "from": "scripts/qa-o6-novice-departure-r2.mjs",
+    "specifier": "./homeworld-region-navigation-v68.mjs",
+    "to": "scripts/homeworld-region-navigation-v68.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-cohort-race-o6.mjs",
+    "specifier": "../tests/helpers/origin-cohort-race-o6.mjs",
+    "to": "tests/helpers/origin-cohort-race-o6.mjs"
+  },
+  {
+    "from": "tests/helpers/origin-cohort-race-o6.mjs",
+    "specifier": "./origin-first-shock-o6.mjs",
+    "to": "tests/helpers/origin-first-shock-o6.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-continuation-o6.mjs",
+    "specifier": "./homeworld-region-navigation-v68.mjs",
+    "to": "scripts/homeworld-region-navigation-v68.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-continuation-o6.mjs",
+    "specifier": "../tests/helpers/origin-continuation-o6.mjs",
+    "to": "tests/helpers/origin-continuation-o6.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-first-shock-o6.mjs",
+    "specifier": "../tests/helpers/origin-first-shock-o6.mjs",
+    "to": "tests/helpers/origin-first-shock-o6.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-horizons-o6.mjs",
+    "specifier": "./homeworld-navigation-browser-v77.mjs",
+    "to": "scripts/homeworld-navigation-browser-v77.mjs"
+  },
+  {
+    "from": "scripts/homeworld-navigation-browser-v77.mjs",
+    "specifier": "./homeworld-navigation-browser-v66.mjs",
+    "to": "scripts/homeworld-navigation-browser-v66.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-horizons-o6.mjs",
+    "specifier": "../tests/helpers/origin-horizons-o6.mjs",
+    "to": "tests/helpers/origin-horizons-o6.mjs"
+  },
+  {
+    "from": "tests/helpers/origin-horizons-o6.mjs",
+    "specifier": "./elite-recognition-played-v175.mjs",
+    "to": "tests/helpers/elite-recognition-played-v175.mjs"
+  },
+  {
+    "from": "tests/helpers/origin-horizons-o6.mjs",
+    "specifier": "./origin-continuation-o6.mjs",
+    "to": "tests/helpers/origin-continuation-o6.mjs"
+  },
+  {
+    "from": "tests/helpers/origin-horizons-o6.mjs",
+    "specifier": "./origin-twilight-return-o6.mjs",
+    "to": "tests/helpers/origin-twilight-return-o6.mjs"
+  },
+  {
+    "from": "tests/helpers/origin-twilight-return-o6.mjs",
+    "specifier": "./origin-little-trail-o6.mjs",
+    "to": "tests/helpers/origin-little-trail-o6.mjs"
+  },
+  {
+    "from": "tests/helpers/origin-little-trail-o6.mjs",
+    "specifier": "./origin-rival-race-o6.mjs",
+    "to": "tests/helpers/origin-rival-race-o6.mjs"
+  },
+  {
+    "from": "tests/helpers/origin-rival-race-o6.mjs",
+    "specifier": "./origin-town-bell-o6.mjs",
+    "to": "tests/helpers/origin-town-bell-o6.mjs"
+  },
+  {
+    "from": "tests/helpers/origin-town-bell-o6.mjs",
+    "specifier": "./origin-cohort-race-o6.mjs",
+    "to": "tests/helpers/origin-cohort-race-o6.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-little-trail-o6.mjs",
+    "specifier": "./homeworld-navigation-browser-v77.mjs",
+    "to": "scripts/homeworld-navigation-browser-v77.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-little-trail-o6.mjs",
+    "specifier": "../tests/helpers/origin-little-trail-o6.mjs",
+    "to": "tests/helpers/origin-little-trail-o6.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-rival-race-o6.mjs",
+    "specifier": "./homeworld-navigation-browser-v77.mjs",
+    "to": "scripts/homeworld-navigation-browser-v77.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-rival-race-o6.mjs",
+    "specifier": "../tests/helpers/origin-rival-race-o6.mjs",
+    "to": "tests/helpers/origin-rival-race-o6.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-town-bell-o6.mjs",
+    "specifier": "./homeworld-navigation-browser-v77.mjs",
+    "to": "scripts/homeworld-navigation-browser-v77.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-town-bell-o6.mjs",
+    "specifier": "../tests/helpers/origin-town-bell-o6.mjs",
+    "to": "tests/helpers/origin-town-bell-o6.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-twilight-return-o6.mjs",
+    "specifier": "./homeworld-navigation-browser-v77.mjs",
+    "to": "scripts/homeworld-navigation-browser-v77.mjs"
+  },
+  {
+    "from": "scripts/qa-origin-twilight-return-o6.mjs",
+    "specifier": "../tests/helpers/origin-twilight-return-o6.mjs",
+    "to": "tests/helpers/origin-twilight-return-o6.mjs"
+  },
+  {
+    "from": "scripts/qa-oseris-trophy-return-20261128.mjs",
+    "specifier": "./qa-oseris-authored-hunt-v112.mjs",
+    "to": "scripts/qa-oseris-authored-hunt-v112.mjs"
+  },
+  {
+    "from": "scripts/qa-oseris-trophy-return-20261128.mjs",
+    "specifier": "./qa-mycora-loaded-canopy-v112.mjs",
+    "to": "scripts/qa-mycora-loaded-canopy-v112.mjs"
+  },
+  {
+    "from": "scripts/qa-phg-hunt-p0p1-20261109.mjs",
+    "specifier": "./lib/qa-native-hunt-inspection-20261109.mjs",
+    "to": "scripts/lib/qa-native-hunt-inspection-20261109.mjs"
+  },
+  {
+    "from": "scripts/qa-phg-hunt-p0p1-20261109.mjs",
+    "specifier": "./lib/qa-hunt-render-profile.mjs",
+    "to": "scripts/lib/qa-hunt-render-profile.mjs"
+  },
+  {
+    "from": "scripts/qa-player-prosthetics-hunt-return-v1.mjs",
+    "specifier": "./helpers/player-prosthetics-browser-host-v1.mjs",
+    "to": "scripts/helpers/player-prosthetics-browser-host-v1.mjs"
+  },
+  {
+    "from": "scripts/helpers/player-prosthetics-browser-host-v1.mjs",
+    "specifier": "../lib/read-public-asset-v252.mjs",
+    "to": "scripts/lib/read-public-asset-v252.mjs"
+  },
+  {
+    "from": "scripts/qa-player-prosthetics-hunt-return-v1.mjs",
+    "specifier": "./helpers/player-prosthetics-hunt-fixture-v1.mjs",
+    "to": "scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-player-prosthetics-hunt-return-v1.mjs",
+    "specifier": "./helpers/player-prosthetics-clan-browser-v1.mjs",
+    "to": "scripts/helpers/player-prosthetics-clan-browser-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-player-prosthetics-v1.mjs",
+    "specifier": "./helpers/player-prosthetics-browser-host-v1.mjs",
+    "to": "scripts/helpers/player-prosthetics-browser-host-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-player-prosthetics-v1.mjs",
+    "specifier": "./helpers/player-prosthetics-clan-browser-v1.mjs",
+    "to": "scripts/helpers/player-prosthetics-clan-browser-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-preserve-grand-hunts-v6.mjs",
+    "specifier": "./campaign-browser-helpers.mjs",
+    "to": "scripts/campaign-browser-helpers.mjs"
+  },
+  {
+    "from": "scripts/qa-quatza-triad-return-20261121.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-quatza-triad-return-20261121.mjs",
+    "specifier": "../tests/helpers/solo-v90-played-route.mjs",
+    "to": "tests/helpers/solo-v90-played-route.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-capture-worker-v2.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-capture-worker-v2.mjs",
+    "specifier": "../tests/helpers/reserve-capture-runtime-v2.mjs",
+    "to": "tests/helpers/reserve-capture-runtime-v2.mjs"
+  },
+  {
+    "from": "tests/helpers/reserve-capture-runtime-v2.mjs",
+    "specifier": "./homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/helpers/reserve-capture-runtime-v2.mjs",
+    "specifier": "./reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/helpers/reserve-intake-campaign-v1.mjs",
+    "specifier": "./reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-continuation-browser.mjs",
+    "specifier": "./lib/qa-reserve-deployment-browser-v1.mjs",
+    "to": "scripts/lib/qa-reserve-deployment-browser-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-continuation-browser.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-continuation-browser.mjs",
+    "specifier": "../tests/helpers/reserve-rescue-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-rescue-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/helpers/reserve-rescue-campaign-v1.mjs",
+    "specifier": "./reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-hybrid-browser.mjs",
+    "specifier": "./lib/qa-reserve-deployment-browser-v1.mjs",
+    "to": "scripts/lib/qa-reserve-deployment-browser-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-intake-browser.mjs",
+    "specifier": "./lib/qa-reserve-deployment-browser-v1.mjs",
+    "to": "scripts/lib/qa-reserve-deployment-browser-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-intake-browser.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-intake-browser.mjs",
+    "specifier": "../tests/helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-space-itinerary-v159.mjs",
+    "specifier": "./lib/fixture-global-css-v94.mjs",
+    "to": "scripts/lib/fixture-global-css-v94.mjs"
+  },
+  {
+    "from": "scripts/qa-space-itinerary-v159.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-space-itinerary-v159.mjs",
+    "specifier": "../tests/helpers/ship-receipt-v161.mjs",
+    "to": "tests/helpers/ship-receipt-v161.mjs"
+  },
+  {
+    "from": "scripts/qa-space-route-incident-battle-v1.mjs",
+    "specifier": "./lib/fixture-global-css-v94.mjs",
+    "to": "scripts/lib/fixture-global-css-v94.mjs"
+  },
+  {
+    "from": "scripts/qa-space-route-incident-battle-v1.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-space-route-incident-battle-v1.mjs",
+    "specifier": "../tests/helpers/ship-receipt-v161.mjs",
+    "to": "tests/helpers/ship-receipt-v161.mjs"
+  },
+  {
+    "from": "scripts/qa-space-travel-boarding-v1.mjs",
+    "specifier": "./lib/fixture-global-css-v94.mjs",
+    "to": "scripts/lib/fixture-global-css-v94.mjs"
+  },
+  {
+    "from": "scripts/qa-space-travel-boarding-v1.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-space-travel-boarding-v1.mjs",
+    "specifier": "../tests/helpers/ship-receipt-v161.mjs",
+    "to": "tests/helpers/ship-receipt-v161.mjs"
+  },
+  {
+    "from": "scripts/qa-temple-depths-m017.mjs",
+    "specifier": "../tests/helpers/solo-v69-played-route.mjs",
+    "to": "tests/helpers/solo-v69-played-route.mjs"
+  },
+  {
+    "from": "scripts/qa-temple-depths-m017.mjs",
+    "specifier": "../tests/helpers/solo-v90-played-route.mjs",
+    "to": "tests/helpers/solo-v90-played-route.mjs"
+  },
+  {
+    "from": "scripts/qa-temple-depths-m017.mjs",
+    "specifier": "../tests/helpers/solo-v70-played-route.mjs",
+    "to": "tests/helpers/solo-v70-played-route.mjs"
+  },
+  {
+    "from": "scripts/qa-temple-depths-m017.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-temple-mobile-m017.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-temple-mobile-m017.mjs",
+    "specifier": "../tests/helpers/solo-v69-played-route.mjs",
+    "to": "tests/helpers/solo-v69-played-route.mjs"
+  },
+  {
+    "from": "scripts/qa-temple-mobile-m017.mjs",
+    "specifier": "../tests/helpers/solo-v90-played-route.mjs",
+    "to": "tests/helpers/solo-v90-played-route.mjs"
+  },
+  {
+    "from": "scripts/qa-temple-mobile-m017.mjs",
+    "specifier": "../tests/helpers/solo-v70-played-route.mjs",
+    "to": "tests/helpers/solo-v70-played-route.mjs"
+  },
+  {
+    "from": "scripts/qa-triad-roles-m016.mjs",
+    "specifier": "../tests/helpers/solo-v90-played-route.mjs",
+    "to": "tests/helpers/solo-v90-played-route.mjs"
+  },
+  {
+    "from": "scripts/qa-triad-roles-m016.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-triad-roles-m016.mjs",
+    "specifier": "../tests/helpers/solo-v69-played-route.mjs",
+    "to": "tests/helpers/solo-v69-played-route.mjs"
+  },
+  {
+    "from": "scripts/qa-v70-nef-m017.mjs",
+    "specifier": "../tests/helpers/solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "scripts/qa-v70-nef-m017.mjs",
+    "specifier": "../tests/helpers/solo-v70-played-route.mjs",
+    "to": "tests/helpers/solo-v70-played-route.mjs"
+  },
+  {
+    "from": "scripts/qa-w3-s09-campaign-route-20261128.mjs",
+    "specifier": "./homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "scripts/qa-w3-s09-campaign-route-20261128.mjs",
+    "specifier": "./homeworld-navigation-browser-v77.mjs",
+    "to": "scripts/homeworld-navigation-browser-v77.mjs"
+  },
+  {
+    "from": "scripts/qa-w3-s09-campaign-route-20261128.mjs",
+    "specifier": "../tests/helpers/solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "scripts/qa-warp-fjord-w01.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-warp-fortress-w01.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/amengi-campaign-save-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/amengi-campaign-v1.test.mjs",
+    "specifier": "../app/game/systems/amengiCampaignV1.ts",
+    "to": "app/game/systems/amengiCampaignV1.ts"
+  },
+  {
+    "from": "tests/amengi-game-client-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/amengi-player-kit-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/apprentice-mentorship-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/apprentice-mentorship-v2.test.mjs",
+    "specifier": "./fixtures/cadet-mentors-v25/campaign.mjs",
+    "to": "tests/fixtures/cadet-mentors-v25/campaign.mjs"
+  },
+  {
+    "from": "tests/fixtures/cadet-mentors-v25/campaign.mjs",
+    "specifier": "../../helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/apprentice-native-hunt-v3.test.mjs",
+    "specifier": "./helpers/apprentice-native-v3.mjs",
+    "to": "tests/helpers/apprentice-native-v3.mjs"
+  },
+  {
+    "from": "tests/apprentice-native-hunt-v3.test.mjs",
+    "specifier": "./fixtures/apprentice-native-v3/campaign.mjs",
+    "to": "tests/fixtures/apprentice-native-v3/campaign.mjs"
+  },
+  {
+    "from": "tests/apprentice-native-v3.test.mjs",
+    "specifier": "./helpers/apprentice-native-v3.mjs",
+    "to": "tests/helpers/apprentice-native-v3.mjs"
+  },
+  {
+    "from": "tests/apprentice-native-v3.test.mjs",
+    "specifier": "./fixtures/apprentice-native-v3/campaign.mjs",
+    "to": "tests/fixtures/apprentice-native-v3/campaign.mjs"
+  },
+  {
+    "from": "tests/audio-files.test.mjs",
+    "specifier": "../app/game/audioFiles.ts",
+    "to": "app/game/audioFiles.ts"
+  },
+  {
+    "from": "tests/audio-files.test.mjs",
+    "specifier": "../app/game/sound.ts",
+    "to": "app/game/sound.ts"
+  },
+  {
+    "from": "tests/audio-manifest.test.mjs",
+    "specifier": "../scripts/build-audio-manifest.mjs",
+    "to": "scripts/build-audio-manifest.mjs"
+  },
+  {
+    "from": "tests/audio-pack-v54.test.mjs",
+    "specifier": "../app/game/sound.ts",
+    "to": "app/game/sound.ts"
+  },
+  {
+    "from": "tests/audio-pack-v54.test.mjs",
+    "specifier": "../scripts/build-audio-manifest.mjs",
+    "to": "scripts/build-audio-manifest.mjs"
+  },
+  {
+    "from": "tests/bad-blood-native-canvas-v3.test.mjs",
+    "specifier": "./helpers/apprentice-native-v3.mjs",
+    "to": "tests/helpers/apprentice-native-v3.mjs"
+  },
+  {
+    "from": "tests/bad-blood-native-medical-v3.test.mjs",
+    "specifier": "../app/game/systems/playerProstheticsV1.ts",
+    "to": "app/game/systems/playerProstheticsV1.ts"
+  },
+  {
+    "from": "tests/bad-blood-predation-v2.test.mjs",
+    "specifier": "./helpers/first-interstellar-fixture-v173.mjs",
+    "to": "tests/helpers/first-interstellar-fixture-v173.mjs"
+  },
+  {
+    "from": "tests/black-god-v162.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/blooded-temple-v174.test.mjs",
+    "specifier": "./helpers/ship-receipt-v161.mjs",
+    "to": "tests/helpers/ship-receipt-v161.mjs"
+  },
+  {
+    "from": "tests/blooded-temple-v174.test.mjs",
+    "specifier": "./helpers/blooded-temple-fixture-v174.mjs",
+    "to": "tests/helpers/blooded-temple-fixture-v174.mjs"
+  },
+  {
+    "from": "tests/browser/amengi-campaign-v1.fixture.tsx",
+    "specifier": "../../app/game/AmengiCampaignV1",
+    "to": "app/game/AmengiCampaignV1.tsx"
+  },
+  {
+    "from": "tests/browser/amengi-campaign-v1.fixture.tsx",
+    "specifier": "../../app/game/HomeworldHub",
+    "to": "app/game/HomeworldHub.tsx"
+  },
+  {
+    "from": "tests/browser/amengi-campaign-v1.fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/amengi-campaign-v1.fixture.tsx",
+    "specifier": "../../app/game/systems/amengiCampaignV1",
+    "to": "app/game/systems/amengiCampaignV1.ts"
+  },
+  {
+    "from": "tests/browser/amengi-campaign-v1.fixture.tsx",
+    "specifier": "../../app/game/systems/amengiNativeHuntV1",
+    "to": "app/game/systems/amengiNativeHuntV1.ts"
+  },
+  {
+    "from": "tests/browser/amengi-campaign-v1.fixture.tsx",
+    "specifier": "../../app/game/systems/badlandsBaseIntegrationV1",
+    "to": "app/game/systems/badlandsBaseIntegrationV1.ts"
+  },
+  {
+    "from": "tests/browser/amengi-campaign-v1.fixture.tsx",
+    "specifier": "../../app/game/systems/homeworldWorldV77",
+    "to": "app/game/systems/homeworldWorldV77.ts"
+  },
+  {
+    "from": "tests/browser/amengi-campaign-v1.fixture.tsx",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "tests/browser/gauntlet-real-hunt-v142.fixture.tsx",
+    "specifier": "../../app/game/HuntCanvas",
+    "to": "app/game/HuntCanvas.tsx"
+  },
+  {
+    "from": "tests/browser/gauntlet-real-hunt-v142.fixture.tsx",
+    "specifier": "../../app/game/data",
+    "to": "app/game/data.ts"
+  },
+  {
+    "from": "tests/browser/gauntlet-real-hunt-v142.fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/gauntlet-real-hunt-v142.fixture.tsx",
+    "specifier": "../../app/game/systems/activeHuntSave",
+    "to": "app/game/systems/activeHuntSave.ts"
+  },
+  {
+    "from": "tests/browser/gauntlet-real-hunt-v142.fixture.tsx",
+    "specifier": "../../app/game/systems/huntGauntletIdentityV142",
+    "to": "app/game/systems/huntGauntletIdentityV142.ts"
+  },
+  {
+    "from": "tests/browser/homeworld-region-return-result-source-v1.fixture.tsx",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "tests/browser/homeworld-region-return-v1.fixture.tsx",
+    "specifier": "../../app/game/HomeworldRegionHuntV1",
+    "to": "app/game/HomeworldRegionHuntV1.tsx"
+  },
+  {
+    "from": "tests/browser/homeworld-region-return-v1.fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/homeworld-region-return-v1.fixture.tsx",
+    "specifier": "../../app/game/systems/homeworldRegionHuntV1",
+    "to": "app/game/systems/homeworldRegionHuntV1.ts"
+  },
+  {
+    "from": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "specifier": "./hunt-carry-image-comparison-v278.mjs",
+    "to": "tests/browser/hunt-carry-image-comparison-v278.mjs"
+  },
+  {
+    "from": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "specifier": "./hunt-feedback-v270.fixture",
+    "to": "tests/browser/hunt-feedback-v270.fixture.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/HuntCanvas",
+    "to": "app/game/HuntCanvas.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/data",
+    "to": "app/game/data.ts"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/systems/medicompPresentationV270",
+    "to": "app/game/systems/medicompPresentationV270.ts"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/systems/huntRitualPresentationV270",
+    "to": "app/game/systems/huntRitualPresentationV270.ts"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/systems/huntBloodV270",
+    "to": "app/game/systems/huntBloodV270.ts"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/systems/ritesOfHuntV77",
+    "to": "app/game/systems/ritesOfHuntV77.ts"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/userHunterVariants",
+    "to": "app/game/userHunterVariants.ts"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/systems/huntSuspensionPresentationV271",
+    "to": "app/game/systems/huntSuspensionPresentationV271.ts"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/huntFacePerformance",
+    "to": "app/game/huntFacePerformance.ts"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/biomaskStealthEffectsV267",
+    "to": "app/game/biomaskStealthEffectsV267.ts"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/hunterRig",
+    "to": "app/game/hunterRig.ts"
+  },
+  {
+    "from": "tests/browser/hunt-feedback-v270.fixture.tsx",
+    "specifier": "../../app/game/systems/canopyGripPresentationV112",
+    "to": "app/game/systems/canopyGripPresentationV112.ts"
+  },
+  {
+    "from": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "specifier": "../../app/game/systems/ritesOfHuntV77",
+    "to": "app/game/systems/ritesOfHuntV77.ts"
+  },
+  {
+    "from": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "specifier": "../../app/game/systems/huntRitualPresentationV270",
+    "to": "app/game/systems/huntRitualPresentationV270.ts"
+  },
+  {
+    "from": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "specifier": "../../app/game/userHunterVariants",
+    "to": "app/game/userHunterVariants.ts"
+  },
+  {
+    "from": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "specifier": "../../app/game/enemyTrophyGameplayV18",
+    "to": "app/game/enemyTrophyGameplayV18.ts"
+  },
+  {
+    "from": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "specifier": "../../app/game/visionMaterials",
+    "to": "app/game/visionMaterials.ts"
+  },
+  {
+    "from": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "specifier": "../../app/game/huntFacePerformance",
+    "to": "app/game/huntFacePerformance.ts"
+  },
+  {
+    "from": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "specifier": "../../app/game/biomaskStealthEffectsV267",
+    "to": "app/game/biomaskStealthEffectsV267.ts"
+  },
+  {
+    "from": "tests/browser/hunt-carry-visibility-v278.fixture.jsx",
+    "specifier": "../../app/game/systems/canopyGripPresentationV112",
+    "to": "app/game/systems/canopyGripPresentationV112.ts"
+  },
+  {
+    "from": "tests/browser/hunt-lifecycle-v112.fixture.jsx",
+    "specifier": "../../app/game/useMenuGamepad",
+    "to": "app/game/useMenuGamepad.ts"
+  },
+  {
+    "from": "tests/browser/hunt-lifecycle-v112.fixture.jsx",
+    "specifier": "../../app/game/ConservationPanelV112",
+    "to": "app/game/ConservationPanelV112.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-lifecycle-v112.fixture.jsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/hunt-lifecycle-v112.fixture.jsx",
+    "specifier": "../../app/game/systems/huntAccessibilityV112",
+    "to": "app/game/systems/huntAccessibilityV112.ts"
+  },
+  {
+    "from": "tests/browser/hunt-lifecycle-v112.fixture.jsx",
+    "specifier": "../../app/game/data",
+    "to": "app/game/data.ts"
+  },
+  {
+    "from": "tests/browser/hunt-mechanics-v112.fixture.jsx",
+    "specifier": "../../app/game/HuntAccessibilityPanelV112",
+    "to": "app/game/HuntAccessibilityPanelV112.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-mechanics-v112.fixture.jsx",
+    "specifier": "../../app/game/HuntFieldGuideV112",
+    "to": "app/game/HuntFieldGuideV112.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-mechanics-v112.fixture.jsx",
+    "specifier": "../../app/game/ConservationPanelV112",
+    "to": "app/game/ConservationPanelV112.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-mechanics-v112.fixture.jsx",
+    "specifier": "../../app/game/HuntRitesMenuV77",
+    "to": "app/game/HuntRitesMenuV77.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-mechanics-v112.fixture.jsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/hunt-mechanics-v112.fixture.jsx",
+    "specifier": "../../app/game/systems/harvestInventoryV112",
+    "to": "app/game/systems/harvestInventoryV112.ts"
+  },
+  {
+    "from": "tests/browser/hunt-mechanics-v112.fixture.jsx",
+    "specifier": "../../app/game/systems/huntAccessibilityV112",
+    "to": "app/game/systems/huntAccessibilityV112.ts"
+  },
+  {
+    "from": "tests/browser/hunt-mechanics-v112.fixture.jsx",
+    "specifier": "../../app/game/systems/controlBindings",
+    "to": "app/game/systems/controlBindings.ts"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
+    "specifier": "../../app/game/HuntCanvas",
+    "to": "app/game/HuntCanvas.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
+    "specifier": "../../app/game/data",
+    "to": "app/game/data.ts"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
+    "specifier": "../../app/game/sound",
+    "to": "app/game/sound.ts"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
+    "specifier": "../../app/game/enemyTrophyGameplayV18",
+    "to": "app/game/enemyTrophyGameplayV18.ts"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
+    "specifier": "../../app/game/HuntFieldAudioContextV275",
+    "to": "app/game/HuntFieldAudioContextV275.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
+    "specifier": "../../app/globals.css",
+    "to": "app/globals.css"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-native-v275.fixture.jsx",
+    "specifier": "../../app/game/HuntCanvas",
+    "to": "app/game/HuntCanvas.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-native-v275.fixture.jsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-native-v275.fixture.jsx",
+    "specifier": "../../app/game/data",
+    "to": "app/game/data.ts"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-native-v275.fixture.jsx",
+    "specifier": "../../app/game/sound",
+    "to": "app/game/sound.ts"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-native-v275.fixture.jsx",
+    "specifier": "../../app/game/HuntFieldAudioContextV275",
+    "to": "app/game/HuntFieldAudioContextV275.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-mimicry-native-v275.fixture.jsx",
+    "specifier": "../../app/globals.css",
+    "to": "app/globals.css"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-gestures-v281.fixture.jsx",
+    "specifier": "../../app/game/HuntCanvas",
+    "to": "app/game/HuntCanvas.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-gestures-v281.fixture.jsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-gestures-v281.fixture.jsx",
+    "specifier": "../../app/game/data",
+    "to": "app/game/data.ts"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-gestures-v281.fixture.jsx",
+    "specifier": "../../app/game/systems/ritesOfHuntV77",
+    "to": "app/game/systems/ritesOfHuntV77.ts"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-gestures-v281.fixture.jsx",
+    "specifier": "../../app/game/hunterRig",
+    "to": "app/game/hunterRig.ts"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-gestures-v281.fixture.jsx",
+    "specifier": "../../app/game/systems/canopyGripPresentationV112",
+    "to": "app/game/systems/canopyGripPresentationV112.ts"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-gestures-v281.fixture.jsx",
+    "specifier": "../../app/game/systems/huntSuspensionPresentationV271",
+    "to": "app/game/systems/huntSuspensionPresentationV271.ts"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-methods-v281.fixture.jsx",
+    "specifier": "../../app/game/HuntRitesMenuV77",
+    "to": "app/game/HuntRitesMenuV77.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-methods-v281.fixture.jsx",
+    "specifier": "../../app/game/FieldPackV112",
+    "to": "app/game/FieldPackV112.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-methods-v281.fixture.jsx",
+    "specifier": "../../app/game/ConservationPanelV112",
+    "to": "app/game/ConservationPanelV112.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-methods-v281.fixture.jsx",
+    "specifier": "../../app/game/ConservationSpecimenV271",
+    "to": "app/game/ConservationSpecimenV271.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-methods-v281.fixture.jsx",
+    "specifier": "../../app/game/enemyRosterV7",
+    "to": "app/game/enemyRosterV7.ts"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-methods-v281.fixture.jsx",
+    "specifier": "../../app/game/systems/ritesOfHuntV77",
+    "to": "app/game/systems/ritesOfHuntV77.ts"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-methods-v281.fixture.jsx",
+    "specifier": "../../app/game/systems/huntRitesRuntimeV77",
+    "to": "app/game/systems/huntRitesRuntimeV77.ts"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-methods-v281.fixture.jsx",
+    "specifier": "../../app/game/systems/fieldStashV112",
+    "to": "app/game/systems/fieldStashV112.ts"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-methods-v281.fixture.jsx",
+    "specifier": "../../app/game/systems/harvestInventoryV112",
+    "to": "app/game/systems/harvestInventoryV112.ts"
+  },
+  {
+    "from": "tests/browser/hunt-trophy-methods-v281.fixture.jsx",
+    "specifier": "../../app/game/systems/huntTrophyPartsV281",
+    "to": "app/game/systems/huntTrophyPartsV281.ts"
+  },
+  {
+    "from": "tests/browser/menu-native-dialog-20261109.fixture.tsx",
+    "specifier": "../../app/game/useMenuGamepad",
+    "to": "app/game/useMenuGamepad.ts"
+  },
+  {
+    "from": "tests/browser/oseris-trophy-return-20261128.fixture.jsx",
+    "specifier": "../../app/game/GameClient",
+    "to": "app/game/GameClient.tsx"
+  },
+  {
+    "from": "tests/browser/oseris-trophy-return-20261128.fixture.jsx",
+    "specifier": "../../app/game/systems/activeHuntSave",
+    "to": "app/game/systems/activeHuntSave.ts"
+  },
+  {
+    "from": "tests/browser/oseris-trophy-return-20261128.fixture.jsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/oseris-trophy-return-20261128.fixture.jsx",
+    "specifier": "../../app/game/systems/canopyGripPresentationV112",
+    "to": "app/game/systems/canopyGripPresentationV112.ts"
+  },
+  {
+    "from": "tests/browser/oseris-trophy-return-20261128.fixture.jsx",
+    "specifier": "../../app/game/systems/canopyTraversalV112",
+    "to": "app/game/systems/canopyTraversalV112.ts"
+  },
+  {
+    "from": "tests/browser/oseris-trophy-return-20261128.fixture.jsx",
+    "specifier": "../../app/globals.css",
+    "to": "app/globals.css"
+  },
+  {
+    "from": "tests/browser/pit-badlands-preview-v1.fixture.tsx",
+    "specifier": "../../app/game/PitStagePreview",
+    "to": "app/game/PitStagePreview.tsx"
+  },
+  {
+    "from": "tests/browser/pit-badlands-preview-v1.fixture.tsx",
+    "specifier": "../../app/game/systems/pitBadlandsArenaV1",
+    "to": "app/game/systems/pitBadlandsArenaV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/ReserveCaptureExpeditionPanelV2",
+    "to": "app/game/ReserveCaptureExpeditionPanelV2.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/ReserveCaptureExpeditionRunV2",
+    "to": "app/game/ReserveCaptureExpeditionRunV2.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntCommandV1",
+    "to": "app/game/ReserveHuntCommandV1.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntFieldV2",
+    "to": "app/game/ReserveHuntFieldV2.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/systems/hunterModeAppearanceV147",
+    "to": "app/game/systems/hunterModeAppearanceV147.ts"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveCaptureExpeditionV2",
+    "to": "app/game/systems/reserveCaptureExpeditionV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntV1",
+    "to": "app/game/systems/reserveHuntV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntIntakePanelV1",
+    "to": "app/game/ReserveHuntIntakePanelV1.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveCaptureCatalogueV2",
+    "to": "app/game/systems/reserveCaptureCatalogueV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/systems/huntCaptureV2",
+    "to": "app/game/systems/huntCaptureV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/HuntCanvas",
+    "to": "app/game/HuntCanvas.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-capture-v2.fixture.tsx",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntCommandV1",
+    "to": "app/game/ReserveHuntCommandV1.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntFieldV1",
+    "to": "app/game/ReserveHuntFieldV1.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntFieldV2",
+    "to": "app/game/ReserveHuntFieldV2.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntV1",
+    "to": "app/game/systems/reserveHuntV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntSimulationV1",
+    "to": "app/game/systems/reserveHuntSimulationV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntSimulationV2",
+    "to": "app/game/systems/reserveHuntSimulationV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../../app/game/systems/planetInsertion",
+    "to": "app/game/systems/planetInsertion.ts"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../../app/game/systems/huntingHoundsV147",
+    "to": "app/game/systems/huntingHoundsV147.ts"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../../app/game/systems/huntAccessibilityV112",
+    "to": "app/game/systems/huntAccessibilityV112.ts"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntWorldsV2",
+    "to": "app/game/systems/reserveHuntWorldsV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../helpers/reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "tests/browser/reserve-hunt-v2.fixture.tsx",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "specifier": "../../app/game/EndgamePanelV213",
+    "to": "app/game/EndgamePanelV213.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntCommandV1",
+    "to": "app/game/ReserveHuntCommandV1.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntFieldV2",
+    "to": "app/game/ReserveHuntFieldV2.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "specifier": "../../app/game/systems/endgameV213",
+    "to": "app/game/systems/endgameV213.ts"
+  },
+  {
+    "from": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "specifier": "../../app/game/systems/endgameCampaignV213",
+    "to": "app/game/systems/endgameCampaignV213.ts"
+  },
+  {
+    "from": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntV1",
+    "to": "app/game/systems/reserveHuntV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntIntakePanelV1",
+    "to": "app/game/ReserveHuntIntakePanelV1.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntSimulationV1",
+    "to": "app/game/systems/reserveHuntSimulationV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntWorldsV2",
+    "to": "app/game/systems/reserveHuntWorldsV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "specifier": "../helpers/reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "tests/browser/reserve-intake-v1.fixture.tsx",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "tests/browser/skinning-canopy-durable-20261109.fixture.jsx",
+    "specifier": "../../app/game/GameClient",
+    "to": "app/game/GameClient.tsx"
+  },
+  {
+    "from": "tests/browser/skinning-canopy-durable-20261109.fixture.jsx",
+    "specifier": "../../app/game/systems/activeHuntSave",
+    "to": "app/game/systems/activeHuntSave.ts"
+  },
+  {
+    "from": "tests/browser/skinning-canopy-durable-20261109.fixture.jsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/skinning-canopy-durable-20261109.fixture.jsx",
+    "specifier": "../../app/game/systems/canopyGripPresentationV112",
+    "to": "app/game/systems/canopyGripPresentationV112.ts"
+  },
+  {
+    "from": "tests/browser/skinning-canopy-durable-20261109.fixture.jsx",
+    "specifier": "../../app/game/systems/canopyTraversalV112",
+    "to": "app/game/systems/canopyTraversalV112.ts"
+  },
+  {
+    "from": "tests/browser/skinning-canopy-durable-20261109.fixture.jsx",
+    "specifier": "../../app/globals.css",
+    "to": "app/globals.css"
+  },
+  {
+    "from": "tests/browser/trophy-tutorial-v6.fixture.tsx",
+    "specifier": "../../app/game/TrophyTutorialBay",
+    "to": "app/game/TrophyTutorialBay.tsx"
+  },
+  {
+    "from": "tests/browser/trophy-tutorial-v6.fixture.tsx",
+    "specifier": "../../app/game/systems/trophyTutorialV6",
+    "to": "app/game/systems/trophyTutorialV6.ts"
+  },
+  {
+    "from": "tests/browser/trophy-tutorial-v6.fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/campaign-coop-lobby.test.mjs",
+    "specifier": "../app/game/systems/campaignCoopExercise.ts",
+    "to": "app/game/systems/campaignCoopExercise.ts"
+  },
+  {
+    "from": "tests/campaign-coop-lobby.test.mjs",
+    "specifier": "../app/game/systems/campaignCoopLobby.ts",
+    "to": "app/game/systems/campaignCoopLobby.ts"
+  },
+  {
+    "from": "tests/campaign-slots.test.mjs",
+    "specifier": "./fixtures/homeworld-inquiry.mjs",
+    "to": "tests/fixtures/homeworld-inquiry.mjs"
+  },
+  {
+    "from": "tests/campaign-solo-v70.test.mjs",
+    "specifier": "./helpers/solo-v70-played-route.mjs",
+    "to": "tests/helpers/solo-v70-played-route.mjs"
+  },
+  {
+    "from": "tests/campaign-solo-v70.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/canonical-heroes-v20.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/canonical-heroes-v20.test.mjs",
+    "specifier": "./fixtures/apprentice-native-v3/identities.mjs",
+    "to": "tests/fixtures/apprentice-native-v3/identities.mjs"
+  },
+  {
+    "from": "tests/clan-ship-crew-dialogue-ui.test.mjs",
+    "specifier": "./helpers/clan-ship-trophy-hearing-fixture.mjs",
+    "to": "tests/helpers/clan-ship-trophy-hearing-fixture.mjs"
+  },
+  {
+    "from": "tests/clan-ship-crew-dialogue.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/clan-ship-maintenance-diagnostics.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/clan-ship-maintenance-diagnostics.test.mjs",
+    "specifier": "./helpers/clan-ship-maintenance-fixtures-20261109.mjs",
+    "to": "tests/helpers/clan-ship-maintenance-fixtures-20261109.mjs"
+  },
+  {
+    "from": "tests/clan-ship-operations-audio.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/clan-ship-return-escort-ui.test.mjs",
+    "specifier": "./helpers/clan-ship-return-escort-fixture.mjs",
+    "to": "tests/helpers/clan-ship-return-escort-fixture.mjs"
+  },
+  {
+    "from": "tests/helpers/clan-ship-return-escort-fixture.mjs",
+    "specifier": "./homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/clan-war-variant-export-coherence.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/clan-war-w3-s10-campaign-mount.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/companion-medical-paint-clearance-v115.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/companion-recovery-view-v28.test.mjs",
+    "specifier": "./fixtures/cadet-mentors-v25/campaign.mjs",
+    "to": "tests/fixtures/cadet-mentors-v25/campaign.mjs"
+  },
+  {
+    "from": "tests/companion-recovery-view-v28.test.mjs",
+    "specifier": "./fixtures/apprentice-native-v3/identities.mjs",
+    "to": "tests/fixtures/apprentice-native-v3/identities.mjs"
+  },
+  {
+    "from": "tests/companion-residence.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/companion-residence.test.mjs",
+    "specifier": "./helpers/cadet-sparring-v24.mjs",
+    "to": "tests/helpers/cadet-sparring-v24.mjs"
+  },
+  {
+    "from": "tests/companion-wardrobe-v21.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/current-prop-catalogue-20261203.test.mjs",
+    "specifier": "../scripts/materialize-current-prop-catalogue-20261203.mjs",
+    "to": "scripts/materialize-current-prop-catalogue-20261203.mjs"
+  },
+  {
+    "from": "tests/discovery-signals-hud-v112.test.mjs",
+    "specifier": "../app/game/discoverySignalsV112.ts",
+    "to": "app/game/discoverySignalsV112.ts"
+  },
+  {
+    "from": "tests/dlc-build-inputs.test.mjs",
+    "specifier": "../scripts/materialize-dlc-build-inputs.mjs",
+    "to": "scripts/materialize-dlc-build-inputs.mjs"
+  },
+  {
+    "from": "tests/earth-okavango-v171.test.mjs",
+    "specifier": "./helpers/earth-okavango-fixture-v171.mjs",
+    "to": "tests/helpers/earth-okavango-fixture-v171.mjs"
+  },
+  {
+    "from": "tests/elite-recognition-v174.test.mjs",
+    "specifier": "./helpers/elite-recognition-played-v175.mjs",
+    "to": "tests/helpers/elite-recognition-played-v175.mjs"
+  },
+  {
+    "from": "tests/endgame-capture-intake-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/endgame-capture-intake-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/environment-prop-registry-v19.test.mjs",
+    "specifier": "../app/game/environmentPropCatalogue.ts",
+    "to": "app/game/environmentPropCatalogue.ts"
+  },
+  {
+    "from": "tests/environment-prop-registry-v19.test.mjs",
+    "specifier": "./fixtures/environment-prop-raccord-contract-20261120.mjs",
+    "to": "tests/fixtures/environment-prop-raccord-contract-20261120.mjs"
+  },
+  {
+    "from": "tests/excel-history-preservation-v112.test.mjs",
+    "specifier": "../scripts/check-excel-history-v112.mjs",
+    "to": "scripts/check-excel-history-v112.mjs"
+  },
+  {
+    "from": "tests/field-tool-purchase-ui-v111.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/field-tool-purchase-ui-v111.test.mjs",
+    "specifier": "../app/game/systems/fieldToolsV111.ts",
+    "to": "app/game/systems/fieldToolsV111.ts"
+  },
+  {
+    "from": "tests/field-tool-purchase-ui-v111.test.mjs",
+    "specifier": "../app/game/systems/mimicrySaveReferencesV276.ts",
+    "to": "app/game/systems/mimicrySaveReferencesV276.ts"
+  },
+  {
+    "from": "tests/game-client-exploration-persistence.test.mjs",
+    "specifier": "./helpers/game-client-capture-write-v1.mjs",
+    "to": "tests/helpers/game-client-capture-write-v1.mjs"
+  },
+  {
+    "from": "tests/game-client-reserve-capture-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/game-client-reserve-capture-v2.test.mjs",
+    "specifier": "./helpers/game-client-capture-write-v1.mjs",
+    "to": "tests/helpers/game-client-capture-write-v1.mjs"
+  },
+  {
+    "from": "tests/game-client-reserve-capture-v2.test.mjs",
+    "specifier": "./helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/game-client-reserve-capture-v2.test.mjs",
+    "specifier": "./helpers/reserve-capture-runtime-v2.mjs",
+    "to": "tests/helpers/reserve-capture-runtime-v2.mjs"
+  },
+  {
+    "from": "tests/game-client-ship-flow.test.mjs",
+    "specifier": "../app/game/systems/explorationProgress.ts",
+    "to": "app/game/systems/explorationProgress.ts"
+  },
+  {
+    "from": "tests/game-client-ship-flow.test.mjs",
+    "specifier": "../app/game/systems/harvestInventoryV112.ts",
+    "to": "app/game/systems/harvestInventoryV112.ts"
+  },
+  {
+    "from": "tests/game-client-solo-v70-integration.test.mjs",
+    "specifier": "./helpers/solo-v70-played-route.mjs",
+    "to": "tests/helpers/solo-v70-played-route.mjs"
+  },
+  {
+    "from": "tests/game-client-solo-v70-integration.test.mjs",
+    "specifier": "./helpers/solo-v69-played-route.mjs",
+    "to": "tests/helpers/solo-v69-played-route.mjs"
+  },
+  {
+    "from": "tests/game-client-solo-v70-integration.test.mjs",
+    "specifier": "./helpers/solo-v90-played-route.mjs",
+    "to": "tests/helpers/solo-v90-played-route.mjs"
+  },
+  {
+    "from": "tests/game-client-solo-v70-integration.test.mjs",
+    "specifier": "./helpers/solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "tests/game-client-solo-v70-integration.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/game-client-solo-v90-integration.test.mjs",
+    "specifier": "./helpers/solo-v90-played-route.mjs",
+    "to": "tests/helpers/solo-v90-played-route.mjs"
+  },
+  {
+    "from": "tests/game-client-solo-v90-integration.test.mjs",
+    "specifier": "./helpers/solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "tests/game-client-solo-v90-integration.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/game-reserve-expedition-persistence-v107.test.mjs",
+    "specifier": "./helpers/preserve-historical-v6.mjs",
+    "to": "tests/helpers/preserve-historical-v6.mjs"
+  },
+  {
+    "from": "tests/game-reserve-expedition-persistence-v108.test.mjs",
+    "specifier": "./helpers/preserve-historical-v6.mjs",
+    "to": "tests/helpers/preserve-historical-v6.mjs"
+  },
+  {
+    "from": "tests/game-reserve-legacy-parity-v6.test.mjs",
+    "specifier": "./helpers/preserve-legacy-snapshot-v6.mjs",
+    "to": "tests/helpers/preserve-legacy-snapshot-v6.mjs"
+  },
+  {
+    "from": "tests/homeworld-activity-access-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-adjutant-save-m029.test.mjs",
+    "specifier": "./helpers/blooded-temple-fixture-v174.mjs",
+    "to": "tests/helpers/blooded-temple-fixture-v174.mjs"
+  },
+  {
+    "from": "tests/homeworld-adjutant-save-m029.test.mjs",
+    "specifier": "./helpers/ship-receipt-v161.mjs",
+    "to": "tests/helpers/ship-receipt-v161.mjs"
+  },
+  {
+    "from": "tests/homeworld-adjutant-save-m029.test.mjs",
+    "specifier": "./helpers/buried-cradle-return-route.mjs",
+    "to": "tests/helpers/buried-cradle-return-route.mjs"
+  },
+  {
+    "from": "tests/homeworld-build5-origin-residence-integration.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-capital-posts-v115.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-childhood-v175.test.mjs",
+    "specifier": "./helpers/homeworld-childhood-v175.mjs",
+    "to": "tests/helpers/homeworld-childhood-v175.mjs"
+  },
+  {
+    "from": "tests/homeworld-city-street-m003.test.mjs",
+    "specifier": "./helpers/homeworld-childhood-v175.mjs",
+    "to": "tests/helpers/homeworld-childhood-v175.mjs"
+  },
+  {
+    "from": "tests/homeworld-city-street-m003.test.mjs",
+    "specifier": "./helpers/homeworld-city-places-m003.mjs",
+    "to": "tests/helpers/homeworld-city-places-m003.mjs"
+  },
+  {
+    "from": "tests/homeworld-collision-cost-v113.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-connector-detour-history-v113.test.mjs",
+    "specifier": "../scripts/check-homeworld-publication-history-v112-r7.mjs",
+    "to": "scripts/check-homeworld-publication-history-v112-r7.mjs"
+  },
+  {
+    "from": "tests/homeworld-connector-detour-v113.test.mjs",
+    "specifier": "./helpers/cargo-v108-route.mjs",
+    "to": "tests/helpers/cargo-v108-route.mjs"
+  },
+  {
+    "from": "tests/helpers/cargo-v108-route.mjs",
+    "specifier": "./homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-contracts-v68-integration.test.mjs",
+    "specifier": "./helpers/homeworld-interior-point-fixture.mjs",
+    "to": "tests/helpers/homeworld-interior-point-fixture.mjs"
+  },
+  {
+    "from": "tests/homeworld-current-production-v113.test.mjs",
+    "specifier": "../scripts/lib/excel-followup-evidence.mjs",
+    "to": "scripts/lib/excel-followup-evidence.mjs"
+  },
+  {
+    "from": "tests/homeworld-current-production-v113.test.mjs",
+    "specifier": "../scripts/publish-validation-v112.mjs",
+    "to": "scripts/publish-validation-v112.mjs"
+  },
+  {
+    "from": "scripts/publish-validation-v112.mjs",
+    "specifier": "./lib/excel-followup-evidence.mjs",
+    "to": "scripts/lib/excel-followup-evidence.mjs"
+  },
+  {
+    "from": "scripts/publish-validation-v112.mjs",
+    "specifier": "./snapshot-runtime-v112.mjs",
+    "to": "scripts/snapshot-runtime-v112.mjs"
+  },
+  {
+    "from": "scripts/snapshot-runtime-v112.mjs",
+    "specifier": "./lib/excel-followup-evidence.mjs",
+    "to": "scripts/lib/excel-followup-evidence.mjs"
+  },
+  {
+    "from": "scripts/snapshot-runtime-v112.mjs",
+    "specifier": "./lib/v112-hunt-native-scope.mjs",
+    "to": "scripts/lib/v112-hunt-native-scope.mjs"
+  },
+  {
+    "from": "tests/homeworld-current-production-v113.test.mjs",
+    "specifier": "../scripts/snapshot-runtime-v113.mjs",
+    "to": "scripts/snapshot-runtime-v113.mjs"
+  },
+  {
+    "from": "scripts/snapshot-runtime-v113.mjs",
+    "specifier": "./snapshot-runtime-v112.mjs",
+    "to": "scripts/snapshot-runtime-v112.mjs"
+  },
+  {
+    "from": "scripts/snapshot-runtime-v113.mjs",
+    "specifier": "./lib/excel-followup-evidence.mjs",
+    "to": "scripts/lib/excel-followup-evidence.mjs"
+  },
+  {
+    "from": "tests/homeworld-current-production-v113.test.mjs",
+    "specifier": "../scripts/publish-validation-v113.mjs",
+    "to": "scripts/publish-validation-v113.mjs"
+  },
+  {
+    "from": "scripts/publish-validation-v113.mjs",
+    "specifier": "./lib/excel-followup-evidence.mjs",
+    "to": "scripts/lib/excel-followup-evidence.mjs"
+  },
+  {
+    "from": "scripts/publish-validation-v113.mjs",
+    "specifier": "./snapshot-runtime-v113.mjs",
+    "to": "scripts/snapshot-runtime-v113.mjs"
+  },
+  {
+    "from": "scripts/publish-validation-v113.mjs",
+    "specifier": "./publish-validation-v112.mjs",
+    "to": "scripts/publish-validation-v112.mjs"
+  },
+  {
+    "from": "tests/homeworld-ecotones-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-excel-followup-v112.test.mjs",
+    "specifier": "../scripts/check-homeworld-publication-history-v112-r7.mjs",
+    "to": "scripts/check-homeworld-publication-history-v112-r7.mjs"
+  },
+  {
+    "from": "tests/homeworld-excel-history-v112.test.mjs",
+    "specifier": "../scripts/historical-excel-context-homeworld-v112.mjs",
+    "to": "scripts/historical-excel-context-homeworld-v112.mjs"
+  },
+  {
+    "from": "scripts/historical-excel-context-homeworld-v112.mjs",
+    "specifier": "./lib/historical-excel-context.mjs",
+    "to": "scripts/lib/historical-excel-context.mjs"
+  },
+  {
+    "from": "scripts/lib/historical-excel-context.mjs",
+    "specifier": "./historical-git.mjs",
+    "to": "scripts/lib/historical-git.mjs"
+  },
+  {
+    "from": "scripts/lib/historical-excel-context.mjs",
+    "specifier": "./historical-document-context-20261203.mjs",
+    "to": "scripts/lib/historical-document-context-20261203.mjs"
+  },
+  {
+    "from": "scripts/lib/historical-excel-context.mjs",
+    "specifier": "./historical-shared-inputs.mjs",
+    "to": "scripts/lib/historical-shared-inputs.mjs"
+  },
+  {
+    "from": "scripts/lib/historical-shared-inputs.mjs",
+    "specifier": "./historical-git.mjs",
+    "to": "scripts/lib/historical-git.mjs"
+  },
+  {
+    "from": "tests/homeworld-excel-history-v112.test.mjs",
+    "specifier": "../scripts/build-homeworld-followup-v111.mjs",
+    "to": "scripts/build-homeworld-followup-v111.mjs"
+  },
+  {
+    "from": "scripts/build-homeworld-followup-v111.mjs",
+    "specifier": "./lib/excel-followup-evidence.mjs",
+    "to": "scripts/lib/excel-followup-evidence.mjs"
+  },
+  {
+    "from": "scripts/build-homeworld-followup-v111.mjs",
+    "specifier": "./publish-validation-homeworld-v111.mjs",
+    "to": "scripts/publish-validation-homeworld-v111.mjs"
+  },
+  {
+    "from": "scripts/publish-validation-homeworld-v111.mjs",
+    "specifier": "./lib/excel-followup-evidence.mjs",
+    "to": "scripts/lib/excel-followup-evidence.mjs"
+  },
+  {
+    "from": "scripts/publish-validation-homeworld-v111.mjs",
+    "specifier": "./snapshot-runtime-v111.mjs",
+    "to": "scripts/snapshot-runtime-v111.mjs"
+  },
+  {
+    "from": "scripts/snapshot-runtime-v111.mjs",
+    "specifier": "./lib/excel-followup-evidence.mjs",
+    "to": "scripts/lib/excel-followup-evidence.mjs"
+  },
+  {
+    "from": "tests/homeworld-excel-publication-original-v112.test.mjs",
+    "specifier": "../scripts/check-homeworld-publication-history-v112.mjs",
+    "to": "scripts/check-homeworld-publication-history-v112.mjs"
+  },
+  {
+    "from": "tests/homeworld-forge-fire-v113.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-geometry-recovery-integration-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-geometry-recovery-integration-v112.test.mjs",
+    "specifier": "./helpers/homeworld-geometry-upgrade-v112-route.mjs",
+    "to": "tests/helpers/homeworld-geometry-upgrade-v112-route.mjs"
+  },
+  {
+    "from": "tests/helpers/homeworld-geometry-upgrade-v112-route.mjs",
+    "specifier": "../../scripts/historical-excel-context-homeworld-v112.mjs",
+    "to": "scripts/historical-excel-context-homeworld-v112.mjs"
+  },
+  {
+    "from": "tests/helpers/homeworld-geometry-upgrade-v112-route.mjs",
+    "specifier": "./homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-geometry-recovery-matrix-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-geometry-recovery-matrix-v112.test.mjs",
+    "specifier": "./helpers/homeworld-geometry-upgrade-v112-route.mjs",
+    "to": "tests/helpers/homeworld-geometry-upgrade-v112-route.mjs"
+  },
+  {
+    "from": "tests/homeworld-geometry-recovery-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-geometry-recovery-v112.test.mjs",
+    "specifier": "./helpers/homeworld-geometry-upgrade-v112-route.mjs",
+    "to": "tests/helpers/homeworld-geometry-upgrade-v112-route.mjs"
+  },
+  {
+    "from": "tests/homeworld-ground-joints-v112.test.mjs",
+    "specifier": "../scripts/audit-homeworld-spatial-v112.mjs",
+    "to": "scripts/audit-homeworld-spatial-v112.mjs"
+  },
+  {
+    "from": "scripts/audit-homeworld-spatial-v112.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-ground-joints-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-life-v69.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/homeworld-live-guidance-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-marsh-ground-joints-v113.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-mobility-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-mobility-v112.test.mjs",
+    "specifier": "../scripts/historical-excel-context-homeworld-v112.mjs",
+    "to": "scripts/historical-excel-context-homeworld-v112.mjs"
+  },
+  {
+    "from": "tests/homeworld-native-occupations-v115.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-natural-placements-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-natural-rock-faces-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-navigation-cost-v113.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-npc-browser-evidence-v115.test.mjs",
+    "specifier": "../scripts/homeworld-npc-browser-evidence-v115.mjs",
+    "to": "scripts/homeworld-npc-browser-evidence-v115.mjs"
+  },
+  {
+    "from": "tests/homeworld-npc-casting-v115.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/homeworld-npc-renderer-v115.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-public-life-v112.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/homeworld-public-life-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-public-places-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-region-return-game-client-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-resident-dressing-occlusion-20261202.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/homeworld-spatial-v112.test.mjs",
+    "specifier": "../scripts/audit-homeworld-spatial-v112.mjs",
+    "to": "scripts/audit-homeworld-spatial-v112.mjs"
+  },
+  {
+    "from": "tests/homeworld-spatial-v112.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-triad-city-m016.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/homeworld-triad-city-m016.test.mjs",
+    "specifier": "./helpers/solo-v70-played-route.mjs",
+    "to": "tests/helpers/solo-v70-played-route.mjs"
+  },
+  {
+    "from": "tests/homeworld-triad-city-m016.test.mjs",
+    "specifier": "./helpers/solo-v90-played-route.mjs",
+    "to": "tests/helpers/solo-v90-played-route.mjs"
+  },
+  {
+    "from": "tests/homeworld-triad-city-m016.test.mjs",
+    "specifier": "./helpers/solo-v69-played-route.mjs",
+    "to": "tests/helpers/solo-v69-played-route.mjs"
+  },
+  {
+    "from": "tests/homeworld-triad-city-m016.test.mjs",
+    "specifier": "./helpers/quatza-triage-route.mjs",
+    "to": "tests/helpers/quatza-triage-route.mjs"
+  },
+  {
+    "from": "tests/homeworld-village-life-v69.test.mjs",
+    "specifier": "../scripts/homeworld-region-navigation-v68.mjs",
+    "to": "scripts/homeworld-region-navigation-v68.mjs"
+  },
+  {
+    "from": "tests/homeworld-village-service-npcs-v115.test.mjs",
+    "specifier": "../scripts/homeworld-region-navigation-v68.mjs",
+    "to": "scripts/homeworld-region-navigation-v68.mjs"
+  },
+  {
+    "from": "tests/homeworld-world-checkpoint-v77.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/homeworld-world-codex-v77.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/homeworld-world-native-v77.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/homeworld-world-navigation-v77.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/homeworld-world-v77.test.mjs",
+    "specifier": "../scripts/homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "tests/hunt-blood-motion-preference-v277.test.mjs",
+    "specifier": "../app/game/systems/huntBloodV270.ts",
+    "to": "app/game/systems/huntBloodV270.ts"
+  },
+  {
+    "from": "tests/hunt-capture-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/hunt-input-runtime.test.mjs",
+    "specifier": "../app/game/systems/huntPlasmaTargeting.ts",
+    "to": "app/game/systems/huntPlasmaTargeting.ts"
+  },
+  {
+    "from": "tests/hunt-input-runtime.test.mjs",
+    "specifier": "../app/game/systems/huntStructuralBarrierV94.ts",
+    "to": "app/game/systems/huntStructuralBarrierV94.ts"
+  },
+  {
+    "from": "tests/hunt-input-runtime.test.mjs",
+    "specifier": "../app/game/systems/huntSystems.ts",
+    "to": "app/game/systems/huntSystems.ts"
+  },
+  {
+    "from": "tests/hunt-mechanics-workbook-v112.test.mjs",
+    "specifier": "../scripts/build-hunt-mechanics-workbook-v112.mjs",
+    "to": "scripts/build-hunt-mechanics-workbook-v112.mjs"
+  },
+  {
+    "from": "scripts/build-hunt-mechanics-workbook-v112.mjs",
+    "specifier": "./lib/workbook-ooxml.mjs",
+    "to": "scripts/lib/workbook-ooxml.mjs"
+  },
+  {
+    "from": "tests/hunt-melee-combat.test.mjs",
+    "specifier": "../app/game/systems/huntSystems.ts",
+    "to": "app/game/systems/huntSystems.ts"
+  },
+  {
+    "from": "tests/hunt-mimicry-native-v276.test.mjs",
+    "specifier": "./helpers/mimicry-native-writer-v276.mjs",
+    "to": "tests/helpers/mimicry-native-writer-v276.mjs"
+  },
+  {
+    "from": "tests/hunt-projectile-runtime.test.mjs",
+    "specifier": "../app/game/systems/huntSystems.ts",
+    "to": "app/game/systems/huntSystems.ts"
+  },
+  {
+    "from": "tests/hunt-rites-v77.test.mjs",
+    "specifier": "../app/game/systems/ritesOfHuntV77.ts",
+    "to": "app/game/systems/ritesOfHuntV77.ts"
+  },
+  {
+    "from": "tests/hunt-ritual-visibility-v277.test.mjs",
+    "specifier": "../app/game/systems/huntRitualPresentationV270.ts",
+    "to": "app/game/systems/huntRitualPresentationV270.ts"
+  },
+  {
+    "from": "tests/hunt-support-game-client-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/hunt-support-native-v4.test.mjs",
+    "specifier": "./helpers/mimicry-native-writer-v276.mjs",
+    "to": "tests/helpers/mimicry-native-writer-v276.mjs"
+  },
+  {
+    "from": "tests/hunt-support-recovery-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/hunt-trophy-cue-v278.test.mjs",
+    "specifier": "../app/game/systems/huntTrophyCueV278.ts",
+    "to": "app/game/systems/huntTrophyCueV278.ts"
+  },
+  {
+    "from": "tests/hunt-trophy-cue-v279.test.mjs",
+    "specifier": "../app/game/systems/huntTrophyCueV278.ts",
+    "to": "app/game/systems/huntTrophyCueV278.ts"
+  },
+  {
+    "from": "tests/hunter-armor-chromatic-clipping.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/hunter-forge-wear-v172.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/isles-frame-scheduler-v277.test.mjs",
+    "specifier": "../app/game/isles/islesFrameSchedulerV277.ts",
+    "to": "app/game/isles/islesFrameSchedulerV277.ts"
+  },
+  {
+    "from": "tests/isles-presentation-v269.test.mjs",
+    "specifier": "../scripts/serve-isles-room-v1.mjs",
+    "to": "scripts/serve-isles-room-v1.mjs"
+  },
+  {
+    "from": "tests/isles-render-resources-v270.test.mjs",
+    "specifier": "../app/game/isles/islesRenderResourcesV270.ts",
+    "to": "app/game/isles/islesRenderResourcesV270.ts"
+  },
+  {
+    "from": "tests/legacy-finale-r2.test.mjs",
+    "specifier": "./helpers/legacy-finale-r2.mjs",
+    "to": "tests/helpers/legacy-finale-r2.mjs"
+  },
+  {
+    "from": "tests/life-activities-v2.test.mjs",
+    "specifier": "./helpers/first-interstellar-fixture-v173.mjs",
+    "to": "tests/helpers/first-interstellar-fixture-v173.mjs"
+  },
+  {
+    "from": "tests/life-activities-v2.test.mjs",
+    "specifier": "./helpers/war-conquest-r2-m037.mjs",
+    "to": "tests/helpers/war-conquest-r2-m037.mjs"
+  },
+  {
+    "from": "tests/helpers/war-conquest-r2-m037.mjs",
+    "specifier": "./first-interstellar-fixture-v173.mjs",
+    "to": "tests/helpers/first-interstellar-fixture-v173.mjs"
+  },
+  {
+    "from": "tests/life-activities-v2.test.mjs",
+    "specifier": "./helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/life-chronicle-closed-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/life-paths-v1.test.mjs",
+    "specifier": "./helpers/first-interstellar-fixture-v173.mjs",
+    "to": "tests/helpers/first-interstellar-fixture-v173.mjs"
+  },
+  {
+    "from": "tests/life-paths-v1.test.mjs",
+    "specifier": "./helpers/war-conquest-r2-m037.mjs",
+    "to": "tests/helpers/war-conquest-r2-m037.mjs"
+  },
+  {
+    "from": "tests/life-paths-v1.test.mjs",
+    "specifier": "./fixtures/cadet-mentors-v25/campaign.mjs",
+    "to": "tests/fixtures/cadet-mentors-v25/campaign.mjs"
+  },
+  {
+    "from": "tests/mimicry-audio-v275.test.mjs",
+    "specifier": "../scripts/build-audio-manifest.mjs",
+    "to": "scripts/build-audio-manifest.mjs"
+  },
+  {
+    "from": "tests/minor-arcs-v160.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/minor-arcs-v160.test.mjs",
+    "specifier": "./helpers/homeworld-interior-point-fixture.mjs",
+    "to": "tests/helpers/homeworld-interior-point-fixture.mjs"
+  },
+  {
+    "from": "tests/mobility-convoys-20261128.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/mobility-convoys-20261128.test.mjs",
+    "specifier": "../scripts/mobility-qa-driver.mjs",
+    "to": "scripts/mobility-qa-driver.mjs"
+  },
+  {
+    "from": "tests/mobility-forge-delivery.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/mobility-forge-delivery.test.mjs",
+    "specifier": "../scripts/mobility-qa-driver.mjs",
+    "to": "scripts/mobility-qa-driver.mjs"
+  },
+  {
+    "from": "tests/mobility-market-cross-services.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/mount-expeditions-v153.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/mount-riding-v156.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/mount-riding-v156.test.mjs",
+    "specifier": "./helpers/mount-riding-v156-route.mjs",
+    "to": "tests/helpers/mount-riding-v156-route.mjs"
+  },
+  {
+    "from": "tests/mounts-v153.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/nef-rejoin-m017.test.mjs",
+    "specifier": "./helpers/solo-v70-played-route.mjs",
+    "to": "tests/helpers/solo-v70-played-route.mjs"
+  },
+  {
+    "from": "tests/open-travel-settlement-v229.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/origin-cohort-race-o6.test.mjs",
+    "specifier": "./helpers/origin-cohort-race-o6.mjs",
+    "to": "tests/helpers/origin-cohort-race-o6.mjs"
+  },
+  {
+    "from": "tests/origin-continuation-o6.test.mjs",
+    "specifier": "./helpers/origin-continuation-o6.mjs",
+    "to": "tests/helpers/origin-continuation-o6.mjs"
+  },
+  {
+    "from": "tests/origin-departure-o6.test.mjs",
+    "specifier": "./helpers/legacy-finale-r2.mjs",
+    "to": "tests/helpers/legacy-finale-r2.mjs"
+  },
+  {
+    "from": "tests/origin-departure-o6.test.mjs",
+    "specifier": "./helpers/origin-continuation-o6.mjs",
+    "to": "tests/helpers/origin-continuation-o6.mjs"
+  },
+  {
+    "from": "tests/origin-endings-v170.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/origin-endings-v170.test.mjs",
+    "specifier": "./helpers/origin-continuation-o6.mjs",
+    "to": "tests/helpers/origin-continuation-o6.mjs"
+  },
+  {
+    "from": "tests/origin-first-shock-o6.test.mjs",
+    "specifier": "./helpers/origin-first-shock-o6.mjs",
+    "to": "tests/helpers/origin-first-shock-o6.mjs"
+  },
+  {
+    "from": "tests/origin-horizons-o6.test.mjs",
+    "specifier": "./helpers/elite-recognition-played-v175.mjs",
+    "to": "tests/helpers/elite-recognition-played-v175.mjs"
+  },
+  {
+    "from": "tests/origin-horizons-o6.test.mjs",
+    "specifier": "./helpers/origin-horizons-o6.mjs",
+    "to": "tests/helpers/origin-horizons-o6.mjs"
+  },
+  {
+    "from": "tests/origin-little-trail-o6.test.mjs",
+    "specifier": "./helpers/origin-little-trail-o6.mjs",
+    "to": "tests/helpers/origin-little-trail-o6.mjs"
+  },
+  {
+    "from": "tests/origin-rival-race-o6.test.mjs",
+    "specifier": "./helpers/origin-rival-race-o6.mjs",
+    "to": "tests/helpers/origin-rival-race-o6.mjs"
+  },
+  {
+    "from": "tests/origin-rival-race-o6.test.mjs",
+    "specifier": "./helpers/origin-town-bell-o6.mjs",
+    "to": "tests/helpers/origin-town-bell-o6.mjs"
+  },
+  {
+    "from": "tests/origin-town-bell-o6.test.mjs",
+    "specifier": "./helpers/origin-town-bell-o6.mjs",
+    "to": "tests/helpers/origin-town-bell-o6.mjs"
+  },
+  {
+    "from": "tests/origin-twilight-return-o6.test.mjs",
+    "specifier": "./helpers/origin-twilight-return-o6.mjs",
+    "to": "tests/helpers/origin-twilight-return-o6.mjs"
+  },
+  {
+    "from": "tests/origin-twilight-return-o6.test.mjs",
+    "specifier": "./helpers/origin-little-trail-o6.mjs",
+    "to": "tests/helpers/origin-little-trail-o6.mjs"
+  },
+  {
+    "from": "tests/ownership-workshops-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/ownership-workshops-v1.test.mjs",
+    "specifier": "./fixtures/apprentice-native-v3/identities.mjs",
+    "to": "tests/fixtures/apprentice-native-v3/identities.mjs"
+  },
+  {
+    "from": "tests/pit-backward-art-provenance-v112.test.mjs",
+    "specifier": "../scripts/build-pit-backward-art-v112.mjs",
+    "to": "scripts/build-pit-backward-art-v112.mjs"
+  },
+  {
+    "from": "tests/pit-browser-launch-observation-v112.test.mjs",
+    "specifier": "../scripts/lib/pit-observed-launch-v112.mjs",
+    "to": "scripts/lib/pit-observed-launch-v112.mjs"
+  },
+  {
+    "from": "tests/player-prosthetics-browser-reload-v1.test.mjs",
+    "specifier": "../scripts/helpers/player-prosthetics-clan-browser-v1.mjs",
+    "to": "scripts/helpers/player-prosthetics-clan-browser-v1.mjs"
+  },
+  {
+    "from": "tests/player-prosthetics-browser-reload-v1.test.mjs",
+    "specifier": "../app/game/systems/nativeImagePreloadV94.ts",
+    "to": "app/game/systems/nativeImagePreloadV94.ts"
+  },
+  {
+    "from": "tests/player-prosthetics-browser-reload-v1.test.mjs",
+    "specifier": "../app/game/systems/playerProstheticsV1.ts",
+    "to": "app/game/systems/playerProstheticsV1.ts"
+  },
+  {
+    "from": "tests/player-prosthetics-return-v1.test.mjs",
+    "specifier": "../app/game/systems/playerProstheticsV1.ts",
+    "to": "app/game/systems/playerProstheticsV1.ts"
+  },
+  {
+    "from": "tests/player-prosthetics-return-v1.test.mjs",
+    "specifier": "../app/game/systems/playerProstheticsCombatV1.ts",
+    "to": "app/game/systems/playerProstheticsCombatV1.ts"
+  },
+  {
+    "from": "tests/player-prosthetics-return-v1.test.mjs",
+    "specifier": "../app/game/systems/acheronVacuum.ts",
+    "to": "app/game/systems/acheronVacuum.ts"
+  },
+  {
+    "from": "tests/player-prosthetics-return-v1.test.mjs",
+    "specifier": "../app/game/systems/playerProstheticsReturnV1.ts",
+    "to": "app/game/systems/playerProstheticsReturnV1.ts"
+  },
+  {
+    "from": "tests/player-prosthetics-return-v1.test.mjs",
+    "specifier": "../app/game/systems/mimicrySaveReferencesV276.ts",
+    "to": "app/game/systems/mimicrySaveReferencesV276.ts"
+  },
+  {
+    "from": "tests/player-prosthetics-return-v1.test.mjs",
+    "specifier": "../scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs",
+    "to": "scripts/helpers/player-prosthetics-hunt-fixture-v1.mjs"
+  },
+  {
+    "from": "tests/production-evidence-v112.test.mjs",
+    "specifier": "../scripts/publish-validation-v112.mjs",
+    "to": "scripts/publish-validation-v112.mjs"
+  },
+  {
+    "from": "tests/production-evidence-v112.test.mjs",
+    "specifier": "../scripts/snapshot-runtime-v112.mjs",
+    "to": "scripts/snapshot-runtime-v112.mjs"
+  },
+  {
+    "from": "tests/production-evidence-v112.test.mjs",
+    "specifier": "../scripts/lib/v112-hunt-native-scope.mjs",
+    "to": "scripts/lib/v112-hunt-native-scope.mjs"
+  },
+  {
+    "from": "tests/production-evidence-v113.test.mjs",
+    "specifier": "../scripts/snapshot-runtime-v113.mjs",
+    "to": "scripts/snapshot-runtime-v113.mjs"
+  },
+  {
+    "from": "tests/production-evidence-v113.test.mjs",
+    "specifier": "../scripts/publish-validation-v113.mjs",
+    "to": "scripts/publish-validation-v113.mjs"
+  },
+  {
+    "from": "tests/production-pipeline-v94.test.mjs",
+    "specifier": "../scripts/build-production-v94.mjs",
+    "to": "scripts/build-production-v94.mjs"
+  },
+  {
+    "from": "tests/quatza-rij.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/quatza-rij.test.mjs",
+    "specifier": "./helpers/ship-receipt-v161.mjs",
+    "to": "tests/helpers/ship-receipt-v161.mjs"
+  },
+  {
+    "from": "tests/quatza-rij.test.mjs",
+    "specifier": "./helpers/solo-v90-played-route.mjs",
+    "to": "tests/helpers/solo-v90-played-route.mjs"
+  },
+  {
+    "from": "tests/quatza-rij.test.mjs",
+    "specifier": "./helpers/quatza-triage-route.mjs",
+    "to": "tests/helpers/quatza-triage-route.mjs"
+  },
+  {
+    "from": "tests/r7-publication-history-v113.test.mjs",
+    "specifier": "./helpers/historical-installation-20261208.mjs",
+    "to": "tests/helpers/historical-installation-20261208.mjs"
+  },
+  {
+    "from": "tests/r7-publication-history-v113.test.mjs",
+    "specifier": "../scripts/check-homeworld-publication-history-v112-r7.mjs",
+    "to": "scripts/check-homeworld-publication-history-v112-r7.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-catalogue-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-expedition-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-expedition-v2.test.mjs",
+    "specifier": "./helpers/reserve-capture-runtime-v2.mjs",
+    "to": "tests/helpers/reserve-capture-runtime-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-intake-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-intake-v2.test.mjs",
+    "specifier": "./helpers/reserve-capture-runtime-v2.mjs",
+    "to": "tests/helpers/reserve-capture-runtime-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-intake-v2.test.mjs",
+    "specifier": "./helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-native-equipment-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-native-equipment-v2.test.mjs",
+    "specifier": "./helpers/reserve-capture-runtime-v2.mjs",
+    "to": "tests/helpers/reserve-capture-runtime-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-panel-renderer-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-deployment-renderer-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-deployment-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-deployment-v1.test.mjs",
+    "specifier": "./helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-intake-campaign-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-intake-campaign-v1.test.mjs",
+    "specifier": "./helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-intake-renderer-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-intake-renderer-v1.test.mjs",
+    "specifier": "./helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-intake-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-intake-v2.test.mjs",
+    "specifier": "./helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-routing-v1.test.mjs",
+    "specifier": "../app/game/systems/lifeActivitiesV2.ts",
+    "to": "app/game/systems/lifeActivitiesV2.ts"
+  },
+  {
+    "from": "tests/residence-scenes-v154.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/runtime-audio-mimicry-20261209.test.mjs",
+    "specifier": "../scripts/lib/runtime-audio-admission-20261208.mjs",
+    "to": "scripts/lib/runtime-audio-admission-20261208.mjs"
+  },
+  {
+    "from": "tests/runtime-audio-mimicry-20261209.test.mjs",
+    "specifier": "../scripts/lib/runtime-audio-generation-20261208.mjs",
+    "to": "scripts/lib/runtime-audio-generation-20261208.mjs"
+  },
+  {
+    "from": "tests/runtime-audio-mimicry-20261209.test.mjs",
+    "specifier": "../scripts/lib/runtime-audio-mimicry-20261209.mjs",
+    "to": "scripts/lib/runtime-audio-mimicry-20261209.mjs"
+  },
+  {
+    "from": "tests/runtime-candidate-receipt-20261208.test.mjs",
+    "specifier": "../scripts/lib/runtime-candidate-receipt-20261208.mjs",
+    "to": "scripts/lib/runtime-candidate-receipt-20261208.mjs"
+  },
+  {
+    "from": "tests/runtime-candidate-receipt-20261208.test.mjs",
+    "specifier": "../scripts/snapshot-runtime-v113.mjs",
+    "to": "scripts/snapshot-runtime-v113.mjs"
+  },
+  {
+    "from": "tests/runtime-candidate-receipt-20261208.test.mjs",
+    "specifier": "../scripts/lib/exact-runtime-materialization-20261209.mjs",
+    "to": "scripts/lib/exact-runtime-materialization-20261209.mjs"
+  },
+  {
+    "from": "tests/runtime-fingerprint-bounds-v113.test.mjs",
+    "specifier": "../scripts/snapshot-runtime-v112.mjs",
+    "to": "scripts/snapshot-runtime-v112.mjs"
+  },
+  {
+    "from": "tests/runtime-fingerprint-bounds-v113.test.mjs",
+    "specifier": "../scripts/snapshot-runtime-v113.mjs",
+    "to": "scripts/snapshot-runtime-v113.mjs"
+  },
+  {
+    "from": "tests/runtime-replacements-20261203.test.mjs",
+    "specifier": "../scripts/lib/runtime-audio-admission-20261208.mjs",
+    "to": "scripts/lib/runtime-audio-admission-20261208.mjs"
+  },
+  {
+    "from": "tests/runtime-replacements-20261203.test.mjs",
+    "specifier": "../scripts/lib/runtime-audio-generation-20261208.mjs",
+    "to": "scripts/lib/runtime-audio-generation-20261208.mjs"
+  },
+  {
+    "from": "tests/save-social-reconciliation.test.mjs",
+    "specifier": "./helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/tailwind-source-boundary-v94.test.mjs",
+    "specifier": "../scripts/lib/fixture-global-css-v94.mjs",
+    "to": "scripts/lib/fixture-global-css-v94.mjs"
+  },
+  {
+    "from": "tests/temple-depths-m017.test.mjs",
+    "specifier": "./helpers/solo-v69-played-route.mjs",
+    "to": "tests/helpers/solo-v69-played-route.mjs"
+  },
+  {
+    "from": "tests/temple-depths-m017.test.mjs",
+    "specifier": "./helpers/solo-v70-played-route.mjs",
+    "to": "tests/helpers/solo-v70-played-route.mjs"
+  },
+  {
+    "from": "tests/temple-depths-m017.test.mjs",
+    "specifier": "./helpers/solo-v90-played-route.mjs",
+    "to": "tests/helpers/solo-v90-played-route.mjs"
+  },
+  {
+    "from": "tests/temple-depths-m017.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/temple-full-depths-m017.test.mjs",
+    "specifier": "./helpers/solo-v69-played-route.mjs",
+    "to": "tests/helpers/solo-v69-played-route.mjs"
+  },
+  {
+    "from": "tests/temple-full-depths-m017.test.mjs",
+    "specifier": "./helpers/solo-v70-played-route.mjs",
+    "to": "tests/helpers/solo-v70-played-route.mjs"
+  },
+  {
+    "from": "tests/temple-full-depths-m017.test.mjs",
+    "specifier": "./helpers/solo-v90-played-route.mjs",
+    "to": "tests/helpers/solo-v90-played-route.mjs"
+  },
+  {
+    "from": "tests/temple-full-depths-m017.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/trophy-tutorial-save-v6.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/trophy-tutorial-v6.test.mjs",
+    "specifier": "../app/game/systems/trophyTutorialV6.ts",
+    "to": "app/game/systems/trophyTutorialV6.ts"
+  },
+  {
+    "from": "tests/warp-epochs-v165.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/warp-fjord-w01.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/warp-fortress-w01.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/warp-module-bay.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/world-hazard-rendering-20261128.test.mjs",
+    "specifier": "../app/game/worldHazardRendering.ts",
+    "to": "app/game/worldHazardRendering.ts"
+  },
+  {
+    "from": "tests/yautja-place-names.test.mjs",
+    "specifier": "./helpers/solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "tests/yautja-place-names.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-harvest-preview-browser-20261109.mjs",
+    "specifier": "./qa-native-public-server-v94-20261203.mjs",
+    "to": "scripts/qa-native-public-server-v94-20261203.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-ground-campaign-v112.mjs",
+    "specifier": "./lib/qa-hunt-ground-policy-v112.mjs",
+    "to": "scripts/lib/qa-hunt-ground-policy-v112.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-ground-campaign-v112.mjs",
+    "specifier": "./lib/qa-hunt-ground-harvest-v112.mjs",
+    "to": "scripts/lib/qa-hunt-ground-harvest-v112.mjs"
+  },
+  {
+    "from": "scripts/qa-hunt-ground-campaign-v112.mjs",
+    "specifier": "./lib/qa-hunt-full-canopy-route-v112.mjs",
+    "to": "scripts/lib/qa-hunt-full-canopy-route-v112.mjs"
+  },
+  {
+    "from": "tests/browser/hunt-harvest-preview-20261109.fixture.jsx",
+    "specifier": "../../app/game/HuntRitesMenuV77",
+    "to": "app/game/HuntRitesMenuV77.tsx"
+  },
+  {
+    "from": "tests/browser/hunt-harvest-preview-20261109.fixture.jsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/hunt-harvest-preview-20261109.fixture.jsx",
+    "specifier": "../../app/game/systems/anatomyHarvestV112",
+    "to": "app/game/systems/anatomyHarvestV112.ts"
+  },
+  {
+    "from": "tests/browser/hunt-harvest-preview-20261109.fixture.jsx",
+    "specifier": "../../app/game/systems/huntAccessibilityV112",
+    "to": "app/game/systems/huntAccessibilityV112.ts"
+  },
+  {
+    "from": "scripts/qa-reserve-art-worker-v5.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-art-worker-v5.mjs",
+    "specifier": "../tests/helpers/reserve-capture-runtime-v2.mjs",
+    "to": "tests/helpers/reserve-capture-runtime-v2.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-art-worker-v5.mjs",
+    "specifier": "../tests/helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-habitat-browser.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-habitat-browser.mjs",
+    "specifier": "../tests/helpers/reserve-habitat-campaign-v4.mjs",
+    "to": "tests/helpers/reserve-habitat-campaign-v4.mjs"
+  },
+  {
+    "from": "tests/helpers/reserve-habitat-campaign-v4.mjs",
+    "specifier": "./reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-presentation-worker-v3.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-presentation-worker-v3.mjs",
+    "specifier": "../tests/helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-return-worker-v4.mjs",
+    "specifier": "../tests/helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-return-worker-v4.mjs",
+    "specifier": "../tests/helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-return-worker-v4.mjs",
+    "specifier": "../tests/helpers/reserve-rescue-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-rescue-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/browser/reserve-art-v5.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntActorArtV5",
+    "to": "app/game/ReserveHuntActorArtV5.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-art-v5.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntIntakePanelV1",
+    "to": "app/game/ReserveHuntIntakePanelV1.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-art-v5.fixture.tsx",
+    "specifier": "../../app/game/EarthDuelSceneV208",
+    "to": "app/game/EarthDuelSceneV208.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-art-v5.fixture.tsx",
+    "specifier": "../../app/game/systems/endgameCaptureArtV2",
+    "to": "app/game/systems/endgameCaptureArtV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-art-v5.fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/reserve-art-v5.fixture.tsx",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "tests/browser/reserve-art-v5.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntV1",
+    "to": "app/game/systems/reserveHuntV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-art-v5.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveCaptureCatalogueV2",
+    "to": "app/game/systems/reserveCaptureCatalogueV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-art-v5.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntArtCanvasV5",
+    "to": "app/game/systems/reserveHuntArtCanvasV5.ts"
+  },
+  {
+    "from": "tests/browser/reserve-art-v5.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntArtPresentationV5",
+    "to": "app/game/systems/reserveHuntArtPresentationV5.ts"
+  },
+  {
+    "from": "tests/browser/reserve-art-v5.fixture.tsx",
+    "specifier": "../../app/game/data/reserveLiveCapturePosesV5.json",
+    "to": "app/game/data/reserveLiveCapturePosesV5.json"
+  },
+  {
+    "from": "tests/browser/reserve-captive-readability-v6.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntActorArtV5",
+    "to": "app/game/ReserveHuntActorArtV5.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-captive-readability-v6.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveCaptureCatalogueV2",
+    "to": "app/game/systems/reserveCaptureCatalogueV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-captive-readability-v6.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntArtCanvasV5",
+    "to": "app/game/systems/reserveHuntArtCanvasV5.ts"
+  },
+  {
+    "from": "tests/browser/reserve-captive-readability-v6.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntArtPresentationV5",
+    "to": "app/game/systems/reserveHuntArtPresentationV5.ts"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v6-fixture.tsx",
+    "specifier": "../../app/game/EndgamePanelV213",
+    "to": "app/game/EndgamePanelV213.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v6-fixture.tsx",
+    "specifier": "../../app/game/EarthDuelHunterV6",
+    "to": "app/game/EarthDuelHunterV6.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v6-fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v6-fixture.tsx",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v6-fixture.tsx",
+    "specifier": "../../app/game/userHunterVariants",
+    "to": "app/game/userHunterVariants.ts"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v6-fixture.tsx",
+    "specifier": "../../app/game/systems/endgameV213",
+    "to": "app/game/systems/endgameV213.ts"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v6-fixture.tsx",
+    "specifier": "../../app/game/systems/earthFieldHunts",
+    "to": "app/game/systems/earthFieldHunts.ts"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v7-fixture.tsx",
+    "specifier": "../../app/game/EndgamePanelV213",
+    "to": "app/game/EndgamePanelV213.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v7-fixture.tsx",
+    "specifier": "../../app/game/EarthDuelHunterV6",
+    "to": "app/game/EarthDuelHunterV6.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v7-fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v7-fixture.tsx",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v7-fixture.tsx",
+    "specifier": "../../app/game/userHunterVariants",
+    "to": "app/game/userHunterVariants.ts"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v7-fixture.tsx",
+    "specifier": "../../app/game/systems/endgameV213",
+    "to": "app/game/systems/endgameV213.ts"
+  },
+  {
+    "from": "tests/browser/reserve-endgame-hunter-v7-fixture.tsx",
+    "specifier": "../../app/game/systems/earthFieldHunts",
+    "to": "app/game/systems/earthFieldHunts.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v6.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntActorArtV5",
+    "to": "app/game/ReserveHuntActorArtV5.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v6.fixture.tsx",
+    "specifier": "../../app/game/systems/endgameCaptureArtV2",
+    "to": "app/game/systems/endgameCaptureArtV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v6.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntArtCanvasV5",
+    "to": "app/game/systems/reserveHuntArtCanvasV5.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v6.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntArtPresentationV5",
+    "to": "app/game/systems/reserveHuntArtPresentationV5.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v6.fixture.tsx",
+    "specifier": "../../app/game/data/reserveEndgameArtV5.json",
+    "to": "app/game/data/reserveEndgameArtV5.json"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v6.fixture.tsx",
+    "specifier": "../../app/game/data/reserveOriginalFaunaMotionV6.json",
+    "to": "app/game/data/reserveOriginalFaunaMotionV6.json"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntActorArtV5",
+    "to": "app/game/ReserveHuntActorArtV5.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.fixture.tsx",
+    "specifier": "../../app/game/systems/endgameCaptureArtV2",
+    "to": "app/game/systems/endgameCaptureArtV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntArtCanvasV5",
+    "to": "app/game/systems/reserveHuntArtCanvasV5.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntArtPresentationV5",
+    "to": "app/game/systems/reserveHuntArtPresentationV5.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.fixture.tsx",
+    "specifier": "../../app/game/data/reserveEndgameArtV5.json",
+    "to": "app/game/data/reserveEndgameArtV5.json"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.fixture.tsx",
+    "specifier": "../../app/game/data/reserveOriginalFaunaActionsV7.json",
+    "to": "app/game/data/reserveOriginalFaunaActionsV7.json"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.fixture.tsx",
+    "specifier": "../../app/game/data/reserveOriginalFaunaMotionV6.json",
+    "to": "app/game/data/reserveOriginalFaunaMotionV6.json"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.fixture.tsx",
+    "specifier": "./reserve-original-fauna-v7.scenarios",
+    "to": "tests/browser/reserve-original-fauna-v7.scenarios.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.scenarios.ts",
+    "specifier": "../../app/game/systems/reserveHuntSimulationV1",
+    "to": "app/game/systems/reserveHuntSimulationV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.scenarios.ts",
+    "specifier": "../../app/game/systems/reserveHuntSimulationV2",
+    "to": "app/game/systems/reserveHuntSimulationV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.scenarios.ts",
+    "specifier": "../../app/game/systems/reserveHuntV1",
+    "to": "app/game/systems/reserveHuntV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.scenarios.ts",
+    "specifier": "../../app/game/systems/reserveHuntWorldsV2",
+    "to": "app/game/systems/reserveHuntWorldsV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.scenarios.ts",
+    "specifier": "../../app/game/systems/reserveHuntTacticsV1",
+    "to": "app/game/systems/reserveHuntTacticsV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.scenarios.ts",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.scenarios.ts",
+    "specifier": "../../app/game/systems/endgameCaptureArtV2",
+    "to": "app/game/systems/endgameCaptureArtV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.scenarios.ts",
+    "specifier": "../../app/game/systems/reserveOriginalFaunaActionTimelineV7",
+    "to": "app/game/systems/reserveOriginalFaunaActionTimelineV7.ts"
+  },
+  {
+    "from": "tests/browser/reserve-original-fauna-v7.scenarios.ts",
+    "specifier": "../../app/game/systems/reserveHuntArtPresentationV5",
+    "to": "app/game/systems/reserveHuntArtPresentationV5.ts"
+  },
+  {
+    "from": "tests/browser/reserve-presentation-v3.fixture.tsx",
+    "specifier": "../../app/game/ReserveCaptureExpeditionPanelV2",
+    "to": "app/game/ReserveCaptureExpeditionPanelV2.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-presentation-v3.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntCommandV1",
+    "to": "app/game/ReserveHuntCommandV1.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-presentation-v3.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntFieldV2",
+    "to": "app/game/ReserveHuntFieldV2.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-presentation-v3.fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/reserve-presentation-v3.fixture.tsx",
+    "specifier": "../../app/game/sound",
+    "to": "app/game/sound.ts"
+  },
+  {
+    "from": "tests/browser/reserve-presentation-v3.fixture.tsx",
+    "specifier": "../../app/game/systems/sceneAudio",
+    "to": "app/game/systems/sceneAudio.ts"
+  },
+  {
+    "from": "tests/browser/reserve-presentation-v3.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntDeploymentAudioV1",
+    "to": "app/game/systems/reserveHuntDeploymentAudioV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-presentation-v3.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveCaptureExpeditionV2",
+    "to": "app/game/systems/reserveCaptureExpeditionV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-presentation-v3.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntV1",
+    "to": "app/game/systems/reserveHuntV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-presentation-v3.fixture.tsx",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "tests/browser/reserve-return-v4.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntCommandV1",
+    "to": "app/game/ReserveHuntCommandV1.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-return-v4.fixture.tsx",
+    "specifier": "../../app/game/ReserveHuntFieldV2",
+    "to": "app/game/ReserveHuntFieldV2.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-return-v4.fixture.tsx",
+    "specifier": "../../app/game/save",
+    "to": "app/game/save.ts"
+  },
+  {
+    "from": "tests/browser/reserve-return-v4.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntV1",
+    "to": "app/game/systems/reserveHuntV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-return-v4.fixture.tsx",
+    "specifier": "../helpers/reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "tests/browser/reserve-return-v4.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntWorldsV2",
+    "to": "app/game/systems/reserveHuntWorldsV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-return-v4.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntSimulationV1",
+    "to": "app/game/systems/reserveHuntSimulationV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-return-v4.fixture.tsx",
+    "specifier": "../../app/game/types",
+    "to": "app/game/types.ts"
+  },
+  {
+    "from": "tests/reserve-captive-readability-v6.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-availability-v3.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-availability-v3.test.mjs",
+    "specifier": "./helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-v242-protection-v5.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-v242-protection-v5.test.mjs",
+    "specifier": "./helpers/reserve-capture-runtime-v2.mjs",
+    "to": "tests/helpers/reserve-capture-runtime-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-earth-duel-fauna-v7.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-endgame-net-gesture-v7.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-art-canvas-v5.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-art-presentation-v5.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-campaign-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-campaign-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-campaign-v2.test.mjs",
+    "specifier": "./helpers/reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-canopy-campaign-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-canopy-campaign-v1.test.mjs",
+    "specifier": "./helpers/reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-canopy-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-controls-v3.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-deployment-audio-v1.test.mjs",
+    "specifier": "../app/game/systems/reserveHuntDeploymentAudioV1.ts",
+    "to": "app/game/systems/reserveHuntDeploymentAudioV1.ts"
+  },
+  {
+    "from": "tests/reserve-hunt-deployment-composition-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-endgame-art-v5.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-endgame-hunter-v6.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-habitat-all-sectors-v3.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-habitat-all-sectors-v3.test.mjs",
+    "specifier": "./helpers/reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-habitat-campaign-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-habitat-campaign-v1.test.mjs",
+    "specifier": "./helpers/reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-habitat-campaign-v4.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-habitat-campaign-v4.test.mjs",
+    "specifier": "./helpers/reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-habitat-campaign-v4.test.mjs",
+    "specifier": "./helpers/reserve-habitat-campaign-v4.mjs",
+    "to": "tests/helpers/reserve-habitat-campaign-v4.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-habitat-motion-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-habitat-renderer-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-habitat-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-habitat-worlds-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-habitat-worlds-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-medical-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-medical-v1.test.mjs",
+    "specifier": "./helpers/reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-native-mobility-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-native-mobility-v1.test.mjs",
+    "specifier": "./helpers/reserve-capture-runtime-v2.mjs",
+    "to": "tests/helpers/reserve-capture-runtime-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-native-mobility-v1.test.mjs",
+    "specifier": "./helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-presentation-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-presentation-v1.test.mjs",
+    "specifier": "./helpers/reserve-intake-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-intake-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-renderer-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-renderer-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-rescue-campaign-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-rescue-campaign-v1.test.mjs",
+    "specifier": "./helpers/reserve-rescue-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-rescue-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-rescue-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-return-readout-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-return-readout-v1.test.mjs",
+    "specifier": "./helpers/reserve-rescue-campaign-v1.mjs",
+    "to": "tests/helpers/reserve-rescue-campaign-v1.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-simulation-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-simulation-v2.test.mjs",
+    "specifier": "./helpers/reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-tactics-campaign-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-tactics-campaign-v1.test.mjs",
+    "specifier": "./helpers/reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-tactics-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-v1.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-v1.test.mjs",
+    "specifier": "./helpers/ship-receipt-v161.mjs",
+    "to": "tests/helpers/ship-receipt-v161.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-worlds-v2.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-original-fauna-actions-v7.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-original-fauna-motion-v6.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/vercel-static-compaction-v87.test.mjs",
+    "specifier": "../scripts/compact-vercel-static-v87.mjs",
+    "to": "scripts/compact-vercel-static-v87.mjs"
+  },
+  {
+    "from": "scripts/qa-reserve-native-models-browser-v9.mjs",
+    "specifier": "./lib/qa-reserve-deployment-browser-v1.mjs",
+    "to": "scripts/lib/qa-reserve-deployment-browser-v1.mjs"
+  },
+  {
+    "from": "tests/browser/reserve-native-models-v9.fixture.tsx",
+    "specifier": "./reserve-capture-v2.fixture",
+    "to": "tests/browser/reserve-capture-v2.fixture.tsx"
+  },
+  {
+    "from": "tests/browser/reserve-native-models-v9.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntSimulationV1",
+    "to": "app/game/systems/reserveHuntSimulationV1.ts"
+  },
+  {
+    "from": "tests/browser/reserve-native-models-v9.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveHuntWorldsV2",
+    "to": "app/game/systems/reserveHuntWorldsV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-native-models-v9.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveCaptureCatalogueV2",
+    "to": "app/game/systems/reserveCaptureCatalogueV2.ts"
+  },
+  {
+    "from": "tests/browser/reserve-native-models-v9.fixture.tsx",
+    "specifier": "../../app/game/systems/reserveIslesNativeArtV9",
+    "to": "app/game/systems/reserveIslesNativeArtV9.ts"
+  },
+  {
+    "from": "tests/browser/reserve-native-models-v9.fixture.tsx",
+    "specifier": "../helpers/reserve-hunt-driver-v2.mjs",
+    "to": "tests/helpers/reserve-hunt-driver-v2.mjs"
+  },
+  {
+    "from": "tests/reserve-capture-native-preload-v9.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-isles-native-art-v9.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-required-assets-v9.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "tests/reserve-hunt-deployment-native-bounds-v9.test.mjs",
+    "specifier": "./helpers/homeworld-scene-ssr-v78.mjs",
+    "to": "tests/helpers/homeworld-scene-ssr-v78.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-public-spaces-v113.mjs",
+    "specifier": "../tests/helpers/solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-public-spaces-v113.mjs",
+    "specifier": "../tests/helpers/homeworld-geometry-upgrade-v112-route.mjs",
+    "to": "tests/helpers/homeworld-geometry-upgrade-v112-route.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-public-spaces-v113.mjs",
+    "specifier": "./homeworld-qa-model-v64.mjs",
+    "to": "scripts/homeworld-qa-model-v64.mjs"
+  },
+  {
+    "from": "scripts/qa-homeworld-public-spaces-v113.mjs",
+    "specifier": "./snapshot-runtime-v113.mjs",
+    "to": "scripts/snapshot-runtime-v113.mjs"
+  },
+  {
+    "from": "scripts/qa-pit-backward-throws-v113.mjs",
+    "specifier": "./snapshot-runtime-v113.mjs",
+    "to": "scripts/snapshot-runtime-v113.mjs"
+  },
+  {
+    "from": "scripts/qa-pit-backward-throws-v113.mjs",
+    "specifier": "./lib/pit-observed-launch-v112.mjs",
+    "to": "scripts/lib/pit-observed-launch-v112.mjs"
+  },
+  {
+    "from": "scripts/qa-pit-backward-throws-v113.mjs",
+    "specifier": "../tests/helpers/solo-v67-campaign-route.mjs",
+    "to": "tests/helpers/solo-v67-campaign-route.mjs"
+  },
+  {
+    "from": "scripts/qa-pit-backward-throws-v113.mjs",
+    "specifier": "./pit-selection-browser-helpers.mjs",
+    "to": "scripts/pit-selection-browser-helpers.mjs"
+  }
+]

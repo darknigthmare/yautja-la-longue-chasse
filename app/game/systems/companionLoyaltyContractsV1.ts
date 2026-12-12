@@ -1,4 +1,5 @@
 import { ADDITIONAL_HERO_LOYALTY_CONTRACTS_V20 } from './additionalCanonicalHeroesV20';
+import { APPRENTICE_LOYALTY_CONTRACTS_V4 } from './apprenticeFieldLoyaltyV4';
 import type { MissionId } from "../types";
 
 /** V1: six real *campaign field encounters* per recruited original ally.
@@ -2991,7 +2992,11 @@ export const COMPANION_LOYALTY_CONTRACTS_V1 = [
     ]
   },
   ...ADDITIONAL_HERO_LOYALTY_CONTRACTS_V20,
+  ...APPRENTICE_LOYALTY_CONTRACTS_V4,
 ] as const;
+/** Count the authored identities; extending the roster must not invalidate an
+ * otherwise valid owner or require a second loyalty register. */
+export const COMPANION_LOYALTY_CAPACITY_V1 = COMPANION_LOYALTY_CONTRACTS_V1.length;
 export type LoyalPilotIdV1 = typeof COMPANION_LOYALTY_CONTRACTS_V1[number]["id"];
 export const companionLoyaltyContractV1 = (id: unknown) =>
   COMPANION_LOYALTY_CONTRACTS_V1.find(contract=>contract.id===id);

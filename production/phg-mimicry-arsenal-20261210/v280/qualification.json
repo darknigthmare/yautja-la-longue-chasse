@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "release": "PHG-v280",
+  "recordedAtUtc": "2026-12-10T11:31:17.541868+00:00",
+  "sourceBaseCommit": "0d4edafb8f22e1d61247e94b7f127600c6ca77c8",
+  "sourceBaseTree": "61d1cfa79745dee7c90c70f113d8c9e2e7de597d",
+  "qualifiedSourceHashes": {
+    ".github/workflows/modular-weapons-gameplay.yml": "c72e14533598b184edbdc49c74b7c305de322974e5773cb2c622c872d8f1c1e5",
+    ".github/workflows/produced-arsenal-assets.yml": "84c3dd6301a8ea1990905a73e5c6d5f7e7a093e19e45d67d6aa694647f723176",
+    "app/game/HuntCanvas.tsx": "e6cac53fc5856e505a1560ab1f9f00c7f51c07e70481cb9ed6def5cb5b59264c",
+    "app/game/HunterRigPreview.tsx": "78092cec934d896ed5220d0b3fcb6423e0c35b90ac05107e5865288129e1eea6",
+    "app/game/data/producedArsenal.json": "ed7ed7c02f69b101e44ca6fdfdf02c0981251452d02382ea4eaf6caedd2b12f5",
+    "app/game/isles/islesAudioEngineV1.ts": "da6a2be745fc1b93c624a4af578a70ef095dc773ad8851be740c256d61adf3d9",
+    "app/game/isles/islesRemoteHunterV269.ts": "486813690c1dcebea0e7e6c72350a17af0dd5dd1086e15f68882450de5771bff",
+    "app/game/isles/islesSceneV1.ts": "e19e5243506498eef599216e431fec5afad872bb9136ce802fc44939e514280a",
+    "app/game/phgCustomizationReferencesV177.ts": "54facd2a0452b6fdeaa779808500af42b9e563d2643e294558f1df882319d971",
+    "app/game/producedArsenal.ts": "90c63d6ce2ea8bc3e115accd244d63bcc36c332e4142705f5e8e511513f733f4",
+    "app/game/sound.ts": "6b9383109dec0eee651e03f9c85ca405c58d32125e43b16331c945864e999fd1",
+    "app/game/systems/phgOniChainRenderingV280.ts": "7ebcb914c23273d6a0e164f85dd5bead9897b677710c95c579995cd5108993ba",
+    "app/game/systems/weaponModelGameplay.ts": "846357a10c2b381a16792cc6e2d5c346b3f4736593da4d5a5e8087fa059f7b23",
+    "production/modular-weapons-20261207/compiled-arsenal.json": "837a2a631b41ab2f6afe7431cf69eb75f0dfacd95980a670c3be61c781c0a072",
+    "production/modular-weapons-20261207/gameplay/profiles.json": "4f83e62eb40e2d5b144acf5997e6810b05f4187ffb994aedc4957f8a02302041",
+    "production/modular-weapons-20261207/spec.json": "4e03a25ece2e5717a46d447bf58f1b23cafa8a53aba4c7271531dd207fd25ec4",
+    "production/modular-weapons-20261207/specs/exalted-dual-swords-phg.json": "42287c0cde61859118f8ef409886899b8db4332b59aaac94876dcf20a2f63c6d",
+    "production/modular-weapons-20261207/verification.json": "6b0fe314cbf7433c4850359a3daaddbc09c5d0fd1ea4914486381e2845d11d5f",
+    "production/phg-mimicry-arsenal-20261210/v280/art/compiled-revisions.json": "21ea77b2efb459d458b29c6a7270cb62397e3b92f6175dd1db6aaa3d39490950",
+    "production/phg-mimicry-arsenal-20261210/v280/art/generation-review.json": "773ab1c97154c2177003c7f381040d5af09896f08a816c1f47a9d18c16b744dc",
+    "production/phg-mimicry-arsenal-20261210/v280/audio/verify-isles-audio-v280.mjs": "bb66429475f6b8c641dbfa6ae4379b2a1e2ce181174dcface196933ac7bf4345",
+    "public/assets/produced-arsenal/elder-sword-phg-v280.png": "259750797d8e0ffef7e560f9b6a6aa2a7c5b4a62ce1b5078acde4ef77e04d138",
+    "public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png": "d12932916f1fe79fa17d402deedb8767c7065cfa0506e48da4f9b560bfb78fd4",
+    "public/assets/produced-arsenal/previews/elder-sword-phg-v280.webp": "17417c40438fa8f60f528b10c520c9ff0502eae2dcc311a43f3b58f08e48a03b",
+    "public/assets/produced-arsenal/previews/feral-crossbolt-gun-phg-v280.webp": "e68b2450193361363d43b48a26fb95683237f7ca6ecc9f9f57aa428b256e8e54",
+    "public/assets/produced-arsenal/previews/manifest.json": "c5eb3ebbcb8ef765c504a25fe79b1abcc43851215c3c3825ac3a4f07fd3b0cb7",
+    "public/assets/produced-arsenal/previews/war-club-phg-v280.webp": "8de298b6fc245d9a858e1d03ef9b3f37299064a9b9f0d6dc2577ecfb687086e8",
+    "public/assets/produced-arsenal/war-club-phg-v280.png": "90a471ef2149c5028bcbf6751b6a681a49a70db30a56aed8f63cedf3f58ef381",
+    "scripts/build-produced-arsenal-manifest.py": "0c1dfd7c5901a40b18232c32d50ddcf432d8f57c07475b49d5a1ed0d484ded68",
+    "scripts/qa-phg-native-art-v280.mjs": "9bd8f00644cd9d317a0daeb5dba78cb4e0adf94186d54a808635d8364c9adfc5",
+    "scripts/qa-phg-oni-chain-v280.mjs": "782473f65b6a834bae06e80f73d1045903468f6a7b1d4f70ec6a308baf0ca131",
+    "scripts/runtime-v113-inputs.json": "8da35a4a85a1d52097b77a8b99a57f1a0ae6703b62c512fab3a446a19cc0af30",
+    "scripts/test-phg-continuation-v276.mjs": "1f8b5bb47a74d21b9ef4ca3531a9d8d31b8db4ca3d2f685b7a2c1e4ebfec1a0a",
+    "tests/fixtures/phg-native-art-assets-v280.json": "45838ec562bea96bf673eb97faec053af93dcfd2e9d834ecd8417bea242df91a",
+    "tests/golden-angel-scabbard-render-v252.test.mjs": "ed6187e0f2f048ae342277eabd172d042e8d4ae7f776086144a70254e4dfe65c",
+    "tests/hunt-projectile-runtime.test.mjs": "b3274a76c07974dd4f0631df7f5433741082cbe9f2f54256b07c0df393a984bd",
+    "tests/isles-audio-continuity-v280.test.mjs": "7b891e6e05ba8ec3975ffb56aecdcc3c8e97bd92d25d75e0a78be67e43ce50f0",
+    "tests/isles-face-continuity-v280.test.mjs": "eb50e015f3cfea786b995b1160aa83a05644eaafc97b714088eefa220e854e5d",
+    "tests/isles-render-resources-v270.test.mjs": "da309614ecf463e175998b72444d56f553cb39658f1e0b8a8fae2df48d2753c4",
+    "tests/phg-arsenal-native-v275.test.mjs": "c110b0629fcc037733ec5df268f8b3f6082b7a0c44477d9e46fb0f6d6c793be8",
+    "tests/phg-arsenal-v275.test.mjs": "8cee3b9b033b4c53e378e53cdd0d1a95927df25efeb004b6d8afca457d0a1b69",
+    "tests/phg-cover-breakage-native-v280.test.mjs": "c9bb6bd9504551272076a45d11275f10407125f1a3c2deb3a6c4fc5b0a1e0c33",
+    "tests/phg-crossbolt-projector-native-v280.test.mjs": "109d90cbc7e728e9c7389bc267d03ab3edc87c2ebea47fab3d58171f5cc6d77b",
+    "tests/phg-exalted-paired-render-native-v280.test.mjs": "a3f2b477bcdbd4e3462f93f653ab094fb4e375d605f873a0511e0a15014a73b7",
+    "tests/phg-oni-chain-render-v280.test.mjs": "c90f7775c48678e891da39887459404ee0ac95dd6c8c171146320de8f7630399",
+    "tests/phg-produced-arsenal-v275.test.mjs": "6d08b22e315074b30855ed0cb27112c606d1aaf5b314d0731560cae78a675452",
+    "tests/phg-projectile-boundaries-native-v280.test.mjs": "c9ba90c60ff08cc6252b5e86d6a8b198b7791834fe20dfa96317c8dc7fe57728",
+    "tests/phg-visual-revisions-v280.test.mjs": "1114897e6b13cf0dd03b4a5361fb630f1ad093a804a2f4a595c046e9833d5a88",
+    "tests/produced-arsenal-ci-inputs.test.mjs": "87e7ee44648791b6a9426088d7e1d683734072be5dbde29d72deb6db07590e5c",
+    "tests/produced-arsenal-render.test.mjs": "82408a0e917d512c6e4815a4a5a1f857830aac3782344888a1fd819b30162341"
+  },
+  "localQualificationPassed": true,
+  "checks": {
+    "continuationTests": {
+      "passed": 348,
+      "failed": 0,
+      "skipped": 0,
+      "files": 35,
+      "seconds": 219.416,
+      "sourcesStable": true
+    },
+    "strictTypes": {
+      "diagnostics": 0,
+      "sourceFiles": 1693,
+      "roots": 10,
+      "scope": "All strict pre-emit diagnostics on the real dependency graph of ten changed production modules; not a full repository build."
+    },
+    "lint": {
+      "files": 30,
+      "exitCode": 0,
+      "maximumWarnings": 0
+    },
+    "mountedHuntUi": {
+      "checks": 18,
+      "passed": true,
+      "nativeAssets": 249,
+      "missing": 0,
+      "javascriptErrors": 0
+    },
+    "nativeModularArt": {
+      "poses": 26,
+      "checks": 10,
+      "nativeAssets": 61,
+      "missing": 0,
+      "javascriptErrors": 0,
+      "passed": true
+    },
+    "nativeOni": {
+      "views": 8,
+      "checks": 8,
+      "physicsCases": 2,
+      "passed": true
+    },
+    "nativeIslesAudio": {
+      "checks": 13,
+      "passed": true,
+      "method": "Production IslesAudioV1/GameAudio/GameSceneAudio with a trusted DOM click, real transport and native AnalyserNode stereo PCM RMS"
+    },
+    "catalogueProducer": {
+      "targetedTestsPassed": 20,
+      "equipment": 235,
+      "nativeImages": 258,
+      "nativeBytes": 165815690,
+      "previews": 258,
+      "passed": true
+    },
+    "gameplayRegisterReproduction": {
+      "passed": true
+    },
+    "workflowInputReview": {
+      "passed": true,
+      "newDeclaredSourceInputs": 20
+    }
+  },
+  "preservation": {
+    "protectedPathsUnchanged": [
+      "docs/qa/current-integration-20261208",
+      "docs/qa/current-integration-20261103/runtime-inputs.json",
+      "docs/v111-runtime-freeze.json"
+    ],
+    "equipmentIdsAndBindingsPreserved": true,
+    "originalNativePngFilesPreserved": 255,
+    "newNativePngFiles": 3
+  },
+  "evidence": {
+    "qualification/continuation-tests.json": {
+      "sha256": "e6f4b56422752ad57034fd4364cebd951d2eabcf6e4a641906697cfe09e90512",
+      "bytes": 7315
+    },
+    "qualification/continuation-tests.log": {
+      "sha256": "3821e5e44d88921043dcd50498d248ff990b4079847b74d255b8b7cd25b7e3eb",
+      "bytes": 37118
+    },
+    "qualification/typescript.json": {
+      "sha256": "fc2162e163946653456a2d88a866e4e8564fa8bcaf531d46e8cf73b499ca44a3",
+      "bytes": 2300
+    },
+    "qualification/lint.json": {
+      "sha256": "9e7259c4260b13ed3e81a42b39b8e5c843096f4d65f9bb9844cc4a6ce1116415",
+      "bytes": 5186
+    },
+    "qualification/gameplay-export-check.json": {
+      "sha256": "b8b17bf48b6a53f4e4c237b1a9336493793d3c5d8bf09bb00b10e8c82e7ce9ad",
+      "bytes": 822
+    },
+    "qualification/workflow-runtime-input-review.json": {
+      "sha256": "89d720b002b1548cc284bb3195a8aed3546d5588d8edafbf1fa73976d7e9f2dd",
+      "bytes": 9652
+    },
+    "qualification/review-physical-independent.json": {
+      "sha256": "dcb020e1f9b7d9d79bbe12b2217f1b846c7ecc589c28541fbb79957e29b567c8",
+      "bytes": 2562
+    },
+    "qualification/review-oni-independent.json": {
+      "sha256": "3fba5dc47f3a36dc1715a46f7d0a761206926be2568ca104a7ecbe2e3e32c2d0",
+      "bytes": 3929
+    },
+    "art/producer-checks/producer-review-v280-final.json": {
+      "sha256": "47288ef1aa9054bf3e4d9b15981a9737b94987244320a21aac9f0a09b325fbbe",
+      "bytes": 11636
+    },
+    "art/native-render/report.json": {
+      "sha256": "26a025d83a7728a83ef102d52d0370f216d24b91389e30f8999a0fd4a538c570",
+      "bytes": 64845
+    },
+    "art/native-render/native-hunters.png": {
+      "sha256": "b74aee33f7fc6a30cb7de29f09e4ad7e77308307ff856b8f3a6c563f1f09ea9b",
+      "bytes": 1470885
+    },
+    "art/oni-native/report.json": {
+      "sha256": "980699947db8c6540ca17365c8d89d95dde02722f078f7d8239dd78fb53b616f",
+      "bytes": 10968
+    },
+    "art/oni-native/oni-chain-native.png": {
+      "sha256": "c27e1085528a64b849dc14af533ec1791caacc842e1de0a2d295d4e5a15e9603",
+      "bytes": 59943
+    },
+    "art/preservation.json": {
+      "sha256": "3c95d6e27407811c4c34413349caa36c45a6ce14715ae75b07f1c6baf532b476",
+      "bytes": 1001
+    },
+    "art/reviews/review-files.json": {
+      "sha256": "32dd6ff615d33aebfa9ba0ff4aa906ded45bcc1c2dca3b7516a2932ab8a19982",
+      "bytes": 2940
+    },
+    "audio/audio-review-v280.json": {
+      "sha256": "b9a6c9284ae30ef49992988c9b4c6ff5ca420d28485568ba73642df370f25119",
+      "bytes": 5410
+    },
+    "audio/isles-browser-after.json": {
+      "sha256": "a2f581301a8f5e0691b567bb6f5ed3fb6bf83d55b5a54dfb1d939e4e04197732",
+      "bytes": 4537
+    },
+    "native-mimicry/report.json": {
+      "sha256": "e2e30320d46150014cf9c982cb760b50186f32682da9c299f1fed6bae8e023bf",
+      "bytes": 26281
+    },
+    "qualification/attempts/native-mimicry-interrupted/report.json": {
+      "sha256": "cf9de70a00462acaea5d3f6811baeb225f6f9711aa8e8e48b5963ed4d8798e6a",
+      "bytes": 16918
+    }
+  },
+  "earlierAttempts": [
+    {
+      "path": "qualification/attempts/native-mimicry-interrupted/report.json",
+      "result": "Incomplete: Chromium page target crashed. No complete browser pass is attributed to this attempt. A separate complete retry passed all 18 checks."
+    },
+    {
+      "scope": "Initial native-art muzzle check",
+      "result": "Canvas float32 matrix rounding measured below 0.000009 px; documented tolerance corrected to 0.0001 px. Final full native proof rerun passed with stable source."
+    }
+  ],
+  "artStatus": {
+    "status": "generated-unvalidated",
+    "fidelityStatus": "not-certified-1-to-1",
+    "humanArtReviewGranted": false,
+    "nativeSourcePixelEditsApplied": false
+  },
+  "publication": {
+    "targetPullRequest": 312,
+    "targetBranch": "feat/phg-vocalisations-continuation-v278-20261210",
+    "mergePerformed": false,
+    "deploymentPerformed": false,
+    "officialCiOfNewSource": "awaiting publication and official execution",
+    "activeQaInventoryReplaced": false
+  },
+  "limits": [
+    "Counts from the global suite and targeted agent suites overlap; they are not cumulative.",
+    "Controlled native HuntCanvas encounters, not a complete campaign or physical gamepad certification.",
+    "Native art proof covers 26 full-body poses on the existing reference modular hunter, not every morphotype or attack.",
+    "Oni chain geometry and Crossbolt muzzle are explicit 2D game conventions; hidden details and loaded bolt remain unvalidated.",
+    "Audio browser isolates original synthesis with no optional recordings; it is not the full Isles UI.",
+    "Prior intermediate gameplay receipts identify earlier hashes before final Oni/padding composition; final suite and browser reports identify current inputs.",
+    "No historical CI success is attributed to this new source; official source qualification and inventory admission remain separate."
+  ],
+  "rawEvidenceFormatting": "Original before-fix test logs retain their exact whitespace, including whitespace-only diagnostic lines. Source and documentation diff-check excludes raw .log evidence; no log bytes are normalized."
+}

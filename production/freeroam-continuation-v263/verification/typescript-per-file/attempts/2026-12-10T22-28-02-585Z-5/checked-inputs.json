@@ -1,0 +1,97 @@
+[
+  {
+    "path": "app/game/canopyCompactRigV263.ts",
+    "bytes": 11651,
+    "sha256": "17b8c8c889250e0cc924ddd3c4333dbee6a3b9acb49c1ccd9c291e1370ff6d5c"
+  },
+  {
+    "path": "app/game/homeworldCanopyCarryPresentationV263.ts",
+    "bytes": 2914,
+    "sha256": "af9054e9499ed1db1ab2a84b7590bea683bcf58df2b7a150c32be4e819451e6a"
+  },
+  {
+    "path": "app/game/HomeworldOpenWorldV225.tsx",
+    "bytes": 98077,
+    "sha256": "66928848b7d2d47f5a1ee5a124da61077373af92c58cdba67af9a3a11ed4c533"
+  },
+  {
+    "path": "app/game/homeworldTraversalRendererV231.ts",
+    "bytes": 117923,
+    "sha256": "c6bff1fc98ce39e48d82dc184c4d6b0e54c15464f1568670f1b88ab96f2e0ab2"
+  },
+  {
+    "path": "app/game/homeworldUtilityCrewPresentationV263.ts",
+    "bytes": 13158,
+    "sha256": "8c4bd733aa57f170a95bec83e6ee0eb7178a6530eee59f094065af87cb125881"
+  },
+  {
+    "path": "app/game/hunterOfficialArsenalLinksV251.ts",
+    "bytes": 4281,
+    "sha256": "b6a946ac08519bdf534c7dc400e9aa650050af5882425e8e3b0c1b9ba52be7c9"
+  },
+  {
+    "path": "app/game/hunterOfficialArsenalReferencesV263.ts",
+    "bytes": 2841,
+    "sha256": "74c472cf426a82c07b8045a9231a3a6ebc5d773746b452665e78420752e39f3e"
+  },
+  {
+    "path": "app/game/MobilityGarage.tsx",
+    "bytes": 57644,
+    "sha256": "97f95d8711569a4237ff8d40d1ea79af900bf2aafacafe0b82195a65295714c8"
+  },
+  {
+    "path": "app/game/systems/homeworldCanopyFlightModelV262.ts",
+    "bytes": 9328,
+    "sha256": "ed6690e460f7a50ec7e9f23cad1282447e02b8d7a31c2aa9f04737824a59ebd0"
+  },
+  {
+    "path": "app/game/systems/homeworldCanopyGroundV263.ts",
+    "bytes": 2332,
+    "sha256": "44650ffee68c8aab5589396aa2b4e191e5cde5297fa6534bc7e10c336b1aff02"
+  },
+  {
+    "path": "app/game/systems/homeworldNavigationCacheV263.ts",
+    "bytes": 4118,
+    "sha256": "f97bd16d69f441388f01d11f3f34c32a8e1013f4611e7ac345e9198728342d9b"
+  },
+  {
+    "path": "app/game/systems/homeworldOpenWorldV225.ts",
+    "bytes": 83037,
+    "sha256": "c3d1e500380fd75cebd24c778581a0a6758083bb48635aff6efc6d743cbb6e18"
+  },
+  {
+    "path": "app/game/systems/homeworldTraversalCheckpointV236.ts",
+    "bytes": 25572,
+    "sha256": "d48e4a5dfad22af35e7c79fb1e7812bbfbd35ab916a9273df64d8ad4ac7ca306"
+  },
+  {
+    "path": "app/game/systems/homeworldUtilityWorkV263.ts",
+    "bytes": 9366,
+    "sha256": "87c9cbc85fdab16e13722e770574575cf63c6805ecc7df905c0e56e7ed7d5580"
+  },
+  {
+    "path": "app/game/systems/mobility/ledger.ts",
+    "bytes": 59741,
+    "sha256": "95b9b2603ec65d3087089a082d5e9b5b6bd553b13b9776b6cd6a343df83d9115"
+  },
+  {
+    "path": "app/game/UtilityCrewWorkshopV263.tsx",
+    "bytes": 12045,
+    "sha256": "37994e4dc05f9d05ea0d8ba0b6fb1aabe21a825917dba65ce5b7ad6603245539"
+  },
+  {
+    "path": "production/freeroam-continuation-v263/verification/tsconfig.scoped.json",
+    "bytes": 512,
+    "sha256": "3950aa979b590f250bf8aed5b18c3646a275f584b07c6605d8bf29d4294b474e"
+  },
+  {
+    "path": "scripts/typecheck-modular-v263.mjs",
+    "bytes": 17287,
+    "sha256": "c957c8e83775a519cb57376ce9898c3732f0f9148bed4a7bbc33d9a46adc3e33"
+  },
+  {
+    "path": "tsconfig.json",
+    "bytes": 985,
+    "sha256": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba"
+  }
+]

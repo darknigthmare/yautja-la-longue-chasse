@@ -1,0 +1,73 @@
+{
+  "apprenticeId": "apprentice-narek",
+  "name": "Narek-Voss",
+  "family": "hold",
+  "host": {
+    "kind": "personal",
+    "shipId": "classic-predator-spaceship"
+  },
+  "participants": [
+    {
+      "id": "apprentice-narek",
+      "name": "Narek-Voss",
+      "roomId": "wall-armory"
+    },
+    {
+      "id": "karhek",
+      "name": "Ka’rhek",
+      "roomId": "clan-archives"
+    }
+  ],
+  "observation": {
+    "site": "personal",
+    "roomId": "clan-archives",
+    "x": 650,
+    "y": 355
+  },
+  "receipt": {
+    "native": {
+      "version": 1,
+      "intent": {
+        "version": 1,
+        "ownerCreatedAt": "2026-12-01T10:00:00.000Z",
+        "id": "apprentice-narek",
+        "missionId": "volcano-bad-blood",
+        "acceptedRevision": 167,
+        "runId": "trial-v5-apprentice-narek-first-5",
+        "encounterRun": 5,
+        "witnessId": "karhek"
+      },
+      "opponent": {
+        "enemyId": "volcano-hounds-0",
+        "archetype": "hell-hound-stalker",
+        "kind": "beast",
+        "maxHealth": 58.5,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 1.0666666666666678,
+        "lastStrikeAt": 26.399999999999782,
+        "strikes": 10,
+        "damage": 58.5,
+        "lethalAt": 26.399999999999782,
+        "witnessedAt": 26.399999999999782,
+        "approachDistance": 1243.6793876934737,
+        "holdSeconds": 3.1499999999999937,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 1.0333333333333345,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "completedAtSeconds": 34.43333333333266
+    },
+    "completedAt": "2026-12-10T11:52:17.222Z"
+  },
+  "admissions": [
+    "Prior campaign, recruitment and teaching progression use the existing fixture reducers; this is not a full browser campaign.",
+    "The canonical CPU helper admits a clear test arena and ordinary hostile. Personal strikes, witness and paired extraction use the actual native frame loop.",
+    "Mission objective and trophy completion are admitted at the extraction boundary by that helper.",
+    "Care after return uses the production care reducer.",
+    "Browser location is admitted at the actual station approach from context().observation; no free traversal of the ship is claimed.",
+    "The review viewport frames the unmodified CompanionQuartersScene; it is not the complete ship background or GameClient navigation."
+  ]
+}

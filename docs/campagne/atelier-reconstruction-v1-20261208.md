@@ -1,6 +1,7 @@
 # Atelier de reconstruction et blessures persistantes — 8 décembre 2026
 
 Suivi du 9 décembre : [bilan natif de retour et qualification du coup joué jusqu'au soin](atelier-reconstruction-retour-v1-20261209.md).
+Suivi du 10 décembre : [bras visible, parcours clinique et rechargement sur une révision propre](atelier-reconstruction-visible-v1-20261210.md).
 Les résultats historiques ci-dessous conservent leurs bases et leurs limites.
 
 ## But

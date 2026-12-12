@@ -1,0 +1,77 @@
+{
+  "startedAt": "2026-12-10T10:03:53.520760+00:00",
+  "command": [
+    "node",
+    "--max-old-space-size=4096",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/hunterHeadArtV62.ts",
+    "scripts/qa-equipment-readiness-v259.mjs",
+    "scripts/qa-official-equipment-v258.mjs",
+    "scripts/qa-knee-depth-v259-probe.mjs",
+    "tests/hunter-native-hand-clip-v259.test.mjs",
+    "--format",
+    "json"
+  ],
+  "seconds": 1.522,
+  "exitCode": 0,
+  "errors": 0,
+  "warnings": 0,
+  "scope": "Derniers changements après la vérification des 30 fichiers : helper, test de pixels et recettes navigateur/probe",
+  "results": [
+    {
+      "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/hunterHeadArtV62.ts",
+      "messages": [],
+      "suppressedMessages": [],
+      "errorCount": 0,
+      "fatalErrorCount": 0,
+      "warningCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0,
+      "usedDeprecatedRules": []
+    },
+    {
+      "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/scripts/qa-equipment-readiness-v259.mjs",
+      "messages": [],
+      "suppressedMessages": [],
+      "errorCount": 0,
+      "fatalErrorCount": 0,
+      "warningCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0,
+      "usedDeprecatedRules": []
+    },
+    {
+      "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/scripts/qa-knee-depth-v259-probe.mjs",
+      "messages": [],
+      "suppressedMessages": [],
+      "errorCount": 0,
+      "fatalErrorCount": 0,
+      "warningCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0,
+      "usedDeprecatedRules": []
+    },
+    {
+      "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/scripts/qa-official-equipment-v258.mjs",
+      "messages": [],
+      "suppressedMessages": [],
+      "errorCount": 0,
+      "fatalErrorCount": 0,
+      "warningCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0,
+      "usedDeprecatedRules": []
+    },
+    {
+      "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/hunter-native-hand-clip-v259.test.mjs",
+      "messages": [],
+      "suppressedMessages": [],
+      "errorCount": 0,
+      "fatalErrorCount": 0,
+      "warningCount": 0,
+      "fixableErrorCount": 0,
+      "fixableWarningCount": 0,
+      "usedDeprecatedRules": []
+    }
+  ]
+}

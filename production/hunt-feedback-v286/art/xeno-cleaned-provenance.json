@@ -1,0 +1,172 @@
+{
+  "stage": "cleaned",
+  "speciesId": "xeno-drone",
+  "partId": "jaw",
+  "excludedPartIds": [
+    "tooth"
+  ],
+  "source": {
+    "path": "public/game/assets/v284/hunt-trophy-art/cleaned-xeno-drone-inner-jaw.png",
+    "sha256": "34e78f5b198e60d865c7821ea2ae95ffdd406aaae32b1dd21702a2731e3c6470",
+    "dimensions": [
+      1024,
+      1536
+    ]
+  },
+  "output": {
+    "path": "public/game/assets/v286/hunt-trophy-art/cleaned-xeno-drone-inner-jaw-without-tooth.png",
+    "sha256": "0810943d03802182695cf56b5ebbe2482e5528ac6e2405e4f17b6197cbfe26ca",
+    "bytes": 1234003,
+    "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-7be69a8c-287b-4b3d-9e3c-172b3debeeb3.png",
+    "byteIdenticalToOriginalGeneration": true,
+    "width": 1024,
+    "height": 1536,
+    "hasAlpha": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "transparentFraction": 0.88774554,
+    "maxBorderAlpha": 0,
+    "alphaBounds": {
+      "threshold": 24,
+      "left": 340,
+      "top": 136,
+      "width": 371,
+      "height": 1217
+    },
+    "contentBoundsByMinimumAlpha": {
+      "1": [
+        73,
+        86,
+        826,
+        1432
+      ],
+      "24": [
+        340,
+        136,
+        711,
+        1353
+      ],
+      "128": [
+        340,
+        136,
+        711,
+        1353
+      ],
+      "240": [
+        341,
+        137,
+        710,
+        1352
+      ]
+    },
+    "boundsConvention": "[left, top, right-exclusive, bottom-exclusive]"
+  },
+  "registrationCandidate": {
+    "pivot": {
+      "x": 496,
+      "y": 300,
+      "alpha": 253
+    },
+    "tip": {
+      "x": 621,
+      "y": 1260,
+      "alpha": 253
+    },
+    "axisMeaning": "unchanged virtual axis inherited from intact parent, not re-fitted to missing pixels",
+    "referenceHeightAtSize62": 12.727825,
+    "scaleContract": "Reuse the intact parent pixel scale/registration; do not normalize physical size against this partial image alphaBounds.",
+    "runtimeValidated": false
+  },
+  "selectedTooth": {
+    "catalogueSlot": "selected-tooth",
+    "proceduralSelection": "teeth(): i === 1",
+    "artConvention": "second visible near upper-row tooth from rear left; immediately left of first large bright upper fang",
+    "parentCenter": {
+      "x": 621,
+      "y": 1218
+    },
+    "parentRoi": {
+      "left": 616,
+      "top": 1205,
+      "width": 13,
+      "height": 27
+    },
+    "canonicalToothNumberKnown": false,
+    "visualResult": "selected crown visibly absent, dark gap/socket remains; other visible teeth retained",
+    "selectedRoiMeanRgb": {
+      "parent": 86.0204,
+      "output": 7.0556,
+      "meaning": "read-only auxiliary measurement; visual review, not this statistic, confirms the missing tooth"
+    }
+  },
+  "review": {
+    "status": "generated-review-draft",
+    "sourceAndOutputInspected": true,
+    "zoomFactor": 6,
+    "inspection": "production/hunt-feedback-v286/art/xeno-cleaned-tooth-inspection-attempt02.png",
+    "wholeObjectRetained": true,
+    "sameCanvasDimensionsAsParent": true,
+    "selectedToothAbsent": true,
+    "remainingUpperTeethVisible": 6,
+    "noLowerToothIntentionallyRemoved": true,
+    "globalPixelIdentityClaimed": false,
+    "deviations": [
+      "Retained tiny posterior upper tooth shifts slightly left and broadens relative to the V284 parent.",
+      "Generative edit introduces minor surface/highlight and contour variations elsewhere; this is not a pixel-identical masked edit."
+    ],
+    "noNewGoreRequestedOrObserved": true,
+    "canonicalApproval": false
+  },
+  "process": {
+    "tool": "image_gen.imagegen",
+    "mode": "referenced edit",
+    "transparent_background": true,
+    "imageRetouchingAfterGeneration": false,
+    "delivery": "copy original generated PNG bytes unchanged",
+    "inspectionOnly": "Separate Canvas crop/zoom documents do not modify any delivered PNG."
+  },
+  "promptRecord": "production/hunt-feedback-v286/art/xeno-cleaned-retry-prompt.json",
+  "sourceReferences": [
+    {
+      "path": "public/game/assets/v284/hunt-trophy-art/cleaned-xeno-drone-inner-jaw.png",
+      "sha256": "34e78f5b198e60d865c7821ea2ae95ffdd406aaae32b1dd21702a2731e3c6470",
+      "dimensions": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "path": "public/game/assets/v286/hunt-trophy-art/raw-xeno-drone-inner-jaw-without-tooth.png",
+      "sha256": "fdfa7613c664048ebc00ca0e4a2920be1c6d0cbbd4668cf7b029dc3aa05992d9",
+      "role": "RAW partial used only to clarify the same missing-tooth socket during retry; primary texture source remains CLEANED V284"
+    },
+    {
+      "path": "production/hunt-feedback-v286/art/xeno-source-tooth-inspection.png",
+      "sha256": "d5c8585a0629431f16b836c8d99dfbd4bc023c3763cafcf04889d543b375a732",
+      "role": "marked read-only source inspection guide; not an asset"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-027f6f26-b934-4211-ac9e-1e57c8f2e421.png",
+      "sha256": "a8b2ade772bfdc84b9480f9931b7f66d2dd651abb94eee39f7b45e1953331279",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "status": "rejected",
+      "reason": "The selected second small upper tooth remained visible under x6 inspection.",
+      "inspection": "production/hunt-feedback-v286/art/xeno-cleaned-tooth-inspection-attempt01.png"
+    },
+    {
+      "attempt": 2,
+      "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-7be69a8c-287b-4b3d-9e3c-172b3debeeb3.png",
+      "sha256": "0810943d03802182695cf56b5ebbe2482e5528ac6e2405e4f17b6197cbfe26ca",
+      "status": "selected-after-review",
+      "inspection": "production/hunt-feedback-v286/art/xeno-cleaned-tooth-inspection-attempt02.png"
+    }
+  ]
+}

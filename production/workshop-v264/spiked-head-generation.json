@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-11",
+  "tool": "image_gen.imagegen",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "references": [
+    "public/assets/user-variants/observations-spiked-tail/head.png",
+    "https://necaonline.com/wp-content/uploads/2016/10/1200x-Spiked-Tail4-.jpg"
+  ],
+  "purpose": "Correct missing face in the existing source sprite. The lower face hidden by NECA's fixed respirator is explicitly reconstructed for the game.",
+  "transparent_background": true,
+  "prompt": "Correct the existing Spiked Tail Yautja game head sprite using the second reference, the official NECA Series 16 close-up, for the visible anatomy. The first image is the current game sprite and contains an error: its concentric cranial ridges extend into the entire face, leaving no eyes or mouth. Keep its distinctive wide crown, pale horns, concentric forehead ridges, striped pink-brown skin, and neck contour. The official reference clearly has two deep black eye sockets immediately below the large crown with orange irises. Show those two eyes and a readable brow. Draw a plausible Yautja lower face with four resting mandibles and small ivory fangs beneath the eyes, because that lower region is covered by the respirator in the reference and this game requires a removable-respirator reconstruction. This reconstructed lower face must look like an alien Yautja, with no human nose, lips or chin and no spiral in place of facial features. Strict frontal orthographic view, upright neutral head, no dramatic perspective. Single clean head-and-short-neck game sprite, approximately the same tall 236:265 crop proportions and anatomical envelope as the first image, with the neck reaching the lower edge. No dreadlocks, no mask or respirator, no armor, no torso, no text, no labels. Detailed realistic hand-painted 2D sprite consistent with the existing game image. Match the first image's organic skin palette and lighting rather than the reference photograph's yellow stage lighting. Transparent background, crisp alpha edges, no ground shadow. The head is intact and neutral, an ordinary character customization portrait.",
+  "generatedFile": "exec-4acb91d6-ecb3-4b9b-a958-054c31f14b01.png",
+  "runtimeSrc": "/assets/user-variants/observations-spiked-tail/head-front-v264.png",
+  "width": 1184,
+  "height": 1328,
+  "sha256": "ff32adf61606fc5e543485d6ea9cc6b5de41437d72f9cd53d3401b6aaf7cb8dc",
+  "previousSourcePreserved": "/assets/user-variants/observations-spiked-tail/head.png",
+  "review": "Visage frontal avec deux yeux, quatre mandibules et couronne distincte. Bas du visage reconstruit. Alpha vérifié, pas de certification humaine."
+}

@@ -1,0 +1,567 @@
+{
+  "sourceCommit": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2",
+  "scope": "Observed failed GitHub jobs; the same root failure may appear in several workflows. This is the pre-fix state, not evidence of a passing run.",
+  "failedJobs": 40,
+  "jobs": [
+    {
+      "workflow": "Yautja V27–V29 — Companion Combat and Departure",
+      "runId": 48529327680,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327680",
+      "jobId": 149092311284,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck all native game code"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Yautja Forge Materials & Crafting QA",
+      "runId": 48529327365,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327365",
+      "jobId": 149092308149,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Check project-wide TypeScript and preserve unrelated errors as separate QA signal"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Yautja V22 Companion Mastery — real campaign QA",
+      "runId": 48529327255,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327255",
+      "jobId": 149092309018,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck full game"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Wolf castle and planetary arrival",
+      "runId": 48529327788,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327788",
+      "jobId": 149092310481,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Pod atmosphere and remote recovery",
+      "runId": 48529327662,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327662",
+      "jobId": 149092310522,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Check the reviewed current inventory and preserve an official candidate"
+      ],
+      "errors": [
+        "AssertionError [ERR_ASSERTION]: Runtime changed since V113 freeze; expected 1296281 bytes sha256=4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029; current 1299243 bytes sha256=fccc15f6486ef60cdaedb39a8376790c2462d13d67d7fa64d3a47e5497930491"
+      ]
+    },
+    {
+      "workflow": "Biomask fit by actual head",
+      "runId": 48529327716,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327716",
+      "jobId": 149092310239,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Check types across fitting, saving and rendered integrations"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "V131 Gauntlet hologram dual-view checks",
+      "runId": 48529327128,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327128",
+      "jobId": 149092304614,
+      "conclusion": "failure",
+      "failedSteps": [
+        "V142 native SaveGame and V1 sidecar cosmetic roundtrip"
+      ],
+      "errors": [
+        "  ReferenceError: huntDepartureRunIdV5 is not defined"
+      ]
+    },
+    {
+      "workflow": "Yautja V15 Owned Hull Paint QA",
+      "runId": 48529327636,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327636",
+      "jobId": 149092309813,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck all app integrations"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Planet V114 focused regressions",
+      "runId": 48529327321,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327321",
+      "jobId": 149092306682,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Check the complete application TypeScript"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "V136 Full Gauntlet Campaign and Build Integration",
+      "runId": 48529327248,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327248",
+      "jobId": 149092305683,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Full TypeScript graph, including GameClient, save and live scenarios"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Ship motion sprite rendering",
+      "runId": 48529327286,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327286",
+      "jobId": 149092308395,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck and strictly lint the actual scene, motion system and browser audit"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "V94 campaign routes and bounded cloud transport",
+      "runId": 48529327612,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327612",
+      "jobId": 149092310390,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Generate Next route types and check application TypeScript",
+        "Exercise explicit V112 hunt canopy, carcass, logistics, accessibility and ecosystem tests"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "SPACE-11 Boarding & Extraction QA",
+      "runId": 48529327726,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327726",
+      "jobId": 149092310678,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Check game TypeScript compilation"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Hidden developer travel and isolated sessions",
+      "runId": 48529327202,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327202",
+      "jobId": 149092308593,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "PIT riposte, precision and the Masques Brisés prologue",
+      "runId": 48529327570,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327570",
+      "jobId": 149092311285,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck the live game"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Yautja V23–V25 Cadet Training — station, mentors and movement QA",
+      "runId": 48529327704,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327704",
+      "jobId": 149092310407,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck all game modules"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Clan quest dialogue native regressions",
+      "runId": 48529327369,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327369",
+      "jobId": 149092308262,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Check official current inventory without rewriting evidence",
+        "Run actions/upload-artifact@v4"
+      ],
+      "errors": [
+        "AssertionError [ERR_ASSERTION]: Runtime changed since V113 freeze; expected 1296281 bytes sha256=4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029; current 1299243 bytes sha256=fccc15f6486ef60cdaedb39a8376790c2462d13d67d7fa64d3a47e5497930491"
+      ]
+    },
+    {
+      "workflow": "Yautja V25 — Physical Triad Tactical Orders",
+      "runId": 48529327616,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327616",
+      "jobId": 149092310408,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck all native game code"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "SYS-02 space-route return and continuity",
+      "runId": 48529327658,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327658",
+      "jobId": 149092310137,
+      "conclusion": "failure",
+      "failedSteps": [
+        "TypeScript project contract"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Physical ship interior 2.5D",
+      "runId": 48529327376,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327376",
+      "jobId": 149092308165,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Generate and verify the canonical runtime inventory with the official script"
+      ],
+      "errors": [
+        "AssertionError [ERR_ASSERTION]: Runtime changed since V113 freeze; expected 1296281 bytes sha256=4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029; current 1299243 bytes sha256=fccc15f6486ef60cdaedb39a8376790c2462d13d67d7fa64d3a47e5497930491"
+      ]
+    },
+    {
+      "workflow": "Player prosthetics V1 — native medical journey",
+      "runId": 48529327801,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327801",
+      "jobId": 149092310803,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Verify the clinical persistence assertions and medical transactions",
+        "Preserve incomplete observations and require both full reloads",
+        "Require observed injury, exact settlement, free reconstruction and reload"
+      ],
+      "errors": [
+        "  ReferenceError [Error]: settleApprenticeTrialV5 is not defined"
+      ]
+    },
+    {
+      "workflow": "Clan Ship campaign, interior, crew and tactical operations",
+      "runId": 48529327778,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327778",
+      "jobId": 149092310912,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Yautja Historical Companions V13 QA",
+      "runId": 48529327705,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327705",
+      "jobId": 149092310470,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck gameplay"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Planetary arrival spatial audit",
+      "runId": 48529327287,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327287",
+      "jobId": 149092306787,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck and strictly lint the actual scene and spatial audit"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Yautja Companion Cooperation Combat V23",
+      "runId": 48529327515,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327515",
+      "jobId": 149092309980,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck all code"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Current asset raccords - equipment and physical supports",
+      "runId": 48529327578,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327578",
+      "jobId": 149092310044,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Generate Next types and check the whole application"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Current asset raccords - equipment and physical supports",
+      "runId": 48529327578,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327578",
+      "jobId": 149092310528,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Require the committed current inventory to match the official generator"
+      ],
+      "errors": [
+        "AssertionError [ERR_ASSERTION]: Runtime changed since V113 freeze; expected 1296281 bytes sha256=4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029; current 1299243 bytes sha256=fccc15f6486ef60cdaedb39a8376790c2462d13d67d7fa64d3a47e5497930491"
+      ]
+    },
+    {
+      "workflow": "Yautja V26 — Verified Companion Loyalty + Field Mastery",
+      "runId": 48529327608,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327608",
+      "jobId": 149092310289,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck all native code"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "V112 hunt closure qualifications",
+      "runId": 48529327559,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327559",
+      "jobId": 149092308979,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Mounted hunt lifecycle, extraction bridge, real storage and mapped workshop"
+      ],
+      "errors": []
+    },
+    {
+      "workflow": "V112 hunt closure qualifications",
+      "runId": 48529327559,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327559",
+      "jobId": 149092309540,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Generate Next types and check complete application TypeScript",
+        "Native hunting rules and transactional regressions"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Reserve hunts — tactics, persistence and browser recipe",
+      "runId": 48529327653,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327653",
+      "jobId": 149092311913,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Keep shared GameClient persistence and navigation harnesses connected"
+      ],
+      "errors": [
+        "  ReferenceError: settleApprenticeTrialV5 is not defined",
+        "  ReferenceError: enforcerHuntDepartureV5 is not defined"
+      ]
+    },
+    {
+      "workflow": "Reserve hunts — tactics, persistence and browser recipe",
+      "runId": 48529327653,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327653",
+      "jobId": 149092312204,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck the existing global project"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "V114 Yautja PHG material integrity and channel contract",
+      "runId": 48529327675,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327675",
+      "jobId": 149092310385,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Run npm run typecheck"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "Ship boarding V2 - escape and return",
+      "runId": 48529327663,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327663",
+      "jobId": 149092309942,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Verify actual gauntlet, exploration and resume fixture bindings"
+      ],
+      "errors": [
+        "not ok 5 - checkpoint captures detached discovery and saves/restores it through the real checksum schema",
+        "not ok 6 - vertical camera position is derived from the hunter and never serialized",
+        "not ok 7 - legacy checkpoints reveal only their actual room and foreign ids never enter the map",
+        "not ok 8 - retry preserves knowledge found after the checkpoint without revealing skipped rooms",
+        "not ok 10 - checksum-valid but malformed combat snapshots are rejected before restoration",
+        "not ok 11 - pilot acquisitions survive retry and resume without stacking the permanent energy bonus",
+        "not ok 12 - legacy hunter embedded in a new floor returns safely to insertion with objectives intact",
+        "not ok 14 - ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions",
+        "not ok 15 - jump buffers and coyote timers never survive checkpoint roundtrip"
+      ]
+    },
+    {
+      "workflow": "Life paths V5 — alternate childhood routes, personal rites and Enforcers",
+      "runId": 48529327250,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327250",
+      "jobId": 149092305803,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Check the complete TypeScript source graph",
+        "Run V3 native bodies, journals and chapter regressions",
+        "Run save ownership, controls and older companion paths",
+        "Play the twelve childhood sorties in Chromium"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'.",
+        "not ok 3 - all eighteen can finish their own real recruitment, pay for an alcove and become a ready supervised expedition member",
+        "not ok 123 - fresh insertion gate refuses legacy/retry/passage checkpoint and dismissed encounter"
+      ]
+    },
+    {
+      "workflow": "Yautja Canonical Heroes and Heirs V20 QA",
+      "runId": 48529327752,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327752",
+      "jobId": 149092311322,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Typecheck all native game systems"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "V94 regression tests",
+      "runId": 48529327150,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327150",
+      "jobId": 149099783216,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Check application TypeScript",
+        "Compile Next application source (not full release packaging)"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "V94 regression tests",
+      "runId": 48529327150,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327150",
+      "jobId": 149099783616,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Check application TypeScript",
+        "Exercise every current V112 model except its separately preserved historical publication",
+        "Exercise historical persistence regressions (not the entire test suite)",
+        "Verify the consolidated runtime inventory and every current V113 model"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'.",
+        "ReferenceError: settleApprenticeTrialV5 is not defined",
+        "ReferenceError: enforcerHuntDepartureV5 is not defined",
+        "AssertionError [ERR_ASSERTION]: Runtime changed since V113 freeze; expected 1296281 bytes sha256=4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029; current 1299243 bytes sha256=fccc15f6486ef60cdaedb39a8376790c2462d13d67d7fa64d3a47e5497930491"
+      ]
+    },
+    {
+      "workflow": "V94 regression tests",
+      "runId": 48529327150,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327150",
+      "jobId": 149099783740,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Check application TypeScript"
+      ],
+      "errors": [
+        "##[error]app/game/InsertionPlanPanel.tsx(157,16): error TS18048: 'entry' is possibly 'undefined'."
+      ]
+    },
+    {
+      "workflow": "V94 regression tests",
+      "runId": 48529327150,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48529327150",
+      "jobId": 149127015834,
+      "conclusion": "failure",
+      "failedSteps": [
+        "Require every independent application audit group"
+      ],
+      "errors": [
+        "echo \"At least one application audit group failed, was cancelled, or did not run.\"",
+        "At least one application audit group failed, was cancelled, or did not run."
+      ]
+    }
+  ],
+  "pendingWorkflows": [
+    {
+      "id": 48529327682,
+      "name": "Modular weapons gameplay and persistence",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 48529327861,
+      "name": "Badlands Prime — native assets, expedition and save continuity",
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "observation": "Completed V5 jobs at the original PR head before the V6 fixes; this is a failure diagnosis, not a result for the pending V6 head."
+}

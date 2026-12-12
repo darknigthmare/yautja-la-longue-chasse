@@ -1,0 +1,8 @@
+{
+  "app/game/systems/apprenticeLifeReadoutV8.ts": "a759a59957c529832787d70d9a1c28a0128c064ce56e12d674d6be419096282f",
+  "app/game/systems/lifePathsV1.ts": "34301c0462a93e25911b508b9910684b6897d6843384d99435c39b73437b8f5b",
+  "app/game/systems/successionV6.ts": "c398f31721c8abc35f45baf176c07420b5ddbe0bf18802fb67170ff9f54c908f",
+  "app/game/LifePathsPanelV1.tsx": "97e04fdbc8cd87f91d3e58a4b5b9d1908c7f1401af78780bfbef66bc75ee4e79",
+  "tests/life-path-memory-v8.test.mjs": "2f6d629128d53192cc9ac4e6fc1facb780cbc5cfb96dc2467d87e34df8f9ad22",
+  "tests/helpers/life-memory-v8-fixtures.mjs": "5a8fb80ebc8cc1cf1682a7aac920ee221e9540c996accd0ffc0466bed64b8e33"
+}

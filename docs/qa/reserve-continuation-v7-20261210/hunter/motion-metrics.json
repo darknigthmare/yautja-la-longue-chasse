@@ -1,0 +1,70 @@
+[
+  {
+    "label": "native-arming",
+    "frames": 36,
+    "errors": 0,
+    "phases": [
+      "armed",
+      "arming",
+      "prepare"
+    ],
+    "frontMaximumDistance": 0.053144906731571455,
+    "rearMaximumDistance": 0.06643348544681935
+  },
+  {
+    "label": "injected-ui-refusal",
+    "frames": 18,
+    "errors": 0,
+    "phases": [
+      "armed"
+    ],
+    "frontMaximumDistance": 0.05310685884010147,
+    "rearMaximumDistance": 0.06633986656845509
+  },
+  {
+    "label": "confirmed-retry-throw",
+    "frames": 143,
+    "errors": 0,
+    "phases": [
+      "armed",
+      "prepare",
+      "recover",
+      "throw"
+    ],
+    "frontMaximumDistance": 0.05313050664460274,
+    "rearMaximumDistance": 0.0664405734477116
+  },
+  {
+    "label": "remount-observation",
+    "frames": 12,
+    "errors": 0,
+    "phases": [
+      "prepare"
+    ],
+    "frontMaximumDistance": 0.05309214628127604,
+    "rearMaximumDistance": 0.06637842464034953
+  },
+  {
+    "label": "coalesced-native-actions",
+    "frames": 93,
+    "errors": 0,
+    "phases": [
+      "prepare",
+      "recover",
+      "throw"
+    ],
+    "frontMaximumDistance": 0.02897696008601167,
+    "rearMaximumDistance": 0.0389856126710925
+  },
+  {
+    "label": "reduced-accepted-gestures",
+    "frames": 42,
+    "errors": 0,
+    "phases": [
+      "armed",
+      "prepare"
+    ],
+    "frontMaximumDistance": 0.2111619409643599,
+    "rearMaximumDistance": 0.2059229260838195
+  }
+]

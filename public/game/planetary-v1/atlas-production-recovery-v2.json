@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 2,
+  "createdOn": "2026-12-10",
+  "origin": "project-original",
+  "generator": {
+    "tool": "image_gen.imagegen",
+    "model": "not-reported-by-tool"
+  },
+  "humanArtValidated": false,
+  "integrated": false,
+  "technicalChecked": false,
+  "atlases": [
+    {
+      "id": "planetary-new-worlds-a-v1",
+      "filename": "planetary-new-worlds-a-v1.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 4,
+      "rows": 2,
+      "bodyIds": [
+        "planet-oseris-vi",
+        "planet-nivalis-r",
+        "planet-cinder-ashen",
+        "planet-naraka-rho",
+        "planet-serekh-kyre",
+        "planet-pelagos-n",
+        "planet-mycora-delta",
+        "planet-acheron-eta"
+      ],
+      "path": "/game/planetary-v1/planetary-new-worlds-a-v1.png",
+      "sprites": [
+        {
+          "bodyId": "planet-oseris-vi",
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Oseris-VI",
+          "bodyIds": [
+            "planet-oseris-vi"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-nivalis-r",
+          "sourceRect": {
+            "x": 443,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Nivalis-R",
+          "bodyIds": [
+            "planet-nivalis-r"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-cinder-ashen",
+          "sourceRect": {
+            "x": 887,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Cendre-Quatre",
+          "bodyIds": [
+            "planet-cinder-ashen"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-naraka-rho",
+          "sourceRect": {
+            "x": 1330,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Naraka-Rho",
+          "bodyIds": [
+            "planet-naraka-rho"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-serekh-kyre",
+          "sourceRect": {
+            "x": 0,
+            "y": 443,
+            "width": 443,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Kyre",
+          "bodyIds": [
+            "planet-serekh-kyre"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-pelagos-n",
+          "sourceRect": {
+            "x": 443,
+            "y": 443,
+            "width": 444,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Pelagos-N",
+          "bodyIds": [
+            "planet-pelagos-n"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-mycora-delta",
+          "sourceRect": {
+            "x": 887,
+            "y": 443,
+            "width": 443,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Mycora-Delta",
+          "bodyIds": [
+            "planet-mycora-delta"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-acheron-eta",
+          "sourceRect": {
+            "x": 1330,
+            "y": 443,
+            "width": 444,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Acheron-Êta",
+          "bodyIds": [
+            "planet-acheron-eta"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        }
+      ],
+      "prompts": [
+        "Use case: stylized-concept. Asset type: original celestial-body SPRITE ATLAS for a detailed science-fiction game. TRUE TRANSPARENT PNG. Rich hand-painted realistic material detail, compact full spherical worlds, subtle upper-left sunlight and a slight lower-right terminator, soft atmosphere only immediately touching each edge. Every sphere must have unique continent shapes/geology; these are distinct worlds, never recolors. Each body exactly centered in its own equal square invisible cell and occupying no more than 66 percent of cell width and height; at least 17 percent completely transparent margin on every side. Very clean antialiased alpha edges, NO scattered outside colored particles or glow. No stars, moons, labels, letters, text, interface, grid, frames, shadows, background, checkerboard, or watermark. These are illustrated game portraits, not scientific charts. Composition: landscape, exactly FOUR columns by TWO rows, eight worlds in row-major order. Row1 left to right: 1) Oseris-VI, emerald jungle mesas cut into a gigantic pale three-armed canyon network, long moss-green plateaus and narrow misty seas; 2) Nivalis-R, mostly white wind-scoured ice sheet with a radial cluster of dark geothermal vents near a broad glacial crater, scattered pale steam hugging the surface; 3) Cendre-Quatre, cooled charcoal volcanic plains arranged as sweeping concentric lava flows and muted rusty ash basins, sparse tiny orange fissures, NOT a uniformly molten world; 4) Naraka-Rho, great irregular black-rock islands in shallow dark teal marsh seas, braided floating green peat mats and tangled waterways. Row2 left to right: 5) Kyre, tan sandstone desert with a giant serpentine fossil river carving looping rust-red mesas, distinct maze-like dry basins; 6) Pelagos-N, cold slate-blue ocean and two sweeping pale polar archipelago chains, long cliff-lined crescent islands, white fringes of sea ice; 7) Mycora-Delta, earthy mauve fungal plateaus separated by broad olive lamellar ridges and dark ravines, sparse pearl-gray drifting spore cloud cover; 8) Acheron-Eta, faded ivory stone continents crisscrossed by thin ancient straight aqueduct-like lines and tiers of angular ruin fields, broad still dark blue lakes. Entire spheres, well-separated compact subjects."
+      ],
+      "gitBlobSha": "6a9a7a4585352972c7f540f200715084ae389f11",
+      "sha256": "13f5c08f9c017d1fa7f6d38378de5db5bf80fea61434bae35b78c55e092969d6",
+      "sizeBytes": 2367904,
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "alphaChannel": true,
+      "productionStatus": "generated-not-wired",
+      "technicalReview": {
+        "pngHeaderChecked": true,
+        "dimensionsChecked": true,
+        "alphaChannelPresent": true,
+        "alphaFringeClean": false,
+        "packingAndPivotInGameVerified": false
+      }
+    },
+    {
+      "id": "planetary-new-worlds-b-v1",
+      "filename": "planetary-new-worlds-b-v1.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 4,
+      "rows": 2,
+      "bodyIds": [
+        "planet-kaail-mora",
+        "planet-vardos-vii",
+        "planet-umbra-vesper",
+        "planet-tempest-ravel",
+        "planet-eryndor-ii",
+        "planet-sequoia-vi",
+        "planet-khar-sul-vesh",
+        "planet-aruun-sere"
+      ],
+      "path": "/game/planetary-v1/planetary-new-worlds-b-v1.png",
+      "sprites": [
+        {
+          "bodyId": "planet-kaail-mora",
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Kaail-Mora",
+          "bodyIds": [
+            "planet-kaail-mora"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-vardos-vii",
+          "sourceRect": {
+            "x": 443,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Vardos-VII",
+          "bodyIds": [
+            "planet-vardos-vii"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-umbra-vesper",
+          "sourceRect": {
+            "x": 887,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Umbra-Vesper",
+          "bodyIds": [
+            "planet-umbra-vesper"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-tempest-ravel",
+          "sourceRect": {
+            "x": 1330,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Ravel",
+          "bodyIds": [
+            "planet-tempest-ravel"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-eryndor-ii",
+          "sourceRect": {
+            "x": 0,
+            "y": 443,
+            "width": 443,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Eryndor-II",
+          "bodyIds": [
+            "planet-eryndor-ii"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-sequoia-vi",
+          "sourceRect": {
+            "x": 443,
+            "y": 443,
+            "width": 444,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Sequoia-VI",
+          "bodyIds": [
+            "planet-sequoia-vi"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-khar-sul-vesh",
+          "sourceRect": {
+            "x": 887,
+            "y": 443,
+            "width": 443,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Vesh",
+          "bodyIds": [
+            "planet-khar-sul-vesh"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-aruun-sere",
+          "sourceRect": {
+            "x": 1330,
+            "y": 443,
+            "width": 444,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Aruun-Sère",
+          "bodyIds": [
+            "planet-aruun-sere"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        }
+      ],
+      "prompts": [
+        "Use case: stylized-concept. Asset type: original celestial-body SPRITE ATLAS for a detailed science-fiction game. TRUE TRANSPARENT PNG. Rich hand-painted realistic material detail, compact full spherical worlds, subtle upper-left sunlight and a slight lower-right terminator, soft atmosphere only immediately touching each edge. Every sphere must have unique continent shapes/geology; these are distinct worlds, never recolors. Each body exactly centered in its own equal square invisible cell and occupying no more than 66 percent of cell width and height; at least 17 percent completely transparent margin on every side. Very clean antialiased alpha edges, NO scattered outside colored particles or glow. No stars, moons, labels, letters, text, interface, grid, frames, shadows, background, checkerboard, or watermark. These are illustrated game portraits, not scientific charts. Composition: landscape, exactly FOUR columns by TWO rows, eight worlds in row-major order. Row1 left to right: 1) Kaail-Mora, warm yellow-green savannas on a broad horseshoe-shaped supercontinent, deep sinuous gorge dividing migration plains, scattered small blue river basins; 2) Vardos-VII, storm-gray industrial coastline world with a long rectilinear coast of old dikes and canal grids, large unlit factory districts, small dim amber harbour lights only, slate ocean; 3) Umbra-Vesper, dim copper-purple vegetation concentrated along the edge of enormous shadowed fractured continents, clear cold teal rifts and rare pale cloud ribbons, unusual winding landmass boundary; 4) Ravel, gunmetal basalt world with a huge spiral cluster of pale jagged mountain ridges, a few localized storm cells and faint white lightning within clouds, small ochre glass deserts. Row2 left to right: 5) Eryndor-II, mint-green reed marshes surrounding nested ivory carbonate lake rings on low broad continents, shallow pastel turquoise inland basins, a thin cloud cap; 6) Sequoia-VI, deep forest-green tabletop plateau continents dotted with rounded wind-eroded holes and separated by sharp red cliff canyons, long rain-cloud streaks aligned over northern highlands; 7) Vesh, pale chalk-white saltplate deserts with broad violet-shadowed terraces, several long parallel black canyon gashes and a small cluster of pink salt basins, arid little atmosphere; 8) Aruun-Sere, warm red-rock savannas with isolated circular dark-blue natural cisterns and radial ochre drainage marks, mottled hardy sparse vegetation, almost no clouds. Entire spheres, well-separated compact subjects."
+      ],
+      "gitBlobSha": "cfb353443da79817309d75b74e03a9b63998cde0",
+      "sha256": "243b6953994e73e8059e2f0414a950ae7694230db0ca311d703c8109c46fb480",
+      "sizeBytes": 2571804,
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "alphaChannel": true,
+      "productionStatus": "generated-not-wired",
+      "technicalReview": {
+        "pngHeaderChecked": true,
+        "dimensionsChecked": true,
+        "alphaChannelPresent": true,
+        "alphaFringeClean": false,
+        "packingAndPivotInGameVerified": false
+      }
+    },
+    {
+      "id": "planetary-new-worlds-c-v1",
+      "filename": "planetary-new-worlds-c-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "columns": 2,
+      "rows": 2,
+      "bodyIds": [
+        "planet-velsith-iv",
+        "planet-velsith-rim",
+        "planet-thren-ii",
+        "planet-thren-vaal"
+      ],
+      "path": "/game/planetary-v1/planetary-new-worlds-c-v1.png",
+      "sprites": [
+        {
+          "bodyId": "planet-velsith-iv",
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Velsith-IV",
+          "bodyIds": [
+            "planet-velsith-iv"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-velsith-rim",
+          "sourceRect": {
+            "x": 627,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Velsith-Rim",
+          "bodyIds": [
+            "planet-velsith-rim"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-thren-ii",
+          "sourceRect": {
+            "x": 0,
+            "y": 627,
+            "width": 627,
+            "height": 627
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Thren-II",
+          "bodyIds": [
+            "planet-thren-ii"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        },
+        {
+          "bodyId": "planet-thren-vaal",
+          "sourceRect": {
+            "x": 627,
+            "y": 627,
+            "width": 627,
+            "height": 627
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "humanArtValidated": false,
+          "label": "Thren-Vaal",
+          "bodyIds": [
+            "planet-thren-vaal"
+          ],
+          "gameIntegrated": false,
+          "artReviewStatus": "agent-observed-not-human-validated"
+        }
+      ],
+      "prompts": [
+        "Use case: stylized-concept. Asset type: original celestial-body SPRITE ATLAS for a detailed science-fiction game. TRUE TRANSPARENT PNG. Rich hand-painted realistic material detail, compact full spherical worlds, subtle upper-left sunlight and a slight lower-right terminator, soft atmosphere only immediately touching each edge. Every sphere must have unique continent shapes/geology; these are distinct worlds, never recolors. Each body exactly centered in its own equal square invisible cell and occupying no more than 66 percent of cell width and height; at least 17 percent completely transparent margin on every side. Very clean antialiased alpha edges, NO scattered outside colored particles or glow. No stars, moons, labels, letters, text, interface, grid, frames, shadows, background, checkerboard, or watermark. These are illustrated game portraits, not scientific charts. Composition: square, exactly TWO columns by TWO rows, four worlds in row-major order. Row1 left to right: 1) Velsith-IV, smoky amber and burgundy fungal terraces with pale hanging filament patterns around irregular dark lakes, scattered shallow steam basins, no lava rivers; 2) Velsith-Rim, cold basalt world split by an enormous branching crimson-lit rift, layered dark ridges and slender natural stone bridges visible as geological texture, quiet gray plateaus and sparse pale clouds. Row2 left to right: 3) Thren-II, lively chartreuse savanna continents framed by jet-black basalt column ridges, many small asymmetric dark-blue rain pools and a distinctive drowned angular canyon near the equator, thin high cloud; 4) Thren-Vaal, dusty ochre sandstone world with vast angular stepped ruined terrace patterns half-buried under pale sand, a wide diagonal belt of eroded rust-red walls and deep shadowed rectangular courtyards, one small dark inland sea. Entire spheres, well-separated compact subjects."
+      ],
+      "gitBlobSha": "d5500cee8003a87768b5f06ea0b17aa7f86c2d1d",
+      "sha256": "0731d2ee6980f17371e516a94ae11af298723cac344a71a8311548ab0972c265",
+      "sizeBytes": 2142090,
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "alphaChannel": true,
+      "productionStatus": "generated-not-wired",
+      "technicalReview": {
+        "pngHeaderChecked": true,
+        "dimensionsChecked": true,
+        "alphaChannelPresent": true,
+        "alphaFringeClean": false,
+        "packingAndPivotInGameVerified": false
+      }
+    },
+    {
+      "id": "planetary-bodies-cleanup-v2",
+      "path": "/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+      "filename": "planetary-bodies-atlas-cleanup-v2.png",
+      "width": 1774,
+      "height": 887,
+      "columns": 4,
+      "rows": 2,
+      "format": "PNG",
+      "bitDepth": 8,
+      "colorType": 6,
+      "alphaChannel": true,
+      "gitBlobSha": "a299d9f1827ec99b6c17ccb68fafd7b4588ea09f",
+      "sha256": "d091aa7b0733953ce4945903d6e8750ce4acad99b981ff68b8b9122e5b817f17",
+      "sizeBytes": 1296167,
+      "productionStatus": "generated-not-wired",
+      "editTarget": {
+        "path": "/game/planetary-v1/planetary-bodies-atlas.png",
+        "origin": "project-original",
+        "role": "existing-eight-body-atlas",
+        "sourcePreserved": true
+      },
+      "prompts": [
+        "Use case: background-extraction. Asset type: transparent production sprite atlas for a detailed science-fiction game. Edit target is the supplied eight celestial bodies atlas. Preserve all eight bodies exactly in their original order, original geology, lighting, colors, perspective, ring shape and compact sizes, four columns and two rows with each body centered in its own cell. Correct ONLY the contaminated alpha edges: remove every detached bright red, cyan, green, yellow or white fringe/speckle around the spheres, remove those unnatural exterior color pixels entirely, retain a clean sharply cut smooth antialiased edge and only subtle natural atmosphere touching the sphere. Preserve empty transparent gutters and background. No new objects, no stars, no fog, no captions or numbers. Preserve the object identities and all internal surface detail. A production sprite atlas on true transparent background with precisely 4 columns by 2 rows, equal square cells, complete rings staying within the bottom-right cell. Clean alpha islands with ample transparent margins. Do not add a checkerboard, black plate or other opaque background."
+      ],
+      "technicalReview": {
+        "pngHeaderChecked": true,
+        "dimensionsChecked": true,
+        "alphaChannelPresent": true,
+        "alphaFringeClean": false,
+        "packingAndPivotInGameVerified": false
+      },
+      "sprites": [
+        {
+          "id": "eryndor-karst",
+          "label": "Eryndor-V",
+          "bodyIds": [
+            "planet-eryndor-v"
+          ],
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false
+        },
+        {
+          "id": "sequoia-canopy",
+          "label": "Sequoia-IX",
+          "bodyIds": [
+            "planet-sequoia-ix"
+          ],
+          "sourceRect": {
+            "x": 443,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false
+        },
+        {
+          "id": "khar-sul-ridges",
+          "label": "Khar-Sul",
+          "bodyIds": [
+            "planet-khar-sul"
+          ],
+          "sourceRect": {
+            "x": 887,
+            "y": 0,
+            "width": 443,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false
+        },
+        {
+          "id": "aruun-archipelago",
+          "label": "Aruun-Prime",
+          "bodyIds": [
+            "planet-aruun-prime"
+          ],
+          "sourceRect": {
+            "x": 1330,
+            "y": 0,
+            "width": 444,
+            "height": 443
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false
+        },
+        {
+          "id": "ferrum-salt-variant",
+          "label": "Désert ferrique — variante non affectée",
+          "bodyIds": [],
+          "sourceRect": {
+            "x": 0,
+            "y": 443,
+            "width": 443,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false
+        },
+        {
+          "id": "nivalis-fjords-variant",
+          "label": "Glaces et fjords — variante non affectée",
+          "bodyIds": [],
+          "sourceRect": {
+            "x": 443,
+            "y": 443,
+            "width": 444,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false
+        },
+        {
+          "id": "fractured-moon",
+          "label": "Lune Aruun-Vel",
+          "bodyIds": [
+            "moon-aruun-vel"
+          ],
+          "sourceRect": {
+            "x": 887,
+            "y": 443,
+            "width": 443,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false
+        },
+        {
+          "id": "amber-ringed-giant",
+          "label": "Géante Aruun-Nacre",
+          "bodyIds": [
+            "giant-aruun-nacre"
+          ],
+          "sourceRect": {
+            "x": 1330,
+            "y": 443,
+            "width": 444,
+            "height": 444
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "role": "stylized-orbital-portrait",
+          "gameIntegrated": false,
+          "humanArtValidated": false
+        }
+      ]
+    }
+  ],
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "title": "Planètes vivantes — sprites orbitaux produits, raccord en attente",
+  "status": {
+    "generated": true,
+    "repositoryBlobStored": true,
+    "gameIntegrated": false,
+    "browserReviewed": false,
+    "humanArtValidated": false,
+    "reason": "Environment went offline before code and manifest integration."
+  },
+  "coverage": {
+    "targetSurveyPlanets": 40,
+    "historicalPortraitsToPreserve": 16,
+    "portraitsAvailableFromFirstAtlas": 4,
+    "newPortraitsGenerated": 20,
+    "additionalAuxiliaryPortraitsFromFirstAtlas": 2,
+    "uniquePortraitCoverageNotYetVerifiedInGame": true
+  },
+  "preservedHistoricalSurveyBodyIds": [
+    "planet-oseris-ii",
+    "planet-nivalis-c",
+    "planet-ferrum-6",
+    "planet-naraka-theta",
+    "planet-serekh-prime",
+    "planet-thalassa-8",
+    "planet-mycora-nox",
+    "planet-acheron-tau",
+    "planet-kaail-prime",
+    "planet-kaail-rook",
+    "planet-vardos-iii",
+    "planet-carcer-7",
+    "planet-umbra-terminus",
+    "planet-noctis-4",
+    "planet-aeris",
+    "planet-fulmen"
+  ],
+  "preservedCampaignBodyIds": [
+    "planet-oseris-iv",
+    "planet-nivalis-k",
+    "planet-cinder-12",
+    "planet-naraka-delta",
+    "planet-serekh-9",
+    "planet-pelagos-m",
+    "planet-mycora-v",
+    "planet-acheron-sigma"
+  ],
+  "notes": [
+    "These original game portraits are not scientific surface maps and do not establish franchise canon.",
+    "Twenty distinct new geographic compositions were generated; recoloring does not create another body or animation.",
+    "Source PNGs are preserved. No destructive crop, alpha editing by code, or replacement of historical portraits was performed.",
+    "Agent visual review found complete body identities and residual external colored alpha fringes. The planned render ellipse/cell framing is not implemented.",
+    "Grid source rectangles below are exact equal-cell coordinates. Occupied alpha bounds and small-scale in-game framing remain to validate.",
+    "No generated sprite has human artistic validation. Generated and Git blob stored do not mean integrated."
+  ]
+}

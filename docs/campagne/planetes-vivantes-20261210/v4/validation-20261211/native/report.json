@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 4,
+  "date": "2026-12-11",
+  "scope": "native-regional-contacts-inputs-writer-persistence-return",
+  "sourceSha256": {
+    "huntCanvas": "1db43369cd690b8b0ecb0c86c2bad7ca0702f44cdc5c7fa23c0871e9d5bd58c5",
+    "domain": "17c55a514a726a93aa2c9ab2fe33995f5585f551f28f5dd417ae8f3e5293a59d",
+    "contacts": "555b0c998622e3e8777357b765a6f8aaf1bf51d7e476bf72c9e47e6a49cac004",
+    "codec": "524c7d4dbebcf4dce4ddf6be8245b61de92808e4437ea8e4bf53122bcd90f2d3",
+    "nativeDecoder": "2674370ad03a56cfc4f8419b507511d6716edf81cc086a33962cfb55005a0c81",
+    "sprites": "309689447a9af6e6d3339b6f9595a02c1f7f980d731a0967cce5938cc620d10e",
+    "helper": "7dd2b86f0a49189ff8c58b9138903208972bc4cb0df09794f098e0ee51d67519",
+    "test": "4b001aacdc39f4512cd3249621012da02cd2d462cac80a558d569440bc564a4f"
+  },
+  "success": true,
+  "completedApproaches": 3,
+  "expectedApproaches": 3,
+  "additionalRostersObserved": [
+    "common--bad-blood-scout",
+    "common--colonial-patrol",
+    "common--wandering-xeno-drone",
+    "common--weyland-security-synth"
+  ],
+  "limits": [
+    "representative native journeys, not 240 full native traversals",
+    "in-memory compilation and real campaign writer with memory storage",
+    "fixed random seed and frozen departure conditions",
+    "existing common sprites; no new species or film-fidelity validation"
+  ],
+  "results": [
+    {
+      "case": "independent-live-scan-wound-checkpoint-abandon",
+      "writerConfirmed": true,
+      "bodyId": "planet-nivalis-c",
+      "regionId": "planet-nivalis-c-region-1",
+      "routeId": "low",
+      "frames": 604,
+      "climbedFrames": 0,
+      "elapsed": 9.800000000000066,
+      "playerHealth": 160,
+      "kills": 0,
+      "contacts": [
+        {
+          "actorId": "planet-nivalis-c-region-1-fauna",
+          "rosterId": "common--spore-tick",
+          "alive": true,
+          "scanned": false,
+          "health": 38.28,
+          "maxHealth": 38.28,
+          "attackAt": null
+        },
+        {
+          "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+          "rosterId": "common--colonial-patrol",
+          "alive": true,
+          "scanned": true,
+          "health": 37.4,
+          "maxHealth": 59.4,
+          "attackAt": null
+        },
+        {
+          "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+          "rosterId": "common--colonial-patrol",
+          "alive": true,
+          "scanned": false,
+          "health": 59.4,
+          "maxHealth": 59.4,
+          "attackAt": null
+        }
+      ]
+    },
+    {
+      "case": "physical-regional-return",
+      "writerConfirmed": true,
+      "bodyId": "planet-nivalis-c",
+      "regionId": "planet-nivalis-c-region-1",
+      "routeId": "low",
+      "frames": 2041,
+      "climbedFrames": 0,
+      "elapsed": 33.74999999999937,
+      "playerHealth": 148.19999999999996,
+      "kills": 1,
+      "contacts": [
+        {
+          "actorId": "planet-nivalis-c-region-1-fauna",
+          "rosterId": "common--spore-tick",
+          "alive": true,
+          "scanned": true,
+          "health": 38.28,
+          "maxHealth": 38.28,
+          "attackAt": 17.53333333333362
+        },
+        {
+          "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+          "rosterId": "common--colonial-patrol",
+          "alive": false,
+          "scanned": true,
+          "health": 0,
+          "maxHealth": 59.4,
+          "attackAt": null
+        },
+        {
+          "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+          "rosterId": "common--colonial-patrol",
+          "alive": true,
+          "scanned": false,
+          "health": 59.4,
+          "maxHealth": 59.4,
+          "attackAt": 15.816666666667032
+        }
+      ]
+    },
+    {
+      "case": "physical-regional-return",
+      "writerConfirmed": true,
+      "bodyId": "planet-nivalis-c",
+      "regionId": "planet-nivalis-c-region-1",
+      "routeId": "high",
+      "frames": 2092,
+      "climbedFrames": 49,
+      "elapsed": 34.59999999999932,
+      "playerHealth": 144.79999999999998,
+      "kills": 0,
+      "contacts": [
+        {
+          "actorId": "planet-nivalis-c-region-1-fauna",
+          "rosterId": "common--spore-tick",
+          "alive": true,
+          "scanned": true,
+          "health": 38.28,
+          "maxHealth": 38.28,
+          "attackAt": 17.8833333333336
+        },
+        {
+          "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-a",
+          "rosterId": "common--colonial-patrol",
+          "alive": false,
+          "scanned": true,
+          "health": 0,
+          "maxHealth": 59.4,
+          "attackAt": null
+        },
+        {
+          "actorId": "planet-nivalis-c-region-1-contact-v4-colonial-patrol-b",
+          "rosterId": "common--colonial-patrol",
+          "alive": true,
+          "scanned": false,
+          "health": 59.4,
+          "maxHealth": 59.4,
+          "attackAt": 16.333333333333687
+        }
+      ]
+    },
+    {
+      "case": "physical-regional-return",
+      "writerConfirmed": true,
+      "bodyId": "planet-nivalis-c",
+      "regionId": "planet-nivalis-c-region-2",
+      "routeId": "low",
+      "frames": 2072,
+      "climbedFrames": 0,
+      "elapsed": 34.533333333332656,
+      "playerHealth": 150.60000000000002,
+      "kills": 0,
+      "contacts": [
+        {
+          "actorId": "planet-nivalis-c-region-2-fauna",
+          "rosterId": "common--interplanetary-scavenger",
+          "alive": true,
+          "scanned": true,
+          "health": 71.28,
+          "maxHealth": 71.28,
+          "attackAt": 17.600000000000282
+        }
+      ]
+    },
+    {
+      "case": "interior-xeno-native-contact",
+      "writerConfirmed": true,
+      "bodyId": "planet-nivalis-c",
+      "regionId": "planet-nivalis-c-region-3",
+      "routeId": "low",
+      "frames": 712,
+      "climbedFrames": 0,
+      "elapsed": 11.600000000000156,
+      "playerHealth": 151.2,
+      "kills": 0,
+      "contacts": [
+        {
+          "actorId": "planet-nivalis-c-region-3-fauna",
+          "rosterId": "common--spore-tick",
+          "alive": true,
+          "scanned": false,
+          "health": 38.28,
+          "maxHealth": 38.28,
+          "attackAt": null
+        },
+        {
+          "actorId": "planet-nivalis-c-region-3-contact-v4-cargo-drone",
+          "rosterId": "common--wandering-xeno-drone",
+          "alive": true,
+          "scanned": true,
+          "health": 83.78,
+          "maxHealth": 105.78,
+          "attackAt": 11.450000000000149
+        }
+      ]
+    },
+    {
+      "case": "regional-common-native-contact",
+      "writerConfirmed": true,
+      "bodyId": "planet-ferrum-6",
+      "regionId": "planet-ferrum-6-region-1",
+      "routeId": "low",
+      "frames": 608,
+      "climbedFrames": 0,
+      "elapsed": 9.866666666666736,
+      "playerHealth": 160,
+      "kills": 0,
+      "contacts": [
+        {
+          "actorId": "planet-ferrum-6-region-1-fauna",
+          "rosterId": "common--spore-tick",
+          "alive": true,
+          "scanned": false,
+          "health": 38.28,
+          "maxHealth": 38.28,
+          "attackAt": null
+        },
+        {
+          "actorId": "planet-ferrum-6-region-1-contact-v4-recovery-synth",
+          "rosterId": "common--weyland-security-synth",
+          "alive": true,
+          "scanned": true,
+          "health": 77.89999999999999,
+          "maxHealth": 99.89999999999999,
+          "attackAt": null
+        }
+      ]
+    },
+    {
+      "case": "regional-common-native-contact",
+      "writerConfirmed": true,
+      "bodyId": "planet-acheron-tau",
+      "regionId": "planet-acheron-tau-region-1",
+      "routeId": "low",
+      "frames": 638,
+      "climbedFrames": 0,
+      "elapsed": 10.366666666666761,
+      "playerHealth": 160,
+      "kills": 0,
+      "contacts": [
+        {
+          "actorId": "planet-acheron-tau-region-1-fauna",
+          "rosterId": "common--interplanetary-scavenger",
+          "alive": true,
+          "scanned": false,
+          "health": 71.28,
+          "maxHealth": 71.28,
+          "attackAt": null
+        },
+        {
+          "actorId": "planet-acheron-tau-region-1-contact-v4-bad-blood-scout",
+          "rosterId": "common--bad-blood-scout",
+          "alive": true,
+          "scanned": true,
+          "health": 96.08,
+          "maxHealth": 118.08,
+          "attackAt": null
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

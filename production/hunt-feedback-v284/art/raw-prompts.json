@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "mode": "built-in-image_gen",
+  "transparentBackground": true,
+  "referenceRoot": "tmp/hunt-trophy-art-v284/references",
+  "scopeChanges": [
+    {
+      "beforeGeneration": true,
+      "replaced": "raw-colonial-marine-left-hand.png",
+      "with": "raw-weyland-synth-secondary-coupler.png",
+      "reason": "The raw marine hand admission does not require corpse preparation and the saved item does not record glove state. Do not invent a bare hand from its gloved source."
+    }
+  ],
+  "assets": [
+    {
+      "file": "raw-badblood-left-mandible.png",
+      "speciesId": "bad-blood-duelist",
+      "partId": "mandible",
+      "stage": "raw",
+      "refs": [
+        "bad-blood-duelist-sheet.png"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: one standalone detailed 2D game trophy sprite for Yautja: La Longue Chasse, not a sprite sheet.\nEdit/derive from the reference actor: create ONLY its isolated lower LEFT Yautja mandible appendage, with the single attached curved ivory tusk. The source sheet is a visual reference for this Bad Blood duelist's mottled olive-ochre skin, dark brown spots, surface texture and material palette. Do not copy its whole head, mask, body, armour or weapons.\nSubject: one anatomically connected mandible, a thick muscular joint at the top tapering into one curved fleshy branch and its distal tusk lower down. Retain the organic alien mandible silhouette, not a human jawbone, not a claw, not two jaws. This is a raw harvested piece with intact mottled skin, a restrained exposed cut at the upper attachment, fine tendon strands and a tiny trace of green fluid. No detached droplets, no decorative straps.\nStyle/medium: richly detailed hand-painted 2D raster game art with realistic volume, crisp readable silhouette, controlled brush shading and finely resolved skin folds, subtle roughness and worn ivory. Match the game's mature detailed trophy artwork. No simplified pixel art, no visible pixel grid, no flat vector icon, no toy or plastic render.\nComposition: a single complete object centered on a genuine transparent canvas. Vertical hanging orientation: the proximal severed attachment and grip point are at the top, the mandible curves downward naturally with the tusk toward the bottom. Slight three-quarter view so joint and tusk are clear. Keep the entire object within the central 70 percent of the canvas, with at least 12 percent completely transparent margin on every side. Nothing touches an edge.\nLighting: soft upper-left neutral light, readable olive and ochre midtones, dark brown creases, discreet highlights. No environmental shadow or light halo.\nConstraints: actual alpha transparency everywhere outside the object, including gaps; no background, floor, stand, hand, hook, rope, frame, text, label, watermark, collage or repeated views. Exactly ONE lower-left mandible with ONE tusk. Preserve a clear solid grip area at the top for later runtime anchoring."
+    },
+    {
+      "file": "raw-xeno-drone-inner-jaw.png",
+      "speciesId": "xeno-drone",
+      "partId": "jaw",
+      "stage": "raw",
+      "refs": [
+        "xeno-drone-sheet.png"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: one standalone detailed 2D game trophy sprite for Yautja: La Longue Chasse.\nEdit/derive from the reference xenomorph drone actor: isolate and depict ONLY the small INNER JAW mechanism on its elongated biomechanical stalk. The reference establishes the dark graphite-black biomechanical ribbing and restrained silver highlights. The inner jaw is a small secondary toothed mouth extending from a narrow ribbed telescoping shaft; it is NOT the outer lower jaw, NOT a skull, and NOT an elongated domed head.\nSubject: one connected compact mechanism, proximal cut socket at the top, a straight-to-gently-curved narrow ribbed stalk down the middle, terminating in the small inner mouth at the bottom. The distal inner mouth has paired compact tooth plates, slightly open enough to read its sharp pale metallic teeth. Clear rib rings, tendinous black conduits and compact dark cartilage. A small trace of yellow-green fluid at the upper severed connector only, no flying droplets.\nStyle: highly detailed painterly 2D raster game art, realistic material shading and crisp silhouette, faithful to the reference actor's dark organic biomechanical surfaces. Rich visible texture at inspection size with bold readable volumes at game scale. Not simplified pixel art, not a flat icon, not a photographic prop on a table.\nComposition: the entire single object is isolated vertically, attachment point and a short robust graspable connector at the top, toothed end hanging below. Slight three-quarter view to show the mouth opening and shaft depth. Centered within the central 70 percent of the canvas with at least 12 percent empty transparent margin all around. Nothing touches an edge.\nLighting: soft neutral light from upper left, graphite midtones, silver-grey edge highlights, deep natural recesses without crushing all detail into black.\nConstraints: genuine alpha transparency outside the piece and inside open gaps; no background, halo, floor shadow, stand, hook, string, holder, hand, text, labels, frame, duplicate object or sprite sheet. No outer head dome, outer jaw, eye, body or human bone anatomy. One complete inner-jaw-and-stalk assembly only."
+    },
+    {
+      "file": "raw-weyland-synth-optic.png",
+      "speciesId": "weyland-synth",
+      "partId": "eye",
+      "stage": "raw",
+      "refs": [
+        "weyland-synth-sheet.png"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: one standalone detailed 2D game trophy sprite for Yautja: La Longue Chasse.\nEdit/derive from the reference Weyland synthetic actor: create the removed LEFT synthetic optical module only. The reference establishes the off-white synthetic equipment, subdued dark graphite seams and industrial materials. This is an artificial optic, not an organic eyeball and not a head.\nSubject: a small spherical-to-rounded mechanical optic assembly with a clear dark convex lens facing three-quarter toward the viewer, a pale steel and off-white housing, a restrained pale mint optical coating, tiny fasteners and fine mechanical seams. At the top, one short robust connector neck and two short severed flexible conduits provide the insertion/grip point. A small residue of milky synthetic fluid at the cut connectors. No flesh, red blood, biological iris or organic optic nerve. Lens is a realistic glass component, not a neon symbol.\nStyle: richly detailed hand-painted 2D raster sci-fi game art, realistic surface shading and crisp silhouette. Fine brushed metal, subtle scratches, believable glass reflection and small readable recesses. Match mature detailed game props, not simplified pixel art, flat vector clipart, a toy or product advertising.\nComposition: one connected object entirely visible, centered, vertical hang with the connector at top and the optic globe below. A slight three-quarter angle reveals both the lens and its socket depth. Occupy at most the central 70 percent of the canvas, at least 12 percent completely transparent margin on every side. No cropped ends.\nLighting: soft neutral upper-left lighting, readable silvery midtones and graphite shadow, no emitted glow or external halo.\nConstraints: actual transparent alpha background and transparent openings. No floor, shadow below the object, stand, hook, rope, hand, skull, face, labels, logos, text, watermark, border, collage or repeated views. Exactly one removed synthetic optic with short attached connectors."
+    },
+    {
+      "file": "raw-weyland-synth-secondary-coupler.png",
+      "speciesId": "weyland-synth",
+      "partId": "component",
+      "stage": "raw",
+      "refs": [
+        "weyland-synth-sheet.png"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: one standalone detailed 2D game trophy sprite for Yautja: La Longue Chasse.\nEdit/derive from the reference Weyland synthetic actor: create ONLY a small removed SECONDARY TORSO COUPLER, an industrial service connection assembly. The reference establishes worn off-white synthetic equipment, subdued graphite seams and practical steel components. This is a secondary mechanical connector, NOT a memory core, NOT a circular orb, NOT a heart, NOT an eye and NOT an energy reactor.\nSubject: one compact rectangular asymmetrical coupling block with two short squared multi-pin connector sockets, small fastening screws and a limited set of short attached conduits. At the top, a robust flat insertion flange offers a clear solid grip point; the main rectangular block and cut cable ends hang below it. A few dark metallic ribs and off-white ceramic surfaces with tool marks and subtle scratches. Tiny traces of milky synthetic fluid around the interrupted connections only. There is no organic tissue or red blood.\nStyle: highly detailed hand-painted 2D raster science-fiction game art, realistic material shading and crisp readable silhouette. Fine brushed steel, aged off-white polymer, dark seams and believable connector internals. Match mature detailed game props, not simplified pixel art, a flat vector icon, toy geometry or glossy product advertising.\nComposition: a single connected object entirely visible and centered, vertical hang with the insertion flange at the top and the short attached conduits below. A slight three-quarter angle reveals the rectangular mechanical construction. Occupy no more than the central 70 percent of the canvas with at least 12 percent fully transparent margin all around. Nothing touches an edge.\nLighting: soft upper-left neutral light, restrained grey and pale steel midtones, dark graphite shadows, no emissive lens or neon halo.\nConstraints: actual alpha transparency outside the object and within openings. No background, floor, floating cast shadow, stand, hook, rope, hand, skull, face, text, logo, label, watermark, frame, collage, duplicates or sprite sheet. Exactly one secondary torso coupler with a rectangular body and short connections; never a round memory core."
+    }
+  ]
+}

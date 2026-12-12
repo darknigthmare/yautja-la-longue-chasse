@@ -37,13 +37,16 @@ test('complete source kits retain their owner registration and linked shoulder c
   const sourceFrames = new Map(m.USER_HUNTER_VARIANTS.map(variant =>
     [variant.id, m.retargetUserHunterRigFrame(selected(variant.id), bind)]));
   const collections = new Set(m.USER_HUNTER_ACCESSORY_COLLECTIONS.map(collection => collection.id));
-  let linkedContacts = 0, collectionParts = 0;
+  let linkedContacts = 0, collectionParts = 0, rotated = 0, mirrored = 0;
+  const measuredMasks = new Set();
+  const point = (p, u, v) => ({ x: p.x + p.width * u, y: p.y + p.height * v });
   for (const variant of m.USER_HUNTER_VARIANTS) {
     const appearance = selected(variant.id);
     for (const facing of [-1, 1]) for (const pose of ['idle', 'walk', 'run', 'climb']) {
       const input = m.solveHunterRig({ pose, facing, phase: .37, speed: 170, scale: .8 });
       const frame = m.retargetUserHunterRigFrame(appearance, input);
-      for (const layer of m.userHunterVariantLayers(appearance, input)) {
+      const layers = m.userHunterVariantLayers(appearance, input);
+      for (const layer of layers) {
         // A linked equipment collection has the historical source rig, not
         // the recipient body's measured bind. Keep each part's real owner.
         const source = sourceFrames.get(layer.part.variantId) ?? bind;
@@ -55,6 +58,40 @@ test('complete source kits retain their owner registration and linked shoulder c
         const registration = m.relativeBoneMatrix(frame, source, layer.part.bone);
         const anchor = layer.part.variantId === variant.equipmentCollectionId
           ? variant.linkedEquipmentAnchors?.[layer.part.id] : undefined;
+        // Three non-collinear contacts constrain every component of an
+        // affine transform, including the authored turn or reflection.
+        const { id, placement, sourceRotation, sourceMirrorX } = layer.part;
+        const contact = (from, to) => assert.ok(distance(m.transformPoint(layer.matrix, from),
+          m.transformPoint(registration, to)) < 1e-8, label + ': registered source point');
+        if (sourceRotation || sourceMirrorX) {
+          assert.equal(anchor, undefined, label);
+          if (sourceRotation) rotated++;
+          if (sourceMirrorX) mirrored++;
+          const { pivot, degrees } = sourceRotation ?? { pivot: { x: 0, y: 0 }, degrees: 0 };
+          for (const [u, v] of [[0, 0], [1, 0], [0, 1]]) {
+            const from = point(placement, u, v), p = point(placement, sourceMirrorX ? 1 - u : u, v);
+            const dx = p.x - pivot.x, dy = p.y - pivot.y;
+            const angle = Math.atan2(dy, dx) + degrees * Math.PI / 180, radius = Math.hypot(dx, dy);
+            contact(from, { x: pivot.x + radius * Math.cos(angle), y: pivot.y + radius * Math.sin(angle) });
+          }
+          continue;
+        }
+        if (id === 'observations-hornhead-mask' || id === 'observations-spiked-tail-mask') {
+          const head = layers.find(item => item.part.slot === 'head').part;
+          assert.equal(head.variantId, layer.part.variantId);
+          assert.equal(head.bone, layer.part.bone);
+          measuredMasks.add(id);
+          if (id === 'observations-hornhead-mask') {
+            contact(point(placement, .3533, .592), point(head.placement, .35, .55));
+            contact(point(placement, .7124, .592), point(head.placement, .66, .55));
+            contact(point(placement, .53285, .985), point(head.placement, .505, .83));
+          } else {
+            const mouth = point(head.placement, .505, .694), centre = point(placement, .5, .52);
+            for (const [x, y] of [[0, 0], [1, 0], [0, 1]])
+              contact({ x: centre.x + x, y: centre.y + y }, { x: mouth.x + x, y: mouth.y + y });
+          }
+          continue;
+        }
         if (!anchor) {
           assert.deepEqual(layer.matrix, registration, label);
           continue;
@@ -71,6 +108,8 @@ test('complete source kits retain their owner registration and linked shoulder c
       }
     }
   }
+  assert.ok(rotated > 0 && mirrored > 0, 'The installed atlas includes authored turns and reflections.');
+  assert.equal(measuredMasks.size, 2, 'Both V264 facial registrations are exercised.');
   assert.ok(collectionParts > 0, 'The fixture includes equipment authored independently of its recipient body.');
   assert.ok(linkedContacts > 0, 'The fixture exercises explicit shoulder attachments.');
 });

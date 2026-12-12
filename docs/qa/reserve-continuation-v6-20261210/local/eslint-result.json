@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "startedAt": "2026-12-10T13:29:28.606896+00:00",
+  "finishedAt": "2026-12-10T13:29:41.474468+00:00",
+  "targets": [
+    "app/game/EarthDuelHunterV6.tsx",
+    "app/game/EarthDuelSceneV208.tsx",
+    "app/game/EndgamePanelV213.tsx",
+    "app/game/ReserveHuntActorArtV5.tsx",
+    "app/game/ReserveHuntFieldV2.tsx",
+    "app/game/systems/reserveCaptivityCueV6.ts",
+    "app/game/systems/reserveHuntArtCanvasV5.ts",
+    "app/game/systems/reserveHuntArtPresentationV5.ts",
+    "app/game/systems/reserveOriginalFaunaMotionV6.ts",
+    "scripts/check-reserve-continuation-v6-types.mjs",
+    "scripts/qa-reserve-captive-readability-v6.mjs",
+    "scripts/qa-reserve-endgame-hunter-browser-v6.mjs",
+    "scripts/qa-reserve-original-fauna-browser-v6.mjs",
+    "tests/browser/reserve-captive-readability-v6.fixture.tsx",
+    "tests/browser/reserve-endgame-hunter-v6-fixture.tsx",
+    "tests/browser/reserve-original-fauna-v6.fixture.tsx",
+    "tests/reserve-captive-readability-v6.test.mjs",
+    "tests/reserve-hunt-endgame-hunter-v6.test.mjs",
+    "tests/reserve-original-fauna-motion-v6.test.mjs"
+  ],
+  "sourceSha256": {
+    "app/game/EarthDuelHunterV6.tsx": "c41a16d532b0dfe564e6c25a1f2ac9b90f438f05822decb7d94229beac553be1",
+    "app/game/EarthDuelSceneV208.tsx": "a6d2ac636a30e65d32d5e6f96485e579cfcb607af7027d8698453e981fad6894",
+    "app/game/EndgamePanelV213.tsx": "ea895fda9bdda06ab97341bb1a6a7abb670c09373dd478c35104e5a19ff97de7",
+    "app/game/ReserveHuntActorArtV5.tsx": "26cdf8493a677568ce9c79b6013f5249621e9d0c83ffcf2298436793e8c37003",
+    "app/game/ReserveHuntFieldV2.tsx": "a8ecb1e48b3312692f2d48c76daf76dc09db638c655c533f0d5594ce4998a2c6",
+    "app/game/systems/reserveCaptivityCueV6.ts": "01ff99c95eb3d6278b5131f150ebff06dc4da6cedcdcadaa1bb604504e2989b4",
+    "app/game/systems/reserveHuntArtCanvasV5.ts": "76be3515a0e8fbf2c322306d36e9ef49d42054d5eb5f8342c86c362100eaa56d",
+    "app/game/systems/reserveHuntArtPresentationV5.ts": "98965422a8b09334d51509eca92e3dd11dfb55bc2eea1f0851e740876064471a",
+    "app/game/systems/reserveOriginalFaunaMotionV6.ts": "1e64343bdf4ad076bb9466f5c030c39aab2c5d9cc3fa0bc805911db8da9a54e4",
+    "scripts/check-reserve-continuation-v6-types.mjs": "701155495cd3d34245ab39f9df47c5ba45ba4fb2ade75a7f30db6cebcc3aeaf9",
+    "scripts/qa-reserve-captive-readability-v6.mjs": "1f165c3e1e8009eb21bb417dd1af4ba91dfcef6c8503567b55a4c69041c6bf43",
+    "scripts/qa-reserve-endgame-hunter-browser-v6.mjs": "2896bc48c6769e39e8c5c728a0c464556f4f1cf236bc65e6ed4744bfc27d6d7b",
+    "scripts/qa-reserve-original-fauna-browser-v6.mjs": "a7319b543cb8af3e1852d9e69aa39eff7e8f789f9f9e8c47e78578f1d61f9b55",
+    "tests/browser/reserve-captive-readability-v6.fixture.tsx": "42e8b8ce1e8a64678b49aa243cfbc3c04a114a1f67fd3f675eb778c1829148d8",
+    "tests/browser/reserve-endgame-hunter-v6-fixture.tsx": "ff13bbce1ed40926cbc8daf27cf964801816fe5921facd82d4b86d2fd5b9ede5",
+    "tests/browser/reserve-original-fauna-v6.fixture.tsx": "d2208eb30ed5ab0af34117cf52081a279b7f64e1c0e91998c8e7277135878761",
+    "tests/reserve-captive-readability-v6.test.mjs": "dd4bd747371588144651a2359880b836e4bbcf955db1af9fbaf9bcd7ecc7ffbe",
+    "tests/reserve-hunt-endgame-hunter-v6.test.mjs": "220270e282a626f1dc694fc4edc3a0399319550e5dd2ac481c13b57e2a2ae168",
+    "tests/reserve-original-fauna-motion-v6.test.mjs": "d2f77a30124d9771abba8693bdc7c0e4c28298997642df2b92f46efcee36e88e"
+  },
+  "changedDuringCheck": [],
+  "excludedWithReason": {
+    "app/game/GameClient.tsx": "Prior grouped ESLint exceeded heap3072; its two-line callsite was reviewed and strictly typechecked separately. Remote full-lint gate retained."
+  }
+}

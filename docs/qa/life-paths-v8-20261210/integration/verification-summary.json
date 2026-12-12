@@ -1,0 +1,73 @@
+{
+  "scope": "V8 real arrivals and shared apprentice memory, local qualification",
+  "status": "targeted-behaviour-passed-with-incomplete-integration-gates",
+  "behaviourTests": {
+    "suites": 8,
+    "tests": 81,
+    "pass": 81,
+    "fail": 0,
+    "logs": [
+      "../chronology-arrivals-tests.log",
+      "../space-routes-tests.log",
+      "../space-route-return-tests.log",
+      "../temporal-departure-tests.log",
+      "chronology-campaign-isolated.log",
+      "../life-memory/tests.log"
+    ]
+  },
+  "browser": {
+    "status": "passed",
+    "checks": 111,
+    "captures": 16,
+    "missingResources": 0,
+    "pageErrors": 0,
+    "report": "../browser/report.json"
+  },
+  "types": {
+    "status": "incomplete",
+    "completedEntriesWithZeroDiagnostics": 9,
+    "requiredEntries": 11,
+    "uncompleted": [
+      "app/game/GameClient.tsx",
+      "app/game/save.ts"
+    ],
+    "details": "type-results.json"
+  },
+  "lint": {
+    "status": "incomplete",
+    "passedFiles": 18,
+    "targetFiles": 19,
+    "uncompleted": [
+      "app/game/GameClient.tsx"
+    ],
+    "details": "lint-separated-results.json"
+  },
+  "sourceEntries": 21,
+  "inventoryStatus": "official write and independent byte-identical check passed",
+  "remoteCI": "no observed matching run for the published V6/V7 head; no remote CI success claimed",
+  "publicationTarget": {
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "branch": "feature/life-paths-v4-20261210",
+    "pr": 315,
+    "draft": true,
+    "mergeOrDeploymentPerformed": false
+  },
+  "limits": [
+    "No continuous biological aging",
+    "No playable BB-E2 finale",
+    "No new character artwork or universal 1:1 art certification",
+    "No full maps or complete birth-to-death playthrough",
+    "Browser renders native CPU snapshots and production panels; it does not play combat or full GameClient navigation"
+  ],
+  "inventoryFiles": 6764,
+  "inventorySha256": "c6667051d26368c87fa2e3667e5e2612afce40b8e74ef954d137c533e06803b0",
+  "nativeOrArtInputsChanged": [],
+  "prBaseObservation": {
+    "head": "c807c8a64dd3016e3e596387ca2c6bc56ce880c9",
+    "base": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "mergeable": false,
+    "mergeableState": "dirty",
+    "draft": true,
+    "meaning": "Existing PR conflicts with main before the V8 publication. No merge is performed or claimed."
+  }
+}

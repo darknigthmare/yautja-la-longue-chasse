@@ -1,0 +1,45 @@
+{
+  "sourceCommit": "74a2032654278ad877e38f68ececc9d2a208ab14",
+  "command": [
+    "node",
+    "scripts/snapshot-runtime-v113.mjs",
+    "--write",
+    "outputs/qa-ship-interior-25d/runtime-inputs.json"
+  ],
+  "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+  "exitCode": 0,
+  "path": "outputs/qa-ship-interior-25d/runtime-inputs.json",
+  "workflowRunId": "48504186288",
+  "workflowJobId": "149005737455",
+  "artifactId": "16383911463",
+  "artifactSha256": "00d191bc374fe114b73b60c5be5f762acef8c6be3bf9f7f19b09073722468399",
+  "receiptKind": "DERIVED_FROM_OFFICIAL_CI_LOG_AND_DOWNLOADED_ARTIFACT",
+  "rawReceiptInArtifact": false,
+  "producerSuccessEvidence": "SNAPSHOT_WRITTEN log at 2026-12-10T08:36:38.7200111Z",
+  "workflowJobConclusion": "failure",
+  "workflowFailure": "The subsequent --check recomputed the same candidate bytes but rejected the unchanged preceding inventory.",
+  "officialCheck": {
+    "command": [
+      "node",
+      "scripts/snapshot-runtime-v113.mjs",
+      "--check",
+      "docs/qa/current-integration-20261208/runtime-inputs.json"
+    ],
+    "exitCode": 1,
+    "expectedBytes": 1296281,
+    "expectedSha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029",
+    "currentBytes": 1297106,
+    "currentSha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
+    "observedAt": "2026-12-10T08:36:45.1770203Z"
+  },
+  "schemaVersion": 1,
+  "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+  "admission": "pending-independent-review",
+  "runtimeFiles": 6691,
+  "runtimeBytes": 2760878091,
+  "bytes": 1297106,
+  "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
+  "gitBlob": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1",
+  "completeInventoryInArtifact": true,
+  "admittedInventorySelfReference": false
+}

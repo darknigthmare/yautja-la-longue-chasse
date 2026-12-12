@@ -1,0 +1,9 @@
+{
+  "status": "FAIL",
+  "tests": 15,
+  "passed": 14,
+  "failed": 1,
+  "scope": "First V264 version/ground regression run before fixture correction",
+  "reason": "Test expected carried === true; production correctly stores the carried transport object. Corrected the fixture to check the object, its energy and condition. No production behavior changed for this correction.",
+  "finalReceipt": "versions.tap"
+}

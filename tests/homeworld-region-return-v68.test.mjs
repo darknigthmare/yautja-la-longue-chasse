@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -29,6 +30,8 @@ const trees = new Map(await Promise.all(['GameClient.tsx', 'HomeworldRegionV68.t
 // The harness supplies only React refs/setters and a fallible storage adapter;
 // no transaction, retry, movement validator or ownership logic is duplicated.
 function callback(file, name, environment) {
+  attachGameClientPlanetaryWriteV1(environment);
+
   const tree = trees.get(file); let implementation;
   function visit(node) {
     if (ts.isFunctionDeclaration(node) && node.name?.getText(tree) === name) implementation = node;

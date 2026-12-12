@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "reserve-v8-remote-recovery-identity",
+  "reviewDate": "2026-12-10",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/314",
+  "result": "PASS_WITH_SCOPE_LIMITS",
+  "scope": "Independent read-only GitHub inspection of replacement code commits, inventory bytes and inventory gate contracts. Only this report blob is created; no ref is changed.",
+  "commitIdentity": {
+    "baseCommit": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+    "mappings": [
+      {
+        "recordedLocalCommitPrefix": "9694f96e",
+        "remoteCommit": "0b34f142fdd347ecc0581a5deea1c878b8e73a85",
+        "tree": "b820871bd4a3e3386c0e17037043f97f9edffa86",
+        "parent": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a"
+      },
+      {
+        "recordedLocalCommitPrefix": "4f13aea9",
+        "remoteCommit": "0b0434090580cd254c93ed10854362ab8e2dda37",
+        "tree": "3686a321fd53987c0073044a9c4043e32a49e93c",
+        "parent": "0b34f142fdd347ecc0581a5deea1c878b8e73a85"
+      },
+      {
+        "recordedLocalCommitPrefix": "5654cc12",
+        "remoteCommit": "1a7567e47d121e011209b2cc1c13e927fc717739",
+        "tree": "f123495dbd7f32e4ce8e9bb2789aa9dbdd0b6e9a",
+        "parent": "0b0434090580cd254c93ed10854362ab8e2dda37"
+      }
+    ],
+    "verified": "Remote commit/tree/parent objects and all three consecutive compare responses were fetched. Each compare is one commit ahead with the expected direct parent. Remote tree hashes equal the recorded local tree hashes supplied for recovery.",
+    "originalLocalCommitObjectsFetched": false,
+    "mappingLimit": "This establishes identity to the recorded local trees, not equality of old and new commit objects or a fresh execution of historical tests."
+  },
+  "codeDelta": {
+    "firstReplacementModifiedPaths": [
+      ".github/workflows/reserve-hunt-tactics.yml",
+      "app/game/EarthDuelSceneV208.tsx",
+      "scripts/qa-reserve-art-browser-v5.mjs",
+      "scripts/qa-reserve-endgame-hunter-browser-v7.mjs",
+      "scripts/qa-reserve-intake-browser.mjs",
+      "scripts/runtime-v113-inputs.json",
+      "tests/browser/reserve-art-v5.fixture.tsx",
+      "tests/browser/reserve-endgame-hunter-v7-fixture.tsx"
+    ],
+    "secondReplacementAddedDeclarations": [
+      "public/assets/user-variants/series02-rhino-rider/glove-back.png",
+      "public/assets/user-variants/series02-rhino-rider/hand-back.png"
+    ],
+    "thirdReplacementAddedDeclarations": [
+      "public/game/assets/v18/enemy-trophy-gameplay/manifest.json",
+      "public/game/sprites/v8/ecology/pelagos-m/reef-stalker-sheet.png"
+    ],
+    "inspection": [
+      "The target SVG adds a per-instance source-cell clip outside the native-facing mirror.",
+      "The art QA checks the current actor renderer and retains a real legacy Reef Stalker target; it adds an atlas pixel-bleed check and a clip-removal negative control.",
+      "The intake QA waits for the live net element before the existing capture-art assertion.",
+      "The hunter QA retains no-overflow assertions and adds a 320px viewport; the fixture control styles wrap within their container.",
+      "The Reserve workflow adds the complete native head resource directory to triggers and sparse checkout. No inventory gate or threshold is removed.",
+      "The last two replacement commits change only scripts/runtime-v113-inputs.json with two additions each."
+    ]
+  },
+  "inventory": {
+    "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+    "blobSha": "94daa058531c8e9e49ba0531da5d844f5d06b331",
+    "bytes": 1379172,
+    "sha256": "300fa98fe638680702a7dd7ddd4b625a441a05a0ad267ef27bd102ad633a3a1c",
+    "entries": 7103,
+    "referencedContentBytes": 2861187078,
+    "previousBlobSha": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1",
+    "previousEntries": 6691,
+    "comparison": {
+      "added": 412,
+      "modified": 34,
+      "removed": 0
+    },
+    "verified": [
+      "The fetched inventory UTF-8 bytes were independently hashed with SHA-256 and Git blob SHA-1.",
+      "Inventory files and bytes totals agree with its entries.",
+      "Entries have unique safe paths, valid sizes and SHA-256 values, and the generator's default JavaScript path ordering.",
+      "All 3422 unique final sourceInputs declarations have inventory entries.",
+      "Final declarations add 385 paths to the 3037 V7 declarations and remove none.",
+      "No inventory entry is under docs/qa/current-integration-20261208/."
+    ],
+    "declarationCommit": "1a7567e47d121e011209b2cc1c13e927fc717739",
+    "declarationBlobSha": "7ca00defb23c8d384d0bc2c5e36895233a8a729d"
+  },
+  "gateContract": {
+    "inspectedWorkflows": [
+      ".github/workflows/assets-raccords-20261120.yml",
+      ".github/workflows/audit-v94.yml",
+      ".github/workflows/ship-interior-25d.yml",
+      ".github/workflows/pod-systems.yml",
+      ".github/workflows/clan-quest-dialogue.yml"
+    ],
+    "inspectedImplementations": [
+      "scripts/snapshot-runtime-v113.mjs",
+      "scripts/snapshot-runtime-v112.mjs",
+      "scripts/check-hunt-integration-source-v112.mjs",
+      "scripts/lib/runtime-candidate-receipt-20261208.mjs",
+      "scripts/materialize-asset-raccords-20261120.mjs",
+      "scripts/lib/runtime-audio-admission-20261208.mjs"
+    ],
+    "findings": [
+      "The five inspected inventory consumers invoke the official snapshot-runtime-v113.mjs --check on the current runtime-inputs.json.",
+      "The snapshot contract recomputes entry path, byte length and SHA-256, then compares the complete serialized inventory bytes. Its output contains no sourceCommit.",
+      "These inspected inventory workflows and snapshot implementations do not read admission.json or require its historical local sourceCommit to resolve in Git.",
+      "The source checker in --current mode uses current HEAD; the candidate receipt validates sourceCommit syntax but does not resolve that commit.",
+      "Historical audio identity pins are separate and unchanged by these code replacements."
+    ],
+    "interpretation": "Replacing commit identities while preserving the recorded code trees does not itself invalidate the inspected runtime inventory gates. This is a contract review, not a successful execution of those gates."
+  },
+  "historicalBrowserEvidence": {
+    "identityReportedByPublisher": {
+      "archive": "browser-proofs.zip",
+      "bytes": 28390019,
+      "pngCount": 76,
+      "sha256": "eded6d64d83b1fa2bf3ab6c28cccb89daff8b796923aa07fdae8a5b0d1e6fcbe",
+      "transportSegments": 38
+    },
+    "independentlyFetchedOrReassembledInThisReview": false
+  },
+  "limits": {
+    "newGameplayTestsRun": false,
+    "officialGeneratorRun": false,
+    "newBrowserOrArtTestsRun": false,
+    "all7103ReferencedFilesMaterializedAndRehashed": false,
+    "historicalEvidenceRule": "Preserve historical local sourceCommit values and attach the explicit tree/commit mapping; do not relabel earlier executions as tests performed on the replacement remote commits.",
+    "publicationConditions": [
+      "Publish the exact verified inventory blob and retain the final verified runtime code tree; any subsequent runtime input change needs a matching inventory.",
+      "Retain original evidence bytes and historical provenance; segment/archive recovery is outside this review.",
+      "Run the existing remote qualification gates on the assembled publication head. This report does not grant a gate exemption or claim those runs passed."
+    ]
+  }
+}

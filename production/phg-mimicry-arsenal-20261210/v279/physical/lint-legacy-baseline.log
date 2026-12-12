@@ -1,0 +1,8 @@
+
+/workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/produced-arsenal-hunt-runtime.test.mjs
+  913:13  warning  'scanned' is assigned a value but never used       @typescript-eslint/no-unused-vars
+  913:60  warning  'previousScan' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (0 errors, 2 warnings)
+
+ESLint found too many warnings (maximum: 0).

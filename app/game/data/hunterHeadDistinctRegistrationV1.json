@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "qualification": "generated-unvalidated",
+  "coordinateSpace": "normalized coordinates within the unmasked source image",
+  "method": "Iris centers estimated from visible orange components in restricted eye regions; forehead, mouth and mandible roots placed by visual inspection on the generated source. Pixel locations are technical authoring landmarks, not a canonical anatomy certificate.",
+  "motionNote": "Spread is an authored deformation amplitude, not an anatomical measurement. The original four V267 registrations remain unchanged. Closed opaque masks suppress these mouth deformations.",
+  "alphaThreshold": 200,
+  "eyeColorSelection": {
+    "redGreaterThan": 170,
+    "greenGreaterThan": 80,
+    "greenLessThan": 215,
+    "blueLessThan": 75,
+    "redGreenRatioGreaterThan": 1.15
+  },
+  "young": {
+    "source": "/game/sprites/v62/heads/young-head.png",
+    "sha256": "e925204401104726be80dea2ba5f11679061e59ac277049ee1bb2705f96ae23d",
+    "width": 1254,
+    "height": 1254,
+    "sourceLandmarks": {
+      "forehead": [
+        795,
+        502
+      ],
+      "leftEye": [
+        711,
+        623
+      ],
+      "rightEye": [
+        893,
+        633
+      ],
+      "upperLeft": [
+        692,
+        736
+      ],
+      "upperRight": [
+        931,
+        733
+      ],
+      "lowerLeft": [
+        703,
+        861
+      ],
+      "lowerRight": [
+        891,
+        875
+      ],
+      "mouth": [
+        817,
+        811
+      ]
+    },
+    "irisComponentBounds": {
+      "leftEye": [
+        695,
+        611,
+        726,
+        634
+      ],
+      "rightEye": [
+        885,
+        624,
+        901,
+        641
+      ]
+    },
+    "registration": {
+      "forehead": [
+        0.63397129,
+        0.40031898
+      ],
+      "leftEye": [
+        0.56698565,
+        0.49681021
+      ],
+      "rightEye": [
+        0.71212121,
+        0.50478469
+      ],
+      "upperLeft": [
+        0.55183413,
+        0.58692185
+      ],
+      "upperRight": [
+        0.74242424,
+        0.58452951
+      ],
+      "lowerLeft": [
+        0.56060606,
+        0.68660287
+      ],
+      "lowerRight": [
+        0.71052632,
+        0.69776715
+      ],
+      "mouth": [
+        0.65151515,
+        0.64673046
+      ],
+      "spread": 0.92
+    },
+    "irisAnalysisRegions": {
+      "leftEye": [
+        686,
+        604,
+        735,
+        641
+      ],
+      "rightEye": [
+        881,
+        621,
+        909,
+        647
+      ]
+    }
+  },
+  "huntress": {
+    "source": "/game/sprites/v62/heads/huntress-head.png",
+    "sha256": "751469e53dd9c5be6e32fea192e6b26fa19e667b16259398cf3f7cb0b5992a99",
+    "width": 1254,
+    "height": 1254,
+    "sourceLandmarks": {
+      "forehead": [
+        798,
+        529
+      ],
+      "leftEye": [
+        705,
+        648
+      ],
+      "rightEye": [
+        922,
+        656
+      ],
+      "upperLeft": [
+        707,
+        766
+      ],
+      "upperRight": [
+        943,
+        760
+      ],
+      "lowerLeft": [
+        716,
+        920
+      ],
+      "lowerRight": [
+        911,
+        927
+      ],
+      "mouth": [
+        836,
+        854
+      ]
+    },
+    "irisComponentBounds": {
+      "leftEye": [
+        684,
+        633,
+        726,
+        662
+      ],
+      "rightEye": [
+        912,
+        647,
+        931,
+        665
+      ]
+    },
+    "registration": {
+      "forehead": [
+        0.63636364,
+        0.42185008
+      ],
+      "leftEye": [
+        0.56220096,
+        0.51674641
+      ],
+      "rightEye": [
+        0.73524721,
+        0.523126
+      ],
+      "upperLeft": [
+        0.56379585,
+        0.6108453
+      ],
+      "upperRight": [
+        0.75199362,
+        0.60606061
+      ],
+      "lowerLeft": [
+        0.57097289,
+        0.73365231
+      ],
+      "lowerRight": [
+        0.72647528,
+        0.73923445
+      ],
+      "mouth": [
+        0.66666667,
+        0.68102073
+      ],
+      "spread": 0.98
+    },
+    "irisAnalysisRegions": {
+      "leftEye": [
+        679,
+        630,
+        730,
+        667
+      ],
+      "rightEye": [
+        908,
+        645,
+        935,
+        670
+      ]
+    }
+  }
+}

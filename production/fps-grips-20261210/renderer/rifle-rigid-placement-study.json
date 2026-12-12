@@ -1,0 +1,159 @@
+{
+  "createdAt": "2026-12-10T23:25:50.686Z",
+  "results": [
+    {
+      "id": "broken-tusk-rifle-neca",
+      "width": 1280,
+      "height": 720,
+      "tested": 470,
+      "valid": 398,
+      "first": [
+        {
+          "x": 0.8300000000000002,
+          "y": 0.9700000000000003,
+          "left": {
+            "x": 856.4669061908104,
+            "y": 608.4617620121528,
+            "scale": 1280.6547513141106
+          },
+          "right": {
+            "x": 1062.4000000000003,
+            "y": 698.4000000000003,
+            "scale": 1280.6547513141106
+          },
+          "leftExit": [
+            {
+              "x": 420.6152555252903,
+              "y": 738.3238982618951,
+              "scale": 1280.6547513141106
+            },
+            {
+              "x": 653.5315062638969,
+              "y": 851.2140922952765,
+              "scale": 1280.6547513141106
+            }
+          ],
+          "rightExit": [
+            {
+              "x": 1086.091043118213,
+              "y": 1015.9040968982167,
+              "scale": 1280.6547513141106
+            },
+            {
+              "x": 1341.330056721667,
+              "y": 1066.1258225786487,
+              "scale": 1280.6547513141106
+            }
+          ],
+          "rotation": 0.10670607965090362
+        },
+        {
+          "x": 0.8300000000000002,
+          "y": 0.9800000000000003,
+          "left": {
+            "x": 857.5455842719866,
+            "y": 613.231205838133,
+            "scale": 1280.6547513141106
+          },
+          "right": {
+            "x": 1062.4000000000003,
+            "y": 705.6000000000003,
+            "scale": 1280.6547513141106
+          },
+          "leftExit": [
+            {
+              "x": 420.1877615602888,
+              "y": 737.9267179149047,
+              "scale": 1280.6547513141106
+            },
+            {
+              "x": 651.7518492654865,
+              "y": 853.565158981374,
+              "scale": 1280.6547513141106
+            }
+          ],
+          "rightExit": [
+            {
+              "x": 1082.3322860857556,
+              "y": 1023.3622083297145,
+              "scale": 1280.6547513141106
+            },
+            {
+              "x": 1336.959143986614,
+              "y": 1076.600719119565,
+              "scale": 1280.6547513141106
+            }
+          ],
+          "rotation": 0.11853958361386052
+        },
+        {
+          "x": 0.8400000000000002,
+          "y": 0.9500000000000003,
+          "left": {
+            "x": 866.2443486866283,
+            "y": 601.326778444361,
+            "scale": 1280.6547513141106
+          },
+          "right": {
+            "x": 1075.2000000000003,
+            "y": 684.0000000000002,
+            "scale": 1280.6547513141106
+          },
+          "leftExit": [
+            {
+              "x": 435.2064783432168,
+              "y": 746.3688073498531,
+              "scale": 1280.6547513141106
+            },
+            {
+              "x": 671.9323100517803,
+              "y": 851.0352125088766,
+              "scale": 1280.6547513141106
+            }
+          ],
+          "rightExit": [
+            {
+              "x": 1109.9925853186444,
+              "y": 1000.4800042309562,
+              "scale": 1280.6547513141106
+            },
+            {
+              "x": 1366.8334225684148,
+              "y": 1041.7348235424233,
+              "scale": 1280.6547513141106
+            }
+          ],
+          "rotation": 0.07168814240879806
+        }
+      ],
+      "scope": "Exploratory psprite offset sweep, same rigid sources/hand size, both palm contacts inside and complete real cut segments outside. Not an art certification."
+    },
+    {
+      "id": "broken-tusk-rifle-neca",
+      "width": 390,
+      "height": 608,
+      "tested": 879,
+      "valid": 0,
+      "first": [],
+      "scope": "Exploratory psprite offset sweep, same rigid sources/hand size, both palm contacts inside and complete real cut segments outside. Not an art certification."
+    },
+    {
+      "id": "emissary-neca-rifle",
+      "width": 1280,
+      "height": 720,
+      "tested": 627,
+      "valid": 0,
+      "first": [],
+      "scope": "Exploratory psprite offset sweep, same rigid sources/hand size, both palm contacts inside and complete real cut segments outside. Not an art certification."
+    },
+    {
+      "id": "emissary-neca-rifle",
+      "width": 390,
+      "height": 608,
+      "tested": 1048,
+      "valid": 0,
+      "first": [],
+      "scope": "Exploratory psprite offset sweep, same rigid sources/hand size, both palm contacts inside and complete real cut segments outside. Not an art certification."
+    }
+  ]
+}

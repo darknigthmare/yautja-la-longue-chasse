@@ -1,0 +1,18 @@
+{
+  "artifactId": 16502254319,
+  "runId": 48749883394,
+  "sourceCommit": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+  "archiveBytes": 353059,
+  "archiveSha256": "d23726b4858c1187265aa00e0968c4a4f89058006dd355567215ed1aa1b1c389",
+  "metadataDigestAndSizeMatch": true,
+  "crcVerified": true,
+  "members": [
+    "runtime-inputs.json"
+  ],
+  "candidateBytes": 1301654,
+  "candidateSha256": "7c2f121ebdc19fc09a9d30dfc44be26194aad4e276c2e99772454b3fb1d33f32",
+  "candidateGitBlob": "49df6166103619e8ffc7daf79c4d994bf6bb455d",
+  "exactZipMember": true,
+  "candidateReserialized": false,
+  "rawReceiptInArtifact": false
+}

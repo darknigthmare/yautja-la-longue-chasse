@@ -1,0 +1,11 @@
+{
+  "status": "PASS_SCOPED",
+  "command": "node22 node_modules/eslint/bin/eslint.js tests/browser/reserve-endgame-hunter-v6-fixture.tsx scripts/qa-reserve-endgame-hunter-browser-v6.mjs",
+  "exitCode": 0,
+  "diagnostics": 0,
+  "scope": "ESLint of the two new V6 browser-recipe files only.",
+  "sourceHashes": {
+    "tests/browser/reserve-endgame-hunter-v6-fixture.tsx": "ff13bbce1ed40926cbc8daf27cf964801816fe5921facd82d4b86d2fd5b9ede5",
+    "scripts/qa-reserve-endgame-hunter-browser-v6.mjs": "2896bc48c6769e39e8c5c728a0c464556f4f1cf236bc65e6ed4744bfc27d6d7b"
+  }
+}

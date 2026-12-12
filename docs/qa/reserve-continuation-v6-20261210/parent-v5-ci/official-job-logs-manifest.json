@@ -1,0 +1,27 @@
+{
+  "reason": "Exact official log bytes, including terminal timestamp trailing whitespace, preserved in archive rather than edited.",
+  "archive": "official-job-logs.zip",
+  "sha256": "6281d33dc1194937e47509e74a61a2b325ec53153d71831ef2cacc9ce11096be",
+  "members": [
+    {
+      "name": "official-build-job.log",
+      "bytes": 349904,
+      "sha256": "e9ef62530fbb6aaa5c2e4311b71d8d1119cbc2de96c2786c2ccf6f14f4f9e433"
+    },
+    {
+      "name": "official-dialogue-job.log",
+      "bytes": 31535,
+      "sha256": "19733ad3ee15c1426d324d65543203c10193ee2112fa1b584869d90f60587a6d"
+    },
+    {
+      "name": "official-inventory-job.log",
+      "bytes": 56713,
+      "sha256": "8f9466a64dde1fb3746c955e477a806303f8d6e33c2883028010369158297b98"
+    },
+    {
+      "name": "official-pod-job.log",
+      "bytes": 37569,
+      "sha256": "2df1e627c03b4161dab0b7f84b09ad357165800bde47335f6a2800c4cc53d7f4"
+    }
+  ]
+}

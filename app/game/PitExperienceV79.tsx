@@ -45,7 +45,7 @@ export default function PitExperienceV79({ ownerSaveCreatedAt, chronicleStorage,
   const [masksOpen, setMasksOpen] = useState(false);
   const [careerOpen, setCareerOpen] = useState(false);
   const choose = (id: PitVersusFighterId) => { setEntryHonorRoute(undefined); setWorkbookExerciseV107(false); setLastFighter(id); setSelected(id); };
-  if (careerOpen && campaignCareer && pitProps.personalFighterV147) return <PitCampaignCareer key={ownerSaveCreatedAt} campaign={campaignCareer} personal={pitProps.personalFighterV147} pit={pitProps} onBack={() => setCareerOpen(false)} />;
+  if (careerOpen && campaignCareer && pitProps.personalFighterV147) return <PitCampaignCareer key={ownerSaveCreatedAt} owner={ownerSaveCreatedAt} campaign={campaignCareer} personal={pitProps.personalFighterV147} pit={pitProps} onBack={() => setCareerOpen(false)} />;
   if (masksOpen) return <PitMasksBrokenPrologue key={ownerSaveCreatedAt}
     owner={ownerSaveCreatedAt} pit={pitProps} onClose={() => setMasksOpen(false)} />;
   if (workbookExerciseV107 && (selected === 'feral-hunter' || selected === 'scar')) return <PitWorkbookCampaignV107 key={ownerSaveCreatedAt+selected} fighterId={selected} owner={ownerSaveCreatedAt} pitProps={pitProps} storage={chronicleStorage} onBack={() => setWorkbookExerciseV107(false)} />;

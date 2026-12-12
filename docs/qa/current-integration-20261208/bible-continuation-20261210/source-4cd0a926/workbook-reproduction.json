@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS_ISOLATE_REPRODUCIBLE_BYTES",
+  "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+  "engine": {
+    "path": "scripts/lib/workbook-ooxml.mjs",
+    "gitBlob": "521e430a80a8f5f8eea63bcb0b00c4b12611fc34"
+  },
+  "builder": {
+    "path": "scripts/build-bible-continuation-20261210.mjs",
+    "gitBlob": "c194bb08b576b1bf99f5d890217d3eb3d808ae04"
+  },
+  "method": "Use the checked-in pure OOXML engine and the actual builder parser, sheet definitions and render call with in-memory JSON/CSV in tool isolates. The source4cd JSON first reproduced its existing workbook exactly; the updated JSON then rendered twice in distinct isolates and was compared byte for byte.",
+  "sourceWorkbook": {
+    "bytes": 220043,
+    "sha256": "9a1b5c73a4b3033499ac9ee470e98bc931085038f8357d98980a3523dc095da3",
+    "freshSourceCiResult": "PASS_REPRODUCIBLE_BYTES",
+    "workflowRunId": 48707573335,
+    "jobId": 149722570045
+  },
+  "updatedWorkbook": {
+    "bytes": 220535,
+    "sha256": "2372d442698e8c0a2b8cc312ecb1e81ab3f6134e313bd0614693a181f844ca1d",
+    "lots": 8,
+    "sourcePRs": 14,
+    "bibleTasks": 246,
+    "sheets": 4,
+    "exactBytesEqual": true
+  },
+  "bibleRegistry": {
+    "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv",
+    "gitBlob": "505ea087c292918afb0e9800a527a3a2e3b5ee97",
+    "parsedWithOriginalBuilder": true,
+    "rows": 246,
+    "priorities": {
+      "P0": 139,
+      "P1": 79,
+      "P2": 28
+    },
+    "states": {
+      "not-implemented": 240,
+      "partially-implemented": 6
+    },
+    "modified": false
+  },
+  "scriptsChangedByPublication": false,
+  "freshPublishingHeadNodeCheck": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "command": "node scripts/build-bible-continuation-20261210.mjs --check"
+  }
+}

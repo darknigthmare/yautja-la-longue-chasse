@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "359cec2608c572e363d158f4eb7e42177fb87166",
+  "workflowRunId": 48769283562,
+  "workflowJobId": 149928948911,
+  "workflowConclusion": "success",
+  "sourceEvidence": "ci-source/official-api-evidence.json",
+  "tests": {
+    "total": 482,
+    "suiteCount": 24,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "suite": "planetary-art-v1",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-camp-cargo-v1",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-camp-level-v2",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-camp-reload-v1",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-campaign-access-v1",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-catalogue-v1",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-cavern-backdrop-v2",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-clock-checkpoint-v1",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-clock-session-v1",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-expeditions-v1",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-fauna-sprites-v3",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-fauna-v3",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-journal-save-v2",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-native-fauna-v3",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-native-regions-v2",
+        "tests": 245,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-native-scene-v1",
+        "tests": 83,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-navigation-live-v1",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-orbits-v1",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-pending-retry-v2",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-persistence-v1",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-regions-v2",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-replacement-guards-v1",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-root-dispatch-v3",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "planetary-routes-v1",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "fauna": {
+    "status": "passed",
+    "checks": 56,
+    "errors": 0,
+    "missingAssets": 0,
+    "report": "ci-source/fauna-ui-v3--report.json.gz"
+  },
+  "cargo": {
+    "status": "passed",
+    "checks": 106,
+    "errors": 0,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "missingAssets": 0,
+    "requestFailures": 0,
+    "report": "ci-source/camp-cargo-v1--report.json.gz"
+  },
+  "reload": {
+    "status": "passed",
+    "checks": 111,
+    "errors": 0,
+    "consoleErrors": [],
+    "missingAssets": 0,
+    "requestFailures": 0,
+    "report": "ci-source/reload-browser--report.json.gz"
+  },
+  "artifacts": [
+    {
+      "id": 16515852651,
+      "name": "planetary-camp-reload-v1-359cec2608c572e363d158f4eb7e42177fb87166-1",
+      "size_in_bytes": 1800051,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16515852651",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16515852651/zip",
+      "expired": false,
+      "created_at": "2026-12-11T11:17:58Z",
+      "expires_at": "2026-12-25T11:17:57Z",
+      "updated_at": "2026-12-11T11:17:58Z",
+      "digest": "sha256:debc2edbdd9d0d36990586e0f65a58395f93030c9de4506bc925e8a862703adc",
+      "workflow_run": {
+        "id": 48769283562,
+        "repository_id": 1305104232,
+        "head_repository_id": 1305104232,
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "head_sha": "359cec2608c572e363d158f4eb7e42177fb87166"
+      }
+    },
+    {
+      "id": 16515472942,
+      "name": "planetary-regressions-v2-359cec2608c572e363d158f4eb7e42177fb87166-1",
+      "size_in_bytes": 5704177,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16515472942",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16515472942/zip",
+      "expired": false,
+      "created_at": "2026-12-11T11:16:50Z",
+      "expires_at": "2026-12-25T11:16:49Z",
+      "updated_at": "2026-12-11T11:16:50Z",
+      "digest": "sha256:de4e54c722ffce51c7e6b17922f492b236b76804eee17dcf219f33071a7b1a10",
+      "workflow_run": {
+        "id": 48769283562,
+        "repository_id": 1305104232,
+        "head_repository_id": 1305104232,
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "head_sha": "359cec2608c572e363d158f4eb7e42177fb87166"
+      }
+    }
+  ],
+  "limits": [
+    "Cargo retains one unattributed generic console HTTP 404; no zero-console claim for that recipe.",
+    "Planetary browser recipes use production React in bounded Vite harnesses; they do not prove a full GameClient Next traversal.",
+    "The successful broader raccords verify job is distinct from its inventory candidate job; inventory admission and the documentary-commit check remain separate."
+  ],
+  "browserSourceBinding": "ci-source/browser-source-binding-review.json",
+  "browserSourceHashCount": 889,
+  "globalTypecheckAndDiagnosticBuild": {
+    "runId": 48769283408,
+    "jobId": 149928947211,
+    "conclusion": "success",
+    "checkoutCommit": "cff7519381aa55883a3db0fffa4922af47afe53b",
+    "checkoutTree": "7f03750a68d52ca5f27c5f041e3ab32ca15e2731",
+    "parents": [
+      "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "359cec2608c572e363d158f4eb7e42177fb87166"
+    ],
+    "kind": "TECHNICAL_PR_MERGE_NOT_DIRECT_SOURCE",
+    "typecheck": "tsc --noEmit PASS",
+    "build": "Vinext/Vite PASS",
+    "productionNextBuild": false,
+    "evidence": "ci-source/v136-merge-cff75193/summary.json"
+  },
+  "directSourceProductionQualification": {
+    "runId": 48769284473,
+    "jobId": 149929045845,
+    "sourceCommit": "359cec2608c572e363d158f4eb7e42177fb87166",
+    "actualCheckout": "359cec2608c572e363d158f4eb7e42177fb87166",
+    "sourceTree": "573c232f6075cb2fe12ad6651afbdddae23a7c33",
+    "sourceAppTree": "17a5e08f0600498f49af30dc5dcc16878ad19d5b",
+    "conclusion": "success",
+    "jobStartedAt": "2026-12-11T11:45:29Z",
+    "jobCompletedAt": "2026-12-11T11:55:52Z",
+    "evidence": "ci-source/direct-next-final-evidence.json",
+    "qualification": "Whole application TypeScript, actual Next production build, compiled HTTP smoke, actual native source delivery and GameClient equipment journeys passed on the exact source."
+  }
+}

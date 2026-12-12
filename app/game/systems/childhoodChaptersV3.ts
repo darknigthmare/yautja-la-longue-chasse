@@ -1,13 +1,18 @@
 import { birthClanV2, type BirthClanIdentityV2, type BirthClanIdV2 } from './birthClansV2';
 import type { OriginIdV151 } from './originsV151';
+import { childhoodSceneWithRoutesV5, type ChildhoodLaneV5 } from './childhoodRoutesV5';
+import { initialChildhoodFieldV5, childhoodFieldCrossingBlockV5, childhoodFieldMoveCostV5,
+  childhoodPrepareRouteV5, childhoodChangeRouteV5, childhoodFieldSignalV5, childhoodFieldCanObserveV5,
+  childhoodFieldRestGainV5, childhoodFieldReportV5, type ChildhoodFieldStateV5 } from './childhoodFieldV5';
 
 /** Original supervised childhood exercises of this campaign. The command
  * journal is authoritative; position, cargo, witnesses and outcomes are replayed. */
 export const CHILDHOOD_COMMANDS_V3 = ['begin', 'left', 'right', 'observe', 'act', 'signal', 'wait', 'report', 'continue'] as const;
-export type ChildhoodCommandV3 = typeof CHILDHOOD_COMMANDS_V3[number];
-export interface ChildhoodChaptersV3 { version: 1; journal: ChildhoodCommandV3[] }
+export const CHILDHOOD_COMMANDS_V5 = [...CHILDHOOD_COMMANDS_V3, 'prepare-route', 'change-route'] as const;
+export type ChildhoodCommandV3 = typeof CHILDHOOD_COMMANDS_V5[number];
+export interface ChildhoodChaptersV3 { version: 1 | 2; journal: ChildhoodCommandV3[] }
 type TaskKind = 'inspect' | 'take' | 'secure' | 'deliver' | 'join' | 'escort' | 'relay';
-export interface ChildhoodTaskV3 { x: number; kind: TaskKind; label: string; object: string; done: string }
+export interface ChildhoodTaskV3 { x: number; kind: TaskKind; label: string; object: string; done: string; lane?: ChildhoodLaneV5 }
 export interface ChildhoodSceneV3 {
   id: string; clanId: BirthClanIdV2; title: string; place: string; briefing: string; outcome: string;
   mode: 'trail' | 'cargo' | 'escort' | 'relay';
@@ -92,27 +97,34 @@ export interface ChildhoodViewV3 {
   chapter: number; phase: ChildhoodPhaseV3; x: number; facing: -1 | 1; task: number;
   observed: boolean; carrying: boolean; secured: boolean; stamina: number; weather: number;
   allyX: number | null; allyJoined: boolean; signalReceived: boolean; message: string;
+  fieldV5?: ChildhoodFieldStateV5;
 }
 export const createChildhoodChaptersV3 = (): ChildhoodChaptersV3 => ({ version: 1, journal: [] });
+export const createChildhoodChaptersV5 = (): ChildhoodChaptersV3 => ({ version: 2, journal: [] });
 export const childhoodBackdropSrcV3 = (clanId: BirthClanIdV2): string => `/game/childhood/v3/clan-${clanId}-grounds.webp`;
 export const childhoodScenesForClanV3 = (clanId: BirthClanIdV2): readonly ChildhoodSceneV3[] => CHILDHOOD_SCENES_V3.filter(entry => entry.clanId === clanId);
-export const childhoodSceneV3 = (identity: BirthClanIdentityV2, view: ChildhoodViewV3): ChildhoodSceneV3 => childhoodScenesForClanV3(identity.clanId)[Math.min(1, view.chapter)];
-const initial = (identity: BirthClanIdentityV2, chapter = 0): ChildhoodViewV3 => {
-  const definition = childhoodScenesForClanV3(identity.clanId)[chapter];
+export const childhoodSceneV3 = (identity: BirthClanIdentityV2, view: ChildhoodViewV3): ChildhoodSceneV3 => {
+  const definition = childhoodScenesForClanV3(identity.clanId)[Math.min(1, view.chapter)];
+  return view.fieldV5 ? childhoodSceneWithRoutesV5(definition) : definition;
+};
+const initial = (identity: BirthClanIdentityV2, chapter = 0, version: 1 | 2 = 1): ChildhoodViewV3 => {
+  const source = childhoodScenesForClanV3(identity.clanId)[chapter], definition = version === 2 ? childhoodSceneWithRoutesV5(source) : source;
   return { chapter, phase: 'briefing', x: 0, facing: 1, task: 0, observed: false, carrying: false, secured: false, stamina: 5,
     weather: (Number(identity.originId.slice(1)) + chapter) % 4, allyX: definition.ally ? definition.tasks[0].x : null,
-    allyJoined: false, signalReceived: false, message: definition.briefing };
+    allyJoined: false, signalReceived: false, message: definition.briefing,
+    ...(version === 2 ? { fieldV5: initialChildhoodFieldV5(Boolean(definition.ally)) } : {}) };
 };
 export function normalizeChildhoodChaptersV3(raw: unknown): ChildhoodChaptersV3 | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const value = raw as Record<string, unknown>;
   for (const key of ['version', 'journal']) { const descriptor = Object.getOwnPropertyDescriptor(value, key); if (!descriptor || !('value' in descriptor)) return null; }
-  if (value.version !== 1 || !Array.isArray(value.journal) || value.journal.length > 512) return null;
+  if ((value.version !== 1 && value.version !== 2) || !Array.isArray(value.journal) || value.journal.length > 512) return null;
+  const commands = value.version === 2 ? CHILDHOOD_COMMANDS_V5 : CHILDHOOD_COMMANDS_V3;
   for (let i = 0; i < value.journal.length; i++) {
     const descriptor = Object.getOwnPropertyDescriptor(value.journal, String(i));
-    if (!descriptor || !('value' in descriptor) || !(CHILDHOOD_COMMANDS_V3 as readonly unknown[]).includes(descriptor.value)) return null;
+    if (!descriptor || !('value' in descriptor) || !(commands as readonly unknown[]).includes(descriptor.value)) return null;
   }
-  return { version: 1, journal: [...value.journal] as ChildhoodCommandV3[] };
+  return { version: value.version, journal: [...value.journal] as ChildhoodCommandV3[] };
 }
 function crossingBlocked(scene: ChildhoodSceneV3, from: number, to: number, weather: number): boolean {
   return scene.gateX !== null && Math.min(from, to) <= scene.gateX && Math.max(from, to) > scene.gateX && weather > 1;
@@ -121,21 +133,31 @@ export function childhoodMoveBlockV3(identity: BirthClanIdentityV2, view: Childh
   if (!['field', 'return'].includes(view.phase)) return 'Le guide attend ton prochain choix.';
   const definition = childhoodSceneV3(identity, view), next = view.x + (direction === 'left' ? -1 : 1);
   if (next < 0 || next > 8) return 'Le parcours surveillé se termine ici.';
+  if (view.fieldV5) {
+    const crossing = childhoodFieldCrossingBlockV5(definition, view, view.x, next, view.fieldV5.lane);
+    if (crossing) return crossing;
+    if (view.stamina < childhoodFieldMoveCostV5(definition, view, next)) return 'Pose la charge sur cet appui et reprends le souffle nécessaire à ce passage.';
+    if (view.carrying && definition.mode === 'cargo' && !view.secured && Math.min(view.x, next) < 6)
+      return 'Ajuste l’attache au support avant de repartir avec la charge.';
+    return null;
+  }
   if (crossingBlocked(definition, view.x, next, view.weather)) return `${definition.weather[view.weather]} : attends sur le dernier appui.`;
   if (view.carrying && view.stamina <= 0) return 'Pose la charge sur cet appui et reprends souffle avant de repartir.';
   if (view.carrying && definition.mode === 'cargo' && !view.secured && definition.gateX !== null && Math.min(view.x, next) === definition.gateX) return 'Le lien doit être resserré au support avant ce passage avec la charge.';
   return null;
 }
 export function childhoodCanReportV3(view: ChildhoodViewV3): boolean {
-  return view.phase === 'return' && view.x === 0 && (view.allyX === null || view.allyJoined && view.allyX === 0);
+  return view.phase === 'return' && view.x === 0 && (!view.fieldV5 || view.fieldV5.lane === 0) &&
+    (view.allyX === null || view.allyJoined && view.allyX === 0 && (!view.fieldV5 || view.fieldV5.allyLane === 0));
 }
 export function childhoodActionBlockV3(identity: BirthClanIdentityV2, view: ChildhoodViewV3): string | null {
   const definition = childhoodSceneV3(identity, view), objective = definition.tasks[view.task];
   if (view.phase !== 'field' || !objective) return 'Les gestes sont accomplis ; reviens au guide.';
+  if (view.fieldV5 && view.fieldV5.lane !== (objective.lane ?? 0)) return `Rejoins ${objective.lane ? 'le passage haut' : 'la voie basse'} par une bifurcation pour atteindre ${objective.object.toLocaleLowerCase('fr')}.`;
   if (view.x !== objective.x) return `Rejoins l’appui de ${objective.object.toLocaleLowerCase('fr')}.`;
   if (objective.kind === 'inspect' && !view.observed) return 'Observe cet indice depuis un appui proche avant de le relever.';
   if (objective.kind === 'secure' && !view.carrying || objective.kind === 'deliver' && (!view.carrying || !view.secured)) return 'La charge confiée et son attache doivent être présentes.';
-  if (objective.kind === 'escort' && (!view.allyJoined || view.allyX !== objective.x)) return `${definition.ally} doit avoir rejoint cet appui après ton signal.`;
+  if (objective.kind === 'escort' && (!view.allyJoined || view.allyX !== objective.x || view.fieldV5 && view.fieldV5.allyLane !== view.fieldV5.lane)) return `${definition.ally} doit avoir rejoint cet appui après ton signal.`;
   if (objective.kind === 'relay' && !view.signalReceived) return 'Transmets le signal depuis ce relais et attends la réponse visible.';
   return null;
 }
@@ -143,26 +165,35 @@ function step(identity: BirthClanIdentityV2, prior: ChildhoodViewV3, command: Ch
   const definition = childhoodSceneV3(identity, prior);
   if (prior.phase === 'complete') return null;
   if (prior.phase === 'briefing') return command === 'begin' ? { ...prior, phase: 'field', message: 'Le guide reste à la halte. Rejoins le premier repère par les appuis du parcours.' } : null;
-  if (prior.phase === 'debrief') return command === 'continue' ? prior.chapter === 0 ? initial(identity, 1) : { ...prior, phase: 'complete', message: `Les deux sorties de ${birthClanV2(identity.clanId).name} sont rapportées. Le guide t’accompagne maintenant vers la cohorte interclans.` } : null;
+  if (prior.phase === 'debrief') return command === 'continue' ? prior.chapter === 0 ? initial(identity, 1, prior.fieldV5 ? 2 : 1) : { ...prior, phase: 'complete', message: `Les deux sorties de ${birthClanV2(identity.clanId).name} sont rapportées. Le guide t’accompagne maintenant vers la cohorte interclans.` } : null;
+  if (command === 'prepare-route') return prior.fieldV5 ? childhoodPrepareRouteV5(definition, prior) : null;
+  if (command === 'change-route') return prior.fieldV5 ? childhoodChangeRouteV5(definition, prior) : null;
   if (command === 'left' || command === 'right') return childhoodMoveBlockV3(identity, prior, command) ? null : {
     ...prior, x: prior.x + (command === 'left' ? -1 : 1), facing: command === 'left' ? -1 : 1,
-    stamina: prior.carrying ? prior.stamina - 1 : prior.stamina,
+    stamina: prior.stamina - (prior.fieldV5 ? childhoodFieldMoveCostV5(definition, prior, prior.x + (command === 'left' ? -1 : 1)) : prior.carrying ? 1 : 0),
+    ...(prior.fieldV5 ? { fieldV5: { ...prior.fieldV5, usedRoutes: prior.fieldV5.usedRoutes |
+      (Math.min(prior.x, prior.x + (command === 'left' ? -1 : 1)) >= 2 && Math.max(prior.x, prior.x + (command === 'left' ? -1 : 1)) <= 6 ? 1 << prior.fieldV5.lane : 0) } } : {}),
   };
   if (command === 'wait') return { ...prior, weather: (prior.weather + 1) % 4,
-    stamina: Math.min(5, prior.stamina + (prior.x === definition.shelterX || prior.x === 0 ? 3 : 1)),
+    stamina: Math.min(5, prior.stamina + (prior.fieldV5 ? childhoodFieldRestGainV5(definition, prior) : prior.x === definition.shelterX || prior.x === 0 ? 3 : 1)),
+    ...(prior.fieldV5 && definition.clanId === 'marsh' ? { fieldV5: { ...prior.fieldV5, surveyedWeather: null } } : {}),
     message: prior.carrying ? 'La charge est posée un instant sur l’appui. Tu reprends souffle avant de la relever.' : definition.weather[(prior.weather + 1) % 4] + '. Le guide attend ton retour.' };
   if (command === 'report') return childhoodCanReportV3(prior) ? { ...prior, phase: 'debrief', carrying: false,
-    message: `${definition.outcome} ${FAMILY_REPLIES[identity.originId]}` } : null;
+    message: `${definition.outcome} ${prior.fieldV5 ? `${childhoodFieldReportV5(definition, prior.fieldV5)} ` : ''}${FAMILY_REPLIES[identity.originId]}` } : null;
   if (command === 'signal') {
     const objective = definition.tasks[prior.task];
-    if (prior.phase === 'field' && objective?.kind === 'relay' && prior.x === objective.x && !prior.signalReceived && prior.weather <= 1)
+    if (prior.phase === 'field' && objective?.kind === 'relay' && prior.x === objective.x &&
+      (!prior.fieldV5 || prior.fieldV5.lane === (objective.lane ?? 0)) && !prior.signalReceived && prior.weather <= 1)
       return { ...prior, signalReceived: true, message: 'Le geste est transmis ; le récepteur répond depuis l’autre appui. Tu peux consigner cette réponse.' };
+    if (prior.fieldV5) return childhoodFieldSignalV5(definition, prior);
     if (!prior.allyJoined || prior.allyX === null || prior.allyX === prior.x || Math.abs(prior.allyX - prior.x) > 2 || crossingBlocked(definition, prior.allyX, prior.x, prior.weather)) return null;
     return { ...prior, allyX: prior.allyX + Math.sign(prior.x - prior.allyX), message: `${definition.ally} voit ton geste et avance d’un appui vers toi.` };
   }
   const objective = definition.tasks[prior.task];
   if (prior.phase !== 'field' || !objective) return null;
-  if (command === 'observe') return !prior.observed && objective.kind === 'inspect' && Math.abs(prior.x - objective.x) <= 1 && (!definition.obscured || prior.weather <= 1)
+  if (command === 'observe') return !prior.observed && objective.kind === 'inspect' && Math.abs(prior.x - objective.x) <= 1 &&
+    (!prior.fieldV5 || prior.fieldV5.lane === (objective.lane ?? 0)) &&
+    (prior.fieldV5 ? childhoodFieldCanObserveV5(definition, prior) : !definition.obscured || prior.weather <= 1)
     ? { ...prior, observed: true, message: `${objective.object} : l’indice est visible depuis ton appui. Rejoins-le pour relever ce que tu as observé.` } : null;
   if (command !== 'act' || childhoodActionBlockV3(identity, prior)) return null;
   const next = { ...prior, task: prior.task + 1, observed: false, signalReceived: false, message: objective.done };
@@ -175,30 +206,33 @@ function step(identity: BirthClanIdentityV2, prior: ChildhoodViewV3, command: Ch
 }
 export function replayChildhoodChaptersV3(identity: BirthClanIdentityV2, raw: unknown): ChildhoodViewV3 | null {
   const state = normalizeChildhoodChaptersV3(raw); if (!state) return null;
-  let view = initial(identity);
+  let view = initial(identity, 0, state.version);
   for (const command of state.journal) { const next = step(identity, view, command); if (!next) return null; view = next; }
   return view;
 }
 export const childhoodCommandAllowedV3 = (identity: BirthClanIdentityV2, view: ChildhoodViewV3, command: ChildhoodCommandV3): boolean => step(identity, view, command) !== null;
+const pendingMovement = (version: 1 | 2, command: ChildhoodCommandV3): boolean =>
+  command === 'left' || command === 'right' || command === 'wait' || version === 2 && command === 'change-route';
 export function actChildhoodChaptersV3(identity: BirthClanIdentityV2, raw: unknown, command: ChildhoodCommandV3): ChildhoodChaptersV3 | null {
   const state = normalizeChildhoodChaptersV3(raw), view = replayChildhoodChaptersV3(identity, raw);
   if (!state || !view) return null;
   const next = step(identity, view, command); if (!next) return null;
   // Only fully equivalent movement/weather loops can be discarded. Cargo,
   // companion reception, observations and every reported outcome stay intact.
-  if (command === 'left' || command === 'right' || command === 'wait') {
-    const milestone = Math.max(-1, ...state.journal.map((entry, index) => !['left', 'right', 'wait'].includes(entry) ? index : -1));
+  if (pendingMovement(state.version, command)) {
+    const milestone = Math.max(-1, ...state.journal.map((entry, index) => !pendingMovement(state.version, entry) ? index : -1));
     for (let length = milestone + 1; length <= state.journal.length; length++) {
-      const candidate = replayChildhoodChaptersV3(identity, { version: 1, journal: state.journal.slice(0, length) });
-      if (candidate && candidate.x === next.x && candidate.weather === next.weather && candidate.stamina === next.stamina && candidate.facing === next.facing && candidate.message === next.message)
-        return { version: 1, journal: state.journal.slice(0, length) };
+      const candidate = replayChildhoodChaptersV3(identity, { version: state.version, journal: state.journal.slice(0, length) });
+      if (candidate && candidate.x === next.x && candidate.weather === next.weather && candidate.stamina === next.stamina && candidate.facing === next.facing && candidate.message === next.message &&
+        JSON.stringify(candidate.fieldV5) === JSON.stringify(next.fieldV5))
+        return { version: state.version, journal: state.journal.slice(0, length) };
     }
   }
-  return state.journal.length < 512 ? { version: 1, journal: [...state.journal, command] } : null;
+  return state.journal.length < 512 ? { version: state.version, journal: [...state.journal, command] } : null;
 }
 export function keepsChildhoodChaptersV3(previous: ChildhoodChaptersV3 | undefined, next: ChildhoodChaptersV3 | undefined): boolean {
   if (!previous) return next === undefined;
-  if (!next) return false;
-  const milestone = Math.max(-1, ...previous.journal.map((entry, index) => !['left', 'right', 'wait'].includes(entry) ? index : -1));
+  if (!next || next.version !== previous.version) return false;
+  const milestone = Math.max(-1, ...previous.journal.map((entry, index) => !pendingMovement(previous.version, entry) ? index : -1));
   return next.journal.length > milestone && previous.journal.slice(0, milestone + 1).every((command, index) => next.journal[index] === command);
 }

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b",
+  "sourceTree": "194970d69621a43be1657eae22d6634e564cdb39",
+  "localExtended": {
+    "passed": 227,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "seconds": 163.51,
+    "sourceFilesUnchanged": 2852,
+    "receipt": "extended-complete.json"
+  },
+  "nativeBrowser": {
+    "runId": 48503918686,
+    "jobId": 149004835893,
+    "status": "PASS",
+    "checks": 16,
+    "errors": [],
+    "report": "report.json",
+    "artifactId": 16382227720,
+    "zipSha256": "86ad3e4b0e23ba007bdef318f30b9130067d8cd3ebbb8719d1257f9c88a7edf4"
+  },
+  "webAudio": {
+    "status": "PASS",
+    "report": "spatial-occlusion-v278.json",
+    "sourceStarts": 1,
+    "spatialFilters": 1,
+    "authoredFilters": 1,
+    "calibrationOnly": true
+  },
+  "visionPixels": {
+    "status": "PASS",
+    "modes": 4,
+    "pixelChecks": 36,
+    "projectileKinds": 5,
+    "report": "weapon-effects.json"
+  },
+  "earlierLocalAttemptsPreserved": "production/phg-mimicry-arsenal-20261210/v278/",
+  "scope": "Mounted native HuntCanvas/provider and real campaign writer callback in controlled encounters; keyboard, virtual standard gamepad, browser touch, real Web Audio and Canvas pixels. Not a complete campaign journey, a physical-controller test or artistic 1:1 certification.",
+  "artworkStatusUnchanged": "Five V275 images remain generated-unvalidated / not-certified-1-to-1.",
+  "merged": false,
+  "deployedByThisQualification": false,
+  "modularRemote": {
+    "runId": 48503918686,
+    "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b",
+    "status": "success",
+    "jobsPassed": 4,
+    "weaponRuntimeTests": 672,
+    "groups": [
+      231,
+      199,
+      227,
+      15
+    ],
+    "failed": 0,
+    "skipped": 0,
+    "typecheck": "hunt and arsenal UI dependency graphs passed",
+    "lint": "passed with zero warnings",
+    "review": "modular-ci/review.json"
+  }
+}

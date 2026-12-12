@@ -72,7 +72,7 @@ export function userHunterSlotVisionV269(slot: string): HunterVisionPartV269 {
   if (slot === "gauntlet-front") return "gauntlet";
   if (slot === "gauntlet-back") return "blade";
   if (slot === "trophies" || slot === "held-trophy") return "trophy";
-  if (/clothing|loincloth|cape|neck-wrap/.test(slot)) return "cloth";
+  if (/clothing|loincloth|cape|neck-wrap|face-cover/.test(slot)) return "cloth";
   if (/armor|greave|knee|shoulder|glove|shield|chest|belt|head-crown/.test(slot)) return "armor";
   if (slot === "backpack" || slot === "cables") return "device";
   return "skin";

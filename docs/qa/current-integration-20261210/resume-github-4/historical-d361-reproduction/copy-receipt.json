@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "d361649b4344638cc45a139bffd2611458d63174",
+  "files": [
+    {
+      "file": "01-bible-materialization.log",
+      "bytes": 645,
+      "sha256": "ac0cb3dfe2fb92dd592f57b96360bb003c848f7cc42bd009667d9614df651bd3"
+    },
+    {
+      "file": "environment.json",
+      "bytes": 451,
+      "sha256": "f13f1f3ab9f345d81a1169cce3bd7071be650e1d87962e9c63cb06c5a0b6a45c"
+    },
+    {
+      "file": "initial-materialization-paths.json",
+      "bytes": 24670,
+      "sha256": "1f471e5089bb6e70a9ea171be547b1f0c2e8468e461a613283aa9436233a2031"
+    },
+    {
+      "file": "initial-materialization.json",
+      "bytes": 136,
+      "sha256": "a0e9c6a7c44320769ea1245f6d1172251244323f51dd2778d286a3f0b191c001"
+    },
+    {
+      "file": "initial-materialization.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "local-reproduction-progress.json",
+      "bytes": 1394,
+      "sha256": "900b3030f1d326bef697d54fd245b5a5c1f5c12b907825e865e918527f3c7837"
+    }
+  ],
+  "totalBytes": 27296
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "public/game/assets/v19/biome-decor/desert/plt/plt-sandstone-ledge-01-low-wide.webp",
+    "bytes": 32790,
+    "sha256": "2d3e4087b21e908ad426e078075dcb876914eae3d36124ad3c6487fbba87e436",
+    "gitBlob": "089bad48d1f4540a07715c719f51dc82b68fe956"
+  },
+  {
+    "file": "public/game/assets/v19/biome-decor/ice/plt/plt-frozen-wreck-deck-01-low-wide.webp",
+    "bytes": 65264,
+    "sha256": "5b037ba1b9f2f8e34917cbf444015f04467069e16ef51a615d4dd5ce68587ba1",
+    "gitBlob": "f7b1c4112a6faab4ca86c249f39b6756a5ad38cd"
+  },
+  {
+    "file": "public/game/assets/v19/biome-decor/ice/plt/plt-glacier-shelf-01-low-wide.webp",
+    "bytes": 64856,
+    "sha256": "398b8f1fdcaf204059880d37319cf999aa64428f9c1f9b49fb6a01ed39700811",
+    "gitBlob": "476a87381478bdb40d922774ce5405c6fdc90254"
+  }
+]

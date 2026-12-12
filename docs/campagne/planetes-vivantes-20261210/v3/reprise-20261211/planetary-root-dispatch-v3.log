@@ -1,0 +1,13 @@
+✔ the real campaign departure writes V3 before opening, with the exact active clock and orbital conditions (38.885305ms)
+✔ an unconfirmed V3 departure never opens the field or replaces the current campaign (0.718928ms)
+✔ a V3 source cannot use an empty checkpoint or a V2-shaped terminal report to erase its animal (6.020972ms)
+✔ the actual root still settles an active V1 through its original reducer (2.430906ms)
+✔ the actual root still settles an active V2 through its original reducer (3.613631ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2924.602648

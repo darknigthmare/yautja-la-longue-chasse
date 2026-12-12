@@ -1,0 +1,8 @@
+{
+  "scope": "Two explicit production modules, syntax and semantic diagnostics; no whole-project claim",
+  "files": [
+    "app/game/isles/islesEquipmentV268.ts",
+    "app/game/isles/islesHunterSupportV268.ts"
+  ],
+  "diagnostics": []
+}

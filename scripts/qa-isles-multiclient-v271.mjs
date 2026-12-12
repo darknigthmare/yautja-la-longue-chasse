@@ -91,9 +91,9 @@ try{
   const [a,b]=pages;
   const settle=async()=>{const deadline=Date.now()+240000;while((pending.size||Date.now()-lastNative<800)&&Date.now()<deadline)await new Promise(ok=>setTimeout(ok,100));assert.deepEqual([...pending.values()],[]);};
   const state=page=>page.evaluate(()=>{const q=window.__islesV1;return{actor:q.actor(),vision:q.vision(),paused:q.paused(),seconds:q.seconds(),face:q.face(),mask:q.mask(),leap:q.leap(),stats:q.stats(),visuals:q.hunterVisuals(),peers:q.remotePresentation(),room:q.room(),localRoom:q.localRoom(),clock:q.roomClock(),field:q.fieldView(),equipment:q.equipment(),audio:q.remoteAudio(),timing:q.timing()};});
-  const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas').focus();};
+  const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();};
   const shot=async(page,name,nativeId)=>{
-    const data=nativeId?await page.evaluate(id=>window.__islesV1.nativeCapture(id),nativeId):await page.locator('[data-isles-play-v1] > canvas').evaluate(canvas=>canvas.toDataURL('image/png'));
+    const data=nativeId?await page.evaluate(id=>window.__islesV1.nativeCapture(id),nativeId):await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').evaluate(canvas=>canvas.toDataURL('image/png'));
     assert.ok(data);const bytes=Buffer.from(data.split(',')[1],'base64');assert.ok(bytes.length>1000);
     await writeFile(resolve(out,name+'.png'),bytes);report.captures.push({file:name+'.png',sha256:sha(bytes)});return bytes;
   };
@@ -137,7 +137,7 @@ try{
   await a.keyboard.up('KeyK');await a.keyboard.press('KeyC');
   await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.cloaked>.9));
   await shot(b,'07-remote-optical-cloak');await a.keyboard.press('KeyL');
-  await b.waitForFunction(()=>{const q=window.__islesV1,p=q.hunterVisuals().find(v=>v.id.startsWith('remote:'));if(!p||p.cloaked<.9||p.optics<=0||!p.opticsTexture)return false;window.__islesCloakedOpticsV271={visual:p,image:document.querySelector('[data-isles-play-v1] > canvas').toDataURL('image/png')};return true;});
+  await b.waitForFunction(()=>{const q=window.__islesV1,p=q.hunterVisuals().find(v=>v.id.startsWith('remote:'));if(!p||p.cloaked<.9||p.optics<=0||!p.opticsTexture)return false;window.__islesCloakedOpticsV271={visual:p,image:document.querySelector('[data-isles-play-v1] > canvas[tabindex="0"]').toDataURL('image/png')};return true;});
   const optics=await b.evaluate(()=>{const p=window.__islesCloakedOpticsV271;delete window.__islesCloakedOpticsV271;return p;});
   const opticsBytes=Buffer.from(optics.image.split(',')[1],'base64');assert.ok(opticsBytes.length>1000);await writeFile(resolve(out,'07b-remote-cloaked-lenses.png'),opticsBytes);report.captures.push({file:'07b-remote-cloaked-lenses.png',sha256:sha(opticsBytes)});
   check('manual network flash reaches the optical layer while the native peer remains camouflaged',{visual:optics.visual,scope:'Active shader optics texture and captured complete scene; not an isolated pixel-difference certification.'});

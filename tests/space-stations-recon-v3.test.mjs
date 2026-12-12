@@ -17,16 +17,20 @@ const acquired = playShipAcquisitionV161(qa, save);
 const ship = routes.spacePersonalShipV159(acquired);
 assert(ship.owned && ship.shipId);
 
-const locations = registry.GALAXY_SYSTEM_REGISTRY.flatMap(system =>
+const chartedLocations = registry.GALAXY_SYSTEM_REGISTRY.flatMap(system =>
   system.bodies.filter(body => body.type === "station").map(body => ({
     stationId: body.id, systemId: system.id,
   })));
+const locations = chartedLocations.filter(location => stations.stationProfileV3(location.stationId));
+const chartOnlyLocations = chartedLocations.filter(location => !stations.stationProfileV3(location.stationId));
 const action = (loc, step, hull = ship.shipId) => ({
   kind: step.order, systemId: loc.systemId, stationId: loc.stationId,
   flightHull: hull, position: step.position, aspect: 16 / 9,
 });
 
-test("six stations use real authoritative orbital positions and unique three-stage protocols", () => {
+test("six operational stations preserve their protocols while seven further stations are charted only", () => {
+  assert.equal(chartedLocations.length, 13);
+  assert.equal(chartOnlyLocations.length, 7);
   assert.equal(locations.length, 6);
   assert.equal(new Set(locations.map(location => location.stationId)).size, 6);
   for (const loc of locations) {
@@ -39,6 +43,11 @@ test("six stations use real authoritative orbital positions and unique three-sta
       assert(step.position.x >= 12 && step.position.x <= 77);
       assert(step.position.y >= 16 && step.position.y <= 75);
     }
+  }
+  for (const loc of chartOnlyLocations) {
+    assert(stations.stationLocationV3(loc.stationId));
+    assert.equal(stations.stationProfileV3(loc.stationId), null);
+    assert.deepEqual(stations.stationReconStepsV3(loc.stationId), []);
   }
 });
 

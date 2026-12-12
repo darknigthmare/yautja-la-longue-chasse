@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-10T19:19:58.894Z",
+  "status": "LIMITED_VISIBLE_SURFACES_REVIEWED",
+  "selectedFinalPngCount": 7,
+  "images": [
+    {
+      "file": "production/fps-followup-20261210/selected/cinder-faces-labels.png",
+      "source": "production/fps-followup-20261210/clan-final/native-entry-viewport.png",
+      "sha256": "ad13c6d803dc3de5d31a8583513ce92f3ff8555d46abfc0bc1766c9d836ef4c0",
+      "bytes": 1020604,
+      "note": "New visible platform faces/contours and separated marker boxes with leader lines, compared to baseline/clan-desktop-mobile.png. Native dark palette retained; not a new material or global world-fidelity claim.",
+      "reviewer": "/root/fps_browser_qa",
+      "scope": "Personally inspected the exact final PNG; visible surfaces only."
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/cinder-optical-4.png",
+      "source": "production/fps-followup-20261210/clan-final/zoom-4-viewport.png",
+      "sha256": "1f1cc3c50e88d0f86257bade65688f285716a1837c34f7e1d2ffb688275551df",
+      "bytes": 839364,
+      "note": "Memorial and world are visibly magnified at ×4 while the hands and HUD typography keep their size. Labels remain separate.",
+      "reviewer": "/root/fps_browser_qa",
+      "scope": "Personally inspected the exact final PNG; visible surfaces only."
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/campaign-portrait-laser.png",
+      "source": "production/fps-followup-20261210/campaign-final/actual-aim-laser-viewport.png",
+      "sha256": "1a9967a8b0c41e263b3734a489e1ded85147decf3758ad425fa53d1f18baa234",
+      "bytes": 326801,
+      "note": "Real Shift aim: active laser and off-center pointer reticle. Two-row toolbar; canvas y151–758.67 remains inside390 × 844, with visible hands. Live charge values can differ between the native DOM poll and the next canvas frame.",
+      "reviewer": "/root/fps_browser_qa",
+      "scope": "Personally inspected the exact final PNG; visible surfaces only."
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/campaign-portrait-mask-off.png",
+      "source": "production/fps-followup-20261210/campaign-final/actual-mask-off-viewport.png",
+      "sha256": "707c9561cf13466d2a1c7134767d97aeac204a349238b5c541e45cfc7572cf1f",
+      "bytes": 318377,
+      "note": "Real mask removal: biomask data/laser absent and optics reset to ×1; hands remain visible. External commands are not called biomask HUD.",
+      "reviewer": "/root/fps_browser_qa",
+      "scope": "Personally inspected the exact final PNG; visible surfaces only."
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/isles-portrait-laser-spacing.png",
+      "source": "production/fps-followup-20261210/isles-final/isles-actual-aim-laser-viewport.png",
+      "sha256": "189db249ce566b76a37748d3c55e048938926310ed89c515b4a394ad1916909c",
+      "bytes": 119352,
+      "note": "LASER ACTIF no longer covered by the state disclosure; terrain ray distance 11.7 m is a real measurement, not an acquired enemy.",
+      "reviewer": "/root/fps_browser_qa",
+      "scope": "Personally inspected the exact final PNG; visible surfaces only."
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/isles-optical-4.png",
+      "source": "production/fps-followup-20261210/isles-final/isles-zoom-4-viewport.png",
+      "sha256": "6acf59d6fbd332dfdefc39d07a96b6ed8eebc6f52bce87691f60e64e3b016f27",
+      "bytes": 122199,
+      "note": "Real WebGL projection magnifies the road geometry at ×4 while hand and HUD sizing remains stable. Camera/post/stock invariants are state assertions, not inferred from this image alone.",
+      "reviewer": "/root/fps_browser_qa",
+      "scope": "Personally inspected the exact final PNG; visible surfaces only."
+    },
+    {
+      "file": "production/fps-followup-20261210/selected/isles-portrait-mask-off.png",
+      "source": "production/fps-followup-20261210/isles-final/isles-actual-mask-off-viewport.png",
+      "sha256": "3051f5706d323b277c81b013a7a0b237575059d76022fd6e09d30a53486b673d",
+      "bytes": 100597,
+      "note": "Real mask removal clears the canvas biomask data and laser/lock, resets optics and preserves native external controls.",
+      "reviewer": "/root/fps_browser_qa",
+      "scope": "Personally inspected the exact final PNG; visible surfaces only."
+    }
+  ],
+  "beforeAfter": {
+    "baseline": "production/fps-followup-20261210/baseline/clan-desktop-mobile.png",
+    "after": "production/fps-followup-20261210/selected/cinder-faces-labels.png",
+    "finding": "Previously close plain marker texts now have separated boxes/leader lines. Platform top/front/underside/side presentation and occlusion are more legible; geometry remains native."
+  },
+  "overlapRepair": "production/fps-followup-20261210/css-overlap-fix.json",
+  "limits": [
+    "Original adapted/generated artwork is not cinematic/anatomical 1:1 certification. Hidden caster fastening is not qualified.",
+    "Only the named images were individually reviewed. Viewport and raw canvas/overlay are consecutive frames; charge and other changing telemetry are not asserted perfectly synchronized.",
+    "No positive native enemy lock was acquired by these empty-spawn-ray recipes. Positive acquisition/LOS tests belong to separate engine proofs.",
+    "The Isles range witness hits actual terrain, not an enemy. Native empty rays report no body distance.",
+    "No browser witness of Samurai damage/bleeding, no native poison invented, no reward or victory injected."
+  ]
+}

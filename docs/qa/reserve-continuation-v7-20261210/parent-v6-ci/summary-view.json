@@ -1,0 +1,717 @@
+{
+  "observedAt": "2026-12-10T14:35:17Z",
+  "scope": "Read-only exact V6 SHA; endpoints fetched within this snapshot. No jobs rerun, no gates or admission changed.",
+  "sha": "b78edcca2fbc0340989215ac3007b51df3c0c2f2",
+  "repo": "darknigthmare/yautja-la-longue-chasse",
+  "pr": {
+    "number": 314,
+    "state": "open",
+    "head": "b78edcca2fbc0340989215ac3007b51df3c0c2f2",
+    "branch": "codex/reserve-loadout-deployment-20261210",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/314",
+    "mergeable": true,
+    "mergeable_state": "unstable"
+  },
+  "workflowRuns": {
+    "total": 48,
+    "counts": {
+      "queued": 6,
+      "failure": 4,
+      "success": 38
+    }
+  },
+  "checkRuns": {
+    "total": 64,
+    "counts": {
+      "queued": 10,
+      "skipped": 1,
+      "success": 47,
+      "in_progress": 2,
+      "failure": 4
+    }
+  },
+  "failures": [
+    {
+      "name": "Reserve browser",
+      "run": 48558744386,
+      "job": 149195013307,
+      "classification": "Concrete V6 QA portability defect, not an observed gameplay failure",
+      "at": "2026-12-10T14:24:47Z",
+      "cause": "The V6 hunter recipe hardcodes /tmp/chromium as its fallback executable, absent on the Actions runner.",
+      "checks": 0,
+      "screenshots": 0,
+      "sourceHashes": 940,
+      "assetHashes": 0,
+      "fix": "Respect RESERVE_QA_CHROMIUM when explicitly supplied; otherwise let Playwright use its installed browser.",
+      "laterSteps": "Captive readability and six original fauna recipes still executed and succeeded.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48558744386/job/149195013307"
+    },
+    {
+      "name": "Clan dialogue",
+      "run": 48558744716,
+      "job": 149195012179,
+      "at": "2026-12-10T14:01:48Z",
+      "classification": "Inherited reviewed-inventory gate",
+      "cause": "Runtime changed since V113 freeze",
+      "expected": {
+        "bytes": 1297106,
+        "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de"
+      },
+      "currentV6": {
+        "bytes": 1300518,
+        "sha256": "546a527f9387e7497b0056327f53931b01ebc9ce185de5265045ae799a64ed7b"
+      },
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48558744716/job/149195012179"
+    },
+    {
+      "name": "Pod atmosphere",
+      "run": 48558744448,
+      "job": 149195015424,
+      "at": "2026-12-10T14:22:03Z",
+      "classification": "Inherited reviewed-inventory gate",
+      "cause": "Runtime changed since V113 freeze",
+      "expected": {
+        "bytes": 1297106,
+        "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de"
+      },
+      "currentV6": {
+        "bytes": 1300518,
+        "sha256": "546a527f9387e7497b0056327f53931b01ebc9ce185de5265045ae799a64ed7b"
+      },
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48558744448/job/149195015424"
+    },
+    {
+      "name": "Physical ship interior",
+      "run": 48558744290,
+      "job": 149195010438,
+      "at": "2026-12-10T14:30:21Z",
+      "classification": "Inherited reviewed-inventory gate",
+      "cause": "Runtime changed since V113 freeze",
+      "expected": {
+        "bytes": 1297106,
+        "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de"
+      },
+      "currentV6": {
+        "bytes": 1300518,
+        "sha256": "546a527f9387e7497b0056327f53931b01ebc9ce185de5265045ae799a64ed7b"
+      },
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48558744290/job/149195010438"
+    }
+  ],
+  "selectedJobs": [
+    {
+      "id": 149195013307,
+      "name": "Reserve and legacy regressions, then the real browser recipe",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 48558744386,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout the complete source graph and selected runtime assets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Use Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install the locked dependency tree",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run the reserve, canopy and legacy regression suites",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Keep shared GameClient persistence and navigation harnesses connected",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Lint the reserve integration and verification sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Install the Chromium headless shell pinned by playwright-core",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Exercise preparation, traversal, diving attacks and tactical encounters",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Exercise remapped controls, interruption saves and physical rescue",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Exercise all-sector habitat, projected branches and supported landings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Exercise played capture, stasis admission, exact retry and recapture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Exercise all-source capture and saved cinematic deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Exercise capture filters, frozen loadouts and synchronized deployment audio",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Verify measured static capacity and disposable-cache boundaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Exercise crowded deployment and individual return consequences",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Exercise native art, living capture poses and prepared Endgame scenes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Exercise equipped Endgame hunter, mask removal and native capture commands",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 18
+        },
+        {
+          "name": "Exercise captive visibility without changing opaque pixels or revealing cover",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Exercise six original walk cycles and living poses in both renderers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Preserve screenshots, source hashes and reports even on failure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Post Use Node 22",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 41
+        },
+        {
+          "name": "Post Checkout the complete source graph and selected runtime assets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43
+        }
+      ]
+    },
+    {
+      "id": 149195013966,
+      "name": "Full repository TypeScript graph",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48558744386,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout the complete source graph and selected runtime assets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Use Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install the locked dependency tree",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Typecheck the existing global project",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Preserve the global typecheck result",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Use Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Checkout the complete source graph and selected runtime assets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 149195015424,
+      "name": "pod-systems",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 48558744448,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Materialize original runtime inputs and native arrival artwork",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check the reviewed current inventory and preserve an official candidate",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6
+        },
+        {
+          "name": "Typecheck and lint the implemented systems",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Behavior and save regressions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Materialize the current local DLC producer inputs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Build the production application",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10
+        },
+        {
+          "name": "Install pinned Chromium and video dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Play native pod controls and observe atmospheric panels",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12
+        },
+        {
+          "name": "Expose the observed failure in readable check annotations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Preserve the exact inventory candidate, screenshots and observations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 27
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        }
+      ]
+    },
+    {
+      "id": 149195010438,
+      "name": "interior",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 48558744290,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize real service assets and every canonical runtime input",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Generate and verify the canonical runtime inventory with the official script",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6
+        },
+        {
+          "name": "Strictly lint the new scene, geometry, browser recipe and loading contract",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Exercise native ground motion, doors and asynchronous loading",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Materialize the current local DLC producer inputs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Build the actual production application including its TypeScript check",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10
+        },
+        {
+          "name": "Install the locked Chromium and native video support",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Walk the ship through real Next, keyboard, touch, services and physical doors",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12
+        },
+        {
+          "name": "Preserve exact-source observations, captures, video and failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    },
+    {
+      "id": 149195009178,
+      "name": "Equipment continuity, physical support bindings and native browser evidence",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_id": 48558744177,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout the exact source head",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Materialize exact official current inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install the unchanged dependency lock without lifecycle scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Materialize only available V19 pairs and native adjacent-suite imagery",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 6
+        },
+        {
+          "name": "Prepare exact GameClient resources without claiming a browser pass",
+          "status": "pending",
+          "conclusion": null,
+          "number": 7
+        },
+        {
+          "name": "Prepare only the physical support images resolved by current production exports",
+          "status": "pending",
+          "conclusion": null,
+          "number": 8
+        },
+        {
+          "name": "Fingerprint the current source before qualification",
+          "status": "pending",
+          "conclusion": null,
+          "number": 9
+        },
+        {
+          "name": "Generate Next types and check the whole application",
+          "status": "pending",
+          "conclusion": null,
+          "number": 10
+        },
+        {
+          "name": "Strict lint of changed presentation, registry, test and QA sources",
+          "status": "pending",
+          "conclusion": null,
+          "number": 11
+        },
+        {
+          "name": "Execute current parent rendering, real selectors and adjacent regressions",
+          "status": "pending",
+          "conclusion": null,
+          "number": 12
+        },
+        {
+          "name": "Materialize exact DLC inputs and every declared native PIT pack",
+          "status": "pending",
+          "conclusion": null,
+          "number": 13
+        },
+        {
+          "name": "Build the actual Next production application",
+          "status": "pending",
+          "conclusion": null,
+          "number": 14
+        },
+        {
+          "name": "Smoke the compiled Next HTTP server and required resources",
+          "status": "pending",
+          "conclusion": null,
+          "number": 15
+        },
+        {
+          "name": "Verify real Next delivery of the City and Jungle gauntlet sources",
+          "status": "pending",
+          "conclusion": null,
+          "number": 16
+        },
+        {
+          "name": "Play the real GameClient equipment continuity journeys",
+          "status": "pending",
+          "conclusion": null,
+          "number": 17
+        },
+        {
+          "name": "Render actual rigid support plans and record flexible binding metadata separately",
+          "status": "pending",
+          "conclusion": null,
+          "number": 18
+        },
+        {
+          "name": "Replay the original 2026-11-20 regression recipe on its unchanged historical baseline",
+          "status": "pending",
+          "conclusion": null,
+          "number": 19
+        },
+        {
+          "name": "Fingerprint final source and reject tracked changes from verification",
+          "status": "pending",
+          "conclusion": null,
+          "number": 20
+        },
+        {
+          "name": "Preserve raw receipts, dated historical regression failures and original captures",
+          "status": "pending",
+          "conclusion": null,
+          "number": 21
+        },
+        {
+          "name": "Post Node 22",
+          "status": "pending",
+          "conclusion": null,
+          "number": 41
+        },
+        {
+          "name": "Post Checkout the exact source head",
+          "status": "pending",
+          "conclusion": null,
+          "number": 42
+        }
+      ]
+    },
+    {
+      "id": 149195009624,
+      "name": "Official current runtime candidate and required inventory check",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 48558744177,
+      "logs_url": null,
+      "steps": null
+    }
+  ],
+  "productionBuildDistinction": {
+    "v136DiagnosticVinext": "success (run48558744241, job149195009328); full tsc --noEmit also succeeded",
+    "podNextBuildProduction": "skipped after inventory gate",
+    "reserveFullTypeScript": "success (job149195013966)"
+  },
+  "officialCandidate": {
+    "run": 48558744177,
+    "candidateJob": 149195009624,
+    "status": "queued",
+    "equipmentJob": 149195009178,
+    "equipmentStatus": "in_progress",
+    "scope": "Preparation/materialization only at observation; no newly qualified candidate established."
+  },
+  "vercel": {
+    "id": "dpl_A9vhpq2x5T88Jyp2fh9p3JanpZFS",
+    "state": "QUEUED",
+    "sha": "b78edcca2fbc0340989215ac3007b51df3c0c2f2",
+    "url": "yautja-la-longue-chasse-18hf3z2wx-darknigthmares-projects.vercel.app",
+    "inspector": "https://vercel.com/darknigthmares-projects/yautja-la-longue-chasse/A9vhpq2x5T88Jyp2fh9p3JanpZFS"
+  },
+  "conclusion": "The exact published V6 is not CI-green. One diagnosed local-only browser executable fallback needs a maintained-script fix; three inventory failures must not be relabelled as gameplay regressions or bypassed. Next production Pod and official candidate have not qualified."
+}

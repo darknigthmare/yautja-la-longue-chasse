@@ -1,0 +1,33 @@
+{
+  "status": "PASS_SECONDARY_OFFICIAL_CANDIDATE_REVIEW",
+  "report": "/tmp/planetary-v4-admission-d1224cc4-20261211/secondary-candidate-review.json",
+  "sha256": "fbff9aa5038af1745b37c21e758c83f9fb6227e6c9fbfcc0f541166a152e6518",
+  "failure": null,
+  "applicationFilesVerified": 2847,
+  "vs267": {
+    "unchanged": 6706,
+    "runtimeDeltaBytes": 86122
+  },
+  "vsD002": {
+    "baselineSha256": "e97873540d0241373af2fa7a11011bb0b1b25784943ea86dccc8f773eaca7c78",
+    "added": [],
+    "removed": [],
+    "modified": [
+      {
+        "path": "app/game/systems/planetaryFaunaV4.ts",
+        "before": {
+          "path": "app/game/systems/planetaryFaunaV4.ts",
+          "bytes": 19106,
+          "sha256": "555b0c998622e3e8777357b765a6f8aaf1bf51d7e476bf72c9e47e6a49cac004"
+        },
+        "after": {
+          "path": "app/game/systems/planetaryFaunaV4.ts",
+          "bytes": 19373,
+          "sha256": "a5bd1082b7c4ed54c5370c5b72d48a882d0a3e6dd6fd8c88d07cc01739123aa2"
+        }
+      }
+    ],
+    "unchanged": 6720,
+    "runtimeDeltaBytes": 267
+  }
+}

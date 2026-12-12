@@ -1,0 +1,185 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/build-yautja-arsenal-colors.py",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 12.252,
+    "log": "determinism-check.log"
+  },
+  {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/yautja-arsenal-colors.test.mjs"
+    ],
+    "exitCode": 1,
+    "durationSeconds": 0.586,
+    "log": "palette-tests.log"
+  },
+  {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/yautja-arsenal-colors.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 2.799,
+    "log": "palette-tests-after-sparse-restore.log",
+    "restoredPublishedInputs": [
+      "public/game/amengi-v1/runtime/manifest.json",
+      "public/game/amengi-v1/production-v2/manifest.json",
+      "public/game/assets/v15/trophies/manifest.json"
+    ]
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/build-yautja-arsenal-colors.py"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 13.605,
+    "log": "generation-final.log",
+    "stage": "final-active-catalogue"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/audit-yautja-color-coverage.mjs"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 1.107,
+    "log": "coverage-build-final.log",
+    "stage": "final-active-catalogue"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/audit-yautja-color-coverage.mjs",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.872,
+    "log": "coverage-check-final.log",
+    "stage": "final-active-catalogue"
+  },
+  {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/yautja-arsenal-colors.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 2.059,
+    "log": "palette-tests-final.log",
+    "stage": "final-active-catalogue"
+  },
+  {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "--test-name-pattern=every modular piece|extensions preserve|additional pigments are unique|a supplementary source pigment",
+      "tests/yautja-extended-pigments.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 1.802,
+    "log": "extended-compatibility-tests-final.log",
+    "stage": "final-active-catalogue"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/build-yautja-arsenal-colors.py",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 13.68,
+    "log": "determinism-check-final.log",
+    "stage": "final-active-catalogue"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/build-yautja-extended-pigments.py",
+      "--check",
+      "--verify-local"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 12.078,
+    "log": "extended-check-final.log",
+    "stage": "final-active-catalogue"
+  },
+  {
+    "command": [
+      "python3",
+      "tests/test_yautja_arsenal_colors.py"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.081,
+    "log": "revision-tests-final.log",
+    "stage": "final-active-catalogue"
+  },
+  {
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "scripts/audit-yautja-color-coverage.mjs",
+      "tests/yautja-arsenal-colors.test.mjs",
+      "tests/yautja-extended-pigments.test.mjs",
+      "app/game/hunterColorCatalog.ts"
+    ],
+    "exitCode": 1,
+    "durationSeconds": 1.518,
+    "log": "lint-final.log",
+    "stage": "final-active-catalogue"
+  },
+  {
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "scripts/audit-yautja-color-coverage.mjs",
+      "tests/yautja-arsenal-colors.test.mjs",
+      "tests/yautja-extended-pigments.test.mjs",
+      "app/game/hunterColorCatalog.ts"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 1.498,
+    "log": "lint-after-audit-variable-fix.log",
+    "stage": "final-verification"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/audit-yautja-color-coverage.mjs",
+      "--check"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 0.747,
+    "log": "coverage-check-after-audit-variable-fix.log",
+    "stage": "final-verification"
+  },
+  {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "--test-name-pattern=every modular piece|extensions preserve|additional pigments are unique|a supplementary source pigment",
+      "tests/yautja-extended-pigments.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 2.422,
+    "log": "extended-compatibility-tests-after-label-check.log",
+    "stage": "final-verification"
+  }
+]

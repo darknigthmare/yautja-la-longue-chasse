@@ -1,0 +1,2422 @@
+{
+  "status": "passed",
+  "executedAt": "2026-12-11T14:37:46.069Z",
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "processIsolation": "Four sequential, independently supervised Node and Chromium processes; no scene shares a browser or Node heap.",
+  "wallGuardMsPerCase": 240000,
+  "cases": [
+    {
+      "scenario": "nivalis-patrol",
+      "temporaryRoot": "/tmp/planetary-v4-case-8vnkBv",
+      "startedAt": "2026-12-11T14:37:46.077Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "finishedAt": "2026-12-11T14:38:38.984Z",
+      "status": "passed",
+      "report": "nivalis-patrol/summary.json",
+      "temporaryRemaining": []
+    },
+    {
+      "scenario": "ferrum-synth",
+      "temporaryRoot": "/tmp/planetary-v4-case-6vnObc",
+      "startedAt": "2026-12-11T14:38:38.987Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "finishedAt": "2026-12-11T14:39:33.519Z",
+      "status": "passed",
+      "report": "ferrum-synth/summary.json",
+      "temporaryRemaining": []
+    },
+    {
+      "scenario": "acheron-scout",
+      "temporaryRoot": "/tmp/planetary-v4-case-9WdBFg",
+      "startedAt": "2026-12-11T14:39:33.522Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "finishedAt": "2026-12-11T14:40:17.663Z",
+      "status": "passed",
+      "report": "acheron-scout/summary.json",
+      "temporaryRemaining": []
+    },
+    {
+      "scenario": "ferrum-drone",
+      "temporaryRoot": "/tmp/planetary-v4-case-XPRVJi",
+      "startedAt": "2026-12-11T14:40:17.665Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "finishedAt": "2026-12-11T14:41:07.450Z",
+      "status": "passed",
+      "report": "ferrum-drone/summary.json",
+      "temporaryRemaining": []
+    }
+  ],
+  "resourceSamples": [
+    {
+      "scenario": "nivalis-patrol",
+      "at": "2026-12-11T14:37:46.082Z",
+      "processes": [
+        {
+          "pid": 3734,
+          "name": "node",
+          "rssBytes": 1716224
+        }
+      ],
+      "summedRssBytes": 1716224,
+      "hostFreeBytes": 15276806144,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92909867008,
+      "workspaceFreeBytes": 92909867008,
+      "cgroup": {}
+    },
+    {
+      "scenario": "nivalis-patrol",
+      "at": "2026-12-11T14:37:51.088Z",
+      "processes": [
+        {
+          "pid": 3734,
+          "name": "MainThread",
+          "rssBytes": 187990016
+        },
+        {
+          "pid": 3755,
+          "name": "chrome",
+          "rssBytes": 227168256
+        },
+        {
+          "pid": 3759,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3760,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3769,
+          "name": "chrome",
+          "rssBytes": 100511744
+        },
+        {
+          "pid": 3798,
+          "name": "chrome",
+          "rssBytes": 146972672
+        },
+        {
+          "pid": 3770,
+          "name": "chrome",
+          "rssBytes": 100454400
+        },
+        {
+          "pid": 3816,
+          "name": "chrome",
+          "rssBytes": 56213504
+        },
+        {
+          "pid": 3845,
+          "name": "chrome",
+          "rssBytes": 138878976
+        },
+        {
+          "pid": 3856,
+          "name": "chrome",
+          "rssBytes": 423014400
+        }
+      ],
+      "summedRssBytes": 1385263104,
+      "hostFreeBytes": 14589095936,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92897316864,
+      "workspaceFreeBytes": 92897316864,
+      "cgroup": {}
+    },
+    {
+      "scenario": "nivalis-patrol",
+      "at": "2026-12-11T14:37:56.090Z",
+      "processes": [
+        {
+          "pid": 3734,
+          "name": "MainThread",
+          "rssBytes": 188129280
+        },
+        {
+          "pid": 3755,
+          "name": "chrome",
+          "rssBytes": 226381824
+        },
+        {
+          "pid": 3759,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3760,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3769,
+          "name": "chrome",
+          "rssBytes": 100511744
+        },
+        {
+          "pid": 3798,
+          "name": "chrome",
+          "rssBytes": 141242368
+        },
+        {
+          "pid": 3770,
+          "name": "chrome",
+          "rssBytes": 100454400
+        },
+        {
+          "pid": 3816,
+          "name": "chrome",
+          "rssBytes": 57085952
+        },
+        {
+          "pid": 3845,
+          "name": "chrome",
+          "rssBytes": 138878976
+        },
+        {
+          "pid": 3856,
+          "name": "chrome",
+          "rssBytes": 438132736
+        }
+      ],
+      "summedRssBytes": 1394876416,
+      "hostFreeBytes": 14642843648,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92897288192,
+      "workspaceFreeBytes": 92897288192,
+      "cgroup": {}
+    },
+    {
+      "scenario": "nivalis-patrol",
+      "at": "2026-12-11T14:38:01.095Z",
+      "processes": [
+        {
+          "pid": 3734,
+          "name": "MainThread",
+          "rssBytes": 188137472
+        },
+        {
+          "pid": 3755,
+          "name": "chrome",
+          "rssBytes": 226451456
+        },
+        {
+          "pid": 3759,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3760,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3769,
+          "name": "chrome",
+          "rssBytes": 100511744
+        },
+        {
+          "pid": 3798,
+          "name": "chrome",
+          "rssBytes": 139980800
+        },
+        {
+          "pid": 3770,
+          "name": "chrome",
+          "rssBytes": 100454400
+        },
+        {
+          "pid": 3816,
+          "name": "chrome",
+          "rssBytes": 57151488
+        },
+        {
+          "pid": 3845,
+          "name": "chrome",
+          "rssBytes": 138883072
+        },
+        {
+          "pid": 3856,
+          "name": "chrome",
+          "rssBytes": 446775296
+        }
+      ],
+      "summedRssBytes": 1402404864,
+      "hostFreeBytes": 14659928064,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92897263616,
+      "workspaceFreeBytes": 92897263616,
+      "cgroup": {}
+    },
+    {
+      "scenario": "nivalis-patrol",
+      "at": "2026-12-11T14:38:06.098Z",
+      "processes": [
+        {
+          "pid": 3734,
+          "name": "MainThread",
+          "rssBytes": 192077824
+        },
+        {
+          "pid": 3755,
+          "name": "chrome",
+          "rssBytes": 226443264
+        },
+        {
+          "pid": 3759,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3760,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3769,
+          "name": "chrome",
+          "rssBytes": 100511744
+        },
+        {
+          "pid": 3798,
+          "name": "chrome",
+          "rssBytes": 136585216
+        },
+        {
+          "pid": 3770,
+          "name": "chrome",
+          "rssBytes": 100454400
+        },
+        {
+          "pid": 3816,
+          "name": "chrome",
+          "rssBytes": 57225216
+        },
+        {
+          "pid": 3845,
+          "name": "chrome",
+          "rssBytes": 138883072
+        },
+        {
+          "pid": 3856,
+          "name": "chrome",
+          "rssBytes": 453750784
+        }
+      ],
+      "summedRssBytes": 1409990656,
+      "hostFreeBytes": 14696321024,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92897247232,
+      "workspaceFreeBytes": 92897247232,
+      "cgroup": {}
+    },
+    {
+      "scenario": "nivalis-patrol",
+      "at": "2026-12-11T14:38:11.099Z",
+      "processes": [
+        {
+          "pid": 3734,
+          "name": "MainThread",
+          "rssBytes": 200699904
+        },
+        {
+          "pid": 3755,
+          "name": "chrome",
+          "rssBytes": 228536320
+        },
+        {
+          "pid": 3759,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3760,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3769,
+          "name": "chrome",
+          "rssBytes": 100511744
+        },
+        {
+          "pid": 3798,
+          "name": "chrome",
+          "rssBytes": 137846784
+        },
+        {
+          "pid": 3770,
+          "name": "chrome",
+          "rssBytes": 100454400
+        },
+        {
+          "pid": 3816,
+          "name": "chrome",
+          "rssBytes": 57225216
+        },
+        {
+          "pid": 3845,
+          "name": "chrome",
+          "rssBytes": 138883072
+        },
+        {
+          "pid": 3856,
+          "name": "chrome",
+          "rssBytes": 450306048
+        }
+      ],
+      "summedRssBytes": 1418522624,
+      "hostFreeBytes": 14708432896,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92896690176,
+      "workspaceFreeBytes": 92896690176,
+      "cgroup": {}
+    },
+    {
+      "scenario": "nivalis-patrol",
+      "at": "2026-12-11T14:38:16.104Z",
+      "processes": [
+        {
+          "pid": 3734,
+          "name": "MainThread",
+          "rssBytes": 206364672
+        },
+        {
+          "pid": 3755,
+          "name": "chrome",
+          "rssBytes": 228171776
+        },
+        {
+          "pid": 3759,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3760,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3769,
+          "name": "chrome",
+          "rssBytes": 100511744
+        },
+        {
+          "pid": 3798,
+          "name": "chrome",
+          "rssBytes": 152825856
+        },
+        {
+          "pid": 3770,
+          "name": "chrome",
+          "rssBytes": 100454400
+        },
+        {
+          "pid": 3816,
+          "name": "chrome",
+          "rssBytes": 57159680
+        },
+        {
+          "pid": 3845,
+          "name": "chrome",
+          "rssBytes": 138883072
+        },
+        {
+          "pid": 3856,
+          "name": "chrome",
+          "rssBytes": 476164096
+        }
+      ],
+      "summedRssBytes": 1464594432,
+      "hostFreeBytes": 14575034368,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92896419840,
+      "workspaceFreeBytes": 92896419840,
+      "cgroup": {}
+    },
+    {
+      "scenario": "nivalis-patrol",
+      "at": "2026-12-11T14:38:21.107Z",
+      "processes": [
+        {
+          "pid": 3734,
+          "name": "MainThread",
+          "rssBytes": 203472896
+        },
+        {
+          "pid": 3755,
+          "name": "chrome",
+          "rssBytes": 229240832
+        },
+        {
+          "pid": 3759,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3760,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3769,
+          "name": "chrome",
+          "rssBytes": 100511744
+        },
+        {
+          "pid": 3798,
+          "name": "chrome",
+          "rssBytes": 147947520
+        },
+        {
+          "pid": 3770,
+          "name": "chrome",
+          "rssBytes": 100454400
+        },
+        {
+          "pid": 3816,
+          "name": "chrome",
+          "rssBytes": 57159680
+        },
+        {
+          "pid": 3845,
+          "name": "chrome",
+          "rssBytes": 140685312
+        },
+        {
+          "pid": 3856,
+          "name": "chrome",
+          "rssBytes": 469684224
+        }
+      ],
+      "summedRssBytes": 1453215744,
+      "hostFreeBytes": 14678700032,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92895940608,
+      "workspaceFreeBytes": 92895940608,
+      "cgroup": {}
+    },
+    {
+      "scenario": "nivalis-patrol",
+      "at": "2026-12-11T14:38:26.113Z",
+      "processes": [
+        {
+          "pid": 3734,
+          "name": "MainThread",
+          "rssBytes": 203177984
+        },
+        {
+          "pid": 3755,
+          "name": "chrome",
+          "rssBytes": 229265408
+        },
+        {
+          "pid": 3759,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3760,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3769,
+          "name": "chrome",
+          "rssBytes": 100511744
+        },
+        {
+          "pid": 3798,
+          "name": "chrome",
+          "rssBytes": 156291072
+        },
+        {
+          "pid": 3770,
+          "name": "chrome",
+          "rssBytes": 100454400
+        },
+        {
+          "pid": 3816,
+          "name": "chrome",
+          "rssBytes": 57159680
+        },
+        {
+          "pid": 3845,
+          "name": "chrome",
+          "rssBytes": 140750848
+        },
+        {
+          "pid": 3856,
+          "name": "chrome",
+          "rssBytes": 487227392
+        }
+      ],
+      "summedRssBytes": 1478897664,
+      "hostFreeBytes": 14559387648,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92895932416,
+      "workspaceFreeBytes": 92895932416,
+      "cgroup": {}
+    },
+    {
+      "scenario": "nivalis-patrol",
+      "at": "2026-12-11T14:38:31.116Z",
+      "processes": [
+        {
+          "pid": 3734,
+          "name": "MainThread",
+          "rssBytes": 226508800
+        },
+        {
+          "pid": 3755,
+          "name": "chrome",
+          "rssBytes": 228696064
+        },
+        {
+          "pid": 3759,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3760,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3769,
+          "name": "chrome",
+          "rssBytes": 100511744
+        },
+        {
+          "pid": 3798,
+          "name": "chrome",
+          "rssBytes": 153362432
+        },
+        {
+          "pid": 3770,
+          "name": "chrome",
+          "rssBytes": 100454400
+        },
+        {
+          "pid": 3816,
+          "name": "chrome",
+          "rssBytes": 57159680
+        },
+        {
+          "pid": 3845,
+          "name": "chrome",
+          "rssBytes": 140750848
+        },
+        {
+          "pid": 3856,
+          "name": "chrome",
+          "rssBytes": 476479488
+        }
+      ],
+      "summedRssBytes": 1487982592,
+      "hostFreeBytes": 14544429056,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92895490048,
+      "workspaceFreeBytes": 92895490048,
+      "cgroup": {}
+    },
+    {
+      "scenario": "nivalis-patrol",
+      "at": "2026-12-11T14:38:36.117Z",
+      "processes": [
+        {
+          "pid": 3734,
+          "name": "MainThread",
+          "rssBytes": 229777408
+        },
+        {
+          "pid": 3755,
+          "name": "chrome",
+          "rssBytes": 232177664
+        },
+        {
+          "pid": 3759,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3760,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3769,
+          "name": "chrome",
+          "rssBytes": 100511744
+        },
+        {
+          "pid": 3798,
+          "name": "chrome",
+          "rssBytes": 149868544
+        },
+        {
+          "pid": 3770,
+          "name": "chrome",
+          "rssBytes": 100454400
+        },
+        {
+          "pid": 3816,
+          "name": "chrome",
+          "rssBytes": 57278464
+        },
+        {
+          "pid": 3845,
+          "name": "chrome",
+          "rssBytes": 140820480
+        },
+        {
+          "pid": 3856,
+          "name": "chrome",
+          "rssBytes": 595783680
+        }
+      ],
+      "summedRssBytes": 1610731520,
+      "hostFreeBytes": 14440108032,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92894973952,
+      "workspaceFreeBytes": 92894973952,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-synth",
+      "at": "2026-12-11T14:38:38.989Z",
+      "processes": [
+        {
+          "pid": 3881,
+          "name": "node",
+          "rssBytes": 503808
+        }
+      ],
+      "summedRssBytes": 503808,
+      "hostFreeBytes": 15132377088,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92906852352,
+      "workspaceFreeBytes": 92906852352,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-synth",
+      "at": "2026-12-11T14:38:43.990Z",
+      "processes": [
+        {
+          "pid": 3881,
+          "name": "MainThread",
+          "rssBytes": 188641280
+        },
+        {
+          "pid": 3902,
+          "name": "chrome",
+          "rssBytes": 229081088
+        },
+        {
+          "pid": 3906,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3907,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3916,
+          "name": "chrome",
+          "rssBytes": 100478976
+        },
+        {
+          "pid": 3944,
+          "name": "chrome",
+          "rssBytes": 148176896
+        },
+        {
+          "pid": 3917,
+          "name": "chrome",
+          "rssBytes": 100282368
+        },
+        {
+          "pid": 3955,
+          "name": "chrome",
+          "rssBytes": 56565760
+        },
+        {
+          "pid": 3990,
+          "name": "chrome",
+          "rssBytes": 139689984
+        },
+        {
+          "pid": 4001,
+          "name": "chrome",
+          "rssBytes": 425775104
+        }
+      ],
+      "summedRssBytes": 1392750592,
+      "hostFreeBytes": 14598213632,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92894285824,
+      "workspaceFreeBytes": 92894285824,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-synth",
+      "at": "2026-12-11T14:38:48.995Z",
+      "processes": [
+        {
+          "pid": 3881,
+          "name": "MainThread",
+          "rssBytes": 188772352
+        },
+        {
+          "pid": 3902,
+          "name": "chrome",
+          "rssBytes": 227434496
+        },
+        {
+          "pid": 3906,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3907,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3916,
+          "name": "chrome",
+          "rssBytes": 100478976
+        },
+        {
+          "pid": 3944,
+          "name": "chrome",
+          "rssBytes": 140566528
+        },
+        {
+          "pid": 3917,
+          "name": "chrome",
+          "rssBytes": 100282368
+        },
+        {
+          "pid": 3955,
+          "name": "chrome",
+          "rssBytes": 57638912
+        },
+        {
+          "pid": 3990,
+          "name": "chrome",
+          "rssBytes": 139689984
+        },
+        {
+          "pid": 4001,
+          "name": "chrome",
+          "rssBytes": 438927360
+        }
+      ],
+      "summedRssBytes": 1397850112,
+      "hostFreeBytes": 14615277568,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92894261248,
+      "workspaceFreeBytes": 92894261248,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-synth",
+      "at": "2026-12-11T14:38:53.999Z",
+      "processes": [
+        {
+          "pid": 3881,
+          "name": "MainThread",
+          "rssBytes": 188784640
+        },
+        {
+          "pid": 3902,
+          "name": "chrome",
+          "rssBytes": 227508224
+        },
+        {
+          "pid": 3906,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3907,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3916,
+          "name": "chrome",
+          "rssBytes": 100478976
+        },
+        {
+          "pid": 3944,
+          "name": "chrome",
+          "rssBytes": 139337728
+        },
+        {
+          "pid": 3917,
+          "name": "chrome",
+          "rssBytes": 100282368
+        },
+        {
+          "pid": 3955,
+          "name": "chrome",
+          "rssBytes": 57704448
+        },
+        {
+          "pid": 3990,
+          "name": "chrome",
+          "rssBytes": 139694080
+        },
+        {
+          "pid": 4001,
+          "name": "chrome",
+          "rssBytes": 441847808
+        }
+      ],
+      "summedRssBytes": 1399697408,
+      "hostFreeBytes": 14653165568,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92894269440,
+      "workspaceFreeBytes": 92894269440,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-synth",
+      "at": "2026-12-11T14:38:58.999Z",
+      "processes": [
+        {
+          "pid": 3881,
+          "name": "MainThread",
+          "rssBytes": 191438848
+        },
+        {
+          "pid": 3902,
+          "name": "chrome",
+          "rssBytes": 227504128
+        },
+        {
+          "pid": 3906,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3907,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3916,
+          "name": "chrome",
+          "rssBytes": 100478976
+        },
+        {
+          "pid": 3944,
+          "name": "chrome",
+          "rssBytes": 145387520
+        },
+        {
+          "pid": 3917,
+          "name": "chrome",
+          "rssBytes": 100282368
+        },
+        {
+          "pid": 3955,
+          "name": "chrome",
+          "rssBytes": 57761792
+        },
+        {
+          "pid": 3990,
+          "name": "chrome",
+          "rssBytes": 139694080
+        },
+        {
+          "pid": 4001,
+          "name": "chrome",
+          "rssBytes": 479281152
+        }
+      ],
+      "summedRssBytes": 1445888000,
+      "hostFreeBytes": 14629806080,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92894253056,
+      "workspaceFreeBytes": 92894253056,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-synth",
+      "at": "2026-12-11T14:39:04.001Z",
+      "processes": [
+        {
+          "pid": 3881,
+          "name": "MainThread",
+          "rssBytes": 200417280
+        },
+        {
+          "pid": 3902,
+          "name": "chrome",
+          "rssBytes": 229961728
+        },
+        {
+          "pid": 3906,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3907,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3916,
+          "name": "chrome",
+          "rssBytes": 100478976
+        },
+        {
+          "pid": 3944,
+          "name": "chrome",
+          "rssBytes": 160997376
+        },
+        {
+          "pid": 3917,
+          "name": "chrome",
+          "rssBytes": 100282368
+        },
+        {
+          "pid": 3955,
+          "name": "chrome",
+          "rssBytes": 57761792
+        },
+        {
+          "pid": 3990,
+          "name": "chrome",
+          "rssBytes": 139694080
+        },
+        {
+          "pid": 4001,
+          "name": "chrome",
+          "rssBytes": 480980992
+        }
+      ],
+      "summedRssBytes": 1474633728,
+      "hostFreeBytes": 14597431296,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92893851648,
+      "workspaceFreeBytes": 92893851648,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-synth",
+      "at": "2026-12-11T14:39:09.003Z",
+      "processes": [
+        {
+          "pid": 3881,
+          "name": "MainThread",
+          "rssBytes": 202854400
+        },
+        {
+          "pid": 3902,
+          "name": "chrome",
+          "rssBytes": 229982208
+        },
+        {
+          "pid": 3906,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3907,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3916,
+          "name": "chrome",
+          "rssBytes": 100478976
+        },
+        {
+          "pid": 3944,
+          "name": "chrome",
+          "rssBytes": 148652032
+        },
+        {
+          "pid": 3917,
+          "name": "chrome",
+          "rssBytes": 100282368
+        },
+        {
+          "pid": 3955,
+          "name": "chrome",
+          "rssBytes": 57761792
+        },
+        {
+          "pid": 3990,
+          "name": "chrome",
+          "rssBytes": 139694080
+        },
+        {
+          "pid": 4001,
+          "name": "chrome",
+          "rssBytes": 486871040
+        }
+      ],
+      "summedRssBytes": 1470636032,
+      "hostFreeBytes": 14638710784,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92893851648,
+      "workspaceFreeBytes": 92893851648,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-synth",
+      "at": "2026-12-11T14:39:14.008Z",
+      "processes": [
+        {
+          "pid": 3881,
+          "name": "MainThread",
+          "rssBytes": 205787136
+        },
+        {
+          "pid": 3902,
+          "name": "chrome",
+          "rssBytes": 230440960
+        },
+        {
+          "pid": 3906,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3907,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3916,
+          "name": "chrome",
+          "rssBytes": 100478976
+        },
+        {
+          "pid": 3944,
+          "name": "chrome",
+          "rssBytes": 144154624
+        },
+        {
+          "pid": 3917,
+          "name": "chrome",
+          "rssBytes": 100282368
+        },
+        {
+          "pid": 3955,
+          "name": "chrome",
+          "rssBytes": 57761792
+        },
+        {
+          "pid": 3990,
+          "name": "chrome",
+          "rssBytes": 141242368
+        },
+        {
+          "pid": 4001,
+          "name": "chrome",
+          "rssBytes": 469942272
+        }
+      ],
+      "summedRssBytes": 1454149632,
+      "hostFreeBytes": 14685085696,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92893437952,
+      "workspaceFreeBytes": 92893437952,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-synth",
+      "at": "2026-12-11T14:39:19.011Z",
+      "processes": [
+        {
+          "pid": 3881,
+          "name": "MainThread",
+          "rssBytes": 223178752
+        },
+        {
+          "pid": 3902,
+          "name": "chrome",
+          "rssBytes": 230084608
+        },
+        {
+          "pid": 3906,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3907,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3916,
+          "name": "chrome",
+          "rssBytes": 100478976
+        },
+        {
+          "pid": 3944,
+          "name": "chrome",
+          "rssBytes": 154869760
+        },
+        {
+          "pid": 3917,
+          "name": "chrome",
+          "rssBytes": 100282368
+        },
+        {
+          "pid": 3955,
+          "name": "chrome",
+          "rssBytes": 57729024
+        },
+        {
+          "pid": 3990,
+          "name": "chrome",
+          "rssBytes": 141307904
+        },
+        {
+          "pid": 4001,
+          "name": "chrome",
+          "rssBytes": 481878016
+        }
+      ],
+      "summedRssBytes": 1493868544,
+      "hostFreeBytes": 14535356416,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92893097984,
+      "workspaceFreeBytes": 92893097984,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-synth",
+      "at": "2026-12-11T14:39:24.012Z",
+      "processes": [
+        {
+          "pid": 3881,
+          "name": "MainThread",
+          "rssBytes": 222175232
+        },
+        {
+          "pid": 3902,
+          "name": "chrome",
+          "rssBytes": 229556224
+        },
+        {
+          "pid": 3906,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3907,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3916,
+          "name": "chrome",
+          "rssBytes": 100478976
+        },
+        {
+          "pid": 3944,
+          "name": "chrome",
+          "rssBytes": 148664320
+        },
+        {
+          "pid": 3917,
+          "name": "chrome",
+          "rssBytes": 100282368
+        },
+        {
+          "pid": 3955,
+          "name": "chrome",
+          "rssBytes": 57769984
+        },
+        {
+          "pid": 3990,
+          "name": "chrome",
+          "rssBytes": 141307904
+        },
+        {
+          "pid": 4001,
+          "name": "chrome",
+          "rssBytes": 480157696
+        }
+      ],
+      "summedRssBytes": 1484451840,
+      "hostFreeBytes": 14581542912,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92893097984,
+      "workspaceFreeBytes": 92893097984,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-synth",
+      "at": "2026-12-11T14:39:29.016Z",
+      "processes": [
+        {
+          "pid": 3881,
+          "name": "MainThread",
+          "rssBytes": 225984512
+        },
+        {
+          "pid": 3902,
+          "name": "chrome",
+          "rssBytes": 233230336
+        },
+        {
+          "pid": 3906,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 3907,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 3916,
+          "name": "chrome",
+          "rssBytes": 100478976
+        },
+        {
+          "pid": 3944,
+          "name": "chrome",
+          "rssBytes": 192962560
+        },
+        {
+          "pid": 3917,
+          "name": "chrome",
+          "rssBytes": 100282368
+        },
+        {
+          "pid": 3955,
+          "name": "chrome",
+          "rssBytes": 57778176
+        },
+        {
+          "pid": 3990,
+          "name": "chrome",
+          "rssBytes": 141381632
+        },
+        {
+          "pid": 4001,
+          "name": "chrome",
+          "rssBytes": 604696576
+        }
+      ],
+      "summedRssBytes": 1660854272,
+      "hostFreeBytes": 14359977984,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92892626944,
+      "workspaceFreeBytes": 92892626944,
+      "cgroup": {}
+    },
+    {
+      "scenario": "acheron-scout",
+      "at": "2026-12-11T14:39:33.524Z",
+      "processes": [
+        {
+          "pid": 4095,
+          "name": "node",
+          "rssBytes": 516096
+        }
+      ],
+      "summedRssBytes": 516096,
+      "hostFreeBytes": 15194214400,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92904566784,
+      "workspaceFreeBytes": 92904566784,
+      "cgroup": {}
+    },
+    {
+      "scenario": "acheron-scout",
+      "at": "2026-12-11T14:39:38.529Z",
+      "processes": [
+        {
+          "pid": 4095,
+          "name": "MainThread",
+          "rssBytes": 188776448
+        },
+        {
+          "pid": 4116,
+          "name": "chrome",
+          "rssBytes": 227360768
+        },
+        {
+          "pid": 4120,
+          "name": "cat",
+          "rssBytes": 2023424
+        },
+        {
+          "pid": 4121,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4130,
+          "name": "chrome",
+          "rssBytes": 100401152
+        },
+        {
+          "pid": 4159,
+          "name": "chrome",
+          "rssBytes": 140038144
+        },
+        {
+          "pid": 4131,
+          "name": "chrome",
+          "rssBytes": 100139008
+        },
+        {
+          "pid": 4170,
+          "name": "chrome",
+          "rssBytes": 55586816
+        },
+        {
+          "pid": 4207,
+          "name": "chrome",
+          "rssBytes": 139317248
+        },
+        {
+          "pid": 4216,
+          "name": "chrome",
+          "rssBytes": 422653952
+        }
+      ],
+      "summedRssBytes": 1378328576,
+      "hostFreeBytes": 14665199616,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92892012544,
+      "workspaceFreeBytes": 92892012544,
+      "cgroup": {}
+    },
+    {
+      "scenario": "acheron-scout",
+      "at": "2026-12-11T14:39:43.532Z",
+      "processes": [
+        {
+          "pid": 4095,
+          "name": "MainThread",
+          "rssBytes": 188882944
+        },
+        {
+          "pid": 4116,
+          "name": "chrome",
+          "rssBytes": 226607104
+        },
+        {
+          "pid": 4120,
+          "name": "cat",
+          "rssBytes": 2023424
+        },
+        {
+          "pid": 4121,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4130,
+          "name": "chrome",
+          "rssBytes": 100401152
+        },
+        {
+          "pid": 4159,
+          "name": "chrome",
+          "rssBytes": 141135872
+        },
+        {
+          "pid": 4131,
+          "name": "chrome",
+          "rssBytes": 100139008
+        },
+        {
+          "pid": 4170,
+          "name": "chrome",
+          "rssBytes": 56659968
+        },
+        {
+          "pid": 4207,
+          "name": "chrome",
+          "rssBytes": 139317248
+        },
+        {
+          "pid": 4216,
+          "name": "chrome",
+          "rssBytes": 433401856
+        }
+      ],
+      "summedRssBytes": 1390600192,
+      "hostFreeBytes": 14665318400,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92891987968,
+      "workspaceFreeBytes": 92891987968,
+      "cgroup": {}
+    },
+    {
+      "scenario": "acheron-scout",
+      "at": "2026-12-11T14:39:48.532Z",
+      "processes": [
+        {
+          "pid": 4095,
+          "name": "MainThread",
+          "rssBytes": 188887040
+        },
+        {
+          "pid": 4116,
+          "name": "chrome",
+          "rssBytes": 226680832
+        },
+        {
+          "pid": 4120,
+          "name": "cat",
+          "rssBytes": 2023424
+        },
+        {
+          "pid": 4121,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4130,
+          "name": "chrome",
+          "rssBytes": 100401152
+        },
+        {
+          "pid": 4159,
+          "name": "chrome",
+          "rssBytes": 139612160
+        },
+        {
+          "pid": 4131,
+          "name": "chrome",
+          "rssBytes": 100139008
+        },
+        {
+          "pid": 4170,
+          "name": "chrome",
+          "rssBytes": 56725504
+        },
+        {
+          "pid": 4207,
+          "name": "chrome",
+          "rssBytes": 139321344
+        },
+        {
+          "pid": 4216,
+          "name": "chrome",
+          "rssBytes": 445345792
+        }
+      ],
+      "summedRssBytes": 1401167872,
+      "hostFreeBytes": 14713225216,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92891963392,
+      "workspaceFreeBytes": 92891963392,
+      "cgroup": {}
+    },
+    {
+      "scenario": "acheron-scout",
+      "at": "2026-12-11T14:39:53.536Z",
+      "processes": [
+        {
+          "pid": 4095,
+          "name": "MainThread",
+          "rssBytes": 192126976
+        },
+        {
+          "pid": 4116,
+          "name": "chrome",
+          "rssBytes": 226672640
+        },
+        {
+          "pid": 4120,
+          "name": "cat",
+          "rssBytes": 2023424
+        },
+        {
+          "pid": 4121,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4130,
+          "name": "chrome",
+          "rssBytes": 100401152
+        },
+        {
+          "pid": 4159,
+          "name": "chrome",
+          "rssBytes": 137383936
+        },
+        {
+          "pid": 4131,
+          "name": "chrome",
+          "rssBytes": 100139008
+        },
+        {
+          "pid": 4170,
+          "name": "chrome",
+          "rssBytes": 56774656
+        },
+        {
+          "pid": 4207,
+          "name": "chrome",
+          "rssBytes": 139321344
+        },
+        {
+          "pid": 4216,
+          "name": "chrome",
+          "rssBytes": 457351168
+        }
+      ],
+      "summedRssBytes": 1414225920,
+      "hostFreeBytes": 14719356928,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92891947008,
+      "workspaceFreeBytes": 92891947008,
+      "cgroup": {}
+    },
+    {
+      "scenario": "acheron-scout",
+      "at": "2026-12-11T14:39:58.538Z",
+      "processes": [
+        {
+          "pid": 4095,
+          "name": "MainThread",
+          "rssBytes": 197386240
+        },
+        {
+          "pid": 4116,
+          "name": "chrome",
+          "rssBytes": 228855808
+        },
+        {
+          "pid": 4120,
+          "name": "cat",
+          "rssBytes": 2023424
+        },
+        {
+          "pid": 4121,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4130,
+          "name": "chrome",
+          "rssBytes": 100401152
+        },
+        {
+          "pid": 4159,
+          "name": "chrome",
+          "rssBytes": 138186752
+        },
+        {
+          "pid": 4131,
+          "name": "chrome",
+          "rssBytes": 100139008
+        },
+        {
+          "pid": 4170,
+          "name": "chrome",
+          "rssBytes": 56774656
+        },
+        {
+          "pid": 4207,
+          "name": "chrome",
+          "rssBytes": 139321344
+        },
+        {
+          "pid": 4216,
+          "name": "chrome",
+          "rssBytes": 469086208
+        }
+      ],
+      "summedRssBytes": 1434206208,
+      "hostFreeBytes": 14711951360,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92891471872,
+      "workspaceFreeBytes": 92891471872,
+      "cgroup": {}
+    },
+    {
+      "scenario": "acheron-scout",
+      "at": "2026-12-11T14:40:03.543Z",
+      "processes": [
+        {
+          "pid": 4095,
+          "name": "MainThread",
+          "rssBytes": 213409792
+        },
+        {
+          "pid": 4116,
+          "name": "chrome",
+          "rssBytes": 228220928
+        },
+        {
+          "pid": 4120,
+          "name": "cat",
+          "rssBytes": 2023424
+        },
+        {
+          "pid": 4121,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4130,
+          "name": "chrome",
+          "rssBytes": 100401152
+        },
+        {
+          "pid": 4159,
+          "name": "chrome",
+          "rssBytes": 152805376
+        },
+        {
+          "pid": 4131,
+          "name": "chrome",
+          "rssBytes": 100139008
+        },
+        {
+          "pid": 4170,
+          "name": "chrome",
+          "rssBytes": 56778752
+        },
+        {
+          "pid": 4207,
+          "name": "chrome",
+          "rssBytes": 139321344
+        },
+        {
+          "pid": 4216,
+          "name": "chrome",
+          "rssBytes": 482181120
+        }
+      ],
+      "summedRssBytes": 1477312512,
+      "hostFreeBytes": 14580948992,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92891164672,
+      "workspaceFreeBytes": 92891164672,
+      "cgroup": {}
+    },
+    {
+      "scenario": "acheron-scout",
+      "at": "2026-12-11T14:40:08.544Z",
+      "processes": [
+        {
+          "pid": 4095,
+          "name": "MainThread",
+          "rssBytes": 216563712
+        },
+        {
+          "pid": 4116,
+          "name": "chrome",
+          "rssBytes": 228376576
+        },
+        {
+          "pid": 4120,
+          "name": "cat",
+          "rssBytes": 2023424
+        },
+        {
+          "pid": 4121,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4130,
+          "name": "chrome",
+          "rssBytes": 100401152
+        },
+        {
+          "pid": 4159,
+          "name": "chrome",
+          "rssBytes": 148176896
+        },
+        {
+          "pid": 4131,
+          "name": "chrome",
+          "rssBytes": 100139008
+        },
+        {
+          "pid": 4170,
+          "name": "chrome",
+          "rssBytes": 56782848
+        },
+        {
+          "pid": 4207,
+          "name": "chrome",
+          "rssBytes": 141185024
+        },
+        {
+          "pid": 4216,
+          "name": "chrome",
+          "rssBytes": 483778560
+        }
+      ],
+      "summedRssBytes": 1479458816,
+      "hostFreeBytes": 14602661888,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92891209728,
+      "workspaceFreeBytes": 92891209728,
+      "cgroup": {}
+    },
+    {
+      "scenario": "acheron-scout",
+      "at": "2026-12-11T14:40:13.544Z",
+      "processes": [
+        {
+          "pid": 4095,
+          "name": "MainThread",
+          "rssBytes": 227061760
+        },
+        {
+          "pid": 4116,
+          "name": "chrome",
+          "rssBytes": 232181760
+        },
+        {
+          "pid": 4120,
+          "name": "cat",
+          "rssBytes": 2023424
+        },
+        {
+          "pid": 4121,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4130,
+          "name": "chrome",
+          "rssBytes": 100401152
+        },
+        {
+          "pid": 4159,
+          "name": "chrome",
+          "rssBytes": 159039488
+        },
+        {
+          "pid": 4131,
+          "name": "chrome",
+          "rssBytes": 100139008
+        },
+        {
+          "pid": 4170,
+          "name": "chrome",
+          "rssBytes": 56856576
+        },
+        {
+          "pid": 4207,
+          "name": "chrome",
+          "rssBytes": 141258752
+        },
+        {
+          "pid": 4216,
+          "name": "chrome",
+          "rssBytes": 602566656
+        }
+      ],
+      "summedRssBytes": 1623560192,
+      "hostFreeBytes": 14441738240,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92890726400,
+      "workspaceFreeBytes": 92890726400,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-drone",
+      "at": "2026-12-11T14:40:17.667Z",
+      "processes": [
+        {
+          "pid": 4246,
+          "name": "node",
+          "rssBytes": 397312
+        }
+      ],
+      "summedRssBytes": 397312,
+      "hostFreeBytes": 15217397760,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92902719488,
+      "workspaceFreeBytes": 92902719488,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-drone",
+      "at": "2026-12-11T14:40:22.670Z",
+      "processes": [
+        {
+          "pid": 4246,
+          "name": "MainThread",
+          "rssBytes": 190656512
+        },
+        {
+          "pid": 4267,
+          "name": "chrome",
+          "rssBytes": 226897920
+        },
+        {
+          "pid": 4271,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 4272,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4281,
+          "name": "chrome",
+          "rssBytes": 100384768
+        },
+        {
+          "pid": 4310,
+          "name": "chrome",
+          "rssBytes": 147484672
+        },
+        {
+          "pid": 4282,
+          "name": "chrome",
+          "rssBytes": 100265984
+        },
+        {
+          "pid": 4330,
+          "name": "chrome",
+          "rssBytes": 55533568
+        },
+        {
+          "pid": 4356,
+          "name": "chrome",
+          "rssBytes": 139309056
+        },
+        {
+          "pid": 4365,
+          "name": "chrome",
+          "rssBytes": 427761664
+        }
+      ],
+      "summedRssBytes": 1392353280,
+      "hostFreeBytes": 14608683008,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92890165248,
+      "workspaceFreeBytes": 92890165248,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-drone",
+      "at": "2026-12-11T14:40:27.673Z",
+      "processes": [
+        {
+          "pid": 4246,
+          "name": "MainThread",
+          "rssBytes": 190799872
+        },
+        {
+          "pid": 4267,
+          "name": "chrome",
+          "rssBytes": 225574912
+        },
+        {
+          "pid": 4271,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 4272,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4281,
+          "name": "chrome",
+          "rssBytes": 100384768
+        },
+        {
+          "pid": 4310,
+          "name": "chrome",
+          "rssBytes": 140853248
+        },
+        {
+          "pid": 4282,
+          "name": "chrome",
+          "rssBytes": 100265984
+        },
+        {
+          "pid": 4330,
+          "name": "chrome",
+          "rssBytes": 56598528
+        },
+        {
+          "pid": 4356,
+          "name": "chrome",
+          "rssBytes": 139309056
+        },
+        {
+          "pid": 4365,
+          "name": "chrome",
+          "rssBytes": 442257408
+        }
+      ],
+      "summedRssBytes": 1400102912,
+      "hostFreeBytes": 14600531968,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92890136576,
+      "workspaceFreeBytes": 92890136576,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-drone",
+      "at": "2026-12-11T14:40:32.677Z",
+      "processes": [
+        {
+          "pid": 4246,
+          "name": "MainThread",
+          "rssBytes": 190808064
+        },
+        {
+          "pid": 4267,
+          "name": "chrome",
+          "rssBytes": 225656832
+        },
+        {
+          "pid": 4271,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 4272,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4281,
+          "name": "chrome",
+          "rssBytes": 100384768
+        },
+        {
+          "pid": 4310,
+          "name": "chrome",
+          "rssBytes": 139067392
+        },
+        {
+          "pid": 4282,
+          "name": "chrome",
+          "rssBytes": 100265984
+        },
+        {
+          "pid": 4330,
+          "name": "chrome",
+          "rssBytes": 56664064
+        },
+        {
+          "pid": 4356,
+          "name": "chrome",
+          "rssBytes": 139313152
+        },
+        {
+          "pid": 4365,
+          "name": "chrome",
+          "rssBytes": 451956736
+        }
+      ],
+      "summedRssBytes": 1408176128,
+      "hostFreeBytes": 14640001024,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92890112000,
+      "workspaceFreeBytes": 92890112000,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-drone",
+      "at": "2026-12-11T14:40:37.678Z",
+      "processes": [
+        {
+          "pid": 4246,
+          "name": "MainThread",
+          "rssBytes": 192585728
+        },
+        {
+          "pid": 4267,
+          "name": "chrome",
+          "rssBytes": 225640448
+        },
+        {
+          "pid": 4271,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 4272,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4281,
+          "name": "chrome",
+          "rssBytes": 100384768
+        },
+        {
+          "pid": 4310,
+          "name": "chrome",
+          "rssBytes": 139132928
+        },
+        {
+          "pid": 4282,
+          "name": "chrome",
+          "rssBytes": 100265984
+        },
+        {
+          "pid": 4330,
+          "name": "chrome",
+          "rssBytes": 56758272
+        },
+        {
+          "pid": 4356,
+          "name": "chrome",
+          "rssBytes": 139313152
+        },
+        {
+          "pid": 4365,
+          "name": "chrome",
+          "rssBytes": 446070784
+        }
+      ],
+      "summedRssBytes": 1404211200,
+      "hostFreeBytes": 14715027456,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92890107904,
+      "workspaceFreeBytes": 92890107904,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-drone",
+      "at": "2026-12-11T14:40:42.682Z",
+      "processes": [
+        {
+          "pid": 4246,
+          "name": "MainThread",
+          "rssBytes": 200814592
+        },
+        {
+          "pid": 4267,
+          "name": "chrome",
+          "rssBytes": 225628160
+        },
+        {
+          "pid": 4271,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 4272,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4281,
+          "name": "chrome",
+          "rssBytes": 100384768
+        },
+        {
+          "pid": 4310,
+          "name": "chrome",
+          "rssBytes": 136130560
+        },
+        {
+          "pid": 4282,
+          "name": "chrome",
+          "rssBytes": 100265984
+        },
+        {
+          "pid": 4330,
+          "name": "chrome",
+          "rssBytes": 56758272
+        },
+        {
+          "pid": 4356,
+          "name": "chrome",
+          "rssBytes": 139313152
+        },
+        {
+          "pid": 4365,
+          "name": "chrome",
+          "rssBytes": 472145920
+        }
+      ],
+      "summedRssBytes": 1435500544,
+      "hostFreeBytes": 14710759424,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92890087424,
+      "workspaceFreeBytes": 92890087424,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-drone",
+      "at": "2026-12-11T14:40:47.685Z",
+      "processes": [
+        {
+          "pid": 4246,
+          "name": "MainThread",
+          "rssBytes": 210870272
+        },
+        {
+          "pid": 4267,
+          "name": "chrome",
+          "rssBytes": 227778560
+        },
+        {
+          "pid": 4271,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 4272,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4281,
+          "name": "chrome",
+          "rssBytes": 100384768
+        },
+        {
+          "pid": 4310,
+          "name": "chrome",
+          "rssBytes": 138080256
+        },
+        {
+          "pid": 4282,
+          "name": "chrome",
+          "rssBytes": 100265984
+        },
+        {
+          "pid": 4330,
+          "name": "chrome",
+          "rssBytes": 56758272
+        },
+        {
+          "pid": 4356,
+          "name": "chrome",
+          "rssBytes": 139313152
+        },
+        {
+          "pid": 4365,
+          "name": "chrome",
+          "rssBytes": 464179200
+        }
+      ],
+      "summedRssBytes": 1441689600,
+      "hostFreeBytes": 14689648640,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92889587712,
+      "workspaceFreeBytes": 92889587712,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-drone",
+      "at": "2026-12-11T14:40:52.685Z",
+      "processes": [
+        {
+          "pid": 4246,
+          "name": "MainThread",
+          "rssBytes": 207921152
+        },
+        {
+          "pid": 4267,
+          "name": "chrome",
+          "rssBytes": 229089280
+        },
+        {
+          "pid": 4271,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 4272,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4281,
+          "name": "chrome",
+          "rssBytes": 100384768
+        },
+        {
+          "pid": 4310,
+          "name": "chrome",
+          "rssBytes": 152723456
+        },
+        {
+          "pid": 4282,
+          "name": "chrome",
+          "rssBytes": 100265984
+        },
+        {
+          "pid": 4330,
+          "name": "chrome",
+          "rssBytes": 56823808
+        },
+        {
+          "pid": 4356,
+          "name": "chrome",
+          "rssBytes": 141115392
+        },
+        {
+          "pid": 4365,
+          "name": "chrome",
+          "rssBytes": 479137792
+        }
+      ],
+      "summedRssBytes": 1471520768,
+      "hostFreeBytes": 14593241088,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92889305088,
+      "workspaceFreeBytes": 92889305088,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-drone",
+      "at": "2026-12-11T14:40:57.689Z",
+      "processes": [
+        {
+          "pid": 4246,
+          "name": "MainThread",
+          "rssBytes": 208809984
+        },
+        {
+          "pid": 4267,
+          "name": "chrome",
+          "rssBytes": 227491840
+        },
+        {
+          "pid": 4271,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 4272,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4281,
+          "name": "chrome",
+          "rssBytes": 100384768
+        },
+        {
+          "pid": 4310,
+          "name": "chrome",
+          "rssBytes": 178503680
+        },
+        {
+          "pid": 4282,
+          "name": "chrome",
+          "rssBytes": 100265984
+        },
+        {
+          "pid": 4330,
+          "name": "chrome",
+          "rssBytes": 56823808
+        },
+        {
+          "pid": 4356,
+          "name": "chrome",
+          "rssBytes": 141115392
+        },
+        {
+          "pid": 4365,
+          "name": "chrome",
+          "rssBytes": 479416320
+        }
+      ],
+      "summedRssBytes": 1496870912,
+      "hostFreeBytes": 14579138560,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92889300992,
+      "workspaceFreeBytes": 92889300992,
+      "cgroup": {}
+    },
+    {
+      "scenario": "ferrum-drone",
+      "at": "2026-12-11T14:41:02.690Z",
+      "processes": [
+        {
+          "pid": 4246,
+          "name": "MainThread",
+          "rssBytes": 206954496
+        },
+        {
+          "pid": 4267,
+          "name": "chrome",
+          "rssBytes": 231247872
+        },
+        {
+          "pid": 4271,
+          "name": "cat",
+          "rssBytes": 2027520
+        },
+        {
+          "pid": 4272,
+          "name": "cat",
+          "rssBytes": 2031616
+        },
+        {
+          "pid": 4281,
+          "name": "chrome",
+          "rssBytes": 100384768
+        },
+        {
+          "pid": 4310,
+          "name": "chrome",
+          "rssBytes": 171335680
+        },
+        {
+          "pid": 4282,
+          "name": "chrome",
+          "rssBytes": 100265984
+        },
+        {
+          "pid": 4330,
+          "name": "chrome",
+          "rssBytes": 56893440
+        },
+        {
+          "pid": 4356,
+          "name": "chrome",
+          "rssBytes": 141189120
+        },
+        {
+          "pid": 4365,
+          "name": "chrome",
+          "rssBytes": 604884992
+        }
+      ],
+      "summedRssBytes": 1617215488,
+      "hostFreeBytes": 14457389056,
+      "rssScope": "Sum of resident sets of this test process and its descendants; shared pages may be counted more than once.",
+      "temporaryFreeBytes": 92889280512,
+      "workspaceFreeBytes": 92889280512,
+      "cgroup": {}
+    }
+  ],
+  "finishedAt": "2026-12-11T14:41:07.453Z"
+}

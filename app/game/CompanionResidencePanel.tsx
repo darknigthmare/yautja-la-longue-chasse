@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- native quarter assets preserve their original ratio */
 import { memo, useId, useMemo, useState } from 'react';
 import type { SaveGame } from './types';
+import { MISSION_BY_ID } from './data';
 import { shipForId, type ShipId } from './shipCatalogue';
 import HunterRigPreview from './HunterRigPreview';
 import CadetSparringArenaV24 from './CadetSparringArenaV24';
@@ -50,6 +51,8 @@ import { CADET_DRILL_V23_FATIGUE_CAP, CADET_DRILL_V23_LIMIT, cadetDrillProgramV2
   cadetTrainingRecordForV23, cadetTrainingProofAvailableV23 } from './systems/companionTrainingV23';
 import { CADET_SPARRING_MENTORS_V25, isCadetSparringMentorV25 } from './systems/cadetMentorsV25';
 import styles from './CompanionResidencePanel.module.css';
+import ApprenticeTrialPanelV5 from './ApprenticeTrialPanelV5';
+import { apprenticeTrialRecordForV5, type ApprenticeTrialCommandV5 } from './systems/apprenticeTrialV5';
 
 /** Controlled by the normal campaign writer. The scene supplies live world
  * coordinates, never a menu-selected room pretending to be an inspection. */
@@ -58,6 +61,7 @@ export interface CompanionResidenceControlled {
   selectedShipId: ShipId;
   ownedShipIds: readonly ShipId[];
   onAction: (action: CompanionResidenceAction, observation: CompanionResidenceObservation) => boolean;
+  onApprenticeTrialActionV5?: (command: ApprenticeTrialCommandV5) => boolean;
 }
 export interface CompanionResidencePanelProps {
   controlled: CompanionResidenceControlled;
@@ -138,12 +142,13 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
               {historicalDeadlines.entries.map(entry => <li key={entry.id}
                 data-historical-deadline-id={entry.id} data-historical-deadline-state={entry.state}>
                 <strong>{entry.name}</strong> · {entry.film} · échéance {entry.fateYear}.
-                {' '}{entry.state === 'archived' ? 'Départ déjà archivé.'
+                {' '}{entry.state === 'deceased' ? 'Mort consignée dans cette campagne ; ses archives sont conservées.'
+                  : entry.state === 'archived' ? 'Départ déjà archivé.'
                   : entry.state === 'pending-reconciliation' ? 'Échéance atteinte mais ancienne sauvegarde non réconciliée : départ à confirmer avant une nouvelle progression.'
                   : entry.state === 'contact' ? 'Reconnaissance acceptée, pas encore recruté.'
                   : entry.state === 'suspended' ? 'Accord suspendu : pas de combattant actif.'
                   : 'Compagnon en service temporaire.'}
-                {entry.state !== 'archived' && entry.state !== 'pending-reconciliation' && <span> Seuil dans {entry.arrivalsRemaining} arrivée(s) spatiale(s) achevée(s) sur la ligne principale.</span>}
+                {entry.state !== 'deceased' && entry.state !== 'archived' && entry.state !== 'pending-reconciliation' && <span> Seuil dans {entry.arrivalsRemaining} arrivée(s) spatiale(s) achevée(s) sur la ligne principale.</span>}
                 {entry.nextArrivalCrossesThreshold && <strong> Le prochain voyage achevé franchit son échéance.</strong>}
                 {entry.loyaltyTotal > 0 && <span> Loyauté : {entry.loyaltyCompleted} / {entry.loyaltyTotal} chapitres conclus.
                   {entry.loyaltyPendingDebrief ? ' Débrief à terminer aux archives avant le départ.'
@@ -234,7 +239,7 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
           definition={definition} member={state.members.find(member => member.id === definition.id)} state={state}
           controlled={controlled} site={site} stationId={stationId} ready={stationReady} atDock={atDock}
           careOffer={careContext ? companionCareOfferV28(careContext, definition.id) : null}
-          canNavigate={available} act={act} navigate={navigate} />)}</div>
+          canNavigate={available} act={act} navigate={navigate} observe={observe} />)}</div>
       </section>
       {site === 'clan' && <section className={styles.capacity} aria-label="Capacité des quartiers du clan">
         <div><h4>Ponts du clan · {state.clanCapacity} personnes</h4><p>Joueur compris : {state.clanCapacity - 1} emplacements pour les alliés. Les capacités 7 / 13 / 19 n’attribuent aucun occupant.</p></div>
@@ -304,15 +309,17 @@ function ContactCard({ contact, save, site, stationId, ready, canNavigate, act, 
 }
 
 function ResidentCard({ definition, member, state, controlled, site, stationId, ready, atDock,
-  careOffer, canNavigate = ready, act, navigate }: {
+  careOffer, canNavigate = ready, act, navigate, observe }: {
   definition: CompanionResidenceDefinition; member?: CompanionResident; state: CompanionResidenceState;
   controlled: CompanionResidenceControlled; site: 'personal' | 'clan'; stationId: string | null; ready: boolean; atDock: boolean;
   careOffer?: CompanionCareOfferV28 | null; canNavigate?: boolean;
   act: (action: CompanionResidenceCommand) => boolean; navigate: (room: ShipInterior25dRoomId | ClanShipRoomId) => void;
+  observe: () => CompanionResidenceObservation | null;
 }) {
   const [destination, setDestination] = useState(site === 'clan' ? 'clan' : `personal:${controlled.selectedShipId}`);
   const selectId = useId();
   const { save, ownedShipIds } = controlled;
+  const personalTrial = apprenticeTrialRecordForV5(save, definition.id);
   const cadet = acolyteProfileV1(definition.id);
   const customWardrobe = isOriginalYautjaWardrobeEligibleV21(definition.id);
   const wardrobeBase = customWardrobe ? expeditionMemberAppearance(definition.id as ExpeditionMemberId) : null;
@@ -334,8 +341,8 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const historicalYoungBlood=historicalYoungBloodV1(definition.id);
   const historicalDeadline = historicalYoungBlood
     ? historicalCompanionDeadlinesV13(save).entries.find(entry => entry.id === definition.id) : null;
-  const historicalLoyaltyClosedV13 = historicalDeadline?.state === 'archived' ||
-    historicalDeadline?.state === 'pending-reconciliation';
+  const historicalLoyaltyClosedV13 = historicalDeadline?.state === 'deceased' ||
+    historicalDeadline?.state === 'archived' || historicalDeadline?.state === 'pending-reconciliation';
   const farewell=historicalFarewellScriptV1(definition.id);
   const farewellRecord=state.historicalFarewellsV1?.find(record=>record.id===definition.id);
   const farewellStep=farewell?.steps[farewellRecord?.choiceIds.length??0];
@@ -378,6 +385,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     companionResidenceAvailability(controlled.save, member) === 'ready';
   const availability = member ? companionResidenceAvailability(save, member) : definition.source === 'triad'
     ? save.expeditionRoster?.members.find(entry => entry.id === definition.id)?.availability ?? 'missing' : 'ready';
+  const deathV4 = save.expeditionRoster?.members.find(entry => entry.id === definition.id)?.deathV4;
   const atBracerArmory=ready && availability==='ready' && member?.relation==='active' &&
     !!member.installation && !member.deployment && !member.refit && !reservedForTraining &&
     stationId === (site==='personal'?'wall-armory':'armurerie') &&
@@ -392,11 +400,15 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const art = artKey && artKey in COMPANION_QUARTER_ART ? COMPANION_QUARTER_ART[artKey as keyof typeof COMPANION_QUARTER_ART] : null;
   const deployment = member?.deployment;
   const hasPost = !!(member?.assignment || historicClan || oldTriad?.assignedShipId);
-  const statusGlyph = deployment ? 'on-mission' : availability === 'ready' ? (hasPost ? 'active' : 'reserve') : null;
+  const statusGlyph = deployment && availability !== 'dead' ? 'on-mission' : availability === 'ready' ? (hasPost ? 'active' : 'reserve') : null;
   const ships = [...new Set(ownedShipIds)].filter(shipId => companionBerthCapacity({ kind: 'personal', shipId }, state) > 0);
   const target: CompanionHost = destination === 'clan' ? { kind: 'clan', shipId: 'avp-predator-mothership' } : { kind: 'personal', shipId: destination.slice(9) as ShipId };
   return <article className={styles.card} data-companion-member={definition.id} data-companion-availability={availability}>
-    <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{statusGlyph && <CompanionGlyph id={statusGlyph} />}{deployment ? 'En mission' : availabilityLabel[availability]}</span></header>
+    <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{personalTrial?.status === 'blooded' ? 'Blooded · Chasseur du cercle' : definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{statusGlyph && <CompanionGlyph id={statusGlyph} />}{deployment && availability !== 'dead' ? 'En mission' : availabilityLabel[availability]}</span></header>
+    {deathV4 && <p className={styles.requirement} data-companion-memorial-v4={definition.id}>
+      Décès confirmé après une exposition prolongée à la lave. Son identité, sa tenue et ses acquis demeurent dans ce dossier.
+      Aucun soin ni rapatriement ne permet son retour ; son emplacement peut être libéré après clôture de la sortie.
+    </p>}
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
     {reservedForTraining && <p className={styles.requirement} data-companion-training-reservation-v25={definition.id}>
       Ce chasseur participe à une séance au cercle. Termine ou annule la séance avant de modifier sa tenue ou son brassard.
@@ -510,12 +522,15 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       data-historical-young-blood-member={historicalYoungBlood.id}>
       {historicalYoungBlood.name} · personnage historique avant {historicalYoungBlood.fateYear}.
       Utilise le preset film existant et son kit projeté sur deux emplacements.
-      Son départ pour {historicalYoungBlood.sourceContinuity} en {historicalYoungBlood.fateYear}
-      reste obligatoire ; aucun trophée historique n’est transféré au joueur.
+      {historicalDeadline?.state === 'deceased'
+        ? 'Sa mort est déjà consignée dans cette campagne ; son dossier conserve les actes accomplis.'
+        : <>Son départ pour {historicalYoungBlood.sourceContinuity} en {historicalYoungBlood.fateYear}
+          reste obligatoire ; aucun trophée historique n’est transféré au joueur.</>}
     </p>}
     {historicalDeadline && <p className={styles.requirement}
       data-historical-loyalty-deadline={historicalDeadline.id}>
-      {historicalDeadline.state === 'archived' ? 'Archive de départ : les preuves restent conservées.' :
+      {historicalDeadline.state === 'deceased' ? 'Mort consignée : les preuves restent conservées, sans nouvel échange ni départ.' :
+        historicalDeadline.state === 'archived' ? 'Archive de départ : les preuves restent conservées.' :
         historicalDeadline.state === 'pending-reconciliation' ? 'Échéance atteinte, mais départ historique encore à réconcilier dans la sauvegarde.' :
         historicalDeadline.state === 'suspended' ? 'Accord suspendu : ce combattant n’est plus en service.' :
         'Échéance dans ' + historicalDeadline.arrivalsRemaining + ' arrivée(s) achevée(s).'}
@@ -529,11 +544,13 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
         Elles n’inventent ni survie alternative, ni objet, ni nouvelle animation certifiée 1:1.</p>
       <p data-historical-farewell-progress={farewell.id}>
         {farewellRecord?.choiceIds.length??0} / {farewell.steps.length} entretiens enregistrés.
-        {farewellRecord?.choiceIds.length===farewell.steps.length
-          ?" Adieux accomplis : le serment restera dans les archives après son départ."
-          : " Le chasseur doit être présent, disponible et libre de mission."}
+        {historicalDeadline?.state === 'deceased'
+          ? " Les entretiens antérieurs demeurent au dossier ; aucun nouvel échange n’est proposé."
+          : farewellRecord?.choiceIds.length===farewell.steps.length
+            ?" Adieux accomplis : le serment restera dans les archives après son départ."
+            : " Le chasseur doit être présent, disponible et libre de mission."}
       </p>
-      {farewellStep && <>
+      {farewellStep && historicalDeadline?.state !== 'deceased' && <>
         <strong>{farewellStep.title}</strong>
         <p>{farewellStep.description}</p>
         <p>{farewellWindow?.reason}</p>
@@ -547,7 +564,9 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
             Rejoindre les archives du clan pour les adieux
           </button>}
       </>}
-      {!farewellStep && <p>Ces conversations restent consultables après son départ, mais ne peuvent pas empêcher le film.</p>}
+      {!farewellStep && <p>{historicalDeadline?.state === 'deceased'
+        ? 'Les conversations accomplies restent consultables dans sa mémoire.'
+        : 'Ces conversations restent consultables après son départ, mais ne peuvent pas empêcher le film.'}</p>}
     </section>}
     {knownYoungBlood && <>
       <figure className={styles.preview} data-known-young-blood-rig={knownYoungBlood.id}>
@@ -598,6 +617,9 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
         Les conditions de rang, de chasses, de justice et de serment restent obligatoires.
       </p>
     </>}
+    {personalTrial && <ApprenticeTrialPanelV5 save={save} id={definition.id} host={trainingHost} observe={observe}
+      onAction={controlled.onApprenticeTrialActionV5} disabled={!ready}
+      onOpenArchives={() => navigate(loyaltyRoom)} />}
     {loyaltyContract && <section data-companion-loyalty={definition.id} className={styles.preparation}>
       <strong>Histoire personnelle : {loyaltyContract.title}</strong>
       <p>{loyaltyContract.preface}</p>
@@ -632,7 +654,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       {loyalty && loyaltyChapter && <>
         <p data-loyalty-chapter={loyaltyChapter.questId}>
           Chapitre {loyaltyChapter.chapter} / 6 · {loyaltyChapter.title}.
-          Chasse de terrain : {loyaltyChapter.missionId} · score minimum {loyaltyChapter.requiredScore} · {loyaltyChapter.requiredScans} scans.
+          Chasse de terrain : {MISSION_BY_ID[loyaltyChapter.missionId].title} · score minimum {loyaltyChapter.requiredScore} · {loyaltyChapter.requiredScans} scans de groupe.
           La présence réelle de {definition.name} dans les deux partenaires est obligatoire.
         </p>
         <p>{loyaltyChapter.fieldChallenge}</p>
@@ -642,6 +664,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
         {loyalty.status === 'awaiting-debrief' && <>
           <p>Preuve enregistrée : {loyalty.receipts.at(-1)?.completedAt.slice(0,10)} · {loyalty.receipts.at(-1)?.score} points.
             {loyaltyChapter.objective}</p>
+          {loyaltyChapter.chapter === 6 && <p>Votre décision conclut ces six retours. Le serment maintient son accord de chasse ; une route indépendante conserve toute son histoire, mais ferme ses départs dans ta triade.</p>}
           {loyaltyChapter.choiceOptions.map(choice=><button type="button" key={choice.id} disabled={!canDebrief}
             data-companion-loyalty-choice={loyaltyChapter.questId+':'+choice.id}
             onClick={()=>act({type:'loyalty-respond',id:loyaltyContract.id,choiceId:choice.id})}>{choice.label}</button>)}
@@ -752,20 +775,20 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     {refit ? <div className={styles.refit}>
       <strong>{refit.stage === 'funded' ? 'Fournitures réservées' : 'Réaménagement programmé'}</strong><p>{companionHostLabel(refit.host)} · {refit.stage === 'funded' ? refit.reservedMarks : definition.installationCost} marques{refit.stage === 'funded' ? ' en réserve' : ' à réserver'}</p>
       <p>L’affectation précédente reste active jusqu’à la confirmation des travaux.</p>
-      <div className={styles.actions}><button type="button" disabled={!ready || !atDock || !!deployment || availability === 'missing' || availability === 'suspended'}
+      <div className={styles.actions}><button type="button" disabled={!ready || !atDock || !!deployment || availability === 'missing' || availability === 'suspended' || availability === 'dead'}
         data-companion-action={`${refit.stage === 'funded' ? 'complete-refit' : 'fund-refit'}:${definition.id}`}
         onClick={() => act({ type: refit.stage === 'funded' ? 'complete-refit' : 'fund-refit', id: definition.id })}>{refit.stage === 'funded' ? 'Confirmer les travaux' : 'Réserver les fournitures'}</button>
         <button type="button" disabled={!ready} data-companion-action={`cancel-refit:${definition.id}`} onClick={() => act({ type: 'cancel-refit', id: definition.id })}>Annuler{refit.reservedMarks ? ' et rembourser' : ''}</button></div>
     </div> : <>
-      <label className={styles.destination} htmlFor={selectId}><span><CompanionGlyph id="assign" />Préparer une affectation</span><select id={selectId} value={destination} disabled={!ready || !!deployment || availability === 'suspended' || availability === 'missing'} onChange={event => setDestination(event.target.value)}>
+      <label className={styles.destination} htmlFor={selectId}><span><CompanionGlyph id="assign" />Préparer une affectation</span><select id={selectId} value={destination} disabled={!ready || !!deployment || availability === 'suspended' || availability === 'missing' || availability === 'dead'} onChange={event => setDestination(event.target.value)}>
         {ships.map(shipId => <option key={shipId} value={`personal:${shipId}`}>{shipForId(shipId).name} · personnel</option>)}
         <option value="clan" disabled={!save.clanShipOperations?.mandateAccepted}>Clan Ship · vaisseau du clan</option>
       </select></label>
-      <button type="button" disabled={!ready || !!deployment || availability === 'suspended' || availability === 'missing'} data-companion-action={`plan-refit:${definition.id}`}
+      <button type="button" disabled={!ready || !!deployment || availability === 'suspended' || availability === 'missing' || availability === 'dead'} data-companion-action={`plan-refit:${definition.id}`}
         onClick={() => act({ type: 'plan-refit', id: definition.id, host: target })}>Programmer le quartier · {definition.installationCost} marques</button>
       <div className={styles.actions}>
-        {(member?.assignment || historicClan || oldTriad?.assignedShipId) && <button type="button" disabled={!ready || !atDock || !!deployment} onClick={() => act({ type: 'reserve', id: definition.id })}><CompanionGlyph id="reserve" />Placer en réserve</button>}
-        {(member?.assignment || historicClan || member?.relation === 'suspended') && <button type="button" disabled={!ready || !atDock || !!deployment}
+        {(member?.assignment || historicClan || oldTriad?.assignedShipId) && <button type="button" disabled={!ready || !atDock || !!deployment} onClick={() => act({ type: 'reserve', id: definition.id })}><CompanionGlyph id="reserve" />{availability === 'dead' ? 'Libérer le quartier · conserver le dossier' : 'Placer en réserve'}</button>}
+        {availability !== 'dead' && (member?.assignment || historicClan || member?.relation === 'suspended') && <button type="button" disabled={!ready || !atDock || !!deployment}
           onClick={() => act({ type: member?.relation === 'suspended' ? 'resume' : 'suspend', id: definition.id })}>{member?.relation === 'suspended' ? 'Reprendre l’accord' : 'Suspendre l’affectation'}</button>}
       </div>
     </>}

@@ -1,0 +1,67 @@
+{
+  "v6Succession": {
+    "passed": 120,
+    "log": "v6-resume-regressions.log"
+  },
+  "twentyApprentices": {
+    "passed": 22,
+    "profiles": 20,
+    "log": "../apprentice-twenty/tests.log"
+  },
+  "guidance": {
+    "passed": 11,
+    "log": "guidance-tests.log"
+  },
+  "nativeRegressions": {
+    "passed": 104,
+    "log": "native-regressions.log"
+  },
+  "browser": {
+    "checks": 75,
+    "captures": 10,
+    "log": "../hud/report.json"
+  },
+  "types": {
+    "scope": "five changed typed entry points",
+    "files": 5,
+    "importedGraphFiles": 1546,
+    "exitCode": 0,
+    "log": "types-v7.log"
+  },
+  "eslint": {
+    "files": 11,
+    "exitCode": 0,
+    "log": "lint.log"
+  },
+  "officialInventory": {
+    "writeExit": 0,
+    "checkExit": 0,
+    "files": 6750,
+    "sha256": "a995c518dd0dd02cfcf5e5edcd74cacc8214908e4035e2b74e1eadcdc2160cc9"
+  },
+  "incompleteExpandedTypeRuns": [
+    {
+      "heapMb": 1500,
+      "exitCode": 134,
+      "log": "v7-types.log"
+    },
+    {
+      "heapMb": 3072,
+      "exitCode": 137,
+      "log": "v7-types-3072.log"
+    },
+    {
+      "heapMb": 3072,
+      "exitCode": 137,
+      "log": "v7-types-isolated.log"
+    }
+  ],
+  "githubPublication": {
+    "status": "auto-review-rejected",
+    "target": "darknigthmare/yautja-la-longue-chasse",
+    "branch": "feature/life-paths-v4-20261210",
+    "pr": 315,
+    "observedHead": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2",
+    "reason": "Explicit authorization for this new code/capture/log lot in the public repository is required."
+  }
+}

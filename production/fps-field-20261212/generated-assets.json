@@ -1,0 +1,632 @@
+{
+  "schema": 1,
+  "sourceCommit": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
+  "entries": [
+    {
+      "src": "/game/assets/fps/field-v3/classic-assassin.png",
+      "family": "classic",
+      "mode": "wrist-cannon",
+      "visualId": "assassin-wrist-cannon-neca",
+      "modelId": "assassin-wrist-cannon-neca",
+      "sha256": "033d0e0dba8bc28176eb5849076ed6c9635c5ef0622bc381e90bcbea74e6a4c7",
+      "bytes": 1656806,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-27c8194c-ba5a-4e74-9c77-d42520654087.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+        "/game/assets/fps/reference-v1/classic-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/classic-city-launcher.png",
+      "family": "classic",
+      "mode": "wrist-cannon",
+      "visualId": "city-wrist-launcher-phg",
+      "modelId": "city-wrist-launcher-phg",
+      "sha256": "9727acce4d21cbfb1e908252a2f219d1ceb9f03aee80fbdbfe351793ed9f5e45",
+      "bytes": 1396235,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-2251badb-ecf6-499d-9ab9-a9ca73f16ef5.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/city-wrist-launcher-phg.png",
+        "/game/assets/fps/reference-v1/classic-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/classic-alpha.png",
+      "family": "classic",
+      "mode": "shuriken",
+      "visualId": "alpha-bone-shuriken",
+      "modelId": "alpha-bone-shuriken",
+      "sha256": "f252189839ea0410dc22a8ce60ad7f36e807e6c5da6da362aca7811539e7ca60",
+      "bytes": 1610160,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-dc983f58-7805-409e-b898-e8d1c68a9079.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-disc.png",
+        "/assets/produced-arsenal/alpha-bone-shuriken.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/classic-shield-folded.png",
+      "family": "classic",
+      "mode": "wrist-shield",
+      "visualId": "feral-wrist-shield-folded",
+      "modelId": "feral-wrist-shield",
+      "sha256": "934eb288ad9436e1184561a5708a0c897a539768a986315329cd420cbbf83d7b",
+      "bytes": 1545685,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-a3dc3c53-0639-4e29-921f-d28134aa7dde.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-disc.png",
+        "/assets/produced-arsenal/feral-wrist-shield-folded.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/classic-shield.png",
+      "family": "classic",
+      "mode": "wrist-shield",
+      "visualId": "feral-wrist-shield",
+      "modelId": "feral-wrist-shield",
+      "sha256": "46b6aeef11eed9c55ce37d6f0814616d61decfac56db9bf9fc350e31dca99266",
+      "bytes": 1994161,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-c2b306b5-1fc6-4035-bf43-a8524c9b6e51.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-disc.png",
+        "/assets/produced-arsenal/feral-wrist-shield.png",
+        "/assets/produced-arsenal/feral-wrist-shield-folded.png",
+        "/game/assets/fps/field-v3/classic-shield-folded.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/classic-jungle.png",
+      "family": "classic",
+      "mode": "wrist-gauntlet",
+      "visualId": "jungle-wrist-gauntlet",
+      "modelId": "jungle-wrist-gauntlet",
+      "sha256": "094c3f351d766b9d6558528a3ea77d69e479615c312e510ee8f093253612afad",
+      "bytes": 1673317,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-33581e2a-4b44-4275-bc4a-4a162dd718f8.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-computer.png",
+        "/assets/produced-arsenal/jungle-wrist-gauntlet.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/classic-jungle-open.png",
+      "family": "classic",
+      "mode": "wrist-gauntlet",
+      "visualId": "jungle-wrist-gauntlet-open",
+      "modelId": "jungle-wrist-gauntlet",
+      "sha256": "f1ef915609fe45185bd3458b8e1519d7c1f02f2928ce38d6c2d6314a0f8c5bbd",
+      "bytes": 1721879,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-357b4557-43a7-4981-8265-299dbeb59a6d.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-computer.png",
+        "/assets/produced-arsenal/jungle-wrist-gauntlet-open.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/classic-rest.png",
+      "family": "classic",
+      "mode": "wrist-rest",
+      "visualId": "legacy-blades-folded",
+      "modelId": null,
+      "sha256": "9d99247cc6aae18e4cf30fa8119b26f80d737bb29da1bcbf42b8d722ad03a334",
+      "bytes": 1536589,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-777ab4ea-0542-4d30-9092-bc328494e9b9.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-wristblades.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/classic-spear.png",
+      "family": "classic",
+      "mode": "polearm",
+      "visualId": "ahab-spear-r2",
+      "modelId": "ahab-spear",
+      "sha256": "0117c76a868740b68db4bbeac925e3a83ae9db48c78b51f67cb27657e0bb92f9",
+      "bytes": 1489982,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-d34736b9-3e37-46da-b7eb-3acd4108f514.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-combi.png",
+        "/assets/produced-arsenal/ahab-spear-r2.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/classic-city-net.png",
+      "family": "classic",
+      "mode": "netgun",
+      "visualId": "city-net-launcher-r2",
+      "modelId": "city-net-launcher",
+      "sha256": "3698358aad71760f59eb7f98475dcb937fbc339fc7eb1840240f3933fe9873ad",
+      "bytes": 1699598,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-2ac8b7ef-c278-4ea9-9f72-3d55a589823a.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-netgun.png",
+        "/assets/produced-arsenal/city-net-launcher-r2.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/classic-wolf-star.png",
+      "family": "classic",
+      "mode": "shuriken",
+      "visualId": "wolf-shuriken-avpr",
+      "modelId": "wolf-shuriken-avpr",
+      "sha256": "e688337f27fb4c6668b9e0e733392c410e445a09761c403fc6f2729175866fca",
+      "bytes": 1822604,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-43dedade-fd19-4d77-9188-182e12d64719.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-netgun.png",
+        "/assets/produced-arsenal/wolf-shuriken-avpr.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/avp-assassin.png",
+      "family": "avp",
+      "mode": "wrist-cannon",
+      "visualId": "assassin-wrist-cannon-neca",
+      "modelId": "assassin-wrist-cannon-neca",
+      "sha256": "8f89e84941e205a76cf3c4e3ed0a0753c1454d7796555e61b97e37b23fc6d9f4",
+      "bytes": 1620934,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-9cfbfc61-12bd-4a78-9c0c-ba6691d25cb8.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+        "/game/assets/fps/reference-v1/avp-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/avp-city-launcher.png",
+      "family": "avp",
+      "mode": "wrist-cannon",
+      "visualId": "city-wrist-launcher-phg",
+      "modelId": "city-wrist-launcher-phg",
+      "sha256": "21a8d38801bf1de00805ca9d209eca79d414d9c3f0ad230fe1f7134b36d3f250",
+      "bytes": 1606670,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-753ba4e2-e952-425c-9d41-a6964acabd7f.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/city-wrist-launcher-phg.png",
+        "/game/assets/fps/reference-v1/avp-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/avp-alpha.png",
+      "family": "avp",
+      "mode": "shuriken",
+      "visualId": "alpha-bone-shuriken",
+      "modelId": "alpha-bone-shuriken",
+      "sha256": "16b6d2bcb5a160e559e5b7790a324fc730589d7a0fc918a68cdbbdb6800c17fd",
+      "bytes": 1611611,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-08f41a29-7c6f-4c8d-860f-934bf30e15c6.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/field-v3/classic-alpha.png",
+        "/game/assets/fps/materials-v2/avp-disc.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/avp-shield-folded.png",
+      "family": "avp",
+      "mode": "wrist-shield",
+      "visualId": "feral-wrist-shield-folded",
+      "modelId": "feral-wrist-shield",
+      "sha256": "f4536675fbd3dbc117347fb6fec5227d14834b5c7f0bcad2a57894ef023e6886",
+      "bytes": 1583282,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-93a3381e-525a-48c5-8612-f12e885e7f61.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/field-v3/classic-shield-folded.png",
+        "/game/assets/fps/materials-v2/avp-disc.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/avp-shield.png",
+      "family": "avp",
+      "mode": "wrist-shield",
+      "visualId": "feral-wrist-shield",
+      "modelId": "feral-wrist-shield",
+      "sha256": "a95d9721c94ae35b16df5f17379be5b4bf40da82c3f334aff901b93b58e908d3",
+      "bytes": 1967926,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-98b690eb-daff-4c85-a21a-9171f8a750ec.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/field-v3/classic-shield.png",
+        "/game/assets/fps/materials-v2/avp-disc.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/avp-jungle.png",
+      "family": "avp",
+      "mode": "wrist-gauntlet",
+      "visualId": "jungle-wrist-gauntlet",
+      "modelId": "jungle-wrist-gauntlet",
+      "sha256": "6e48803d72c93fbc86add98ae947ad48d0de52520a801a6f942a5d69bb539964",
+      "bytes": 1715204,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-22e4feab-ddf1-4f99-a06e-dd55719cd4cf.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/avp-computer.png",
+        "/assets/produced-arsenal/jungle-wrist-gauntlet.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/avp-jungle-open.png",
+      "family": "avp",
+      "mode": "wrist-gauntlet",
+      "visualId": "jungle-wrist-gauntlet-open",
+      "modelId": "jungle-wrist-gauntlet",
+      "sha256": "2c23bb3b80d6e0d3cfa1775ac50c91dafe096e0e2faa35ce6a3aca66098fcd6f",
+      "bytes": 1688095,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-3090bd08-f09a-4a0f-ac59-5fc9208f2482.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/avp-computer.png",
+        "/assets/produced-arsenal/jungle-wrist-gauntlet-open.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/avp-rest.png",
+      "family": "avp",
+      "mode": "wrist-rest",
+      "visualId": "legacy-blades-folded",
+      "modelId": null,
+      "sha256": "394c0bde8029467ab96c0c9a3fda24d3296ad4217135fea75f98a68522d3e805",
+      "bytes": 1477952,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-a561a735-09e6-4961-a549-47aacd406678.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/avp-wristblades.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/avp-spear.png",
+      "family": "avp",
+      "mode": "polearm",
+      "visualId": "ahab-spear-r2",
+      "modelId": "ahab-spear",
+      "sha256": "445cd9f92218dbb09a7a74511203c6d0b15903fca3bcf5c717a0567e232039e9",
+      "bytes": 1427266,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-8eeb133e-6060-4540-bf30-6d623b56e355.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/field-v3/classic-spear.png",
+        "/game/assets/fps/materials-v2/avp-netgun.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/avp-city-net.png",
+      "family": "avp",
+      "mode": "netgun",
+      "visualId": "city-net-launcher-r2",
+      "modelId": "city-net-launcher",
+      "sha256": "d1aa663502b086f8abdcefd77ab438bf3e9f00d9851b4eeea8df5cc05d33a693",
+      "bytes": 1742177,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-00e44cf5-3f42-4c6b-920b-4b530742d381.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/field-v3/classic-city-net.png",
+        "/game/assets/fps/materials-v2/avp-netgun.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/avp-wolf-star.png",
+      "family": "avp",
+      "mode": "shuriken",
+      "visualId": "wolf-shuriken-avpr",
+      "modelId": "wolf-shuriken-avpr",
+      "sha256": "55ce0b2da353d71c85f57f4a8fab11b921c05ce93cb8b4a32225cc219902892c",
+      "bytes": 1925409,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-613933a0-df75-4865-b17b-4dd9efa2e206.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/field-v3/classic-wolf-star.png",
+        "/game/assets/fps/materials-v2/avp-netgun.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/feral-assassin.png",
+      "family": "feral",
+      "mode": "wrist-cannon",
+      "visualId": "assassin-wrist-cannon-neca",
+      "modelId": "assassin-wrist-cannon-neca",
+      "sha256": "75c603132d870b272b6680845923fafc50d6e1b6a25e4596bcd3b3c957622a51",
+      "bytes": 1743848,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-b8385cb1-5822-4124-a058-eaed360ad470.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+        "/game/assets/fps/reference-v1/feral-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/feral-city-launcher.png",
+      "family": "feral",
+      "mode": "wrist-cannon",
+      "visualId": "city-wrist-launcher-phg",
+      "modelId": "city-wrist-launcher-phg",
+      "sha256": "f8896d11a9ff3bc338c41a12328da9d8dd0612becbbec4a456d70cceb9daa5fe",
+      "bytes": 1499750,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-fd33ce96-5f01-4615-bb2e-66bf0fca4bf8.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/city-wrist-launcher-phg.png",
+        "/game/assets/fps/reference-v1/feral-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/feral-alpha.png",
+      "family": "feral",
+      "mode": "shuriken",
+      "visualId": "alpha-bone-shuriken",
+      "modelId": "alpha-bone-shuriken",
+      "sha256": "35240bd926290d4d947aa00af54e5fe6ba38583ea9617699b74b4bbca52069e0",
+      "bytes": 1619822,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-258a20de-daac-4d23-8f6c-12b4b1c4851a.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/field-v3/classic-alpha.png",
+        "/game/assets/fps/materials-v2/feral-disc.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/feral-shield-folded.png",
+      "family": "feral",
+      "mode": "wrist-shield",
+      "visualId": "feral-wrist-shield-folded",
+      "modelId": "feral-wrist-shield",
+      "sha256": "d7bf0c696f6eee4f7ef5bec3d1d4cf045810901e1c9418feb6b53f96c5bf4f5e",
+      "bytes": 1515250,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-406fbb6b-ddf0-4b8d-aca5-5324768051ab.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/field-v3/classic-shield-folded.png",
+        "/game/assets/fps/materials-v2/feral-disc.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/feral-shield.png",
+      "family": "feral",
+      "mode": "wrist-shield",
+      "visualId": "feral-wrist-shield",
+      "modelId": "feral-wrist-shield",
+      "sha256": "97d6d3168daeb9305ca672beef889bb1777b1a425ec933a1594c012fc2802fc3",
+      "bytes": 1973150,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-ed15bf58-48ea-4ba9-8d9c-e6e16da8264f.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/field-v3/classic-shield.png",
+        "/game/assets/fps/materials-v2/feral-disc.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/feral-jungle.png",
+      "family": "feral",
+      "mode": "wrist-gauntlet",
+      "visualId": "jungle-wrist-gauntlet",
+      "modelId": "jungle-wrist-gauntlet",
+      "sha256": "95e83c39baa6588a9031dc07f6bb0150faf1b8946a14dca32b59e75ebd960da1",
+      "bytes": 1633625,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-4e385e28-f067-4c4b-8e68-2673dbeb9b04.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/feral-computer.png",
+        "/assets/produced-arsenal/jungle-wrist-gauntlet.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/feral-jungle-open.png",
+      "family": "feral",
+      "mode": "wrist-gauntlet",
+      "visualId": "jungle-wrist-gauntlet-open",
+      "modelId": "jungle-wrist-gauntlet",
+      "sha256": "47f59d30e055a228d0c0361dc7caea37433a7eb40fc41979550eafadca9e8173",
+      "bytes": 1751951,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-c5e61177-63cb-4b90-982c-0a8079843e24.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/feral-computer.png",
+        "/assets/produced-arsenal/jungle-wrist-gauntlet-open.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/feral-rest.png",
+      "family": "feral",
+      "mode": "wrist-rest",
+      "visualId": "legacy-blades-folded",
+      "modelId": null,
+      "sha256": "78430a7ba3041430509312b5d1b0ba26597e5fd6d666548e2c10a67c751aae73",
+      "bytes": 1495035,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-d218f7d8-a8e6-432e-a45f-80cad808f3c4.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/feral-wristblades.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/feral-spear.png",
+      "family": "feral",
+      "mode": "polearm",
+      "visualId": "ahab-spear-r2",
+      "modelId": "ahab-spear",
+      "sha256": "0b9f90b584fefd0958ba1203d2e7d1d8fc9372bf765eff0098eb89ab54258b9a",
+      "bytes": 1475446,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-bbb9b565-231c-46f9-ad7e-914349121238.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/field-v3/classic-spear.png",
+        "/game/assets/fps/materials-v2/feral-netgun.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/feral-city-net.png",
+      "family": "feral",
+      "mode": "netgun",
+      "visualId": "city-net-launcher-r2",
+      "modelId": "city-net-launcher",
+      "sha256": "93f71e86cf014e58e377baaa1154da217db1414233e3e384d664837f85644d81",
+      "bytes": 1749766,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-bed0bf98-5185-456e-b983-c72d6c6839af.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/field-v3/classic-city-net.png",
+        "/game/assets/fps/materials-v2/feral-netgun.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/field-v3/feral-wolf-star.png",
+      "family": "feral",
+      "mode": "shuriken",
+      "visualId": "wolf-shuriken-avpr",
+      "modelId": "wolf-shuriken-avpr",
+      "sha256": "33a6c31f5cce62fbb83d7a6807a9a408f557191dfed09e51c93a4bf4bebdfa3e",
+      "bytes": 1853399,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-423881e8-f0da-4d9a-b7b1-807ec2ef8bbb.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/field-v3/classic-wolf-star.png",
+        "/game/assets/fps/materials-v2/feral-netgun.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    }
+  ]
+}

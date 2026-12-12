@@ -1,0 +1,21 @@
+Targeted ESLint: 19 TypeScript sources
+[BABEL] Note: The code generator has deoptimised the styling of /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/app/game/HuntCanvas.tsx as it exceeds the max of 500KB.
+
+<--- Last few GCs --->
+
+[28:0x7768000]    55596 ms: Mark-Compact 2036.4 (2069.5) -> 2028.2 (2073.0) MB, pooled: 0 MB, 324.86 / 0.00 ms  (average mu = 0.213, current mu = 0.187) allocation failure; scavenge might not succeed
+[28:0x7768000]    56078 ms: Mark-Compact 2039.3 (2076.1) -> 2029.3 (2074.1) MB, pooled: 0 MB, 471.19 / 0.00 ms  (average mu = 0.112, current mu = 0.021) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x91df90  [node]
+ 2: 0x75bb9f node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+ 3: 0xc77280  [node]
+ 4: 0xc7737f  [node]
+ 5: 0xf272b5  [node]
+ 6: 0xf272e2  [node]
+ 7: 0xf27664  [node]
+ 8: 0xf393ca  [node]
+ 9: 0xf3d880  [node]
+10: 0x1a420c1  [node]

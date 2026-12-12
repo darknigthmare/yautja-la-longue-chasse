@@ -1,0 +1,30 @@
+test("thermal resistance reopens a physical route in the earlier ice hunt", () => {
+  const beforeProgress = initialProgress();
+  const before = api.applyExplorationWorld(
+    api.worldBlueprintFor("ice-cryostalker"),
+    beforeProgress,
+  );
+  assert.ok(before.platforms.some((entry) => entry.id === api.ICE_THERMAL_RETURN_GATE_ID));
+  assert.ok(!before.platforms.some((entry) => entry.id === api.ICE_THERMAL_RETURN_ROUTE_ID));
+  const upperBody = bodyOnFloor(api.ICE_THERMAL_RETURN_GATE, api.ICE_THERMAL_RETURN_BRIDGE.y);
+  assert.match(
+    api.explorationRegionHint("ice-cryostalker", beforeProgress, upperBody),
+    /volcan requise/i,
+  );
+
+  const returnedProgress = api.mergeExplorationProgress(beforeProgress, {
+    abilityIds: ["thermal-resistance"],
+  });
+  const after = api.applyExplorationWorld(
+    api.worldBlueprintFor("ice-cryostalker"),
+    returnedProgress,
+  );
+  assert.ok(!after.platforms.some((entry) => entry.id === api.ICE_THERMAL_RETURN_GATE_ID));
+  assert.ok(after.platforms.some((entry) => entry.id === api.ICE_THERMAL_RETURN_ROUTE_ID));
+  assert.match(
+    api.explorationRegionHint("ice-cryostalker", returnedProgress, upperBody),
+    /route supérieure/i,
+  );
+  assert.deepEqual(plain(api.validateWorldBlueprint(after)), []);
+});
+

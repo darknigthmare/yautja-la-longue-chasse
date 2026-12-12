@@ -1,0 +1,108 @@
+{
+  "status": "PROTOTYPE_NOT_FINAL",
+  "rows": [
+    {
+      "p": 0,
+      "visible": 42761,
+      "bounds": [
+        14,
+        35,
+        686,
+        472
+      ],
+      "width": 192.78645833333334,
+      "height": 125.46875
+    },
+    {
+      "p": 0.2,
+      "visible": 42239,
+      "bounds": [
+        14,
+        33,
+        656,
+        472
+      ],
+      "width": 184.19270833333334,
+      "height": 126.04166666666667
+    },
+    {
+      "p": 0.4,
+      "visible": 42460,
+      "bounds": [
+        66,
+        89,
+        541,
+        470
+      ],
+      "width": 136.35416666666666,
+      "height": 109.42708333333333
+    },
+    {
+      "p": 0.6,
+      "visible": 37859,
+      "bounds": [
+        115,
+        214,
+        420,
+        470
+      ],
+      "width": 87.65625,
+      "height": 73.61979166666667
+    },
+    {
+      "p": 0.8,
+      "visible": 31540,
+      "bounds": [
+        163,
+        245,
+        399,
+        493
+      ],
+      "width": 67.890625,
+      "height": 71.328125
+    },
+    {
+      "p": 1,
+      "visible": 29918,
+      "bounds": [
+        161,
+        245,
+        402,
+        497
+      ],
+      "width": 69.32291666666667,
+      "height": 72.47395833333333
+    }
+  ],
+  "inspection": {
+    "oldEqual": {
+      "lost": 0,
+      "added": 0,
+      "changed": 0
+    },
+    "start": {
+      "lost": 0,
+      "added": 0,
+      "changed": 1365
+    },
+    "end": {
+      "lost": 0,
+      "added": 0,
+      "changed": 0
+    },
+    "edgeStates": [],
+    "repeatSameCanvas": true,
+    "ownersIndependent": true
+  },
+  "errors": [],
+  "assets": {
+    "/game/mobility/canopy-v260/deployed.png": {
+      "bytes": 2022347,
+      "sha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70"
+    },
+    "/game/mobility/canopy-v263/compact-auxiliary.png": {
+      "bytes": 2389973,
+      "sha256": "3ce302cd35007e614b73ccb39e1b3aaf4dd889d4e88d28d925fe2af21a9a65de"
+    }
+  }
+}

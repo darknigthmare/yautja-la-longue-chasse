@@ -1,5 +1,6 @@
 import { hexToRgbV146, type PieceColorsV146 } from "./hunterPiecesV146.ts";
 import type { DreadStyleId } from "./types";
+import { hunterDreadTextureV264, type HunterDreadTextureV264 } from "./hunterDreadStylesV264.ts";
 
 const WIDTH = 256;
 const HEIGHT = 384;
@@ -7,7 +8,7 @@ type RowBand = readonly [start: number, end: number];
 
 /** Rows intersecting wraps in the original registered 256×384 dread plates. */
 const ROOT_COLLAR: RowBand = [37, 62];
-const ORNAMENT_ROWS: Readonly<Record<DreadStyleId, readonly RowBand[]>> = {
+const ORNAMENT_ROWS: Readonly<Record<HunterDreadTextureV264, readonly RowBand[]>> = {
   classic: [],
   ringed: [[60, 73], [78, 90], [95, 107], [112, 123], [128, 139], [143, 153], [155, 166]],
   braided: [[62, 85], [126, 148]],
@@ -29,6 +30,7 @@ export function registeredDreadStyleV145(src: string): DreadStyleId | null {
 const inBand = (row: number, [start, end]: RowBand) => row >= start && row <= end;
 
 function isOrnament(style: DreadStyleId, row: number, r: number, g: number, b: number): boolean {
+  style = hunterDreadTextureV264(style);
   if (inBand(row, ROOT_COLLAR) && r >= 34 && r - b >= 10 && g - b >= 3) return true;
   if (!ORNAMENT_ROWS[style].some(band => inBand(row, band))) return false;
   if (style === "huntress") return r >= 50 && r - g >= 15 && r - b >= 18;

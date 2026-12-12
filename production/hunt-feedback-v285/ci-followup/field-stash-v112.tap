@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: native anatomy, paused deposit, resume and retrieval retain exactly one consumed body part
+ok 1 - native anatomy, paused deposit, resume and retrieval retain exactly one consumed body part
+  ---
+  duration_ms: 155.018251
+  type: 'test'
+  ...
+# Subtest: the actual result only delivers specimens carried to extraction and never a distant world stash
+ok 2 - the actual result only delivers specimens carried to extraction and never a distant world stash
+  ---
+  duration_ms: 114.243283
+  type: 'test'
+  ...
+# Subtest: paused capture/deserialize/restore keeps canonical proof and the exact ledge deposit
+ok 3 - paused capture/deserialize/restore keeps canonical proof and the exact ledge deposit
+  ---
+  duration_ms: 88.460679
+  type: 'test'
+  ...
+# Subtest: forged duplicate or foreign stash identity is refused before restoring a saved hunt
+ok 4 - forged duplicate or foreign stash identity is refused before restoring a saved hunt
+  ---
+  duration_ms: 105.158952
+  type: 'test'
+  ...
+# Subtest: native pause pack rejects not in pause without losing a specimen
+ok 5 - native pause pack rejects not in pause without losing a specimen
+  ---
+  duration_ms: 78.484426
+  type: 'test'
+  ...
+# Subtest: native pause pack rejects dead without losing a specimen
+ok 6 - native pause pack rejects dead without losing a specimen
+  ---
+  duration_ms: 75.94585
+  type: 'test'
+  ...
+# Subtest: native pause pack rejects no footing without losing a specimen
+ok 7 - native pause pack rejects no footing without losing a specimen
+  ---
+  duration_ms: 69.016748
+  type: 'test'
+  ...
+# Subtest: native pause pack rejects climbing without losing a specimen
+ok 8 - native pause pack rejects climbing without losing a specimen
+  ---
+  duration_ms: 71.498144
+  type: 'test'
+  ...
+# Subtest: native pause pack rejects active rite without losing a specimen
+ok 9 - native pause pack rejects active rite without losing a specimen
+  ---
+  duration_ms: 71.417703
+  type: 'test'
+  ...
+# Subtest: native pickup cannot reach through a new solid wall or succeed when capacity was filled
+ok 10 - native pickup cannot reach through a new solid wall or succeed when capacity was filled
+  ---
+  duration_ms: 86.877406
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4716.526938

@@ -1,0 +1,16 @@
+✔ real world owner deploys, holds open at zero speed, folds while parked and reverses continuously on remount (2.97005ms)
+✔ world owner freezes at the paused simulation tick and snaps correctly for reduced motion and rewind (1.089983ms)
+✔ two actual world canvases retain independent owner states and model switches clear the prior cache (5.711228ms)
+{"configurations":5778,"appearances":107,"worstContactError":0.000009591299992494103,"maximumGripAdjustmentAtZoom1":2.643164846320977,"maximumFootAdjustmentAtZoom1":15.108729588751201}
+✔ utility stations keep generated PNG identity, transparent space and measured visible contacts separate from legacy art (128.85125ms)
+✔ new contacts activate only for a complete image with its exact decoded dimensions (0.421141ms)
+✔ every bare body retains its bones and seat while the illustrated adjustable supports fit its own reach (125910.445843ms)
+✔ real renderer switches source, occupant occlusion and owner diagnostics together, with an intact old-art fallback (9.223911ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128414.16442

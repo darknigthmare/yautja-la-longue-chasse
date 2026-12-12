@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-10",
+  "scope": "native-fauna-observation-combat-persistence-and-return",
+  "sourceSha256": {
+    "huntCanvas": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+    "domain": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c",
+    "fauna": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11",
+    "codec": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d",
+    "nativeDecoder": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc",
+    "test": "98e605865d3f0188b5b6b2f832d1d2ae905e9978c636e60bc2f57c8a9a1bbcfd"
+  },
+  "completedApproaches": 4,
+  "expectedApproaches": 7,
+  "regionKindsCovered": [
+    "first-surface",
+    "second-surface",
+    "interior"
+  ],
+  "speciesCovered": [
+    "common--interplanetary-scavenger",
+    "common--spore-tick"
+  ],
+  "success": false,
+  "limits": [
+    "representative native paths, not 240 full native fauna traversals",
+    "fixed departure conditions and seeded randomness",
+    "memory-backed real campaign writer, no browser UI or physical devices",
+    "explicit added-wall fixture isolates native LOS and is never persisted",
+    "two existing species; 120 regional identities are not 120 visual models"
+  ],
+  "results": [
+    {
+      "case": "living-scan-melee-wound-checkpoint-abandon",
+      "playerBefore": 157.42,
+      "savedElapsed": 14.250000000000288,
+      "writerConfirmed": true,
+      "bodyId": "planet-oseris-ii",
+      "regionId": "planet-oseris-ii-region-1",
+      "routeId": "low",
+      "rosterId": "common--spore-tick",
+      "frames": 872,
+      "climbedFrames": 0,
+      "elapsed": 14.266666666666955,
+      "playerHealth": 157.42,
+      "enemyHealth": 16.28,
+      "enemyMaxHealth": 38.28,
+      "observed": true,
+      "alive": true,
+      "kills": 0
+    },
+    {
+      "case": "physical-regional-return",
+      "extraction": "complete",
+      "writerConfirmed": true,
+      "bodyId": "planet-oseris-ii",
+      "regionId": "planet-oseris-ii-region-1",
+      "routeId": "low",
+      "rosterId": "common--spore-tick",
+      "frames": 2059,
+      "climbedFrames": 0,
+      "elapsed": 33.7833333333327,
+      "playerHealth": 157.42,
+      "enemyHealth": 0,
+      "enemyMaxHealth": 38.28,
+      "observed": true,
+      "alive": false,
+      "kills": 1
+    },
+    {
+      "case": "physical-regional-return",
+      "extraction": "complete",
+      "writerConfirmed": true,
+      "bodyId": "planet-oseris-ii",
+      "regionId": "planet-oseris-ii-region-1",
+      "routeId": "high",
+      "rosterId": "common--spore-tick",
+      "frames": 2304,
+      "climbedFrames": 34,
+      "elapsed": 37.8666666666658,
+      "playerHealth": 160,
+      "enemyHealth": 0,
+      "enemyMaxHealth": 38.28,
+      "observed": true,
+      "alive": false,
+      "kills": 0
+    },
+    {
+      "case": "physical-regional-return",
+      "extraction": "complete",
+      "writerConfirmed": true,
+      "bodyId": "planet-oseris-ii",
+      "regionId": "planet-oseris-ii-region-1",
+      "routeId": "low",
+      "rosterId": "common--spore-tick",
+      "frames": 1785,
+      "climbedFrames": 0,
+      "elapsed": 29.48333333333294,
+      "playerHealth": 160,
+      "enemyHealth": 0,
+      "enemyMaxHealth": 38.28,
+      "observed": true,
+      "alive": false,
+      "kills": 0
+    },
+    {
+      "case": "physical-regional-return",
+      "extraction": "complete",
+      "writerConfirmed": true,
+      "bodyId": "planet-oseris-ii",
+      "regionId": "planet-oseris-ii-region-2",
+      "routeId": "low",
+      "rosterId": "common--interplanetary-scavenger",
+      "frames": 2144,
+      "climbedFrames": 0,
+      "elapsed": 35.199999999999285,
+      "playerHealth": 150.60000000000002,
+      "enemyHealth": 71.28,
+      "enemyMaxHealth": 71.28,
+      "observed": true,
+      "alive": true,
+      "kills": 0
+    },
+    {
+      "case": "physical-test-wall-LOS",
+      "savedToCampaign": false,
+      "bodyId": "planet-oseris-ii",
+      "regionId": "planet-oseris-ii-region-1",
+      "routeId": "low",
+      "rosterId": "common--spore-tick",
+      "frames": 946,
+      "climbedFrames": 0,
+      "elapsed": 15.76666666666703,
+      "playerHealth": 160,
+      "enemyHealth": 38.28,
+      "enemyMaxHealth": 38.28,
+      "observed": true,
+      "alive": true,
+      "kills": 0
+    }
+  ],
+  "failures": [
+    {
+      "case": "native V3 region-2/high observes optional fauna and physically returns",
+      "message": "unreached 3268; {\"x\":3234.531196587986,\"y\":430,\"health\":42.500000000000014,\"message\":\"Impact subi : -5 intégrité\"}"
+    },
+    {
+      "case": "native V3 region-3/low observes optional fauna and physically returns",
+      "message": "Une sortie possède déjà le retour en attente.\n\nfalse !== true\n"
+    },
+    {
+      "case": "native V3 region-3/high observes optional fauna and physically returns",
+      "message": "Une sortie possède déjà le retour en attente.\n\nfalse !== true\n"
+    }
+  ]
+}

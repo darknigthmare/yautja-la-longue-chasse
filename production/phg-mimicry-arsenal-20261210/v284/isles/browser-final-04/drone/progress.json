@@ -1,0 +1,222 @@
+{
+  "case": "drone",
+  "phases": [
+    {
+      "label": "before-browser-launch",
+      "at": "2026-12-10T15:21:28.057Z",
+      "pid": 572,
+      "memory": {
+        "rss": 140775424,
+        "heapTotal": 76967936,
+        "heapUsed": 53054912,
+        "external": 5111740,
+        "arrayBuffers": 962886
+      },
+      "maxRssKiB": 137476,
+      "host": {
+        "freeBytes": 2719879168,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/dev/shm/yautja-v284-proof-final04-r81h5xj6",
+          "availableBytes": 5204713472,
+          "totalBytes": 5225701376
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-rDNRWB",
+          "availableBytes": 5204713472,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit."
+    },
+    {
+      "label": "document-loaded",
+      "at": "2026-12-10T15:21:29.458Z",
+      "pid": 572,
+      "memory": {
+        "rss": 144404480,
+        "heapTotal": 83120128,
+        "heapUsed": 47503688,
+        "external": 12106604,
+        "arrayBuffers": 7957710
+      },
+      "maxRssKiB": 143364,
+      "host": {
+        "freeBytes": 1981038592,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/dev/shm/yautja-v284-proof-final04-r81h5xj6",
+          "availableBytes": 5204561920,
+          "totalBytes": 5225701376
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-rDNRWB",
+          "availableBytes": 5204561920,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit.",
+      "browser": {
+        "Documents": 4,
+        "Nodes": 27,
+        "TaskDuration": 0.809919,
+        "JSHeapUsedSize": 26104468,
+        "JSHeapTotalSize": 40243200
+      }
+    },
+    {
+      "label": "native-hub-mounted",
+      "at": "2026-12-10T15:21:29.899Z",
+      "pid": 572,
+      "memory": {
+        "rss": 145846272,
+        "heapTotal": 84701184,
+        "heapUsed": 51651664,
+        "external": 12167249,
+        "arrayBuffers": 9024462
+      },
+      "maxRssKiB": 143364,
+      "host": {
+        "freeBytes": 2031161344,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/dev/shm/yautja-v284-proof-final04-r81h5xj6",
+          "availableBytes": 5204561920,
+          "totalBytes": 5225701376
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-rDNRWB",
+          "availableBytes": 5204561920,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit.",
+      "browser": {
+        "Documents": 1,
+        "Nodes": 715,
+        "TaskDuration": 1.046889,
+        "JSHeapUsedSize": 23520032,
+        "JSHeapTotalSize": 40828928
+      }
+    },
+    {
+      "label": "native-scene-ready",
+      "at": "2026-12-10T15:21:35.340Z",
+      "pid": 572,
+      "memory": {
+        "rss": 164913152,
+        "heapTotal": 117460992,
+        "heapUsed": 73288576,
+        "external": 15928418,
+        "arrayBuffers": 11779524
+      },
+      "maxRssKiB": 161048,
+      "host": {
+        "freeBytes": 2250059776,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/dev/shm/yautja-v284-proof-final04-r81h5xj6",
+          "availableBytes": 5204557824,
+          "totalBytes": 5225701376
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-rDNRWB",
+          "availableBytes": 5204557824,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit.",
+      "browser": {
+        "Documents": 1,
+        "Nodes": 952,
+        "TaskDuration": 4.946488,
+        "JSHeapUsedSize": 38957328,
+        "JSHeapTotalSize": 69324800
+      }
+    },
+    {
+      "label": "drone-effect-ready",
+      "at": "2026-12-10T15:21:42.877Z",
+      "pid": 572,
+      "memory": {
+        "rss": 169107456,
+        "heapTotal": 120320000,
+        "heapUsed": 68936280,
+        "external": 12911081,
+        "arrayBuffers": 8762187
+      },
+      "maxRssKiB": 165144,
+      "host": {
+        "freeBytes": 2098671616,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/dev/shm/yautja-v284-proof-final04-r81h5xj6",
+          "availableBytes": 5204365312,
+          "totalBytes": 5225701376
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-rDNRWB",
+          "availableBytes": 5204365312,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit.",
+      "browser": {
+        "Documents": 1,
+        "Nodes": 971,
+        "TaskDuration": 10.727057,
+        "JSHeapUsedSize": 38648892,
+        "JSHeapTotalSize": 70438912
+      }
+    },
+    {
+      "label": "native-scene-disposed",
+      "at": "2026-12-10T15:21:52.450Z",
+      "pid": 572,
+      "memory": {
+        "rss": 170135552,
+        "heapTotal": 119820288,
+        "heapUsed": 64509544,
+        "external": 12004927,
+        "arrayBuffers": 7856033
+      },
+      "maxRssKiB": 166936,
+      "host": {
+        "freeBytes": 2582990848,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/dev/shm/yautja-v284-proof-final04-r81h5xj6",
+          "availableBytes": 5204168704,
+          "totalBytes": 5225701376
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-rDNRWB",
+          "availableBytes": 5204168704,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit.",
+      "browser": {
+        "Documents": 1,
+        "Nodes": 1694,
+        "TaskDuration": 17.055735,
+        "JSHeapUsedSize": 36626704,
+        "JSHeapTotalSize": 70701056
+      }
+    }
+  ],
+  "checks": 8,
+  "errors": []
+}

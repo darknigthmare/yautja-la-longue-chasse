@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_READY_FOR_SEPARATE_ADMISSION",
+  "reviewer": "/root/planet_inventory_review",
+  "reviewedAtUtc": "2026-12-11T00:42:42.744843+00:00",
+  "sourceCommit": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+  "sourceTree": "be12fa37c88776d20d58ab24a5e74fc5b40a36da",
+  "sourceAppTree": "12ddd4dc0f8e8982f97bebbc3c972cbd31496f21",
+  "parentAdmissionCommit": "d390d16e99d6abdd9d750ed6e2830df5ee2c6b22",
+  "previousGenerationSource": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "officialRun": {
+    "id": 48676331208,
+    "attempt": 1,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48676331208",
+    "workflow": ".github/workflows/ship-interior-25d.yml",
+    "conclusion": "failure"
+  },
+  "officialJob": {
+    "id": 149615224289,
+    "checkoutSource": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+    "producerWrite": "success",
+    "committedInventoryCheck": "failure against previous D inventory",
+    "exitCode": 1,
+    "buildAndBrowser": "skipped",
+    "upload": "success"
+  },
+  "officialArtifact": {
+    "id": 16470599353,
+    "name": "ship-interior-25d-8b231da0f4eb6768df0185f0a6de7b266b076617",
+    "bytes": 352910,
+    "sha256": "393c0c9440b0678acff412259aa15371fa0c509214dba84c173cb37c1e70b2ef",
+    "gitBlob": "75c883a2b1ae454c15e2547c4f0fd07d1af9bcfb",
+    "metadataSizeAndDigestMatch": true,
+    "crcValid": true,
+    "members": [
+      "runtime-inputs.json"
+    ],
+    "rawReceiptInArtifact": false
+  },
+  "candidate": {
+    "bytes": 1301124,
+    "sha256": "cb66dfb4a797a90f34fcd1776b7b94ed7c49eb76b24716ec7d20ef1a9d87398d",
+    "gitBlob": "cc44e4a183ed6c354832aae5a792620034b7c845",
+    "runtimeFiles": 6714,
+    "runtimeBytes": 2761235683,
+    "exactZipMember": true,
+    "reserialized": false
+  },
+  "comparison": {
+    "added": [
+      "app/game/huntPlanetaryFaunaSpriteV3.ts",
+      "app/game/systems/planetaryExpeditionV3.ts",
+      "app/game/systems/planetaryFaunaV3.ts",
+      "app/game/systems/planetarySceneCheckpointV3.ts"
+    ],
+    "modified": [
+      ".github/workflows/player-prosthetics-v1.yml",
+      "app/dev/recent-additions.ts",
+      "app/game/GameClient.tsx",
+      "app/game/HuntCanvas.tsx",
+      "app/game/PlanetaryExpeditionV1.tsx",
+      "app/game/save.ts",
+      "app/game/systems/huntAuthoredObjectivesV1.ts",
+      "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+      "app/game/systems/planetaryJournalV2.ts",
+      "app/game/systems/planetaryPersistenceV1.ts",
+      "app/game/systems/planetaryRegionsV2.ts",
+      "app/game/types.ts"
+    ],
+    "removed": [],
+    "unchangedRowsAndGitObjects": 6698,
+    "unchangedPublicRowsAndGitObjects": 1796,
+    "scopeAndBaselineIdentical": true,
+    "allRegularApplicationFilesIncluded": true,
+    "everyCandidatePathSafeUniqueSorted": true,
+    "allSixteenSourceBlobsReadAndHashed": true,
+    "bytesOfUnchangedObjectsNotReread": true,
+    "unchangedObjectMethod": "Every unchanged row equals the exact published D inventory row, and mode/type/blob equals S2, D and V3."
+  },
+  "sourceByteChecks": [
+    {
+      "path": ".github/workflows/player-prosthetics-v1.yml",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "07d880bff111e292e8ee671b94a833ab1be5e132",
+        "bytes": 19677,
+        "sha256": "f38c64f5efaf08cf35da949188d3dc6a78b92450b8a47829de67279a1bf8671a"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "fd3f43c4ba63783c7e88a83d9af0faf4b3cf37bf",
+        "bytes": 19431,
+        "sha256": "8405a290e683faa3a8a53dd2163beff15528af0ca436a2961745982266e07b65"
+      }
+    },
+    {
+      "path": "app/dev/recent-additions.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "4fb052803d13c73252373ed6cc4f3bb8e6e3b1fa",
+        "bytes": 15755,
+        "sha256": "20bd3c791274ec5ef97fb6423610c80553342eff9d3e9816b698444abc6e212f"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "fc75020a8ddc1ff44b6dc80f276d671b89a6646c",
+        "bytes": 15440,
+        "sha256": "0e9ae36dad949d26d2232970ebdd718167d260e0f5d2c5917e375d0d9c4b549f"
+      }
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "3684596336616220733be960ac05a7a28b381462",
+        "bytes": 729524,
+        "sha256": "55f5106560d7d1d08b1f5f4001332b58ffe6d7b4cf4fc32e9fa7334242e7a0a6"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "6ff73bddf7e209117006ab962e38d9fa838e5f19",
+        "bytes": 729095,
+        "sha256": "a81bab8f6ea6e0de33a5b4a2075d60c89e73562b29483b61aaa5ebeb399ed743"
+      }
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "c75291348cd4ed63bc0af18a3fda2c753b6fdfb0",
+        "bytes": 1042284,
+        "sha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "11ac5e850c299dffdc751a67e8b1cc7b1ec81c62",
+        "bytes": 1037565,
+        "sha256": "99d4e43e3bf92882a97f191d62fd207146cae7ae9114a6bcb1987f8bdae949b1"
+      }
+    },
+    {
+      "path": "app/game/PlanetaryExpeditionV1.tsx",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "d5db364580e5f63f2c8ea5f44d3f1c47b1329647",
+        "bytes": 19900,
+        "sha256": "bcfcda435bed4259ce498bbafcc6b8b7b04065210b6865641ede76d6fdd4ea8e"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "88ba83a0810fde8043c93333a3c4816258a61da9",
+        "bytes": 16931,
+        "sha256": "3d332361b459b16405cb59cccba3ba66015a24d9131c20776cba3201e88d478d"
+      }
+    },
+    {
+      "path": "app/game/huntPlanetaryFaunaSpriteV3.ts",
+      "change": "added",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "2c014e5e247c2de93b3b66dc8ddc4ca79cccaeb2",
+        "bytes": 4903,
+        "sha256": "dd363799cce722ddfee91b20837755bc1a0296f520022f4c1531155dfc96a640"
+      }
+    },
+    {
+      "path": "app/game/save.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "e7e773edea6ca28d4630a21799ff81eb69102767",
+        "bytes": 186110,
+        "sha256": "06fb1a4d75ab4e81898dc9a8fd1e0b235765d93fc98e6e247dc60493e241a28f"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "feaa56200d677b5c370e4ddf0b00999f58ceb006",
+        "bytes": 186110,
+        "sha256": "48c7de5241776ab89b57e4228d9eee29774b381ea087c75956fa51e2a9585490"
+      }
+    },
+    {
+      "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "7f18e60309dae6ae9f92a5d4d326924ed4b1a88e",
+        "bytes": 20277,
+        "sha256": "3091c97783e4c5765fce9b6c39824855988e60b091914af6313708b5da1d9c02"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "757d8cd78651d73d6398be892475af14a91340a1",
+        "bytes": 19433,
+        "sha256": "32cd28f84415010f20d3f24372c8d3d0542da0f17325a7480c71473252af5550"
+      }
+    },
+    {
+      "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "6862521dc85c23464287dc79a1c3102fbbf87b6f",
+        "bytes": 39101,
+        "sha256": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "47251110330088386604a549ea4ee38fc121efec",
+        "bytes": 38051,
+        "sha256": "c3a022a408e8cfdc9842c5d5f024dbed4389a7ffe3a1c33dc8851a251e72e9ea"
+      }
+    },
+    {
+      "path": "app/game/systems/planetaryExpeditionV3.ts",
+      "change": "added",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "158bb1b1f2405035c5a26f1392379e1965751e94",
+        "bytes": 35635,
+        "sha256": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c"
+      }
+    },
+    {
+      "path": "app/game/systems/planetaryFaunaV3.ts",
+      "change": "added",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "d6715cf884a1762a095da69fe68d30caa504f9da",
+        "bytes": 13971,
+        "sha256": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11"
+      }
+    },
+    {
+      "path": "app/game/systems/planetaryJournalV2.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "47b9d1f89db21535cecb4fb44f2564b9bcb0bb12",
+        "bytes": 1731,
+        "sha256": "dd2ab1980341b53d455015a4afea000a10c64a9e38470a7b100b638ea8ce18d8"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "3e33fb62ba1ec1b87702ca2037e6086b18b79dcc",
+        "bytes": 1145,
+        "sha256": "8e81b21fb70af2935bdf90d81a93ce25f72c9b62edbc4832f96c5092e3faaade"
+      }
+    },
+    {
+      "path": "app/game/systems/planetaryPersistenceV1.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "b9d9ae17b09b841359331b318173115889883f51",
+        "bytes": 5888,
+        "sha256": "b02e04af530a8e48d72db71f09b2db256e6be03ff7eae7e5b9cb4502ab1b63bf"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "b1b17b4d7b88a1cfb0cbbdad80f47065c97cacf7",
+        "bytes": 5663,
+        "sha256": "e8820fe15ad9986c72303af4c3307a14607bc99cd99d17b27aa93ce4346cafbf"
+      }
+    },
+    {
+      "path": "app/game/systems/planetaryRegionsV2.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "f04e67ae3658e7307377d13aa7c8eec388cd94d7",
+        "bytes": 4711,
+        "sha256": "0ee397069b839a434e2a815474946a8ed5a91dfd8c95395c22105c63043e1a6c"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "81de15b066cd9d79353b3b5c248ddb6eb09fab12",
+        "bytes": 4702,
+        "sha256": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870"
+      }
+    },
+    {
+      "path": "app/game/systems/planetarySceneCheckpointV3.ts",
+      "change": "added",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "e16dc65da2fcde607f61dbeb628697d67b0475f6",
+        "bytes": 10493,
+        "sha256": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d"
+      }
+    },
+    {
+      "path": "app/game/types.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "5bbe0081ff67959e42d995776d68365f0786f366",
+        "bytes": 42100,
+        "sha256": "3f4682367a1cca8a86b6707440b113e5e1b212b8b94c7994fc6d0e6aa7bd2dfd"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "933c59b43d101d2a4062b4153cca0823b5056486",
+        "bytes": 41915,
+        "sha256": "88f9a332d88f82be3f1e6748d47ae728a763f4a7dfbe10b046635a61034361ef"
+      }
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "scripts/snapshot-runtime-v113.mjs",
+      "bytes": 7690,
+      "sha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a",
+      "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "scripts/snapshot-runtime-v112.mjs",
+      "bytes": 10110,
+      "sha256": "475da5eebee139d5ef75a193f72334b4f932e60e012562b6b02fcc457b83c012",
+      "gitBlob": "64c4c41362a126cb1d5b630bb06791dae8fab27d",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 249086,
+      "sha256": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab",
+      "gitBlob": "954518fb03cc893c66d929c1272ef23b58f51bcf",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "docs/v113-runtime-public-inputs.json",
+      "bytes": 209076,
+      "sha256": "85a66e6747218b5e6a28e3c1d325601d6213fcb25cb2e8125ad296ac5ed3a385",
+      "gitBlob": "1cceabe1fa9977b0b7191044331d0a43c710c9aa",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "bytes": 17377,
+      "sha256": "5d3b5b288a1c129fa71291d33c8ad78b092a671a6f7f7a4e0ae3d7749e4753c1",
+      "gitBlob": "a023f7eade7bdcf4722270c36e5aa063b3ea6cf1",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "scripts/materialize-asset-raccords-20261120.mjs",
+      "bytes": 26013,
+      "sha256": "c850281024f4af7936b288ce1545fd8a48b064666ae96a171250308411f1ed9b",
+      "gitBlob": "12a63b4132dbf065f907cc47e71b03e0b3557f71",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "scripts/lib/runtime-candidate-receipt-20261208.mjs",
+      "bytes": 2934,
+      "sha256": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de",
+      "gitBlob": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": ".github/workflows/ship-interior-25d.yml",
+      "bytes": 8570,
+      "sha256": "2a1bbd098a9ce06829593d2c1c5a2dff06e22b5fdae0f1f27c9a4f14e6afe6de",
+      "gitBlob": "9e5b7055bcfbeb7ea6f88f5a976788ff0699cd8f",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "scripts/lib/exact-runtime-materialization-20261209.mjs",
+      "bytes": 4680,
+      "sha256": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb",
+      "gitBlob": "2a64f38313cbfe9eaeabd62e72cfd5f14da871b7",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "tests/runtime-candidate-receipt-20261208.test.mjs",
+      "bytes": 14550,
+      "sha256": "bd3e6d666757d6de3950182582de75e187cbaed4ad5838499b6e228687a81d1e",
+      "gitBlob": "3c8d588c3a07bb24c611e3a1b4f7e0d9514255ec",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "tests/runtime-fingerprint-bounds-v113.test.mjs",
+      "bytes": 7258,
+      "sha256": "ef01534100c8899e5efd9c13b9c8aa2b7e7e6d3ac862c71025f4dbddc35eb55a",
+      "gitBlob": "267caaa994110cbc15e68399cf9fde7657e7f491",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "tests/production-evidence-v112.test.mjs",
+      "bytes": 7997,
+      "sha256": "27326e81936f55b58494dfda734c28eb2ee6fa4d805e34b8ba44a5c1c1e6225e",
+      "gitBlob": "ac38e57811b163d7afb62857632609897c4bd3db",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "tests/production-evidence-v113.test.mjs",
+      "bytes": 5788,
+      "sha256": "fe74d77ff80cb142be25e1eae1ce1b67fb6959e5a13a59357664989f7433dc17",
+      "gitBlob": "5ef4704e733e2501dbb3a628f50e82d234bfde54",
+      "identicalBytes": true,
+      "identicalObject": true
+    }
+  ],
+  "previousAdmissionFolderUnchangedAtSource": true,
+  "previousAdmissionDirectFilesVerified": {
+    "files": 43,
+    "bytes": 17587342,
+    "precheck": "independent-source-review.json",
+    "precheckSha256": "92f060c855d83e41ee076a54dfd7ae33f059094962ae830388fb5e9cc66572d0"
+  },
+  "officialLog": {
+    "bytes": 33377,
+    "sha256": "1dc2c6accecd401aedb006f0ba3537f200e11217922d4f309392c5f456a750ea",
+    "gitBlob": "21c12ddc6b0c724dc45306b9e505673513679680",
+    "snapshotWrittenAt": "2026-12-11T00:20:29.6329239Z",
+    "expectedCheckFailureAt": "2026-12-11T00:20:38.1932483Z"
+  },
+  "derivedReceiptReview": {
+    "bytes": 1868,
+    "sha256": "d297133e5c6af4480de9229447f3b79b893954addda14cf7cf8ee2dc53af76ca",
+    "gitBlob": "2eb43e5efe66bdd5b1846ef8389e97fa12a4b628",
+    "kind": "DERIVED_FROM_OFFICIAL_CI_LOG_AND_DOWNLOADED_ARTIFACT",
+    "metadataAgreesWithOfficialLogAndArtifact": true,
+    "unchangedBoundedFunctionReproducedExactReceiptBytes": true,
+    "receiptLogReproducedExactly": true,
+    "statusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "admissionPreserved": "pending-independent-review"
+  },
+  "runtimeGeneratorExecutedByReview": false,
+  "candidateModifiedByReview": false,
+  "repositoryModifiedByReview": false,
+  "admissionPerformed": false,
+  "mergePerformed": false,
+  "deploymentPerformed": false,
+  "limits": [
+    "This review qualifies the exact official inventory and provenance, not gameplay, build, global CI or artwork.",
+    "The source producer job remains failed because its committed inventory check compared against D; build and browser stayed skipped.",
+    "A documentary admission must preserve prior evidence and be followed by the unchanged official check on that new commit."
+  ]
+}

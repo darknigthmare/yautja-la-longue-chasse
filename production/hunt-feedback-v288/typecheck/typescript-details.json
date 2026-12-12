@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "strict": true,
+  "baseRef": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+  "base": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+  "targets": [
+    "app/game/AnatomyTrophyGlyphV282.tsx",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+    "app/game/systems/huntTrophySpriteArtV284.ts",
+    "app/game/systems/huntTrophySpriteDataV284.ts",
+    "app/game/systems/huntTrophySpriteDataV288.ts"
+  ],
+  "sourceSha256": {
+    "app/game/AnatomyTrophyGlyphV282.tsx": "70cc9a37a9b90b573b8c1d37f399db8e2775c29ec1ad99626876f5c509088aeb",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts": "8fbba2bb26af9180c91d2ab7b9201950f833def0fd6db42d348996ef1e4aef0f",
+    "app/game/systems/huntTrophySpriteArtV284.ts": "959a881614752ffc9a377f3f0071547638b479c951816db8e49fd87cfc6f8a4e",
+    "app/game/systems/huntTrophySpriteDataV284.ts": "7b5709518b37123027b20cf9986aa3ed7933b53e79c161875eeea5f6463c6e76",
+    "app/game/systems/huntTrophySpriteDataV288.ts": "a5d16244810688ec00dcb7de045e18ed095d580bd63e92e1d9c93ec120c575b8"
+  },
+  "changedDuringCheck": [],
+  "checkedTargets": [
+    "app/game/AnatomyTrophyGlyphV282.tsx",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+    "app/game/systems/huntTrophySpriteArtV284.ts",
+    "app/game/systems/huntTrophySpriteDataV284.ts",
+    "app/game/systems/huntTrophySpriteDataV288.ts"
+  ],
+  "uncheckedTargets": [],
+  "sourceFiles": 1128,
+  "diagnostics": [],
+  "workers": [
+    {
+      "status": "PASS",
+      "id": "remaining",
+      "base": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+      "targets": [
+        "app/game/AnatomyTrophyGlyphV282.tsx",
+        "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+        "app/game/systems/huntTrophySpriteArtV284.ts",
+        "app/game/systems/huntTrophySpriteDataV284.ts",
+        "app/game/systems/huntTrophySpriteDataV288.ts"
+      ],
+      "sourceSha256": {
+        "app/game/AnatomyTrophyGlyphV282.tsx": "70cc9a37a9b90b573b8c1d37f399db8e2775c29ec1ad99626876f5c509088aeb",
+        "app/game/systems/huntCorpseSourceWorkPointsV284.ts": "8fbba2bb26af9180c91d2ab7b9201950f833def0fd6db42d348996ef1e4aef0f",
+        "app/game/systems/huntTrophySpriteArtV284.ts": "959a881614752ffc9a377f3f0071547638b479c951816db8e49fd87cfc6f8a4e",
+        "app/game/systems/huntTrophySpriteDataV284.ts": "7b5709518b37123027b20cf9986aa3ed7933b53e79c161875eeea5f6463c6e76",
+        "app/game/systems/huntTrophySpriteDataV288.ts": "a5d16244810688ec00dcb7de045e18ed095d580bd63e92e1d9c93ec120c575b8"
+      },
+      "checkedTargets": [
+        "app/game/AnatomyTrophyGlyphV282.tsx",
+        "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+        "app/game/systems/huntTrophySpriteArtV284.ts",
+        "app/game/systems/huntTrophySpriteDataV284.ts",
+        "app/game/systems/huntTrophySpriteDataV288.ts"
+      ],
+      "changedDuringCheck": [],
+      "diagnostics": [],
+      "sourceFiles": 1128,
+      "memory": [
+        {
+          "stage": "beforeCreateProgram",
+          "seconds": 0.544714055,
+          "rss": 105779200,
+          "heapTotal": 24944640,
+          "heapUsed": 17306960,
+          "external": 31559626,
+          "arrayBuffers": 9259475
+        },
+        {
+          "stage": "afterCreateProgram",
+          "seconds": 4.380856738,
+          "rss": 916021248,
+          "heapTotal": 801124352,
+          "heapUsed": 688838336,
+          "external": 38562695,
+          "arrayBuffers": 1265006
+        },
+        {
+          "stage": "afterDiagnostics",
+          "seconds": 6.254005081,
+          "rss": 1184325632,
+          "heapTotal": 1066938368,
+          "heapUsed": 992411336,
+          "external": 38587995,
+          "arrayBuffers": 1290306
+        }
+      ],
+      "typescript": "5.9.3",
+      "strict": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies in sequential workers. Not a full repository tsc or production build.",
+  "typescript": "5.9.3",
+  "sourceFilesComplete": true
+}

@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-10T13:13:31.709Z",
+  "browser": "153.0.8010.12",
+  "cases": [
+    {
+      "mode": "normal",
+      "reducedMotion": false,
+      "strokes": [
+        {
+          "color": "#293238",
+          "width": 2.200000047683716,
+          "alpha": 0.9
+        },
+        {
+          "color": "#8e9b9e",
+          "width": 1.149999976158142,
+          "alpha": 0.9
+        },
+        {
+          "color": "#d2dadb",
+          "width": 0.44999998807907104,
+          "alpha": 0.63
+        }
+      ],
+      "links": 31,
+      "arcs": [
+        [
+          1253.435453256359,
+          532.5062254924542,
+          7,
+          0,
+          6.283185307179586
+        ]
+      ],
+      "visiblePixels": 1518,
+      "chainSpan": 185.5999999999999,
+      "columnWidthRange": [
+        4,
+        6
+      ],
+      "widthTransitions": 26,
+      "pixelSha256": "34f52aece6b7df8c4d5b8d025be6f7aa42de95041c57b62d3d7961f08d6b8a5c",
+      "origin": {
+        "x": 1067.8354532563592,
+        "y": 532.5062254924542
+      },
+      "endpoint": {
+        "x": 1253.435453256359,
+        "y": 532.5062254924542
+      },
+      "projectileRadius": 7
+    },
+    {
+      "mode": "thermal",
+      "reducedMotion": false,
+      "strokes": [
+        {
+          "color": "#0d1965",
+          "width": 2.200000047683716,
+          "alpha": 0.9
+        },
+        {
+          "color": "#102f91",
+          "width": 1.149999976158142,
+          "alpha": 0.9
+        },
+        {
+          "color": "#123eac",
+          "width": 0.44999998807907104,
+          "alpha": 0.63
+        }
+      ],
+      "links": 31,
+      "arcs": [
+        [
+          1253.435453256359,
+          532.5062254924542,
+          7,
+          0,
+          6.283185307179586
+        ]
+      ],
+      "visiblePixels": 1518,
+      "chainSpan": 185.5999999999999,
+      "columnWidthRange": [
+        4,
+        6
+      ],
+      "widthTransitions": 26,
+      "pixelSha256": "404b65e22d1a38096145c0937221ad278c9c52cf657a60dbcf1fec99d3d36da2",
+      "origin": {
+        "x": 1067.8354532563592,
+        "y": 532.5062254924542
+      },
+      "endpoint": {
+        "x": 1253.435453256359,
+        "y": 532.5062254924542
+      },
+      "projectileRadius": 7
+    },
+    {
+      "mode": "electro",
+      "reducedMotion": false,
+      "strokes": [
+        {
+          "color": "#240911",
+          "width": 2.200000047683716,
+          "alpha": 0.9
+        },
+        {
+          "color": "#3f0c18",
+          "width": 1.149999976158142,
+          "alpha": 0.9
+        },
+        {
+          "color": "#500f1d",
+          "width": 0.44999998807907104,
+          "alpha": 0.63
+        }
+      ],
+      "links": 31,
+      "arcs": [
+        [
+          1253.435453256359,
+          532.5062254924542,
+          7,
+          0,
+          6.283185307179586
+        ]
+      ],
+      "visiblePixels": 1518,
+      "chainSpan": 185.5999999999999,
+      "columnWidthRange": [
+        4,
+        6
+      ],
+      "widthTransitions": 26,
+      "pixelSha256": "b06503698e8f2dc03833c2a3fa44f2f2f18c90179dec46308d620c4129bb0a3b",
+      "origin": {
+        "x": 1067.8354532563592,
+        "y": 532.5062254924542
+      },
+      "endpoint": {
+        "x": 1253.435453256359,
+        "y": 532.5062254924542
+      },
+      "projectileRadius": 7
+    },
+    {
+      "mode": "predtech",
+      "reducedMotion": false,
+      "strokes": [
+        {
+          "color": "#3b553a",
+          "width": 2.200000047683716,
+          "alpha": 0.9
+        },
+        {
+          "color": "#467147",
+          "width": 1.149999976158142,
+          "alpha": 0.9
+        },
+        {
+          "color": "#4e804e",
+          "width": 0.44999998807907104,
+          "alpha": 0.63
+        }
+      ],
+      "links": 31,
+      "arcs": [
+        [
+          1253.435453256359,
+          532.5062254924542,
+          7,
+          0,
+          6.283185307179586
+        ]
+      ],
+      "visiblePixels": 1518,
+      "chainSpan": 185.5999999999999,
+      "columnWidthRange": [
+        4,
+        6
+      ],
+      "widthTransitions": 26,
+      "pixelSha256": "3f6c67aa1797a46707b0f21a339c4d8a743de53fd166794167abbdf41bd79f23",
+      "origin": {
+        "x": 1067.8354532563592,
+        "y": 532.5062254924542
+      },
+      "endpoint": {
+        "x": 1253.435453256359,
+        "y": 532.5062254924542
+      },
+      "projectileRadius": 7
+    },
+    {
+      "mode": "normal",
+      "reducedMotion": true,
+      "strokes": [
+        {
+          "color": "#293238",
+          "width": 2.200000047683716,
+          "alpha": 0.9
+        },
+        {
+          "color": "#8e9b9e",
+          "width": 1.149999976158142,
+          "alpha": 0.9
+        }
+      ],
+      "links": 31,
+      "arcs": [
+        [
+          1253.435453256359,
+          532.5062254924542,
+          7,
+          0,
+          6.283185307179586
+        ]
+      ],
+      "visiblePixels": 1518,
+      "chainSpan": 185.5999999999999,
+      "columnWidthRange": [
+        4,
+        6
+      ],
+      "widthTransitions": 26,
+      "pixelSha256": "fa081261a670a28ba98002a9c11c11cda9db095a6a77725fb81cf49b479a2108",
+      "origin": {
+        "x": 1067.8354532563592,
+        "y": 532.5062254924542
+      },
+      "endpoint": {
+        "x": 1253.435453256359,
+        "y": 532.5062254924542
+      },
+      "projectileRadius": 7
+    },
+    {
+      "mode": "thermal",
+      "reducedMotion": true,
+      "strokes": [
+        {
+          "color": "#0d1965",
+          "width": 2.200000047683716,
+          "alpha": 0.9
+        },
+        {
+          "color": "#102f91",
+          "width": 1.149999976158142,
+          "alpha": 0.9
+        }
+      ],
+      "links": 31,
+      "arcs": [
+        [
+          1253.435453256359,
+          532.5062254924542,
+          7,
+          0,
+          6.283185307179586
+        ]
+      ],
+      "visiblePixels": 1518,
+      "chainSpan": 185.5999999999999,
+      "columnWidthRange": [
+        4,
+        6
+      ],
+      "widthTransitions": 26,
+      "pixelSha256": "0b5e6c2765c8e9c1259ef8dce6e33e591ddecfd282dc52f627df9ca13d3d2d5a",
+      "origin": {
+        "x": 1067.8354532563592,
+        "y": 532.5062254924542
+      },
+      "endpoint": {
+        "x": 1253.435453256359,
+        "y": 532.5062254924542
+      },
+      "projectileRadius": 7
+    },
+    {
+      "mode": "electro",
+      "reducedMotion": true,
+      "strokes": [
+        {
+          "color": "#240911",
+          "width": 2.200000047683716,
+          "alpha": 0.9
+        },
+        {
+          "color": "#3f0c18",
+          "width": 1.149999976158142,
+          "alpha": 0.9
+        }
+      ],
+      "links": 31,
+      "arcs": [
+        [
+          1253.435453256359,
+          532.5062254924542,
+          7,
+          0,
+          6.283185307179586
+        ]
+      ],
+      "visiblePixels": 1518,
+      "chainSpan": 185.5999999999999,
+      "columnWidthRange": [
+        4,
+        6
+      ],
+      "widthTransitions": 26,
+      "pixelSha256": "0eac3e281f39829dfa50cc7caaceb35d7a456ee6ab3d86da962e1770a360120b",
+      "origin": {
+        "x": 1067.8354532563592,
+        "y": 532.5062254924542
+      },
+      "endpoint": {
+        "x": 1253.435453256359,
+        "y": 532.5062254924542
+      },
+      "projectileRadius": 7
+    },
+    {
+      "mode": "predtech",
+      "reducedMotion": true,
+      "strokes": [
+        {
+          "color": "#3b553a",
+          "width": 2.200000047683716,
+          "alpha": 0.9
+        },
+        {
+          "color": "#467147",
+          "width": 1.149999976158142,
+          "alpha": 0.9
+        }
+      ],
+      "links": 31,
+      "arcs": [
+        [
+          1253.435453256359,
+          532.5062254924542,
+          7,
+          0,
+          6.283185307179586
+        ]
+      ],
+      "visiblePixels": 1518,
+      "chainSpan": 185.5999999999999,
+      "columnWidthRange": [
+        4,
+        6
+      ],
+      "widthTransitions": 26,
+      "pixelSha256": "be61a017937a5d43b320a3f75bf3761b927f73c4e38b4e7679fb5faf015db4aa",
+      "origin": {
+        "x": 1067.8354532563592,
+        "y": 532.5062254924542
+      },
+      "endpoint": {
+        "x": 1253.435453256359,
+        "y": 532.5062254924542
+      },
+      "projectileRadius": 7
+    }
+  ],
+  "physics": [
+    {
+      "blocked": false,
+      "paintDidNotChangePhysics": true,
+      "health": 488.48,
+      "pullVelocity": -760,
+      "restrainedUntil": 0.7,
+      "projectiles": 0,
+      "expectedContact": true
+    },
+    {
+      "blocked": true,
+      "paintDidNotChangePhysics": true,
+      "health": 500,
+      "pullVelocity": 0,
+      "restrainedUntil": 0,
+      "projectiles": 0,
+      "expectedContact": true
+    }
+  ],
+  "scope": "Real makeGameState → playerWeapon → updateProjectiles → drawHunterProjectile in Chromium. Synthetic QA hunt only; no campaign write, no replacement renderer or generated weapon tip. Original generic impact arc retained. Art remains unvalidated.",
+  "sourceHashes": {
+    "app/game/HuntCanvas.tsx": "1c6e1ab0ca5c47cfdb15be89a0fa28230dd8c3b68015b73093396de4266b3421",
+    "app/game/systems/phgOniChainRenderingV280.ts": "7ebcb914c23273d6a0e164f85dd5bead9897b677710c95c579995cd5108993ba",
+    "app/game/systems/huntWeaponEffectsV276.ts": "6ac085fad24a7c18a4332ee5bb98e2187f222e46715b2e57aa7b8462813311d2",
+    "app/game/systems/weaponModelGameplay.ts": "846357a10c2b381a16792cc6e2d5c346b3f4736593da4d5a5e8087fa059f7b23",
+    "app/game/visionCanvas.ts": "0d31026a06b5ae01a52a7a1652e21e5ca80b28271c6b16311b54bd090027ec97",
+    "app/game/visionMaterials.ts": "443a1406e21df541e5af6111f68e7900afde84e5a92d6efcd3c154ca3dde1bc6",
+    "app/game/visionPaintV271.ts": "7adfcd3dac7a16696a1cae2b12577b6dd8786f726032df586b6f7007320ccfbf",
+    "app/game/data/producedArsenal.json": "ed7ed7c02f69b101e44ca6fdfdf02c0981251452d02382ea4eaf6caedd2b12f5",
+    "app/game/data/modularWeaponKits.json": "0ee0e2c9d72b0f6b5fd0c46e49d0c5b656e6b88e424a8adfd240ba38ba2bf838",
+    "scripts/qa-phg-oni-chain-v280.mjs": "782473f65b6a834bae06e80f73d1045903468f6a7b1d4f70ec6a308baf0ca131"
+  },
+  "bundleSha256": "8be45474451176c7ed93d0120e4b91d6cebde5ab2c99cb08ca873bb486c19508",
+  "errors": [],
+  "unexpectedRequests": [],
+  "changedInputs": [],
+  "checks": [
+    {
+      "name": "native call draws all four visions with and without reduced motion",
+      "pass": true
+    },
+    {
+      "name": "bounded metallic link strokes replace only the Oni cable",
+      "pass": true
+    },
+    {
+      "name": "real canvas pixels expose segmented chain widths",
+      "pass": true
+    },
+    {
+      "name": "native impact circle is retained",
+      "pass": true
+    },
+    {
+      "name": "spectral modes transform actual pixels",
+      "pass": true
+    },
+    {
+      "name": "drawing leaves native collision pull and damage unchanged",
+      "pass": true
+    },
+    {
+      "name": "no browser or asset error",
+      "pass": true
+    },
+    {
+      "name": "source remained stable during the proof",
+      "pass": true
+    }
+  ],
+  "passed": true,
+  "humanArtReviewGranted": false
+}

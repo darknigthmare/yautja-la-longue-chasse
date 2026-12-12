@@ -1,4 +1,7 @@
+import { appendEarthRealtimeReceiptV1, earthRealtimeReceiptFingerprintV1, readEarthRealtimeIdentityV1, type EarthRealtimeReceiptIdentityV1, type EarthRealtimeSettlementContextV1 } from "./earthRealtimeReceiptV1";
 import rawData from "../data/earthRealtimeV1.json";
+import { createEarthCityPowerGridV1 } from './earthPowerGridV1';
+import { EARTH_NEW_YORK_SKINNER_CONTRACT_ID_V1, EARTH_NEW_YORK_SKINNER_LEVEL_ID_V1 } from './earthNewYorkSkinnerV1';
 import { MISSION_BY_ID } from "../data";
 import type { EnemyArchetype, MissionDefinition, MissionId, MissionResult, ObjectiveKind } from "../types";
 import { validateHuntCustomLevelV1, type HuntCustomBackdropV1, type HuntCustomLevelHostV1, type HuntCustomLevelV1 } from "./huntCustomLevelV1";
@@ -126,7 +129,8 @@ export interface EarthContractActionResultV1 {
   /** goalId → choiceId, as the buttons record them (`issue-duel` for the ARGOS duel). */
   choices: Record<string, string>;
 }
-export type EarthRealtimeResultV1 = EarthOkavangoActionResultV1 | EarthArgosActionResultV1 | EarthContractActionResultV1;
+export type EarthRealtimeResultV1 = (EarthOkavangoActionResultV1 | EarthArgosActionResultV1 | EarthContractActionResultV1)
+  & { settlementV1?: EarthRealtimeReceiptIdentityV1 };
 type HuntOutcome = Pick<MissionResult, "outcome" | "completedObjectiveIds" | "honorEvents"> & { elapsedSeconds?: number };
 
 /** One playable level for `HuntCanvas` plus what the briefing shows. */
@@ -339,7 +343,13 @@ export function createEarthContractActionV1(contractId: string, argosDuel = fals
   const contract = earthFieldContract(contractId, argosDuel || contractId === EARTH_ARGOS_CONTRACT_ID);
   if (!contract) return null;
   return cached(`contract|${contract.id}|${contract.argosDuel ? 1 : 0}`, () => {
-    const spec = D.contracts;
+    const newYork = contract.id === EARTH_NEW_YORK_SKINNER_CONTRACT_ID_V1;
+    const spec = newYork ? {
+      ...D.contracts, hostMissionId: 'volcano-bad-blood',
+      terrain: { ...D.contracts.terrain, material: 'metal', platformMaterial: 'metal', climbable: 'ladder',
+        deck: { ...D.contracts.terrain.deck, mudDepth: 0 } },
+      palette: { sky: '#101721', haze: '#34404a', ground: '#24262a', platform: '#555b62', accent: '#a5dcbd', danger: '#c86659' },
+    } : D.contracts;
     const width = Math.max(...contract.tiles.map((row) => row.length));
     const kinds = spec.hazardKinds;
     const columns: Column[] = Array.from({ length: Math.max(4, width) }, (_, x) => ({
@@ -360,7 +370,7 @@ export function createEarthContractActionV1(contractId: string, argosDuel = fals
     };
     const mission = buildMission(spec, text, { bossName: target, scanCount: contract.goals.length,
       values: { target, goals: contract.goals.map((goal) => goal.label).join(" · ") } });
-    const id = `${spec.levelPrefix}-${levelSlug(contract.id)}`.slice(0, 64).replace(/-$/, "");
+    const id = newYork ? EARTH_NEW_YORK_SKINNER_LEVEL_ID_V1 : `${spec.levelPrefix}-${levelSlug(contract.id)}`.slice(0, 64).replace(/-$/, "");
     const species = Object.fromEntries(spec.waves.map((wave) => [wave.id, argos ? spec.argosSpecies[wave.id] ?? wave.species : wave.species]));
     const labels = argos ? spec.argosLabels : spec.speciesLabels;
     const beast = spec.beasts[contract.id];
@@ -369,6 +379,26 @@ export function createEarthContractActionV1(contractId: string, argosDuel = fals
       roster: rosterFor(spec, species, beast ? { ...labels, [beast.species]: beast.label } : labels, beast?.species),
       backdrop: spec.backdrops.byRegion[contract.region] ?? spec.backdrops.default,
     };
+    if (newYork) {
+      // These zones are optical cameras. Electrical power gates their alarm;
+      // standing in the field never inflicts the old host's electrical damage.
+      level.world.hazards = level.world.hazards.map((hazard, index) => ({ ...hazard,
+        ...(index === 0 ? { y: level.world.floorY - 180, height: 180 } : {}), damagePerSecond: 0,
+        movementMultiplier: 1, noisePerSecond: 0, revealsCloak: false }));
+      // The anatomical combat fallback is a Yautja, never the human host used by other Earth contracts.
+      const skin = 'cinder-12--bad-blood-trophy-butcher';
+      level.roster = { ...level.roster, bossSpecies: skin, speciesLabels: { ...labels, [skin]: 'Skinner' } };
+      level.materials = { ledge: 'reserve-metal', cover: 'reserve-metal', ground: 'carved-stone', hazard: 'reserve-metal' };
+      level.backdrop = { variant: 'ship-hull', image: '/assets/comics/spiderman-skinner/city-background.png', imageParallax: .18,
+        palette: { bulkhead: '#111820', rib: '#29333b', conduit: '#3e474c', emergency: '#a47a41' } };
+      const doorId = `${id}-service-door`, doorX = level.world.width * .58;
+      level.terrain = { primitives: [
+        { id: `${doorId}-plate`, kind: 'pressure-plate', x: doorX - 240, width: 90 },
+        { id: doorId, kind: 'sealed-door', x: doorX, width: 36, height: 180, plateId: `${doorId}-plate` },
+      ] };
+      level.powerGridV1 = createEarthCityPowerGridV1(id, level.world,
+        { doorPrimitiveId: doorId, substationSprite: '/assets/comics/spiderman-skinner/substation.png' });
+    }
     return finishLevel(spec, mission, level, Object.values(labels));
   });
 }
@@ -629,6 +659,20 @@ export function earthRealtimeOrdersV1(view: EarthOkavangoViewV171, receipt: Eart
  * order goes through `commitEarthOkavangoV171` (access, admission, history).
  * All or nothing: on refusal the given state is returned unchanged.
  */
+export function earthRealtimeReceiptLevelIdV1(receipt: EarthRealtimeResultV1): string | null {
+  const built = receipt.mission === "okavango" ? createEarthOkavangoActionV1(receipt.zone)
+    : receipt.mission === "argos" ? createEarthArgosActionV1() : createEarthContractActionV1(receipt.contractId);
+  return built && built.errors.length === 0 ? built.level.id : null;
+}
+
+export function earthRealtimeSettlementContextV1(value: unknown, access: EarthOkavangoAccessV171): EarthRealtimeSettlementContextV1 | null {
+  if (!access.allowed) return null;
+  const parsed = inspectEarthOkavangoV171(value, access.owner);
+  if ((parsed.status !== "valid" && parsed.status !== "absent") ||
+      (parsed.state && parsed.state.hullInstanceId !== access.hullInstanceId)) return null;
+  return { owner: access.owner, hullInstanceId: access.hullInstanceId, sequence: parsed.state?.realtimeReceiptsV1?.nextSequence ?? 1 };
+}
+
 export function settleEarthRealtimeV1(value: unknown, access: EarthOkavangoAccessV171, receipt: EarthRealtimeResultV1):
   { accepted: boolean; changed: boolean; state: EarthOkavangoStateV171 | null; view: EarthOkavangoViewV171 | null; message: string } {
   const state = value as EarthOkavangoStateV171 | null | undefined;
@@ -636,7 +680,26 @@ export function settleEarthRealtimeV1(value: unknown, access: EarthOkavangoAcces
   if (!access.allowed) return refuse(access.reason);
   const inspected = inspectEarthOkavangoV171(value, access.owner);
   if (inspected.status !== "valid" && inspected.status !== "absent") return refuse("Le relevé ne correspond pas au journal de cette coque.");
+  if (inspected.state && inspected.state.hullInstanceId !== access.hullInstanceId) return refuse("Le relevé appartient à une autre coque.");
   const view = inspected.view;
+  const fingerprint = earthRealtimeReceiptFingerprintV1(receipt);
+  if (!fingerprint) return refuse("Le relevé terminal est invalide ; rien n’est inscrit.");
+  const identity = receipt.settlementV1 === undefined ? null : readEarthRealtimeIdentityV1(receipt.settlementV1);
+  const ledger = inspected.state?.realtimeReceiptsV1;
+  if (receipt.settlementV1 !== undefined && !identity) return refuse("L’identité du relevé terminal est invalide.");
+  if (identity) {
+    const levelId = earthRealtimeReceiptLevelIdV1(receipt);
+    if (identity.owner !== access.owner || identity.hullInstanceId !== access.hullInstanceId || !levelId || identity.levelId !== levelId)
+      return refuse("Le relevé ne correspond pas à cette campagne, cette coque ou ce terrain.");
+    if (identity.sequence < (ledger?.nextSequence ?? 1)) {
+      const acknowledged = ledger?.recent.find(row => row.sequence === identity.sequence);
+      if (!acknowledged || acknowledged.runId !== identity.runId || acknowledged.levelId !== identity.levelId || acknowledged.fingerprint !== fingerprint)
+        return refuse("Ce numéro de relevé est déjà utilisé ou trop ancien. Aucune inscription supplémentaire n’est autorisée.");
+      return { accepted: true, changed: false, state: inspected.state, view, message: "Ce relevé est déjà inscrit au registre." };
+    }
+    if (identity.sequence !== (ledger?.nextSequence ?? 1) || ledger?.recent.some(row => row.runId === identity.runId))
+      return refuse("Le registre a changé depuis le départ. Ce relevé est conservé sans nouvelle inscription.");
+  } else if (ledger) return refuse("Ce registre exige un relevé lié à sa sortie d’origine.");
   const orders = earthRealtimeOrdersV1(view, receipt);
   if (!orders) return refuse("Le registre terrestre refuse ce relevé : rien n’est inscrit.");
   let current: unknown = value;
@@ -647,7 +710,14 @@ export function settleEarthRealtimeV1(value: unknown, access: EarthOkavangoAcces
     current = step.state;
     currentView = step.view;
   }
-  return { accepted: true, changed: orders.length > 0, state: (current ?? null) as EarthOkavangoStateV171 | null, view: currentView, message: earthRealtimeMessageV1(receipt) };
+  let next = (current ?? null) as EarthOkavangoStateV171 | null;
+  if (identity) {
+    const base = next ?? { version: 2 as const, owner: access.owner, hullInstanceId: access.hullInstanceId, orders: [] };
+    next = { ...base, realtimeReceiptsV1: appendEarthRealtimeReceiptV1(ledger, { sequence: identity.sequence,
+      runId: identity.runId, levelId: identity.levelId, fingerprint, beforeOrders: inspected.state?.orders.length ?? 0,
+      afterOrders: base.orders.length }) };
+  }
+  return { accepted: true, changed: !!identity || orders.length > 0, state: next, view: currentView, message: earthRealtimeMessageV1(receipt) };
 }
 
 /** Debrief text of a receipt (French). */

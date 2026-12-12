@@ -1,0 +1,100 @@
+{
+  "startedAt": "2026-12-10T22:40:22.792651+00:00",
+  "head": "c442d2d31b25d524d18fec97f795254a6fa7a916",
+  "testBlob": "7b41967d0409c92c240bdd373afc64bfb22c322f",
+  "node": "v24.22.3",
+  "scope": "Only the source code-splitting suite and targeted ESLint. No browser, application build, or other suite executed.",
+  "before": {
+    "tests/game-client-code-splitting.test.mjs": {
+      "bytes": 10943,
+      "sha256": "03a7d37c4b0a79040a6fca0c14990e97a1231b7b77a2288a97abbd709c34cf73"
+    },
+    "app/game/GameClient.tsx": {
+      "bytes": 734424,
+      "sha256": "71dc694f38025cdfceaef9461fdea7d581eed50a40c6e527879f3f8ee23965a2"
+    },
+    "app/game/PitCanvas.tsx": {
+      "bytes": 345660,
+      "sha256": "d783dcee03bd61f2163ee135bb34ecc9ddea3e92e569052b87ef0172a93edb4d"
+    },
+    "package.json": {
+      "bytes": 14564,
+      "sha256": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370"
+    },
+    "package-lock.json": {
+      "bytes": 392816,
+      "sha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+    },
+    "eslint.config.mjs": {
+      "bytes": 3839,
+      "sha256": "5edaa63581b3b29e4fe70d094b5e465f4a97417c9f53dd1ec5fda956bb3e99c9"
+    },
+    "tsconfig.json": {
+      "bytes": 985,
+      "sha256": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba"
+    }
+  },
+  "runs": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/game-client-code-splitting.test.mjs"
+      ],
+      "NODE_OPTIONS": "--max-old-space-size=768",
+      "startedAt": "2026-12-10T22:40:22.810966+00:00",
+      "finishedAt": "2026-12-10T22:40:23.767386+00:00",
+      "durationSeconds": 0.956,
+      "exitCode": 0,
+      "log": "tests.log"
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "tests/game-client-code-splitting.test.mjs"
+      ],
+      "NODE_OPTIONS": "--max-old-space-size=768",
+      "startedAt": "2026-12-10T22:40:23.767985+00:00",
+      "finishedAt": "2026-12-10T22:40:26.379892+00:00",
+      "durationSeconds": 2.612,
+      "exitCode": 0,
+      "log": "lint.log"
+    }
+  ],
+  "finishedAt": "2026-12-10T22:40:26.380325+00:00",
+  "after": {
+    "tests/game-client-code-splitting.test.mjs": {
+      "bytes": 10943,
+      "sha256": "03a7d37c4b0a79040a6fca0c14990e97a1231b7b77a2288a97abbd709c34cf73"
+    },
+    "app/game/GameClient.tsx": {
+      "bytes": 734424,
+      "sha256": "71dc694f38025cdfceaef9461fdea7d581eed50a40c6e527879f3f8ee23965a2"
+    },
+    "app/game/PitCanvas.tsx": {
+      "bytes": 345660,
+      "sha256": "d783dcee03bd61f2163ee135bb34ecc9ddea3e92e569052b87ef0172a93edb4d"
+    },
+    "package.json": {
+      "bytes": 14564,
+      "sha256": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370"
+    },
+    "package-lock.json": {
+      "bytes": 392816,
+      "sha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+    },
+    "eslint.config.mjs": {
+      "bytes": 3839,
+      "sha256": "5edaa63581b3b29e4fe70d094b5e465f4a97417c9f53dd1ec5fda956bb3e99c9"
+    },
+    "tsconfig.json": {
+      "bytes": 985,
+      "sha256": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba"
+    }
+  },
+  "sourcesUnchanged": true,
+  "passed": true
+}

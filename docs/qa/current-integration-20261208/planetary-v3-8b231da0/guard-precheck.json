@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "kind": "READ_ONLY_GIT_OBJECT_PRECHECK_NOT_CANDIDATE_ADMISSION",
+  "checkedAtUtc": "2026-12-10T23:58:10.559908+00:00",
+  "commits": {
+    "S2": {
+      "commit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+      "tree": "45bb4a74646d21cb58617f093d4083ee68c41ad9",
+      "appTree": "f67b2ff1e9b8ac76a194f8e494abf076f14434ef",
+      "parents": [
+        "ea096803dab2b37b32d1e30ba968820dd75714da"
+      ]
+    },
+    "D": {
+      "commit": "d390d16e99d6abdd9d750ed6e2830df5ee2c6b22",
+      "tree": "0c51d7c0cf0c696cd460ca5dc4afe53b728f49ab",
+      "appTree": "f67b2ff1e9b8ac76a194f8e494abf076f14434ef",
+      "parents": [
+        "70d8f6f58d964b885b858bd61bc6a830b9ae7904"
+      ]
+    },
+    "V3": {
+      "commit": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+      "tree": "be12fa37c88776d20d58ab24a5e74fc5b40a36da",
+      "appTree": "12ddd4dc0f8e8982f97bebbc3c972cbd31496f21",
+      "parents": [
+        "d390d16e99d6abdd9d750ed6e2830df5ee2c6b22"
+      ]
+    }
+  },
+  "summarySource": {
+    "commit": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+    "path": "docs/campagne/planetes-vivantes-20261210/v3/reprise-20261211/verification-summary.json",
+    "gitBlob": "9df26d3ff29bae969edabddcda55aea86bc35e0b"
+  },
+  "protectedFiles": [
+    {
+      "path": "scripts/snapshot-runtime-v113.mjs",
+      "baseBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7",
+      "sourceBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7",
+      "baseBytes": 7690,
+      "sourceBytes": 7690,
+      "baseSha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a",
+      "sourceSha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a",
+      "recordedSha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    },
+    {
+      "path": "scripts/snapshot-runtime-v112.mjs",
+      "baseBlob": "64c4c41362a126cb1d5b630bb06791dae8fab27d",
+      "sourceBlob": "64c4c41362a126cb1d5b630bb06791dae8fab27d",
+      "baseBytes": 10110,
+      "sourceBytes": 10110,
+      "baseSha256": "475da5eebee139d5ef75a193f72334b4f932e60e012562b6b02fcc457b83c012",
+      "sourceSha256": "475da5eebee139d5ef75a193f72334b4f932e60e012562b6b02fcc457b83c012",
+      "recordedSha256": "475da5eebee139d5ef75a193f72334b4f932e60e012562b6b02fcc457b83c012",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "baseBlob": "954518fb03cc893c66d929c1272ef23b58f51bcf",
+      "sourceBlob": "954518fb03cc893c66d929c1272ef23b58f51bcf",
+      "baseBytes": 249086,
+      "sourceBytes": 249086,
+      "baseSha256": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab",
+      "sourceSha256": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab",
+      "recordedSha256": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    },
+    {
+      "path": "docs/v113-runtime-public-inputs.json",
+      "baseBlob": "1cceabe1fa9977b0b7191044331d0a43c710c9aa",
+      "sourceBlob": "1cceabe1fa9977b0b7191044331d0a43c710c9aa",
+      "baseBytes": 209076,
+      "sourceBytes": 209076,
+      "baseSha256": "85a66e6747218b5e6a28e3c1d325601d6213fcb25cb2e8125ad296ac5ed3a385",
+      "sourceSha256": "85a66e6747218b5e6a28e3c1d325601d6213fcb25cb2e8125ad296ac5ed3a385",
+      "recordedSha256": "85a66e6747218b5e6a28e3c1d325601d6213fcb25cb2e8125ad296ac5ed3a385",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    },
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "baseBlob": "a023f7eade7bdcf4722270c36e5aa063b3ea6cf1",
+      "sourceBlob": "a023f7eade7bdcf4722270c36e5aa063b3ea6cf1",
+      "baseBytes": 17377,
+      "sourceBytes": 17377,
+      "baseSha256": "5d3b5b288a1c129fa71291d33c8ad78b092a671a6f7f7a4e0ae3d7749e4753c1",
+      "sourceSha256": "5d3b5b288a1c129fa71291d33c8ad78b092a671a6f7f7a4e0ae3d7749e4753c1",
+      "recordedSha256": "5d3b5b288a1c129fa71291d33c8ad78b092a671a6f7f7a4e0ae3d7749e4753c1",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    },
+    {
+      "path": "scripts/materialize-asset-raccords-20261120.mjs",
+      "baseBlob": "12a63b4132dbf065f907cc47e71b03e0b3557f71",
+      "sourceBlob": "12a63b4132dbf065f907cc47e71b03e0b3557f71",
+      "baseBytes": 26013,
+      "sourceBytes": 26013,
+      "baseSha256": "c850281024f4af7936b288ce1545fd8a48b064666ae96a171250308411f1ed9b",
+      "sourceSha256": "c850281024f4af7936b288ce1545fd8a48b064666ae96a171250308411f1ed9b",
+      "recordedSha256": "c850281024f4af7936b288ce1545fd8a48b064666ae96a171250308411f1ed9b",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    },
+    {
+      "path": "scripts/lib/runtime-candidate-receipt-20261208.mjs",
+      "baseBlob": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a",
+      "sourceBlob": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a",
+      "baseBytes": 2934,
+      "sourceBytes": 2934,
+      "baseSha256": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de",
+      "sourceSha256": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de",
+      "recordedSha256": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    },
+    {
+      "path": ".github/workflows/ship-interior-25d.yml",
+      "baseBlob": "9e5b7055bcfbeb7ea6f88f5a976788ff0699cd8f",
+      "sourceBlob": "9e5b7055bcfbeb7ea6f88f5a976788ff0699cd8f",
+      "baseBytes": 8570,
+      "sourceBytes": 8570,
+      "baseSha256": "2a1bbd098a9ce06829593d2c1c5a2dff06e22b5fdae0f1f27c9a4f14e6afe6de",
+      "sourceSha256": "2a1bbd098a9ce06829593d2c1c5a2dff06e22b5fdae0f1f27c9a4f14e6afe6de",
+      "recordedSha256": "2a1bbd098a9ce06829593d2c1c5a2dff06e22b5fdae0f1f27c9a4f14e6afe6de",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    },
+    {
+      "path": "scripts/lib/exact-runtime-materialization-20261209.mjs",
+      "baseBlob": "2a64f38313cbfe9eaeabd62e72cfd5f14da871b7",
+      "sourceBlob": "2a64f38313cbfe9eaeabd62e72cfd5f14da871b7",
+      "baseBytes": 4680,
+      "sourceBytes": 4680,
+      "baseSha256": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb",
+      "sourceSha256": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb",
+      "recordedSha256": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    },
+    {
+      "path": "tests/runtime-candidate-receipt-20261208.test.mjs",
+      "baseBlob": "3c8d588c3a07bb24c611e3a1b4f7e0d9514255ec",
+      "sourceBlob": "3c8d588c3a07bb24c611e3a1b4f7e0d9514255ec",
+      "baseBytes": 14550,
+      "sourceBytes": 14550,
+      "baseSha256": "bd3e6d666757d6de3950182582de75e187cbaed4ad5838499b6e228687a81d1e",
+      "sourceSha256": "bd3e6d666757d6de3950182582de75e187cbaed4ad5838499b6e228687a81d1e",
+      "recordedSha256": "bd3e6d666757d6de3950182582de75e187cbaed4ad5838499b6e228687a81d1e",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    },
+    {
+      "path": "tests/runtime-fingerprint-bounds-v113.test.mjs",
+      "baseBlob": "267caaa994110cbc15e68399cf9fde7657e7f491",
+      "sourceBlob": "267caaa994110cbc15e68399cf9fde7657e7f491",
+      "baseBytes": 7258,
+      "sourceBytes": 7258,
+      "baseSha256": "ef01534100c8899e5efd9c13b9c8aa2b7e7e6d3ac862c71025f4dbddc35eb55a",
+      "sourceSha256": "ef01534100c8899e5efd9c13b9c8aa2b7e7e6d3ac862c71025f4dbddc35eb55a",
+      "recordedSha256": "ef01534100c8899e5efd9c13b9c8aa2b7e7e6d3ac862c71025f4dbddc35eb55a",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    },
+    {
+      "path": "tests/production-evidence-v112.test.mjs",
+      "baseBlob": "ac38e57811b163d7afb62857632609897c4bd3db",
+      "sourceBlob": "ac38e57811b163d7afb62857632609897c4bd3db",
+      "baseBytes": 7997,
+      "sourceBytes": 7997,
+      "baseSha256": "27326e81936f55b58494dfda734c28eb2ee6fa4d805e34b8ba44a5c1c1e6225e",
+      "sourceSha256": "27326e81936f55b58494dfda734c28eb2ee6fa4d805e34b8ba44a5c1c1e6225e",
+      "recordedSha256": "27326e81936f55b58494dfda734c28eb2ee6fa4d805e34b8ba44a5c1c1e6225e",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    },
+    {
+      "path": "tests/production-evidence-v113.test.mjs",
+      "baseBlob": "5ef4704e733e2501dbb3a628f50e82d234bfde54",
+      "sourceBlob": "5ef4704e733e2501dbb3a628f50e82d234bfde54",
+      "baseBytes": 5788,
+      "sourceBytes": 5788,
+      "baseSha256": "fe74d77ff80cb142be25e1eae1ce1b67fb6959e5a13a59357664989f7433dc17",
+      "sourceSha256": "fe74d77ff80cb142be25e1eae1ce1b67fb6959e5a13a59357664989f7433dc17",
+      "recordedSha256": "fe74d77ff80cb142be25e1eae1ce1b67fb6959e5a13a59357664989f7433dc17",
+      "sameBlob": true,
+      "identicalBytes": true,
+      "recordedSha256Matches": true
+    }
+  ],
+  "checks": {
+    "protectedFileCount": 13,
+    "allThirteenSameBlobsAndBytes": true,
+    "allRecordedSha256Match": true,
+    "DDirectParentIsS2": true,
+    "V3DirectParentIsD": true,
+    "DOnlyChangesAdmissionFolder": true,
+    "DChangedFileCount": 84,
+    "admissionUnchangedInV3": true
+  },
+  "admissionFolder": {
+    "path": "docs/qa/current-integration-20261208",
+    "DTree": "dafc856b654f028d49425f97e8fdffccf62a30df",
+    "V3Tree": "dafc856b654f028d49425f97e8fdffccf62a30df"
+  },
+  "outsideAdmissionChangesInD": [],
+  "scope": "Git objects only; no current worktree inventory read; no generator, tests, CI access, code change or admission performed.",
+  "parentMetadataSource": "Raw commit object headers; avoids shallow checkout parent masking."
+}

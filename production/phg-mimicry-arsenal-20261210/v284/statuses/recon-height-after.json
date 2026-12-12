@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-10T14:56:33.299175+00:00",
+  "finishedAt": "2026-12-10T14:56:35.330157+00:00",
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/isles-recon-target-height-v284.test.mjs",
+    "tests/isles-companion-threats-v268.test.mjs",
+    "tests/isles-companion-world-targets-v268.test.mjs"
+  ],
+  "exitCode": 0,
+  "sourceSha256": {
+    "app/game/isles/islesCompanionTargetV268.ts": "6cdfe0c458000e7bfdf7cef611a977515219f330fc3d3ec776e395c94a1c436e",
+    "app/game/isles/islesPeopleV1.ts": "965833e83c078702f521fdd35cbce8fb46d375a3847be6e31f7ac4df0ef4c358",
+    "app/game/isles/islesFreeHuntV1.ts": "2644a2f15f90a24380757f7fd1f2614f7982f933f2ead5e53416710be7342883",
+    "app/game/isles/islesReverseHuntV1.ts": "f6ca63e8ac9b9cab2aaf78b9ecb697d07aa80f12acb7a84b2dd97e5149516d36",
+    "app/game/isles/islesFaunaV1.ts": "2450143d51df8fc9d8572688a46ce26d44734062bee1097bc3582c95da30e1e4",
+    "tests/isles-recon-target-height-v284.test.mjs": "d6a9c4dfe159a55ff82f74beecf8e0e7cb1fd5f87092f0667ca747f3aea3e22e"
+  },
+  "changedDuringProof": [],
+  "note": "Nine native scout-height cases and the existing companion combat regressions; no browser."
+}

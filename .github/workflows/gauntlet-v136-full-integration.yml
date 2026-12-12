@@ -113,6 +113,7 @@ jobs:
             /dlc/prey-2022/tools/attach-scenery.mjs
             /public/game/amengi-v1/runtime/manifest.json
             /public/game/amengi-v1/production-v2/manifest.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -150,7 +151,7 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
       - name: Browser QA of production actor rig across models, morphologies, poses and facing
-        run: node scripts/qa-gauntlet-pose-v140.mjs
+        run: node --import tsx scripts/qa-gauntlet-pose-v140.mjs
       - name: Preserve real actor pose captures and checks
         if: always()
         uses: actions/upload-artifact@v4

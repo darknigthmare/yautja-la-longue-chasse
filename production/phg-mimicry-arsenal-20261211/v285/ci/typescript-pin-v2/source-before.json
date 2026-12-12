@@ -1,0 +1,35 @@
+{
+  "sourceCommit": "1c23e1f21ea03f189f118fa2b54896fb91181e95",
+  "materializedExactGitObjects": [
+    {
+      "path": "dlc/the-predator-2018/tools/verify_runtime_config.py",
+      "bytes": 7908,
+      "sha256": "278332920f4db256c2a5fcd734d58b62337f3272a8c38bf5812673b01e62e2d7",
+      "gitBlobSha1": "2ea955582c8b546800487aff09a4617a41923b7d"
+    },
+    {
+      "path": "dlc/the-predator-2018/tools/test_runtime_config.py",
+      "bytes": 5216,
+      "sha256": "a4e2264e803eb8845df938f0336d2b62a0c30d2ca077407c0d3a577f891eba48",
+      "gitBlobSha1": "0196d9cadea793e0f91d1d3d8dd3bf770e95e19a"
+    },
+    {
+      "path": "dlc/the-predator-2018/production/integration-20261204/runtime-config-pin.json",
+      "bytes": 3264,
+      "sha256": "cca1ccd5117cf4d9f03a3909b41f912dd584750175d6e6e3568bcdfa2327b3d1",
+      "gitBlobSha1": "734c45ef2e33a831cc5c272d6a61f4bafb86ba87"
+    },
+    {
+      "path": "dlc/the-predator-2018/production/integration-20261208/runtime-config-pin.json",
+      "bytes": 1333,
+      "sha256": "7dcf04955032038c19e0db06ea40fb4143b53e98c16ea22f5468376e968a73a3",
+      "gitBlobSha1": "c8aa1a382ba7d31ec218fb8f16b4845f22fb8367"
+    },
+    {
+      "path": "dlc/the-predator-2018/production/integration-20261209/typescript-config-pin.json",
+      "bytes": 1513,
+      "sha256": "4a0dd98c89f69d3ff78273542e6a4a0509ac65629e554e65dac5fe738a55676e",
+      "gitBlobSha1": "dbaaa276a8cea35b5d52fbbb2e60ba866f2f749c"
+    }
+  ]
+}

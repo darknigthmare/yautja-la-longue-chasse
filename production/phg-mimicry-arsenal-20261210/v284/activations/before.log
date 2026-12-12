@@ -1,0 +1,378 @@
+✖ Jotun's accepted grounded cone uses actual visible 3D contacts, native costs and frozen model metadata (5.888441ms)
+✖ Jotun refuses airborne, jammed and busy activations before paying or heating; a removed mask does not disable its physical wave (1.953857ms)
+✖ Jotun's heat and cooldown persist through a slot change, reject overheating and cool only during simulation (0.511456ms)
+✖ Feral targeting marks only its two nearest visible signatures and never fabricates damage or a projectile (0.510655ms)
+✖ targeting requires a worn working mask and keeps immutable observed positions until their bounded expiry (0.690584ms)
+✖ the shield pays activation once and absorbs only hits with a real frontal attacker direction (0.372027ms)
+✖ shield overload spends only the available energy and collapses; switching and expiry also end the real guard (0.344366ms)
+✖ the independent arm requires its shoulder cannon, pays its own cost and exports the native temporary assistance (0.341312ms)
+✖ Witch deployment creates one physical scout, pays once and refuses repeated F without restoring stock or spending again (0.478887ms)
+✖ a recon pulse has real visible frozen observations and cannot tag a target through a wall (10.803152ms)
+✖ electronic recon rejects initial mask loss or jamming, and an actual link loss stops pulses before finite deactivation (0.367551ms)
+✖ Witch recall consumes its deployed unit; pause, switching and another deployment never create a third unit (2.751312ms)
+✖ Falconer returns physically with the battery it actually has and never recharges at the hunter (3.7317ms)
+✖ recon launch and point commands obey real geometry, range and reserve before any resource changes (2.420115ms)
+✖ a moving scout cannot cross a newly introduced wall or recover remotely through it (0.96154ms)
+✖ death cancels assistance and leaves a finite physical scout without observing or refunding costs (1.400087ms)
+✖ unknown and mismatched visual identities cannot acquire a Jotun wave or an invented recon model (0.606559ms)
+✖ support equipment keeps its genuine wristblade melee fallback instead of inventing damaging shield, arm or drone attacks (4.838308ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 0
+ℹ fail 18
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.914186
+
+✖ failing tests:
+
+test at tests/isles-weapon-activations-v284.test.mjs:24:1
+✖ Jotun's accepted grounded cone uses actual visible 3D contacts, native costs and frozen model metadata (5.888441ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'near',
+  -   'boss'
+  - ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:30:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'near', 'boss' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/isles-weapon-activations-v284.test.mjs:39:1
+✖ Jotun refuses airborne, jammed and busy activations before paying or heating; a removed mask does not disable its physical wave (1.953857ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'sonic'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:46:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'sonic',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/isles-weapon-activations-v284.test.mjs:49:1
+✖ Jotun's heat and cooldown persist through a slot change, reject overheating and cool only during simulation (0.511456ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:53:92)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/isles-weapon-activations-v284.test.mjs:60:1
+✖ Feral targeting marks only its two nearest visible signatures and never fabricates damage or a projectile (0.510655ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - [
+  -   'first',
+  -   'second'
+  - ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:65:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [ 'first', 'second' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/isles-weapon-activations-v284.test.mjs:70:1
+✖ targeting requires a worn working mask and keeps immutable observed positions until their bounded expiry (0.690584ms)
+  TypeError [Error]: G.islesObservedTargetsV284 is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:74:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/isles-weapon-activations-v284.test.mjs:81:1
+✖ the shield pays activation once and absorbs only hits with a real frontal attacker direction (0.372027ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'shield'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:83:57)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'shield',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/isles-weapon-activations-v284.test.mjs:92:1
+✖ shield overload spends only the available energy and collapses; switching and expiry also end the real guard (0.344366ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  100 !== 97.5
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:94:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 100,
+    expected: 97.5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/isles-weapon-activations-v284.test.mjs:103:1
+✖ the independent arm requires its shoulder cannon, pays its own cost and exports the native temporary assistance (0.341312ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'stabilizer'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:107:37)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'stabilizer',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/isles-weapon-activations-v284.test.mjs:113:1
+✖ Witch deployment creates one physical scout, pays once and refuses repeated F without restoring stock or spending again (0.478887ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'recon'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:115:37)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'recon',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/isles-weapon-activations-v284.test.mjs:123:1
+✖ a recon pulse has real visible frozen observations and cannot tag a target through a wall (10.803152ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(out.some(step=>pulses(step).some(pulse=>pulse.kind==="recon"&&pulse.action==="pulse")))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:127:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/isles-weapon-activations-v284.test.mjs:134:1
+✖ electronic recon rejects initial mask loss or jamming, and an actual link loss stops pulses before finite deactivation (0.367551ms)
+  TypeError [Error]: G.islesReconStateV284 is not a function
+      at current (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:22:24)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:136:117)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/isles-weapon-activations-v284.test.mjs:143:1
+✖ Witch recall consumes its deployed unit; pause, switching and another deployment never create a third unit (2.751312ms)
+  TypeError [Error]: G.islesReconStateV284 is not a function
+      at current (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:22:24)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:145:81)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/isles-weapon-activations-v284.test.mjs:153:1
+✖ Falconer returns physically with the battery it actually has and never recharges at the hunter (3.7317ms)
+  TypeError [Error]: G.islesReconStateV284 is not a function
+      at current (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:22:24)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:155:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/isles-weapon-activations-v284.test.mjs:162:1
+✖ recon launch and point commands obey real geometry, range and reserve before any resource changes (2.420115ms)
+  TypeError [Error]: G.islesReconStateV284 is not a function
+      at current (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:22:24)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:166:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/isles-weapon-activations-v284.test.mjs:172:1
+✖ a moving scout cannot cross a newly introduced wall or recover remotely through it (0.96154ms)
+  TypeError [Error]: G.islesReconStateV284 is not a function
+      at current (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:22:24)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:174:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/isles-weapon-activations-v284.test.mjs:182:1
+✖ death cancels assistance and leaves a finite physical scout without observing or refunding costs (1.400087ms)
+  TypeError [Error]: G.islesReconStateV284 is not a function
+      at current (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:22:24)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:185:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/isles-weapon-activations-v284.test.mjs:191:1
+✖ unknown and mismatched visual identities cannot acquire a Jotun wave or an invented recon model (0.606559ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'targeting'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:195:42)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'targeting',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/isles-weapon-activations-v284.test.mjs:198:1
+✖ support equipment keeps its genuine wristblade melee fallback instead of inventing damaging shield, arm or drone attacks (4.838308ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(hit=>hit.weapon==="wristblades"&&hit.contact==="blade"))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-weapon-activations-v284.test.mjs:202:77)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

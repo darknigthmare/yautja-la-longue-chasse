@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "id": 16470599353,
+      "name": "ship-interior-25d-8b231da0f4eb6768df0185f0a6de7b266b076617",
+      "size_in_bytes": 352910,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16470599353",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16470599353/zip",
+      "expired": false,
+      "created_at": "2026-12-11T00:20:38Z",
+      "expires_at": "2026-12-25T00:20:38Z",
+      "updated_at": "2026-12-11T00:20:38Z",
+      "digest": "sha256:393c0c9440b0678acff412259aa15371fa0c509214dba84c173cb37c1e70b2ef",
+      "workflow_run": {
+        "id": 48676331208,
+        "repository_id": 1305104232,
+        "head_repository_id": 1305104232,
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "head_sha": "8b231da0f4eb6768df0185f0a6de7b266b076617"
+      }
+    }
+  ]
+}

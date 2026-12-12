@@ -1,0 +1,10 @@
+{
+  "version": 7,
+  "scope": "Local workflow syntax and maintained admission files only; not a CI execution",
+  "workflow": ".github/workflows/reserve-hunt-tactics.yml",
+  "workflowSha256": "4a258fc998f3a7c46ea5dee7e5d3134799d06923cb289dba48f3c40b0016bc6c",
+  "yamlParsed": true,
+  "typecheckSteps": 5,
+  "regressionSteps": 20,
+  "inventoryGateModified": false
+}

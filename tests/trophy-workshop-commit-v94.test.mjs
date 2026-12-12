@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { build } from 'esbuild';
@@ -6,6 +7,7 @@ export * from './app/game/systems/trophyWorkshopCommitV94';
 export * from './app/game/save';
 export * from './app/game/systems/mimicrySaveReferencesV276';
 export { activeLifeActivityV2 } from './app/game/systems/lifeActivitiesV2';
+export { activeWarpPrototypeSearchV10 } from './app/game/systems/warpPrototypeSearchCampaignV10';
 export { blackGodStatusV162 } from './app/game/systems/blackGodV162';
 export { tribunalAccessV147 } from './app/game/systems/honorTribunalV147';
 export { currentSpaceRescueRecoveryR1EH } from './app/game/systems/spaceRescueRecoveryPresenceR1EH';
@@ -121,6 +123,7 @@ const rescueHelpers=runInNewContext(ts.transpileModule(`${nativeFunction('rescue
 for(const name of ['persist','persistNursery','persistSocialProgress','go','launchMission','resetProgress','confirmCompleteImport','confirmImport','saveManagedCheckpoint','returnToMainMenu','persistExplorationProgress','completeMission','exportComplete','readArchiveFile','openPit','openMap','openStationScreen','openHomeworldService'])test(`actual ${name} cannot discard or overwrite an unconfirmed rite`,async()=>{
  const messages=[],pending={current:{}};
  const env={...rescueDependencies,...rescueHelpers,activeLifeActivityV2:a.activeLifeActivityV2,reserveCapturePendingUpdateRefV1:{current:null},pendingTrophyCommitRef:pending,sessionAliveRef:{current:true},saveRef:{current:a.defaultSave(owner)},setToast:m=>messages.push(m),setSaveTransferMessage:m=>messages.push(m),setCampaignSaveMessage:m=>messages.push(m)};
+ attachGameClientPlanetaryWriteV1(env);
  env.entry={ownerCreatedAt:owner};env.mimicryWriteAttemptRefV276={current:null};
  env.retainUnchangedSaveReferencesV276=a.retainUnchangedSaveReferencesV276;
  for(const dependency of ['reconcileMimicryAttemptV276','writeCampaignAfterMimicryV276']){
@@ -129,6 +132,7 @@ for(const name of ['persist','persistNursery','persistSocialProgress','go','laun
  }
  // These callbacks check campaign access before they reach the rite guard.
  env.blackGodStatusV162 = a.blackGodStatusV162;
+ env.activeWarpPrototypeSearchV10 = a.activeWarpPrototypeSearchV10;
  env.tribunalAccessV147 = a.tribunalAccessV147;
  env.normalizeSpaceRoutesV159 = a.normalizeSpaceRoutesV159;
  // These callbacks also read the current location before the rite guard to

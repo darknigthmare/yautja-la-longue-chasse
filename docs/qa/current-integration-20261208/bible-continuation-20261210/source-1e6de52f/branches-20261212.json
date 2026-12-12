@@ -1,0 +1,186 @@
+{
+  "sourceCommit": "1e6de52f55bd09998e2cdf5aeca743918fe9a369",
+  "observed": "2026-12-12 14:19:55 UTC",
+  "pulls": [
+    {
+      "pull": 312,
+      "head": "d3555d1ccb81f62170ff89967845527291d1f248",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "target": "main",
+      "common": "d3555d1ccb81f62170ff89967845527291d1f248",
+      "headOnly": 0,
+      "sourceOnly": 205
+    },
+    {
+      "pull": 314,
+      "head": "3727c5731766a7e4d6f0da9663222e33427b782d",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "47e43fe35612d761af98f25980b3b424db43290c",
+      "target": "main",
+      "common": "3727c5731766a7e4d6f0da9663222e33427b782d",
+      "headOnly": 0,
+      "sourceOnly": 206
+    },
+    {
+      "pull": 315,
+      "head": "6ca7b965a291f98d40f6da19bf171826146d69cb",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "47e43fe35612d761af98f25980b3b424db43290c",
+      "target": "main",
+      "common": "6ca7b965a291f98d40f6da19bf171826146d69cb",
+      "headOnly": 0,
+      "sourceOnly": 207
+    },
+    {
+      "pull": 316,
+      "head": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+      "target": "main",
+      "common": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd",
+      "headOnly": 0,
+      "sourceOnly": 218
+    },
+    {
+      "pull": 317,
+      "head": "4c31caa92b05a2168562d6d2577de329d94585b1",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+      "target": "main",
+      "common": "4c31caa92b05a2168562d6d2577de329d94585b1",
+      "headOnly": 0,
+      "sourceOnly": 213
+    },
+    {
+      "pull": 318,
+      "head": "f69c3aee22d9f8ff9bc044614dd1a27c61b278ff",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "47e43fe35612d761af98f25980b3b424db43290c",
+      "target": "main",
+      "common": "f69c3aee22d9f8ff9bc044614dd1a27c61b278ff",
+      "headOnly": 0,
+      "sourceOnly": 208
+    },
+    {
+      "pull": 319,
+      "head": "8614c588ea7833916acb2eb244baea0817f4e8e7",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "47e43fe35612d761af98f25980b3b424db43290c",
+      "target": "main",
+      "common": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+      "headOnly": 2,
+      "sourceOnly": 214
+    },
+    {
+      "pull": 320,
+      "head": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "47e43fe35612d761af98f25980b3b424db43290c",
+      "target": "main",
+      "common": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+      "headOnly": 0,
+      "sourceOnly": 216
+    },
+    {
+      "pull": 321,
+      "head": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "47e43fe35612d761af98f25980b3b424db43290c",
+      "target": "main",
+      "common": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "headOnly": 0,
+      "sourceOnly": 110
+    },
+    {
+      "pull": 322,
+      "head": "996d823b2fe581a4d63eeafd552324fe46b87220",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "47e43fe35612d761af98f25980b3b424db43290c",
+      "target": "main",
+      "common": "996d823b2fe581a4d63eeafd552324fe46b87220",
+      "headOnly": 0,
+      "sourceOnly": 199
+    },
+    {
+      "pull": 323,
+      "head": "8514df207b70322758e99a7c1e5422982b70aa2a",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "47e43fe35612d761af98f25980b3b424db43290c",
+      "target": "main",
+      "common": "f5e3425effbe0f694855f8eafced65f6c170a749",
+      "headOnly": 3,
+      "sourceOnly": 212
+    },
+    {
+      "pull": 324,
+      "head": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
+      "base": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "apiBase": "a7fc0084ca74bf8974ec9629da40019b8034bb28",
+      "target": "integration/resume-github-3-20261210",
+      "common": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
+      "headOnly": 0,
+      "sourceOnly": 162
+    },
+    {
+      "pull": 326,
+      "head": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02",
+      "base": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+      "apiBase": "1c3aba1c86959b0820d27523ab14ccc88dc830ac",
+      "target": "codex/bible-continuation-phase2-20261210",
+      "common": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02",
+      "headOnly": 0,
+      "sourceOnly": 117
+    },
+    {
+      "pull": 327,
+      "head": "67a26f2a5497ce3f5a810d02876358d5f003a810",
+      "base": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+      "apiBase": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+      "target": "codex/bible-continuation-phase2-20261210",
+      "common": "67a26f2a5497ce3f5a810d02876358d5f003a810",
+      "headOnly": 0,
+      "sourceOnly": 109
+    },
+    {
+      "pull": 328,
+      "head": "dbc52b7e58f76213b06b17d4a7d3494953915f2c",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "target": "main",
+      "common": "dbc52b7e58f76213b06b17d4a7d3494953915f2c",
+      "headOnly": 0,
+      "sourceOnly": 6
+    },
+    {
+      "pull": 329,
+      "head": "c893a24a729e3b0fe0020b0af147af84bd232dea",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "target": "main",
+      "common": "c893a24a729e3b0fe0020b0af147af84bd232dea",
+      "headOnly": 0,
+      "sourceOnly": 214
+    },
+    {
+      "pull": 330,
+      "head": "6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "target": "main",
+      "common": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "headOnly": 2,
+      "sourceOnly": 217
+    },
+    {
+      "pull": 331,
+      "head": "3f132911b587346c148174a20d2a79a1cf47dc45",
+      "base": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "apiBase": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "target": "main",
+      "common": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "headOnly": 3,
+      "sourceOnly": 217
+    }
+  ]
+}

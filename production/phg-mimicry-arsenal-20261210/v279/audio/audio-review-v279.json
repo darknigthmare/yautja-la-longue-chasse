@@ -1,0 +1,78 @@
+{
+  "schema": "v279-audio-lifecycle-review-1",
+  "baseCommit": "145ab27bdcbde05a74589a08af264ba67c287207",
+  "status": "production-and-regression-test-frozen",
+  "sources": {
+    "app/game/systems/sceneAudio.ts": "28630979b9619b42c18eb87f2523ccc4a963020418e5ea5fba372d3547812a79",
+    "app/game/systems/yautjaVocalAudio.ts": "02a4eca14f60c195950bf5ba2b44b2d8503b0a964dfe3aa60eb65baac05115f7",
+    "app/game/systems/mimicryAudioV275.ts": "0a3f36b253855abd606148e08341784a45487fdf8c2b0485935ee5b64bc5249a",
+    "app/game/systems/mimicryPreviewV277.ts": "e6c63f8ad0ea8613fc0f602148392a322a260aa8f8cc1e50539ec98ce92adb97",
+    "tests/mimicry-lifecycle-v279.test.mjs": "21a7a711fa922971b5552bf5c850eda015d1b98596cdd41192c574978ac91e47"
+  },
+  "findings": [
+    {
+      "id": "ended-recording-preview",
+      "before": "All three project MP3s end before the 8-second simulation deadline; preview remains playing and the next same-clip click only stops stale state.",
+      "after": "Native source completion releases the owned channel and the next explicit click starts one new recording.",
+      "proofBefore": "preview-end-before.json",
+      "proofAfter": "preview-end-after-portable.json"
+    },
+    {
+      "id": "ended-vocal-receipt",
+      "before": "The click receipt remains valid after its last scheduled source ends; finished high-priority vocal state can still suppress a new cue.",
+      "after": "Receipt validity and active priority follow remaining owned sources; authored durations and cooldowns remain unchanged.",
+      "proofBefore": "preview-end-before.json",
+      "proofAfter": "preview-end-after-portable.json"
+    },
+    {
+      "id": "observed-audio-interruption",
+      "before": "Native AudioContext suspension invalidates a Yautja receipt without stopping its sources; resuming restores the old sound. Recorded preview also stays playing.",
+      "after": "Observing an unavailable owner stops and disconnects owned sources, invalidates the receipt and releases the preview. Audio resume alone remains silent.",
+      "proofBefore": "audio-interruption-before.json",
+      "proofAfter": "audio-interruption-after.json"
+    }
+  ],
+  "verification": {
+    "focusedTests": {
+      "passed": 66,
+      "failed": 0,
+      "newTests": 11,
+      "log": "audio-focused-after.log",
+      "baselineNewSuite": {
+        "passed": 2,
+        "failed": 8,
+        "tests": 10,
+        "note": "Initial 10-case regression suite was run before production changes; the native face integration case was added afterwards.",
+        "log": "lifecycle-before.log"
+      }
+    },
+    "nativeDecodedMp3": {
+      "passed": 7,
+      "total": 7,
+      "durations": {
+        "congo-releve": 4.655083333333334,
+        "congo-pirogue": 3.83075,
+        "congo-guetteur": 4.0107083333333335
+      }
+    },
+    "liveNativeInterruption": {
+      "passed": 8,
+      "total": 8,
+      "afterResumeRms": {
+        "recorded-preview": 0,
+        "yautja-receipt": 0
+      }
+    }
+  },
+  "scripts": {
+    "verify-preview-end.mjs": "8cdb7fa3790ca1bf2bcb2cce2bf27e7126db0880bc939c18c91b8c42aa2e6cc9",
+    "verify-audio-interruption.mjs": "d5007e0a552d773e32918d5a33299c6b068b315a0e26706ff6e2a0dd96a24b49"
+  },
+  "limits": [
+    "No mounted HuntCanvas UI pass claimed here; root owns the global verification.",
+    "Native browser audio availability is observed through the existing owner graph contract; no extra game AudioContext is added.",
+    "Older custom ports without isPlaying preserve their bounded simulation deadline.",
+    "No authored recording, envelope, preset duration, trap pulse cadence, inventory or golden artifact changed.",
+    "A preliminary interruption calibration used a synthetic recorded take also for the Yautja slot; that raw result is preserved separately and is not the final synthesis evidence."
+  ]
+}

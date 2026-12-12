@@ -1,0 +1,594 @@
+{
+  "generatedAt": "2026-12-10T08:20:56.166500+00:00",
+  "sourceRef": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "method": "Exact blob bytes decoded with Pillow; eight-neighbour connected components over alpha; source-pixel projection using production solveHunterRig idle phase .37; no source image edits.",
+  "confirmedDetachedOldJawIslands": [
+    {
+      "morph": "elder",
+      "source": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-front.webp",
+      "sha": "e46292e96211cb1d6b59d75a758cbe9706e86379",
+      "originalBytesSha256": "9b4cc3715f8d1aab0e848092a58090699457e55b772e1859657ee807addcd0e5",
+      "size": [
+        256,
+        384
+      ],
+      "detachedIsland": {
+        "boundsInclusive": [
+          176,
+          95,
+          183,
+          103
+        ],
+        "nonzeroAlphaPixels": 47,
+        "alphaOver16Pixels": 45,
+        "alphaOver128Pixels": 23,
+        "maxAlpha": 253
+      },
+      "legacyHeadOverlapPixels": 17,
+      "legacyHeadExactRgbaMatches": 17,
+      "minimalClipKeepRectangles": [
+        [
+          0,
+          0,
+          176,
+          384
+        ],
+        [
+          184,
+          0,
+          72,
+          384
+        ],
+        [
+          176,
+          104,
+          8,
+          280
+        ]
+      ],
+      "otherNontransparentPixelsRemoved": 0,
+      "recommendedScope": "Upper-arm-front anatomical render clip, matching the existing Super mechanism. The connected torso protrusion is excluded from this correction.",
+      "mainComponentPixelsBefore": 1767,
+      "mainComponentPixelsAfter": 1767,
+      "totalNontransparentPixelsBefore": 1814,
+      "totalNontransparentPixelsAfter": 1767,
+      "removedPixelsAreExactlyDetachedComponent": true,
+      "removedPixels": [
+        {
+          "x": 182,
+          "y": 95,
+          "alpha": 136
+        },
+        {
+          "x": 183,
+          "y": 95,
+          "alpha": 30
+        },
+        {
+          "x": 176,
+          "y": 96,
+          "alpha": 18
+        },
+        {
+          "x": 177,
+          "y": 96,
+          "alpha": 96
+        },
+        {
+          "x": 178,
+          "y": 96,
+          "alpha": 197
+        },
+        {
+          "x": 179,
+          "y": 96,
+          "alpha": 241
+        },
+        {
+          "x": 180,
+          "y": 96,
+          "alpha": 253
+        },
+        {
+          "x": 181,
+          "y": 96,
+          "alpha": 235
+        },
+        {
+          "x": 182,
+          "y": 96,
+          "alpha": 142
+        },
+        {
+          "x": 183,
+          "y": 96,
+          "alpha": 35
+        },
+        {
+          "x": 177,
+          "y": 97,
+          "alpha": 41
+        },
+        {
+          "x": 178,
+          "y": 97,
+          "alpha": 125
+        },
+        {
+          "x": 179,
+          "y": 97,
+          "alpha": 212
+        },
+        {
+          "x": 180,
+          "y": 97,
+          "alpha": 249
+        },
+        {
+          "x": 181,
+          "y": 97,
+          "alpha": 236
+        },
+        {
+          "x": 182,
+          "y": 97,
+          "alpha": 149
+        },
+        {
+          "x": 183,
+          "y": 97,
+          "alpha": 42
+        },
+        {
+          "x": 177,
+          "y": 98,
+          "alpha": 8
+        },
+        {
+          "x": 178,
+          "y": 98,
+          "alpha": 78
+        },
+        {
+          "x": 179,
+          "y": 98,
+          "alpha": 190
+        },
+        {
+          "x": 180,
+          "y": 98,
+          "alpha": 245
+        },
+        {
+          "x": 181,
+          "y": 98,
+          "alpha": 237
+        },
+        {
+          "x": 182,
+          "y": 98,
+          "alpha": 154
+        },
+        {
+          "x": 183,
+          "y": 98,
+          "alpha": 45
+        },
+        {
+          "x": 178,
+          "y": 99,
+          "alpha": 59
+        },
+        {
+          "x": 179,
+          "y": 99,
+          "alpha": 176
+        },
+        {
+          "x": 180,
+          "y": 99,
+          "alpha": 241
+        },
+        {
+          "x": 181,
+          "y": 99,
+          "alpha": 233
+        },
+        {
+          "x": 182,
+          "y": 99,
+          "alpha": 149
+        },
+        {
+          "x": 183,
+          "y": 99,
+          "alpha": 43
+        },
+        {
+          "x": 178,
+          "y": 100,
+          "alpha": 47
+        },
+        {
+          "x": 179,
+          "y": 100,
+          "alpha": 154
+        },
+        {
+          "x": 180,
+          "y": 100,
+          "alpha": 226
+        },
+        {
+          "x": 181,
+          "y": 100,
+          "alpha": 207
+        },
+        {
+          "x": 182,
+          "y": 100,
+          "alpha": 114
+        },
+        {
+          "x": 183,
+          "y": 100,
+          "alpha": 29
+        },
+        {
+          "x": 178,
+          "y": 101,
+          "alpha": 23
+        },
+        {
+          "x": 179,
+          "y": 101,
+          "alpha": 95
+        },
+        {
+          "x": 180,
+          "y": 101,
+          "alpha": 163
+        },
+        {
+          "x": 181,
+          "y": 101,
+          "alpha": 132
+        },
+        {
+          "x": 182,
+          "y": 101,
+          "alpha": 53
+        },
+        {
+          "x": 179,
+          "y": 102,
+          "alpha": 27
+        },
+        {
+          "x": 180,
+          "y": 102,
+          "alpha": 71
+        },
+        {
+          "x": 181,
+          "y": 102,
+          "alpha": 55
+        },
+        {
+          "x": 182,
+          "y": 102,
+          "alpha": 11
+        },
+        {
+          "x": 180,
+          "y": 103,
+          "alpha": 28
+        },
+        {
+          "x": 181,
+          "y": 103,
+          "alpha": 19
+        }
+      ]
+    },
+    {
+      "morph": "feral",
+      "source": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-front.webp",
+      "sha": "13233beb9bfcfddaeaeb697c6cdea0f815fd634d",
+      "originalBytesSha256": "0d34cfa1a55d912830d3079037996b61e14096894b2e265d2c426ba5b44d5f75",
+      "size": [
+        256,
+        384
+      ],
+      "detachedIsland": {
+        "boundsInclusive": [
+          181,
+          94,
+          185,
+          98
+        ],
+        "nonzeroAlphaPixels": 16,
+        "alphaOver16Pixels": 12,
+        "alphaOver128Pixels": 3,
+        "maxAlpha": 203
+      },
+      "legacyHeadOverlapPixels": 13,
+      "legacyHeadExactRgbaMatches": 13,
+      "minimalClipKeepRectangles": [
+        [
+          0,
+          0,
+          181,
+          384
+        ],
+        [
+          186,
+          0,
+          70,
+          384
+        ],
+        [
+          181,
+          99,
+          5,
+          285
+        ]
+      ],
+      "otherNontransparentPixelsRemoved": 0,
+      "recommendedScope": "Upper-arm-front anatomical render clip, matching the existing Super mechanism. The connected torso protrusion is excluded from this correction.",
+      "mainComponentPixelsBefore": 1852,
+      "mainComponentPixelsAfter": 1852,
+      "totalNontransparentPixelsBefore": 1868,
+      "totalNontransparentPixelsAfter": 1852,
+      "removedPixelsAreExactlyDetachedComponent": true,
+      "removedPixels": [
+        {
+          "x": 185,
+          "y": 94,
+          "alpha": 19
+        },
+        {
+          "x": 183,
+          "y": 95,
+          "alpha": 203
+        },
+        {
+          "x": 184,
+          "y": 95,
+          "alpha": 98
+        },
+        {
+          "x": 185,
+          "y": 95,
+          "alpha": 11
+        },
+        {
+          "x": 181,
+          "y": 96,
+          "alpha": 53
+        },
+        {
+          "x": 182,
+          "y": 96,
+          "alpha": 155
+        },
+        {
+          "x": 183,
+          "y": 96,
+          "alpha": 155
+        },
+        {
+          "x": 184,
+          "y": 96,
+          "alpha": 69
+        },
+        {
+          "x": 185,
+          "y": 96,
+          "alpha": 8
+        },
+        {
+          "x": 181,
+          "y": 97,
+          "alpha": 28
+        },
+        {
+          "x": 182,
+          "y": 97,
+          "alpha": 80
+        },
+        {
+          "x": 183,
+          "y": 97,
+          "alpha": 58
+        },
+        {
+          "x": 184,
+          "y": 97,
+          "alpha": 20
+        },
+        {
+          "x": 181,
+          "y": 98,
+          "alpha": 10
+        },
+        {
+          "x": 182,
+          "y": 98,
+          "alpha": 28
+        },
+        {
+          "x": 183,
+          "y": 98,
+          "alpha": 11
+        }
+      ]
+    }
+  ],
+  "elderTorsoProtrusion": {
+    "source": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/torso.webp",
+    "sha": "fc27b84c5a09887c115a8cf3d4fb60805b4848f1",
+    "connectedToTorso": true,
+    "samplePixels": [
+      {
+        "source": [
+          149,
+          99
+        ],
+        "rgba": [
+          248,
+          236,
+          190,
+          255
+        ],
+        "legacyHeadRgba": [
+          248,
+          236,
+          190,
+          255
+        ],
+        "captureDomApprox": [
+          169.62,
+          267.636
+        ]
+      },
+      {
+        "source": [
+          150,
+          99
+        ],
+        "rgba": [
+          255,
+          255,
+          235,
+          255
+        ],
+        "legacyHeadRgba": [
+          255,
+          255,
+          235,
+          255
+        ],
+        "captureDomApprox": [
+          171.62,
+          267.662
+        ]
+      },
+      {
+        "source": [
+          150,
+          100
+        ],
+        "rgba": [
+          255,
+          255,
+          229,
+          255
+        ],
+        "legacyHeadRgba": [
+          255,
+          255,
+          229,
+          255
+        ],
+        "captureDomApprox": [
+          171.594,
+          269.662
+        ]
+      },
+      {
+        "source": [
+          150,
+          101
+        ],
+        "rgba": [
+          255,
+          255,
+          230,
+          255
+        ],
+        "legacyHeadRgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "captureDomApprox": [
+          171.568,
+          271.662
+        ]
+      },
+      {
+        "source": [
+          150,
+          102
+        ],
+        "rgba": [
+          255,
+          255,
+          233,
+          255
+        ],
+        "legacyHeadRgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "captureDomApprox": [
+          171.542,
+          273.661
+        ]
+      },
+      {
+        "source": [
+          150,
+          103
+        ],
+        "rgba": [
+          255,
+          255,
+          253,
+          255
+        ],
+        "legacyHeadRgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "captureDomApprox": [
+          171.515,
+          275.661
+        ]
+      },
+      {
+        "source": [
+          150,
+          104
+        ],
+        "rgba": [
+          220,
+          195,
+          147,
+          255
+        ],
+        "legacyHeadRgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "captureDomApprox": [
+          171.489,
+          277.661
+        ]
+      }
+    ],
+    "recommendation": "Source and old-jaw continuity confirmed; no broad clip recommended because the protrusion is attached to torso pixels. Requires a reviewed exact boundary."
+  },
+  "sourceHeads": "The visible protrusions are located in the old body cutouts. Reference head PNGs have no corresponding substantial detached components; only sparse low-alpha edge pixels.",
+  "sourceImagesModified": false,
+  "schemaVersion": 1,
+  "correctionDecision": "Extend the existing upper-arm-front render clipping for Elder and Feral. Preserve the connected Elder torso protrusion; no source image edits."
+}

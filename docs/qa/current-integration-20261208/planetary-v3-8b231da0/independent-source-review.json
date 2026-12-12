@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_SOURCE_PRECHECK_ONLY",
+  "checkedAtUtc": "2026-12-11T00:39:36.634405+00:00",
+  "reviewer": "/root/planet_inventory_review",
+  "commits": {
+    "V3": {
+      "commit": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+      "tree": "be12fa37c88776d20d58ab24a5e74fc5b40a36da",
+      "parents": [
+        "d390d16e99d6abdd9d750ed6e2830df5ee2c6b22"
+      ],
+      "appTree": "12ddd4dc0f8e8982f97bebbc3c972cbd31496f21"
+    },
+    "D": {
+      "commit": "d390d16e99d6abdd9d750ed6e2830df5ee2c6b22",
+      "tree": "0c51d7c0cf0c696cd460ca5dc4afe53b728f49ab",
+      "parents": [
+        "70d8f6f58d964b885b858bd61bc6a830b9ae7904"
+      ],
+      "appTree": "f67b2ff1e9b8ac76a194f8e494abf076f14434ef"
+    },
+    "S2": {
+      "commit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+      "tree": "45bb4a74646d21cb58617f093d4083ee68c41ad9",
+      "parents": [
+        "ea096803dab2b37b32d1e30ba968820dd75714da"
+      ],
+      "appTree": "f67b2ff1e9b8ac76a194f8e494abf076f14434ef"
+    }
+  },
+  "baseInventory": {
+    "bytes": 1300420,
+    "sha256": "078087e36b5f8daf4cf2bd18388b9003809275dfd73d008e313a8d797d037242",
+    "gitBlob": "6d92749665140aca44b6b9e134ababf6e3bf3ec0"
+  },
+  "expectedFiles": 6714,
+  "expectedInputBytes": 2761235683,
+  "added": [
+    "app/game/huntPlanetaryFaunaSpriteV3.ts",
+    "app/game/systems/planetaryExpeditionV3.ts",
+    "app/game/systems/planetaryFaunaV3.ts",
+    "app/game/systems/planetarySceneCheckpointV3.ts"
+  ],
+  "modified": [
+    ".github/workflows/player-prosthetics-v1.yml",
+    "app/dev/recent-additions.ts",
+    "app/game/GameClient.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/PlanetaryExpeditionV1.tsx",
+    "app/game/save.ts",
+    "app/game/systems/huntAuthoredObjectivesV1.ts",
+    "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+    "app/game/systems/planetaryJournalV2.ts",
+    "app/game/systems/planetaryPersistenceV1.ts",
+    "app/game/systems/planetaryRegionsV2.ts",
+    "app/game/types.ts"
+  ],
+  "removed": [],
+  "unchangedRowsAndGitObjects": 6698,
+  "unchangedPublicRowsAndGitObjects": 1796,
+  "allApplicationFilesIncludedInExpectedSet": true,
+  "delta": [
+    {
+      "path": ".github/workflows/player-prosthetics-v1.yml",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "07d880bff111e292e8ee671b94a833ab1be5e132",
+        "bytes": 19677,
+        "sha256": "f38c64f5efaf08cf35da949188d3dc6a78b92450b8a47829de67279a1bf8671a"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "fd3f43c4ba63783c7e88a83d9af0faf4b3cf37bf",
+        "bytes": 19431,
+        "sha256": "8405a290e683faa3a8a53dd2163beff15528af0ca436a2961745982266e07b65"
+      }
+    },
+    {
+      "path": "app/dev/recent-additions.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "4fb052803d13c73252373ed6cc4f3bb8e6e3b1fa",
+        "bytes": 15755,
+        "sha256": "20bd3c791274ec5ef97fb6423610c80553342eff9d3e9816b698444abc6e212f"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "fc75020a8ddc1ff44b6dc80f276d671b89a6646c",
+        "bytes": 15440,
+        "sha256": "0e9ae36dad949d26d2232970ebdd718167d260e0f5d2c5917e375d0d9c4b549f"
+      }
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "3684596336616220733be960ac05a7a28b381462",
+        "bytes": 729524,
+        "sha256": "55f5106560d7d1d08b1f5f4001332b58ffe6d7b4cf4fc32e9fa7334242e7a0a6"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "6ff73bddf7e209117006ab962e38d9fa838e5f19",
+        "bytes": 729095,
+        "sha256": "a81bab8f6ea6e0de33a5b4a2075d60c89e73562b29483b61aaa5ebeb399ed743"
+      }
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "c75291348cd4ed63bc0af18a3fda2c753b6fdfb0",
+        "bytes": 1042284,
+        "sha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "11ac5e850c299dffdc751a67e8b1cc7b1ec81c62",
+        "bytes": 1037565,
+        "sha256": "99d4e43e3bf92882a97f191d62fd207146cae7ae9114a6bcb1987f8bdae949b1"
+      }
+    },
+    {
+      "path": "app/game/PlanetaryExpeditionV1.tsx",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "d5db364580e5f63f2c8ea5f44d3f1c47b1329647",
+        "bytes": 19900,
+        "sha256": "bcfcda435bed4259ce498bbafcc6b8b7b04065210b6865641ede76d6fdd4ea8e"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "88ba83a0810fde8043c93333a3c4816258a61da9",
+        "bytes": 16931,
+        "sha256": "3d332361b459b16405cb59cccba3ba66015a24d9131c20776cba3201e88d478d"
+      }
+    },
+    {
+      "path": "app/game/huntPlanetaryFaunaSpriteV3.ts",
+      "change": "added",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "2c014e5e247c2de93b3b66dc8ddc4ca79cccaeb2",
+        "bytes": 4903,
+        "sha256": "dd363799cce722ddfee91b20837755bc1a0296f520022f4c1531155dfc96a640"
+      }
+    },
+    {
+      "path": "app/game/save.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "e7e773edea6ca28d4630a21799ff81eb69102767",
+        "bytes": 186110,
+        "sha256": "06fb1a4d75ab4e81898dc9a8fd1e0b235765d93fc98e6e247dc60493e241a28f"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "feaa56200d677b5c370e4ddf0b00999f58ceb006",
+        "bytes": 186110,
+        "sha256": "48c7de5241776ab89b57e4228d9eee29774b381ea087c75956fa51e2a9585490"
+      }
+    },
+    {
+      "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "7f18e60309dae6ae9f92a5d4d326924ed4b1a88e",
+        "bytes": 20277,
+        "sha256": "3091c97783e4c5765fce9b6c39824855988e60b091914af6313708b5da1d9c02"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "757d8cd78651d73d6398be892475af14a91340a1",
+        "bytes": 19433,
+        "sha256": "32cd28f84415010f20d3f24372c8d3d0542da0f17325a7480c71473252af5550"
+      }
+    },
+    {
+      "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "6862521dc85c23464287dc79a1c3102fbbf87b6f",
+        "bytes": 39101,
+        "sha256": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "47251110330088386604a549ea4ee38fc121efec",
+        "bytes": 38051,
+        "sha256": "c3a022a408e8cfdc9842c5d5f024dbed4389a7ffe3a1c33dc8851a251e72e9ea"
+      }
+    },
+    {
+      "path": "app/game/systems/planetaryExpeditionV3.ts",
+      "change": "added",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "158bb1b1f2405035c5a26f1392379e1965751e94",
+        "bytes": 35635,
+        "sha256": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c"
+      }
+    },
+    {
+      "path": "app/game/systems/planetaryFaunaV3.ts",
+      "change": "added",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "d6715cf884a1762a095da69fe68d30caa504f9da",
+        "bytes": 13971,
+        "sha256": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11"
+      }
+    },
+    {
+      "path": "app/game/systems/planetaryJournalV2.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "47b9d1f89db21535cecb4fb44f2564b9bcb0bb12",
+        "bytes": 1731,
+        "sha256": "dd2ab1980341b53d455015a4afea000a10c64a9e38470a7b100b638ea8ce18d8"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "3e33fb62ba1ec1b87702ca2037e6086b18b79dcc",
+        "bytes": 1145,
+        "sha256": "8e81b21fb70af2935bdf90d81a93ce25f72c9b62edbc4832f96c5092e3faaade"
+      }
+    },
+    {
+      "path": "app/game/systems/planetaryPersistenceV1.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "b9d9ae17b09b841359331b318173115889883f51",
+        "bytes": 5888,
+        "sha256": "b02e04af530a8e48d72db71f09b2db256e6be03ff7eae7e5b9cb4502ab1b63bf"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "b1b17b4d7b88a1cfb0cbbdad80f47065c97cacf7",
+        "bytes": 5663,
+        "sha256": "e8820fe15ad9986c72303af4c3307a14607bc99cd99d17b27aa93ce4346cafbf"
+      }
+    },
+    {
+      "path": "app/game/systems/planetaryRegionsV2.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "f04e67ae3658e7307377d13aa7c8eec388cd94d7",
+        "bytes": 4711,
+        "sha256": "0ee397069b839a434e2a815474946a8ed5a91dfd8c95395c22105c63043e1a6c"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "81de15b066cd9d79353b3b5c248ddb6eb09fab12",
+        "bytes": 4702,
+        "sha256": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870"
+      }
+    },
+    {
+      "path": "app/game/systems/planetarySceneCheckpointV3.ts",
+      "change": "added",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "e16dc65da2fcde607f61dbeb628697d67b0475f6",
+        "bytes": 10493,
+        "sha256": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d"
+      }
+    },
+    {
+      "path": "app/game/types.ts",
+      "change": "modified",
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "5bbe0081ff67959e42d995776d68365f0786f366",
+        "bytes": 42100,
+        "sha256": "3f4682367a1cca8a86b6707440b113e5e1b212b8b94c7994fc6d0e6aa7bd2dfd"
+      },
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "933c59b43d101d2a4062b4153cca0823b5056486",
+        "bytes": 41915,
+        "sha256": "88f9a332d88f82be3f1e6748d47ae728a763f4a7dfbe10b046635a61034361ef"
+      }
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "scripts/snapshot-runtime-v113.mjs",
+      "bytes": 7690,
+      "sha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a",
+      "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "scripts/snapshot-runtime-v112.mjs",
+      "bytes": 10110,
+      "sha256": "475da5eebee139d5ef75a193f72334b4f932e60e012562b6b02fcc457b83c012",
+      "gitBlob": "64c4c41362a126cb1d5b630bb06791dae8fab27d",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 249086,
+      "sha256": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab",
+      "gitBlob": "954518fb03cc893c66d929c1272ef23b58f51bcf",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "docs/v113-runtime-public-inputs.json",
+      "bytes": 209076,
+      "sha256": "85a66e6747218b5e6a28e3c1d325601d6213fcb25cb2e8125ad296ac5ed3a385",
+      "gitBlob": "1cceabe1fa9977b0b7191044331d0a43c710c9aa",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "bytes": 17377,
+      "sha256": "5d3b5b288a1c129fa71291d33c8ad78b092a671a6f7f7a4e0ae3d7749e4753c1",
+      "gitBlob": "a023f7eade7bdcf4722270c36e5aa063b3ea6cf1",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "scripts/materialize-asset-raccords-20261120.mjs",
+      "bytes": 26013,
+      "sha256": "c850281024f4af7936b288ce1545fd8a48b064666ae96a171250308411f1ed9b",
+      "gitBlob": "12a63b4132dbf065f907cc47e71b03e0b3557f71",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "scripts/lib/runtime-candidate-receipt-20261208.mjs",
+      "bytes": 2934,
+      "sha256": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de",
+      "gitBlob": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": ".github/workflows/ship-interior-25d.yml",
+      "bytes": 8570,
+      "sha256": "2a1bbd098a9ce06829593d2c1c5a2dff06e22b5fdae0f1f27c9a4f14e6afe6de",
+      "gitBlob": "9e5b7055bcfbeb7ea6f88f5a976788ff0699cd8f",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "scripts/lib/exact-runtime-materialization-20261209.mjs",
+      "bytes": 4680,
+      "sha256": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb",
+      "gitBlob": "2a64f38313cbfe9eaeabd62e72cfd5f14da871b7",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "tests/runtime-candidate-receipt-20261208.test.mjs",
+      "bytes": 14550,
+      "sha256": "bd3e6d666757d6de3950182582de75e187cbaed4ad5838499b6e228687a81d1e",
+      "gitBlob": "3c8d588c3a07bb24c611e3a1b4f7e0d9514255ec",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "tests/runtime-fingerprint-bounds-v113.test.mjs",
+      "bytes": 7258,
+      "sha256": "ef01534100c8899e5efd9c13b9c8aa2b7e7e6d3ac862c71025f4dbddc35eb55a",
+      "gitBlob": "267caaa994110cbc15e68399cf9fde7657e7f491",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "tests/production-evidence-v112.test.mjs",
+      "bytes": 7997,
+      "sha256": "27326e81936f55b58494dfda734c28eb2ee6fa4d805e34b8ba44a5c1c1e6225e",
+      "gitBlob": "ac38e57811b163d7afb62857632609897c4bd3db",
+      "identicalBytes": true,
+      "identicalObject": true
+    },
+    {
+      "path": "tests/production-evidence-v113.test.mjs",
+      "bytes": 5788,
+      "sha256": "fe74d77ff80cb142be25e1eae1ce1b67fb6959e5a13a59357664989f7433dc17",
+      "gitBlob": "5ef4704e733e2501dbb3a628f50e82d234bfde54",
+      "identicalBytes": true,
+      "identicalObject": true
+    }
+  ],
+  "previousAdmissionFolderUnchangedInSource": true,
+  "previousAdmissionDirectFiles": [
+    {
+      "path": "docs/qa/current-integration-20261208/README.md",
+      "bytes": 3462,
+      "sha256": "134c46389fef1d6d749e17117e423a66d592efaa033ae3597295abf03691bb85",
+      "gitBlob": "e0d95eae3e56a11187d804eaa38195cf06b6f7f1"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/admission.json",
+      "bytes": 12179,
+      "sha256": "9a44b223de58db682422b96650b82a159c5aa2709903e2965ef251fd2f482c5d",
+      "gitBlob": "8b083bdaeb9659b0b1592f7da21dc292e77c0ceb"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/ancestry-f10d72cb-addendum.json",
+      "bytes": 2230,
+      "sha256": "b90e4d2dd5e8fea4864493cc4b8b9e842f52e165a70d061ad0b6ff574160ff3f",
+      "gitBlob": "4973659a701b299b75012fea6690ba99d8d0efd4"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/candidate-git-byte-review.json",
+      "bytes": 2461,
+      "sha256": "091281edad3f657c8d8a050e5925c863e540a47c01da8d92bc013bd37c73e4fc",
+      "gitBlob": "4070508b7420a1f3e6d6725db8d0e350a6a3939c"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/candidate-review.json",
+      "bytes": 364,
+      "sha256": "81ba5630803653cc1fa5d9956669ade20a9b6e7d17e5edbdfd2db1ea13da42f7",
+      "gitBlob": "b332b8dc512b1f661b6783962ce68ff37e562e5e"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/consolidation-regressions.log",
+      "bytes": 10187,
+      "sha256": "60cfc23687027b949bea006b28b93aa5628be1595e85fa5f8af5a0543ec5e0fc",
+      "gitBlob": "8e8e4489ec82d316259c568333732c4f7d734812"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/current-source-check.log",
+      "bytes": 300,
+      "sha256": "99fb16523632e9ecca7fa924cae24b4b75d41553d12d9dfa892a178ad3c9a18e",
+      "gitBlob": "5f9dd8ac666f3ef5dc6642b515f20e59877a2300"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/incoming-pr307-5cbc1dbf.json",
+      "bytes": 1252,
+      "sha256": "c5817e7783f63e72983cc5cf7a83c8366d8cd3b003313defb3fd656d1d986a27",
+      "gitBlob": "814b7e5e52a26bb929bdf3c84d900257bf9ba02e"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-11ddb605.zip",
+      "bytes": 1288880,
+      "sha256": "0d945d4afe7d54b88f58f1589f056ba959bc5cfb56eda6893b81d16694d45e8b",
+      "gitBlob": "83389ca8e3501099d2de95a3573685bea55c21e6"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-1c60a7b9.zip",
+      "bytes": 1242183,
+      "sha256": "67276b0e1e5e0164bfdb4f938284d8fef374429ee53604e161dce0007bbd5819",
+      "gitBlob": "f77d48b5bec8fbcf48ce6307c109b5449e8f0ed5"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-1e3f1ed4.zip",
+      "bytes": 1218667,
+      "sha256": "2c2491847ce50bf5d64780660ff57d881497a88b733d9094567c8978c27e9cf0",
+      "gitBlob": "569fa283b4ac8cb388e6294f5dc4aa71d242a8e8"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-2bb340e4.zip",
+      "bytes": 1296541,
+      "sha256": "863a68e34b6f2bcac9c4a1afc8c98d8d52a22e58f344a555865ed6f2043173f0",
+      "gitBlob": "f25831ff4e2db5319830c00551f180da49d7d8d6"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-5397f06e.zip",
+      "bytes": 1309450,
+      "sha256": "c49b745ea102384fc8c300471b95f028ea5bd3232f4b065824ec7f92af0cc6e8",
+      "gitBlob": "9a0e64805c8627863a644cfc764dc9032095c133"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-5ad1aa6b.zip",
+      "bytes": 1308825,
+      "sha256": "4eed9446a82df2969ccef129cdb915767111e1f9da2d424c8cceb452d2e8b0b5",
+      "gitBlob": "263ed2726d284911f30ac53a82abd1f8cb0b813f"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-74a20326.zip",
+      "bytes": 351748,
+      "sha256": "00d191bc374fe114b73b60c5be5f762acef8c6be3bf9f7f19b09073722468399",
+      "gitBlob": "4244871786227aa122bad5e6e926d852a9868fd6"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-75986d47.zip",
+      "bytes": 1288480,
+      "sha256": "bd7d837de7a77648874728df3ec05604eeb130f83a12a0c39d8555ab4855e1d5",
+      "gitBlob": "6b80232249d9777ce08e6924ba8bc12c3cd3e321"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-9a09e65a.zip",
+      "bytes": 1296535,
+      "sha256": "172c1f192bf3903550bd6523b1e16b4d18062ebe63f24f25cee609a2c36861df",
+      "gitBlob": "3ca6dd2f28c17080e13f39b2bf1e584900c5c51f"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-b03ae7f0.zip",
+      "bytes": 1309564,
+      "sha256": "81a5eab4322e4313ebff494807a81a20f66bebc01ab4eb06a79d2a9caa7c6df2",
+      "gitBlob": "688160a1eb34e342bd2f8e7846b0738a24289dd3"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-bb237ada.zip",
+      "bytes": 1309425,
+      "sha256": "300388bc1f4d4c0b2901e8c603ba744b55478bf9a8837c2fc904e80985d918e9",
+      "gitBlob": "ecff2ff51fb699f841c1be6a953954d7e5129435"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-daca980d.zip",
+      "bytes": 1310737,
+      "sha256": "ebb4d0a6d72d01cc4aefb8632035cb1fa335723c56b1d8759eba19911a71702a",
+      "gitBlob": "c2bccb0aa06d3f7ab175a7aa41a2119a7da7a264"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-f33a2902.zip",
+      "bytes": 1296526,
+      "sha256": "5dbb0e5246d9fb9f4d71a3d28f50ea5c11c6dbd221a4671671acff565e074174",
+      "gitBlob": "288d1847e24654d44c26059aa9d871aba7e72f4f"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-evidence-74a20326.json",
+      "bytes": 4778,
+      "sha256": "97745ea74f45a1c2a2c9b3b2538c781efd900fb844fb136ede771ee50e11e389",
+      "gitBlob": "4955f70f3e8abc5988a5669073ca4ddadcad2b61"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-job-74a20326.log.gz",
+      "bytes": 8745,
+      "sha256": "cbd3ea40e0960e26bf5de8cc7d6d486dcb6d4f1fc43716fcb5a600355c363e33",
+      "gitBlob": "f3c5f13bb5f495af3d322af5cc7b2bc642ca277e"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-job.log.gz",
+      "bytes": 15528,
+      "sha256": "709f0a37eb37eabefe271020b882fbf3700cb272df1a99de2d4593e1617f2024",
+      "gitBlob": "6d8695b63cfbff86faa462b6ace49bdcf8f63fe4"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-job.receipt.json",
+      "bytes": 123,
+      "sha256": "c55a48ab5ddc7598a480eb8ad30d2fe35293011f0dea1350cf832270b848e788",
+      "gitBlob": "aea1072f0467d62eeb7c81641a1debb578b00a2f"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-jobs.json",
+      "bytes": 7188,
+      "sha256": "a18361f4b09e7eeb4058a33fe0d527625ec9f2a9fb4cbc10ed3175cf48e340d6",
+      "gitBlob": "f8cd4893aa3a03ada2758e4902b55083206f752c"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/previous-admission-archive.json",
+      "bytes": 17037,
+      "sha256": "2772390571ac53bc412759c1b4dcae87f2a3503b8a252c8dfe62690e5f89dba7",
+      "gitBlob": "33792a43ce1913f52e184386a97efa68d57fe9bf"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/recovery-proof-attachment.json",
+      "bytes": 1945,
+      "sha256": "7af24f759c2c5fe5ef724d65c5cd1f74531ad8a1d6f6a5f84ffef56adb85cb86",
+      "gitBlob": "c17c9d1764f61625b50f1c3eb0b2c76dacc85bf0"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/recovery-provenance.json",
+      "bytes": 820,
+      "sha256": "48efdd1240b5814057839d4d92fbdb93d84fca7c49fb0b751a0726c331725ee0",
+      "gitBlob": "c9ba8b28a1c95d2bae1edd04f31be01f19382c96"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/recovery-published-admission.json",
+      "bytes": 618,
+      "sha256": "58679f0dd93d21b091b8a9f1168f25142921c7863184bc001d502c03eed3a61e",
+      "gitBlob": "e30865c16755bbf4b8ac963b6d24431cd261954f"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/recovery-spec.json",
+      "bytes": 1254,
+      "sha256": "dd5c92da7888fd6fc4b75d105bd5a52b0c3dd2803623cb820336acd899b0a2d3",
+      "gitBlob": "e2a6aceebe2c589d089f9493dcf1bdc9193b3d81"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/remote-evidence.json",
+      "bytes": 17401,
+      "sha256": "3ac84b585d1a4f7e4ac2d3669828872a3c2a1d4c34ef6c722ae9b4e5c5536cb3",
+      "gitBlob": "f41a0927fea32a4c87c659048cc617f959fe960b"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/root-review.json",
+      "bytes": 4625,
+      "sha256": "9d3f68f4afd003a337ac9d7a9d9bb3385bab91b226d304509c61737296af2c2e",
+      "gitBlob": "33d1eaffd7c2ea20d882a549f99b97b2e36afde2"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+      "bytes": 1868,
+      "sha256": "eb963cd8cdaab661794eaea0ed2ca296abf295b5641ef4aec28e766f79950d5e",
+      "gitBlob": "db17f95805c5318bd30e32069eefecd92e1076c0"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-generator.log",
+      "bytes": 345,
+      "sha256": "8d60a9211cfbf47cf2e199af72373020b259daefa160000ecd64063a6b0fc967",
+      "gitBlob": "e17e889c73e3fbb6529085604d78e0b4e15f267f"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "bytes": 1300420,
+      "sha256": "078087e36b5f8daf4cf2bd18388b9003809275dfd73d008e313a8d797d037242",
+      "gitBlob": "6d92749665140aca44b6b9e134ababf6e3bf3ec0"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-reproduction.log",
+      "bytes": 430,
+      "sha256": "17cf4b12b87829033f1ac4dfacc6d9853a375ce51f9dec10857293d04b5ede7b",
+      "gitBlob": "1c0620e0031700c805d81a1de4a65f0ffa78efc5"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/secondary-current-source-check.log",
+      "bytes": 300,
+      "sha256": "a1f8ef624929146a8ce06bf551be17d14f8727b1b54c3488fe39541e94942971",
+      "gitBlob": "5bc031ece2d157880ae034cf616d11c721be7389"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/secondary-delta-git-byte-checks.json",
+      "bytes": 501,
+      "sha256": "1ffb5a9490008d1c6689b5c7c56ab5ec89e2b7d534b37807728d64b4cd917b53",
+      "gitBlob": "ac2f7fbabbe75f29d9b43ef87ec9a0653ca1c1fc"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/secondary-generator-receipt.json",
+      "bytes": 1437,
+      "sha256": "22765c75a610a16defe72827d48f43d64536f6ca2aa61c0462f682bffb5ea644",
+      "gitBlob": "c55e12f831cee19a0e4dc71c0da09cbc888c8a2f"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/secondary-runtime-reproduction.log",
+      "bytes": 184,
+      "sha256": "ef19c72ab462f6b47ba274e03787852cccde82c5002a059cc641831d5d706360",
+      "gitBlob": "40695cfc8caa51bdea01dcb66c84e8db4795498d"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/secondary-source-inputs.json.gz",
+      "bytes": 341499,
+      "sha256": "e6609b8c1004ca66afdfd098f0be388b7f72cf18f0f357d1026068e0e7b832c0",
+      "gitBlob": "f2a4c98a6fd5927c7dac2fc5381aca2f2886f177"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/source-check-recovery.log",
+      "bytes": 300,
+      "sha256": "a1f8ef624929146a8ce06bf551be17d14f8727b1b54c3488fe39541e94942971",
+      "gitBlob": "5bc031ece2d157880ae034cf616d11c721be7389"
+    }
+  ],
+  "historical20261103InventoryObjectUnchanged": true,
+  "officialCandidateRead": false,
+  "candidateGenerated": false,
+  "admissionPerformed": false,
+  "repositoryModified": false
+}

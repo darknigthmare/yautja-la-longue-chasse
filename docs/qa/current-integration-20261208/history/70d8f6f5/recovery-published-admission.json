@@ -1,0 +1,18 @@
+{
+  "status": "ADMISSION_PUBLISHED",
+  "source": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+  "head": "1f8dbb14a7aa664f2ac884259ef5f349d30a3d1b",
+  "tree": "1b8758c5554e8b2b0723999e76e05968db225e66",
+  "targetBranch": "integration/reserve-qualification-5995d718-20261209",
+  "archivedFiles": 20,
+  "changedPaths": 40,
+  "retainedSourcePrHeads": 32,
+  "candidate": {
+    "bytes": 1276845,
+    "sha256": "ca2064141bfa8e42a9324c4e8580d41e1d8bfd6f835c817ac72696abe6ca26f8",
+    "gitBlob": "dc5cbd6eb25bfd960f06714c5c9097fcf1328d2e",
+    "files": 6576,
+    "entryBytes": 2756493416
+  },
+  "recoveryRunId": "48400276828"
+}

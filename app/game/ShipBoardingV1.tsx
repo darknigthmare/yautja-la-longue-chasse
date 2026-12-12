@@ -63,6 +63,7 @@ export interface ShipBoardingV1Props {
   difficulty: DifficultyId;
   supportSortieV2?: BoardingNativeConfigurationV14["supportSortieV2"];
   fieldSupplyFlightV3?: BoardingNativeConfigurationV14["fieldSupplyFlightV3"];
+  biomaskFlightV2?: BoardingNativeConfigurationV14["biomaskFlightV2"];
   controlBindings?: ControlBindings;
   huntAccessibility?: HuntAccessibilityV112;
   reducedGore?: boolean;
@@ -98,7 +99,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     nativeResumeV14?.configuration ?? { loadout: props.loadout, inventory: props.inventory,
       appearance: props.appearance, difficulty: props.difficulty,
       ...(!initialResume && props.supportSortieV2 ? { supportSortieV2: props.supportSortieV2 } : {}),
-      ...(!initialResume && props.fieldSupplyFlightV3 ? { fieldSupplyFlightV3: props.fieldSupplyFlightV3 } : {}) },
+      ...(!initialResume && props.fieldSupplyFlightV3 ? { fieldSupplyFlightV3: props.fieldSupplyFlightV3 } : {}),
+      ...(!initialResume && props.biomaskFlightV2 ? { biomaskFlightV2: props.biomaskFlightV2 } : {}) },
   )) as BoardingNativeConfigurationV14);
   // Campaign writes normalize/clone these objects. Their new identities must
   // never recreate the native engine, reset projectiles or replay insertion.
@@ -330,7 +332,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     nativeOutboundTerminalV14.current = true;
     settled.current = true;
     setResult(outcome);
-    commitNativeResult(outcome, { supportSortieV2: report.supportSortieV2, fieldSupplyV3: report.fieldSupplyV3 });
+    commitNativeResult(outcome, { supportSortieV2: report.supportSortieV2, fieldSupplyV3: report.fieldSupplyV3,
+      biomaskCampaignV2: report.biomaskCampaignV2, biomaskRuntimeV1: report.biomaskRuntimeV1 });
     setPhase("debrief");
   }, [nativeDurableV14, direction, effectiveApproach, commitNativeResult]);
   const finishNative = useCallback(({ report, escape: finalEscape }: {
@@ -363,7 +366,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     nativeFinished.current = true;
     setResult(outcome);
     setPhase(commitNativeResult(outcome, { supportSortieV2: report.supportSortieV2,
-      fieldSupplyV3: report.fieldSupplyV3 }) ? "departure" : "debrief");
+      fieldSupplyV3: report.fieldSupplyV3, biomaskCampaignV2: report.biomaskCampaignV2,
+      biomaskRuntimeV1: report.biomaskRuntimeV1 }) ? "departure" : "debrief");
   }, [direction, effectiveApproach, commitNativeResult]);
 
   const selectDeparture = (decision: "leave" | "claim") => {

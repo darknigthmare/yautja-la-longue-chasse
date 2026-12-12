@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "version": 266,
+  "recordedAtUtc": "2026-12-11T08:46:41.874197+00:00",
+  "status": "PASS_WITH_RECONCILIATION",
+  "scope": "Consolidated V266 selected unit regressions, scoped TypeScript check and final lint coverage. Browser evidence is maintained separately.",
+  "units": {
+    "status": "PASS",
+    "distinctTests": 183,
+    "passed": 183,
+    "failed": 0,
+    "composition": {
+      "initialUnchanged": 164,
+      "headHandRetry": 6,
+      "finalCanopy": 13
+    },
+    "duplicateNames": [],
+    "receipt": {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/consolidated-report.json",
+      "sha256": "fa3244066317841471ac17f63a490e946274e5668b0c6056cf60fbc1b3c9de0e",
+      "bytes": 108143
+    }
+  },
+  "typescript": {
+    "status": "PASS_RECONCILED",
+    "initialWrapperStatus": "FAIL",
+    "compilerExitCode": 0,
+    "diagnostics": 0,
+    "graphFiles": 1687,
+    "projectSourceHashesVerified": 1069,
+    "configurationsVerified": 4,
+    "compiledSourceMismatches": 0,
+    "compilerRerun": false,
+    "changedInputOutsideGraph": "tests/canopy-navigation-v266.test.mjs",
+    "receipt": {
+      "path": "production/freeroam-continuation-v266/verification/typescript/reconciliation.json",
+      "sha256": "f456a8e6e8e41ab0cd1ac0914ac07e88313da4440151b7dea7d80a600613788b",
+      "bytes": 132967
+    }
+  },
+  "eslint": {
+    "status": "PASS",
+    "distinctFiles": 17,
+    "initialUnchanged": 16,
+    "targetedFinal": 1,
+    "errors": 0,
+    "warnings": 0,
+    "receipt": {
+      "path": "production/freeroam-continuation-v266/verification/eslint/consolidated-report.json",
+      "sha256": "ee3175c69c1be4239142a217ad1e5ebc4e87a528669cad79d806598b7563ca46",
+      "bytes": 9682
+    }
+  },
+  "lintInventory": {
+    "previousFiles": 15,
+    "currentFiles": 17,
+    "receipt": {
+      "path": "production/freeroam-continuation-v266/verification/lint-files-reconciliation.json",
+      "sha256": "51c089f849b895e08ea868af16799fb48b747c2fe2d3f45c55ceef9fbd37bd82",
+      "bytes": 926
+    }
+  },
+  "preservedExecutionReceipts": {
+    "initialUnits": {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "sha256": "b8dc332850d899095cee55d40e01c9a591754ef278bf4bead0a85d24fe0845dc",
+      "bytes": 4743
+    },
+    "headHandRetry": {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/report.json",
+      "sha256": "c836d79ad2f54bcd13610b82eaf4908bff0546db787d643d1b53e1a5f2d1e3cb",
+      "bytes": 2139
+    },
+    "finalCanopy": {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "sha256": "763227351ef159bd23f7716f2c7a921e943878b7f70e4cb9945ad537fdbd5835",
+      "bytes": 1943
+    },
+    "initialLint": {
+      "path": "production/freeroam-continuation-v266/verification/eslint/2026-12-11T08-38-07.222503+00-00/report.json",
+      "sha256": "08e6a00e40953e9211f7aee1caba1b6c34dd769ccb0dc958bd4bf166c764fe58",
+      "bytes": 5419
+    },
+    "finalCanopyLint": {
+      "path": "production/freeroam-continuation-v266/verification/eslint/2026-12-11T08-43-27.038849+00-00-canopy-final/report.json",
+      "sha256": "b943d849eb3e89fdb2d74ea4ad159191aacb9ec4463a09d7aa948d5e6580c4a0",
+      "bytes": 1568
+    },
+    "initialTypescript": {
+      "path": "production/freeroam-continuation-v266/verification/typescript/2026-12-11T08-38-07.223505+00-00/report.json",
+      "sha256": "77f9946171f4a7f52fa33a99302df416cbd9883a1ee245aa522139c0cf22632c",
+      "bytes": 127773
+    }
+  },
+  "reconciliationScript": {
+    "path": "production/freeroam-continuation-v266/verification/reconcile-v266.py",
+    "sha256": "78640341442763c6fb668a8cbc0e1e073d08afd1faff3d424a06b742aba2c75a",
+    "bytes": 19743
+  },
+  "originalReceiptsUnmodified": true,
+  "newExecutions": [
+    "Canopy unit file only: 13 cases",
+    "ESLint final Canopy test file only: one file"
+  ],
+  "browserEvidenceIncluded": false,
+  "limitations": [
+    "The first unit run remains FAIL with 181 reported items, 179 passes and two failures. Its file-startup placeholder and superseded occurrences are excluded from the final distinct-test count.",
+    "The initial TypeScript wrapper remains FAIL. The compiler itself exited zero with no diagnostics; the only drifting wrapper input was an out-of-graph Canopy test now independently verified.",
+    "Unit runs cover selected native regressions, TypeScript covers the scoped strict project, and lint covers 17 changed code files. No whole-campaign run or full Next production build is asserted.",
+    "No production source or browser evidence was modified by this consolidation."
+  ]
+}

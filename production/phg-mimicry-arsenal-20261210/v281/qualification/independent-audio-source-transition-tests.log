@@ -1,0 +1,21 @@
+✔ the 81-slot publication is tied to its exact PR parent, producer and three unchanged native Congo captures (151.160514ms)
+✔ the actual GameClient workflow preflight binds HEAD to 81 slots and all 41 original or copied recordings (813.105872ms)
+✔ both exact producers reproduce 78 and 81 slots while the 56/57-slot receipts remain verified (982.508824ms)
+✔ the new admission rejects stale HEAD, changed manifest bytes and either changed producer source (7.183861ms)
+✔ a missing or byte-corrupted Congo copy cannot reproduce the admitted manifest (1115.883663ms)
+✔ the additive transition still rejects corruption in any of the original 38 recordings (1450.86461ms)
+✔ the atomic producer transition binds its exact source tree, parent and current HEAD producer (100.394317ms)
+✔ the atomic writer reproduces the exact same manifest and returns the historical receipt unchanged (1472.568591ms)
+✔ the atomic transition rejects the previous writer, changed code, stale HEAD and fabricated source provenance (17.637452ms)
+✔ the current atomic receipt still requires the historical producer and all original audio pins (1328.42775ms)
+✔ the exact V280 scene-bus sound source reproduces all 81 slots and returns every historical receipt unchanged (2174.068422ms)
+✔ the V280 continuation rejects altered sound, stale HEAD and fabricated commit provenance before reproduction (63.826809ms)
+✔ the V280 source continuation still requires the historical pins and every original or copied recording (1023.09482ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10954.099396

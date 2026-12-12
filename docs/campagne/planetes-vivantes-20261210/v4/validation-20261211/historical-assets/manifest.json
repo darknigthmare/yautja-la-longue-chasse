@@ -1,0 +1,692 @@
+{
+  "sourceCommit": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+  "scope": "Exact 71 historical paths requested by browser report; no image generation, resizing or inventory changes",
+  "sourceReport": "/workspace/scratch/4d274cd880e5/planetary-fauna-v4-browser-20261211-01/summary.json",
+  "admittedInventory": "docs/qa/current-integration-20261208/runtime-inputs.json",
+  "admittedInventorySha256": "779c42cba2c86d9c86953841108795ae075d47d725ede61b4ba756c879b4166c",
+  "totalBytes": 11596578,
+  "files": [
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-biomask-fendu.webp",
+      "gitBlob": "4694ae992f52d0f1b12b17e379c3998592405615",
+      "bytes": 64458,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/4694ae992f52d0f1b12b17e379c3998592405615",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-bulbe-contractile.webp",
+      "gitBlob": "3a28ad4567914a6ec86c26985454d5693d0c08ab",
+      "bytes": 67906,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/3a28ad4567914a6ec86c26985454d5693d0c08ab",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-c-ur-de-glyphes.webp",
+      "gitBlob": "145fbb6ca89cfe8ebc509ccf3a47554425bd3396",
+      "bytes": 58560,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/145fbb6ca89cfe8ebc509ccf3a47554425bd3396",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-canon-dorsal-profane.webp",
+      "gitBlob": "5cb609ce92338a17ca3bc60d1e9904d457f5558a",
+      "bytes": 39098,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/5cb609ce92338a17ca3bc60d1e9904d457f5558a",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-carapace-thoracique-ailee.webp",
+      "gitBlob": "a15877c339e0c322629f25e77487e21340e7af40",
+      "bytes": 49292,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/a15877c339e0c322629f25e77487e21340e7af40",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-collier-de-prises-volees.webp",
+      "gitBlob": "d3392a9f185235a90ecbc1d551fddd8057308c35",
+      "bytes": 48886,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/d3392a9f185235a90ecbc1d551fddd8057308c35",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-couronne-chitineuse.webp",
+      "gitBlob": "7a5208243a941252b53d4837d070c564680bad49",
+      "bytes": 44968,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/7a5208243a941252b53d4837d070c564680bad49",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crane-canin-a-crete.webp",
+      "gitBlob": "648eef3167b69085022d23c461e05d1cf655bfee",
+      "bytes": 49042,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/648eef3167b69085022d23c461e05d1cf655bfee",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crete-d-impact.webp",
+      "gitBlob": "e23fe95de62e8ed63a7bbc93291a35b0fe14905b",
+      "bytes": 49558,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/e23fe95de62e8ed63a7bbc93291a35b0fe14905b",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crocs-vitrifies.webp",
+      "gitBlob": "e5951bd65371a3a9fefa7209708b060aca3e2efb",
+      "bytes": 43754,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/e5951bd65371a3a9fefa7209708b060aca3e2efb",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien.webp",
+      "gitBlob": "4eaa426ba291f66917dbe265dfd58d6428193f73",
+      "bytes": 53448,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/4eaa426ba291f66917dbe265dfd58d6428193f73",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-double-machoire-fossilisee.webp",
+      "gitBlob": "228c7b2b945535d57357721428c4548c73e8a12c",
+      "bytes": 45726,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/228c7b2b945535d57357721428c4548c73e8a12c",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-generateur-de-cape-instable.webp",
+      "gitBlob": "cded3f5026fe96536aaa15c51df905c0402f37c8",
+      "bytes": 51208,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/cded3f5026fe96536aaa15c51df905c0402f37c8",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-iris-thermosensible.webp",
+      "gitBlob": "bd8fbddafbd8e7e6a5c82a8ea5a8b04335e788d9",
+      "bytes": 75860,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/bd8fbddafbd8e7e6a5c82a8ea5a8b04335e788d9",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-mandibule-membraneuse.webp",
+      "gitBlob": "e7575334d271d6679c60acab0b81ba147513473f",
+      "bytes": 42842,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/e7575334d271d6679c60acab0b81ba147513473f",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-omoplate-dentelee.webp",
+      "gitBlob": "097529b8307f1f0db076802dfb76ff264ec58d78",
+      "bytes": 30308,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/097529b8307f1f0db076802dfb76ff264ec58d78",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-de-gorge-cryogene.webp",
+      "gitBlob": "45ef43ddd736c8afc6307c78e7dbb301aa77b1ef",
+      "bytes": 53440,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/45ef43ddd736c8afc6307c78e7dbb301aa77b1ef",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-frontale-regenerative.webp",
+      "gitBlob": "4456f915741ea93ac4d229d0e14ec9fed8d34a00",
+      "bytes": 52612,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/4456f915741ea93ac4d229d0e14ec9fed8d34a00",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-poche-catalytique.webp",
+      "gitBlob": "35953ae943dd7a2e7cb09f3fb15c5fd61bebc9bf",
+      "bytes": 59396,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/35953ae943dd7a2e7cb09f3fb15c5fd61bebc9bf",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-projecteur-de-filet-dentele.webp",
+      "gitBlob": "37ad8f1640d497a9a49d96451042935539ad0f4b",
+      "bytes": 22162,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/37ad8f1640d497a9a49d96451042935539ad0f4b",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-rhizome-tranchant.webp",
+      "gitBlob": "bd40f25b3ab30512661416ace511b78f6bfd4cdc",
+      "bytes": 39472,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/bd40f25b3ab30512661416ace511b78f6bfd4cdc",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/ice/orn/orn-emergency-beacon-01-single.webp",
+      "gitBlob": "0ca2d829efa6e569bb566b51b314ed51873a3236",
+      "bytes": 86476,
+      "admittedInventoryRow": {
+        "path": "public/game/assets/v19/biome-decor/ice/orn/orn-emergency-beacon-01-single.webp",
+        "bytes": 86476,
+        "sha256": "0aac8f033e88be72bd4066570fdf794b9d9405900671c510e7fe721af4dbabe7"
+      },
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/0ca2d829efa6e569bb566b51b314ed51873a3236",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/ice/plt/plt-glacier-shelf-01-low-wide.webp",
+      "gitBlob": "476a87381478bdb40d922774ce5405c6fdc90254",
+      "bytes": 64856,
+      "admittedInventoryRow": {
+        "path": "public/game/assets/v19/biome-decor/ice/plt/plt-glacier-shelf-01-low-wide.webp",
+        "bytes": 64856,
+        "sha256": "398b8f1fdcaf204059880d37319cf999aa64428f9c1f9b49fb6a01ed39700811"
+      },
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/476a87381478bdb40d922774ce5405c6fdc90254",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/ice/plt/plt-mine-gantry-01-low-wide.webp",
+      "gitBlob": "ad3879f85f8dd7aff62d40f0644a2d0996c9612e",
+      "bytes": 67188,
+      "admittedInventoryRow": {
+        "path": "public/game/assets/v19/biome-decor/ice/plt/plt-mine-gantry-01-low-wide.webp",
+        "bytes": 67188,
+        "sha256": "5796163e19fd6cd08cc83ec261175fe40e373aa56c019a4d2a8ca837a810e3c9"
+      },
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/ad3879f85f8dd7aff62d40f0644a2d0996c9612e",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/orn/orn-fallen-hunter-marker-01-single.webp",
+      "gitBlob": "9012d6d645e41bd8d4a5f825a26dac3dd0dbe8e0",
+      "bytes": 123800,
+      "admittedInventoryRow": {
+        "path": "public/game/assets/v19/biome-decor/volcano/orn/orn-fallen-hunter-marker-01-single.webp",
+        "bytes": 123800,
+        "sha256": "812b645763e909adee6fbf3e4a7aaf71d3dc938e3a8f342d95368ccf3f5c3c7d"
+      },
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/9012d6d645e41bd8d4a5f825a26dac3dd0dbe8e0",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/trophies/trophy-bindings.webp",
+      "gitBlob": "5a01b8a0f62ceea236f1001293ae5f4633117414",
+      "bytes": 10658,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/5a01b8a0f62ceea236f1001293ae5f4633117414",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/backgrounds/ice-depth-v4.webp",
+      "gitBlob": "97a0cf7eb846db50544a8c2654a4bf4e0d6fa7ad",
+      "bytes": 343328,
+      "admittedInventoryRow": {
+        "path": "public/game/backgrounds/ice-depth-v4.webp",
+        "bytes": 343328,
+        "sha256": "f045a1806c4237c4a88de1959316c00815ad11d2ad822274d859d40f0c0eadf7"
+      },
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/97a0cf7eb846db50544a8c2654a4bf4e0d6fa7ad",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/backgrounds/ruins-depth-v8.png",
+      "gitBlob": "f75ee721c196dd33e7e412b76d4f6d4e7b167842",
+      "bytes": 2647599,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/f75ee721c196dd33e7e412b76d4f6d4e7b167842",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/backgrounds/volcanic-depth-v4.webp",
+      "gitBlob": "aa00cb5c74f09074a38bb1e9a71e55f426b7e3a1",
+      "bytes": 357202,
+      "admittedInventoryRow": {
+        "path": "public/game/backgrounds/volcanic-depth-v4.webp",
+        "bytes": 357202,
+        "sha256": "6138072ab42178bb616cb5ad403ed201180c2ee949037a19ea807a0822268a64"
+      },
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/aa00cb5c74f09074a38bb1e9a71e55f426b7e3a1",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/hud/field/sentinel-clear.webp",
+      "gitBlob": "fc5a6adc89dcbad26553c794d2edb93bda25471d",
+      "bytes": 4490,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/fc5a6adc89dcbad26553c794d2edb93bda25471d",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/hud/field/sentinel-energy.webp",
+      "gitBlob": "f46203e6c01aeca43383faccf634ac90f3e66dfb",
+      "bytes": 4198,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/f46203e6c01aeca43383faccf634ac90f3e66dfb",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/interface/v208/campaign-signals/chiffres-purge.webp",
+      "gitBlob": "f1e08b56f9cd3fee9db0305a666167704c73f0c7",
+      "bytes": 1294,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/f1e08b56f9cd3fee9db0305a666167704c73f0c7",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/interface/v209/climat/arme-combistick.webp",
+      "gitBlob": "24de9e4ccdbcace1295b73b69e04a105428e8ae4",
+      "bytes": 4552,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/24de9e4ccdbcace1295b73b69e04a105428e8ae4",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/interface/v209/climat/arme-plasma-caster.webp",
+      "gitBlob": "4e9392207df2b4034a5c7c04bee3bbb5fc21515f",
+      "bytes": 9178,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/4e9392207df2b4034a5c7c04bee3bbb5fc21515f",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/fauna/amber-mire-lurker-sheet.png",
+      "gitBlob": "6ef5d3e9743f7aa46df7820bb27144c6ba4c89bc",
+      "bytes": 243279,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/6ef5d3e9743f7aa46df7820bb27144c6ba4c89bc",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/fauna/bonecrest-ravager-sheet.png",
+      "gitBlob": "8230e6049c431f7f7cc94ea4d45858af92af9d56",
+      "bytes": 208387,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/8230e6049c431f7f7cc94ea4d45858af92af9d56",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/fauna/cryostalker-alpha-sheet.png",
+      "gitBlob": "56bd937e5e072863b73e2ca419b0e59c061c7d48",
+      "bytes": 242114,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/56bd937e5e072863b73e2ca419b0e59c061c7d48",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png",
+      "gitBlob": "784e95e8f731f95f5da92b7409bbe093d0e793bf",
+      "bytes": 204337,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/784e95e8f731f95f5da92b7409bbe093d0e793bf",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/fauna/kalisk-juvenile-sheet.png",
+      "gitBlob": "a326fde290916a881c68bf5b48239e30ea0b55fc",
+      "bytes": 284037,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/a326fde290916a881c68bf5b48239e30ea0b55fc",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/fauna/lv1201-winged-vermin-sheet.png",
+      "gitBlob": "deb079d51330d176ae23c1deb9336697fc161000",
+      "bytes": 250233,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/deb079d51330d176ae23c1deb9336697fc161000",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/fauna/razorback-grazer-sheet.png",
+      "gitBlob": "f87659268d204d5c1766ce8668bcc250e6479ee5",
+      "bytes": 232153,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/f87659268d204d5c1766ce8668bcc250e6479ee5",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/fauna/river-ghost-brute-sheet.png",
+      "gitBlob": "7b08e47a096fb82a7b04b068fcd5b06e38b96b16",
+      "bytes": 235317,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/7b08e47a096fb82a7b04b068fcd5b06e38b96b16",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/fauna/volcanic-ashmaw-sheet.png",
+      "gitBlob": "77abd3abf9de46792b81b604c95c1b4887843939",
+      "bytes": 289464,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/77abd3abf9de46792b81b604c95c1b4887843939",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/flora-other/acid-pitcher-sheet.png",
+      "gitBlob": "4559d845dd41f9b3fe85d74cfca3ab9ef2d11147",
+      "bytes": 274621,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/4559d845dd41f9b3fe85d74cfca3ab9ef2d11147",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/flora-other/ancient-guardian-sheet.png",
+      "gitBlob": "220c0344d9a0bdb9e22cc0e31c6527f05dfbbbc5",
+      "bytes": 278489,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/220c0344d9a0bdb9e22cc0e31c6527f05dfbbbc5",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/flora-other/grapple-root-sheet.png",
+      "gitBlob": "1bf60c93d999ac2fb3e93bfd639e6703a06d08e7",
+      "bytes": 228498,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/1bf60c93d999ac2fb3e93bfd639e6703a06d08e7",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/flora-other/razor-reed-sheet.png",
+      "gitBlob": "790cbe0f45dc32134c04e1b3677d007336d73e75",
+      "bytes": 255205,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/790cbe0f45dc32134c04e1b3677d007336d73e75",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/flora-other/sentinel-orchid-sheet.png",
+      "gitBlob": "1317b8031a448aec564aebc76cde1ea5651ce8ae",
+      "bytes": 196307,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/1317b8031a448aec564aebc76cde1ea5651ce8ae",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
+      "gitBlob": "ade4d2b2bf854601b741504a6d476d5b679953ef",
+      "bytes": 217751,
+      "admittedInventoryRow": {
+        "path": "public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
+        "bytes": 217751,
+        "sha256": "5c8c72333dd0eead9721e90d1024f96cfc0e33aaec30ff10d2b09cb94d6dd9f9"
+      },
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/ade4d2b2bf854601b741504a6d476d5b679953ef",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/flora-other/xeno-praetorian-sheet.png",
+      "gitBlob": "1d7107ddad229e42acee3fe8715d4729f158d9d6",
+      "bytes": 292268,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/1d7107ddad229e42acee3fe8715d4729f158d9d6",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-cloaked-stalker-sheet.png",
+      "gitBlob": "b1612ad985cd4fe18cc3e09c1df6369b6bcbf798",
+      "bytes": 189952,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/b1612ad985cd4fe18cc3e09c1df6369b6bcbf798",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-duelist-sheet.png",
+      "gitBlob": "305f6b29d1ecad8d4f826fcfc70d8538a5d0367d",
+      "bytes": 259508,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/305f6b29d1ecad8d4f826fcfc70d8538a5d0367d",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-netmaster-sheet.png",
+      "gitBlob": "4d2de808267ef5c5e2168e5d935b866eb0240240",
+      "bytes": 273551,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/4d2de808267ef5c5e2168e5d935b866eb0240240",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-plasma-gunner-sheet.png",
+      "gitBlob": "76cc9af100516c05e4b5fa2b8799e5dc8b4f963a",
+      "bytes": 295706,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/76cc9af100516c05e4b5fa2b8799e5dc8b4f963a",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-trophy-butcher-sheet.png",
+      "gitBlob": "baee27df9e65a08e1d973fd2e22aeae9e5ad176e",
+      "bytes": 347739,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/baee27df9e65a08e1d973fd2e22aeae9e5ad176e",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/acheron-sigma/ancient-guardian-sheet.png",
+      "gitBlob": "aff0920a1586b535212525d2efd03e4b02f4b451",
+      "bytes": 265641,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/aff0920a1586b535212525d2efd03e4b02f4b451",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/acheron-sigma/ambiance.webp",
+      "gitBlob": "906bb4d5ea3b0a83e69f6b27cdf991d5b712a542",
+      "bytes": 55812,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/906bb4d5ea3b0a83e69f6b27cdf991d5b712a542",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/acheron-sigma/annonce-attaque.webp",
+      "gitBlob": "5d04e3b908d07cdb8a6621222a4f0d7826500484",
+      "bytes": 105910,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/5d04e3b908d07cdb8a6621222a4f0d7826500484",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/acheron-sigma/extraction.webp",
+      "gitBlob": "899c1e339f2b8fed001796ede9bc13634021bec3",
+      "bytes": 115904,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/899c1e339f2b8fed001796ede9bc13634021bec3",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/acheron-sigma/impact.webp",
+      "gitBlob": "75331714acb2bee6de30a5f45b0c8eec4964d572",
+      "bytes": 59220,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/75331714acb2bee6de30a5f45b0c8eec4964d572",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/acheron-sigma/mort-boss.webp",
+      "gitBlob": "4255583770c2475b1f5cc199141758cb29a48bd3",
+      "bytes": 103828,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/4255583770c2475b1f5cc199141758cb29a48bd3",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/cinder-12/ambiance.webp",
+      "gitBlob": "d71aba4c79d607bcac50aa3ae54a760f41581a31",
+      "bytes": 63788,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/d71aba4c79d607bcac50aa3ae54a760f41581a31",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/cinder-12/annonce-attaque.webp",
+      "gitBlob": "965c1526fe08431989cce29cd2e2ffa967cb1c11",
+      "bytes": 85586,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/965c1526fe08431989cce29cd2e2ffa967cb1c11",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/cinder-12/extraction.webp",
+      "gitBlob": "7762fd9b36330bac6ec0596caa1f56c3a90da2b2",
+      "bytes": 100768,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/7762fd9b36330bac6ec0596caa1f56c3a90da2b2",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/cinder-12/impact.webp",
+      "gitBlob": "97f00df50da5ffc192a6a8d6c0990e944d108430",
+      "bytes": 65330,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/97f00df50da5ffc192a6a8d6c0990e944d108430",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/cinder-12/mort-boss.webp",
+      "gitBlob": "cda5527800253f9106bdfc3cf083f98c92e1629c",
+      "bytes": 85216,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/cda5527800253f9106bdfc3cf083f98c92e1629c",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/nivalis-k/ambiance.webp",
+      "gitBlob": "5b4d7776db6972fdb8693385d40f8a7869e0708e",
+      "bytes": 71328,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/5b4d7776db6972fdb8693385d40f8a7869e0708e",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/nivalis-k/annonce-attaque.webp",
+      "gitBlob": "bb869d154b9eac316481022ecfe8b60804d90339",
+      "bytes": 71036,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/bb869d154b9eac316481022ecfe8b60804d90339",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/nivalis-k/extraction.webp",
+      "gitBlob": "f0677496e02a4a179eec2544b3e93ffe3138985e",
+      "bytes": 113942,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/f0677496e02a4a179eec2544b3e93ffe3138985e",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/nivalis-k/impact.webp",
+      "gitBlob": "b9597785ba51cdf3ffe3db48dc29f0692cc16376",
+      "bytes": 60628,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/b9597785ba51cdf3ffe3db48dc29f0692cc16376",
+      "existedAtPlanning": false
+    },
+    {
+      "path": "public/game/vfx/v209/nivalis-k/mort-boss.webp",
+      "gitBlob": "e6282389b8d10da5e5901e82710761d575ac0f42",
+      "bytes": 106910,
+      "admittedInventoryRow": null,
+      "gitBlobMetadataUrl": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/e6282389b8d10da5e5901e82710761d575ac0f42",
+      "existedAtPlanning": false
+    }
+  ],
+  "gitTrees": [
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay",
+      "sha": "08834a544de36652133811e5907fd16567672874",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/08834a544de36652133811e5907fd16567672874",
+      "entries": 204,
+      "truncated": false
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/ice/orn",
+      "sha": "a175058a1e091c0a4707d04a26c63b3d9c19247e",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/a175058a1e091c0a4707d04a26c63b3d9c19247e",
+      "entries": 20,
+      "truncated": false
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/ice/plt",
+      "sha": "1ba589fdb030d3da7ad70c26d5b7b35702a7929e",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/1ba589fdb030d3da7ad70c26d5b7b35702a7929e",
+      "entries": 20,
+      "truncated": false
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/volcano/orn",
+      "sha": "ab815e4ad0174c4bb9b0312f1d6782819a9e1b20",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/ab815e4ad0174c4bb9b0312f1d6782819a9e1b20",
+      "entries": 20,
+      "truncated": false
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/trophies",
+      "sha": "c8d770074b4a92cb678d6c0047e4a666e755de8f",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/c8d770074b4a92cb678d6c0047e4a666e755de8f",
+      "entries": 7,
+      "truncated": false
+    },
+    {
+      "path": "public/game/backgrounds",
+      "sha": "9b7446493400d278dd05d68f2411713d30c53915",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/9b7446493400d278dd05d68f2411713d30c53915",
+      "entries": 34,
+      "truncated": false
+    },
+    {
+      "path": "public/game/hud/field",
+      "sha": "313eeae1db965e7f975746d95e02c114da21ad2d",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/313eeae1db965e7f975746d95e02c114da21ad2d",
+      "entries": 24,
+      "truncated": false
+    },
+    {
+      "path": "public/game/interface/v208/campaign-signals",
+      "sha": "41706987ea71f4e934d1070d766fc3a7d786f237",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/41706987ea71f4e934d1070d766fc3a7d786f237",
+      "entries": 12,
+      "truncated": false
+    },
+    {
+      "path": "public/game/interface/v209/climat",
+      "sha": "32c08bc4e35bce519a1954c98334b36e750bd1ca",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/32c08bc4e35bce519a1954c98334b36e750bd1ca",
+      "entries": 6,
+      "truncated": false
+    },
+    {
+      "path": "public/game/sprites/v7/enemies",
+      "sha": "3f67148a2a6e3237da1843d651a3f5b8d3d38573",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/3f67148a2a6e3237da1843d651a3f5b8d3d38573",
+      "entries": 33,
+      "truncated": false
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/acheron-sigma",
+      "sha": "76befb695bccce27bb7a75c8ae44c10379d6a092",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/76befb695bccce27bb7a75c8ae44c10379d6a092",
+      "entries": 24,
+      "truncated": false
+    },
+    {
+      "path": "public/game/vfx/v209",
+      "sha": "0835e48db4488ea6290763e7e256fc795421bb64",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/0835e48db4488ea6290763e7e256fc795421bb64",
+      "entries": 48,
+      "truncated": false
+    }
+  ]
+}

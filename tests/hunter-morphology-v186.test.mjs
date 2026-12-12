@@ -42,7 +42,18 @@ test("V186 NECA Series11 parts keep two independently referenced equipment ident
   const all = api.HUNTER_OFFICIAL_VARIANTS_V181;
   const added = api.HUNTER_OFFICIAL_ADDITIONS_V186;
   assert.equal(added.length, 7);
-  assert.equal(all.length, 406);
+  // The original 407-source inventory now includes one separately identified
+  // City NECA support study. It does not replace the historical HCG reference.
+  const cityStudyId = "city-neca-short-mount-study-v261-reference";
+  assert.equal(all.length, 408);
+  assert.equal(all.filter(part => part.id !== cityStudyId).length, 407);
+  const cityStudies = all.filter(part => part.id === cityStudyId);
+  assert.equal(cityStudies.length, 1);
+  assert.equal(cityStudies[0].sourceUrl, "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter");
+  assert.equal(cityStudies[0].integration, "reference-a-illustrer");
+  assert.equal(cityStudies[0].continuityV183, "licensed-figure");
+  assert.equal(cityStudies[0].slot, "plasmacaster");
+  assert.equal(all.filter(part => part.id === "city-plasma-caster-reference").length, 1);
   assert.equal(new Set(all.map(x => x.id)).size, all.length);
   assert(added.every(x => x.id.startsWith("v186-")));
   assert(added.every(x => x.sourceLevel === "editeur-ou-fabricant"));
@@ -126,9 +137,9 @@ test("customization now uses world proportions while the legacy V186 comparison 
   assert.match(assassin.artStatus, /proxy/);
 });
 
-test("V186 source profiles, 406 source parts and 260 art-angle tasks retain unique IDs", () => {
+test("V186 source profiles, 408 current source parts and 260 historical art-angle tasks retain unique IDs", () => {
   const lines = p => readFileSync(root+p, "utf8").trimEnd().split(/\r?\n/);
-  assert.equal(lines("docs/customisation-yautja-v181-source-inventory.csv").length, 407);
+  assert.equal(lines("docs/customisation-yautja-v181-source-inventory.csv").length, api.HUNTER_OFFICIAL_VARIANTS_V181.length + 1);
   assert.equal(lines("docs/customisation-yautja-v185-morphology-profiles.csv").length, 20);
   assert.equal(lines("docs/customisation-yautja-v185-art-angle-backlog.csv").length, 261);
   assert.equal(lines("docs/customisation-yautja-v186-new-parts.csv").length, 8);

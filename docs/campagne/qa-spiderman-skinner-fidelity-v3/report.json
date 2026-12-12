@@ -1,0 +1,1206 @@
+{
+  "rigs": 20,
+  "expectedRigs": 20,
+  "failedRigs": 0,
+  "atlasWindows": 547,
+  "brokenImages": [],
+  "sources": [
+    "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+    "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+    "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+    "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+    "/assets/comics/spiderman-skinner/hunter-03-mask.png",
+    "/assets/comics/spiderman-skinner/skinner-single-braid.png",
+    "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+    "/assets/comics/spiderman-skinner/skinner-equipment.png",
+    "/assets/comics/spiderman-skinner/skinner-head-corrected.png",
+    "/assets/comics/spiderman-skinner/skinner-mask.png",
+    "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png",
+    "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+    "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png",
+    "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v3.png",
+    "/assets/produced-arsenal/spiderman-hunter-01-wristblades.png",
+    "/assets/produced-arsenal/spiderman-hunter-02-multiblade.png",
+    "/assets/produced-arsenal/spiderman-hunter-03-polearm.png",
+    "/assets/produced-arsenal/spiderman-skinner-wristblade.png",
+    "/assets/produced-arsenal/spiderman-skinner-sword.png",
+    "/assets/produced-arsenal/spiderman-skinner-curved-hand-blade.png",
+    "/assets/comics/spiderman-skinner/human-face-mask-v2.png",
+    "/assets/comics/spiderman-skinner/human-face-biomask-v2.png",
+    "/assets/comics/spiderman-skinner/skinner-face-pelt-torso.png"
+  ],
+  "isolatedCovers": [
+    {
+      "label": "Masque souple seul",
+      "partId": "spiderman-skinner-human-face-cover",
+      "selectedParts": [
+        {
+          "id": "spiderman-skinner-thigh-back",
+          "slot": "thigh-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-shin-back",
+          "slot": "shin-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-foot-back",
+          "slot": "foot-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-upper-arm-back",
+          "slot": "upper-arm-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-forearm-back",
+          "slot": "forearm-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-hand-back",
+          "slot": "hand-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-pelvis",
+          "slot": "pelvis",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-torso",
+          "slot": "torso",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-head",
+          "slot": "head",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-head-corrected.png"
+        },
+        {
+          "id": "spiderman-skinner-thigh-front",
+          "slot": "thigh-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-shin-front",
+          "slot": "shin-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-foot-front",
+          "slot": "foot-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-upper-arm-front",
+          "slot": "upper-arm-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-forearm-front",
+          "slot": "forearm-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-hand-front",
+          "slot": "hand-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-human-face-cover",
+          "slot": "face-cover",
+          "removable": true,
+          "src": "/assets/comics/spiderman-skinner/human-face-mask-v2.png"
+        }
+      ],
+      "renderedSlots": [
+        "user-variant-thigh-back",
+        "user-variant-shin-back",
+        "user-variant-foot-back",
+        "user-variant-upper-arm-back",
+        "user-variant-forearm-back",
+        "user-variant-hand-back",
+        "user-variant-pelvis",
+        "user-variant-torso",
+        "user-variant-head",
+        "user-variant-thigh-front",
+        "user-variant-shin-front",
+        "user-variant-foot-front",
+        "user-variant-upper-arm-front",
+        "user-variant-forearm-front",
+        "user-variant-hand-front",
+        "user-variant-face-cover"
+      ],
+      "renderedSources": [
+        "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+        "/assets/comics/spiderman-skinner/skinner-head-corrected.png",
+        "/assets/comics/spiderman-skinner/human-face-mask-v2.png"
+      ]
+    },
+    {
+      "label": "Biomask revêtu seul",
+      "partId": "spiderman-skinner-human-face-biomask",
+      "selectedParts": [
+        {
+          "id": "spiderman-skinner-thigh-back",
+          "slot": "thigh-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-shin-back",
+          "slot": "shin-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-foot-back",
+          "slot": "foot-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-upper-arm-back",
+          "slot": "upper-arm-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-forearm-back",
+          "slot": "forearm-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-hand-back",
+          "slot": "hand-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-pelvis",
+          "slot": "pelvis",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-torso",
+          "slot": "torso",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-head",
+          "slot": "head",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-head-corrected.png"
+        },
+        {
+          "id": "spiderman-skinner-thigh-front",
+          "slot": "thigh-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-shin-front",
+          "slot": "shin-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-foot-front",
+          "slot": "foot-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-upper-arm-front",
+          "slot": "upper-arm-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-forearm-front",
+          "slot": "forearm-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-hand-front",
+          "slot": "hand-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-human-face-biomask",
+          "slot": "mask",
+          "removable": true,
+          "src": "/assets/comics/spiderman-skinner/human-face-biomask-v2.png"
+        }
+      ],
+      "renderedSlots": [
+        "user-variant-thigh-back",
+        "user-variant-shin-back",
+        "user-variant-foot-back",
+        "user-variant-upper-arm-back",
+        "user-variant-forearm-back",
+        "user-variant-hand-back",
+        "user-variant-pelvis",
+        "user-variant-torso",
+        "user-variant-head",
+        "user-variant-thigh-front",
+        "user-variant-shin-front",
+        "user-variant-foot-front",
+        "user-variant-upper-arm-front",
+        "user-variant-forearm-front",
+        "user-variant-hand-front",
+        "user-variant-mask"
+      ],
+      "renderedSources": [
+        "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+        "/assets/comics/spiderman-skinner/skinner-head-corrected.png",
+        "/assets/comics/spiderman-skinner/human-face-biomask-v2.png"
+      ]
+    },
+    {
+      "label": "Couvre-bouche en peaux de rats",
+      "partId": "spiderman-skinner-neck-wrap",
+      "selectedParts": [
+        {
+          "id": "spiderman-skinner-thigh-back",
+          "slot": "thigh-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-shin-back",
+          "slot": "shin-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-foot-back",
+          "slot": "foot-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-upper-arm-back",
+          "slot": "upper-arm-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-forearm-back",
+          "slot": "forearm-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-hand-back",
+          "slot": "hand-back",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-pelvis",
+          "slot": "pelvis",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-torso",
+          "slot": "torso",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-head",
+          "slot": "head",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-head-corrected.png"
+        },
+        {
+          "id": "spiderman-skinner-thigh-front",
+          "slot": "thigh-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-shin-front",
+          "slot": "shin-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-foot-front",
+          "slot": "foot-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-upper-arm-front",
+          "slot": "upper-arm-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-forearm-front",
+          "slot": "forearm-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-hand-front",
+          "slot": "hand-front",
+          "removable": false,
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-neck-wrap",
+          "slot": "neck-wrap",
+          "removable": true,
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png"
+        }
+      ],
+      "renderedSlots": [
+        "user-variant-thigh-back",
+        "user-variant-shin-back",
+        "user-variant-foot-back",
+        "user-variant-upper-arm-back",
+        "user-variant-forearm-back",
+        "user-variant-hand-back",
+        "user-variant-pelvis",
+        "user-variant-torso",
+        "user-variant-head",
+        "user-variant-thigh-front",
+        "user-variant-shin-front",
+        "user-variant-foot-front",
+        "user-variant-upper-arm-front",
+        "user-variant-forearm-front",
+        "user-variant-hand-front",
+        "user-variant-neck-wrap"
+      ],
+      "renderedSources": [
+        "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+        "/assets/comics/spiderman-skinner/skinner-head-corrected.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png"
+      ]
+    }
+  ],
+  "mouthPoses": [
+    {
+      "label": "Tête inclinée − · orientation 1",
+      "facing": 1,
+      "headAngle": -0.3,
+      "selectedParts": [
+        {
+          "id": "spiderman-skinner-rat-outfit-dreads",
+          "slot": "dreads",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-single-braid.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-thigh-back",
+          "slot": "thigh-back",
+          "bone": "legBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-shin-back",
+          "slot": "shin-back",
+          "bone": "legBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-foot-back",
+          "slot": "foot-back",
+          "bone": "footBack",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-upper-arm-back",
+          "slot": "upper-arm-back",
+          "bone": "armBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-forearm-back",
+          "slot": "forearm-back",
+          "bone": "armBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-greave-back",
+          "slot": "greave-back",
+          "bone": "legBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-hand-back",
+          "slot": "hand-back",
+          "bone": "handBack",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-gauntlet-back",
+          "slot": "gauntlet-back",
+          "bone": "armBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-pelvis",
+          "slot": "pelvis",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-torso",
+          "slot": "torso",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-torso-net",
+          "slot": "torso-net",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-head",
+          "slot": "head",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-head-corrected.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-chest",
+          "slot": "chest",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-thigh-front",
+          "slot": "thigh-front",
+          "bone": "legFrontUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-shin-front",
+          "slot": "shin-front",
+          "bone": "legFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-foot-front",
+          "slot": "foot-front",
+          "bone": "footFront",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-shoulder-back",
+          "slot": "shoulder-back",
+          "bone": "armBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-upper-arm-armor-back",
+          "slot": "upper-arm-armor-back",
+          "bone": "armBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-upper-arm-front",
+          "slot": "upper-arm-front",
+          "bone": "armFrontUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-greave-front",
+          "slot": "greave-front",
+          "bone": "legFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-forearm-front",
+          "slot": "forearm-front",
+          "bone": "armFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-cape",
+          "slot": "cape",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-hand-front",
+          "slot": "hand-front",
+          "bone": "handFront",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-gauntlet-front",
+          "slot": "gauntlet-front",
+          "bone": "armFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-loincloth",
+          "slot": "loincloth",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-belt",
+          "slot": "belt",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-trophies",
+          "slot": "trophies",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-neck-wrap",
+          "slot": "neck-wrap",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-head-crown",
+          "slot": "head-crown",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png"
+        }
+      ],
+      "renderedSources": [
+        "/assets/comics/spiderman-skinner/skinner-single-braid.png",
+        "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+        "/assets/comics/spiderman-skinner/skinner-equipment.png",
+        "/assets/comics/spiderman-skinner/skinner-head-corrected.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png"
+      ]
+    },
+    {
+      "label": "Tête inclinée + · orientation 1",
+      "facing": 1,
+      "headAngle": 0.3,
+      "selectedParts": [
+        {
+          "id": "spiderman-skinner-rat-outfit-dreads",
+          "slot": "dreads",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-single-braid.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-thigh-back",
+          "slot": "thigh-back",
+          "bone": "legBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-shin-back",
+          "slot": "shin-back",
+          "bone": "legBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-foot-back",
+          "slot": "foot-back",
+          "bone": "footBack",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-upper-arm-back",
+          "slot": "upper-arm-back",
+          "bone": "armBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-forearm-back",
+          "slot": "forearm-back",
+          "bone": "armBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-greave-back",
+          "slot": "greave-back",
+          "bone": "legBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-hand-back",
+          "slot": "hand-back",
+          "bone": "handBack",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-gauntlet-back",
+          "slot": "gauntlet-back",
+          "bone": "armBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-pelvis",
+          "slot": "pelvis",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-torso",
+          "slot": "torso",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-torso-net",
+          "slot": "torso-net",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-head",
+          "slot": "head",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-head-corrected.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-chest",
+          "slot": "chest",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-thigh-front",
+          "slot": "thigh-front",
+          "bone": "legFrontUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-shin-front",
+          "slot": "shin-front",
+          "bone": "legFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-foot-front",
+          "slot": "foot-front",
+          "bone": "footFront",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-shoulder-back",
+          "slot": "shoulder-back",
+          "bone": "armBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-upper-arm-armor-back",
+          "slot": "upper-arm-armor-back",
+          "bone": "armBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-upper-arm-front",
+          "slot": "upper-arm-front",
+          "bone": "armFrontUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-greave-front",
+          "slot": "greave-front",
+          "bone": "legFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-forearm-front",
+          "slot": "forearm-front",
+          "bone": "armFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-cape",
+          "slot": "cape",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-hand-front",
+          "slot": "hand-front",
+          "bone": "handFront",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-gauntlet-front",
+          "slot": "gauntlet-front",
+          "bone": "armFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-loincloth",
+          "slot": "loincloth",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-belt",
+          "slot": "belt",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-trophies",
+          "slot": "trophies",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-neck-wrap",
+          "slot": "neck-wrap",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-head-crown",
+          "slot": "head-crown",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png"
+        }
+      ],
+      "renderedSources": [
+        "/assets/comics/spiderman-skinner/skinner-single-braid.png",
+        "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+        "/assets/comics/spiderman-skinner/skinner-equipment.png",
+        "/assets/comics/spiderman-skinner/skinner-head-corrected.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png"
+      ]
+    },
+    {
+      "label": "Tête inclinée − · orientation -1",
+      "facing": -1,
+      "headAngle": -0.3,
+      "selectedParts": [
+        {
+          "id": "spiderman-skinner-rat-outfit-dreads",
+          "slot": "dreads",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-single-braid.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-thigh-back",
+          "slot": "thigh-back",
+          "bone": "legBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-shin-back",
+          "slot": "shin-back",
+          "bone": "legBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-foot-back",
+          "slot": "foot-back",
+          "bone": "footBack",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-upper-arm-back",
+          "slot": "upper-arm-back",
+          "bone": "armBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-forearm-back",
+          "slot": "forearm-back",
+          "bone": "armBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-greave-back",
+          "slot": "greave-back",
+          "bone": "legBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-hand-back",
+          "slot": "hand-back",
+          "bone": "handBack",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-gauntlet-back",
+          "slot": "gauntlet-back",
+          "bone": "armBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-pelvis",
+          "slot": "pelvis",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-torso",
+          "slot": "torso",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-torso-net",
+          "slot": "torso-net",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-head",
+          "slot": "head",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-head-corrected.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-chest",
+          "slot": "chest",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-thigh-front",
+          "slot": "thigh-front",
+          "bone": "legFrontUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-shin-front",
+          "slot": "shin-front",
+          "bone": "legFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-foot-front",
+          "slot": "foot-front",
+          "bone": "footFront",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-shoulder-back",
+          "slot": "shoulder-back",
+          "bone": "armBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-upper-arm-armor-back",
+          "slot": "upper-arm-armor-back",
+          "bone": "armBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-upper-arm-front",
+          "slot": "upper-arm-front",
+          "bone": "armFrontUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-greave-front",
+          "slot": "greave-front",
+          "bone": "legFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-forearm-front",
+          "slot": "forearm-front",
+          "bone": "armFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-cape",
+          "slot": "cape",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-hand-front",
+          "slot": "hand-front",
+          "bone": "handFront",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-gauntlet-front",
+          "slot": "gauntlet-front",
+          "bone": "armFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-loincloth",
+          "slot": "loincloth",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-belt",
+          "slot": "belt",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-trophies",
+          "slot": "trophies",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-neck-wrap",
+          "slot": "neck-wrap",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-head-crown",
+          "slot": "head-crown",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png"
+        }
+      ],
+      "renderedSources": [
+        "/assets/comics/spiderman-skinner/skinner-single-braid.png",
+        "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+        "/assets/comics/spiderman-skinner/skinner-equipment.png",
+        "/assets/comics/spiderman-skinner/skinner-head-corrected.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png"
+      ]
+    },
+    {
+      "label": "Tête inclinée + · orientation -1",
+      "facing": -1,
+      "headAngle": 0.3,
+      "selectedParts": [
+        {
+          "id": "spiderman-skinner-rat-outfit-dreads",
+          "slot": "dreads",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-single-braid.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-thigh-back",
+          "slot": "thigh-back",
+          "bone": "legBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-shin-back",
+          "slot": "shin-back",
+          "bone": "legBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-foot-back",
+          "slot": "foot-back",
+          "bone": "footBack",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-upper-arm-back",
+          "slot": "upper-arm-back",
+          "bone": "armBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-forearm-back",
+          "slot": "forearm-back",
+          "bone": "armBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-greave-back",
+          "slot": "greave-back",
+          "bone": "legBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-hand-back",
+          "slot": "hand-back",
+          "bone": "handBack",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-gauntlet-back",
+          "slot": "gauntlet-back",
+          "bone": "armBackLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-pelvis",
+          "slot": "pelvis",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-torso",
+          "slot": "torso",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-torso-net",
+          "slot": "torso-net",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-head",
+          "slot": "head",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-head-corrected.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-chest",
+          "slot": "chest",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-thigh-front",
+          "slot": "thigh-front",
+          "bone": "legFrontUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-shin-front",
+          "slot": "shin-front",
+          "bone": "legFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-foot-front",
+          "slot": "foot-front",
+          "bone": "footFront",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-shoulder-back",
+          "slot": "shoulder-back",
+          "bone": "armBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-upper-arm-armor-back",
+          "slot": "upper-arm-armor-back",
+          "bone": "armBackUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-upper-arm-front",
+          "slot": "upper-arm-front",
+          "bone": "armFrontUpper",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-greave-front",
+          "slot": "greave-front",
+          "bone": "legFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-forearm-front",
+          "slot": "forearm-front",
+          "bone": "armFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-cape",
+          "slot": "cape",
+          "bone": "torso",
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-hand-front",
+          "slot": "hand-front",
+          "bone": "handFront",
+          "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-gauntlet-front",
+          "slot": "gauntlet-front",
+          "bone": "armFrontLower",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-loincloth",
+          "slot": "loincloth",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-belt",
+          "slot": "belt",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-trophies",
+          "slot": "trophies",
+          "bone": "pelvis",
+          "src": "/assets/comics/spiderman-skinner/skinner-equipment.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-neck-wrap",
+          "slot": "neck-wrap",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png"
+        },
+        {
+          "id": "spiderman-skinner-rat-outfit-head-crown",
+          "slot": "head-crown",
+          "bone": "head",
+          "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png"
+        }
+      ],
+      "renderedSources": [
+        "/assets/comics/spiderman-skinner/skinner-single-braid.png",
+        "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+        "/assets/comics/spiderman-skinner/skinner-equipment.png",
+        "/assets/comics/spiderman-skinner/skinner-head-corrected.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+        "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png"
+      ]
+    }
+  ],
+  "fullBodySources": [
+    {
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v3.png",
+      "width": 1024,
+      "height": 1536
+    }
+  ],
+  "errors": [],
+  "missing": [],
+  "artStatus": "generated-unvalidated",
+  "registrationStatus": "working-placement"
+}

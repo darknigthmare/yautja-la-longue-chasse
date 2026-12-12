@@ -1,0 +1,26 @@
+Canopy V262 focused runtime loaded; esbuild service released.
+Checking ownership
+Checking interruptions
+Checking replay
+Checking dorsal selections
+Checking clearance
+Checking instances
+Checking checkpoint settlement
+Checking anatomy matrix
+{"kind":"canopy-carry-anatomy-v262","bodies":89,"poses":3204,"maximumContactError":1.797546735911271e-13}
+✔ V262 carry: actual approach, ownership, rigid resource owner and placement/remount (1346.604087ms)
+✔ V262 carry: held button cannot repeat; interruption restores exactly one owner (98.696698ms)
+✔ V262 carry: opt-in flags, original replay and paused/reloaded gestures are deterministic (865.360358ms)
+✔ V262 carry: dorsal gear, Feral medicomp and modular backpack remain selected (1586.796753ms)
+✔ V262 carry: dangerous ground, walls, threats, transport direction and airborne manipulation are refused (48.378593ms)
+✔ V262 carry: a loaded harness is placed outside before entering any instance (34.016411ms)
+✔ V262 carry: persisted checkpoint and return settle one original vehicle, with no duplicated reward (1009.314034ms)
+✔ V262 carry: six bodies and all modular variants conserve source scale, limb lengths and two hand contacts (39552.238644ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44556.581328

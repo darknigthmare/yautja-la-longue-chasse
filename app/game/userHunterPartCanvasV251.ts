@@ -5,14 +5,16 @@ import { userHunterColorDescriptor, userHunterHasColors, type UserHunterColorDes
 import { drawUserHunterVariantLayer, USER_HUNTER_BODY_SLOTS, type UserHunterLayer, type UserHunterPart } from './userHunterVariants';
 import { markVisionImageImmutable } from './visionCanvas';
 import type { HunterAppearance } from './types';
+import { userHunterSourceBitmapV1 } from './userHunterSourceRectV1';
 
 const patterned = new WeakMap<HTMLImageElement | HTMLCanvasElement, Map<string, HTMLCanvasElement>>();
 const tiles = new Map<string, HTMLCanvasElement>();
 const patternSlots = new Set<UserHunterPart['slot']>(USER_HUNTER_BODY_SLOTS);
 const rigPlacement = { x: 0, y: 0, width: 256, height: 384 };
-export type UserHunterPaintPartV251 = Pick<UserHunterPart, 'slot' | 'placement' | 'carriedWeaponEntryId'>;
+export type UserHunterPaintPartV251 = Pick<UserHunterPart, 'slot' | 'placement' | 'sourceRect' | 'carriedWeaponEntryId'>;
 export type UserHunterPaintAppearanceV251 = Pick<HunterAppearance,
-  'presetId' | 'biomaskId' | 'chromaticsV113' | 'piecesV146' | 'skinPatternIdV146' | 'userVariant'>;
+  'presetId' | 'biomaskId' | 'chromaticsV113' | 'piecesV146' | 'skinPatternIdV146' | 'userVariant'>
+  & Partial<Pick<HunterAppearance,'skinId'|'dreadTintId'>>;
 
 /** A local original selection retains the exact authored anatomy, including its markings. */
 export function userHunterPartSkinPatternV251(part: UserHunterPaintPartV251,
@@ -89,14 +91,18 @@ function skinPatternSource(image: HTMLImageElement | HTMLCanvasElement, part: Us
   return canvas;
 }
 
-/** Null retains the exact original source. Non-null is a native-size immutable
- * bitmap: callers draw it in part.placement, never as a complete rig frame. */
+/** Null retains the exact original source. Non-null is an immutable bitmap of
+ * this part's viewport: callers draw it in placement without cropping again. */
 export function paintedUserHunterPartV251(image: HTMLImageElement, part: UserHunterPaintPartV251,
   appearance: UserHunterPaintAppearanceV251): HTMLCanvasElement | null {
   const descriptor = userHunterColorDescriptor(appearance, part);
   if (descriptor.mode === 'original') return null;
-  const painted = userHunterHasColors(descriptor) ? nativeHunterColorCanvasSource(image, descriptor) : null;
-  const result = skinPatternSource(painted ?? image, part, appearance, descriptor) ?? painted;
+  const hasColors = userHunterHasColors(descriptor);
+  if (!hasColors && !userHunterPartSkinPatternV251(part, appearance, descriptor)) return null;
+  const source = part.sourceRect ? userHunterSourceBitmapV1(image, part.sourceRect) : image;
+  if (!source) return null;
+  const painted = hasColors ? nativeHunterColorCanvasSource(source, descriptor) : null;
+  const result = skinPatternSource(painted ?? source, part, appearance, descriptor) ?? painted;
   // These cache entries are never mutated after publication, so spectral
   // vision may cache them too instead of resampling every animation frame.
   if (result) markVisionImageImmutable(result);
@@ -107,5 +113,7 @@ export function drawPaintedUserHunterLayerV251(context: CanvasRenderingContext2D
   image: HTMLImageElement | null | undefined, layer: UserHunterLayer, appearance: UserHunterPaintAppearanceV251): boolean {
   if (!image) return false;
   const painted = paintedUserHunterPartV251(image, layer.part, appearance);
-  return drawUserHunterVariantLayer(context, painted ?? image, layer);
+  // The composed canvas already contains precisely one atlas viewport.
+  return drawUserHunterVariantLayer(context, painted ?? image, painted && layer.part.sourceRect
+    ? { ...layer, part: { ...layer.part, sourceRect: undefined } } : layer);
 }

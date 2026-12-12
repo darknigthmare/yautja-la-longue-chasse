@@ -1,0 +1,14 @@
+{
+  "recordType": "combined-targeted-runs",
+  "checkedAt": "2026-12-10T10:04:28.628924+00:00",
+  "reports": [
+    "eslint.json",
+    "eslint-final-addendum.json"
+  ],
+  "uniqueFiles": 33,
+  "currentChangedFiles": 33,
+  "uncoveredChangedFiles": [],
+  "errors": 0,
+  "warnings": 4,
+  "scope": "Initial 30-file lint plus final recheck of two browser recipes and three added/modified files. Latest result per file retained."
+}

@@ -1,0 +1,32 @@
+.panel { color: #e8eee8; background: linear-gradient(145deg, #10221e, #0b1215 70%); border: 1px solid #536c5b; border-radius: 16px; padding: clamp(18px, 3vw, 32px); max-width: 1000px; margin: 0 auto; overflow-wrap: anywhere; }
+.header { padding-bottom: 20px; border-bottom: 1px solid #334d40; }
+.header h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin: 8px 0 12px; line-height: 1.2; }
+.header p { margin: 0; line-height: 1.6; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; color: #c1bb88; font-size: .73rem; font-weight: 700; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 22px 0; }
+.card { min-width: 0; background: #15241d; border: 1px solid #3c5446; border-radius: 10px; padding: 18px; }
+.card h3 { font-size: 1.25rem; margin: 8px 0 18px; }
+.card dl { display: grid; gap: 12px; margin: 0; }
+.card dt { color: #a4b3a9; font-size: .78rem; margin-bottom: 4px; }
+.card dd { margin: 0; line-height: 1.45; }
+.card p { font-size: .9rem; line-height: 1.6; }
+.legacy { border-top: 1px solid #334d40; padding-top: 15px; }
+.legacy h3 { margin: 4px 0 14px; }
+.legacy ul, .memory ul { padding-left: 22px; }
+.legacy li { margin: 10px 0; line-height: 1.5; }
+.detail { font-size: .85rem; line-height: 1.65; color: #b7c4bc; }
+.memory { border: 1px solid #3c5446; border-radius: 8px; padding: 13px 15px; margin: 18px 0; }
+.memory summary { cursor: pointer; line-height: 1.5; font-weight: 600; }
+.memory li { padding: 10px 0; border-top: 1px solid #334d40; }
+.memory li:first-child { border-top: none; }
+.memory p { margin: 7px 0 0; line-height: 1.5; }
+.acceptance { display: flex; align-items: flex-start; gap: 12px; padding: 16px; background: #202b1b; border: 1px solid #627345; border-radius: 8px; line-height: 1.5; margin-top: 20px; cursor: pointer; }
+.acceptance input { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 2px; accent-color: #b6d79a; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.actions button { padding: 13px 17px; min-height: 46px; font: inherit; border-radius: 7px; cursor: pointer; line-height: 1.5; }
+.primary { color: #101b14; background: #c1d69b; border: 1px solid #d2e7ac; font-weight: 700 !important; }
+.cancel { color: #dde8dc; background: #1a2a23; border: 1px solid #7e9a80; }
+.actions button:disabled { cursor: default; opacity: .48; }
+.actions button:focus-visible, .acceptance input:focus-visible, .memory summary:focus-visible { outline: 3px solid #eee6a8; outline-offset: 4px; }
+.notice { border-left: 3px solid #d3b06b; background: #28251c; padding: 13px 16px; line-height: 1.6; color: #eee0be; }
+@media (max-width: 650px) { .columns { grid-template-columns: 1fr; gap: 12px; } .panel { border-radius: 10px; } .actions { flex-direction: column; } .actions button { width: 100%; } .acceptance { padding: 13px; } }

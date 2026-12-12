@@ -1,0 +1,31 @@
+{
+  "headBeforeCommit": "579a9a0f667f1037d156b19eb4ec40b19f593c2a",
+  "workingChangesIncluded": true,
+  "node": "v24.22.3",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=spec",
+    "tests/runtime-audio-mimicry-20261209.test.mjs",
+    "tests/biomask-presentation-v1.test.mjs",
+    "tests/isles-audio-continuity-v280.test.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 18.221,
+  "sourceSha256": {
+    "scripts/lib/runtime-audio-composition-20261210.mjs": "28b09f90b40f642ee2ca93e23529572f432114de31cef98794c50ea0ebe2fd07",
+    "scripts/materialize-bible-runtime-20261203.mjs": "f33f8b0cf7f542b7131dbdffe52f08a987007aab5083ecab75c41960f63b5022",
+    ".github/workflows/hunt-closure-v112.yml": "b4d188ff9931019af3251dabf1f56fe8e97d47598a621591f1d12d1de038d3ed",
+    "tests/runtime-audio-mimicry-20261209.test.mjs": "33f35b85dc21a391dfddd44bc9190d3385f164516ecf90f3d261188ac957c5ca",
+    "app/game/sound.ts": "47feec2b66faa775703396ffb22994eb9761a8b24717303adaa6c56e20b8ceed",
+    "app/game/biomaskPresentationV1.ts": "06b42373ff2a4c1e51a82fa4b7358a0cff8d3bee85bc0395dcdc760505b93145"
+  },
+  "sourcesUnchangedDuringTests": true,
+  "log": {
+    "bytes": 4152,
+    "sha256": "c3c2e2c97d97173adf53b1347451cdc389ac9b5264b646568364a2069df81a38"
+  },
+  "temporaryDirectory": "/home/agent/yautja-audio-tests-fc986ffe88ca"
+}

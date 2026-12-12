@@ -1,0 +1,20 @@
+✔ freshly launched Combistick hits an exposed audio-decoy during its initial grace (15.551994ms)
+✔ freshly launched Combistick hits an exposed snare during its initial grace (3.497859ms)
+✔ freshly launched Combistick hits an exposed motion-sensor during its initial grace (3.128185ms)
+✔ launch grace excludes only the containing device and preserves the next device and wall contacts (7.71848ms)
+✔ grace stays at the actual launch origin when a flying device reaches a later frame, including after resume (18.9482ms)
+✔ the actual muzzle is copied into checkpoints, validated on restore and optional for legacy projectiles (36.736362ms)
+✔ native blade contact neutralizes audio-decoy once, only in active frames, including after resume (10.892555ms)
+✔ native blade contact neutralizes snare once, only in active frames, including after resume (8.642675ms)
+✔ native blade contact neutralizes motion-sensor once, only in active frames, including after resume (8.027413ms)
+✔ native blades require actual device overlap and an unblocked path for both orientations (20.727965ms)
+✔ devices and actors share nearest contact order and the same per-swing limit across resume (21.316687ms)
+✔ a native corpse-attached emitter is neutralized by its real blade contact without harming the corpse (10.703852ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2492.95351

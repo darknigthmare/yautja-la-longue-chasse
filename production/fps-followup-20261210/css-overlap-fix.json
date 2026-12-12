@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-10T19:19:58.894Z",
+  "status": "BOUNDED_VISUAL_OVERLAP_RESOLVED",
+  "historicalReport": "production/fps-followup-20261210/isles-superseded-overlap/followup.json",
+  "finalReport": "production/fps-followup-20261210/isles-final/followup.json",
+  "changedSource": "app/game/IslesModeV1.module.css",
+  "beforeSha256": "c6fa07e8c08f094d5c05b1468dffe7bbb50476b941c278c925878ca2656b1dac",
+  "afterSha256": "ad26a91af2e4504e2b7d266d5ca0b2f81f3a25b5c9896c63ed7ae26db592fe72",
+  "changedSourceInputs": [
+    "app/game/IslesModeV1.module.css"
+  ],
+  "nativeReportsDoNotImportChangedSource": true,
+  "observedBefore": "LASER ACTIF pixels at y266–272; the DOM disclosure started at y272 and covered the final glyph row. The text remained readable.",
+  "observedAfter": "LASER ACTIF fully visible at y266–272; the disclosure now begins at y300, about 27px clear.",
+  "reviewer": "/root/fps_browser_qa/followup_harness_review independently compared viewport with raw overlay before and after; no runtime or browser was altered.",
+  "diff": "diff --git a/app/game/IslesModeV1.module.css b/app/game/IslesModeV1.module.css\nindex 4ef32876..de76a819 100644\n--- a/app/game/IslesModeV1.module.css\n+++ b/app/game/IslesModeV1.module.css\n@@ -161,19 +161,19 @@\n .play[data-isles-presentation^=fps] .fieldControls{max-height:48px;overflow:auto;flex-wrap:nowrap;white-space:nowrap;pointer-events:auto}\n .play[data-isles-presentation^=fps] .fieldControls>button{flex-shrink:0}\n .nativeDetails>summary{display:none}\n-.fpsNativeDetails,.fpsObjectiveDetails{position:absolute;top:338px;z-index:8;max-width:calc(50% - 18px);font-size:11px}\n+.fpsNativeDetails,.fpsObjectiveDetails{position:absolute;top:370px;z-index:8;max-width:calc(50% - 18px);font-size:11px}\n .fpsNativeDetails{left:12px}.fpsObjectiveDetails{right:12px}\n .fpsNativeDetails>summary,.fpsObjectiveDetails>summary{cursor:pointer;background:#14251de8;color:#e8efdf;border:1px solid #6c8065;border-radius:4px;padding:5px 7px}\n .play[data-isles-presentation^=fps] .fpsNativeDetails>.status,.play[data-isles-presentation^=fps] .fpsObjectiveDetails>.team{position:static;inset:auto;width:min(300px,calc(100vw - 28px));max-height:24vh;margin-top:4px}\n-.fpsNotice{position:absolute;top:385px;left:12px;max-width:min(330px,calc(100% - 24px));z-index:5;font-size:12px;background:#102019b0;margin:0;padding:5px 7px;pointer-events:none}\n+.fpsNotice{position:absolute;top:415px;left:12px;max-width:min(330px,calc(100% - 24px));z-index:5;font-size:12px;background:#102019b0;margin:0;padding:5px 7px;pointer-events:none}\n .play[data-isles-photo=true] :is(.fpsOverlay,.fpsLookControls,.fpsNativeDetails,.fpsObjectiveDetails,.fpsNotice){display:none}\n @media(max-width:600px){\n   .fpsLookControls{top:68px;width:calc(100% - 16px);max-width:none;gap:3px}\n   .fpsLookControls button{padding:5px;font-size:10px}\n   .play[data-isles-presentation^=fps] .status,.play[data-isles-presentation^=fps] .team{top:144px;width:calc(50% - 18px);max-height:20vh;font-size:10px;padding:5px}\n   .play[data-isles-presentation^=fps] .footer{max-height:100px;bottom:4px}\n-  .fpsNativeDetails,.fpsObjectiveDetails{top:272px;font-size:10px}\n-  .fpsNotice{top:310px;font-size:11px}\n+  .fpsNativeDetails,.fpsObjectiveDetails{top:300px;font-size:10px}\n+  .fpsNotice{top:338px;font-size:11px}\n }\n @media (pointer:coarse),(max-width:760px){.touchMove{display:flex}.fieldControls{max-width:100%;max-height:124px;overflow:auto;gap:.25rem}.fieldControls button{min-height:40px}.touchMove button{min-width:42px;min-height:42px}.keys{display:none}}\n \n"
+}

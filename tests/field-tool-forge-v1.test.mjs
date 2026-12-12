@@ -7,6 +7,7 @@ import { build } from "esbuild";
 const projectRoot=fileURLToPath(new URL("../",import.meta.url));
 const built=await build({stdin:{
   contents:[
+    'export * as service from "./app/game/systems/fieldToolServiceV1.ts";',
     'export * as forge from "./app/game/systems/fieldToolForgeV1.ts";',
     'export * as trophies from "./app/game/systems/trophyUsagesV147.ts";',
     'export * as harvest from "./app/game/systems/harvestInventoryV112.ts";',
@@ -38,6 +39,17 @@ const exchange=(save,id,quality="blooded",clan="CL7")=>{
   assert.equal(JSON.stringify(save),before,"source trophy exchange may not mutate its input");
   return next;
 };
+const receive=save=>{
+  let current=save;
+  for(let i=0;i<3;i++){
+    const order=current.inventory.harvestV112.fieldToolServiceV1;
+    const result=api.service.actFieldToolServiceV1(current,"tool-service-work",api.service.fieldToolServiceRequestV1(order),{atForge:true});
+    assert.equal(result.ok,true,result.message);current=result.save;
+  }
+  const result=api.service.actFieldToolServiceV1(current,"tool-service-receive",
+    api.service.fieldToolServiceRequestV1(current.inventory.harvestV112.fieldToolServiceV1),{atForge:true});
+  assert.equal(result.ok,true,result.message);return result.save;
+};
 const stock=(s,clan="CL7")=>api.harvest.normalizeHarvestInventoryV112(s.inventory.harvestV112)
   .archive.find(x=>x.speciesId==="echange-clan-v147"&&x.partId===clan);
 
@@ -68,6 +80,8 @@ test("a real blooded trophy exchange is consumed once and installs a persistent 
   assert.equal(crafted.save.profile.clanMarks,original.profile.clanMarks);
   assert.equal(crafted.save.trophies.length,0,"original trophy was exchanged, never copied");
   assert.equal(crafted.save.inventory.fieldToolIds.length,1,"original tool upgraded, not duplicated");
+  assert.equal(crafted.save.inventory.harvestV112.reinforcedTool,undefined,"deposit does not install the upgrade");
+  crafted.save=receive(crafted.save);
   const ledger=api.harvest.normalizeHarvestInventoryV112(crafted.save.inventory.harvestV112);
   assert.equal(ledger.reinforcedTool,true);
   assert.deepEqual(ledger.forgedToolReceiptV1,{
@@ -103,7 +117,7 @@ test("forge gate rejects unrelated clan materials, unpaid tool and remote trophy
 test("cannot forge twice even after another exchange; no duplicate grant or extra materials lost",()=>{
   const one=api.forge.forgeReinforcedFieldToolV1(exchange(fresh(),"ritual-1"),"CL7",{atForge:true});
   assert.equal(one.ok,true);
-  const more=exchange(one.save,"ritual-2");
+  const more=exchange(receive(one.save),"ritual-2");
   const before=JSON.stringify(more);
   assert.equal(api.forge.fieldToolForgeQuoteV1(more.inventory,"CL7",true).alreadyReinforced,true);
   const duplicate=api.forge.forgeReinforcedFieldToolV1(more,"CL7",{atForge:true});
@@ -123,9 +137,10 @@ test("quality is conserved when only two units are consumed from a five-unit fla
   assert.ok(remaining.qualityTotal>=0&&remaining.qualityTotal<=300);
   assert.equal(remaining.qualityTotal,
     original.qualityTotal-Math.floor(original.qualityTotal*2/original.count));
-  assert.deepEqual(result.save.inventory.harvestV112.forgedToolReceiptV1,
+  const received=receive(result.save);
+  assert.deepEqual(received.inventory.harvestV112.forgedToolReceiptV1,
     {version:1,clanId:"CL15",materialUnits:2});
-  assert.equal(api.harvest.normalizeHarvestInventoryV112(result.save.inventory.harvestV112)?.reinforcedTool,true);
+  assert.equal(api.harvest.normalizeHarvestInventoryV112(received.inventory.harvestV112)?.reinforcedTool,true);
 });
 
 test("armory user interface uses physical forge gate and the existing durable commit callback",()=>{
@@ -134,7 +149,9 @@ test("armory user interface uses physical forge gate and the existing durable co
   assert.match(panel,/data-field-tool-forge-v1/);
   assert.match(panel,/atForge=false/);
   assert.match(panel,/fieldToolForgeQuoteV1/);
-  assert.match(game,/forgeReinforcedFieldToolV1\(current,id,\{atForge:screen==="armory"\}\)/);
+  assert.match(game,/forgeReinforcedFieldToolV1\(current,id,context\)/);
+  assert.match(game,/atForge:screen==="armory"&&!!post,post/);
+  assert.match(game,/fieldToolPostPresenceV2\(current,/);
   assert.match(game,/persistSocialProgress\(\{profile:result.save.profile,inventory:result.save.inventory\}\)/);
   assert.equal((game.match(/<ConservationPanelV112 inventory=/g)||[]).length,2);
 });
@@ -149,6 +166,7 @@ test("tampered forging provenance is rejected, old reinforced tools without new 
     "legacy reinforced tool is not claimable a second time");
   const crafted=api.forge.forgeReinforcedFieldToolV1(exchange(fresh(),"proof-a"),"CL7",{atForge:true});
   assert.equal(crafted.ok,true);
+  crafted.save=receive(crafted.save);
   const proof=crafted.save.inventory.harvestV112;
   for(const edit of [
     x=>x.forgedToolReceiptV1.version=2,

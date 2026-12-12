@@ -16,6 +16,7 @@ const nativeBundle = await build({
     export { effectiveWeaponStats, removeGearEffect } from "./app/game/systems/arsenal";
     export { selectedProducedArsenal } from "./app/game/producedArsenal";
     export { WEAPON_BY_ID } from "./app/game/data";
+    export { sweepBiomaskGroundV4 } from "./app/game/biomaskGroundContactV4";
   `, resolveDir: process.cwd(), loader: "ts" },
   bundle: true, write: false, format: "cjs", platform: "node", logLevel: "silent",
 });
@@ -38,7 +39,7 @@ function fixture(overrides = {}) {
   const projectile = { x: 0, y: 50, velocityX: 6000, velocityY: 0, radius: 2, life: 1, damage: 25, hostile: false, coverGraceSeconds: 0, weaponId: "yautja-bow", recovery: "none", maxTargetHits: 1, ...overrides };
   // These collision fixtures carry no deployed devices. The live device sweep
   // still runs against their empty native collections instead of being stubbed.
-  const state = { projectiles: [projectile], traps: [], motionSensorsV275: [], mimicryAudioEventsV275: [], world: { width: 1000, floorY: 100, covers: [] }, brokenPillarIds: new Set(), screenShakeEnabled: false, enemies: [], boss: enemy("boss", 900, { active: false }), player: { x: 500, y: 40, width: 40, height: 50 } };
+  const state = { projectiles: [projectile], traps: [], motionSensorsV275: [], mimicryAudioEventsV275: [], world: { width: 1000, floorY: 100, covers: [], platforms: [], hazards: [] }, brokenPillarIds: new Set(), screenShakeEnabled: false, enemies: [], boss: enemy("boss", 900, { active: false }), player: { x: 500, y: 40, width: 40, height: 50 } };
   const hits = [], playerHits = [], recovered = [];
   const dependencies = { ...nativeModule.exports, sweptProjectileImpactTime, stepSmartDiscFlight, calculateLineOfSightOcclusion, resolveHunterSplashDamage, overlaps, VIEW_HEIGHT: 720, OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID,
     distance: (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
@@ -48,7 +49,10 @@ function fixture(overrides = {}) {
     recordPlasmaRestraintViolation() {},
     settleRecoverableProjectile: runtimeFunction("settleRecoverableProjectile", { clamp: (n, low, high) => Math.max(low, Math.min(high, n)) }),
   };
-  dependencies.hitHuntDeviceV275 = runtimeFunction("hitHuntDeviceV275", dependencies);
+  // No dropped mask or image bank in these scenes. The real collider takes
+  // its no-mask path and the projectile still runs the native sweep.
+  for (const name of ["huntGroundBiomaskColliderV4", "huntContactDevicesV279", "huntDeviceContactBodyV279", "neutralizeHuntDeviceV279", "hitHuntDeviceV275"])
+    dependencies[name] = runtimeFunction(name, dependencies);
   const update = runtimeFunction("updateProjectiles", dependencies);
   return { projectile, state, hits, playerHits, recovered, step: (mission = {}) => update(state, mission, 1 / 60) };
 }

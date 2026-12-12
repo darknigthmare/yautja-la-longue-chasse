@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "source": "public/game/assets/fps/grips-v2/classic-d.png",
+  "sourceSha256": "8063fc0f45b2c7f3d233a7e33192ac1363ece4ae7904f9b314474517da20435e",
+  "measurementFile": "production/fps-grips-20261210/classic-d-hand-measurements.json",
+  "reviewer": "fps_grips_renderer",
+  "method": "Full 1024x1536 source visually inspected, then exact source SHA/dimensions and pixel alpha/cell boundaries independently checked.",
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "side": "left",
+      "role": "fine-thumb-index-pinch",
+      "sourceIdentityMatched": true,
+      "coordinatesWithinOwnCell": true,
+      "gripAlpha": 1,
+      "wristAlpha": 253,
+      "exitAlphas": [
+        253,
+        222
+      ],
+      "interactionTipAlpha": null,
+      "review": "The displayed source cell was inspected independently; grip is a compositing contact and not evidence of holding a named weapon."
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "side": "right",
+      "role": "fine-thumb-index-pinch",
+      "sourceIdentityMatched": true,
+      "coordinatesWithinOwnCell": true,
+      "gripAlpha": 1,
+      "wristAlpha": 253,
+      "exitAlphas": [
+        240,
+        254
+      ],
+      "interactionTipAlpha": null,
+      "review": "The displayed source cell was inspected independently; grip is a compositing contact and not evidence of holding a named weapon."
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "side": "left",
+      "role": "large-cylinder-c-wrap",
+      "sourceIdentityMatched": true,
+      "coordinatesWithinOwnCell": true,
+      "gripAlpha": 251,
+      "wristAlpha": 253,
+      "exitAlphas": [
+        245,
+        251
+      ],
+      "interactionTipAlpha": null,
+      "review": "The displayed source cell was inspected independently; grip is a compositing contact and not evidence of holding a named weapon."
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "side": "right",
+      "role": "large-cylinder-c-wrap",
+      "sourceIdentityMatched": true,
+      "coordinatesWithinOwnCell": true,
+      "gripAlpha": 249,
+      "wristAlpha": 253,
+      "exitAlphas": [
+        246,
+        250
+      ],
+      "interactionTipAlpha": null,
+      "review": "The displayed source cell was inspected independently; grip is a compositing contact and not evidence of holding a named weapon."
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "side": "left",
+      "role": "dorsal-hand-wrist-control-receiver",
+      "sourceIdentityMatched": true,
+      "coordinatesWithinOwnCell": true,
+      "gripAlpha": 253,
+      "wristAlpha": 253,
+      "exitAlphas": [
+        254,
+        234
+      ],
+      "interactionTipAlpha": null,
+      "review": "The displayed source cell was inspected independently; grip is a compositing contact and not evidence of holding a named weapon."
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "side": "right",
+      "role": "flexed-wrist-index-point-down",
+      "sourceIdentityMatched": true,
+      "coordinatesWithinOwnCell": true,
+      "gripAlpha": 252,
+      "wristAlpha": 253,
+      "exitAlphas": [
+        207,
+        225
+      ],
+      "interactionTipAlpha": 249,
+      "review": "The displayed source cell was inspected independently; grip is a compositing contact and not evidence of holding a named weapon."
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "side": "left",
+      "role": "mounted-relaxed-curved-fingers",
+      "sourceIdentityMatched": true,
+      "coordinatesWithinOwnCell": true,
+      "gripAlpha": 252,
+      "wristAlpha": 253,
+      "exitAlphas": [
+        212,
+        240
+      ],
+      "interactionTipAlpha": null,
+      "review": "The displayed source cell was inspected independently; grip is a compositing contact and not evidence of holding a named weapon."
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "side": "right",
+      "role": "mounted-relaxed-curved-fingers",
+      "sourceIdentityMatched": true,
+      "coordinatesWithinOwnCell": true,
+      "gripAlpha": 252,
+      "wristAlpha": 253,
+      "exitAlphas": [
+        231,
+        202
+      ],
+      "interactionTipAlpha": null,
+      "review": "The displayed source cell was inspected independently; grip is a compositing contact and not evidence of holding a named weapon."
+    }
+  ],
+  "findings": [
+    "All eight poses are independent left/right cells with a visible continuous hand-wrist-forearm in the source.",
+    "Row1 is a fine thumb-index opening; row2 has a broader cylindrical opening and must not be relabelled as a trigger hand.",
+    "Row3right is a flexed wrist with a down-pointing index. The measured palm contact and wrist must size the arm; the fingertip is a separate interaction target.",
+    "The complete source lower cuts are near each row bottom; these must leave the viewport, not be cropped at the visible arm.",
+    "Arm-only pictures do not establish the exact orientation, scale or finger contact of a particular syringe/container/control panel. Those require the rendered composition."
+  ],
+  "status": "independent-source-measurements-reviewed-not-certified-1to1"
+}

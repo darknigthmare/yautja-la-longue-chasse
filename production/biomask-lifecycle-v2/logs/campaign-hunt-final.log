@@ -1,0 +1,22 @@
+✔ real HuntCanvas head damage survives its report, the campaign ledger and the next sortie (16.307216ms)
+✔ a suspended ground mask remains recoverable, while an abandoned ground mask is unavailable next mission (13.111145ms)
+✔ a recovered broken shell stays broken at mission change and cannot be worn (3.489581ms)
+✔ disconnect phase resumes through the actual native serializer without rebooting the mask (4.469854ms)
+✔ checkpoint ownership, checksum and lower durability all remain enforced at the campaign bridge (3.54813ms)
+✔ the original departure lease survives a renewed browser run, but cannot be replaced (2.643441ms)
+✔ actual terminal reports use the host sequence and replay without duplicating settlement (4.818398ms)
+✔ retrying a managed hunt preserves its damaged object and its immutable flight (2.993546ms)
+✔ a V1 hunt terminal imports its actual wear instead of creating an intact piece (2.697081ms)
+✔ abandoning a V1 archive adopts its real ground object as a loss (2.39645ms)
+✔ unreadable recovery retains only the last confirmed state and requires the expected revision (2.335708ms)
+✔ sidecar cleanup after an already saved success or failure keeps its original receipt (4.166909ms)
+✔ a refused nearby-mask recovery falls through to real objective interactions and extraction (3.362932ms)
+✔ an accepted reachable pickup consumes interaction before a nearby objective (0.977609ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1638.385597

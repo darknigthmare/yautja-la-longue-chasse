@@ -102,7 +102,12 @@ export function isHuntDeviceRecoveryLedgerV276(raw: unknown, sequence: number,
         new Set(row.brokenCoverIds).size !== row.brokenCoverIds.length) return false;
     const trap = restoreMimicryTrapV275(row.device), sensor = trap ? null : restoreMotionDetectorV275(row.device);
     const device = trap ? fromTrap(trap) : sensor ? fromSensor(sensor) : null;
-    if (!device || device.ownerId !== "hunter" || device.used || !["arming", "armed"].includes(device.phase) ||
+    // At the exact arming boundary a sensor is already active, but has not
+    // emitted its first scan. The runtime can refund it, so its native receipt
+    // must remain loadable without admitting any device that has consumed a pulse.
+    const refundablePhase = trap ? ["arming", "armed"].includes(trap.mimicryV275.phase)
+      : sensor?.phase === "arming" || sensor?.phase === "active" && sensor.pulseSerial === 0 && sensor.pulseInSeconds === 0;
+    if (!device || device.ownerId !== "hunter" || device.used || !refundablePhase ||
         device.remainingSeconds <= 0 || device.lastSteppedAtSeconds > row.recoveredAtSeconds + .000001 ||
         Math.hypot(device.point.x - row.origin.x, device.point.y - row.origin.y) > HUNT_DEVICE_RECOVERY_RANGE_V276) return false;
     const serial = Number(device.id.split(":").at(-1));

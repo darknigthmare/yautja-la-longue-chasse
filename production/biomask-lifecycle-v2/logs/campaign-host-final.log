@@ -1,0 +1,20 @@
+✔ host checkpoints commit the sidecar first and a refused campaign write blocks suspension (58.256544ms)
+✔ a failed sidecar write cannot publish campaign wear ahead of its recoverable checkpoint (4.828752ms)
+✔ completeMission retains the terminal result while a prior campaign checkpoint still cannot be confirmed (29.187205ms)
+✔ completeMission reconciles an actually stored checkpoint before entering terminal settlement (6.395193ms)
+✔ retireArrivalRecovery can clean an already settled extracted sidecar without rewriting its receipt (9.852927ms)
+✔ retireArrivalRecovery can clean an already settled failed sidecar without rewriting its receipt (8.316066ms)
+✔ retireArrivalRecovery can clean an already settled abandoned sidecar without rewriting its receipt (11.193334ms)
+✔ legacy retirement binds damage to the frozen departure appearance after the current wardrobe changes (3.913421ms)
+✔ legacy extracted cleanup preserves the exact terminal receipt despite an older healthier sidecar (5.548401ms)
+✔ legacy failed cleanup preserves the exact terminal receipt despite an older healthier sidecar (4.957225ms)
+✔ legacy cleanup cannot retire a different owner, run, mission or piece through its repeated-return shortcut (3.384218ms)
+✔ a later authenticated legacy run imports its own damage instead of replaying the old terminal receipt (5.705396ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11335.816627

@@ -9,6 +9,8 @@ import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
 import { hunterNativeAccessoryForSource, type HunterNativeAccessoryAsset } from "./hunterNativeAccessories";
 import { HUNTER_ARMOR_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_SKIN_FILTERS_V114 } from "./hunterPaletteFiltersV114";
 import { HUNTER_DREAD_SIDE_STRANDS_V145, HUNTER_DREAD_STRANDS_V63 } from "./hunterDreadsV63";
+import { hunterDreadRearArrangementV264, hunterDreadSideArrangementV264, hunterDreadTextureV264 } from "./hunterDreadStylesV264";
+import { hunterDreadAdornmentLayersV264 } from "./hunterDreadAdornmentsV264";
 import { hunterFarGreaveColorPieceV178, pieceForArmorSlotV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
 import { producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalRigPlacement,
   producedArsenalVisualFor, producedArsenalVisualsFor, selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
@@ -54,6 +56,7 @@ export interface PitPersonalArtLayer {
   readonly part?: UserHunterPart;
   readonly produced?: ProducedArsenalVisual;
   readonly dread?: { readonly side: boolean; readonly index: number };
+  readonly dreadAdornment?: string;
   readonly blade?: boolean;
   readonly caster?: boolean;
   readonly wristCannon?: boolean;
@@ -83,7 +86,7 @@ export function pitPersonalFighterArtKey(raw: PitPersonalAppearanceV147, loadout
   const maskFit = selection ? userHunterBiomaskFitV1(a) : a.biomaskId ? hunterMaskFitV1(a) : null;
   return JSON.stringify([selection ? [selection.variantId, Object.entries(selection.partOverrides).sort(([a], [b]) => a.localeCompare(b))] : null,
     a.bodyMorphId, a.headStyleId, a.biomaskId, maskFit ? [maskFit.key, maskFit.settings] : null, a.dreadStyleId, a.armorStyleId, a.armorPlateStyles,
-    a.trophyAdornmentId, a.producedArsenalSelections, loadout.armorId, loadout.weaponIds, loadout.gearIds,
+    a.trophyAdornmentId, a.dreadAdornmentIdV180, a.producedArsenalSelections, loadout.armorId, loadout.weaponIds, loadout.gearIds,
     // Grading is part of the native source plan; RGB pigments remain runtime inputs.
     a.skinId, a.dreadTintId, a.armorTintId,
     // Far greave ownership changes when the player starts editing that piece.
@@ -135,8 +138,8 @@ export function getPitPersonalFighterArtPlan(raw: PitPersonalAppearanceV147,
     const dread = (side: boolean, index: number) => layers.push({ id: `${side ? "dside" : "dread"}-${index}`,
       src: hunterDreadPath(a.dreadStyleId), bone: "head", depth: side ? 66 : 4 + index, channel: "dreads", piece: "dreads",
       filter: HUNTER_DREAD_FILTERS_V114[a.dreadTintId], dread: { side, index } });
-    HUNTER_DREAD_STRANDS_V63.forEach((_, i) => dread(false, i));
-    HUNTER_DREAD_SIDE_STRANDS_V145[a.dreadStyleId].forEach((_, i) => dread(true, i));
+    hunterDreadRearArrangementV264(a.dreadStyleId, HUNTER_DREAD_STRANDS_V63).forEach((_, i) => dread(false, i));
+    hunterDreadSideArrangementV264(a.dreadStyleId, HUNTER_DREAD_SIDE_STRANDS_V145[hunterDreadTextureV264(a.dreadStyleId)]).forEach((_, i) => dread(true, i));
     const armor = (id: string, bone: HunterRigBoneId, depth: number, back = false, wrap?: { part: HunterBodyPartId; depth: number }) => {
       const asset = hunterNativeArmorAsset(morph, id, back ? "back" : "front");
       const layer: PitPersonalArtLayer = { id: `armor-${id}${back ? "-back" : ""}`, ...asset, bone, depth,
@@ -205,6 +208,11 @@ export function getPitPersonalFighterArtPlan(raw: PitPersonalAppearanceV147,
     const visual = producedArsenalVisualFor(a, "wrist-cannon");
     if (visual) produced("produced-wrist-cannon", visual, "armFrontLower", 48, { wristCannon: true });
   }
+  for (const adornment of hunterDreadAdornmentLayersV264(a, BIND)) layers.push({
+    id: 'dread-adornment-' + adornment.id, src: adornment.src, bone: 'head', depth: adornment.z,
+    channel: 'dreads', piece: 'dreads', dreadAdornment: adornment.id,
+    placement: { x: adornment.x, y: adornment.y, width: adornment.width, height: adornment.height },
+  });
   const requiredSources = new Set(layers.flatMap(layer => layer.wrapMask ? [layer.src, layer.wrapMask] : [layer.src]));
   if (layers.some(layer => layer.decalZone && decalOfPaletteV133(layer.decalZone, a.chromaticsV113))) requiredSources.add(DECAL_ATLAS_PATH_V133);
   const plan: PitPersonalArtPlan = Object.freeze({ key, variantId: selected?.variantId ?? null,

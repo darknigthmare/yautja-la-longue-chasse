@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-10T11:18:18.787196+00:00",
+  "sourceBase": "0d4edafb8f22e1d61247e94b7f127600c6ca77c8",
+  "scope": "V280 Crossbolt native compositor padding and real Three projection",
+  "productionChanges": {
+    "app/game/HuntCanvas.tsx": "Only equipped feral-crossbolt-gun-phg adds 64 transparent pixels per side. Body and optics are 512x512. Both contexts translate +64px after reset; the authored rig stays x64/y70 and foot anchor remains 0.5,436/512. Other models remain 384x512. No weapon artwork rotation or size changed.",
+    "app/game/isles/islesSceneV1.ts": "Native hunter plane width uses actual painter width/height. Height remains 3.2m, so the 256px body remains 1.6m and the local/remote ground anchor is preserved."
+  },
+  "testChanges": {
+    "tests/phg-crossbolt-projector-native-v280.test.mjs": "Actual createIslesSceneV1 bundled; real Three geometry/materials/textures for local and remote actors at both widths. GPU/network boundaries only are substituted. Checks texel isotropy, body scale, foot contact, source UV domain and optical texture identity; optional source override permits frozen baseline reproduction.",
+    "tests/isles-render-resources-v270.test.mjs": "Adds the two missing existing GPU boundary methods getContext/isContextLost and initTexture. All behavioral assertions preserved."
+  },
+  "baseline": {
+    "passed": 1,
+    "failed": 1,
+    "expectedFailure": "512px source was projected to 2.4m instead of 3.2m; 384px control passed.",
+    "receipt": "qualified-baseline.json",
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "tests/phg-crossbolt-projector-native-v280.test.mjs"
+    ],
+    "environment": {
+      "PHG_V280_SCENE_SOURCE": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/crossbolt-canvas/islesSceneV1.ts.baseline"
+    },
+    "overrideSha256": "67c24d7a643697db0249295c563cc6c7b7f70f1098242302b65baef2a8115941"
+  },
+  "qualification": {
+    "targetedTests": {
+      "passed": 25,
+      "failed": 0,
+      "receipt": "qualified-tests.json",
+      "durationSeconds": 2.71,
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=spec",
+        "--test-concurrency=1",
+        "tests/phg-crossbolt-projector-native-v280.test.mjs",
+        "tests/isles-render-resources-v270.test.mjs",
+        "tests/isles-vision-render-v272.test.mjs"
+      ]
+    },
+    "lint": {
+      "exitCode": 0,
+      "receipt": "qualified-lint.json",
+      "durationSeconds": 19.669,
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "app/game/HuntCanvas.tsx",
+        "app/game/isles/islesSceneV1.ts",
+        "tests/phg-crossbolt-projector-native-v280.test.mjs",
+        "tests/isles-render-resources-v270.test.mjs"
+      ]
+    },
+    "diffCheck": {
+      "exitCode": 0,
+      "receipt": "final-diff-check.json"
+    }
+  },
+  "qualifiedSourceSha256": {
+    "app/game/HuntCanvas.tsx": "c1103f8e3fdc68d3f9c84973e4aee3737e1558eec0db6c766fd3fc4d8a704120",
+    "app/game/isles/islesSceneV1.ts": "e19e5243506498eef599216e431fec5afad872bb9136ce802fc44939e514280a",
+    "tests/phg-crossbolt-projector-native-v280.test.mjs": "109d90cbc7e728e9c7389bc267d03ab3edc87c2ebea47fab3d58171f5cc6d77b",
+    "tests/isles-render-resources-v270.test.mjs": "da309614ecf463e175998b72444d56f553cb39658f1e0b8a8fae2df48d2753c4"
+  },
+  "evidence": {
+    "qualified-baseline.log": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/crossbolt-canvas/qualified-baseline.log",
+      "sha256": "c09111766c51062f368aeb3f35793706272c936ce6a440a52af4f7fa3b1b9aba"
+    },
+    "qualified-baseline.json": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/crossbolt-canvas/qualified-baseline.json",
+      "sha256": "9c2e87d697fe51f57076573850030949df51990c2a742efbc15dc89aa4ddf405"
+    },
+    "qualified-tests.log": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/crossbolt-canvas/qualified-tests.log",
+      "sha256": "314e709caba20d8c41a69efd8a26e70dd14c69991b1580bd7136a89801d58fa3"
+    },
+    "qualified-tests.json": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/crossbolt-canvas/qualified-tests.json",
+      "sha256": "9b617fce185a47dee4eb3ad07982d8f3403722686ab334f2d2eae956cc7542bd"
+    },
+    "qualified-lint.log": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/crossbolt-canvas/qualified-lint.log",
+      "sha256": "d31067fd1c06a6a48d32012a35fffc6a64f41fa36ef28bc0275569291c737232"
+    },
+    "qualified-lint.json": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/crossbolt-canvas/qualified-lint.json",
+      "sha256": "470e7bd129b56e88483e01b08066bd5b2d42f7bbd377c62180a3d8333c00bcc2"
+    },
+    "final-diff-check.log": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/crossbolt-canvas/final-diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "final-diff-check.json": {
+      "path": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/crossbolt-canvas/final-diff-check.json",
+      "sha256": "0a8f5ab715ab26074e97c935d35de29f2b0a584be66578371acfda86822821b9"
+    }
+  },
+  "limits": [
+    "This Node test does not claim GPU raster pixels or native Canvas artwork bounds. Parent owns the actual compositor browser recipe including aim/pose/pixels at these dimensions.",
+    "Historical baseline.log and fixed-three-regression.log contain the incomplete GPU fixture failure, preserved as debugging history and not used as behavioral reproduction.",
+    "Earlier first lint failure was test-only no-this-alias, resolved by retaining renderers in a list; final qualified-lint has zero failures.",
+    "No weapon stats, size, rotation, or new lore values are introduced.",
+    "Parent may now modify HuntCanvas for Oni; its subsequent whole-file hash requires the planned integrated qualification."
+  ]
+}

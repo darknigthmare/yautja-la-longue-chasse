@@ -1,0 +1,19 @@
+{"phase":"desktop","checks":30,"revision":117,"ticks":105}
+{"status":"failed","checks":36,"captures":2,"output":"/tmp/yautja-v10-search-browser-final-exact"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.reload: Page crashed
+Call log:
+[2m  - waiting for navigation until "load"[22m
+[2m    - navigated to "http://127.0.0.1:33755/"[22m
+
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/scripts/qa-warp-prototype-search-v10.mjs:169:16 {
+  log: [
+    '  - waiting for navigation until "load"',
+    '    - navigated to "http://127.0.0.1:33755/"'
+  ]
+}
+
+Node.js v24.22.3

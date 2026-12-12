@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "corrected-offline-fill-analysis",
+  "source": "production/fps-reference-20261212/final-attempt-01/native-mobile/native-computer-charging-canvas.png",
+  "sourceSha256": "304e43ee7ff5664d131dd60b4ace65e0baadd1eba572ddc5561fee460f9216ba",
+  "barFrom": "capture.before.view.hudChargeBar",
+  "bar": {
+    "x": 521.8615384615384,
+    "y": 623.0769230769231,
+    "width": 234.27692307692308,
+    "height": 3.7384615384615385,
+    "scale": 1.2461538461538462,
+    "ratio": 0.590909,
+    "ticks": 8
+  },
+  "columns": 103,
+  "inkColumns": 103,
+  "graduationColumns": 33,
+  "graduationRadius": 3.7384615384615385,
+  "inkCoverage": 1,
+  "requiredCoverage": 0.9,
+  "correction": "The initial83% calculation included legitimate tick shadows and must not be used as evidence of raw-canvas occlusion. Excluding only measured tick-stroke neighbourhoods preserves the90% flat-fill criterion. The announcement is an HTML overlay, absent from rawCanvas, so actual DOM intersection must also be checked.",
+  "invalidInitialAnalysis": "production/fps-reference-20261212/charge-visibility-analysis-initial.json",
+  "scope": "Read-only unmodified archived raw canvas; validates the flat-fill sampling method only. UI occlusion is independently established in archived viewports and must be retested with real DOM rectangles."
+}

@@ -1,0 +1,185 @@
+{
+  "version": 262,
+  "status": "passed-with-explicit-artistic-and-visual-scope-limits",
+  "verification": "production/freeroam-continuation-v262/utilities/verification.json",
+  "documentation": "docs/freeroam-utility-footplates-v262.md",
+  "frozenSourceHashes": "production/freeroam-continuation-v262/utilities/frozen-source-hashes.json",
+  "files": [
+    {
+      "path": "app/game/homeworldUtilityFootplatesV262.ts",
+      "sha256": "98bb559e755f52528b79030526d42ed31c76cf312e90084a1370d774656633e5",
+      "bytes": 8537
+    },
+    {
+      "path": "app/game/data/homeworldUtilityFootplatesV262.json",
+      "sha256": "f5b89d91e91f57579c5096fc1943692e1c4bb429c8afff19cb01ec7cb9b1cd2f",
+      "bytes": 6149
+    },
+    {
+      "path": "app/game/homeworldUtilityStationsV261.ts",
+      "sha256": "ce096a627c40180f65d13d2ac4c67cb94eba1f83109af6e3a7fe7b2c134836c9",
+      "bytes": 2324
+    },
+    {
+      "path": "app/game/data/homeworldUtilityStationsV261.json",
+      "sha256": "65de3a2cd3842e76ca5ec531b2b9d8a6bb3c705c592e9866f31b3a7699753f5f",
+      "bytes": 6603
+    },
+    {
+      "path": "app/game/homeworldTraversalRendererV231.ts",
+      "sha256": "690412ea77d334811d51556e91b925b9eb74e38bf40cb6cf537cd7a02c5fa341",
+      "bytes": 117147
+    },
+    {
+      "path": "app/game/homeworldTraversalRiderV246.ts",
+      "sha256": "4f0fd1716c4e53e186d91c281da4eebb704c4f9e3068c9d412793727c45dbef3",
+      "bytes": 12037
+    },
+    {
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "sha256": "f8d1ba07ac1e02f3d62213e7f2cebfa7bde209616cc5c142deb41d3ecb5c496c",
+      "bytes": 27580
+    },
+    {
+      "path": "app/game/homeworldTraversalGripFitV260.ts",
+      "sha256": "d20d9eaef2739360f92c4c70f5295198af94ac40826321fc07265d674cc1624c",
+      "bytes": 3514
+    },
+    {
+      "path": "app/game/homeworldTraversalSupportFitV258.ts",
+      "sha256": "906766b2c862e67a3528d8ff216e56e59f5a62e2c235df21e82a54cb4d177ebb",
+      "bytes": 3252
+    },
+    {
+      "path": "app/game/hunterMountedPose.ts",
+      "sha256": "0ee2586c0ad99b6d18d416a4788907e632892c9e6208d818b687c901e1435982",
+      "bytes": 18012
+    },
+    {
+      "path": "app/game/hunterRig.ts",
+      "sha256": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64",
+      "bytes": 21007
+    },
+    {
+      "path": "app/game/hunterWorldMorphologyV1.ts",
+      "sha256": "ea9969db925a4609d615289ae4d54bc25e4183533b2fdbed6d810c05c65d609c",
+      "bytes": 3673
+    },
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "sha256": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852",
+      "bytes": 33473
+    },
+    {
+      "path": "tests/homeworld-utility-footplates-v262.test.mjs",
+      "sha256": "5195a939379fe1fca8280eb60d1469939f3c1a9eb64780153ba3d401c9f2382b",
+      "bytes": 14797
+    },
+    {
+      "path": "scripts/qa-utility-footplates-v262.mjs",
+      "sha256": "f4e9c4e0d6092ae701de8c5d1ef24b30586acf17d30b6c3ff0b3b665fccae3ff",
+      "bytes": 22846
+    },
+    {
+      "path": "scripts/qa-utility-pixels-v262.mjs",
+      "sha256": "81e4c302a3706910b47a76f76b770fbe883359be6f393126d8b70dd1928ea2cb",
+      "bytes": 6831
+    },
+    {
+      "path": "docs/freeroam-utility-footplates-v262.md",
+      "sha256": "67a2320229ae436b0567dfd152e16a6a289d8cabbe36cb5fd8367a7bbe6b204e",
+      "bytes": 9309
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/verification.json",
+      "sha256": "d281eed0082b7c9826e9b0783dbf61e7185aa952c32a5031f9d3cccbf957a356",
+      "bytes": 11936
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/frozen-source-hashes.json",
+      "sha256": "1eb59838772e8b8d0b58c9ad0c4750c1f1d0e4292c209ae2621f9c94fac50751",
+      "bytes": 1806
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-41-34.463Z/report.json",
+      "sha256": "48dfb3eb292e61e1d6da0e15233ea4b8168fb43b22fd55f92eb5e8282098faad",
+      "bytes": 2899
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T14-49-13.209Z/report.json",
+      "sha256": "bd386c9a359304fc5006d674aa5bc4c91ab95cb7f47232fff3e237b703bb6868",
+      "bytes": 136503
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/report.json",
+      "sha256": "2cd9c6b686a4f39f10df8e4e652c06fb871b4355ae503fe63290b4a33b0e6576",
+      "bytes": 457314
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/visual-review.json",
+      "sha256": "2947a5e2589110bba8522cb0c0e4afeb618006336c0eefbace43d8b684e69543",
+      "bytes": 3196
+    },
+    {
+      "path": "production/freeroam-continuation-v262/verification/typescript.json",
+      "sha256": "3b229502725c1f032329c8a11f56723433a1828fe5dd7bce36bafb4041ae39ea",
+      "bytes": 666
+    }
+  ],
+  "assets": [
+    {
+      "source": "art-source/mobility/utility-v262/footrest-actuator-parts-r1.png",
+      "public": "public/game/mobility/utility-v262/footrest-actuator-parts-r1.png",
+      "sha256": "010f02f6fe8a259c8f2647e5508f417d3433e28a59fb4597c251bce76ec0b3fc",
+      "provenance": "art-source/mobility/utility-v262/footrest-actuator-parts-r1.provenance.json",
+      "status": "generated-unvalidated"
+    },
+    {
+      "source": "art-source/mobility/utility-v262/grand-trophy-hauler-floor-r1.png",
+      "public": "public/game/mobility/utility-v262/grand-trophy-hauler-floor-r1.png",
+      "sha256": "1c5ba5ea6f9bc34601ae5f05a0d47833d61869bae78f248125df63fab0f14493",
+      "provenance": "art-source/mobility/utility-v262/grand-trophy-hauler-floor-r1.provenance.json",
+      "status": "generated-unvalidated"
+    },
+    {
+      "source": "art-source/mobility/utility-v262/mobile-forge-floor-r1.png",
+      "public": "public/game/mobility/utility-v262/mobile-forge-floor-r1.png",
+      "sha256": "a339f9142cd3d4d49fcd5efe5b855a17345270475367a3fe86d0298ef21ac080",
+      "provenance": "art-source/mobility/utility-v262/mobile-forge-floor-r1.provenance.json",
+      "status": "generated-unvalidated"
+    },
+    {
+      "source": "art-source/mobility/utility-v262/trophy-thief-sled-floor-r1.png",
+      "public": "public/game/mobility/utility-v262/trophy-thief-sled-floor-r1.png",
+      "sha256": "50e6b6edf62ac9568d9d2d9028697d917b3bdb439740ba66cd705cdf75530421",
+      "provenance": "art-source/mobility/utility-v262/trophy-thief-sled-floor-r1.provenance.json",
+      "status": "generated-unvalidated"
+    }
+  ],
+  "focusedCaptures": [
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/trophy_thief_sled-native-footplate-detail.png",
+      "sha256": "9485792f695d9684ca928958862bec5d29bce2f0bd00710f9255decc9dc1389e"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/trophy_thief_sled-modular-footplate-detail.png",
+      "sha256": "60f8f12aab2ce869e64c2a461d36c047df7a431490fd928c3652ecf27cd4e13b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-native-footplate-detail.png",
+      "sha256": "3c4512e5dc0f5454e5ab0a50f57f8e8e8bbdc1fffb0ff6bd93bca71d7a9fb55f"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-modular-footplate-detail.png",
+      "sha256": "5b347a2a400bd11d2fda576342d65ac4318ae8a64ff56ac862bf38238248bc36"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-native-footplate-detail.png",
+      "sha256": "fb0c14640054ae572106330a4d06567c370b53535578b274c6aacfb588c95b45"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-modular-footplate-detail.png",
+      "sha256": "f64709075c24a48a4e92d3271767a95260821a39c672d7dd3e0e4a66a5056dfa"
+    }
+  ]
+}

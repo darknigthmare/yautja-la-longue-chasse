@@ -5,8 +5,8 @@ import {
   gauntletRigColorsV139,
   gauntletRigSpriteV139,
   isGauntletRigSpriteV139,
-} from "../app/game/systems/gauntletRigSpritesV139.ts";
-import { loadGauntletRigPartV141 } from "../app/game/systems/gauntletMissionVisualV141.ts";
+} from "./helpers/gauntlet-visual-runtime-v141.mjs";
+import { loadGauntletRigPartV141 } from "./helpers/gauntlet-visual-runtime-v141.mjs";
 
 const MODEL = "jungle-hunter";
 const LEGACY = "/game/assets/v3/hunter/equipment/registered/gauntlet-base.webp";

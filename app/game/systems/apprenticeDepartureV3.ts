@@ -22,6 +22,8 @@ export function apprenticeDepartureGateV3(save: ApprenticeDepartureSourceV3, id:
   if (inspected.status === 'invalid-save' || inspected.status === 'future-version')
     return 'Le registre de mentorat doit être récupéré avant cet engagement de terrain.';
   const state = inspected.state, record = state?.records.find(candidate => candidate.id === id);
+  if (record?.trialV5?.status === 'blooded') return state?.active
+    ? 'Termine l’exercice du camp avant de préparer une nouvelle sortie.' : null;
   if (!record || record.lessons.length !== 3)
     return 'Les trois enseignements réellement accomplis au camp sont requis avant sa première sortie supervisée.';
   if (state?.activeId !== id) return 'Reprends l’accord personnel de cet apprenti avant de préparer sa sortie supervisée.';

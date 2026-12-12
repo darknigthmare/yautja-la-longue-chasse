@@ -5,9 +5,11 @@ import { getChromaticMaterialV113, normalizeHunterChromaticsV113 } from "./hunte
 import { hasZoneColorsV148 } from "./hunterPieceZonesV148";
 import { nativeHunterColorCanvasSource, prepareNativeHunterColorMaterial } from "./hunterNativeColorCanvas";
 import type { PieceColorsV146 } from "./hunterPiecesV146";
+import { userHunterSourceBitmapV1, type UserHunterSourceRectV1 } from "./userHunterSourceRectV1";
 
 type Props = {
   src: string;
+  sourceRect?: UserHunterSourceRectV1;
   colors: PieceColorsV146 | null;
   chromatics?: unknown;
   placement: { x: number; y: number; width: number; height: number };
@@ -23,14 +25,15 @@ export default function HunterEquipmentColorLayer(props: Props) {
   if (!hasZoneColorsV148(props.colors) && !safe.armorHex && !getChromaticMaterialV113("armor", safe.armorMaterialId)) return props.base;
   const palette = { armorHex: safe.armorHex, armorMaterialId: safe.armorMaterialId };
   const paletteKey = JSON.stringify(palette);
-  const key = JSON.stringify([props.src, props.colors, paletteKey]);
+  const key = JSON.stringify([props.src, props.sourceRect, props.colors, paletteKey]);
   return <EquipmentPaint key={key} {...props} paletteKey={paletteKey} />;
 }
 
-function EquipmentPaint({ src, colors, placement, style, piece, slot, base, paletteKey }: Props & { paletteKey: string }) {
+function EquipmentPaint({ src, sourceRect, colors, placement, style, piece, slot, base, paletteKey }: Props & { paletteKey: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
   const colorKey = JSON.stringify(colors);
+  const sourceRectKey = JSON.stringify(sourceRect ?? null);
   useEffect(() => {
     let active = true;
     const image = new Image();
@@ -39,7 +42,10 @@ function EquipmentPaint({ src, colors, placement, style, piece, slot, base, pale
       const chromatics = JSON.parse(paletteKey);
       await prepareNativeHunterColorMaterial(chromatics, "armor");
       if (!active || !ref.current) return;
-      const painted = nativeHunterColorCanvasSource(image, {
+      const rect = JSON.parse(sourceRectKey) as UserHunterSourceRectV1 | null;
+      const source = rect ? userHunterSourceBitmapV1(image, rect) : image;
+      if (!source) return;
+      const painted = nativeHunterColorCanvasSource(source, {
         colors: JSON.parse(colorKey), chromatics, channel: "armor",
       });
       const context = ref.current.getContext("2d");
@@ -51,7 +57,7 @@ function EquipmentPaint({ src, colors, placement, style, piece, slot, base, pale
     };
     image.src = src;
     return () => { active = false; image.onload = null; };
-  }, [src, colorKey, paletteKey]);
+  }, [src, sourceRectKey, colorKey, paletteKey]);
   return <>
     {!ready && base}
     <span aria-hidden="true" data-equipment-color-piece={piece} data-equipment-color-ready={ready || undefined}

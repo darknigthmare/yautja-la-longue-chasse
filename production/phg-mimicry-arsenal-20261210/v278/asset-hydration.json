@@ -1,0 +1,1213 @@
+{
+  "base": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "scope": "Existing native assets used by the bounded V277 HuntCanvas browser scenario; all hashes matched base Git tree before browser execution. No replacements.",
+  "count": 241,
+  "bytes": 43156132,
+  "entries": {
+    "/audio/manifest.json": {
+      "bytes": 22528,
+      "sha256": "39044a0518b9accf6a9344c9ba9d019b2d00aa047a3b3a6110c9a8d0582f4806",
+      "gitBlob": "32ff533597e5b74250fbb72455bc0f21e64501e1"
+    },
+    "/audio/sfx/armor-repair/berceau.wav": {
+      "bytes": 60044,
+      "sha256": "3cc5a366f816f310e2ce0317a119f38defcbb790489615f7e40baa79ce141f23",
+      "gitBlob": "82f799d8c522b17f00673e4a1421a54553e94b63"
+    },
+    "/audio/sfx/ceremony-cohort-response/cohort-response.wav": {
+      "bytes": 62666,
+      "sha256": "58736e8a659cf8fed348d95d8e7830aff92c02cb550ae3366d15259b1a1de97c",
+      "gitBlob": "8000872c2134539e9e23d67e7477249a434f2c80"
+    },
+    "/audio/sfx/ceremony-rack/threshold-metal.wav": {
+      "bytes": 52082,
+      "sha256": "6f01cdf4a4b69e330904dac05efd18a96a7f83e4fe8a581120673f2f4c330767",
+      "gitBlob": "8fd3232fe9f2e5cebe815c4070f390184cac6956"
+    },
+    "/audio/sfx/cloak-off/v54.wav": {
+      "bytes": 84136,
+      "sha256": "d1b347e76fe796e4776bf235eb49b2c5becb3e868dfd9bd7045eefdcfe773815",
+      "gitBlob": "e98c5a3047534864645c51692dae6a49339fae98"
+    },
+    "/audio/sfx/cloak-on/v54.wav": {
+      "bytes": 84188,
+      "sha256": "c20114f57d3fb83b7a5fde25ea6787644519f0d80fbd34bf5c079bfdb31681f0",
+      "gitBlob": "ea64c2a249c1ab5e8dae90ff7561535650a24ea3"
+    },
+    "/audio/sfx/defeat/v54.wav": {
+      "bytes": 123524,
+      "sha256": "e302f3ee18a421d1940a80a4f35bb61826c546dcade2359ad8822e38f989a35c",
+      "gitBlob": "e3895f1034313a7767ed4c2888aaf7667d49d12a"
+    },
+    "/audio/sfx/enemy-alert/v54.wav": {
+      "bytes": 29114,
+      "sha256": "8ed0cbb86388638679a2b6e9d7ff5970bd6a4084a875a331de1cd4061019a97d",
+      "gitBlob": "fd81a70af66a0f5ad90703a912c9fed9997c556f"
+    },
+    "/audio/sfx/footstep/v54.wav": {
+      "bytes": 23770,
+      "sha256": "d7c8ed478556cf7c747bcee2f85136438dea0b4c8926ee0450b100c03758fbac",
+      "gitBlob": "38a6c61fb145829c0a384ed05ca9069223626a34"
+    },
+    "/audio/sfx/hit/v54.wav": {
+      "bytes": 36654,
+      "sha256": "c9fab9d00656beaaaed4d150a574742b04fea3ccb988fd35cf51365e56fcb0c7",
+      "gitBlob": "76c8649347e85025e2e75ccb88a455cec567ba3a"
+    },
+    "/audio/sfx/jump/v54.wav": {
+      "bytes": 58346,
+      "sha256": "b07f7f28dbe2b6ebef4508f0fb3b45f1b2c8d909ca4d7659773b1e32529aeb16",
+      "gitBlob": "2f247afc0946b33d99accce216c0fe404ed09029"
+    },
+    "/audio/sfx/mask-off/v54.wav": {
+      "bytes": 39366,
+      "sha256": "6e7cef893466b939a2bcf7bb1705b85447cbc6f1fce44dc350f8575dba8ec516",
+      "gitBlob": "58b7d90ed59d210c4e34669e47c951e280d3d020"
+    },
+    "/audio/sfx/mask-on/v54.wav": {
+      "bytes": 23092,
+      "sha256": "b29adbb030624b3c904fc38e9f0f40ec10dec8f82547a490a34eafe7f8eb625f",
+      "gitBlob": "c642b8db6fcd2f4227c90316adec910b680010d0"
+    },
+    "/audio/sfx/medicomp/v54.wav": {
+      "bytes": 30408,
+      "sha256": "94f68331a930ddf1658f7fa7601cfd6bc8f12a7ec9da6ce88f268ee6f238d8f5",
+      "gitBlob": "7752cf72a930942843003b8a55f5331e24647b12"
+    },
+    "/audio/sfx/mimicry-congo-guetteur/guetteur-voix.mp3": {
+      "bytes": 29396,
+      "sha256": "878882b44f855beb19314b5fbf128dccac0b6adfbf21eb59725e93cc775d1bb9",
+      "gitBlob": "9eac471c063cdbd31f1698c7e38f09605da23d0f"
+    },
+    "/audio/sfx/mimicry-congo-pirogue/pirogue-voix.mp3": {
+      "bytes": 28940,
+      "sha256": "1937856c730cc5c9593d201cd06fa0b5bfa1b837a94e2c6cc9bad2557ba83845",
+      "gitBlob": "fce9c337b8a46132ed9320f5b22f0ddc2b3ab1ba"
+    },
+    "/audio/sfx/mimicry-congo-releve/releve-voix.mp3": {
+      "bytes": 34676,
+      "sha256": "1d3b871f7b555d61742db125f571f806a2e2ff02069248bf112fef724c71c6a1",
+      "gitBlob": "2116a0f537de2c48d047ff00f998e8d4e40bbcde"
+    },
+    "/audio/sfx/netgun/v54.wav": {
+      "bytes": 24740,
+      "sha256": "2cd320068b282e8e2cba7a2758d5d76f913a905426bb06e2ab5b696d651aca00",
+      "gitBlob": "2cfa3a861941e96aec6145ab76a86080c8ef0ee9"
+    },
+    "/audio/sfx/objective/v54.wav": {
+      "bytes": 43298,
+      "sha256": "371d585b2783406698c4a9e94cb1acc2a8c00e006a40ecae51d1e7b3a359e07e",
+      "gitBlob": "3fc6157ea3ea1302d6369a544dea55a0db2e1e91"
+    },
+    "/audio/sfx/plasma/v54.wav": {
+      "bytes": 59724,
+      "sha256": "d336712da21eea798974387a7bcf2520878317044f5182806947252184e86a4c",
+      "gitBlob": "60524791d98bd8fada8b5802a184a25995835509"
+    },
+    "/audio/sfx/scan/v54.wav": {
+      "bytes": 33560,
+      "sha256": "86e2562187736d346c8fac42eeeeb87ff3e77fd75fb8ede2ee562f2a8632907d",
+      "gitBlob": "d8209d44cae679fb354b54a02adcc887166b5da0"
+    },
+    "/audio/sfx/select/v54.wav": {
+      "bytes": 47584,
+      "sha256": "68771760d2a5810f9f020ee00be44f97dcbc989ef251e6b03a2049b4e02ab8c3",
+      "gitBlob": "9bba9f97245352d39717d3dcd420f467df06a4d6"
+    },
+    "/audio/sfx/slash/v54.wav": {
+      "bytes": 52922,
+      "sha256": "dd4efed6463c40b749a4c832f501f7af6fbc5423164ccf0e09992e1f3ece0dd4",
+      "gitBlob": "4107c68f208050dbe0b07ba6c22afc992aba251d"
+    },
+    "/audio/sfx/snare/v54.wav": {
+      "bytes": 63770,
+      "sha256": "3e1304aff0657366b8fafdfb3e5295b0840265253b08c176d28ef4aadc172b6e",
+      "gitBlob": "e8032477da77af328b1014646fba6dca829c7edb"
+    },
+    "/audio/sfx/trophy/v54.wav": {
+      "bytes": 105884,
+      "sha256": "f58c1995dd144316b8474448a621440c6c8a58f4a077ace922b6d8360c1c97a4",
+      "gitBlob": "3353a51c18a741f207e6efa91cde85d78e1186f9"
+    },
+    "/audio/sfx/ui/v54.wav": {
+      "bytes": 8610,
+      "sha256": "05830b46be4e59761024d276b6bec18a4025964a819d188ed68304fe92b40bed",
+      "gitBlob": "23c546256af180508bb6949b206ccece68e7543d"
+    },
+    "/audio/sfx/victory/v54.wav": {
+      "bytes": 141164,
+      "sha256": "c13708e8a33adaa0f988aab76671bf39b7b5c4e80177d3f496437e1eb219575a",
+      "gitBlob": "238f00015188c69ee4b3b66a6758c33c06127f11"
+    },
+    "/audio/sfx/weapon-switch/v54.wav": {
+      "bytes": 39366,
+      "sha256": "ae907ea016243a4853bd6f430a109a24c7e03ca81fbf45106f1f9dacee1e9814",
+      "gitBlob": "5a85b2f1a06e66fa8c4a26ece955ecd8c9f65302"
+    },
+    "/game/assets/v15/trophies/trophy-vey.webp": {
+      "bytes": 114604,
+      "sha256": "62a02c38135e989a4abdbc531335f1dd5ea34cc7f488e4a116f005159465a150",
+      "gitBlob": "63be4e5a7ec1687534224cd71af78ada7a2f00a7"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-balise-de-clan-profanee.webp": {
+      "bytes": 42028,
+      "sha256": "b08207752c7395eaaf19b919ce879e962fe027a1b95f2acf7012952de05f7825",
+      "gitBlob": "b3ef8af40d70825734525fa27912096e73c5051c"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-c-ur-ligneux-spirale.webp": {
+      "bytes": 67166,
+      "sha256": "6e60ec9a203cdd3b67dc95ab54862fc43ec9f33086f37b1f37bfc530bae0fab1",
+      "gitBlob": "58f4d474af3365eb78a03c5864d4ea8210f766a0"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crane-a-quatre-narines.webp": {
+      "bytes": 51290,
+      "sha256": "0571da689b060fca157892be7026f2bd314ca1a4ab4f3812f0bfd63529f9e2cf",
+      "gitBlob": "9b931665e2c1f2fd500964f0041c75add1bb6cbe"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crete-de-resonance.webp": {
+      "bytes": 45218,
+      "sha256": "422f019eba88569fc2f20faf523e9b488d2881b168667f3f46409e2cdf656291",
+      "gitBlob": "c472101d8ca291c294391733bc975031daf74a3e"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crocs-a-canal-thermique.webp": {
+      "bytes": 34272,
+      "sha256": "f7f1119e6f67e8b49de3bd79af34da5643e8aeed6a29aca79e3f61f2d83d4c7e",
+      "gitBlob": "2d0866de49666b1ecdc2a7e7c56a639479a52f1c"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien-intact.webp": {
+      "bytes": 43336,
+      "sha256": "3230e40e9a6d530dc259bb3fa750c1327e79b3771e8d55dcb7c92c0e0f40efb3",
+      "gitBlob": "19602e927cfce6161216d3e0951a277b353186af"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien-mouchete.webp": {
+      "bytes": 40038,
+      "sha256": "786928bd5eee68dc0282915b3c9fce06757d476a07767fcda5a571e7697b01d9",
+      "gitBlob": "3502c9309effc00d638c51446d7018d1230ebd08"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-glande-a-aiguillons.webp": {
+      "bytes": 57982,
+      "sha256": "3302a549d3051beec3070408e3225905e9f8b5889f218832fd59b8262dffacf1",
+      "gitBlob": "01ccd64a86499f1e17d7ee2a47dd5d459f854263"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-iris-thermosensible.webp": {
+      "bytes": 75860,
+      "sha256": "5f5c2eab5b6d28520ee0cf123e6a24709e9add337754a3a48b207f332af8123c",
+      "gitBlob": "bd8fbddafbd8e7e6a5c82a8ea5a8b04335e788d9"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-masque-de-raid.webp": {
+      "bytes": 74650,
+      "sha256": "055807fbec5cfdea3af4ccee9adc20b6dd30fa932d01ad060078a1b311f4b74d",
+      "gitBlob": "c2bbc008666421d7859dac89c1ae20d1e7efb28c"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-matrice-de-ciblage.webp": {
+      "bytes": 69658,
+      "sha256": "f8bfd3924db754ab30f2f82c3bcd8ee502028eebb127b6bd6c01f3a4b9129073",
+      "gitBlob": "c05d586b5ce34314634121ecbdc54fbcc2fdc8d1"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-n-ud-sensoriel.webp": {
+      "bytes": 59714,
+      "sha256": "62c471d2c33428f2181bbd68715899db6fce4200a7b8868f61ab74edb87af124",
+      "gitBlob": "ad5716e0fbb0b5edf639f159aba8ac4a883658e6"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-de-servomoteur.webp": {
+      "bytes": 67624,
+      "sha256": "18c602a86ef0b2cfbb982b78934dcb520c2a8726850d078c40465388ac1b3114",
+      "gitBlob": "de6ccd32508cf1a2a02b9c71cc729fcb532cda16"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-mnesique.webp": {
+      "bytes": 71108,
+      "sha256": "78c0d8a5eab6c2804951718a09338473924148aeb6a8384bc70d831a8e035374",
+      "gitBlob": "d05d99b0071bce06b03a936918e04410ee66d66f"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-racinaire.webp": {
+      "bytes": 44174,
+      "sha256": "d7eebd292c03fc55ecdbd26f1df649417343f39e5eee57c95b19b3579adb533d",
+      "gitBlob": "c9a39a4b1f126c1fb9de94bd5346a29cf073aec7"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-optique-balistique.webp": {
+      "bytes": 48496,
+      "sha256": "3c7c3f25dcf0b4bfd56e044a0f130b093b528e35359b1a7c3d250a69590562e8",
+      "gitBlob": "7c41c6dc973bddeeb8005425a5e5bd2800330137"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-d-unite.webp": {
+      "bytes": 34916,
+      "sha256": "e9b2929685903b60d1a4b2dc563120e31a51383d6183bb5d4405333f1018dc9b",
+      "gitBlob": "2a2998a75d1e2c25c1e0ef0cc1834f9e5457e5b8"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-rostre-fouisseur.webp": {
+      "bytes": 50502,
+      "sha256": "06b73c916970c7ab33993e34ff1634fe9ec1c418119059eccb34c0705a8c53b8",
+      "gitBlob": "e474a5b9fe419f97b26d8516089ca4fc5002be0b"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-sac-pollinique-intact.webp": {
+      "bytes": 74064,
+      "sha256": "c9c36756a05c4da7c46c16ff9bb749aac1f1834cdfa9652dce1a24a2313970a9",
+      "gitBlob": "2ceeb53cc1e0c2a3b4053b1dcbef9222cd845d4b"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-serre-membraneuse.webp": {
+      "bytes": 36180,
+      "sha256": "3954387687a79e04d48cd0ce9cbd55e1f82dc3c345a1cd0c51543d310843d912",
+      "gitBlob": "ba2454eda70ac88bf9135a0c75f4afe1916b8e90"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-vertebres-articulees.webp": {
+      "bytes": 44128,
+      "sha256": "7d1e328d1f1fcac87fec4451fac13aa88a164fb1a391094079a94ecca417d6e3",
+      "gitBlob": "dfd538d7cc18ecd922443bb6eb2f63df37c85967"
+    },
+    "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-viseur-anti-camouflage.webp": {
+      "bytes": 35100,
+      "sha256": "6b8c64027b13957da144f3cabac72da49e30a179905a58a57322c4ffe3e01a6e",
+      "gitBlob": "e564541dc4d111026be1899a2477197e5e203273"
+    },
+    "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-01-straight.webp": {
+      "bytes": 61764,
+      "sha256": "eeac99791b016bd861763bc31f36da6c10cdb6573705f75a7d675979ba878585",
+      "gitBlob": "f3ca45f1b980e11393ff2ff927d50d989fa37c45"
+    },
+    "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-02-hooked.webp": {
+      "bytes": 81662,
+      "sha256": "a200b4ecadedd4542541d378cce31f274729404576e58ce0c9ed2419a6d98fe9",
+      "gitBlob": "531d5c878e058772037f296f2bf6391efe9c918b"
+    },
+    "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-03-forked.webp": {
+      "bytes": 76258,
+      "sha256": "ab0cc45aede0bad0aad065a9bb24f9576dc0662c1af0994f97fe5820ee0286e5",
+      "gitBlob": "6e6e9fd32c567f7bf130a8206a367c979eff9feb"
+    },
+    "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-04-interrupted.webp": {
+      "bytes": 60188,
+      "sha256": "33e091bf1b4c12d11b805e3fac1c7c53af818fe79eed800b9032d21eb4efcc11",
+      "gitBlob": "b0e20651fb2d4cae1b505ba09db9e4b6403136e9"
+    },
+    "/game/assets/v19/biome-decor/jungle/clm/clm-buttress-trunk-05-paired.webp": {
+      "bytes": 87822,
+      "sha256": "8b30c2f73dcf86171c8ebbef170c8ab2dfce9433f38e012a0db5f805d32691fb",
+      "gitBlob": "d711633fcc87b70384a67b0d9f66191a2742ae4b"
+    },
+    "/game/assets/v19/biome-decor/jungle/clm/clm-field-ladder-05-paired.webp": {
+      "bytes": 50188,
+      "sha256": "e5de3b33746628aa7fff3747f6d6d5d9dbe52c228b564f94da24d5ab5852a397",
+      "gitBlob": "b046063dae31ba21df549e61b248f683de1e9ff5"
+    },
+    "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-01-straight.webp": {
+      "bytes": 44308,
+      "sha256": "1ffe6645e6198822b50ceca5ad3a8ea146a4d267c1df618606e9491fed9dd39d",
+      "gitBlob": "974ec0f09b45d75ef518a8112c6f3ee90b6e5a7f"
+    },
+    "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-02-hooked.webp": {
+      "bytes": 70946,
+      "sha256": "f4dc76f313fb49e6c0fad8810626ba4f9f10f3724aba9054e403f18af39a6819",
+      "gitBlob": "ec295b501906308ed2c21eb74138df1f548922ef"
+    },
+    "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-03-forked.webp": {
+      "bytes": 80554,
+      "sha256": "538d66f9cd8f1b1424e07129dad7a23aae65a8f9b3ac83de2068a3f24f3344c7",
+      "gitBlob": "d75a8ad4bc38431185b8a7510b6b4f0db9d2f0d6"
+    },
+    "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-04-interrupted.webp": {
+      "bytes": 44354,
+      "sha256": "d175a5455ac776f09fe7583ab75720c354279ae1dc94f1e5315524b17ba99116",
+      "gitBlob": "a287488ae575816639452d258694d4c598cfdf48"
+    },
+    "/game/assets/v19/biome-decor/jungle/clm/clm-hanging-vine-05-paired.webp": {
+      "bytes": 68162,
+      "sha256": "2f53f98cd2a3b8d89e602ca38c0cb3a3a930ccb34ee347cd6ba1e3d4dd4d3ac2",
+      "gitBlob": "122118f1f1afd4450091236bbfe834d80bfb8c25"
+    },
+    "/game/assets/v19/biome-decor/jungle/cov/cov-strangler-root-wall-02-broad.webp": {
+      "bytes": 159116,
+      "sha256": "c727296f5ad36c84689404a99fb9b6371456dd9601ca7f3683d21df902d20a61",
+      "gitBlob": "737b9f3f59b99e974a48c3e80fb4c0d3560b3aff"
+    },
+    "/game/assets/v19/biome-decor/jungle/cov/cov-strangler-root-wall-03-pierced.webp": {
+      "bytes": 135532,
+      "sha256": "2d772f22d07cd1c89dd0773a956bb3490605ae304efe375f0b4a9ef8ac4f4260",
+      "gitBlob": "efa50d15502f00c30faf5114c2bbc7a93b7ea794"
+    },
+    "/game/assets/v19/biome-decor/jungle/cov/cov-strangler-root-wall-04-fallen.webp": {
+      "bytes": 123528,
+      "sha256": "8fbd2e194f67092200b9da848b8f30f474afa9a861b67faa41e0c01692388a42",
+      "gitBlob": "67c0a9ea100717db9325c32303ad08a3564c2b8b"
+    },
+    "/game/assets/v19/biome-decor/jungle/cov/cov-supply-palisade-01-narrow.webp": {
+      "bytes": 108102,
+      "sha256": "9564dfd34e04676d4430ab9fd77ea34c8e1ea0f8ea4628da6cfe4d4e372bc485",
+      "gitBlob": "0bb936156397ab5e6d13b4bf2e630180702fb6ab"
+    },
+    "/game/assets/v19/biome-decor/jungle/cov/cov-supply-palisade-02-broad.webp": {
+      "bytes": 111726,
+      "sha256": "21c38870c3a92b6374f48d0dd9360883eb0a432d935a52e6f29e008c266018ab",
+      "gitBlob": "41586a5583ac9a60c2b9531906833e30ef206247"
+    },
+    "/game/assets/v19/biome-decor/jungle/cov/cov-supply-palisade-03-pierced.webp": {
+      "bytes": 72166,
+      "sha256": "c063f654fccfc997633781b08298671473ab2155d027aa59c8fda13b4a3f20f7",
+      "gitBlob": "f53ef1e2cf0116e6f64d5df49878165211d409a8"
+    },
+    "/game/assets/v19/biome-decor/jungle/haz/haz-collapsing-branch-01-isolated.webp": {
+      "bytes": 103120,
+      "sha256": "7c6c8af99f7b0827d0a3a57daa94c15c01fc9c555e5831a6a9ee5e7a134bb27d",
+      "gitBlob": "9e65c21bbf7bebe4dbd782c8e1e93a6099dba0f2"
+    },
+    "/game/assets/v19/biome-decor/jungle/haz/haz-flooded-sinkhole-01-isolated.webp": {
+      "bytes": 131896,
+      "sha256": "201825e674fabf9c8792bd4bff0a8493d44a5156abba999abcd02cc275253b64",
+      "gitBlob": "b6c1160213a6102116b9feecff8515ada4e38966"
+    },
+    "/game/assets/v19/biome-decor/jungle/haz/haz-spectral-flare-tripwire-04-cyclic.webp": {
+      "bytes": 80480,
+      "sha256": "0f326ae6c7dc3c960129dfa991bfed3a24ce9643f70bebccdb49f9bb1fc4e0ea",
+      "gitBlob": "0f53c493fdc72a51ec029e7d58327ffeb768f493"
+    },
+    "/game/assets/v19/biome-decor/jungle/haz/haz-spectral-flare-tripwire-05-unstable.webp": {
+      "bytes": 89526,
+      "sha256": "6338c060d6d0da9462801b77d01e2686d6f86b1055b16003c577c90bc6fc5931",
+      "gitBlob": "92450c26244bf85af25267167b7fb465b1d14a90"
+    },
+    "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-02-pair.webp": {
+      "bytes": 149494,
+      "sha256": "1642e14dd5d58808562838c801e5a7a6c3a8521b7db192805af0f0bc83984820",
+      "gitBlob": "22037dda140fd821227126cc2b4ad536801b6743"
+    },
+    "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-03-cluster.webp": {
+      "bytes": 145236,
+      "sha256": "7b0a2440d116f6f706d0ed5752244135fe5318c09db2b5070edd3e2e8ae3df32",
+      "gitBlob": "d801e09e6209751f047200934272415a5940e102"
+    },
+    "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-04-fallen.webp": {
+      "bytes": 106816,
+      "sha256": "98799a877604b0b268e27d5cb2bab965f8d245fb14f01b787c8079304e623d8c",
+      "gitBlob": "f88d8a7ca6cf733ff22b1481aa33fd3c62c12d5f"
+    },
+    "/game/assets/v19/biome-decor/jungle/orn/orn-storm-flower-05-evidence.webp": {
+      "bytes": 175864,
+      "sha256": "bec45563499e6286ec323fd3a4e3e11529cb5c69e24c1081586edb73d891b4ec",
+      "gitBlob": "b8b0528c34d6cfc9552a3931d3b71684dfc57d77"
+    },
+    "/game/assets/v19/biome-decor/jungle/orn/orn-transponder-debris-03-cluster.webp": {
+      "bytes": 88464,
+      "sha256": "c0e04ca4af26aaaaa4d4f084a5203ac4a8237195c630470b7bb05379022b1422",
+      "gitBlob": "c99bcafa33deae0c9e82c688ad0d73d1388eb698"
+    },
+    "/game/assets/v19/biome-decor/jungle/orn/orn-transponder-debris-04-fallen.webp": {
+      "bytes": 99310,
+      "sha256": "6c947c95bf0f5d163d440b0aa95479a5ed2d63a0b0277d8b8a9d0d8c6e9073fc",
+      "gitBlob": "3f24fba6a9943813153a7cb150e2966531922c7b"
+    },
+    "/game/assets/v19/biome-decor/jungle/orn/orn-transponder-debris-05-evidence.webp": {
+      "bytes": 106344,
+      "sha256": "d7e59a650befb58adb3f266a42e67054ea08d7a7f5e89bb92ffdd6fa86a07257",
+      "gitBlob": "e13394c5882ccc45de6978f9c5bd86a306313a5d"
+    },
+    "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-02-pair.webp": {
+      "bytes": 135748,
+      "sha256": "6f5cd3c2ff68ecf1782965851930f221604573f859ea90c4404f9c05e0e55f63",
+      "gitBlob": "e03145bee8d958b8e5dff9fcc07dad3a18f5f74e"
+    },
+    "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-03-cluster.webp": {
+      "bytes": 178716,
+      "sha256": "d4e7fbffce922513bcbf5bd068e13c032fb8d486ea8d88a3b864f014ef5dc644",
+      "gitBlob": "e54a080a9d9f39c279bb554b8c562583bc025222"
+    },
+    "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-04-fallen.webp": {
+      "bytes": 142050,
+      "sha256": "ccffbca926c7ed641d15a28f56783689a5a68d87df025978c550689deb7db7a7",
+      "gitBlob": "00f5ee76c6ea2279c3a98d38a26432d87cbd1e97"
+    },
+    "/game/assets/v19/biome-decor/jungle/orn/orn-vine-curtain-05-evidence.webp": {
+      "bytes": 200450,
+      "sha256": "653eb62c952f0fb09686874ab10ba72c60e935e99c26d1dfaaffd653c03c612e",
+      "gitBlob": "116a24b897fe86175bdf0a9d55e913ce9f9a8431"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-01-low-wide.webp": {
+      "bytes": 98440,
+      "sha256": "6f6b9f12db10d21178ba5a5ae7ed8f0a81f2e9f3e325ea8ebc95debe486e3c12",
+      "gitBlob": "1c448c5471dac6bf36353c8d416c018f0d2e9187"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-02-high-narrow.webp": {
+      "bytes": 103722,
+      "sha256": "9d911dcf87a169c68474bbad45c054d27c46ac600a631b1785724ab934c63ec1",
+      "gitBlob": "131c3e52bd50a871b8f27daa0c777b2386148db7"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-03-forked.webp": {
+      "bytes": 99970,
+      "sha256": "edd399c6464f252cb09a351214478f223b4aa309ce37d35ea96c4bc2f6da3be8",
+      "gitBlob": "010d504ac239b1afb187d4ccaee36bd83da98513"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-04-broken.webp": {
+      "bytes": 120058,
+      "sha256": "5c2d8280c265889e62eb0b4c30a02125c140c7761e918a1b857287010d70f629",
+      "gitBlob": "768202fbe4ed7975ce82094d068178e7b4d17b77"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-canopy-crown-05-tiered.webp": {
+      "bytes": 156332,
+      "sha256": "e72d97ed88128c8a6c432afe3b57c2c2f80d082662ecc1230776474044f0d04d",
+      "gitBlob": "5e564611e2e26d7ed236dd6c92939f4c3b5d651c"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-01-low-wide.webp": {
+      "bytes": 50952,
+      "sha256": "9f515e617c627960f33d37ca53ef58214226aedf4df2951e54d2119332b87891",
+      "gitBlob": "94e2a0e712e27bedf5de08911716d28f7b5fe6bb"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-02-high-narrow.webp": {
+      "bytes": 71718,
+      "sha256": "b1c190e0edbe85f86221f2e74ea2574c8d1d939862bf457b38b7d287940308e1",
+      "gitBlob": "11b54248465250f76a3b8432f751807e0d5136c1"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-03-forked.webp": {
+      "bytes": 82750,
+      "sha256": "49d06eb4283ff7f9bfb69a8fd75ccade1834e7cfff4604ce23c0f9f97cbd03e7",
+      "gitBlob": "0e980839e49331334f935af8a2be1f45993bfb45"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-04-broken.webp": {
+      "bytes": 76534,
+      "sha256": "7498318f2d5ec4fde10bbbd1b728c13d1cba667b955f48558f06911767334d52",
+      "gitBlob": "0eaa1acc8674ac4c963a941f36eea1b0ee66f19b"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-expedition-deck-05-tiered.webp": {
+      "bytes": 94908,
+      "sha256": "63503a59fec7cb0a72f49ea83c98dd7371a90efdb528a6f56f2654d1e293b573",
+      "gitBlob": "c7db0a87ce48336cd39f0b8510e0d2cf1ea4da93"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-01-low-wide.webp": {
+      "bytes": 68484,
+      "sha256": "8b406cfbde82aa787128b38b2e60e3ed3206fe36cff72c1a510f5ba2f4ffe534",
+      "gitBlob": "ee4a972cb72f2186aa2b695687c3e5a68c6a1502"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-02-high-narrow.webp": {
+      "bytes": 85760,
+      "sha256": "ec77f2da460e4dc58cd6954928ee18d7e363752ff66b215774390c71d2a819ec",
+      "gitBlob": "fdcc605585190046f99a506a5167b379a042b015"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-03-forked.webp": {
+      "bytes": 65836,
+      "sha256": "d48a5190da965438083bdf4d41c81498a6128149a6f2df577ab85e8a78cef636",
+      "gitBlob": "ce4f69d17c24c86dda2f3471aa91dcee97f360aa"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-04-broken.webp": {
+      "bytes": 69816,
+      "sha256": "d44b932714419487959c2dae5819b0a5dc2590e622261699fa7a340f3a45d847",
+      "gitBlob": "85cb53acd94b0f3fbe057ae73655ffd0c7b28ba3"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-mossy-ruin-slab-05-tiered.webp": {
+      "bytes": 110700,
+      "sha256": "339684e48637ba3f91dc6c9f41f0f02e4e0c78773c29b9c10c2d1fff987fa2d2",
+      "gitBlob": "edb29011449e6984d2e5d20b8236f959b6daae7d"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-01-low-wide.webp": {
+      "bytes": 52022,
+      "sha256": "894d9d68944595bfce42ee0446718597d767e65cd9bed00fd10d404761a3b862",
+      "gitBlob": "282a09b4a5a5b959570f758b287b5dffce195767"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-02-high-narrow.webp": {
+      "bytes": 118764,
+      "sha256": "dd61eb2bbf022580b529f07a6cd5471c55147557288be1ba4a3f9bc7b1f1f18e",
+      "gitBlob": "b682189df0cc2b2238053fc044a66b09d4b220c9"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-03-forked.webp": {
+      "bytes": 88042,
+      "sha256": "22e1a062fe35d8af87b6e939cdc501c7cfab2164a04dbcb85ae6aa3714662a07",
+      "gitBlob": "59c6b5f6e38f39a9e0104882e44a6a76f60f716d"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-04-broken.webp": {
+      "bytes": 76020,
+      "sha256": "51330b82cba33b81d8b5ea7c88cc7ad77c895f359c03ef292ca110a7d196ef03",
+      "gitBlob": "fb1d8f675bc9cbbc85c1663fecbb9baef4219b08"
+    },
+    "/game/assets/v19/biome-decor/jungle/plt/plt-root-bridge-05-tiered.webp": {
+      "bytes": 110374,
+      "sha256": "0ab8778e47497e83aff3516bd23fa03e2aeb13b3c3fbd5c2affcb78e6812103f",
+      "gitBlob": "168ff970c00caec4b7a15771b07034cff7e09a92"
+    },
+    "/game/assets/v19/biome-decor/jungle/srf/srf-footprint-mud-03-ridge.webp": {
+      "bytes": 81022,
+      "sha256": "f1ba6bb369f8796c41644103429daf1cd6b2e2babedfc016bc81b97e55cab944",
+      "gitBlob": "04312c48bf656258454a50e2aca98d56ed8b0981"
+    },
+    "/game/assets/v19/biome-decor/jungle/srf/srf-footprint-mud-04-crater.webp": {
+      "bytes": 67258,
+      "sha256": "c4499791c09114a2f10e7e6e051832206ea99c6b7205bee053bd5bd71cfdc8fd",
+      "gitBlob": "5b5080dde6f4b8c5c7eb73e270ceaf2534cf72fe"
+    },
+    "/game/assets/v19/biome-decor/jungle/srf/srf-footprint-mud-05-transition.webp": {
+      "bytes": 68216,
+      "sha256": "1145d45ac3bf3768055dd18d96dcc4a7bdcede29374bb3192e233162bad12689",
+      "gitBlob": "68289f334b0b4892daca2616ea5710ad476a8cd1"
+    },
+    "/game/assets/v19/biome-decor/jungle/srf/srf-rain-puddle-01-patch.webp": {
+      "bytes": 98512,
+      "sha256": "fc643f950fba89bccf2d81de63215c4c04153c380df257a140ece6110d81a497",
+      "gitBlob": "91ee0396fbe53f88595e7b17e9c853a6c25bd5ac"
+    },
+    "/game/assets/v19/biome-decor/jungle/srf/srf-rain-puddle-02-trail.webp": {
+      "bytes": 108490,
+      "sha256": "b8bab2be914fc218e4eda490feed331de45cae81c67f193e213fb74ddb85ab74",
+      "gitBlob": "b25b136d8acb70e235fbf48aa00dddef0b7cfb40"
+    },
+    "/game/assets/v19/biome-decor/jungle/srf/srf-rain-puddle-03-ridge.webp": {
+      "bytes": 67116,
+      "sha256": "a1e36a0444027e1c622b8fd213617280254e5f571ff4dab8fdaf59e01bbbd004",
+      "gitBlob": "a697513860877d9db9733e9dd98c11a3e536e03a"
+    },
+    "/game/assets/v19/biome-decor/jungle/srf/srf-rain-puddle-04-crater.webp": {
+      "bytes": 65496,
+      "sha256": "22f41403a5e7e8e1ef155ed0a65965b111fd39f4f3870ecbee6352444538d544",
+      "gitBlob": "cb48bb4bbe0fe6b6bb31cf7c122d3edc266c379a"
+    },
+    "/game/assets/v2/environments/jungle/climbables/vine-ladder.webp": {
+      "bytes": 44448,
+      "sha256": "58e386b94ae0f62e3e8a927731ca60dc006f96728e28532268f6e93630264f85",
+      "gitBlob": "ea1a277bbeeaa9e28a92cd351e8ef4a1b33f455e"
+    },
+    "/game/assets/v2/environments/jungle/layers/far-lake.webp": {
+      "bytes": 275164,
+      "sha256": "f49837b76f10080e669c080ab97b3fb8a75f04d5f05ad78077ae980ccc2b76c4",
+      "gitBlob": "beec942ff0a9a60850c1af6187c89ee37ed808dd"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png": {
+      "bytes": 3345,
+      "sha256": "6a7084386b2675c756099398f7b1d5286a6fc46bb8e32370e785ff1ac513cf5c",
+      "gitBlob": "65df2b3d6e4e437a7419bd1798cf503c50e7f714"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png": {
+      "bytes": 3314,
+      "sha256": "5b4b5dafaa6bef4af66fa122570c4a48f91a9b865d921705ba0104203d095a3b",
+      "gitBlob": "a1451d9fc6c5d9b6a7bb90830a85be1fa8df4a34"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png": {
+      "bytes": 1613,
+      "sha256": "19562eb1ff7d3b5e3e5b6b11481f4739bb54a0253dad210d2f8e5ef0faeeddb0",
+      "gitBlob": "2ccfe772ecf73d5e3db126babf43eb9dd573ff6e"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png": {
+      "bytes": 4315,
+      "sha256": "6b386b2263aebbe61984c26eb6070d63aaf59a405703bce950c0bd215296a42a",
+      "gitBlob": "0d9a8864c9330060aa4154eaf5a76446b90f2dfc"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png": {
+      "bytes": 2430,
+      "sha256": "212c859f7d045cc5e77d14728a9d4bdb947b2e4d01cc6509bdb35f7d85940ea7",
+      "gitBlob": "8ccf54ece7293b333f9f32ae3d382b5af804e1ad"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png": {
+      "bytes": 4950,
+      "sha256": "01cb41c0e0439028151e54a9d0b2dee65d0fd89c19680141bd9effe8415f6fa3",
+      "gitBlob": "09cd5f43fbdd91227300475edd255d38fb124cfe"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png": {
+      "bytes": 751,
+      "sha256": "57468a051bf160e9318360232713fe07421815b253e20c0287a26da04204a11d",
+      "gitBlob": "9d88653954a813bce4fa376e6202e0fc086bbba7"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png": {
+      "bytes": 3150,
+      "sha256": "e79e9bc224421ee36dd780773688b32ab34c6b9f25fa70aa54160acb0be31627",
+      "gitBlob": "0be12efe725dc6d02dff876ab49d64564a8b7983"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png": {
+      "bytes": 2761,
+      "sha256": "b826703215672156dff05207f990060f354f116b0dc43dd1a544b4a1d0a38272",
+      "gitBlob": "ba18f2df0e1e956d8aa49e1bc05d415357f63416"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png": {
+      "bytes": 3037,
+      "sha256": "b87586db5aaa9edf9a5556cf71b08310beeac932850bbce97db20969df17e245",
+      "gitBlob": "bd7968f85c3b1e97a206390bf5626d27d1666617"
+    },
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png": {
+      "bytes": 1015,
+      "sha256": "c14bde01224d96354327256b1fdfb124004b2c65d1db34f32ad98e48992731d9",
+      "gitBlob": "2f94f78ddf35703320e0b4c7c390307269bf334d"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/full.webp": {
+      "bytes": 80094,
+      "sha256": "82805f7c868f82cc619ca35217add18062911b541dd0882f9cd25ac5a56f751d",
+      "gitBlob": "fb4cc80be7ad8b419fbd62bc348bb2ae49a262a2"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp": {
+      "bytes": 560,
+      "sha256": "c3cf5fa1829e0068fc7ed7515d6bf697f9aa5959b126f58eb01865de30190a7d",
+      "gitBlob": "ff3783edc5940b53b2c4093cf1cd6d4037e70995"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp": {
+      "bytes": 2770,
+      "sha256": "91ab8f6afadcc6b2fc7577673b976153aa6b7085ee76ee72e57333d9a9d29040",
+      "gitBlob": "25bc5a09cb2bbe0acf5fe9bebaf6737408253097"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp": {
+      "bytes": 4568,
+      "sha256": "394635bb8c9644f78dfd37e14e13dd02fb4bdbd2029ea45563381fc4e6303b4a",
+      "gitBlob": "345949c4aa8e279bcf84407e03783fb066e66a42"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp": {
+      "bytes": 6088,
+      "sha256": "30b643e0a6893edfb749262407bff0355ab0dadb782b5d9dc9917ec99764edde",
+      "gitBlob": "a6c3a028fd0db0600e7fd6fc9805cc80ea733008"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp": {
+      "bytes": 8984,
+      "sha256": "5729bb2d559caa2eb14ad100e28973e41e97245b253705a2b3b893dfecaca55b",
+      "gitBlob": "a3189c590236896291526475f17f16439818dec4"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp": {
+      "bytes": 3212,
+      "sha256": "b29809aeb1f77aa3a4686eaaaca350535d84dba89f1aab18c478c7edf8f26fc3",
+      "gitBlob": "91cd6993c65b61310d173de21e359bbf2d33656d"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp": {
+      "bytes": 3254,
+      "sha256": "ed15b7d86f64e7894536ad7b553513dc7a17b7aef57dbc81f8c492186c97b7bf",
+      "gitBlob": "4dd940d96757255106ba8f0da035b2ad63a56721"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp": {
+      "bytes": 4900,
+      "sha256": "df94bf95aa47f8ecba7f6b7756cc576a3b56872041135ad6df0378ae6c8cf2e1",
+      "gitBlob": "f524641c70c8ae96a263f596ae13e7096e2ccbfd"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp": {
+      "bytes": 4094,
+      "sha256": "b0386958f84f0cd05b76529a3dfbfb8b6989fbc4885a54ff1a76ab93de6706cb",
+      "gitBlob": "988de8bfc083eaf9364cc52f0850d525e979a230"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp": {
+      "bytes": 15080,
+      "sha256": "6f6d4ca67e52451c2f824c10dc36bbf5c774340b0d3346b408440dae02019503",
+      "gitBlob": "bbe19ffc0df9620974205b282e73b71b963744c2"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp": {
+      "bytes": 7340,
+      "sha256": "d3fdf2267dcd60047cc6d86a56e9fb0531f8540d4c0d9b355f320a4d7ff555cc",
+      "gitBlob": "95e1872d5ade5b236fac3bdbfa2484f0c3614af0"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp": {
+      "bytes": 6560,
+      "sha256": "aad6b53951e97f8cff9c2390a5f7836cd471f0b40491fa6772888e2bc06769cc",
+      "gitBlob": "60c024775abc16a842e0996f082c348056b42dfa"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp": {
+      "bytes": 2970,
+      "sha256": "412becddc6cd2b4bf78f61f848fe847afff6ad682850eb430672a498e54ec544",
+      "gitBlob": "da389f92f0b47b7b9523ace10012f36463f544f4"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp": {
+      "bytes": 2462,
+      "sha256": "ea30cb687a1e6eb28762dec97495e39951dc655179d8a9270c1b95cffa8ad1b9",
+      "gitBlob": "e9db04a05b6b7d90ea91f43cbbf00920709439a4"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp": {
+      "bytes": 2906,
+      "sha256": "27545f03f48de88c5f64634f7372e36fd503c0077f6ad39413c4035a0d8b2435",
+      "gitBlob": "2e651826b4dfdf4abcc4d2c136a4c56d9fa8835c"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp": {
+      "bytes": 3834,
+      "sha256": "fda2af229ced15fe2dd1e00392c0c8a04d149e81ac6a80132e72b8873afb0c46",
+      "gitBlob": "b6e478f804781820aba77f812243df1bec334374"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp": {
+      "bytes": 6562,
+      "sha256": "c8e43e27fb057de7048346b3f3b176029860b32a3c8ce2fec365fe6ea77fe4e4",
+      "gitBlob": "2256707151db47455f938897b5b84d42f511cde0"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp": {
+      "bytes": 5770,
+      "sha256": "ebdb67e2130b46c3892552d3b77103c2e9c387cbf6616313b1e10c70fbc148de",
+      "gitBlob": "082f74ab5a3ba5c3da1606332fd91f805069b204"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp": {
+      "bytes": 9576,
+      "sha256": "0d34e7d21f68366fbc0159395e66798452cea56a731b591b62c4f001a79af681",
+      "gitBlob": "ea7a5352b3096f3e09a77dd4aa48b7c5612936d3"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp": {
+      "bytes": 5694,
+      "sha256": "ac103c84c6adb451e4779ff4c28ca6965cd4484cc96213d90a68fe0a34d75064",
+      "gitBlob": "33f23f18242ff7df706d185437c03b6beb4ae8cd"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp": {
+      "bytes": 6838,
+      "sha256": "15d09331c50d9dc59828c69dc44de5a6cebff322a6107911555cbcb1eb5492d1",
+      "gitBlob": "31b3b1528ad48caf949558a06597a334206dcdba"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp": {
+      "bytes": 6402,
+      "sha256": "7d3a8803e0877655c455914f07dd01738c9d40ef4a7fb2051a660b5d89cdee0e",
+      "gitBlob": "598dae7e5d22f32098e15efc04d2ecd907577a8e"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp": {
+      "bytes": 6364,
+      "sha256": "4ebbab85960059eee93d4f64f246fab27c6ace6f041dfb20368fa1512777f92a",
+      "gitBlob": "51bb49a4335b774a5ecc8877ac3308de97fffd0d"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp": {
+      "bytes": 14142,
+      "sha256": "a7e6741ff184bde8af00b25867c675b1c10835935004f32308dc049c5f50297e",
+      "gitBlob": "a3f9c2dd309561d4b58a1ccdb096ee6e19aa9d25"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp": {
+      "bytes": 9632,
+      "sha256": "a530fcb2b93dadd0753e7a2ce325cd2d77aca2a3f997e9786d65b501671411ac",
+      "gitBlob": "ba86131e09a33dc1fdaee4a95bf8669f0e212032"
+    },
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp": {
+      "bytes": 5454,
+      "sha256": "a6c83af29fdb0a346b49f5827088afa17708b434d011b8e3029588d5b400c8d7",
+      "gitBlob": "8afd4fa9bca4b076852b8cc7c25a36a8aeda0164"
+    },
+    "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp": {
+      "bytes": 6490,
+      "sha256": "af57e5c656a0df4297c6a73f5f460ecf9ea43068b952b7042221b80dfbb3fa3a",
+      "gitBlob": "2e936b61e9f5635ee06e43d0d115e6a4d78942d7"
+    },
+    "/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp": {
+      "bytes": 2556,
+      "sha256": "ff105224077b026b9ef387854bef5fe10f651a0f78cb244ea81d8b3f0251ae88",
+      "gitBlob": "21f9a42a5bcfc1c53ee5b19fc8fea8840a8526b9"
+    },
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp": {
+      "bytes": 3916,
+      "sha256": "b72fc4cd8ebe57b369f72d326eb030080ba130b02acf30424334698fa2d56b9d",
+      "gitBlob": "8dedf0904a50a916b601cca3cf17f662bd963596"
+    },
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp": {
+      "bytes": 2598,
+      "sha256": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d",
+      "gitBlob": "f6edcbb0fe3596d60097781eef351457d3dd76a2"
+    },
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/netgun.webp": {
+      "bytes": 6826,
+      "sha256": "bfa774c3256b06a24def682a4bf9a85334288e7b06595960b0eec1a1e28b0bac",
+      "gitBlob": "c06f2b4502a5c58a3b6cef798f814914052bfb0f"
+    },
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/snare.webp": {
+      "bytes": 7760,
+      "sha256": "82e0f7aae6f5a0de5eed09899d2462196708def7e764f11a6680858cb788d452",
+      "gitBlob": "9d04ce90298e09868a1ddf6fd8d2ee7c58c92ab3"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png": {
+      "bytes": 11273,
+      "sha256": "247c046c81934731abff885e6e7e83d624a065b6f5b20f4da213dd2794d430a9",
+      "gitBlob": "854dbe8fa6823db29b8a219391d6a0c8fccb1fe6"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png": {
+      "bytes": 5729,
+      "sha256": "39c224915183c5a2c9cb3d7e53fab87c1570bc5d1e540d3c0d519a0422b7e5d8",
+      "gitBlob": "ab145dce975fd3eec5e5f224ca22d46c58e1c9f7"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png": {
+      "bytes": 19905,
+      "sha256": "06bce0d0732e02ee8bb7a2266ee7bc5a26c3460187252e97c42adbbcf14ecb10",
+      "gitBlob": "f7e08de846e84603e52dbcb26822d7dcb08320f1"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png": {
+      "bytes": 4622,
+      "sha256": "4387b1f8d4ab35c990e85a48f18b174da6cfd73e8c0ea2cf86b501ca95d93a08",
+      "gitBlob": "74dc7951aa406e9d230466f32c3c045b6973c550"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png": {
+      "bytes": 5052,
+      "sha256": "e022dac9ef539ea5528bf9ffdd4616dc5fdb51cfb5d75afc72b9eca25de37194",
+      "gitBlob": "6c1679a95425d704064262de34387122e4b44d8c"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png": {
+      "bytes": 4994,
+      "sha256": "9a685a8edb77c5e4aa451f8afbf1e0661a54e515e3e04aa63fa02775f4efbd60",
+      "gitBlob": "7ab0a39cc8847087078e54a46d07408f4e9e5cdb"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png": {
+      "bytes": 8871,
+      "sha256": "06d537a507e7e3d63069d63a7dbf428fdf8b3be414a8c178640e441ee2eeb896",
+      "gitBlob": "0f03a181a99ef33b1d844ae7a971f00adf6bb049"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png": {
+      "bytes": 3445,
+      "sha256": "66c0f18786f285149ce1926bc36e3c2f2aa06cb16c9ceeb643291e96d3667f47",
+      "gitBlob": "cc264cdda28c84822d7613e12c6c3e0f1b4dde7d"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png": {
+      "bytes": 3428,
+      "sha256": "c984560b64789c115aea2e71a6762252321ec9c45ba590d7383417b0c944b12d",
+      "gitBlob": "598a2c1af4e41dd12e6004d2492f6565cc8d55fd"
+    },
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png": {
+      "bytes": 4622,
+      "sha256": "81c16340186e56ded7499a9a69ac32a0d1ff1c726a940aba99d2b68aac8e65b1",
+      "gitBlob": "a3220dbae6cce002618bab5eca6ed7b9cd9f7a5d"
+    },
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp": {
+      "bytes": 10728,
+      "sha256": "6e3a5ea3ee41a3edc7c1e96e136ee0579eed09b12d7deab3dce1fc311e18fee7",
+      "gitBlob": "f0045219395fb6cfa1918bba94438d62581ede53"
+    },
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp": {
+      "bytes": 6632,
+      "sha256": "cd92f0deefe6c15deebc0429bc000ecd8985c2f87ef72e7b833f5152d4097aee",
+      "gitBlob": "dc367abc3f7856dae13b58598fdf5837e4a89ff1"
+    },
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp": {
+      "bytes": 7344,
+      "sha256": "7874125aee86e72da4b8013c449b1c4ef0dc77256319a03a7a3dfa6dd8c39959",
+      "gitBlob": "db20ddcaf50deaac88669159bc55894c9fbc7090"
+    },
+    "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp": {
+      "bytes": 4700,
+      "sha256": "0d98337262f5a5efb59dfefd213774b526636d8843548c4dd94aca29daf73b8e",
+      "gitBlob": "7f6048766da0d059c0df5b52566eb6bb9d54fba6"
+    },
+    "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp": {
+      "bytes": 5364,
+      "sha256": "ec02e3ad7cf7f8360283582825e7cea26d5ff83399c918ff95d595cb4551e297",
+      "gitBlob": "60b011d2ff3a100405378a936a2169909228b767"
+    },
+    "/game/backgrounds/jungle-multiscreen-v6.png": {
+      "bytes": 3035015,
+      "sha256": "3cab9cfc6019b6a2cff2e804ba947158d8e44fbead8c59fdb68162e23cc6b58d",
+      "gitBlob": "f49851bd374b0aa8d7199f48f1804e9bddf789bb"
+    },
+    "/game/customisation/biomasks/rig-heads/classic-reference.webp": {
+      "bytes": 905282,
+      "sha256": "be437baf62b45a8485339d746537316a82ea6a06a37953d5e20577d0801c0206",
+      "gitBlob": "9ce410ea16c825d2ca11d181c0324839f81f90c7"
+    },
+    "/game/hud/field/chronometer.webp": {
+      "bytes": 4586,
+      "sha256": "4bb4cdc8a00d51bbee8bf455a0224157da16e81c559933f34d309b230ddfcce4",
+      "gitBlob": "fee1d48636fd5cc477c533a70b9e58c06743f5b8"
+    },
+    "/game/hud/field/cloak-off.webp": {
+      "bytes": 5892,
+      "sha256": "8031eb8a3a55ef99353f90faef7dc5429308838b4bc3e99e93ab55b870138ce8",
+      "gitBlob": "e34a53d27fe9ce9bde50487268a487052653988c"
+    },
+    "/game/hud/field/endurance.webp": {
+      "bytes": 7846,
+      "sha256": "56cb57e739db5c15b9184a83604f282f54c8b76990ed1a2828974ca6038fa108",
+      "gitBlob": "65fbcc98e60d4e750de70ffd5bb77649a8500a59"
+    },
+    "/game/hud/field/energy.webp": {
+      "bytes": 6680,
+      "sha256": "50219b57f09006d133cf0415d64aec4be96e9f62ce2db86a477073c77c99eaf6",
+      "gitBlob": "c42fd214b33debf91231bef7617e7c19efef2259"
+    },
+    "/game/hud/field/integrity.webp": {
+      "bytes": 5960,
+      "sha256": "48830146d96fdb851686382981f14584a5c88a91ebf1ab2954e3746526006a14",
+      "gitBlob": "2c2cf78408fcd525aa057f804877b243d80783e1"
+    },
+    "/game/hud/v202/objective-scanner.webp": {
+      "bytes": 6462,
+      "sha256": "6b501459474b27835ce74ba8f0e6cc27067d6d46a420fd94ec8bfd1be8e96af1",
+      "gitBlob": "378572763e9f867b97c09b87ba26667114d10126"
+    },
+    "/game/interface/v213/biomasks/jungle.webp": {
+      "bytes": 7608,
+      "sha256": "65652745041912541f6c7cf39b014b9428cf63f145f9d48543b5e894cd9481c6",
+      "gitBlob": "eda1d2ff2a541c7eb1c698de7ea299ec06391fe4"
+    },
+    "/game/planet-arrival/v1/pod-ground.webp": {
+      "bytes": 177522,
+      "sha256": "816235132f99cf19272702cc8f3e008d626616005c9b2fee556a94d4474806f1",
+      "gitBlob": "110c8a5aa52e43f63df9446c7700ecd37f08d1af"
+    },
+    "/game/planet-arrival/v2/pod-hatch-interior.webp": {
+      "bytes": 230332,
+      "sha256": "85f60f652647a6d09e880c1ed9c5cdf6eb37a4a9097cad6fa0a91f5b4096f0d9",
+      "gitBlob": "6a66f276e312e57c9085b3317e5f5dbb830d267e"
+    },
+    "/game/planet-arrival/v3/pod-destruction-core.webp": {
+      "bytes": 1347666,
+      "sha256": "67c03df36c79c15eb2f42b3fad46da4fbd8aefbd4dd2a9b22ad7b29c3ab4ff24",
+      "gitBlob": "9b38137775f6b4e344e876098fda76e51c35bd38"
+    },
+    "/game/planet-arrival/v3/pod-destruction-metal-shard.webp": {
+      "bytes": 536132,
+      "sha256": "82cbce3b51afc8898084360414cbdfe43450f0fbfe5dce11624aa66c334d57da",
+      "gitBlob": "75432069be63e3e80af2b6cb47b0f9edf3372142"
+    },
+    "/game/planet-arrival/v3/pod-destruction-pressure-ring.webp": {
+      "bytes": 754036,
+      "sha256": "8786c665ea1c4ba4eda9f63c9ab634ec3b42193a48896ab6b65f69a537051319",
+      "gitBlob": "90e8f342def80aea248cd241aa24d9fd2924c9e2"
+    },
+    "/game/planet-arrival/v3/pod-destruction-scorch.webp": {
+      "bytes": 770702,
+      "sha256": "ea12c2d14e314eb6bbc73d0ed73eba352566b7b5f5b9706274d925e45ef740c6",
+      "gitBlob": "7d2135e03a747a7a5d69d54c8a00cf28b5b86afe"
+    },
+    "/game/planet-arrival/v3/pod-destruction-smoke.webp": {
+      "bytes": 405072,
+      "sha256": "244c1a43c22819f6f4b5adf707bd246f6211e51ea1ddbb6ff97224b3cf372aa5",
+      "gitBlob": "9e28de500cc83fc64401b968c818ac2d6b4c7058"
+    },
+    "/game/props/v4/crown-platform.png": {
+      "bytes": 189821,
+      "sha256": "0f0a262a46135d90a02560a0702e751fe21020d2565437f6f2fbf833ce45b39f",
+      "gitBlob": "f0f9ec553b1da68ade4d25e15a8e0c55fd2ffbd0"
+    },
+    "/game/props/v4/expedition-platform.png": {
+      "bytes": 130406,
+      "sha256": "e525a4a4b1393c0b4f61ef0174418512578386908f8a7b96b2c0e87f816512dd",
+      "gitBlob": "eb50b5b3d49e494b46940c07228bd300e955b206"
+    },
+    "/game/props/v4/foreground-ferns.png": {
+      "bytes": 232859,
+      "sha256": "ce81d33f394f9e53188f4c0476d7c22d3a8f18e8f8514c6349bff6a0f13eb8bf",
+      "gitBlob": "4a7cd22a209b7d8bfd34dbbc1cca526ea71e017b"
+    },
+    "/game/props/v4/root-platform.png": {
+      "bytes": 140243,
+      "sha256": "8a7abf0d92d9d38b985d2c6d18bb7e441c9d5f7bd7b2c22c4bae83bbf57319db",
+      "gitBlob": "20437869a79d7c1fa48bf7872d6903559d646424"
+    },
+    "/game/props/v4/ruin-platform.png": {
+      "bytes": 190155,
+      "sha256": "feb7729978efeac59dcf3a2c66b7b9ad944e6dfb07a482bd673f364962e41cac",
+      "gitBlob": "8912963ef020c2b31df84807531f2142eb916f03"
+    },
+    "/game/props/v4/tree-trunk.png": {
+      "bytes": 345049,
+      "sha256": "b1d98cd4d6a132d85762a5b467cd157fc9ea6bf033c0abac4c984dac1d5dbc05",
+      "gitBlob": "6acda40a095823ee270fe32c470026d05dcbfe9a"
+    },
+    "/game/sprites/bad-blood.webp": {
+      "bytes": 190394,
+      "sha256": "d237fc710705e015d5aab3897d096cbcddbf534630e790eefd2dd5e2ffaf706a",
+      "gitBlob": "dd0946a8f568cfb1be7b748830a8d736994feb0c"
+    },
+    "/game/sprites/cryostalker.webp": {
+      "bytes": 172800,
+      "sha256": "5df8c8168d6c4ec2f4421f52a1663a50fa8a2acf3f645b0783883ee9102c1adf",
+      "gitBlob": "b13f11ac581affb32795d3cf06df5177eb04045d"
+    },
+    "/game/sprites/mercenary.webp": {
+      "bytes": 98468,
+      "sha256": "360242c1e987cb64365f0378d782afdbfc9cfceafe2fb3032421be2c78e328c0",
+      "gitBlob": "1fc73d6ee5aa998011f48af2956586da76c61166"
+    },
+    "/game/sprites/v4/bad-blood-initiate.png": {
+      "bytes": 1031175,
+      "sha256": "9038cf708f487d7aa5b22cfa4084815ddb45ef669d34a356958bd3d2dc8c1f48",
+      "gitBlob": "16965ca8e1f59461312bd061286b20ab36b2f057"
+    },
+    "/game/sprites/v4/commandante-vey.png": {
+      "bytes": 991001,
+      "sha256": "0a9c6e7bd57d59e70e2092dc80e64929a7bc4b9fa343d13ba3844ab7c1c2dfe0",
+      "gitBlob": "085614a7a48e7c72e6284586f3e7ff2dbfeb26fc"
+    },
+    "/game/sprites/v4/cryostalker-brute.png": {
+      "bytes": 1898729,
+      "sha256": "9cf1411bbccd8a249e71b761370158860bfa61e19fc26b497b8374a863dc898e",
+      "gitBlob": "f0e4eec8092838c7afa87822e85931f16963e149"
+    },
+    "/game/sprites/v4/cryostalker-runner.png": {
+      "bytes": 607276,
+      "sha256": "7d9a9d58bf71b0d67930ebd4dacd6c3ae016d7e891e6d3c17a0f4f71fa2dc227",
+      "gitBlob": "60f73c3cbdfc810f42cb129b6d65f85754134833"
+    },
+    "/game/sprites/v4/heavy.png": {
+      "bytes": 1218441,
+      "sha256": "24a241abb72275f19365653644d42ff7c49ec76341b573caa206a727f98b33e9",
+      "gitBlob": "af51c67ba26d11ce8cd6c9e6d48fcb73a2412780"
+    },
+    "/game/sprites/v4/rifle-soldier.png": {
+      "bytes": 838078,
+      "sha256": "f84e95a713f5e1a4d1ce8c1b5a094d1c1b57aef61ced526f7780beb7765d07b1",
+      "gitBlob": "04d0bdf5134ec511aa01f710b24196342d234b83"
+    },
+    "/game/sprites/v4/scout.png": {
+      "bytes": 912109,
+      "sha256": "d46624325cd072067a19f735ce3b36fa4eb26d97ea07407215ee29ae8cb9d7b9",
+      "gitBlob": "3f68de0a869b98b0d7fd6c9e650e4ca254770386"
+    },
+    "/game/sprites/v6/masks-trophies-atlas.png": {
+      "bytes": 1905332,
+      "sha256": "28b3e4734ab3cd0d32eb3148196153733cc178946a64e243dde0f092d2d8873e",
+      "gitBlob": "4d34a8addb7d6c53e8ebf5020915bb8d86cc0141"
+    },
+    "/game/sprites/v6/prey-atlas.png": {
+      "bytes": 1515213,
+      "sha256": "cfd2d74a92e2eeb611f218cd7960e12b9941e835e22d630f732555b169c8bb77",
+      "gitBlob": "622317885b82519e68b0272518d7cbdb96ec2527"
+    },
+    "/game/sprites/v6/ranks-lasers-atlas.png": {
+      "bytes": 856184,
+      "sha256": "c1b6675357e48506eb7af7abec00ac607adbe2627a958bb97d208a3912a0226c",
+      "gitBlob": "f5d4f7d7afe812947e848fed287b1d07c88e65b7"
+    },
+    "/game/sprites/v6/ships-atlas.png": {
+      "bytes": 1658225,
+      "sha256": "44b4c0f518a3674cf2232d9fe5d3ac4225cbd6de5d0b24cd42a5f76e0b853304",
+      "gitBlob": "64082f36a8af4b99470f02644ead78d60116f34a"
+    },
+    "/game/sprites/v62/heads/classic-head.png": {
+      "bytes": 1434487,
+      "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd",
+      "gitBlob": "8ffac7b45321c4b7912fd3bfaa16dd76079de972"
+    },
+    "/game/sprites/v62/masks/jungle.png": {
+      "bytes": 2624929,
+      "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709",
+      "gitBlob": "1b8a159cc88b2b34fe5aa1ae3e5e1c2452f539dd"
+    },
+    "/game/sprites/v7/enemies/fauna/canopy-razorwing-sheet.png": {
+      "bytes": 230832,
+      "sha256": "23d3e1089f885ab485b077f3abdffd9897b48f7a61ee5ff91781c25a24b96428",
+      "gitBlob": "1131f6efe22288f9a4eaf1a4e4e7012e29406a47"
+    },
+    "/game/sprites/v7/enemies/flora-other/carnivore-vine-sheet.png": {
+      "bytes": 269388,
+      "sha256": "c189e6deed613122f429f44fc3f541193be00a5bc00eec0293c0b37fe0309417",
+      "gitBlob": "ed037f4d8c9ab935fdc79b12a25c94cee5adc785"
+    },
+    "/game/sprites/v7/enemies/flora-other/spore-bloom-sheet.png": {
+      "bytes": 270930,
+      "sha256": "d26ca42ae26bb28a5dacfc763d5e4ae32cd26c4d5a51e2710e73e164eb5dfdc4",
+      "gitBlob": "df52d9d9fab9973cbdf32706ffbb818d42fbb1d9"
+    },
+    "/game/sprites/v7/enemies/flora-other/weyland-synth-sheet.png": {
+      "bytes": 199439,
+      "sha256": "33f43fc22a82f48dfa9d90f89878a8d59c6f1759e3316e79437b8c58f62ba752",
+      "gitBlob": "15a5404a04539b1c2e04d79b1d271afba2a02839"
+    },
+    "/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png": {
+      "bytes": 214515,
+      "sha256": "ee0549e4e4c97c4a9ec625069a785f3300313a99b12adbc275d46619ddacdb22",
+      "gitBlob": "9ab173093cfa348324c62e30c50651f7af871ec9"
+    },
+    "/game/sprites/v7/enemies/humanoid-badblood/colonial-sniper-sheet.png": {
+      "bytes": 167539,
+      "sha256": "2bd8587014c13569142372a6b0cadbe2a34df046843536078b8c5ac6588c6599",
+      "gitBlob": "253e767b0bbcc76cb7ccda0e748d881e561d5c2b"
+    },
+    "/game/sprites/v7/enemies/humanoid-badblood/corporate-heavy-sheet.png": {
+      "bytes": 231227,
+      "sha256": "ff6c3f2a05da558d18b316d2d91e46fe039626f2cc3ce71494bef84ffc196830",
+      "gitBlob": "98e2757c764061fde37fd07abca84274ee91a8e9"
+    },
+    "/game/sprites/v7/enemies/humanoid-badblood/frontier-raider-sheet.png": {
+      "bytes": 202638,
+      "sha256": "1469c756acd68d3085e9b27c1179d637813ff42a5a7790f14cbfb36bf6c4e1bb",
+      "gitBlob": "7ca279114dfc227ac2269de517bed9b9ebc0e09f"
+    },
+    "/game/sprites/v7/enemies/humanoid-badblood/owlf-commando-sheet.png": {
+      "bytes": 190486,
+      "sha256": "59b81b3b873a68c6b9f86feb6995a640856bf568f7cab6afdcf6e3c15f734fc9",
+      "gitBlob": "45a557965ea5a45da0f9e2ffbeee314ea37dd9ff"
+    },
+    "/game/sprites/v8/ecology/common/bad-blood-scout-sheet.png": {
+      "bytes": 199754,
+      "sha256": "170729b9eb2d576901f645ff0642981d7316b47dbd79bfe3f7d1dd16cb0a932f",
+      "gitBlob": "d6cf2ac5af1cc3ab5b99a04bc497da1ec3d2b77d"
+    },
+    "/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png": {
+      "bytes": 221990,
+      "sha256": "3134ce89c4f0f078c94e99cdf2762dffabf3709c3bdb5ab447b5db35c8c19a3e",
+      "gitBlob": "d5ff834fb2add9b4ebaafecc4d7aecc664944b64"
+    },
+    "/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png": {
+      "bytes": 246865,
+      "sha256": "6e2998625c3065eda68f18deb0335a502017cfe2461efa15118a51cf71d90861",
+      "gitBlob": "16322c007c9c4d467f95bc65244f78396b631fd7"
+    },
+    "/game/sprites/v8/ecology/common/weyland-security-synth-sheet.png": {
+      "bytes": 192730,
+      "sha256": "2140ca707d2e3c9ae488cbe29de88e88ab41cfc881b3bd58fddf726cd96ecef8",
+      "gitBlob": "3f6afe7772e8c83df96d117703d0e4e1d6971894"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/carnivore-vine-sheet.png": {
+      "bytes": 279439,
+      "sha256": "f7cf91925058c5f34ed01461ae0f593e1b456daca3a6e8bd5f493a6777327b70",
+      "gitBlob": "9d17ee64ab7413ce8975b7141cd530aee362af59"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/coil-serpent-sheet.png": {
+      "bytes": 273946,
+      "sha256": "da20996e8d5a999c203386e97d1e23f87477092100db072eb67377e5b602a0e8",
+      "gitBlob": "117ff423444157dfb52f0a34e76ba3aea7cdfa17"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/corporate-juggernaut-sheet.png": {
+      "bytes": 235153,
+      "sha256": "544ea626c77f18fea3d02a1ab1be47f7b39890ad75a16049b957d1bec48d43b9",
+      "gitBlob": "12e55cdfcec8f59dd5bc033103926423da7073af"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/drumcrest-herdling-sheet.png": {
+      "bytes": 203593,
+      "sha256": "3457b91dfc21901bfcc766076e7eb7fef3ad2935d4d6055c3d3c99837ae39de9",
+      "gitBlob": "dcd469cf887070370e035ef95b7c81cd11a3493b"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/jungle-smuggler-drone-sheet.png": {
+      "bytes": 181950,
+      "sha256": "3a462bb3210bfe4bb377e92ef6a744471b1b27fb5fb3ef98a1aefb3788617822",
+      "gitBlob": "4dc2cac1b78615ad6b5e809c5f649278c509b613"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/jungle-xeno-scout-sheet.png": {
+      "bytes": 234924,
+      "sha256": "e2bafda3899b16b797d6c2c9873816c678baa4d0353e596417bbe8a5ef87c915",
+      "gitBlob": "d27b5bdbfb878a4871e0a86a42b82d7012217b9e"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/mist-pouncer-sheet.png": {
+      "bytes": 213571,
+      "sha256": "6b1f19f460262e832020eff85ed87e0a8ce37da3865dd5434619558398a43ab9",
+      "gitBlob": "4fd3f2685049767f40ff45d719c83be85d145db0"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/needle-frog-sheet.png": {
+      "bytes": 256995,
+      "sha256": "5b9972e41e378b4a5c0859c660c5d52b36acb7d0440ea3d3c4b6726869718545",
+      "gitBlob": "44080f3891f1eef6930af0213ef16320d9eb78ec"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/root-burrower-sheet.png": {
+      "bytes": 293619,
+      "sha256": "18e23d896751363d77be8c94de777050d2079bf965130e815c9e8f1ed2f90565",
+      "gitBlob": "8befa2a7e34c8ccded09fef18b518f79723727e9"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/sentinel-orchid-sheet.png": {
+      "bytes": 200257,
+      "sha256": "68f56b55923ca5a174c77b5241b140176f71ce9e42ba203b8a1a7ea7c781ad10",
+      "gitBlob": "32180e96c17e472830b91a9f03266d7733a489f2"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/spore-bloom-sheet.png": {
+      "bytes": 271656,
+      "sha256": "f057f5a9f3fd519680985ca8cbcba7b76062658d3df4322dcb0a3a9497ba3b4e",
+      "gitBlob": "0a77ddb7b42108846d3e4df0985fa51466c5ea5e"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/strangler-fig-sheet.png": {
+      "bytes": 252150,
+      "sha256": "ae97e02b325a2652e1f7f7df8a220be282fe0b26f4368f0c67bb04d8bdd22ed6",
+      "gitBlob": "7a59bac8881e6f84c737260923f328a5159aae47"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/vey-jungle-marine-sheet.png": {
+      "bytes": 223147,
+      "sha256": "1c0424cf2e624414c76aac15aa82a8d97436e0c12b8164fe8d31f0ceea508a44",
+      "gitBlob": "4bfbc4decdacd6e4425e5b58f88faf57760066f3"
+    },
+    "/game/sprites/v8/ecology/oseris-iv/walking-mangrove-sheet.png": {
+      "bytes": 270758,
+      "sha256": "cc56463adbb96422deef82a529976a4c2354a29adc4c9ed5bfdb6cf49da58aab",
+      "gitBlob": "847d8a441f2f0851301da013df13a9b5f10070b8"
+    },
+    "/game/vfx/v209/oseris-iv/ambiance.webp": {
+      "bytes": 48060,
+      "sha256": "6b434249eb8627d8a1320f713010d3b04a41377067fc5bf697d42330ec60629a",
+      "gitBlob": "c6577ed31b73674c9e842f4b6e43114cc1c1307b"
+    },
+    "/game/vfx/v209/oseris-iv/annonce-attaque.webp": {
+      "bytes": 82812,
+      "sha256": "7e45187076cbc3b4b67e384056aed26534f86bd25dd5dedfeb808a88b78cfe41",
+      "gitBlob": "f9d57a5a68ba75eadd637f275cd0a645fffcbc7a"
+    },
+    "/game/vfx/v209/oseris-iv/extraction.webp": {
+      "bytes": 102940,
+      "sha256": "a0bd26ea9fd1f62fb93c8f569dc4e768050ee6b4d42ca9d84f727d2473d9c4ee",
+      "gitBlob": "7d8e9a80b421871cc59aed857bb6d5adb5741344"
+    },
+    "/game/vfx/v209/oseris-iv/impact.webp": {
+      "bytes": 43942,
+      "sha256": "5507fa7d4c478d51bab996043a3015bc09b4526ba2b393efecbb44429717ace9",
+      "gitBlob": "b54e62c3d12b434f500dd8362432857b7886dcd4"
+    },
+    "/game/vfx/v209/oseris-iv/mort-boss.webp": {
+      "bytes": 84600,
+      "sha256": "176ba0edec71c96c619c5208ca7f26f68147276677d54af0e02fc5d6bbe24fc2",
+      "gitBlob": "67b6c62fb48ead3ec8fd1d6cb14b2506b7d9ef07"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "rootRecheckedBrowserSources": 20,
+  "captures": 16,
+  "nativeSnapshotMatchesFinalReport": true,
+  "independentReview": {
+    "browserSources": 20,
+    "captures": 16,
+    "memoryManifest": 6,
+    "chronologyManifest": 5,
+    "campaignSources": 4,
+    "finalTAPCampaign": 10
+  },
+  "successionSourceGateV6IdenticalToV7": true,
+  "gateSha256": "afefe64103ec2e5fbd38c6a104123f40a15e610a300a4855a198cb718c25396f",
+  "sourceManifestEntries": 21
+}

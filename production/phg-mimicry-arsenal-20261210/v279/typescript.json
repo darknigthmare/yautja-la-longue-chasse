@@ -1,0 +1,23 @@
+{
+  "schema": "phg-v279-strict-types-1",
+  "targets": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/sceneAudio.ts",
+    "app/game/systems/yautjaVocalAudio.ts",
+    "app/game/systems/mimicryAudioV275.ts",
+    "app/game/systems/mimicryPreviewV277.ts"
+  ],
+  "strict": true,
+  "sourceFiles": 1532,
+  "diagnostics": 0,
+  "durationSeconds": 46.335948963,
+  "sources": {
+    "app/game/HuntCanvas.tsx": "f38397df1df2b566021d0f9e67672af77e7d95cf9bf4b97f736eb5f5447a9d62",
+    "app/game/systems/sceneAudio.ts": "28630979b9619b42c18eb87f2523ccc4a963020418e5ea5fba372d3547812a79",
+    "app/game/systems/yautjaVocalAudio.ts": "02a4eca14f60c195950bf5ba2b44b2d8503b0a964dfe3aa60eb65baac05115f7",
+    "app/game/systems/mimicryAudioV275.ts": "0a3f36b253855abd606148e08341784a45487fdf8c2b0485935ee5b64bc5249a",
+    "app/game/systems/mimicryPreviewV277.ts": "e6c63f8ad0ea8613fc0f602148392a322a260aa8f8cc1e50539ec98ce92adb97"
+  },
+  "unchangedSources": true,
+  "passed": true
+}

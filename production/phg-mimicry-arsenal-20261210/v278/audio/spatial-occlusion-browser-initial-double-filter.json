@@ -1,0 +1,85 @@
+{
+  "schema": "mimicry-spatial-occlusion-v278-browser-1",
+  "passed": true,
+  "capturedAt": "2026-12-10T08:10:55.904Z",
+  "browser": "158.0.8127.0",
+  "method": "Production mimicry controller and GameSceneAudio rendered by Chromium OfflineAudioContext",
+  "calibration": "An authored test buffer with equal-amplitude 250 Hz and 6000 Hz tones; no film or gameplay voice is evaluated",
+  "sources": {
+    "app/game/systems/mimicryAudioV275.ts": "06cf2ac0715a51af014cf076ac2d94d959b13e8b35a0690a58f90b3ab779ebfd",
+    "app/game/systems/sceneAudio.ts": "60952d71f5fce8af64cd19ca96609064a917dcc52e8dd6c903bcfffde1df4455",
+    "app/game/systems/yautjaVocalAudio.ts": "ed8ec84808058a8d16776c80331631cb0d1b2c4932f734ef83d8af5db260a938"
+  },
+  "bundleSha256": "b0f3e5c351da9c0d4051c9a298b6637c11bdf5a2053115c23ec2ef69e0e235a9",
+  "sampleRate": 48000,
+  "frames": 96000,
+  "started": true,
+  "sourceStarts": 1,
+  "createdFilters": 2,
+  "observedTransitions": [
+    {
+      "at": 0.5013333333333333,
+      "sourceX": -160
+    },
+    {
+      "at": 1,
+      "sourceX": 160
+    },
+    {
+      "at": 1.5013333333333334,
+      "sourceX": -160
+    }
+  ],
+  "windows": [
+    {
+      "phase": "obstructed",
+      "from": 0.08,
+      "to": 0.42,
+      "low250": 0.042860035961727175,
+      "high6000": 0.0006265907734526718,
+      "highToLow": 0.014619464482302348
+    },
+    {
+      "phase": "clear",
+      "from": 0.58,
+      "to": 0.92,
+      "low250": 0.11519847442351973,
+      "high6000": 0.13840234568567253,
+      "highToLow": 1.2014251610385505
+    },
+    {
+      "phase": "obstructed",
+      "from": 1.08,
+      "to": 1.42,
+      "low250": 0.042860035961727036,
+      "high6000": 0.0006265907734526054,
+      "highToLow": 0.014619464482300846
+    },
+    {
+      "phase": "clear",
+      "from": 1.58,
+      "to": 1.92,
+      "low250": 0.11519847442351931,
+      "high6000": 0.13840234568567353,
+      "highToLow": 1.2014251610385636
+    }
+  ],
+  "beforeDispose": {
+    "active": 1,
+    "rememberedDevices": 1,
+    "started": 1,
+    "suppressed": 0,
+    "failures": 0,
+    "released": 0,
+    "disposed": false
+  },
+  "afterDispose": {
+    "active": 0,
+    "rememberedDevices": 0,
+    "started": 1,
+    "suppressed": 0,
+    "failures": 0,
+    "released": 1,
+    "disposed": true
+  }
+}

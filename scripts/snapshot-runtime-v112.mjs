@@ -7,6 +7,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import ts from 'typescript';
 import {local, proofShape} from './lib/excel-followup-evidence.mjs';
 import {V112_HUNT_NATIVE_ASSETS, isV112HuntNativeAsset} from './lib/v112-hunt-native-scope.mjs';
+import {fingerprintSparseGitRuntimeV6, readRuntimeInputV6, runtimeInputIsFileV6, sparseRuntimePathsV6} from './lib/runtime-sparse-git-v6.mjs';
 
 export const V112_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const V112_RECIPES = Object.freeze({
@@ -49,6 +50,8 @@ export async function fingerprintV112(root, file) {
   const release = await acquireFingerprintSlot();
   let handle;
   try {
+    const sparse = await fingerprintSparseGitRuntimeV6(root, file);
+    if (sparse) return sparse;
     handle = await fs.open(path.join(root, file), 'r');
     const chunk = Buffer.allocUnsafe(RUNTIME_FINGERPRINT_CHUNK_BYTES_V112);
     const digest = createHash('sha256');
@@ -67,10 +70,15 @@ export async function fingerprintV112(root, file) {
   }
 }
 async function walk(root, directory) {
-  const entries = await fs.readdir(path.join(root, directory), {withFileTypes: true});
-  return (await Promise.all(entries.map(entry => entry.isDirectory()
+  const sparse = sparseRuntimePathsV6(root, directory);
+  const entries = await fs.readdir(path.join(root, directory), {withFileTypes: true}).catch(error => {
+    if (error.code === 'ENOENT' && sparse.length) return [];
+    throw error;
+  });
+  const mounted = (await Promise.all(entries.map(entry => entry.isDirectory()
     ? walk(root, directory + '/' + entry.name)
     : entry.isFile() ? [directory + '/' + entry.name] : []))).flat();
+  return [...new Set([...mounted, ...sparse])];
 }
 
 /** Include transitive real fixture loaders, rather than just the top recipe. */
@@ -79,7 +87,7 @@ export async function collectV112RecipeInputs(root = V112_ROOT) {
   async function visit(file) {
     assert.ok(local(file)); if (seen.has(file)) return; seen.add(file);
     if (file.startsWith('app/') || !/\.[cm]?[jt]sx?$/.test(file)) return;
-    const source = ts.createSourceFile(file, await fs.readFile(path.join(root, file), 'utf8'), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(file, await readRuntimeInputV6(root, file, 'utf8'), ts.ScriptTarget.Latest, true);
     for (const statement of source.statements) {
       if (!ts.isImportDeclaration(statement) && !ts.isExportDeclaration(statement)) continue;
       const specifier = statement.moduleSpecifier;
@@ -87,7 +95,7 @@ export async function collectV112RecipeInputs(root = V112_ROOT) {
       const candidate = path.posix.normalize(path.posix.join(path.posix.dirname(file), specifier.text));
       assert.ok(local(candidate)); let next;
       for (const suffix of ['', '.mjs', '.js', '.ts', '.tsx', '.json']) {
-        try {if ((await fs.stat(path.join(root, candidate + suffix))).isFile()) {next = candidate + suffix; break;}}
+        try {if (await runtimeInputIsFileV6(root, candidate + suffix)) {next = candidate + suffix; break;}}
         catch (error) {if (!['ENOENT', 'ENOTDIR'].includes(error.code)) throw error;}
       }
       assert.ok(next, 'Missing actual recipe dependency: ' + candidate); await visit(next);
@@ -125,17 +133,17 @@ export async function verifyNativeInputsV112(root, historical, inventory) {
 export async function snapshotRuntimeV112({root = V112_ROOT} = {}) {
   const baseline = await fingerprintV112(root, V111_FREEZE_INPUT_V112.path);
   assert.deepEqual(baseline, V111_FREEZE_INPUT_V112, 'Published V111 freeze must remain byte-exact');
-  const previous = JSON.parse(await fs.readFile(path.join(root, baseline.path), 'utf8'));
+  const previous = JSON.parse(await readRuntimeInputV6(root, baseline.path, 'utf8'));
   assert.equal(previous.entries.length, previous.files); previous.entries.forEach(proofShape);
   const immutable = previous.entries.filter(row => /^(?:public|art-source|docs\/suivi-production)\//.test(row.path));
   for (const row of immutable) assert.deepEqual(await fingerprintV112(root, row.path), row, 'Published native input changed: ' + row.path);
   const inventoryPath = 'docs/v112-runtime-public-inputs.json';
-  const inventory = JSON.parse(await fs.readFile(path.join(root, inventoryPath), 'utf8'));
+  const inventory = JSON.parse(await readRuntimeInputV6(root, inventoryPath, 'utf8'));
   const native = await verifyNativeInputsV112(root, immutable, inventory);
   const files = [...new Set([
     ...await walk(root, 'app'), ...previous.entries.filter(row => !row.path.startsWith('app/')).map(row => row.path),
     baseline.path, inventoryPath, ...native.map(row => row.path), ...V112_HUNT_NATIVE_ASSETS,
-    'scripts/lib/v112-hunt-native-scope.mjs',
+    'scripts/lib/v112-hunt-native-scope.mjs', 'scripts/lib/runtime-sparse-git-v6.mjs', 'scripts/lib/historical-git.mjs',
     ...await collectV112RecipeInputs(root), 'scripts/snapshot-runtime-v112.mjs',
     'scripts/build-runtime-public-inputs-v112.mjs',
     'scripts/build-pit-backward-art-v112.mjs',

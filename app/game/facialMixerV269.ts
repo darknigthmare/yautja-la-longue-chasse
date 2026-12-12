@@ -1,5 +1,6 @@
 import { YAUTJA_FACE_DURATIONS_V267, YAUTJA_FACE_REGISTRATION_V267, sampleYautjaFaceV267, yautjaFaceFamilyV267, type YautjaFaceCueV267, type YautjaFaceSampleV267 } from "./facialPerformanceV267.ts";
 import type { YautjaVocalCue } from "./systems/yautjaVocalAudio";
+import { sampleYautjaSynthClickV285 } from "./systems/yautjaVocalTimingV285.ts";
 
 /** Unit directions in the head's own space, not screen/world coordinates. No saved state. */
 export interface YautjaFaceIntentV269 {
@@ -11,6 +12,8 @@ export interface YautjaFaceVoiceV269 {
   /** The actual receipt, or the stable event object for a deliberately silent preview. */
   token: object;
   cue: YautjaVocalCue;
+  /** Only synthesis has known accents. Recordings/previews keep their generic curve. */
+  source?: "synth" | "recording";
   age: number;
   duration: number;
 }
@@ -45,6 +48,14 @@ function jawLayer(family: YautjaFaceSampleV267["family"], jawOpen: number, throa
 }
 function voiceLayer(family: YautjaFaceSampleV267["family"], voice?: YautjaFaceVoiceV269): Layer {
   if (!voice) return neutral();
+  if (voice.cue === "click" && voice.source === "synth") {
+    const jawOpen = sampleYautjaSynthClickV285(voice.age) * .38;
+    if (!jawOpen) return neutral();
+    const layer = jawLayer(family, jawOpen, jawOpen * .52), asymmetry = Math.sin(voice.age * 8) * .09;
+    layer.mandibles.upperLeft *= 1 + asymmetry; layer.mandibles.upperRight *= 1 - asymmetry;
+    layer.mandibles.lowerLeft *= 1 - asymmetry; layer.mandibles.lowerRight *= 1 + asymmetry;
+    return layer;
+  }
   if (voice.cue === "breath") {
     // One exhalation follows the *received* sound's duration. Anatomical anchors stay unchanged.
     const u = voice.age / voice.duration, envelope = smooth(u / .16) * (1 - smooth((u - .62) / .38));
@@ -100,7 +111,10 @@ export function sampleYautjaFaceMixerV269(mixer: YautjaFaceMixerV269, args: Para
   const validVoice = args.voice && Number.isFinite(args.voice.age) && args.voice.age >= 0 && Number.isFinite(args.voice.duration) && args.voice.duration > 0 && args.voice.age < args.voice.duration ? args.voice : undefined;
   const target = voiceLayer(family, validVoice), token = validVoice?.token;
   if (token !== mixer.voiceToken) {
-    mixer.blend = first ? undefined : { from: mixer.voice, at: mixer.clock, audioAt: validVoice?.age ?? 0, duration: token ? .10 : .16 };
+    // The usual 100 ms entry would erase the first 15 ms click attack. Its short
+    // entry still begins at the displayed pose and follows the received clock.
+    const entryDuration = validVoice?.cue === "click" && validVoice.source === "synth" ? .015 : .10;
+    mixer.blend = first ? undefined : { from: mixer.voice, at: mixer.clock, audioAt: validVoice?.age ?? 0, duration: token ? entryDuration : .16 };
     mixer.voiceToken = token;
   }
   if (mixer.blend) {

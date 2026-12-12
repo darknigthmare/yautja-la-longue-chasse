@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "scripts/lint-biomask-host-hooks-v2.mjs"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB"
+  },
+  "exitCode": 0,
+  "seconds": 2.856,
+  "maxRssKiB": 487868,
+  "log": "production/biomask-lifecycle-v4/lint/client-hooks.log"
+}

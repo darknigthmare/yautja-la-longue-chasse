@@ -1,0 +1,32 @@
+✔ native handheld and Eye of Ra consume their own magazines, reload without reserve ammo, and never charge on aim (230.853928ms)
+✔ native Trident throws exactly one object, falls back to blades, and resume/retry/recovery cannot duplicate it (29.210369ms)
+✔ native Jotun rejects an airborne blast without state or resource costs and its grounded wave pushes visible prey (3.726963ms)
+✔ native Exalted heavy attack lunges during contact and remains blocked by the ordinary world solver (9.616409ms)
+✔ native Father blade inflicts a saved, pause-safe burn only on damaging blade contact (37.889241ms)
+✔ native Crossbolt uses its own guided projectile; the Feral figure spear gun stays ballistic and walls stop both (4.33882ms)
+✔ native Oni throws its chain and pulls a distant victim; the Wolf whip retains close melee (3.406711ms)
+✔ native Wrist Launcher has eight shots, persists depletion and starts burn only after actual impact (23.692639ms)
+✔ legacy ten-charge Wrist Launcher saves resume within eight without restoring spent ammunition (28.561776ms)
+✔ native Alpha Sickle and Elder Sword reach actual contacts through their distinct authored melee profiles (4.517828ms)
+✔ native Net Gun pays one gear charge, flies from the hunter, stops at walls and captures only its first prey (5.650298ms)
+✔ native missed nets expire at their physical range and collide with the floor without a remote capture (1.586531ms)
+✔ native net flight and confirmed wrapping survive resume without aliased timers, free charges or paused movement (45.423034ms)
+✔ native Apex net resistance shortens capture and prevents new attacks while immobilized (3.614904ms)
+✔ the Dual Swords reference points to their Exalted announcement (0.854843ms)
+✔ portable PHG casters use smaller/faster-or-slower energy magazines, not a held charge (4.85802ms)
+✔ old Eye of Ra heat checkpoints survive the magazine migration without a free refill (0.291317ms)
+✔ Trident has one recoverable copy and falls back to blades; other polearms do not gain throwing (1.681663ms)
+✔ Crossbolt guidance requires a supplied visible target and preserves finite kinetic ammunition (0.49992ms)
+✔ Oni's distance pull remains distinct from the existing Wolf melee whip (0.184717ms)
+✔ Shock Gauntlet rejects an airborne request before changing weapon state or heat (0.310205ms)
+✔ Exalted secondary lunges only during contact, crosses guards and keeps a longer recovery (2.065759ms)
+✔ Battle Axe ends its light chain after two blows, while Alpha and Elder retain distinct three-hit timing (1.059319ms)
+✔ Wrist Launcher consumes a bounded reserve and both burning weapons cannot ignite through body throws (0.540571ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4515.699897

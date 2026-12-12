@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+  "workingTreeAtStart": "M app/game/data/yautjaColorLibrary.json\n M docs/qa/three-workstreams-20261211/audit/ADDENDUM_INTEGRATION.json\n M docs/qa/three-workstreams-20261211/audit/ADDENDUM_INTEGRATION.md\n M production/yautja-colors-20261207/sampling-receipt.json\n M public/assets/produced-arsenal/previews/manifest.json\n M scripts/qa-isles-multiclient-v272.mjs\n M scripts/qa-isles-vocal-v272.mjs\n M scripts/qa-player-prosthetics-legs-v1.mjs\n M scripts/qa-spiderman-skinner-clinical-v1.mjs\n M scripts/runtime-v113-inputs.json\n M tests/browser/spiderman-skinner-clinical-v1.fixture.tsx\n M tests/companion-death-campaign-v4.test.mjs\n M tests/fps-arsenal-v1.test.mjs\n M tests/helpers/chronology-campaign-v8.mjs\n M tests/helpers/game-client-life-v5.mjs\n M tests/helpers/produced-arsenal-sources-v329.mjs\n M tests/hunt-opening-v78.test.mjs\n M tests/hunt-support-native-v4.test.mjs\n?? docs/qa/three-workstreams-20261211/audit/COVERAGE_REPRISE_4be75aef64.json\n?? docs/qa/three-workstreams-20261211/audit/evidence-reprise-4be75aef64/\n?? public/assets/produced-arsenal/previews/city-neca-short-mount-study-v261.webp",
+  "recordedAt": "2026-12-11T15:56:01.948Z",
+  "scope": "One declared pre-impact checkpoint; native loss and actual Canvas omission, return, missing-arm reload, physical medical approach, reconstruction and second reload.",
+  "phase": "running",
+  "passed": false,
+  "checks": [
+    {
+      "name": "The initial campaign and native checkpoint contain no anatomical trauma",
+      "passed": true,
+      "detail": {
+        "missionId": "ruins-ancient-guardian",
+        "mode": "severe",
+        "health": 8,
+        "medicomps": 1,
+        "marks": 0,
+        "elapsedSeconds": 12,
+        "player": {
+          "x": 6850.8,
+          "y": 508
+        },
+        "boss": {
+          "x": 6910.8,
+          "y": 474,
+          "attackId": "guardian-blade",
+          "telegraphSeconds": 0.9
+        },
+        "originalWorld": true,
+        "originalEnemies": true,
+        "guardianSignal": {
+          "kind": "contact",
+          "strength": 1
+        },
+        "structuralBarrier": false,
+        "traumasBefore": 0,
+        "checkpointAnatomicalTrauma": null
+      }
+    },
+    {
+      "name": "The declared pre-impact bodies produce real vacuum contact with no structural barrier",
+      "passed": true,
+      "detail": {
+        "missionId": "ruins-ancient-guardian",
+        "mode": "severe",
+        "health": 8,
+        "medicomps": 1,
+        "marks": 0,
+        "elapsedSeconds": 12,
+        "player": {
+          "x": 6850.8,
+          "y": 508
+        },
+        "boss": {
+          "x": 6910.8,
+          "y": 474,
+          "attackId": "guardian-blade",
+          "telegraphSeconds": 0.9
+        },
+        "originalWorld": true,
+        "originalEnemies": true,
+        "guardianSignal": {
+          "kind": "contact",
+          "strength": 1
+        },
+        "structuralBarrier": false,
+        "traumasBefore": 0,
+        "checkpointAnatomicalTrauma": null
+      }
+    }
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "captures": [],
+  "fixture": {
+    "setup": {
+      "missionId": "ruins-ancient-guardian",
+      "mode": "severe",
+      "health": 8,
+      "medicomps": 1,
+      "marks": 0,
+      "elapsedSeconds": 12,
+      "player": {
+        "x": 6850.8,
+        "y": 508
+      },
+      "boss": {
+        "x": 6910.8,
+        "y": 474,
+        "attackId": "guardian-blade",
+        "telegraphSeconds": 0.9
+      },
+      "originalWorld": true,
+      "originalEnemies": true,
+      "guardianSignal": {
+        "kind": "contact",
+        "strength": 1
+      },
+      "structuralBarrier": false,
+      "traumasBefore": 0,
+      "checkpointAnatomicalTrauma": null
+    },
+    "source": {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256": "9bc74a8abecf724ea9b081af1ad3f05701fc8bfd99beaeff77aa595c081ffd23"
+    },
+    "limits": [
+      "Late mission availability, low health, risk mode, initial body contact and a pending telegraph are declared encounter fixtures.",
+      "The anatomical injury is absent from both campaign and checkpoint before browser play.",
+      "This encounter does not establish a complete hunt, a full campaign, production hydration or artistic fidelity."
+    ],
+    "campaignSha256": "8d4e1e9a189b94278e51af8a03f06d296a92e5ca899850d94273fadc699624d2",
+    "sidecarSha256": "994ae9e8a6cdcbbf93668a3aa0cec8ffd146ccda2df781188d8269f58557daf3"
+  }
+}

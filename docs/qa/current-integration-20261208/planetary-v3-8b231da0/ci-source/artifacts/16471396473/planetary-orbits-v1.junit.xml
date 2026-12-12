@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="absolute time reproduces orbit positions after serialization and projection of an existing tree" time="0.001723" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-orbits-v1.test.mjs"/>
+	<testcase name="satellites orbit their moving parent independently from catalogue order" time="0.000361" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-orbits-v1.test.mjs"/>
+	<testcase name="invalid clocks and ambiguous orbital parentage are rejected explicitly" time="0.000476" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-orbits-v1.test.mjs"/>
+	<testcase name="day, twilight and night depend on local rotation, independent from the longer orbital period" time="0.000330" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-orbits-v1.test.mjs"/>
+	<testcase name="tilt and orbital phase produce opposite polar seasons without invalid sunrise values" time="0.000360" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-orbits-v1.test.mjs"/>
+	<testcase name="different active frame rates and a suspended session produce the same orbital state" time="0.000982" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-orbits-v1.test.mjs"/>
+	<!-- tests 6 -->
+	<!-- suites 0 -->
+	<!-- pass 6 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 311.816154 -->
+</testsuites>

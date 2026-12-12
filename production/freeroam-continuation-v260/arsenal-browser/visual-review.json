@@ -1,0 +1,116 @@
+{
+  "reviewedAt": "2026-12-10T12:28:32.497007+00:00",
+  "status": "PASS_WITH_KNOWN_ART_LIMITS",
+  "browserReport": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-25-41-525Z/report.json",
+  "reviewer": "equipment_audit agent visual inspection",
+  "captures": [
+    {
+      "name": "native-arme-phgfather-father-yautja-sword",
+      "path": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-25-41-525Z/native-arme-phgfather-father-yautja-sword.jpg",
+      "sha256": "628e36d38e2dbdb61b46b7d7e4357fa85374cf0f6090f4f514bf96e0db5c6eff",
+      "method": "Final capture bytes identical to previously viewed capture",
+      "priorCapture": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-16-43-762Z/native-arme-phgfather-father-yautja-sword.jpg",
+      "observations": [
+        "La lame et la poignée sont visibles en main sur le corps classique.",
+        "La carte Father indique le modèle sélectionné et une adaptation à valider."
+      ]
+    },
+    {
+      "name": "native-arme-phgoni-oni-chain-whip",
+      "path": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-25-41-525Z/native-arme-phgoni-oni-chain-whip.jpg",
+      "sha256": "e3dbbf1b7b8226c3c75d2663a03dadb0572a2f50d8f1c7e95efa3d174fd2df38",
+      "method": "Final capture directly viewed",
+      "priorCapture": null,
+      "observations": [
+        "Le boîtier de poignet existant est visible et la carte Oni est sélectionnée.",
+        "Aucune chaîne déployée ni extrémité séparée n’est affirmée."
+      ]
+    },
+    {
+      "name": "native-v182-golden-arme-secondaire-golden-angel-smart-disc",
+      "path": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-25-41-525Z/native-v182-golden-arme-secondaire-golden-angel-smart-disc.jpg",
+      "sha256": "abbbea1cf34c78a3214a7959631d023fe316f67b83acbdc71e472307d0e054b4",
+      "method": "Final capture bytes identical to previously viewed capture",
+      "priorCapture": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-16-43-762Z/native-v182-golden-arme-secondaire-golden-angel-smart-disc.jpg",
+      "observations": [
+        "Le disque ouvert est visible près de la main et correspond à la vignette du modèle sélectionné.",
+        "Aucune forme fermée n’est attestée."
+      ]
+    },
+    {
+      "name": "native-city-plasma-caster-reference",
+      "path": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-25-41-525Z/native-city-plasma-caster-reference.jpg",
+      "sha256": "00e707fc2d1d559edc51dc0bc09ade12918af748965836f90e86e1d6e22016fe",
+      "method": "Final capture directly viewed",
+      "priorCapture": null,
+      "observations": [
+        "Le dessous du canon touche maintenant le berceau générique.",
+        "Le placement demeure haut, près du sommet de la tête du corps natif ; ce montage de travail n’est pas un support City authentifié."
+      ]
+    },
+    {
+      "name": "modular-gauntlet-phgjotun-jotun-shock-gauntlet",
+      "path": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-25-41-525Z/modular-gauntlet-phgjotun-jotun-shock-gauntlet.jpg",
+      "sha256": "777080036de18a1a328968476895ae033654175e7b5368875776d713bdfce9be",
+      "method": "Final capture bytes identical to previously viewed capture",
+      "priorCapture": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-16-43-762Z/modular-gauntlet-phgjotun-jotun-shock-gauntlet.jpg",
+      "observations": [
+        "Boîtier, manivelle et émetteur sont visibles au poignet de Hornhead.",
+        "La fiche Brassards est sélectionnée ; la fiche Feral voisine reste explicitement sans sprite."
+      ]
+    },
+    {
+      "name": "modular-v184-feral-arme-feral-crossbolt-gun",
+      "path": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-25-41-525Z/modular-v184-feral-arme-feral-crossbolt-gun.jpg",
+      "sha256": "98dbe988246969b39b9045b5078a8d1bbce89aa92553d04cfca67dd00598c00a",
+      "method": "Final capture bytes identical to previously viewed capture",
+      "priorCapture": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-16-43-762Z/modular-v184-feral-arme-feral-crossbolt-gun.jpg",
+      "observations": [
+        "Le Crossbolt PHG est visible à la main de Hornhead et sa fiche est sélectionnée.",
+        "L’équipement NECA et la référence générale Feral ne sont pas déclarés réalisés par ce raccord."
+      ]
+    },
+    {
+      "name": "modular-city-plasma-caster-reference",
+      "path": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-25-41-525Z/modular-city-plasma-caster-reference.jpg",
+      "sha256": "2fd302f6fc319cfe6362bb5a5c8833429a27295ae5325e7fe6480d0ed473a50c",
+      "method": "Final capture directly viewed",
+      "priorCapture": null,
+      "observations": [
+        "Le vide entre le dessous du canon et le berceau, visible avant recalage, n’apparaît plus.",
+        "Le berceau, les bras et la base sont ceux du montage générique ; le support City spécifique reste manquant."
+      ]
+    }
+  ],
+  "cityBefore": {
+    "name": "modular-city-plasma-caster-reference",
+    "path": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-16-43-762Z/modular-city-plasma-caster-reference.jpg",
+    "sha256": "a13302ff5281afcfd7feb31016e9c314ea34740baaac80747f2df81eb9251e1a"
+  },
+  "cityCorrection": {
+    "sourcePivotPreserved": [
+      838,
+      704
+    ],
+    "previousRigTarget": [
+      151,
+      32
+    ],
+    "genericYokeTarget": [
+      139,
+      50
+    ],
+    "translation": [
+      -12,
+      18
+    ],
+    "pixelsChanged": false,
+    "scaleChanged": false,
+    "dedicatedCityMountProduced": false
+  },
+  "limits": [
+    "Recette de composants réels isolés, pas un parcours de campagne.",
+    "Validation fonctionnelle et contrôle visuel des captures, pas certification canonique 1:1.",
+    "Placement City sur berceau générique ; proportions, profil et support City spécifique non validés."
+  ]
+}

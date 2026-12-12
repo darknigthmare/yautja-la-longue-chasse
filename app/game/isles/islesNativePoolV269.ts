@@ -3,7 +3,8 @@
 export interface IslesDisposableNativeV269 { dispose(): void }
 
 export function createIslesNativePoolV269<T extends IslesDisposableNativeV269>(limit: number) {
-  const maximum = Math.max(1, Math.min(9, Math.floor(limit)));
+  // Nine admitted partner/peer painters plus the owner's one physical mask.
+  const maximum = Math.max(1, Math.min(10, Math.floor(limit)));
   type Entry = {key: string; load: () => Promise<T>; value?: T; loading: boolean; failed: boolean};
   const entries = new Map<string, Entry>();
   let running = 0, closed = false, disposedCount = 0, completedCount = 0;

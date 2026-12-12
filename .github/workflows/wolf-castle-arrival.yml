@@ -99,6 +99,7 @@ jobs:
             /public/game/ships/
             /public/game/hud/
             /public/game/vfx/
+            /production/fps-lock-arsenal-20261210/source-requests.json
       - name: Include the castle, arrival and real campaign artwork
         run: |
           node --input-type=module <<'NODE'

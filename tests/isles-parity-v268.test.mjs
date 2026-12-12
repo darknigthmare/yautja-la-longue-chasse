@@ -16,6 +16,7 @@ export * from './app/game/isles/islesHunterSupportV268';
 export * from './app/game/isles/islesReverseHuntV1';
 export * from './app/game/visionMaterials';
 export * from './app/game/systems/predatorLeap';
+export {resolveWeaponModelAttack,resolveWeaponModelGameplay} from './app/game/systems/weaponModelGameplay';
 export * from './app/game/systems/controlBindings';
 export * from './app/game/systems/huntAccessibilityV112';
 export * from './app/game/data';
@@ -35,7 +36,157 @@ const ticks=(state,input,seconds)=>{
   return all;
 };
 
+// Melee with a support item selected invokes the shared wristblades. Its
+// separate primary action is covered by the model-aware equipment suite.
+const supportIds = new Set(['wrist-gauntlet','wrist-shield','articulated-arm','recon-drone']);
+for(const id of supportIds) test(`melee with ${id} uses the native wristblades without activating the support item`,()=>{
+  assert.ok(G.WEAPONS.some(weapon=>weapon.id===id));
+  const loadout=kit(id),state=G.createIslesEquipmentV268(loadout),input=base(loadout);
+  const ammo={...state.ammo},charges={...state.charges};
+  input.targets[0].z=11.2;
+  const first=G.stepIslesEquipmentV268(state,{...input,melee:true});
+  assert.equal(state.melee.profile.weaponId,'wristblades');
+  assert.equal(state.stamina,state.maxStamina-state.weapons.wristblades.staminaCost);
+  const results=[first,...ticks(state,input,1.5)];
+  const hits=results.flatMap(step=>step.hits);
+  assert.equal(hits.length,1);
+  assert.ok(hits[0].melee&&hits[0].weapon==='wristblades'&&hits[0].targetId==='prey'&&hits[0].amount>0);
+  assert.deepEqual(results.flatMap(step=>step.fired),[]);
+  assert.deepEqual(results.flatMap(step=>step.events),['slash','hit']);
+  assert.equal(state.energy,state.maxEnergy);
+  assert.equal(state.cooldowns[id],undefined);
+  assert.equal(state.chargeWeapon,null);
+  assert.equal(state.weaponMechanics,undefined);
+  assert.deepEqual(state.ammo,ammo);
+  assert.deepEqual(state.charges,charges);
+  assert.deepEqual(state.projectiles,[]);
+  assert.deepEqual(state.gadgets,[]);
+  assert.deepEqual(state.marks,{});
+});
+
+// These support families use the same wristblade fallback as the native hunt.
+// A zero projectile speed does not make their primary action a damaging melee hit.
+const supportContracts={
+  'wrist-gauntlet':{modelId:'jungle-wrist-gauntlet',kind:'targeting'},
+  'wrist-shield':{modelId:'feral-wrist-shield',kind:'shield'},
+  'articulated-arm':{modelId:'jungle-articulated-arm',kind:'stabilizer'},
+  'recon-drone':{modelId:'witch-scout-drone-phg',kind:'recon'},
+};
+function verifySupportContract(weapon,contract){
+  // Preserve the historical family-only adapter and cover an actual worn model.
+  for(const options of [{},{modelIds:{[weapon.id]:contract.modelId}}]){
+    const loadout=kit(weapon.id),state=G.createIslesEquipmentV268(loadout,options),input=base(loadout);
+    input.targets[0].z=11.2;
+    const energy=state.energy,stamina=state.stamina,ammo=JSON.stringify(state.ammo);
+    const first=G.stepIslesEquipmentV268(state,{...input,melee:true});
+    assert.equal(state.stamina,stamina-state.weapons.wristblades.staminaCost,'the accepted fallback pays wristblade stamina');
+    const results=[first,...ticks(state,input,1.5)];
+    const hits=results.flatMap(result=>result.hits).filter(hit=>hit.targetId==='prey');
+    assert.ok(hits.length>0,`${weapon.id} must retain real damaging fallback melee`);
+    assert.ok(hits.every(hit=>hit.amount>0&&hit.weapon==='wristblades'&&hit.melee&&hit.contact==='blade'));
+    assert.equal(state.energy,energy,'fallback melee must not spend the support activation cost');
+    assert.equal(JSON.stringify(state.ammo),ammo,'fallback melee cannot spend or grant ammunition');
+    assert.equal(state.cooldowns[weapon.id]??0,0,'fallback melee cannot start the support cooldown');
+    assert.equal(results.flatMap(result=>result.activations).length,0);
+    assert.equal(results.flatMap(result=>result.fired).length,0);
+    assert.equal(state.projectiles.length,0);
+    assert.equal(G.islesReconStateV284(state),null);
+    assert.deepEqual(G.islesObservedTargetsV284(state),[]);
+    assert.deepEqual(G.islesWeaponAssistanceV284(state),{acquisitionMultiplier:1,recoilMultiplier:1,remainingSeconds:0});
+    assert.equal(state.weaponMechanics?.shieldRemainingSeconds??0,0);
+  }
+  const loadout=kit(weapon.id);
+  if(weapon.id==='articulated-arm')loadout.weaponIds[1]='plasma-caster';
+  const options={modelIds:{[weapon.id]:contract.modelId}},state=G.createIslesEquipmentV268(loadout,options);
+  const input={...base(loadout),maskWorn:true,jammed:false,groundHeight:()=>0};
+  if(contract.kind==='targeting'){
+    input.targets.push({id:'covered',x:10.5,y:0,z:14});
+    input.clear=(_from,to)=>to.x===10;
+  }
+  const native=G.resolveWeaponModelAttack(weapon.id,state.weapons[weapon.id],0,contract.modelId);
+  assert.equal(G.resolveWeaponModelGameplay(weapon.id,contract.modelId).mechanism,contract.kind);
+  const energy=state.energy,stamina=state.stamina,ammo=JSON.stringify(state.ammo);
+  const activation=G.stepIslesEquipmentV268(state,{...input,firePressed:true});
+  assert.deepEqual(activation.activations.map(({kind,weapon,modelId,action})=>({kind,weapon,modelId,action})),
+    [{kind:contract.kind,weapon:weapon.id,modelId:contract.modelId,action:'activate'}]);
+  assert.equal(activation.hits.length,0,'the selected non-offensive support model cannot invent damage');
+  // V284 sends a scan notification to the HUD for targeting only. No
+  // support action is allowed to create a projectile or an impact here.
+  assert.deepEqual(activation.fired,contract.kind==='targeting'?[weapon.id]:[]);
+  if(contract.kind==='targeting')assert.deepEqual(activation.events,['scan']);
+  assert.equal(state.projectiles.length,0);
+  assert.equal(state.energy,energy-native.energyCost,'accepted activation pays the shared native model cost exactly once');
+  assert.equal(state.stamina,stamina-native.staminaCost);
+  assert.equal(state.cooldowns[weapon.id],native.cooldownSeconds);
+  assert.equal(JSON.stringify(state.ammo),ammo);
+  if(contract.kind==='shield')assert.equal(state.weaponMechanics.shieldRemainingSeconds,1.4);
+  if(contract.kind==='stabilizer')assert.deepEqual(G.islesWeaponAssistanceV284(state),{acquisitionMultiplier:1.4,recoilMultiplier:.5,remainingSeconds:8});
+  const paid=state.energy,duplicate=G.stepIslesEquipmentV268(state,{...input,firePressed:true});
+  assert.equal(duplicate.activations.length,0);assert.equal(duplicate.hits.length,0);assert.equal(state.energy,paid);
+  const frozen=JSON.stringify(state),paused=G.stepIslesEquipmentV268(state,{...input,paused:true,firePressed:true});
+  assert.equal(JSON.stringify(state),frozen);assert.equal(paused.activations.length,0);assert.equal(paused.hits.length,0);
+
+  const jammed=G.createIslesEquipmentV268(loadout,options),jamEnergy=jammed.energy,jamStamina=jammed.stamina;
+  const rejected=G.stepIslesEquipmentV268(jammed,{...input,firePressed:true,jammed:true});
+  assert.equal(rejected.activations.length,0);assert.equal(rejected.hits.length,0);
+  assert.equal(jammed.energy,jamEnergy);assert.equal(jammed.stamina,jamStamina);
+  assert.equal(jammed.cooldowns[weapon.id]??0,0);assert.equal(jammed.projectiles.length,0);
+
+  if(contract.kind==='shield'){
+    const front={actor:input.actor,attacker:{x:10,y:0,z:14}},back={actor:input.actor,attacker:{x:10,y:0,z:8}};
+    assert.equal(G.mitigateIslesHitV268(state,100,'back',back),100);
+    assert.equal(G.mitigateIslesHitV268(state,100,'unknown'),100);assert.equal(state.energy,paid);
+    assert.equal(G.mitigateIslesHitV268(state,100,'front',front),10,'the real frontal hit is reduced by the native guard');
+    assert.equal(state.energy,paid-36,'actual absorption pays its native energy cost');
+    ticks(state,input,1.5);
+    assert.equal(state.weaponMechanics.shieldRemainingSeconds,0);
+    assert.equal(G.mitigateIslesHitV268(state,100,'after-expiry',front),100);
+  }else if(contract.kind==='stabilizer'){
+    G.stepIslesEquipmentV268(state,{...input,switchWeapon:true});
+    assert.equal(input.loadout.weaponIds[state.selected],'plasma-caster');
+    assert.equal(G.islesWeaponAssistanceV284(state).acquisitionMultiplier,1.4);
+    assert.equal(G.islesWeaponAssistanceV284(state).recoilMultiplier,.5);
+    ticks(state,input,8.1);
+    assert.deepEqual(G.islesWeaponAssistanceV284(state),{acquisitionMultiplier:1,recoilMultiplier:1,remainingSeconds:0});
+    const withoutCannon=kit(weapon.id),missing=G.createIslesEquipmentV268(withoutCannon,options),reserve=missing.energy;
+    const denied=G.stepIslesEquipmentV268(missing,{...input,loadout:withoutCannon,firePressed:true});
+    assert.equal(denied.activations.length,0);assert.equal(denied.hits.length,0);assert.equal(missing.energy,reserve);
+    assert.equal(G.islesWeaponAssistanceV284(missing).remainingSeconds,0);
+  }else if(contract.kind==='targeting'){
+    const observed=G.islesObservedTargetsV284(state);
+    assert.deepEqual(observed.map(mark=>mark.targetId),['prey']);assert.equal(observed[0].modelId,contract.modelId);
+    assert.equal(observed[0].z,16);assert.ok(state.marks.prey>0);assert.equal(state.marks.covered,undefined);
+    input.targets[0].z=50;ticks(state,{...input,clear:()=>false},.2);
+    assert.equal(G.islesObservedTargetsV284(state)[0].z,16,'the mark retains the observed position after cover');
+    ticks(state,input,4.1);assert.deepEqual(G.islesObservedTargetsV284(state),[]);assert.equal(state.marks.prey,undefined);
+    const unmasked=G.createIslesEquipmentV268(loadout,options),reserve=unmasked.energy;
+    const denied=G.stepIslesEquipmentV268(unmasked,{...input,maskWorn:false,firePressed:true});
+    assert.equal(denied.activations.length,0);assert.equal(denied.hits.length,0);assert.equal(unmasked.energy,reserve);
+    assert.deepEqual(G.islesObservedTargetsV284(unmasked),[]);
+  }else if(contract.kind==='recon'){
+    const launched=G.islesReconStateV284(state);assert.ok(launched);assert.equal(launched.modelId,contract.modelId);
+    assert.equal(launched.charges,1);assert.equal(launched.deploymentSerial,1);
+    const flight=ticks(state,input,2),drone=G.islesReconStateV284(state);
+    assert.ok(Math.hypot(drone.x-launched.x,drone.y-launched.y,drone.z-launched.z)>0,'the scout really moves');
+    assert.ok(flight.some(result=>result.activations.some(event=>event.kind==='recon'&&event.action==='pulse')));
+    assert.deepEqual(G.islesObservedTargetsV284(state).map(mark=>mark.targetId),['prey']);
+    assert.ok(drone.resource<launched.resource);assert.equal(flight.flatMap(result=>result.hits).length,0);
+    assert.equal(state.projectiles.length,0);
+    ticks(state,input,6);assert.equal(state.cooldowns[weapon.id],0);
+    const reserve=state.energy,again=G.stepIslesEquipmentV268(state,{...input,firePressed:true});
+    assert.equal(again.activations.filter(event=>event.action==='activate').length,0);assert.equal(again.hits.length,0);assert.equal(state.energy,reserve);
+    assert.equal(G.islesReconStateV284(state).charges,1);assert.equal(G.islesReconStateV284(state).deploymentSerial,1);
+    G.stepIslesEquipmentV268(state,{...input,reconCommand:'recall'});
+    assert.equal(G.islesReconStateV284(state).phase,'spent');assert.equal(G.islesReconStateV284(state).charges,1);
+    const anonymous=G.createIslesEquipmentV268(loadout),anonymousEnergy=anonymous.energy;
+    const denied=G.stepIslesEquipmentV268(anonymous,{...input,firePressed:true});
+    assert.equal(denied.activations.length,0);assert.equal(denied.hits.length,0);assert.equal(anonymous.energy,anonymousEnergy);
+    assert.equal(G.islesReconStateV284(anonymous),null,'a family id alone cannot invent a prepared scout model');
+  }
+}
+
 for(const weapon of G.WEAPONS) test(`equipped ${weapon.id} reaches a real target with its shared weapon identity`,()=>{
+  if(supportContracts[weapon.id]){verifySupportContract(weapon,supportContracts[weapon.id]);return;}
   const loadout=kit(weapon.id),state=G.createIslesEquipmentV268(loadout),input=base(loadout);
   const results=[];
   if(weapon.projectileSpeedPx<=0){
@@ -153,6 +304,15 @@ test('netgun and snare cause real restraint; sensor and decoy persist at deploye
   assert.ok(tools.marks.prey>0);assert.equal(tools.gadgets[1].gear,'audio-decoy');assert.equal(tools.gadgets[1].x,10);
   const count=tools.charges['audio-decoy'];
   G.stepIslesEquipmentV268(tools,{...support,gear:1,rangedLocked:true});assert.equal(tools.charges['audio-decoy'],count,'duel does not consume forbidden gear');
+});
+
+test('the scene consumes an empty cloak reserve on the next movement tick',()=>{
+  const map=flatMap(),actor=G.createIslesActorV1(map,40,40,tuning.cloak);
+  actor.cloaked=true;actor.cloakEnergy=0;
+  const next=G.stepIslesActorV1(actor,G.NO_MOVE_INPUT_V1,map,tuning.movement,tuning.cloak,dt);
+  assert.equal(next.actor.cloaked,false);
+  assert.equal(next.actor.cloakEnergy,0);
+  assert.ok(next.events.includes('cloak-off'));
 });
 
 function flatMap(obstacle=false){

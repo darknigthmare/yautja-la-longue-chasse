@@ -3,6 +3,9 @@ import { normalizePieceColorsV146, type HunterPieceIdV146, type PieceColorsV146 
 import { nativeHunterColorCanvasSource, type NativeHunterColorOptions } from "./hunterNativeColorCanvas.ts";
 import { normalizeUserHunterSlotColors, type UserHunterPart, type UserHunterSlot } from "./userHunterVariants";
 import type { HunterAppearance } from "./types";
+import { HUNTER_SKIN_TONES } from "./hunterSkinTones";
+import { hunterSkinPigmentZonesV264 } from "./hunterSkinPigmentV264";
+import { HUNTER_DREAD_PIGMENTS_V264 } from "./hunterDreadPigmentsV264";
 
 type Binding = { readonly piece: HunterPieceIdV146; readonly channel: ChromaticChannelV113 };
 const skin = { piece: "skin", channel: "skin" } as const;
@@ -14,6 +17,7 @@ export const USER_HUNTER_COLOR_BINDINGS: Readonly<Record<UserHunterSlot, Binding
   "thigh-back": skin, "thigh-front": skin, "shin-back": skin, "shin-front": skin, "foot-back": skin, "foot-front": skin,
   mask: { piece: "biomask", channel: "biomask" }, dreads: { piece: "dreads", channel: "dreads" },
   "head-crown": { piece: "jewelry", channel: "armor" }, "facial-tendrils": { piece: "mandibles", channel: "skin" },
+  "head-mark": { piece: "skin-pattern", channel: "skin" }, "face-cover": { piece: "cape", channel: "outfit" },
   "torso-net": { piece: "fishnet", channel: "outfit" },
   "upper-arm-net-back": { piece: "fishnet", channel: "outfit" }, "upper-arm-net-front": { piece: "fishnet", channel: "outfit" },
   "thigh-net-back": { piece: "fishnet", channel: "outfit" }, "thigh-net-front": { piece: "fishnet", channel: "outfit" },
@@ -49,7 +53,7 @@ export interface UserHunterColorDescriptor extends NativeHunterColorOptions {
   readonly colors: PieceColorsV146 | null;
 }
 export type UserHunterColorAppearance = Pick<HunterAppearance, "userVariant" | "piecesV146" | "chromaticsV113">
-  & Partial<Pick<HunterAppearance, "presetId" | "biomaskId">>;
+  & Partial<Pick<HunterAppearance, "presetId" | "biomaskId" | "skinId" | "dreadTintId">>;
 
 /** Local piece > common piece > common channel. Original mode skips both pigment and material. */
 export function userHunterColorDescriptor(appearance: UserHunterColorAppearance,
@@ -66,8 +70,12 @@ export function userHunterColorDescriptor(appearance: UserHunterColorAppearance,
   if (local !== undefined) return { piece, channel, mode: "custom", colors: { ...local, light: null }, placement,
     chromatics: { ...chromatics, [COLOR_FIELD[channel]]: null } };
   const common = pieces[piece];
-  const colors = { primary: common?.primary ?? chromatics[COLOR_FIELD[channel]], secondary: common?.secondary ?? null,
-    accent: common?.accent ?? null, light: null, ...(common?.finish ? { finish: common.finish } : {}) };
+  const skinTone = channel === "skin" ? HUNTER_SKIN_TONES.find(tone=>tone.id===appearance.skinId)?.swatch : undefined;
+  const dreadTone = channel === "dreads" && appearance.dreadTintId ? HUNTER_DREAD_PIGMENTS_V264[appearance.dreadTintId] : undefined;
+  const primary = common?.primary ?? chromatics[COLOR_FIELD[channel]] ?? skinTone ?? dreadTone ?? null;
+  const continuity = channel === "skin" && primary ? hunterSkinPigmentZonesV264(primary) : null;
+  const colors = { primary, secondary: common?.secondary ?? continuity?.secondary ?? null,
+    accent: common?.accent ?? continuity?.accent ?? null, light: null, ...(common?.finish ? { finish: common.finish } : {}) };
   return { piece, channel, mode: "inherited", colors, chromatics, placement };
 }
 

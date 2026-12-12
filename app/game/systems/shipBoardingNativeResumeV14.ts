@@ -3,6 +3,9 @@ import { ecologyV8EnemyForId } from "../ecologyV8";
 import { enemyV7ForId } from "../enemyRosterV7";
 import type { DifficultyId, HunterAppearance, Loadout, PlayerInventory } from "../types";
 import { isBoundedJsonValue, type JsonObject } from "./activeHuntSave";
+import { isBiomaskRuntimeConsistentV1 } from "./biomaskLifecycleV1";
+import { biomaskCheckpointFromRuntimeV2, isBiomaskFlightV2, sameBiomaskFlightV2, type BiomaskFlightV2 } from './biomaskCampaignV2';
+import { hunterBiomaskIdentityV2 } from './biomaskIdentityV2';
 import { createArsenalRuntime, effectiveArmorStats, effectiveGearStats, effectiveWeaponStats } from "./arsenal";
 import { carcassGeometryV112 } from "./carcassSupportsV112";
 import { animalCorpseResponseV112, restoreCorpseDiscoveryV112 } from "./corpseDiscoveryV112";
@@ -50,6 +53,7 @@ export interface BoardingNativeConfigurationV14 {
   /** Optional only for historical archives; new departures freeze campaign reserves. */
   supportSortieV2?: HuntSupportFlightConfigurationV2;
   fieldSupplyFlightV3?: FieldSupplyFlightV3;
+  biomaskFlightV2?: BiomaskFlightV2;
 }
 
 /** An outbound archive records a living encounter, never a fictional outcome.
@@ -104,12 +108,14 @@ function checksum(text: string): string {
 export function validBoardingNativeConfigurationV14(raw: unknown): raw is BoardingNativeConfigurationV14 {
   if (!isObj(raw) || !exact(raw, ["loadout", "inventory", "appearance", "difficulty",
         ...(raw.supportSortieV2 === undefined ? [] : ["supportSortieV2"]),
-        ...(raw.fieldSupplyFlightV3 === undefined ? [] : ["fieldSupplyFlightV3"])]) ||
+        ...(raw.fieldSupplyFlightV3 === undefined ? [] : ["fieldSupplyFlightV3"]),
+        ...(raw.biomaskFlightV2 === undefined ? [] : ["biomaskFlightV2"])]) ||
       !isBoundedJsonValue(raw) || !known(raw.difficulty, DIFFICULTY_BY_ID) ||
       !isObj(raw.loadout) || !isObj(raw.inventory) || !isObj(raw.appearance)) return false;
   if ((raw.supportSortieV2 === undefined) !== (raw.fieldSupplyFlightV3 === undefined) ||
       raw.supportSortieV2 !== undefined && !isHuntSupportFlightConfigurationV2(raw.supportSortieV2) ||
       raw.fieldSupplyFlightV3 !== undefined && !isFieldSupplyFlightV3(raw.fieldSupplyFlightV3)) return false;
+  if (raw.biomaskFlightV2 !== undefined && !isBiomaskFlightV2(raw.biomaskFlightV2)) return false;
   const { loadout, inventory, appearance } = raw;
   const upgrades = (value: unknown, catalogue: object) => isObj(value) &&
     exact(value, Object.keys(catalogue)) && Object.values(value).every(level => int(level, 0, 2));
@@ -136,6 +142,7 @@ export function validBoardingNativeConfigurationV14(raw: unknown): raw is Boardi
       !(appearance.biomaskId === null || boundedId(appearance.biomaskId, 100)) ||
       (appearance.headStyleId !== undefined && !include(["reference", "legacy-clan"], appearance.headStyleId)) ||
       (appearance.laserColorId !== undefined && !include(["crimson", "electric", "amber", "violet", "cyan"], appearance.laserColorId))) return false;
+  if (raw.biomaskFlightV2 !== undefined && raw.biomaskFlightV2.maskId !== hunterBiomaskIdentityV2(appearance as unknown as HunterAppearance)) return false;
   return true;
 }
 
@@ -557,6 +564,10 @@ function checkpointMatches(cp: JsonObject, state: ShipBoardingNativeResumeV14): 
   const run=`boarding-v6:${state.tripId}:${state.contactId}`;
   if(support&&(!isHuntSupportFlightConfigurationV2(support,state.ownerCreatedAt,authored.mission.id)||support.lease.runId!==run)||
     supplies&&(!isFieldSupplyFlightV3(supplies,state.ownerCreatedAt,authored.mission.id)||supplies.lease.runId!==run))return false;
+  const biomask = state.configuration.biomaskFlightV2;
+  if (biomask ? !isBiomaskFlightV2(biomask, state.ownerCreatedAt, authored.mission.id) || biomask.lease.runId !== run ||
+      !isBiomaskFlightV2(cp.biomaskFlightV2, state.ownerCreatedAt, authored.mission.id) || !sameBiomaskFlightV2(biomask, cp.biomaskFlightV2) ||
+      !isObj(cp.player) || !biomaskCheckpointFromRuntimeV2(biomask, cp.player.biomaskV1, 0) : cp.biomaskFlightV2 !== undefined) return false;
   if (!include(["tracking", "target", "trophy", "extraction"], cp.phase) ||
       !close(cp.elapsed, state.nativeV14.elapsed) || !validActor(cp.player, world.width, world.floorY, world.minY ?? 0, true) ||
       !(cp.player.health as number > 0) || !validActor(cp.boss, world.width, world.floorY, world.minY ?? 0) ||
@@ -584,6 +595,7 @@ function checkpointMatches(cp: JsonObject, state: ShipBoardingNativeResumeV14): 
         "meleeCooldown", "weaponCooldown", "weaponChargeSeconds", "scanCooldown", "healCooldown"]
         .every(key => finite((cp.player as JsonObject)[key], -1_000_000, 1_000_000)) ||
       !["cloaked", "maskOn", "aiming"].every(key => typeof (cp.player as JsonObject)[key] === "boolean") ||
+      !isBiomaskRuntimeConsistentV1(cp.player.biomaskV1, cp.player.maskOn) ||
       !int(cp.player.activeWeaponSlot, 0, 1) || ![-1, 1].includes(cp.player.facing as number)) return false;
   if (cp.trophyRitual !== null && (!isObj(cp.trophyRitual) || !Array.isArray(cp.trophyRitual.sequence) ||
       !cp.trophyRitual.sequence.every(value => typeof value === "string"))) return false;
@@ -702,8 +714,8 @@ export function inspectShipBoardingNativeResumeV14(raw: unknown, ownerCreatedAt:
     isObj(value)&&typeof value.version==="number"&&value.version>1))return future;
 
   if(isObj(raw.configuration)&&[
-    [raw.configuration.supportSortieV2,2],[raw.configuration.fieldSupplyFlightV3,3],
-    [cp?.supportLeaseV2,2],[cp?.fieldSupplyFlightV3,3],
+    [raw.configuration.supportSortieV2,2],[raw.configuration.fieldSupplyFlightV3,3],[raw.configuration.biomaskFlightV2,2],
+    [cp?.supportLeaseV2,2],[cp?.fieldSupplyFlightV3,3],[cp?.biomaskFlightV2,2],
   ].some(([value,version])=>isObj(value)&&typeof value.version==="number"&&value.version>(version as number)))return future;
 
   if (isObj(raw.configuration) && isObj(raw.configuration.inventory) && isObj(raw.configuration.inventory.harvestV112) &&
@@ -752,9 +764,12 @@ export function boardingNativeResumeCanAdvanceV14(previous: ShipBoardingNativeRe
   const after = next.nativeV14.snapshot.checkpoint as JsonObject;
   const elapsed = next.nativeV14.elapsed-previous.nativeV14.elapsed;
   if(!equal(before.customLevelV1,after.customLevelV1)||!equal(before.supportLeaseV2,after.supportLeaseV2)||
-    !equal(before.fieldSupplyFlightV3,after.fieldSupplyFlightV3)||!nativeSupportHistoryAdvancesV14(before,after,elapsed)||
+    !equal(before.fieldSupplyFlightV3,after.fieldSupplyFlightV3)||!equal(before.biomaskFlightV2,after.biomaskFlightV2)||!nativeSupportHistoryAdvancesV14(before,after,elapsed)||
     !nativeMineHistoryAdvancesV14(before,after,previous.configuration,elapsed))return false;
   const oldPlayer = before.player as JsonObject, newPlayer = after.player as JsonObject;
+  if (isObj(oldPlayer.biomaskV1) && (newPlayer.biomaskV1 === undefined || !isObj(newPlayer.biomaskV1) ||
+      newPlayer.biomaskV1.maskId !== oldPlayer.biomaskV1.maskId || Number(newPlayer.biomaskV1.condition) > Number(oldPlayer.biomaskV1.condition)) ||
+      oldPlayer.biomaskV1 === null && newPlayer.biomaskV1 !== null) return false;
   if (!actorHistoryAdvances(oldPlayer, newPlayer, elapsed, true) ||
       newPlayer.maxEnergy !== oldPlayer.maxEnergy || newPlayer.maxStamina !== oldPlayer.maxStamina ||
       (newPlayer.medicomps as number) > (oldPlayer.medicomps as number) ||

@@ -1,0 +1,77 @@
+{
+  "scope": "Review of six selected final captures and functional receipts after native hand clipping. No full campaign or artistic 1:1 certification.",
+  "reviewedAt": "2026-12-10",
+  "reviewer": "recette_v259",
+  "receipts": [
+    {
+      "name": "equipment-readiness",
+      "attempt": "2026-12-10T10:02:45.431Z",
+      "status": "PASS",
+      "scenarios": 12,
+      "captures": 12,
+      "assets": 140,
+      "currentSourceMismatches": [],
+      "changedDuringRun": [],
+      "errors": [],
+      "unexpectedMissing": []
+    },
+    {
+      "name": "official-equipment",
+      "attempt": "2026-12-10T10:03:15.346Z",
+      "status": "PASS",
+      "scenarios": 9,
+      "captures": 9,
+      "assets": 96,
+      "currentSourceMismatches": [],
+      "changedDuringRun": [],
+      "errors": [],
+      "unexpectedMissing": []
+    }
+  ],
+  "captures": [
+    {
+      "name": "city-closed-recovered",
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/city-closed-recovered.png",
+      "sha256": "d2cbed565d07ff16a6b1fd6af86bd5340367bb74c8c98096a245b23e57178c01",
+      "method": "direct inspection of final screenshot",
+      "finding": "Native front plate is visible with its opaque centre unobstructed; actual front hand remains present."
+    },
+    {
+      "name": "armor-removed-with-selections-retained",
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/armor-removed-with-selections-retained.png",
+      "sha256": "9bbef25c53900a5cd66b07678bde57c1b0868d3e301086c94b48101a54766f1e",
+      "method": "direct inspection of final screenshot",
+      "finding": "Armour and knee plates are absent while the selected native and mirrored modular bodies remain visible."
+    },
+    {
+      "name": "mounted-far-knee-recovered-from-near-control",
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/mounted-far-knee-recovered-from-near-control.png",
+      "sha256": "c84a1dcc26dc8f1cccbf4de30f83b9e3a03eee7e41e2a4da3a9dee35714409ae",
+      "method": "direct inspection of final screenshot",
+      "finding": "Actual rhino rider compositions remain visible; hands keep their grip, near knee is visible and the far knee is restored in its proper pass."
+    },
+    {
+      "name": "forge-native-and-partial-modular-pigments",
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/forge-native-and-partial-modular-pigments.png",
+      "sha256": "a596376f2a36311375c99bc251925d4bb0959709c0cc9b5e9e3fab86d0c6e02f",
+      "method": "final bytes identical to directly inspected screenshot",
+      "previouslyInspectedPath": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/forge-native-and-partial-modular-pigments.png",
+      "finding": "Source selectors remain active; pigment controls reflect whether previous knee pieces remain as colour targets."
+    },
+    {
+      "name": "forge-pair-and-independent-removal",
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/forge-pair-and-independent-removal.png",
+      "sha256": "c07bb0be7e085230a1d64761036b8fbbcebf48075111a7645901aed81137698b",
+      "method": "final bytes identical to directly inspected screenshot",
+      "previouslyInspectedPath": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/forge-pair-and-independent-removal.png",
+      "finding": "Source selectors remain active; pigment controls reflect whether previous knee pieces remain as colour targets."
+    },
+    {
+      "name": "lasershot",
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T10-03-15-346Z/lasershot.png",
+      "sha256": "95f781e40a85dd3c15aae953d031c4e78feaf27e84d53b5aea8127febe72cd36",
+      "method": "direct inspection of final screenshot",
+      "finding": "The articulated Lasershot hand remains visible on both actual bodies; DOM receipt verifies one owner and nine valid piece depths."
+    }
+  ]
+}

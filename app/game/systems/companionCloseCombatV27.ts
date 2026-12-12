@@ -93,7 +93,7 @@ export const companionStrikeInReachV27 = (
  */
 export interface CompanionMeleeFriendV271 {
   x:number;y:number;width:number;height:number;
-  status:"active"|"downed"|"left-behind"|"boarding"|"extracted";
+  status:"active"|"downed"|"left-behind"|"boarding"|"extracted"|"dead";
 }
 
 function finitePointV271(value:{x:number;y:number}):boolean {

@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": 1,
+  "artisticStatus": "human-review-pending",
+  "provenance": "Orthographic renders of the existing native project GLBs. Meshy source assets already in this repository; no new generation, texture edit or anatomical change.",
+  "nativeNormalization": "app/game/isles/islesSceneV1.ts:withModel",
+  "sourceDefinitions": "app/game/data/islesModelsV1.json",
+  "renderer": "Three GLTFLoader, original materials, default sRGB output; source daylight hemi/sun/ambient without vision filters, ground plane or baked shadow.",
+  "sourceForwardAxis": "+Z",
+  "viewConvention": "Native front points right in side and quarter views. A runtime horizontal mirror changes facing without claiming another camera angle.",
+  "animationStatus": "OPEN: source GLBs have no skin or animation; all views are held poses. Locomotion, attacks, impacts, fall/death and dedicated living restraint/stasis poses remain open.",
+  "canonicalFranchiseOneToOneCertified": false,
+  "models": [
+    {
+      "id": "ours-brun",
+      "modelUrl": "/game/isles/models/ours-brun.glb",
+      "nativeLength": 2.2,
+      "sha256": "ae9e207da63f9b2464afae3c67b9a98bbef39dc1dfc45e04392382b955c02943",
+      "bytes": 680500,
+      "artisticStatus": "human-review-pending",
+      "geometry": {
+        "originalBounds": {
+          "min": [
+            -0.432233989238739,
+            -0.7349099516868591,
+            -0.9510089755058289
+          ],
+          "max": [
+            0.42976200580596924,
+            0.7318559885025024,
+            0.9507610201835632
+          ]
+        },
+        "scale": 1.1568170730354275,
+        "width": 0.9971716839558802,
+        "height": 1.696779881757914,
+        "length": 2.2
+      },
+      "inspection": {
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "textures": 1,
+        "asset": {
+          "generator": "pygltflib@v1.16.5",
+          "version": "2.0",
+          "extras": {
+            "yautja": "The Isles V1 · Meshy source, textures 1024 px"
+          }
+        }
+      },
+      "clips": [],
+      "views": {
+        "side": {
+          "src": "/game/assets/reserve-isles-v9/ours-brun-side.png",
+          "sourceWidth": 526,
+          "sourceHeight": 412,
+          "rect": [
+            0,
+            0,
+            526,
+            412
+          ],
+          "pivot": [
+            263,
+            399.623346
+          ],
+          "referenceBodyWidth": 502.093838,
+          "referenceBodyHeight": 439,
+          "nativeFacing": 1,
+          "sha256": "b6c58748888e78e77c6c5054dc64fc9945b99ab9ad1921dc17c63e910a79a8f2",
+          "bytes": 154019,
+          "alpha": {
+            "width": 526,
+            "height": 412,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 513,
+            "maxY": 399,
+            "visible": 123731,
+            "opaque": 122282,
+            "transparent": 92981
+          },
+          "camera": {
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "target": [
+              -2.7755575615628914e-17,
+              0.848389940878957,
+              -1.1102230246251565e-16
+            ],
+            "frustum": 3.36510801749581
+          },
+          "pixelsPerMetre": 228.224472
+        },
+        "quarter": {
+          "src": "/game/assets/reserve-isles-v9/ours-brun-quarter.png",
+          "sourceWidth": 445,
+          "sourceHeight": 439,
+          "rect": [
+            0,
+            0,
+            445,
+            439
+          ],
+          "pivot": [
+            231,
+            375.244738
+          ],
+          "referenceBodyWidth": 502.093838,
+          "referenceBodyHeight": 439,
+          "nativeFacing": 1,
+          "sha256": "aa59a42f2439cade3b8297b7a0b130777e7303e85dd68e89d1cc2c9461fde32c",
+          "bytes": 160711,
+          "alpha": {
+            "width": 445,
+            "height": 439,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 432,
+            "maxY": 426,
+            "visible": 115721,
+            "opaque": 114247,
+            "transparent": 79634
+          },
+          "camera": {
+            "direction": [
+              -0.6509445549041193,
+              0.3905667329424716,
+              0.6509445549041193
+            ],
+            "target": [
+              -2.7755575615628914e-17,
+              0.848389940878957,
+              -1.1102230246251565e-16
+            ],
+            "frustum": 3.36510801749581
+          },
+          "pixelsPerMetre": 228.224472
+        }
+      }
+    },
+    {
+      "id": "loup",
+      "modelUrl": "/game/isles/models/loup.glb",
+      "nativeLength": 1.5,
+      "sha256": "19f5f1cfb4ba7cb587fc91623b00c1a15cd53e251f56b838006d0cd94bf25572",
+      "bytes": 850860,
+      "artisticStatus": "human-review-pending",
+      "geometry": {
+        "originalBounds": {
+          "min": [
+            -0.2592369616031647,
+            -0.5969789624214172,
+            -0.9487739205360413
+          ],
+          "max": [
+            0.2613019645214081,
+            0.594273030757904,
+            0.9500539302825928
+          ]
+        },
+        "scale": 0.7899610274587615,
+        "width": 0.41120546491364784,
+        "height": 0.9410426484942342,
+        "length": 1.5
+      },
+      "inspection": {
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "textures": 1,
+        "asset": {
+          "generator": "pygltflib@v1.16.5",
+          "version": "2.0",
+          "extras": {
+            "yautja": "The Isles V1 · Meshy source, textures 1024 px"
+          }
+        }
+      },
+      "clips": [],
+      "views": {
+        "side": {
+          "src": "/game/assets/reserve-isles-v9/loup-side.png",
+          "sourceWidth": 580,
+          "sourceHeight": 374,
+          "rect": [
+            0,
+            0,
+            580,
+            374
+          ],
+          "pivot": [
+            290,
+            361.370441
+          ],
+          "referenceBodyWidth": 555.884819,
+          "referenceBodyHeight": 384,
+          "nativeFacing": 1,
+          "sha256": "2de4e4a7ce0b36c42c835466b4fed9358564c1fd2e03dd363a6978d5c8379035",
+          "bytes": 139730,
+          "alpha": {
+            "width": 580,
+            "height": 374,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 567,
+            "maxY": 361,
+            "visible": 88663,
+            "opaque": 86595,
+            "transparent": 128257
+          },
+          "camera": {
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "target": [
+              0,
+              0.4705213242471171,
+              0
+            ],
+            "frustum": 2.0723717572813993
+          },
+          "pixelsPerMetre": 370.58988
+        },
+        "quarter": {
+          "src": "/game/assets/reserve-isles-v9/loup-quarter.png",
+          "sourceWidth": 466,
+          "sourceHeight": 384,
+          "rect": [
+            0,
+            0,
+            466,
+            384
+          ],
+          "pivot": [
+            215,
+            322.521002
+          ],
+          "referenceBodyWidth": 555.884819,
+          "referenceBodyHeight": 384,
+          "nativeFacing": 1,
+          "sha256": "0521ecff8534437241e524e48f23abe3fca9e69c21d7e406c84ca63a38344ea1",
+          "bytes": 120175,
+          "alpha": {
+            "width": 466,
+            "height": 384,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 453,
+            "maxY": 371,
+            "visible": 70619,
+            "opaque": 68777,
+            "transparent": 108325
+          },
+          "camera": {
+            "direction": [
+              -0.6509445549041193,
+              0.3905667329424716,
+              0.6509445549041193
+            ],
+            "target": [
+              0,
+              0.4705213242471171,
+              0
+            ],
+            "frustum": 2.0723717572813993
+          },
+          "pixelsPerMetre": 370.58988
+        }
+      }
+    },
+    {
+      "id": "cerf",
+      "modelUrl": "/game/isles/models/cerf.glb",
+      "nativeLength": 2,
+      "sha256": "baeae087318366783ff2e8a133352946f4fc4996c051d52c1c17525c53422d16",
+      "bytes": 593828,
+      "artisticStatus": "human-review-pending",
+      "geometry": {
+        "originalBounds": {
+          "min": [
+            -0.3233579993247986,
+            -0.9526539444923401,
+            -0.7606779336929321
+          ],
+          "max": [
+            0.3112510144710541,
+            0.950171947479248,
+            0.7596740126609802
+          ]
+        },
+        "scale": 1.3154848815081095,
+        "width": 0.8348185633172154,
+        "height": 2.5031386930308077,
+        "length": 2
+      },
+      "inspection": {
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "textures": 1,
+        "asset": {
+          "generator": "pygltflib@v1.16.5",
+          "version": "2.0",
+          "extras": {
+            "yautja": "The Isles V1 · Meshy source, textures 1024 px"
+          }
+        }
+      },
+      "clips": [],
+      "views": {
+        "side": {
+          "src": "/game/assets/reserve-isles-v9/cerf-side.png",
+          "sourceWidth": 432,
+          "sourceHeight": 534,
+          "rect": [
+            0,
+            0,
+            432,
+            534
+          ],
+          "pivot": [
+            216,
+            521.656051
+          ],
+          "referenceBodyWidth": 406.93878,
+          "referenceBodyHeight": 534,
+          "nativeFacing": 1,
+          "sha256": "7549be49c321405ba98529ef9dca4b14a7443a711daa4f68aba52f338ed56e0d",
+          "bytes": 87502,
+          "alpha": {
+            "width": 432,
+            "height": 534,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 419,
+            "maxY": 521,
+            "visible": 58765,
+            "opaque": 56476,
+            "transparent": 171923
+          },
+          "camera": {
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "target": [
+              2.7755575615628914e-17,
+              1.2515693465154039,
+              0
+            ],
+            "frustum": 3.7745235335243326
+          },
+          "pixelsPerMetre": 203.46939
+        },
+        "quarter": {
+          "src": "/game/assets/reserve-isles-v9/cerf-quarter.png",
+          "sourceWidth": 335,
+          "sourceHeight": 501,
+          "rect": [
+            0,
+            0,
+            335,
+            501
+          ],
+          "pivot": [
+            162,
+            458.429897
+          ],
+          "referenceBodyWidth": 406.93878,
+          "referenceBodyHeight": 534,
+          "nativeFacing": 1,
+          "sha256": "af6981bcdb480430f4b201bec1fd30f946cc32970aa0b9b32a76ef785edd452c",
+          "bytes": 80695,
+          "alpha": {
+            "width": 335,
+            "height": 501,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 322,
+            "maxY": 488,
+            "visible": 50381,
+            "opaque": 48103,
+            "transparent": 117454
+          },
+          "camera": {
+            "direction": [
+              -0.6509445549041193,
+              0.3905667329424716,
+              0.6509445549041193
+            ],
+            "target": [
+              2.7755575615628914e-17,
+              1.2515693465154039,
+              0
+            ],
+            "frustum": 3.7745235335243326
+          },
+          "pixelsPerMetre": 203.46939
+        }
+      }
+    },
+    {
+      "id": "sanglier",
+      "modelUrl": "/game/isles/models/sanglier.glb",
+      "nativeLength": 1.4,
+      "sha256": "f8a2c74110e1f9d6ec1ecda626eb2d7ea62ce7987c34755083a2f282be831c5d",
+      "bytes": 666788,
+      "artisticStatus": "human-review-pending",
+      "geometry": {
+        "originalBounds": {
+          "min": [
+            -0.31614798307418823,
+            -0.524302065372467,
+            -0.94884192943573
+          ],
+          "max": [
+            0.31215500831604004,
+            0.5176010727882385,
+            0.951324999332428
+          ]
+        },
+        "scale": 0.7367773740318664,
+        "width": 0.4629194280928587,
+        "height": 0.7676506581296054,
+        "length": 1.4
+      },
+      "inspection": {
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "textures": 1,
+        "asset": {
+          "generator": "pygltflib@v1.16.5",
+          "version": "2.0",
+          "extras": {
+            "yautja": "The Isles V1 · Meshy source, textures 1024 px"
+          }
+        }
+      },
+      "clips": [],
+      "views": {
+        "side": {
+          "src": "/game/assets/reserve-isles-v9/sanglier-side.png",
+          "sourceWidth": 592,
+          "sourceHeight": 336,
+          "rect": [
+            0,
+            0,
+            592,
+            336
+          ],
+          "pivot": [
+            296,
+            323.544202
+          ],
+          "referenceBodyWidth": 567.346307,
+          "referenceBodyHeight": 387,
+          "nativeFacing": 1,
+          "sha256": "9047c1a7de154fc2a1ffbe7d0856641d080d441d4499ff053af90e27a3e7fa4e",
+          "bytes": 114861,
+          "alpha": {
+            "width": 592,
+            "height": 336,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 579,
+            "maxY": 323,
+            "visible": 94471,
+            "opaque": 92318,
+            "transparent": 104441
+          },
+          "camera": {
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "target": [
+              -1.3877787807814457e-17,
+              0.3838253290648027,
+              0
+            ],
+            "frustum": 1.8951388012519008
+          },
+          "pixelsPerMetre": 405.247362
+        },
+        "quarter": {
+          "src": "/game/assets/reserve-isles-v9/sanglier-quarter.png",
+          "sourceWidth": 446,
+          "sourceHeight": 387,
+          "rect": [
+            0,
+            0,
+            446,
+            387
+          ],
+          "pivot": [
+            208,
+            317.190044
+          ],
+          "referenceBodyWidth": 567.346307,
+          "referenceBodyHeight": 387,
+          "nativeFacing": 1,
+          "sha256": "3c5b22898103c16d301b3a0ddb6aea5044898e9daa37a87b619687be47a4de46",
+          "bytes": 106907,
+          "alpha": {
+            "width": 446,
+            "height": 387,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 433,
+            "maxY": 374,
+            "visible": 76606,
+            "opaque": 74776,
+            "transparent": 95996
+          },
+          "camera": {
+            "direction": [
+              -0.6509445549041193,
+              0.3905667329424716,
+              0.6509445549041193
+            ],
+            "target": [
+              -1.3877787807814457e-17,
+              0.3838253290648027,
+              0
+            ],
+            "frustum": 1.8951388012519008
+          },
+          "pixelsPerMetre": 405.247362
+        }
+      }
+    },
+    {
+      "id": "jaguar",
+      "modelUrl": "/game/isles/models/jaguar.glb",
+      "nativeLength": 1.9,
+      "sha256": "42e77e200c932439cd5d80c81ab8377b6c0b778516f035d2739a44698adbab47",
+      "bytes": 655620,
+      "artisticStatus": "human-review-pending",
+      "geometry": {
+        "originalBounds": {
+          "min": [
+            -0.2701990306377411,
+            -0.5455290079116821,
+            -0.9512370228767395
+          ],
+          "max": [
+            0.2891380190849304,
+            0.5492000579833984,
+            0.9527530074119568
+          ]
+        },
+        "scale": 0.9979043848837321,
+        "width": 0.558164894546184,
+        "height": 1.0924349351163731,
+        "length": 1.9
+      },
+      "inspection": {
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "textures": 1,
+        "asset": {
+          "generator": "pygltflib@v1.16.5",
+          "version": "2.0",
+          "extras": {
+            "yautja": "The Isles V1 · Meshy source, textures 1024 px"
+          }
+        }
+      },
+      "clips": [],
+      "views": {
+        "side": {
+          "src": "/game/assets/reserve-isles-v9/jaguar-side.png",
+          "sourceWidth": 590,
+          "sourceHeight": 350,
+          "rect": [
+            0,
+            0,
+            590,
+            350
+          ],
+          "pivot": [
+            295,
+            337.704941
+          ],
+          "referenceBodyWidth": 565.963936,
+          "referenceBodyHeight": 389,
+          "nativeFacing": 1,
+          "sha256": "ecc55efb7d15105821f9b99f013a5d255006077246610b857eb4ab236d1530de",
+          "bytes": 194611,
+          "alpha": {
+            "width": 590,
+            "height": 350,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 577,
+            "maxY": 337,
+            "visible": 89581,
+            "opaque": 87769,
+            "transparent": 116919
+          },
+          "camera": {
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "target": [
+              0,
+              0.5462174675581866,
+              5.551115123125783e-17
+            ],
+            "frustum": 2.5782561535273447
+          },
+          "pixelsPerMetre": 297.875756
+        },
+        "quarter": {
+          "src": "/game/assets/reserve-isles-v9/jaguar-quarter.png",
+          "sourceWidth": 428,
+          "sourceHeight": 389,
+          "rect": [
+            0,
+            0,
+            428,
+            389
+          ],
+          "pivot": [
+            222,
+            315.782039
+          ],
+          "referenceBodyWidth": 565.963936,
+          "referenceBodyHeight": 389,
+          "nativeFacing": 1,
+          "sha256": "1d5f0da37e4961cf033ea0e3fe6fba512b40173a2272e4d982684cd4ef86beac",
+          "bytes": 174639,
+          "alpha": {
+            "width": 428,
+            "height": 389,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 415,
+            "maxY": 376,
+            "visible": 74171,
+            "opaque": 72461,
+            "transparent": 92321
+          },
+          "camera": {
+            "direction": [
+              -0.6509445549041193,
+              0.3905667329424716,
+              0.6509445549041193
+            ],
+            "target": [
+              0,
+              0.5462174675581866,
+              5.551115123125783e-17
+            ],
+            "frustum": 2.5782561535273447
+          },
+          "pixelsPerMetre": 297.875756
+        }
+      }
+    },
+    {
+      "id": "crocodile",
+      "modelUrl": "/game/isles/models/crocodile.glb",
+      "nativeLength": 3.6,
+      "sha256": "0aa288266a0e670187b55868d976342fb5c3654bd437b5bd3d910df687273f64",
+      "bytes": 682748,
+      "artisticStatus": "human-review-pending",
+      "geometry": {
+        "originalBounds": {
+          "min": [
+            -0.3482130169868469,
+            -0.11699200421571732,
+            -0.9517220854759216
+          ],
+          "max": [
+            0.36005699634552,
+            0.11882804334163666,
+            0.9507760405540466
+          ]
+        },
+        "scale": 1.8922489072366595,
+        "width": 1.3402231587566655,
+        "height": 0.44623022729490014,
+        "length": 3.5999999999999996
+      },
+      "inspection": {
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "textures": 1,
+        "asset": {
+          "generator": "pygltflib@v1.16.5",
+          "version": "2.0",
+          "extras": {
+            "yautja": "The Isles V1 · Meshy source, textures 1024 px"
+          }
+        }
+      },
+      "clips": [],
+      "views": {
+        "side": {
+          "src": "/game/assets/reserve-isles-v9/crocodile-side.png",
+          "sourceWidth": 652,
+          "sourceHeight": 102,
+          "rect": [
+            0,
+            0,
+            652,
+            102
+          ],
+          "pivot": [
+            326,
+            89.867581
+          ],
+          "referenceBodyWidth": 627.134974,
+          "referenceBodyHeight": 185,
+          "nativeFacing": 1,
+          "sha256": "91599d43fdf8668269259d6d4724fd2964713b16346e2fec1297e5f9916e0cb7",
+          "bytes": 46074,
+          "alpha": {
+            "width": 652,
+            "height": 102,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 639,
+            "maxY": 89,
+            "visible": 28532,
+            "opaque": 27531,
+            "transparent": 37972
+          },
+          "camera": {
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "target": [
+              0,
+              0.22311511364745007,
+              1.1102230246251565e-16
+            ],
+            "frustum": 4.408620335491904
+          },
+          "pixelsPerMetre": 174.204159
+        },
+        "quarter": {
+          "src": "/game/assets/reserve-isles-v9/crocodile-quarter.png",
+          "sourceWidth": 540,
+          "sourceHeight": 185,
+          "rect": [
+            0,
+            0,
+            540,
+            185
+          ],
+          "pivot": [
+            301,
+            98.780508
+          ],
+          "referenceBodyWidth": 627.134974,
+          "referenceBodyHeight": 185,
+          "nativeFacing": 1,
+          "sha256": "8220852e27104faf2506916e6a3f18e3b7c23b3cdfe69fff40758dbaf0bda428",
+          "bytes": 56449,
+          "alpha": {
+            "width": 540,
+            "height": 185,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 527,
+            "maxY": 172,
+            "visible": 29205,
+            "opaque": 28118,
+            "transparent": 70695
+          },
+          "camera": {
+            "direction": [
+              -0.6509445549041193,
+              0.3905667329424716,
+              0.6509445549041193
+            ],
+            "target": [
+              0,
+              0.22311511364745007,
+              1.1102230246251565e-16
+            ],
+            "frustum": 4.408620335491904
+          },
+          "pixelsPerMetre": 174.204159
+        }
+      }
+    },
+    {
+      "id": "lion",
+      "modelUrl": "/game/isles/models/lion.glb",
+      "nativeLength": 2.4,
+      "sha256": "5756531cddb065218b9d3de6d5f30f26749fc43bbe9e99d64042b01f36ec1a29",
+      "bytes": 733056,
+      "artisticStatus": "human-review-pending",
+      "geometry": {
+        "originalBounds": {
+          "min": [
+            -0.24993598461151123,
+            -0.6286429762840271,
+            -0.950718879699707
+          ],
+          "max": [
+            0.2518249750137329,
+            0.629951000213623,
+            0.9517170190811157
+          ]
+        },
+        "scale": 1.2615405341846426,
+        "width": 0.6329917890386294,
+        "height": 1.5877673174324192,
+        "length": 2.4
+      },
+      "inspection": {
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "textures": 1,
+        "asset": {
+          "generator": "pygltflib@v1.16.5",
+          "version": "2.0",
+          "extras": {
+            "yautja": "The Isles V1 · Meshy source, textures 1024 px"
+          }
+        }
+      },
+      "clips": [],
+      "views": {
+        "side": {
+          "src": "/game/assets/reserve-isles-v9/lion-side.png",
+          "sourceWidth": 573,
+          "sourceHeight": 388,
+          "rect": [
+            0,
+            0,
+            573,
+            388
+          ],
+          "pivot": [
+            286,
+            375.51447
+          ],
+          "referenceBodyWidth": 548.738753,
+          "referenceBodyHeight": 388,
+          "nativeFacing": 1,
+          "sha256": "06b7f1f7ff686f5f61b9ec7c6475f7a27debaeb998a49761caa393841bba1fec",
+          "bytes": 131887,
+          "alpha": {
+            "width": 573,
+            "height": 388,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 560,
+            "maxY": 375,
+            "visible": 89906,
+            "opaque": 87891,
+            "transparent": 132418
+          },
+          "camera": {
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "target": [
+              0,
+              0.7938836587162096,
+              0
+            ],
+            "frustum": 3.358975451476567
+          },
+          "pixelsPerMetre": 228.641147
+        },
+        "quarter": {
+          "src": "/game/assets/reserve-isles-v9/lion-quarter.png",
+          "sourceWidth": 422,
+          "sourceHeight": 375,
+          "rect": [
+            0,
+            0,
+            422,
+            375
+          ],
+          "pivot": [
+            210,
+            296.097614
+          ],
+          "referenceBodyWidth": 548.738753,
+          "referenceBodyHeight": 388,
+          "nativeFacing": 1,
+          "sha256": "42a4406d2123ccc2b183b14c95db13c9dec88770a8964a7cb555705e7338856f",
+          "bytes": 111056,
+          "alpha": {
+            "width": 422,
+            "height": 375,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 409,
+            "maxY": 362,
+            "visible": 68997,
+            "opaque": 67562,
+            "transparent": 89253
+          },
+          "camera": {
+            "direction": [
+              -0.6509445549041193,
+              0.3905667329424716,
+              0.6509445549041193
+            ],
+            "target": [
+              0,
+              0.7938836587162096,
+              0
+            ],
+            "frustum": 3.358975451476567
+          },
+          "pixelsPerMetre": 228.641147
+        }
+      }
+    },
+    {
+      "id": "buffle",
+      "modelUrl": "/game/isles/models/buffle.glb",
+      "nativeLength": 2.8,
+      "sha256": "384ac9e5935154bfed1a0d1d90c5c221839cbd439c61ccc90242e29e87385901",
+      "bytes": 466160,
+      "artisticStatus": "human-review-pending",
+      "geometry": {
+        "originalBounds": {
+          "min": [
+            -0.43407198786735535,
+            -0.5027310848236084,
+            -0.9487220048904419
+          ],
+          "max": [
+            0.4250200092792511,
+            0.5044549703598022,
+            0.9513829946517944
+          ]
+        },
+        "scale": 1.4736027749385228,
+        "width": 1.2659603509227169,
+        "height": 1.484192165797658,
+        "length": 2.8
+      },
+      "inspection": {
+        "meshes": 1,
+        "skins": 0,
+        "animations": 0,
+        "textures": 1,
+        "asset": {
+          "generator": "pygltflib@v1.16.5",
+          "version": "2.0",
+          "extras": {
+            "yautja": "The Isles V1 · Meshy source, textures 1024 px"
+          }
+        }
+      },
+      "clips": [],
+      "views": {
+        "side": {
+          "src": "/game/assets/reserve-isles-v9/buffle-side.png",
+          "sourceWidth": 578,
+          "sourceHeight": 318,
+          "rect": [
+            0,
+            0,
+            578,
+            318
+          ],
+          "pivot": [
+            289,
+            305.50005
+          ],
+          "referenceBodyWidth": 552.758801,
+          "referenceBodyHeight": 341,
+          "nativeFacing": 1,
+          "sha256": "15e9aea5b035e1698517aae4b2cf6439977671c42e32e7f14925001fcf931976",
+          "bytes": 74649,
+          "alpha": {
+            "width": 578,
+            "height": 318,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 565,
+            "maxY": 305,
+            "visible": 87482,
+            "opaque": 85823,
+            "transparent": 96322
+          },
+          "camera": {
+            "direction": [
+              -1,
+              0,
+              0
+            ],
+            "target": [
+              5.551115123125783e-17,
+              0.742096082898829,
+              -1.1102230246251565e-16
+            ],
+            "frustum": 3.890304409793983
+          },
+          "pixelsPerMetre": 197.413857
+        },
+        "quarter": {
+          "src": "/game/assets/reserve-isles-v9/buffle-quarter.png",
+          "sourceWidth": 462,
+          "sourceHeight": 341,
+          "rect": [
+            0,
+            0,
+            462,
+            341
+          ],
+          "pivot": [
+            234,
+            292.864228
+          ],
+          "referenceBodyWidth": 552.758801,
+          "referenceBodyHeight": 341,
+          "nativeFacing": 1,
+          "sha256": "2863b295f9f7c47fcc8c7adb59b8ca28c4f60b890d4c0fbd6e060f09187d3f62",
+          "bytes": 70619,
+          "alpha": {
+            "width": 462,
+            "height": 341,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 449,
+            "maxY": 328,
+            "visible": 68680,
+            "opaque": 67149,
+            "transparent": 88862
+          },
+          "camera": {
+            "direction": [
+              -0.6509445549041193,
+              0.3905667329424716,
+              0.6509445549041193
+            ],
+            "target": [
+              5.551115123125783e-17,
+              0.742096082898829,
+              -1.1102230246251565e-16
+            ],
+            "frustum": 3.890304409793983
+          },
+          "pixelsPerMetre": 197.413857
+        }
+      }
+    }
+  ]
+}

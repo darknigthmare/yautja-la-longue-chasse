@@ -1,0 +1,121 @@
+{
+  "status": "FAIL",
+  "exitCode": 0,
+  "files": 27,
+  "errors": 0,
+  "warnings": 0,
+  "seconds": 22.477,
+  "sourcesChanged": [
+    "tests/produced-arsenal-aim.test.mjs"
+  ],
+  "sources": [
+    {
+      "path": "app/game/HomeworldOpenWorldV225.tsx",
+      "sha256": "6cc2a72deed415a80bd6f72e7b9b7b489f2b92c973cab5ab978506635965dc98"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256": "70ebf788db4b103acb8f80a36d33e74b995b35deb067be0ab625706446cdd250"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha256": "c452d5fb36dc903697407e6b827a13b99d2566c048d34e71c3232d499e093006"
+    },
+    {
+      "path": "app/game/MobilityGarage.tsx",
+      "sha256": "2dc620a5f2cb5f2227d6bc03079f329c71173a7acba42f2837e016f2bf787daf"
+    },
+    {
+      "path": "app/game/homeworldCanopyCarryPresentationV264.ts",
+      "sha256": "64f60de8810280ab947c589cac2674ee1f47b56b27c18bdd36bb39b8bc29e57c"
+    },
+    {
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "sha256": "8eb894f1f20ce06831ff49b996e0e1e51d762a2d5d2b888257918b229f6167aa"
+    },
+    {
+      "path": "app/game/homeworldTraversalRendererV231.ts",
+      "sha256": "f51ded784e85d268bd474b3dd768347ff205fc4d8b0f02fe906090b667470a81"
+    },
+    {
+      "path": "app/game/hunterClanLeaderTentacleV264.ts",
+      "sha256": "7785fa26a3934c6aa3ba35fe90bfa74b99f2f892aeb234230db138f7fbc6c492"
+    },
+    {
+      "path": "app/game/hunterMountedCarry.ts",
+      "sha256": "cec7a55d020a45d3c3a3da7e3a1374719573bd34de2f4a7df1e63e63a104dd07"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalLinksV251.ts",
+      "sha256": "e68344175dd2f2dcdb44c88d5715ccd348b7b3f0b8716a8f080f72c2e017bace"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalReferencesV264.ts",
+      "sha256": "eabc2acff07099bec0034ea260261ca051c8609e6e0a8d2d9ac10cbc69992d55"
+    },
+    {
+      "path": "app/game/producedArsenal.ts",
+      "sha256": "d6687069659441e50981233985f5ef314c7a6c0fa74de49585f3bbd6df220ff5"
+    },
+    {
+      "path": "app/game/save.ts",
+      "sha256": "36b3590845d9326135ddd95163cec16942bdb748c46ddc9749a4e329d5e83b03"
+    },
+    {
+      "path": "app/game/systems/homeworldCanopyFlightModelV262.ts",
+      "sha256": "437ea4fe13e259a083a858db05f0e605ca2d7e3d446a777c202580ca7ea692ce"
+    },
+    {
+      "path": "app/game/systems/homeworldCanopyGroundV263.ts",
+      "sha256": "e2790eb16dbbd1c310e125eed9a21e181130664d8bcb8478169c30b0781cc704"
+    },
+    {
+      "path": "app/game/systems/homeworldOpenWorldV225.ts",
+      "sha256": "46c3759229ad0bb4ac88315ea24e777fd22d8b911c5c8fc414de80525b697707"
+    },
+    {
+      "path": "app/game/systems/homeworldTraversalCheckpointV236.ts",
+      "sha256": "dcb2b7f51886f60220878ca794326919afb6623bafe7d796cb8af3be0dcafe54"
+    },
+    {
+      "path": "app/game/types.ts",
+      "sha256": "58a9197ea1dfa3afd96bd96aa6b615d5dea1f1e8a6a35545541aaf7fa38b3418"
+    },
+    {
+      "path": "scripts/qa-canopy-carry-fit-v264.mjs",
+      "sha256": "6da2f85a86fd529f61380eba8308924e618637565e126ed89e52fc3eae0e957a"
+    },
+    {
+      "path": "scripts/qa-canopy-carry-ui-v264.mjs",
+      "sha256": "2e8d6f0f83c443d21dfe56fee431ccad229edaceed9394c5ffa78f9608b501ab"
+    },
+    {
+      "path": "tests/browser/canopy-carry-fit-v264.gallery.ts",
+      "sha256": "588f0ac2a5aa0aec44bd55dac85e5ea3bd51933666a3b4e3a1a50a18826067df"
+    },
+    {
+      "path": "tests/browser/canopy-carry-v264.fixture.tsx",
+      "sha256": "981fb70af54f71a93cba09f386a3cf55a2138e4c1d93c661b995921a44d3d9c0"
+    },
+    {
+      "path": "tests/canopy-carry-fit-v264.test.mjs",
+      "sha256": "796f964f858dcc2bb981a3119e2297b991b920d688f7876d6023000979b49cee"
+    },
+    {
+      "path": "tests/canopy-ground-navigation-v263.test.mjs",
+      "sha256": "a308a25a42679f94dea03b5822bf9be874b45cf6096f070992e7faf572fff9a8"
+    },
+    {
+      "path": "tests/canopy-version-compatibility-v264.test.mjs",
+      "sha256": "c865e0da99c7b9b9d6e99324fa889879c267a21999c26cf991efd7d8164dc167"
+    },
+    {
+      "path": "tests/helpers/canopy-carry-v264.fixture.ts",
+      "sha256": "8d03b0eb90196eefa3a97882a9be9aee8034becef1ea1bb168aa05dbb5f0bc76"
+    },
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "sha256": "393db4bdb1993e187b9ab53ea251b31a9fad27204e14ed91da2776c5cc1a4bef"
+    }
+  ]
+}

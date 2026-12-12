@@ -15,6 +15,7 @@ import {
 import { galacticChronologyV1, historicalFilmFateV1 } from "./galacticChronologyV1";
 import { isCompanionMasteryEligibleV22, validCompanionMasteryRecordV22,
   type CompanionMasteryRecordV22 } from "./companionMasteryV22";
+import { companionDeathResumeAllowedV4 } from "./companionDeathCampaignV4";
 
 /**
  * V26 — reconciles the older loyalty work of PR #281 with the real
@@ -116,11 +117,13 @@ export function verifiedLoyaltyCombatForHuntV26(
   save:SaveGame,
   plan:PlanetInsertionPlan|null|undefined,
   shipId:ShipId,
-  session?: {missionId:MissionId;encounterRun:number},
+  session?: {missionId:MissionId;encounterRun:number;runId?:string},
 ):VerifiedLoyaltyCombatV26 {
   const normalized=normalizePlanetInsertionPlan(plan);
   if (!normalized || normalized.team!=="triad" ||
-      !expeditionTrioReady(save.expeditionRoster,save.createdAt,shipId,normalized))
+      !expeditionTrioReady(save.expeditionRoster,save.createdAt,shipId,normalized) &&
+      !(session?.runId && companionDeathResumeAllowedV4(save,session.runId,shipId,normalized) &&
+        save.planetArrival?.missionId === session.missionId && save.planetArrival.encounterRun === session.encounterRun))
     return EMPTY;
 
   if (session && (!Number.isSafeInteger(session.encounterRun) ||
@@ -138,6 +141,7 @@ export function verifiedLoyaltyCombatForHuntV26(
   const members:VerifiedLoyaltyCombatMemberV26[]=[];
   const fieldRecords:CompanionMasteryRecordV22[]=[];
   for(const id of expeditionMemberIds(normalized)) {
+    if (save.expeditionRoster?.members.some(member=>member.id===id && member.availability==='dead')) continue;
     const member=checked.state.members.find(candidate=>candidate.id===id);
     const arc=checked.state.loyalty?.find(candidate=>candidate.id===id);
     const film=historicalFilmFateV1(id);

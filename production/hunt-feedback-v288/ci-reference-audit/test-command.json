@@ -1,0 +1,10 @@
+[
+  "node",
+  "--experimental-strip-types",
+  "--test",
+  "--test-reporter=tap",
+  "--test-concurrency=1",
+  "tests/hunt-catalogue-contract-v112.test.mjs",
+  "tests/hunt-skinning-worksite-20261109.test.mjs",
+  "tests/user-hunter-variants.test.mjs"
+]

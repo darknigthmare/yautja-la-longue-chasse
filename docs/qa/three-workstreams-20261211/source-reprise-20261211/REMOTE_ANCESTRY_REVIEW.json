@@ -1,0 +1,13 @@
+{
+  "reviewedOn": "2026-12-11",
+  "remoteCheckpoint": "34b285db7748852b9740763ecfffce6175c590b1",
+  "equivalentLocalAncestor": "b87b399d275085e209472373f83f29b9fe046eb6",
+  "sharedTree": "90f6675da31dd64cace3a94b28ab44e9bb056318",
+  "descendantReviewed": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+  "checks": {
+    "identicalTrees": true,
+    "equivalentLocalAncestorOf899b9b56": true,
+    "equivalentLocalAncestorOf4be75aef64": true
+  },
+  "publicationPlan": "Retain the remote checkpoint as a merge parent without changing the later composed tree; never force push."
+}

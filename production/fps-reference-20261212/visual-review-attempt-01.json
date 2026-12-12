@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-12T08:49:34.579830+00:00",
+  "reviewer": "reference_contracts",
+  "status": "BOUNDED_COMPOSITION_REVIEW_NOT_CANONICAL_CERTIFICATION",
+  "rawCapturesActuallyViewed": [
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-avp-reference-4x3-rest-idle-default.png",
+      "sha256": "16850ed72338dd669cc1bd26fb8a7e9b67d4a8835616517668ae2982c1abfa46",
+      "family": "avp",
+      "mode": "rifle",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Main de soutien fermée autour de la poignée verte ; main principale visible à travers la garde et autour de la prise proche.",
+        "Corps arrière dominant et canon qui diminue vers la visée, centre dégagé.",
+        "Manchette métallique froide et peau dorée mouchetée conservent la DA de cette famille."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-avp-reference-4x3-rest-charge-default.png",
+      "sha256": "c8bacad180562225628fd55bccfb3e94250c418c8d2e9b5994325d3905d9d7d3",
+      "family": "avp",
+      "mode": "wrist-computer",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Terminal porté sur l’avant-bras gauche, doigt droit posé sur une commande.",
+        "Aucun tube de canon frontal ; bras coupés seulement par la limite du viewport.",
+        "Charge75% et rail violet lisibles ; le rail occupe le bas du geste sans attester une traduction des glyphes."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-idle-extended.png",
+      "sha256": "adbbf3682a0a2c5371c2fd714136e1126c01b8a841ec736c0a32fe9c08ee7a87",
+      "family": "avp",
+      "mode": "wristblades",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Deux lames émergent des logements dorsaux du boîtier droit, dans l’axe général de l’avant-bras fermé.",
+        "Main gauche libre distincte, cinq doigts visibles ; aucune main détachée ou tranche interne observée.",
+        "Métal patiné et boîtier lourd cohérents avec la construction AvP générée, sans comparaison filmique."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-heal-extended.png",
+      "sha256": "fd340337966d4440921faf10976980914f68e1509ab2c8d6b0ae60883d7757ba",
+      "family": "avp",
+      "mode": "medicomp",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Chaque main entoure sa poignée métallique ; pouces opposés aux doigts et courbes bleues vers le centre.",
+        "Jonctions main-poignet continues jusqu’au bord inférieur ; les instruments restent distincts des lames au poignet.",
+        "Le mot ARSENAL reste celui de l’arme équipée : cette galerie montre une action médicale illustrative, pas un changement d’inventaire."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-feral-reference-4x3-rest-idle-default.png",
+      "sha256": "ce2db961def397c3460fee7c8952a052e6a3a840c10f3cbcc121906739c15a67",
+      "family": "feral",
+      "mode": "rifle",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Les deux mains tiennent les mêmes zones de prise que la version AvP ; le canon recule vers la visée.",
+        "Peau plus pâle, plis et construction de manchette brunie distincts de la version AvP.",
+        "Aucune tranche opaque interne visible ; la main principale est partiellement occultée par l’arme et le bas du cadre."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-feral-reference-4x3-rest-charge-default.png",
+      "sha256": "8090988b1d51aa83fd48da52ac7909d8b8beb7171f8547c595d5542bb58a3f14",
+      "family": "feral",
+      "mode": "wrist-computer",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Commande gauche et index droit cohérents ; le terminal reste près du corps tandis que le réticule est dégagé.",
+        "Peau et manchette brunie reprennent la famille Feral de cette adaptation.",
+        "Aucun canon dessiné devant le visage ; la charge75% vient du HUD de la présentation."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-idle-extended.png",
+      "sha256": "50775214e4839dad1924c1927209e3b96556872515ace9f3429531821a31e402",
+      "family": "feral",
+      "mode": "wristblades",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Poing droit fermé sous le boîtier, lames ancrées dans deux logements ; main gauche libre.",
+        "Avant-bras et poignets rejoignent les bords inférieurs sans extrémité de sprite flottante observée.",
+        "Texture de peau pâle à larges écailles et plaques brunies distinctes ; aucune attribution de cet équipement au Feral filmique."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-heal-extended.png",
+      "sha256": "94b11ebdde1385b253c3adbf741806b1e19dcd37c56ef213676f90021122a03a",
+      "family": "feral",
+      "mode": "medicomp",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Deux poignées réellement entourées par les doigts, pouces et griffes lisibles.",
+        "Courbes bleues se rapprochant au centre, outils tenus séparément ; aucune lame fixée au poignet confondue avec eux.",
+        "Continuité jusqu’aux bords inférieurs, sans preuve de traitement réel par cette image statique."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-avp-portrait-tall-rest-idle-default.png",
+      "sha256": "f91ce4e3bc1eb60acc663065f71888724ecb80fc7cd89ef7938f5fe0c5a1b69c",
+      "family": "avp",
+      "mode": "rifle",
+      "format": "portrait-tall",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Poignée de soutien et prise principale restent lisibles ; l’arme conserve son raccourci vers le réticule.",
+        "Le corps arrière est coupé par le bord droit, naturellement proche ; les deux avant-bras quittent le cadre par ses bords.",
+        "Cette vue ne qualifie pas la silhouette entière, toutes les faces cachées ou la portée anatomique de l’arme."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-portrait-tall-rest-heal-extended.png",
+      "sha256": "cb2ca25600b4bcdb0e20e6e12347ba0af3d844d1a9adcd54030bc8c29283927a",
+      "family": "feral",
+      "mode": "medicomp",
+      "format": "portrait-tall",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Deux prises en miroir de composition, chaque main reliée à son avant-bras long vers le bas.",
+        "Deux outils courbes bleus et leurs poignées lisibles ; proportions compatibles entre mains dans ce cadrage.",
+        "Aucune coupe intérieure observée ; les avant-bras sortent en bas et les manchettes restent distinctes de la version AvP."
+      ]
+    }
+  ],
+  "captureCount": 10,
+  "technicalReport": "production/fps-reference-20261212/final/gallery-core/browser-report.json",
+  "technicalReportSha256": "180008331d60024b76556245a32af5c0153dc90936340aec934f08366373cbd4",
+  "technicalPassAtReview": true,
+  "changedInputs": [],
+  "changedAssets": [],
+  "acceptedScope": [
+    "Eight AvP/Feral4:3 compositions and two portrait views explicitly inspected as raw artifacts.",
+    "Visible grips, hand-wrist continuity, source perspective and family materials reviewed in the named views.",
+    "Uniform composition preserves the visible contacts; no detached hand, floating forearm end or internal opaque cut observed in these views."
+  ],
+  "limits": [
+    "No gameplay, healing or damage transaction is established by these static gallery images.",
+    "Portrait rifle rear housing and portions of the primary hand are outside the viewport; full silhouette and all finger details are not qualified.",
+    "Native identity mapping remains limited to the explicit registry; these are not235 new weapon POVs.",
+    "New art is generated-unvalidated; family construction/skin differences do not certify every film character or all anatomical proportions.",
+    "Serrated blade shapes and terminal glyphs are the original game studies, not exact film topology or canonical translation.",
+    "The lower charge rail overlays the bottom of the controller composition; this review establishes readability in the named4:3 frames, not every UI size."
+  ]
+}

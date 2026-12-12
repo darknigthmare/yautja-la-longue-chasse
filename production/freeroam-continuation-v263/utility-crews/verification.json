@@ -1,0 +1,70 @@
+{
+  "version": 263,
+  "status": "PASS",
+  "tests": {
+    "command": "GOMAXPROCS=1 GOMEMLIMIT=64MiB node --max-old-space-size=384 --expose-gc tests/homeworld-utility-work-v263.test.mjs",
+    "recordedFrom": "Direct node:test stdout, exit 0, 6 passed / 0 failed; the numeric receipt records the observed completed execution, no additional test run.",
+    "passed": 6,
+    "failed": 0,
+    "poses": 808,
+    "scope": "4 authored native-body operators x 2 presentations x 101 sampled gesture steps",
+    "maximumContactErrorSourcePixels": 4.687428401686771e-13,
+    "maximumFootMotionSourcePixels": 4.099037227506403e-13,
+    "maximumBoneLengthChange": 0,
+    "checks": [
+      "native paid repair with correct secondary chassis and duplicate-command refusal",
+      "native recharge and one paid upgrade",
+      "stale quote, insufficient marks, active trip, unsupported machine and incoherent receipt refusals",
+      "independent clocks, source/pause/local-danger/current-owner gates, reduced motion and no inspection rewards",
+      "four real native anatomies, fixed planted feet, rigid bone offsets, contact trajectory",
+      "exact V261 source identities, correct per-vehicle world width, opaque hands/feet and absent-source draw fallback"
+    ],
+    "postRunChange": "Only editorial role/surface wording changed after the passing numeric execution: tool handles are not asserted to be power-control levers. No geometry, service, clock, price or ownership change."
+  },
+  "lint": {
+    "status": "PASS",
+    "command": "./node_modules/.bin/eslint app/game/UtilityCrewWorkshopV263.tsx app/game/homeworldUtilityCrewPresentationV263.ts app/game/systems/homeworldUtilityWorkV263.ts tests/browser/utility-work-v263.fixture.tsx",
+    "errors": 0,
+    "warnings": 0
+  },
+  "browser": {
+    "status": "PASS",
+    "path": "production/freeroam-continuation-v263/utility-crews/browser.json",
+    "sha256": "18f8bb3aab4e5bc4801140aa5ba3c804eb23896f669b0a0b76387e5ee98d10aa",
+    "checks": 10,
+    "captures": 4,
+    "errors": [],
+    "scope": "Actual MobilityGarage, native actMobility and native save/read, three fresh browser processes with identical storage passed between them."
+  },
+  "artStatus": "generated-unvalidated",
+  "displayCorrection": {
+    "status": "PASS",
+    "path": "production/freeroam-continuation-v263/utility-crews/quotation-fix/browser.json",
+    "sha256": "dadb95852f8a89e7715a60c1181ab98815718ea73dec5834dc9234830ecb2430",
+    "checks": 3,
+    "captures": 1,
+    "reconciliation": "production/freeroam-continuation-v263/utility-crews/quotation-fix/reconciliation.json"
+  },
+  "visualReview": {
+    "status": "REVIEWED",
+    "captures": 5,
+    "path": "production/freeroam-continuation-v263/utility-crews/visual-review.json",
+    "humanArtApproval": false
+  },
+  "nativeAssetRestoration": {
+    "path": "production/freeroam-continuation-v263/utility-crews/native-source-restoration.json",
+    "selectedSourcesVerified": 130,
+    "restoredExactFiles": 26,
+    "rasterEdits": 0
+  },
+  "currentSourceFingerprints": {
+    "app/game/data/homeworldUtilityCrewsV263.json": "f75a711df1bb7c08bc4efd4709a03b080052a06c512f13d76c0622e4a97c1dff",
+    "app/game/homeworldUtilityCrewPresentationV263.ts": "8c4bd733aa57f170a95bec83e6ee0eb7178a6530eee59f094065af87cb125881",
+    "app/game/systems/homeworldUtilityWorkV263.ts": "87c9cbc85fdab16e13722e770574575cf63c6805ecc7df905c0e56e7ed7d5580",
+    "app/game/UtilityCrewWorkshopV263.tsx": "37994e4dc05f9d05ea0d8ba0b6fb1aabe21a825917dba65ce5b7ad6603245539",
+    "app/game/UtilityCrewWorkshopV263.module.css": "2ae9ec9c594207413c04f5795941be2ce2668deddd68d3c42913ee60773a37e4",
+    "tests/homeworld-utility-work-v263.test.mjs": "caa37d27d821531a997ed47c7b213b81254b002d2c4d4c307aa893479ba52e43"
+  },
+  "numericScopeNote": "All geometry and ledger/clock behavior covered by the numeric execution remains unchanged. Subsequent edits were semantic surface/role wording, UI visibility-clock reset before the complete browser recipe, and the two-file paid-quote display delta verified by the targeted browser recipe. Original full-browser fingerprints are preserved.",
+  "typecheckOwner": "Root integration verification; this receipt makes no independent full-project TypeScript claim."
+}

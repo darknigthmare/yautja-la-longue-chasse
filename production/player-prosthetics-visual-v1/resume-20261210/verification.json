@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-10T09:35:43.477429+00:00",
+  "sourceCommit": "9201f34e80c7db2ff67b8a390aff9a5b783bdf0a",
+  "workingTreeAtChecksStart": "",
+  "scope": "Recovery of the clinical visual branch only; not the composed integration head or a production deployment.",
+  "checks": [
+    {
+      "name": "Medical, save, anatomical combat and adjacent rig/traversal tests",
+      "sourceCommit": "1c8ae9f500ee692bb6fbbeb09389d5fd0b819f3b",
+      "command": "node --experimental-strip-types --test --test-concurrency=1 tests/player-prosthetics*.test.mjs tests/campaign-checkpoint-navigation-v1.test.mjs tests/user-hunter-part-fit-v251.test.mjs tests/homeworld-traversal-avatar-v246.test.mjs",
+      "passed": true,
+      "tests": 82,
+      "failed": 0,
+      "exitCode": 0,
+      "durationMs": 16767.435228,
+      "evidence": "Observed process output in this task. No raw log reconstructed. The runtime input source hashes match the subsequent clinical source binding."
+    },
+    {
+      "name": "User variant renderer regression after exporting real clinical functions",
+      "sourceCommit": "9201f34e80c7db2ff67b8a390aff9a5b783bdf0a",
+      "command": "node --experimental-strip-types --test --test-concurrency=1 tests/user-hunter-variants.test.mjs",
+      "passed": true,
+      "tests": 30,
+      "failed": 0,
+      "exitCode": 0,
+      "durationMs": 3867.706922,
+      "rawLog": "user-hunter-variants.txt",
+      "rawLogSha256": "21aa66fe6999a439f82a9301e6361b6d1ce9da1bc8892edd364beeba2ce0495e"
+    },
+    {
+      "name": "Focused clinical ESLint",
+      "sourceCommit": "9201f34e80c7db2ff67b8a390aff9a5b783bdf0a",
+      "command": "NODE_OPTIONS=--max-old-space-size=3072 node node_modules/eslint/bin/eslint.js app/game/playerProstheticsVisualV1.ts app/game/ProstheticsWorkshopPanelV1.tsx scripts/qa-player-prosthetics-hunt-return-v1.mjs scripts/qa-player-prosthetics-render-v1.mjs tests/player-prosthetics-visual-v1.test.mjs tests/user-hunter-variants.test.mjs",
+      "passed": true,
+      "exitCode": 0,
+      "output": "No diagnostics."
+    },
+    {
+      "name": "Native impact, physical medical station, reconstruction and document reload",
+      "sourceCommit": "9201f34e80c7db2ff67b8a390aff9a5b783bdf0a",
+      "command": "GIT_NO_LAZY_FETCH=1 CHROMIUM_EXECUTABLE=/tmp/chromium NODE_OPTIONS=--max-old-space-size=3072 GOMEMLIMIT=1GiB YAUTJA_PROSTHETICS_HUNT_QA_OUTPUT=outputs/qa-medical-resume-20261210/native-clinical-02 node scripts/qa-player-prosthetics-hunt-return-v1.mjs",
+      "passed": true,
+      "checks": 15,
+      "missingAssets": 0,
+      "browserExceptions": 0,
+      "captures": 4,
+      "exitCode": 0,
+      "report": "native-clinical-02/report.json",
+      "reportSha256": "78aead11217131d4e14b259c3396a8052567f14a5da2ddef6d58daa305252948",
+      "sourceBinding": "native-clinical-02/source-binding.json",
+      "sourceBindingSha256": "81aea61b147edf231ffb524e59331242133d2f00fa4243b954dc45a4230eeaf0",
+      "boundInputs": 2598,
+      "captureReview": "All four captures opened and inspected by the agent. Technical attachment review only; no human artistic validation."
+    }
+  ],
+  "retainedFailures": [
+    {
+      "name": "First fresh native journey",
+      "sourceCommit": "1c8ae9f500ee692bb6fbbeb09389d5fd0b819f3b",
+      "report": "native-clinical-01/report.json",
+      "reportSha256": "1e80a8622b53e625637cbeb85385a7187d0b948fc8b5b2e38bb032ffb1850e56",
+      "result": "Timed out after 45 seconds waiting for the resume control; the real GameClient remained at its deferred-screen loading boundary. No browser exception was recorded. This run omitted GIT_NO_LAZY_FETCH=1. The subsequent run used that established local setting without changing application code or timeouts.",
+      "passed": false
+    },
+    {
+      "name": "Broader ESLint attempt covering large application hosts",
+      "sourceCommit": "9201f34e80c7db2ff67b8a390aff9a5b783bdf0a",
+      "result": "Node heap exhausted at the default approximately 2 GiB limit; exit 134. This is not a successful lint result and did not provide a source-code diagnostic. Focused lint later passed; global integration CI remains required.",
+      "passed": false
+    }
+  ],
+  "limits": [
+    "Only clan-arm graphics were produced; no leg or eye graphic reconstruction.",
+    "A lost arm is still drawn before care; missing anatomy and stump visuals remain open.",
+    "Sources are existing ref-12 PNGs, original clan adaptation, generated-unvalidated. No Bionic/Jotun 1:1 claim.",
+    "This native scenario initializes one declared pre-impact checkpoint, not a fully played campaign.",
+    "The host uses the real GameClient and production React with original PostCSS via esbuild. Next routing, SSR, hydration and deployment are not qualified here.",
+    "Other unconnected render hosts remain listed in the parent README.",
+    "Global typecheck/build/lint and the combined six-PR tree must be qualified separately."
+  ],
+  "files": {
+    "native-clinical-01/failure.png": "669a1a3579ee7ddc5ac4b91cb07c929abf0f019968ba17b9ddbc6ff05b0bbb0d",
+    "native-clinical-01/initial-fixture.json": "3b31df81bb2955b047514eac99e36d086cc3e1d093ec2308e2156756667be5e1",
+    "native-clinical-01/report.json": "1e80a8622b53e625637cbeb85385a7187d0b948fc8b5b2e38bb032ffb1850e56",
+    "native-clinical-01/source-binding.json": "81aea61b147edf231ffb524e59331242133d2f00fa4243b954dc45a4230eeaf0",
+    "native-clinical-02/01-played-injury-paused.png": "3e78131d7c9c5db4a92e674377b754874ddf2819b77013a40429c09b6b29508c",
+    "native-clinical-02/02-native-return.png": "4c5bc6bbd161413ee5ebe4472faff11383b25c6e1c6d8a9f05006fc53d070af3",
+    "native-clinical-02/03-reconstructed-at-physical-station.png": "5fada0936aa6bfff2bd3ca136ed199ae5f025334b90ab1676f091547861861de",
+    "native-clinical-02/04-visible-reconstruction-after-reload.png": "c6e7b64037dd830b7899ef09ebeb2cf70a69a96067493fdb4f21980f954277d0",
+    "native-clinical-02/initial-fixture.json": "7855ca34699493024e907885e77153034b70ad35468275eb9f64f7edef339ec1",
+    "native-clinical-02/report.json": "78aead11217131d4e14b259c3396a8052567f14a5da2ddef6d58daa305252948",
+    "native-clinical-02/source-binding.json": "81aea61b147edf231ffb524e59331242133d2f00fa4243b954dc45a4230eeaf0",
+    "user-hunter-variants.txt": "21aa66fe6999a439f82a9301e6361b6d1ce9da1bc8892edd364beeba2ce0495e"
+  }
+}

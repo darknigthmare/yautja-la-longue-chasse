@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "status": "COMPOSITION_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-10T08:43:51.726075+00:00",
+  "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b",
+  "sourceTree": "194970d69621a43be1657eae22d6634e564cdb39",
+  "scope": "Independent read-only composition review of admission documents, exact archive/ZIP bytes, raw receipts, source hashes and recorded results. No game tests or browser reruns.",
+  "checksPassed": 37,
+  "checksTotal": 37,
+  "archiveFiles": 40,
+  "localTests": 227,
+  "browserChecks": 16,
+  "pixelChecks": 36,
+  "remoteTests": 672,
+  "documentsReviewedSha256": {
+    "README.md": "74d0800e0792255d9e9f38372372f05a32a2a925b999fa2b8d56dc9fbab4e946",
+    "admission.json": "9f5d90cdcefd79f4e63a6eef91c31b58e8eb69cb0d27527f42815d76dc98dd64",
+    "qualification.json": "6396c15dd37885e163f040c61378cc439d83ed733e60c2fd2de4b845df5c1591"
+  },
+  "findings": [],
+  "checks": [
+    {
+      "name": "source_commit_and_tree",
+      "passed": true
+    },
+    {
+      "name": "only_admission_folder_has_changes",
+      "passed": true,
+      "detail": {
+        "trackedChanged": 81,
+        "untracked": 0,
+        "outside": []
+      }
+    },
+    {
+      "name": "no_existing_files_deleted",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "previous_top_level_archive_exact",
+      "passed": true,
+      "detail": {
+        "files": 40,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "archive_manifest_matches_preparation",
+      "passed": true
+    },
+    {
+      "name": "older_history_unmodified",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "retained_previous_source_heads",
+      "passed": true
+    },
+    {
+      "name": "v17_exclusions_preserved",
+      "passed": true
+    },
+    {
+      "name": "official_zip_matches_remote_digest",
+      "passed": true
+    },
+    {
+      "name": "official_zip_safe_unique_members",
+      "passed": true
+    },
+    {
+      "name": "candidate_receipt_and_official_logs_unchanged",
+      "passed": true,
+      "detail": {
+        "files": 6,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "raw_generator_status_preserved",
+      "passed": true
+    },
+    {
+      "name": "producer_failure_not_relabelled",
+      "passed": true
+    },
+    {
+      "name": "admission_evidence_hashes_current",
+      "passed": true,
+      "detail": {
+        "files": 13,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "source_bytes:.github/workflows/modular-weapons-gameplay.yml",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:app/game/HuntCanvas.tsx",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:app/game/systems/mimicryAudioV275.ts",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:app/game/systems/sceneAudio.ts",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:app/game/systems/yautjaVocalAudio.ts",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:docs/gameplay/mimicry-audio-v275-20261209.md",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:docs/gameplay/reprise-vocalisations-phg-v277-20261209.md",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/test-phg-continuation-v276.mjs",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:tests/mimicry-audio-v275.test.mjs",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:tests/mimicry-occlusion-v278.test.mjs",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:tests/phg-device-flight-native-v278.test.mjs",
+      "passed": true
+    },
+    {
+      "name": "local_227_receipt_consistent",
+      "passed": true
+    },
+    {
+      "name": "local_extended_logs_preserved_raw",
+      "passed": true
+    },
+    {
+      "name": "native_browser_zip_and_source_metadata",
+      "passed": true
+    },
+    {
+      "name": "browser_audio_pixel_reports_preserved_raw",
+      "passed": true
+    },
+    {
+      "name": "native_16_checks",
+      "passed": true
+    },
+    {
+      "name": "web_audio_single_source_calibration",
+      "passed": true
+    },
+    {
+      "name": "pixel_36_checks_four_visions",
+      "passed": true
+    },
+    {
+      "name": "browser_audio_pixel_source_hashes",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "modular_four_jobs_same_source",
+      "passed": true
+    },
+    {
+      "name": "modular_672_groups_in_raw_log",
+      "passed": true,
+      "detail": {
+        "tests": [
+          231,
+          199,
+          227,
+          15
+        ],
+        "pass": [
+          231,
+          199,
+          227,
+          15
+        ],
+        "fail": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "readme_local_links_exist",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "documents_stable_during_review",
+      "passed": true
+    }
+  ],
+  "repositoryFilesModifiedByReviewer": false,
+  "testsExecutedByReviewer": false,
+  "limits": [
+    "This verifies assembled documentation and existing evidence, not the future admission commit CI or deployment.",
+    "Prior producer job failure and earlier local timeouts remain historical evidence."
+  ]
+}

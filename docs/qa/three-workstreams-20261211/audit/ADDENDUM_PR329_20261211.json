@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-12-11",
+  "sourcePR": 329,
+  "sourceHead": "112bc979b3a87de5b7ec384e0e5aa41f9b524c8a",
+  "publishedIntegrationHead": null,
+  "sourcePins": [
+    {
+      "path": "app/game/data/spidermanSkinnerVariantsV1.json",
+      "sha256": "126e088e5932bb2ff03f4dc142f2a257ed6521039bc08d036e7de93eabb90689",
+      "gitBlob": "b0c57371bf315f4b7017cbff8b868d5bf33279bf",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/112bc979b3a87de5b7ec384e0e5aa41f9b524c8a/app/game/data/spidermanSkinnerVariantsV1.json"
+    },
+    {
+      "path": "app/game/data/spidermanSkinnerArsenalV1.json",
+      "sha256": "e6ad92c72d4f8600debbb9dd2a8649c631197ec7b6e2d839d35287bd02d935eb",
+      "gitBlob": "37fa2a7774de9d76da77c34fc0abfb82e45232eb",
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/112bc979b3a87de5b7ec384e0e5aa41f9b524c8a/app/game/data/spidermanSkinnerArsenalV1.json"
+    }
+  ],
+  "deltas": {
+    "narrativeIdentities": 4,
+    "playableConfigurations": 5,
+    "modularPartEntries": 170,
+    "arsenalModels": 5,
+    "arsenalAssetViews": 8
+  },
+  "identities": {
+    "spiderman-hunter-01": "Chasseur01",
+    "spiderman-hunter-02": "Chasseur02",
+    "spiderman-hunter-03": "Chasseur03",
+    "spiderman-skinner": [
+      "spiderman-skinner",
+      "spiderman-skinner-rat-outfit"
+    ]
+  },
+  "identitySetsDisjointFromHistoricalRawCatalogues": true,
+  "art": {
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "registrationStatus": "working-placement",
+    "sourcePixelsEdited": false,
+    "notes": [
+      "Quatre identités jouables et une tenue alternative de Skinner ; cinq configurations et 170 pièces enregistrées dans le catalogue actif. Les personnages complets servent de références dans l’éditeur ; le jeu compose leurs pièces sur le rig existant.",
+      "Les anatomies des trois chasseurs partagent une base générée. Leurs visages démasqués, articulations cachées et dos sont des reconstructions non attestées par les photos, même si leurs équipements restent distincts.",
+      "Les masques des chasseurs 01 et 02 sont des fenêtres mesurées dans leurs atlas ; les masques du chasseur 03 et de Skinner sont des PNG dédiés. La première cellule du masque de Skinner avec dreads fusionnés reste exclue.",
+      "La coiffe frontale en rats et la longue tresse proviennent des deux nouveaux PNG isolés. Les anciennes cellules contaminées par des objets voisins ne sont pas utilisées pour ces pièces.",
+      "La marque personnalisable suit le motif visible sur Kraven dans la référence fournie ; aucun emblème de clan de Kraken n’est attesté par cette vue.",
+      "L’anatomie de Skinner conserve une texture résiduelle en losanges. Les sourceRects bornent les objets et le montage reste de travail ; aucun pixel de PNG source n’a été modifié.",
+      "Les revêtements de visage et le vêtement en peaux de visages sont masqués par le réglage gore réduit en chasse, dans le rig DOM et dans Homeworld à pied ou monté. Les quinze pièces anatomiques restent rendues.",
+      "Les tests automatiques de catalogues, sauvegarde, cadres source, boîtiers et gore réduit vérifient le raccord logiciel. Ils ne certifient ni la fidélité artistique 1:1, ni toutes les poses, ni les raccords à petite échelle."
+    ]
+  },
+  "earthTransaction": {
+    "status": "36-targeted-tests-passed-on-working-tree",
+    "receipt": "../earth-transaction/EARTH_TRANSACTION_V1.json",
+    "receiptSha256": "43d7d51f98d0567c432f3178f414f772b9a796c57de7606e26bb17870624bdfb",
+    "browserObserved": false,
+    "completeArchiveExportsEarthSidecar": false
+  },
+  "historicalAudit": {
+    "preserved": true,
+    "initialPin": "821a91f9801583955348a1dfeef1d238adf35dc6",
+    "priorityRankingChanged": false,
+    "previousMetricsRewritten": false
+  },
+  "pending": [
+    "Exact published-candidate CI and browser artifacts",
+    "Human artistic review of silhouettes, hidden anatomy, faces and working placements",
+    "Complete clinical/navigation observations on the integrated candidate"
+  ],
+  "workbookEditScope": "Constats!B63:E76 only; previous observations, priorities, values, formulas and source links retained",
+  "workbookValidation": "VALIDATION_PR329_WORKBOOK_20261211.json",
+  "currentWorkbookSha256": "e955d38b5a1e4fe8b1799b7f156e97652621afdef133658b69b3a34134190dfd"
+}

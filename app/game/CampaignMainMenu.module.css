@@ -216,3 +216,6 @@
 .originChoice legend { padding: 0 4px; font-weight: 700; }
 .originOption { display: flex; gap: 8px; align-items: flex-start; font-size: .88rem; line-height: 1.3; cursor: pointer; }
 .originOption input { margin-top: 3px; }
+
+/* The lineage review compares two lives and keeps its own compact mobile layout. */
+.successionDialog { width: min(940px, 100%); padding: 0; line-height: 1.5; }

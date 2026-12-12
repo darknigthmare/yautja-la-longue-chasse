@@ -1,0 +1,24 @@
+✔ explicit unplayed capture adoption keeps37 and mounts only after the actual durable owner confirms (414.49308ms)
+✔ explicit snapshot100 capture adoption keeps37 and mounts only after the actual durable owner confirms (271.924556ms)
+✔ a stable ground mask keeps its exact coordinates and opaque native fields while the source archive remains immutable (284.449984ms)
+✔ a worn positive snapshot reconciled to zero uses the real V1 failure gesture and its recorded body position (287.288439ms)
+✔ an unplayed old departure reconciled to zero seeds the already broken shell as stowed (184.731812ms)
+✔ real quota failure keeps the original host blocked and retries the same adoption once (307.857496ms)
+✔ real readback failure keeps the original host blocked and retries the same adoption once (250.556894ms)
+✔ stale or foreign choices and writer-tampered source receipts are refused without changing the saved bytes (232.304891ms)
+✔ excluded lost keeps the historical source unchanged (98.278174ms)
+✔ excluded other identity keeps the historical source unchanged (95.398274ms)
+✔ excluded interrupted gesture keeps the historical source unchanged (98.574921ms)
+✔ excluded opaque mask keeps the historical source unchanged (101.447445ms)
+✔ excluded future registry keeps the historical source unchanged (96.051409ms)
+✔ excluded absent object keeps the historical source unchanged (94.406753ms)
+✔ oversized immutable-source preservation is refused before retaining a candidate or performing any write (277.596955ms)
+✔ corrupt and future adoption receipts remain protected at the real importer (205.64299ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12226.159853

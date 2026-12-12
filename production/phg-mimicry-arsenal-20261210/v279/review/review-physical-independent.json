@@ -1,0 +1,71 @@
+{
+  "schema": "physical-independent-review-v279-1",
+  "reviewer": "mimicry_audio_review",
+  "method": "Read-only source, diff, test-fixture and caller-chain review; no test/build/browser execution during root browser pass.",
+  "reviewedSourceSha256": "f38397df1df2b566021d0f9e67672af77e7d95cf9bf4b97f736eb5f5447a9d62",
+  "sourceUnchangedThroughoutReview": true,
+  "sources": {
+    "app/game/HuntCanvas.tsx": "f38397df1df2b566021d0f9e67672af77e7d95cf9bf4b97f736eb5f5447a9d62",
+    "tests/phg-device-contact-native-v279.test.mjs": "2d01980f4505e1b4a7fe0235dac6b6505ed1c211540814c139b004821062af5d",
+    "app/game/systems/huntMeleeCombat.ts": "f3498e3a0445c82c453695bf823983e6fe79e0388a048d28ab33224c0d542a14",
+    "app/game/systems/arsenal.ts": "85ab63685f9c32a54c63b7b65d384ed68c25c3e3a92bc22579a50fead5c21cd5",
+    "tests/phg-disc-recovery-native-v277.test.mjs": "9b6d24b7a2f07316dbe345fcba462b36869f6a7879d2d4eb50113b96ab8ba522"
+  },
+  "conclusion": "No concrete blocking defect found in the V279 physical-contact change.",
+  "findings": [],
+  "checks": [
+    {
+      "area": "actual launch origin and codec",
+      "result": "confirmed",
+      "detail": "playerWeapon copies the solved projectile muzzle into each launchGraceOriginV279. cloneProjectileState deep-copies it on capture and restore. Decoder accepts an absent legacy origin, otherwise requires exactly finite bounded x/y fields. The contact helper uses this saved launch origin, never the current per-frame projectile point.",
+      "evidence": [
+        "playerWeapon",
+        "cloneProjectileState",
+        "isValidSerializedHuntProjectile",
+        "captureCheckpoint",
+        "restoreCheckpoint",
+        "grace stays at the actual launch origin when a flying device reaches a later frame, including after resume"
+      ]
+    },
+    {
+      "area": "Smart Disc return",
+      "result": "confirmed-by-source",
+      "detail": "The exemption is forwarded only for non-hostile, non-returning projectiles with positive cover grace. stepSmartDiscFlight updates returning before the device sweep. A returning disc striking a device follows settleSmartDiscReturnV277 and remains one zero-damage pickup without remote ammo refund.",
+      "coverageQualification": "The new V279 suite directly exercises outbound grace. The existing V277 return-device test covers collision and pickup, but its coarse step does not isolate a returning disc with still-positive grace."
+    },
+    {
+      "area": "shared melee budget and ordering",
+      "result": "confirmed",
+      "detail": "Live enemies, boss and eligible devices enter one sorted target list. Both use canHuntMeleeHitTarget and registerHuntMeleeTargetHit, so one ledger and maxTargetHits limit survives resume. Devices are excluded from throws/executions/locked-target actions and cannot grant aerial rebound or living-target impact effects.",
+      "evidence": [
+        "updatePlayerMeleeCombat",
+        "canHuntMeleeHitTarget",
+        "registerHuntMeleeTargetHit",
+        "devices and actors share nearest contact order and the same per-swing limit across resume"
+      ]
+    },
+    {
+      "area": "walls and cover",
+      "result": "confirmed",
+      "detail": "Melee device contacts require real hitbox overlap, no structural barrier, and cover occlusion below the existing enemy threshold. Projectile device sweeps are truncated at the first cover or actor; the launch exemption does not bypass a farther device or wall. Broken covers are filtered consistently."
+    },
+    {
+      "area": "sound and charge cleanup",
+      "result": "confirmed",
+      "detail": "neutralizeHuntDeviceV279 removes the physical emitter and matching queued audio, removes only its gear effect, and never invokes charge/ammo restoration. Native fixed-step rendering refreshes mimicry source ownership before draining events, so the existing channel is released once the emitter disappears. Projectile pickup/return handling preserves the physical weapon until normal collection.",
+      "evidence": [
+        "neutralizeHuntDeviceV279",
+        "removeGearEffect",
+        "mimicryAudioFrameV275",
+        "native fixed-step audio update before event drain"
+      ]
+    }
+  ],
+  "executionClaims": {
+    "testsRun": false,
+    "browserRun": false,
+    "repositoryModified": false,
+    "reportOnlyWritten": "/workspace/scratch/56ef028fbb44/v279-work/review-physical-independent.json"
+  },
+  "nextAssignment": "Available for independent review of the future official inventory candidate."
+}

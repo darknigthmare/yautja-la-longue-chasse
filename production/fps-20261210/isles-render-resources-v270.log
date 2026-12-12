@@ -1,0 +1,26 @@
+✔ zone scopes release real instanced objects while all eight shared shapes survive until their final owner (17.160825ms)
+✔ skinned clones free private materials and bone textures without invalidating their sibling or cached template (3.991278ms)
+✔ texture maps and shader uniform arrays share one disposal despite repeated material references (0.704464ms)
+✔ shared ImageBitmap data closes once after its textures, while the global Three cache retains its own bitmap (0.393521ms)
+✔ a departed asynchronous model bind never clones, and the same pending asset remains usable by a live entity (1.14027ms)
+✔ closing a model cache before its queued load starts launches no new loader (0.201322ms)
+✔ late primary and run assets release every scene, texture and skeleton after scene closure (6.483382ms)
+✔ a rejected model keeps its fallback and is not fetched repeatedly in the same scene (0.357803ms)
+✔ production zone streaming preserves the four unit prop buffers through repeated unload and reload (346.349332ms)
+✔ production removal releases every fallback kind and hidden originals only once (31.396132ms)
+✔ merged LOD rebuilds retain night shapes and pool textures until scene closure (222.030217ms)
+✔ merged helicopter tints, kits and headlights keep private and shared ownership distinct (17.713881ms)
+✔ production async model replacement releases material arrays, skeletons and mixer bindings without a stale attachment (11.436905ms)
+✔ production scene disposal closes shadow targets once, aborts its private loader, and rejects late decodes (11.508262ms)
+✔ production native attachments release remote canvases while retaining the reusable local hunter texture (11.915679ms)
+✔ production native painter completing after scene closure is disposed without attaching (10.088635ms)
+✔ native optical emission owns separate actor textures and releases them across detach, reattach and exit (26.443285ms)
+✔ native optics upload only when sampled and refresh on every return to refraction (12.518808ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1765.392833

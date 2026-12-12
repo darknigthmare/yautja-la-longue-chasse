@@ -123,9 +123,10 @@ test('care preserves more of the available quality, never repairs battle damage 
   assert.ok(api.anatomyPartV112('colonial-marine','harvest-head').massKg>part.massKg);
 });
 
-test('new anatomical actions require explicit species and the same worthy, unprotected live human proof',()=>{
+test('V281 takes retain explicit anatomy and worthy, unprotected live proof when V282 adds other head profiles',()=>{
   for(const action of ['harvest-head','harvest-spine','harvest-limb']) {
-    for(const [species,kind] of [['unknown-human','human'],['weyland-synth','human'],['xeno-drone','beast'],['colonial-marine','beast']]) {
+    const invalid=[['unknown-human','human'],['colonial-marine','beast'],...(action==='harvest-head'?[]:[['weyland-synth','human'],['xeno-drone','beast']])];
+    for(const [species,kind] of invalid) {
       const f=scene(species,kind);
       assert.equal(api.startHuntRiteV77(f.state,'body',action,f.context(),{methodV281:'quick'}).accepted,false);
       assert.equal(f.menu().parts.some(p=>p.action===action),false);

@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 2,
+  "date": "2026-12-10",
+  "scope": "Regional source-specific validation; PR322 continuation; no merge or deployment attested by this file",
+  "counts": {
+    "worlds": 40,
+    "regions": 120,
+    "surfaceRegions": 80,
+    "interiors": 40,
+    "routeChoices": 240,
+    "terrainFamilies": 12
+  },
+  "native": {
+    "tests": 245,
+    "passed": 245,
+    "physicalRoutes": 240,
+    "additionalValidatedCampStarts": 240,
+    "report": "native-scene-validation-v2.json",
+    "sourceHashesMatch": true
+  },
+  "legacyNative": {
+    "tests": 83,
+    "passed": 83,
+    "report": "v2/compatibility-native-v1.json",
+    "originalReportPreserved": "native-scene-validation-v1.json"
+  },
+  "browser": {
+    "checks": 33,
+    "javascriptErrors": [],
+    "historicalMissingResources": 136,
+    "report": "art-verification/v2/expedition-ui/report.json",
+    "sourceHashesMatch": true,
+    "scope": "Isolated real component/native/writer host; fixtures prepare earlier rights through reducers, not a full GameClient journey",
+    "typeCorrectionRequalification": "PASSED_ALL_33_AFTER_REGIONAL_TYPE_FIX",
+    "harnessBundle": "Production React minified; same checks and runtime guards",
+    "priorInterruptedAttempt": "art-verification/v2/expedition-ui/ui-s2-browser-interrupted.json"
+  },
+  "historicalHarness": {
+    "nodeOptions": "--max-old-space-size=1536",
+    "testConcurrency": 1,
+    "batches": [
+      {
+        "log": "/tmp/planet-ci-harness-batch1.log",
+        "tests": 97,
+        "pass": 97,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      {
+        "log": "/tmp/planet-ci-harness-batch2.log",
+        "tests": 113,
+        "pass": 113,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      {
+        "log": "/tmp/planet-ci-harness-batch3.log",
+        "tests": 73,
+        "pass": 73,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      {
+        "log": "/tmp/planet-ci-harness-batch4.log",
+        "tests": 29,
+        "pass": 29,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      {
+        "log": "/tmp/planet-ci-harness-batch5.log",
+        "tests": 90,
+        "pass": 84,
+        "fail": 6,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    ],
+    "total": {
+      "tests": 402,
+      "pass": 396,
+      "fail": 6,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "remainingFailures": "Six ENOENT failures only: one missing historical V109 plaque atlas and five missing V110/V111 historical contexts. Original archive validation retained.",
+    "workflow": "YAML parsed with js-yaml; all 3 embedded Bash scripts pass bash -n. No GitHub execution yet.",
+    "planetaryTestFileCountAtValidation": 16
+  },
+  "correctedIntegrationDefects": [
+    "React ref reads during render",
+    "Missing planetary callback dependencies in historical harnesses",
+    "Future-version diagnostic precedence",
+    "Pending clock/departure retry ownership",
+    "Rounded native return older than exact planetary checkpoint",
+    "Camp spawn west-return hosting contract",
+    "Five regional TypeScript diagnostics, with 480 unchanged before/after definitions"
+  ],
+  "ci": {
+    "previousPublishedSource": "b07e94055244da175d0cc0c535fdc4709c3bdb55",
+    "previousFullTypecheckAndVinextBuild": "PASSED",
+    "previousBuildJobId": 149290546697,
+    "thisSourceFullQualificationAtCapture": "PENDING_ON_PUBLISHED_COMMIT",
+    "runtimeInventoryAdmissionAtCapture": "PENDING_OFFICIAL_CANDIDATE_AND_INDEPENDENT_REVIEW",
+    "supersededRegionalSource": {
+      "commit": "ea096803dab2b37b32d1e30ba968820dd75714da",
+      "fullTypecheck": "FAILED_WITH_FIVE_REGIONAL_DIAGNOSTICS",
+      "diagnostic": "v2/ci/source-ea096803-diagnostics.json",
+      "inventoryAdmission": "NOT_ADMITTED"
+    },
+    "typeCorrection": {
+      "source": "app/game/systems/planetaryExpeditionV2.ts",
+      "sha256": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+      "equivalenceReport": "v2/ci/type-fix/domain-equivalence-480.json",
+      "exactDefinitionsCompared": 480,
+      "domainTests": 30,
+      "nativeV2Tests": 245,
+      "nativeV1Tests": 83,
+      "localGlobalTypecheck": false,
+      "fullTypecheckAtCapture": "PENDING_ON_CORRECTIVE_SOURCE_COMMIT"
+    }
+  },
+  "sourceHashes": {
+    "app/game/PlanetaryExpeditionV1.tsx": "3d332361b459b16405cb59cccba3ba66015a24d9131c20776cba3201e88d478d",
+    "app/game/HuntCanvas.tsx": "99d4e43e3bf92882a97f191d62fd207146cae7ae9114a6bcb1987f8bdae949b1",
+    "app/game/systems/planetaryRegionsV2.ts": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
+    "app/game/systems/planetaryExpeditionV2.ts": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+    "app/game/systems/planetarySceneCheckpointV1.ts": "8cf72abfe1177f9a7fc233ae64e91bcc911c93dee2310a5b781f62a295e1843e",
+    "app/game/systems/planetaryJournalV2.ts": "8e81b21fb70af2935bdf90d81a93ce25f72c9b62edbc4832f96c5092e3faaade",
+    "app/game/systems/planetaryPersistenceV1.ts": "e8820fe15ad9986c72303af4c3307a14607bc99cd99d17b27aa93ce4346cafbf",
+    "app/game/systems/huntCustomLevelV1.ts": "6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1",
+    "app/game/systems/huntAuthoredObjectivesV1.ts": "32cd28f84415010f20d3f24372c8d3d0542da0f17325a7480c71473252af5550",
+    "app/game/huntCustomBackdropV1.ts": "a9484fdbd851b05cc82d41a7cb80ddfd463cda935a50651b00c87f49880c9630",
+    "app/game/save.ts": "48c7de5241776ab89b57e4228d9eee29774b381ea087c75956fa51e2a9585490",
+    "tests/browser/planetary-expedition-v2.fixture.tsx": "c2e34455205f346a1f925d9c96142d3ab98fd79c7c21caca7398c33fea63d5b3",
+    "app/game/GameClient.tsx": "a81bab8f6ea6e0de33a5b4a2075d60c89e73562b29483b61aaa5ebeb399ed743"
+  },
+  "logs": [
+    {
+      "path": "v2/verification-logs/planetary-v2-root-save-tests.log.gz",
+      "decodedBytes": 2596,
+      "decodedSha256": "a4ea26f5f4eaf076b1e66e7c855aec705100f755b6a24182b472f458c824b712",
+      "compressedSha256": "eb8a911d618301733cb3bae7d5aea0e44a3c772bdd140cf5cd5f6dd0be73efd9"
+    },
+    {
+      "path": "v2/verification-logs/planetary-v2-final-root-tests.log.gz",
+      "decodedBytes": 2017,
+      "decodedSha256": "6f58ed960d8ab3e3a9cbde86902a38ec4fde9765ee8599d0ec7a6ce09213bd47",
+      "compressedSha256": "a7d5da5199c1117368f0b649f58dd546160db3a3e722e3bed7d40721d65e3953"
+    },
+    {
+      "path": "v2/verification-logs/planetary-v2-root-domain-regressions.log.gz",
+      "decodedBytes": 6789,
+      "decodedSha256": "19a1ed347ee520381ce59a38cbd5c37436de6d29f16502dde87dd9a73ef6b1ec",
+      "compressedSha256": "74608ca49645ecb9193b27d6141b95ac3e7cb2f15492e72d72788f067d92114d"
+    },
+    {
+      "path": "v2/verification-logs/planetary-native-regions-v2-full.log.gz",
+      "decodedBytes": 62246,
+      "decodedSha256": "40b11ef7ac712f7a1763cb6d60b8c268d832312cd3cf9862f460e4bdde1e44b2",
+      "compressedSha256": "9283709b88806867e71a486a039a54063a4b01eb853c5b907e5be3d2aaeb202d"
+    },
+    {
+      "path": "v2/verification-logs/planetary-native-v1-compatibility-final.log.gz",
+      "decodedBytes": 11778,
+      "decodedSha256": "013b4a1f66d6d6cf30c638d9145ed7bba64d87ad6ae6d70da25ab947a408f2b7",
+      "compressedSha256": "5a33d1db7838c9f748d6e7d6feb649c34aaae59e09bd41afa7b78dbb1f2afc45"
+    },
+    {
+      "path": "v2/verification-logs/planetary-regions-v2-domain-final.log.gz",
+      "decodedBytes": 3562,
+      "decodedSha256": "b7a5ac5317eb82bfd7e1d82143bf9bd3014eccc4c1a1b13df8d65079c4e82bab",
+      "compressedSha256": "5fc7d4dcc1f8f9460ef77da2efd89fb6fc3a417d56ec0c53c61c26ad129d7b40"
+    },
+    {
+      "path": "v2/verification-logs/planetary-pending-retry-v2.log.gz",
+      "decodedBytes": 814,
+      "decodedSha256": "7056358ff4df2b3c59ce02d2c5fbc389fa5a45e84047488d70c54e90450f53c4",
+      "compressedSha256": "41c622824f719d8aebfa5c7ed23ef9bbcc128a9d14f347d936040b398de3a20d"
+    },
+    {
+      "path": "v2/verification-logs/planet-ci-harness-batch1.log.gz",
+      "decodedBytes": 9515,
+      "decodedSha256": "a11861fe29ec316211d10cde03062672bd6029215e52f5cff1822ea9160d3fbd",
+      "compressedSha256": "f2143dbe271fb29c59a5593f4a271a640d3589f6c849f9283180214e92ceaee8"
+    },
+    {
+      "path": "v2/verification-logs/planet-ci-harness-batch2.log.gz",
+      "decodedBytes": 12975,
+      "decodedSha256": "87dc0ea498489bb1f3f7d36303ce450575e210705c655b31e59feadeef3c4c9a",
+      "compressedSha256": "3c6df8cd98bbdd1a4608a927a84615486cad3f154ffe49f068da40fca257cc6a"
+    },
+    {
+      "path": "v2/verification-logs/planet-ci-harness-batch3.log.gz",
+      "decodedBytes": 8519,
+      "decodedSha256": "c6eb80b4771f9d1610a9d4a2a8067b6c085a2c9715af8792607b7ee1cbc28eb9",
+      "compressedSha256": "3820c604d0d31d07c03633c65c409f4cece0b0e8a88c27f54a8fcf0251570040"
+    },
+    {
+      "path": "v2/verification-logs/planet-ci-harness-batch4.log.gz",
+      "decodedBytes": 3765,
+      "decodedSha256": "b206ae958a8484fb250ed567a0d8add70c509c838c161d058f0a38b9d91abf3b",
+      "compressedSha256": "2c191b6fc0f6e3b29edebb1f5ff0d77790276bfe9d37b6cef11a07ab08a1ecd6"
+    },
+    {
+      "path": "v2/verification-logs/planet-ci-harness-batch5.log.gz",
+      "decodedBytes": 17271,
+      "decodedSha256": "c6dc5fbcd8e1dce7939afb8a17fb695dff32ab0fbf7d9b143d5591fc756dcf3d",
+      "compressedSha256": "a7aa8576f0cce53992f675e0657214f79cb3aded269d01747f04cd79f3f8ee39"
+    },
+    {
+      "path": "v2/ci/type-fix/planetary-domain-ci-type-fix-lint.log.gz",
+      "decodedBytes": 0,
+      "decodedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compressedSha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "path": "v2/ci/type-fix/planetary-domain-ci-type-fix.log.gz",
+      "decodedBytes": 3674,
+      "decodedSha256": "167dd20d1bf798537b405710321f67ae4140d4b6a6b3b37b7c5fa7ac00410e0c",
+      "compressedSha256": "8ea482e9e73cef08845050352f120a3ae858b6c4cae6b6843a8ea3569477b165"
+    },
+    {
+      "path": "v2/ci/type-fix/planetary-native-regions-v2-ci-type-fix-tap.log.gz",
+      "decodedBytes": 62239,
+      "decodedSha256": "07287ce24cf80bc180895472a18729571ed21d518a68b310769f48c7f4d4cbfe",
+      "compressedSha256": "ff32c7fb0d5edea49f7682820f2cdebdfd2ebe567cd431128a1282aa7d78aacf"
+    },
+    {
+      "path": "v2/ci/type-fix/planetary-native-regions-v2-ci-type-fix.log.gz",
+      "decodedBytes": 332,
+      "decodedSha256": "81f4650b735ee02ffdb46deff18311b74593c2aea2181019e664f1bc29a173c9",
+      "compressedSha256": "ac9385bf2408b864459b797213a2eb7a4fa146ebc4841b9d685e40b1ccc84feb"
+    },
+    {
+      "path": "v2/ci/type-fix/planetary-native-v1-ci-type-fix.log.gz",
+      "decodedBytes": 11780,
+      "decodedSha256": "0cb018396016f968eb84a12f54c1753332f57b1a5db637f3ad7449058220f52d",
+      "compressedSha256": "f2ec3d4252f3bbfe572e81462de9088f4cd22542ba6971edeec606939f727d1c"
+    },
+    {
+      "path": "v2/ci/type-fix/planetary-type-fix-equivalence.log.gz",
+      "decodedBytes": 193,
+      "decodedSha256": "edefccf44de563f05f6b09a1d4ba6341d631d5f8090c554becacacae94241d38",
+      "compressedSha256": "046eb5b71b40083d766c968ed6b834b9fed84c8ce8b4bd7f967e0f5d61cf6e8f"
+    }
+  ],
+  "humanArtValidated": false,
+  "limits": [
+    "Parameterized regional families, not120 independently painted worlds",
+    "No native physical-device qualification",
+    "Historical missing assets remain outside local visual qualification",
+    "Original V1 evidence remains attached to its original source hashes",
+    "No local full TypeScript/build success claimed for V2",
+    "No runtime inventory regenerated from the sparse local checkout"
+  ],
+  "localClientBundle": {
+    "earlierV2": "PASSED_BEFORE_FINAL_NATIVE_FIXES",
+    "finalAttempts": "STOPPED_WITH_ESBUILD_SERVICE_STOPPED",
+    "finalSuccessClaimed": false,
+    "replacesTypecheckOrBuild": false
+  }
+}

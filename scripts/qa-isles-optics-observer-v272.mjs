@@ -50,7 +50,7 @@ export function installIslesOpticsObserverV272({label}) {
         lastUpdate=update;const current=state();push('updates',{...current,rafTimeMs:frameAt,callbackFinishedAt:performance.now()});
         if(captureArm&&!captured.has(captureArm.name)){
           const v=current.native.find(item=>captureArm.target==='local'?item.id==='me':item.id.startsWith('remote:'));
-          if(v&&v.cloaked>.9&&v.optics>0&&v.opticsTexture){const canvas=document.querySelector('[data-isles-play-v1] > canvas'),captureStart=performance.now();
+          if(v&&v.cloaked>.9&&v.optics>0&&v.opticsTexture){const canvas=document.querySelector('[data-isles-play-v1] > canvas[tabindex="0"]'),captureStart=performance.now();
             if(canvas){captured.set(captureArm.name,{name:captureArm.name,state:current,visual:v,image:canvas.toDataURL('image/png'),captureMs:performance.now()-captureStart});captureArm=null;}
           }
         }

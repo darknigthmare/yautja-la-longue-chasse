@@ -1,4 +1,8 @@
+import { canopyPassiveTravelV263, stepCanopyGroundV263 } from './homeworldCanopyGroundV263';
+import { CANOPY_FLIGHT_FLAG_V262, createCanopyFlightV262, canopyAirborneV262, canopyGroundClearanceV262, stepCanopyFlightV262, type CanopyFlightStateV262 } from './homeworldCanopyFlightV262';
 import { COMPANION_RESUME_FLAG_V251, resumeCompanionMotionV251 } from './homeworldCompanionResumeV251';
+import { CANOPY_CARRY_FLAG_V262, createCanopyCarryV262, cloneCanopyCarryV262, canopyIsCarriedV262, canopyCarryClearanceV262, stepCanopyCarryV262,
+  type CanopyCarryStateV262 } from './homeworldCanopyCarryV262';
 /**
  * V225 · Traversée du monde natal en monde ouvert (véhicules, montures, chiens et recrues).
  *
@@ -249,6 +253,12 @@ export interface OpenWorldStateV225 {
   roadNetworkVersion?: 237;
   traversalMobilityVersion?: 238;
   mobilityV238?: TraversalMobilityStateV238;
+  /** Optional departure revision; historical recordings never acquire carrying commands. */
+  canopyCarryVersion?: 262;
+  canopyCarryV262?: CanopyCarryStateV262;
+  /** Separate opt-in keeps historical Canopy ground recordings immutable. */
+  canopyFlightVersion?: 262 | 263 | 264;
+  canopyFlightV262?: CanopyFlightStateV262;
   /** Opt-in local spaces. Historical recordings never acquire new entrances. */
   instancesVersion?: 241;
   instancesV241?: InstancesStateV241;
@@ -370,7 +380,7 @@ export function travellerPositionV227(id: string, tick: number, context?: WorldC
   return { x: c.x + (g.x - c.x) * (.15 + .7 * k) + 40, y: c.y + (g.y - c.y) * (.15 + .7 * k) };
 }
 const FOOT_STATS = { speed: 130, acceleration: 420, turn: 4.2, collisionResistance: 0, capacity: 30, cooling: 12, energyUse: .05 };
-export function createOpenWorldV225(modelId: string, opts: { worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244 | 245; questSetupV244?: RegionalQuestSetupV244; questSetupV245?: RegionalQuestSetupV245; isMount?: boolean; energy?: number; condition?: number; companions?: OpenCompanionV225[]; convoy?: OpenConvoyIdV225; expeditions?: Readonly<Record<string, unknown>>; net?: boolean; mountBond?: number; rulesVersion?: 2; companionMotionVersion?: 246 } = {}): OpenWorldStateV225 {
+export function createOpenWorldV225(modelId: string, opts: { canopyFlightVersion?: 262 | 263 | 264; canopyCarryVersion?: 262; canopyCarryBackBlockedV262?: boolean; worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244 | 245; questSetupV244?: RegionalQuestSetupV244; questSetupV245?: RegionalQuestSetupV245; isMount?: boolean; energy?: number; condition?: number; companions?: OpenCompanionV225[]; convoy?: OpenConvoyIdV225; expeditions?: Readonly<Record<string, unknown>>; net?: boolean; mountBond?: number; rulesVersion?: 2; companionMotionVersion?: 246 } = {}): OpenWorldStateV225 {
   const start = capitalPlacesForV231(opts).forges;
   const companions = (opts.companions ?? []).slice(0, 3).map((c, i) => {
     const point = { x: start.x - 60 - 50 * i, y: start.y + 40 };
@@ -382,6 +392,10 @@ export function createOpenWorldV225(modelId: string, opts: { worldVersion?: Open
     ...(traversalMobilityEnabledV238(opts) ? { traversalMobilityVersion: 238 as const,
       mobilityV238: { parked: null, footEnergy: modelId === OPEN_FOOT_ID_V227 ? opts.energy ?? 100 : 100, footHeat: 0,
         footOverheated: false, transportDistance: 0, toggleHeld: false } } : {}),
+    ...((opts.canopyFlightVersion === 262 || opts.canopyFlightVersion === 263 || opts.canopyFlightVersion === 264) && modelId === 'canopy_glider' && !opts.isMount && traversalMobilityEnabledV238(opts)
+      ? { canopyFlightVersion: opts.canopyFlightVersion, canopyFlightV262: createCanopyFlightV262() } : {}),
+    ...(opts.canopyCarryVersion === 262 && modelId === 'canopy_glider' && !opts.isMount && traversalMobilityEnabledV238(opts)
+      ? { canopyCarryVersion: 262 as const, canopyCarryV262: createCanopyCarryV262(!!opts.canopyCarryBackBlockedV262) } : {}),
     ...(instancesEnabledV241(opts) ? { instancesVersion: 241 as const, instancesV241: emptyInstancesV241() } : {}),
     ...(instancesEnabledV241(opts) && opts.huntsVersion === 242 && validHuntsSetupV242(opts.huntsSetupV242)
       ? { huntsVersion: 242 as const, huntsV242: createHuntsV242(opts.huntsSetupV242!) } : {}),
@@ -432,6 +446,9 @@ function safeFootSegmentV238(from: Vec, to: Vec, context?: WorldContextV231): bo
 export function traversalMobilityActionV238(s: OpenWorldStateV225): TraversalMobilityActionV238 {
   const unavailable = (reason: string, action: TraversalMobilityActionV238["action"] = null, point: Vec | null = null): TraversalMobilityActionV238 =>
     ({ action, available: false, reason, point });
+  if (canopyAirborneV262(s)) return unavailable('Atterris avant de quitter le harnais du Canopy.');
+  if (canopyIsCarriedV262(s)) return unavailable(s.canopyCarryV262?.gesture
+    ? 'Termine ou annule le geste avant de reprendre le véhicule.' : 'Pose le Canopy dans un passage dégagé avant de reprendre le harnais.', 'remount');
   const activeZone = activeInstanceZoneV241(s);
   if (activeZone?.kind === 'elite-wilds') return eliteMobilityActionV242(s, activeZone);
   if (activeZone) return unavailable("Ton transport attend à l’extérieur. Rejoins la sortie pour le reprendre.");
@@ -444,7 +461,7 @@ export function traversalMobilityActionV238(s: OpenWorldStateV225): TraversalMob
   if (action === "remount") {
     if (!parked) return unavailable("Aucun transport garé n’est disponible.");
     if (dist(s, parked.approach) > 90) return unavailable("Rejoins le point où tu as quitté ton transport.", action, point);
-    if (parked.condition <= 0 || parked.energy <= 0) return unavailable("Ce transport est immobilisé ; utilise le retour pour le récupérer.", action, point);
+    if (parked.condition <= 0 || parked.energy <= 0 && !canopyPassiveTravelV263(s)) return unavailable("Ce transport est immobilisé ; utilise le retour pour le récupérer.", action, point);
     if (parkedTransportCollisionV238(parked, parked.approach, 10, s) ||
       !safeFootSegmentV238(s, parked.approach, s) || !safeFootSegmentV238(parked.approach, parked, s) ||
       (instancesEnabledV241(s) && homeworldLandmarkCollisionV241(parked, 20)) ||
@@ -465,7 +482,7 @@ export function traversalMobilityActionV238(s: OpenWorldStateV225): TraversalMob
 /** Settlement always follows the original transport; a foot-only departure keeps its walked distance. */
 export function traversalTransportResourcesV238(s: OpenWorldStateV225): { energy: number; heat: number; condition: number; distance: number } {
   const mixed = traversalMobilityEnabledV238(s) && s.modelId !== OPEN_FOOT_ID_V227 ? s.mobilityV238 : undefined;
-  const resource = mixed?.parked ?? s;
+  const resource = mixed?.parked ?? (canopyIsCarriedV262(s) ? s.canopyCarryV262!.carried : null) ?? s;
   return { energy: resource.energy, heat: resource.heat, condition: resource.condition, distance: mixed?.transportDistance ?? s.distance };
 }
 function switchTraversalMobilityV238(s: OpenWorldStateV225, action: TraversalMobilityActionV238): void {
@@ -507,6 +524,7 @@ export function orderHoundV225(s: OpenWorldStateV225, order: HoundOrderIdV147): 
 }
 
 export type OpenTravelInputV232 = MobilityInput & { houndOrder?: 'recall' | 'track' | 'drive' | 'attack'; toggleMobility?: boolean;
+  toggleCanopyCarryV262?: boolean; launchCanopyV262?: boolean;
   melee?: boolean; ranged?: boolean; dodge?: boolean; questChoice?: 1 | 2; resumeCompanionMotionV251?: boolean };
 
 export function stepOpenWorldV225(prev: OpenWorldStateV225, input: OpenTravelInputV232, levels: MobilityLevels = emptyMobilityLevels()):
@@ -518,6 +536,8 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: OpenTravelInp
     hound: prev.hound ? { ...prev.hound, driven: { ...prev.hound.driven }, down: [...prev.hound.down] } : null,
     enemies: Object.fromEntries(Object.entries(prev.enemies).map(([k, v]) => [k, { ...v }])), discovered: [...prev.discovered],
     takes: [...prev.takes], captured: [...prev.captured], looted: [...prev.looted], prayed: [...prev.prayed], patrols: { ...prev.patrols },
+    ...(prev.canopyFlightV262 ? { canopyFlightV262: { ...prev.canopyFlightV262 } } : {}),
+    ...(prev.canopyCarryV262 ? { canopyCarryV262: cloneCanopyCarryV262(prev.canopyCarryV262) } : {}),
     ...(prev.mobilityV238 ? { mobilityV238: { ...prev.mobilityV238,
       parked: prev.mobilityV238.parked ? { ...prev.mobilityV238.parked, approach: { ...prev.mobilityV238.parked.approach } } : null } } : {}),
     ...(prev.instancesV241 ? { instancesV241: { ...prev.instancesV241, visitedZones: [...prev.instancesV241.visitedZones],
@@ -527,8 +547,9 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: OpenTravelInp
       surveyedDistricts: [...prev.exploration.surveyedDistricts], restedSites: [...prev.exploration.restedSites] } } : {}) };
   if (s.rulesVersion === 2 && s.houndWounded && s.hound) s.hound = { ...s.hound, order: "recall", marked: null };
   if (roadNetworkEnabledV237(s)) delete s.roadAccessBlock;
-  if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) return { state: { ...s, speed: 0 }, events: [] };
   const events: OpenEventV225[] = [], dt = OPEN_WORLD_V225.step;
+  input = stepCanopyCarryV262(s, input, events);
+  if (s.mode === "foot" ? s.health <= 0 : s.condition <= 0) return { state: { ...s, speed: 0 }, events };
   const instanceInteractHeld = !!input.interact;
   if (traversalMobilityEnabledV238(s) && s.mobilityV238) {
     const pressed = !!input.toggleMobility && !s.mobilityV238.toggleHeld;
@@ -562,6 +583,10 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: OpenTravelInp
   const boost = input.boost && input.throttle > 0 && powered && !s.overheated;
   const inHazard = hazardActiveV225(region, s.tick);
   const bog = inHazard && region?.hazard?.kind === "tourbière" && !road;
+  const parked = traversalMobilityEnabledV238(s) ? s.mobilityV238?.parked : null;
+  const flightHandled = stepCanopyFlightV262(s, input, events) || stepCanopyGroundV263(s, input, events);
+  if (canopyAirborneV262(s)) input = { ...input, interact: false, melee: false, ranged: false, dodge: false, questChoice: undefined };
+  if (!flightHandled) {
   const target = powered && !input.brake ? input.throttle * stats.speed * (input.throttle < 0 ? .35 : boost ? 1.35 : 1) * traction * (bog ? .4 : 1) : 0;
   s.speed = towards(s.speed, target, (input.brake ? 240 : input.throttle === 0 ? 45 : stats.acceleration) * dt);
   const grip = region && !road ? 1 - region.slide * (1 - affinity) : 1;
@@ -571,9 +596,15 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: OpenTravelInp
   s.hitCooldown = Math.max(0, s.hitCooldown - dt);
   const radius = s.mode === "foot" ? 10 : 20;
   const access = roadNetworkEnabledV237(s) ? roadNetworkAccessV237({ x: nx, y: ny }, s.mode, radius, s) : null;
-  const parked = traversalMobilityEnabledV238(s) ? s.mobilityV238?.parked : null;
+
   const parkingBlocked = !!parked && parkedTransportCollisionV238(parked, { x: nx, y: ny }, radius, s);
-  if (access?.blocked) {
+  const carryBlocked = !canopyCarryClearanceV262(s, { x: nx, y: ny, heading: s.heading }, prev);
+  if (carryBlocked) {
+    s.speed = 0; s.heading = prev.heading;
+    s.log = 'Le harnais encombrant ne passe pas ici ; pose-le dans un dégagement.';
+    s.roadAccessBlock = s.log;
+    if (prev.roadAccessBlock !== s.roadAccessBlock) events.push({ type: 'road-denied', text: s.roadAccessBlock });
+  } else if (access?.blocked) {
     s.speed = 0;
     s.log = access.reason ?? "Ce passage n’est pas accessible avec ton mode de déplacement.";
     s.roadAccessBlock = s.log;
@@ -595,6 +626,7 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: OpenTravelInp
   // Une monture se fatigue sans consommer d'énergie de noyau ; elle récupère à l'arrêt (proposé).
   s.energy = clamp(s.energy - (effort ? stats.energyUse * (boost ? 4 : 1) * dt : s.mode !== "vehicle" ? -.5 * dt : 0), 0, 100);
   s.heat = clamp(s.heat + (boost ? 16 : -stats.cooling) * dt, 0, 100);
+  }
   if (parked) {
     // The parked body owns its resources: walking and pedestrian rest never recharge or repair it.
     const parkedStats = mobilityStats(s.modelId, levels, parked.condition, 0);
@@ -614,7 +646,7 @@ export function stepOpenWorldV225(prev: OpenWorldStateV225, input: OpenTravelInp
     else s.condition = clamp(s.condition - region.hazard.wear * (1 - .5 * affinity), 0, 100);
     if ((s.tick + region.gate.x) % region.hazard.period === 0) events.push({ type: "hazard", label: region.hazard.label });
   }
-  if (worldVersionV231(s) === 231) {
+  if (worldVersionV231(s) === 231 && canopyGroundClearanceV262(s) < 8) {
     const ground = sampleTraversalTerrainV237(s, s);
     if (ground.damage > 0) {
       if (s.mode === "foot") s.health = clamp(s.health - ground.damage * dt, 0, 100);
@@ -814,7 +846,7 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
       else { e.x += (s.x - e.x) / d * def.speed * dt; e.y += (s.y - e.y) / d * def.speed * dt; }
     }
     if (def.behavior === "surge" && d > def.aggro * 1.2) { e.phase = "dormant"; continue; }
-    if (dist(s, e) < (def.behavior === "surge" ? def.aggro : 55) && e.cool === 0) {
+    if ((def.behavior === "dive" || canopyGroundClearanceV262(s) < 45) && dist(s, e) < (def.behavior === "surge" ? def.aggro : 55) && e.cool === 0) {
       e.cool = def.behavior === "surge" ? 4 : 1.2;
       const dmg = def.damage * (1 - armor);
       if (s.mode === "foot") s.health = clamp(s.health - dmg, 0, 100); else s.condition = clamp(s.condition - dmg * .35, 0, 100);
@@ -841,7 +873,7 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
     };
     // Monture : au lien 75, la charge montée double l'impact (bible, « Montures » : charge au seuil 75).
     const charge = s.mode === "mount" && s.mountBond >= 75 && input.boost ? 2 : 1;
-    if (s.mode !== "foot" && Math.abs(s.speed) > 60 && dist(s, e) < 60 && s.hitCooldownLife === 0) { contribute(Math.abs(s.speed) * .35 * charge, "toi", "player"); s.hitCooldownLife = .6; }
+    if (canopyGroundClearanceV262(s) < 35 && s.mode !== "foot" && Math.abs(s.speed) > 60 && dist(s, e) < 60 && s.hitCooldownLife === 0) { contribute(Math.abs(s.speed) * .35 * charge, "toi", "player"); s.hitCooldownLife = .6; }
     if (input.interact && footMeleePriorityV232(s, e)) { contribute(34, "toi", "player"); s.hitCooldownLife = .45; }
     // Le chien défend : il mord la bête qui t'attaque, sauf rappel (sa prise compte comme la tienne).
     if (hound && s.hound && s.hound.order !== "recall" && e.phase === "attack" && dist(hound, e) < 260 &&
@@ -877,19 +909,23 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
 
 // ——— V227 · Sauvegarde de la traversée : ordres compressés, rejoués par le registre ———
 export interface OpenTravelHoundOrderV227 { tick: number; order: HoundOrderIdV147 }
-export interface OpenTravelSetupV227 { worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244 | 245; questSetupV244?: RegionalQuestSetupV244; questSetupV245?: RegionalQuestSetupV245; companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number; rulesVersion?: 2; companionMotionVersion?: 246; houndOrders?: OpenTravelHoundOrderV227[] }
+export interface OpenTravelSetupV227 { canopyEquipmentVersionV265?: 265; canopyFlightVersion?: 262 | 263 | 264; canopyCarryVersion?: 262; canopyCarryBackBlockedV262?: boolean; worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244 | 245; questSetupV244?: RegionalQuestSetupV244; questSetupV245?: RegionalQuestSetupV245; companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number; rulesVersion?: 2; companionMotionVersion?: 246; houndOrders?: OpenTravelHoundOrderV227[] }
 /** [throttle, steer, flags (1 frein, 2 poussée, 4 agir; bits 3–5 ordre chien), nombre de pas].
  * Existing 0–7 flags are unchanged. Codes 1–4 in bits 3–5 mean recall/track/drive/attack.
  * Bit 6 (64) is the V238 mobility action; bits 7–9 hold V242 combat commands.
  * V244/V245 use codes 1–2 in bits 10–11 for the local story decision. Each revision
  * accepts only the command bits enabled in its departure snapshot. Bit 12 records
- * the V251 live-resume transition for a legacy V231 companion departure. */
+ * the V251 live-resume transition for a legacy V231 companion departure.
+ * Bit 13 is the separately opted-in V262 Canopy carry/placement command;
+ * bit 14 is the separately opted-in Canopy launch command. */
 export type OpenTravelSegmentV227 = [number, number, number, number];
 const TRAVEL_HOUND_ORDERS_V232 = [undefined, 'recall', 'track', 'drive', 'attack'] as const;
 const travelInputFlagsV232 = (input: OpenTravelInputV232) => (input.brake ? 1 : 0) | (input.boost ? 2 : 0) | (input.interact ? 4 : 0)
   | (Math.max(0, TRAVEL_HOUND_ORDERS_V232.indexOf(input.houndOrder)) << 3) | (input.toggleMobility ? 64 : 0)
   | (input.melee ? 128 : 0) | (input.ranged ? 256 : 0) | (input.dodge ? 512 : 0) | ((input.questChoice ?? 0) << 10)
-  | (input.resumeCompanionMotionV251 ? COMPANION_RESUME_FLAG_V251 : 0);
+  | (input.resumeCompanionMotionV251 ? COMPANION_RESUME_FLAG_V251 : 0)
+  | (input.toggleCanopyCarryV262 ? CANOPY_CARRY_FLAG_V262 : 0)
+  | (input.launchCanopyV262 ? CANOPY_FLIGHT_FLAG_V262 : 0);
 export const OPEN_TRAVEL_MAX_TICKS_V227 = 60 * 60 * 30;
 export const OPEN_TRAVEL_MAX_SEGMENTS_V231 = 20000;
 export const OPEN_TRAVEL_WARNING_TICKS_V231 = 60 * 120;
@@ -925,10 +961,12 @@ export function validTravelSegmentsV227(v: unknown, setup?: OpenTravelSetupV227)
   const allowedFlags = 63 | (traversalMobilityEnabledV238(setup) ? 64 : 0) |
     (setup?.huntsVersion === 242 ? 896 : 0) |
     ((setup?.questVersion === 244 || setup?.questVersion === 245) ? 3072 : 0) |
-    (setup?.worldVersion === 231 && setup.companionMotionVersion === undefined ? COMPANION_RESUME_FLAG_V251 : 0);
+    (setup?.worldVersion === 231 && setup.companionMotionVersion === undefined ? COMPANION_RESUME_FLAG_V251 : 0)
+    | (setup?.canopyCarryVersion === 262 ? CANOPY_CARRY_FLAG_V262 : 0)
+    | ((setup?.canopyFlightVersion === 262 || setup?.canopyFlightVersion === 263 || setup?.canopyFlightVersion === 264) ? CANOPY_FLIGHT_FLAG_V262 : 0);
   for (const seg of v) {
     if (!Array.isArray(seg) || seg.length !== 4 || ![-1, 0, 1].includes(seg[0]) || ![-1, 0, 1].includes(seg[1]) ||
-      !Number.isSafeInteger(seg[2]) || seg[2] < 0 || seg[2] > 8191 || (seg[2] & ~allowedFlags) !== 0 ||
+      !Number.isSafeInteger(seg[2]) || seg[2] < 0 || seg[2] > 32767 || (seg[2] & ~allowedFlags) !== 0 ||
       ((seg[2] >>> 3) & 7) > 4 || ((seg[2] >>> 10) & 3) > 2 || !Number.isInteger(seg[3]) || seg[3] < 1) return false;
     total += seg[3];
   }
@@ -937,7 +975,7 @@ export function validTravelSegmentsV227(v: unknown, setup?: OpenTravelSetupV227)
 /** Rejoue une traversée depuis son départ : seule source de l'usure, de l'énergie et de la distance inscrites. */
 export function replayOpenTravelV227(modelId: string, start: { isMount?: boolean; energy: number; condition: number }, setup: OpenTravelSetupV227,
   segments: OpenTravelSegmentV227[], levels?: MobilityLevels): OpenWorldStateV225 {
-  let s = createOpenWorldV225(modelId, { companionMotionVersion: setup.companionMotionVersion, worldVersion: worldVersionV231(setup), explorationVersion: setup.explorationVersion, roadNetworkVersion: setup.roadNetworkVersion, traversalMobilityVersion: setup.traversalMobilityVersion, instancesVersion: setup.instancesVersion, huntsVersion: setup.huntsVersion, huntsSetupV242: setup.huntsSetupV242, huntContentVersion: setup.huntContentVersion, huntContentSetupV243: setup.huntContentSetupV243, questVersion: setup.questVersion, questSetupV244: setup.questSetupV244, questSetupV245: setup.questSetupV245, isMount: start.isMount, energy: start.energy, condition: start.condition, companions: setup.companions,
+  let s = createOpenWorldV225(modelId, { canopyFlightVersion: setup.canopyFlightVersion, canopyCarryVersion: setup.canopyCarryVersion, canopyCarryBackBlockedV262: setup.canopyCarryBackBlockedV262, companionMotionVersion: setup.companionMotionVersion, worldVersion: worldVersionV231(setup), explorationVersion: setup.explorationVersion, roadNetworkVersion: setup.roadNetworkVersion, traversalMobilityVersion: setup.traversalMobilityVersion, instancesVersion: setup.instancesVersion, huntsVersion: setup.huntsVersion, huntsSetupV242: setup.huntsSetupV242, huntContentVersion: setup.huntContentVersion, huntContentSetupV243: setup.huntContentSetupV243, questVersion: setup.questVersion, questSetupV244: setup.questSetupV244, questSetupV245: setup.questSetupV245, isMount: start.isMount, energy: start.energy, condition: start.condition, companions: setup.companions,
     convoy: setup.convoy ?? undefined, expeditions: Object.fromEntries(setup.expeditions.map(k => [k, true])), net: !!setup.net, mountBond: setup.mountBond ?? 0, rulesVersion: setup.rulesVersion });
   const orders = setup.rulesVersion === 2 ? setup.houndOrders ?? [] : [];
   let orderIndex = 0, replayTick = 0;
@@ -951,6 +989,8 @@ export function replayOpenTravelV227(modelId: string, start: { isMount?: boolean
     s = stepOpenWorldV225(s, { throttle: throttle as -1 | 0 | 1, steer: steer as -1 | 0 | 1, brake: !!(flags & 1), boost: !!(flags & 2), interact: !!(flags & 4),
       ...(flags > 7 ? { houndOrder: TRAVEL_HOUND_ORDERS_V232[(flags >>> 3) & 7] } : {}),
       ...(traversalMobilityEnabledV238(setup) ? { toggleMobility: !!(flags & 64) } : {}),
+      ...((setup.canopyFlightVersion === 262 || setup.canopyFlightVersion === 263 || setup.canopyFlightVersion === 264) ? { launchCanopyV262: !!(flags & CANOPY_FLIGHT_FLAG_V262) } : {}),
+      ...(setup.canopyCarryVersion === 262 ? { toggleCanopyCarryV262: !!(flags & CANOPY_CARRY_FLAG_V262) } : {}),
       ...(setup.huntsVersion === 242 ? { melee: !!(flags & 128), ranged: !!(flags & 256), dodge: !!(flags & 512) } : {}),
       ...((setup.questVersion === 244 || setup.questVersion === 245) && ((flags >>> 10) & 3) ? { questChoice: ((flags >>> 10) & 3) as 1 | 2 } : {}),
       ...(flags & COMPANION_RESUME_FLAG_V251 ? { resumeCompanionMotionV251: true } : {}) }, levels).state;
@@ -966,7 +1006,11 @@ export function validTravelSetupV227(v: unknown): v is OpenTravelSetupV227 {
   if (o.houndOrders !== undefined && (o.rulesVersion !== 2 || !Array.isArray(o.houndOrders) || o.houndOrders.length > 20000 ||
       !o.houndOrders.every((command, index) => command && Number.isSafeInteger(command.tick) && command.tick >= 0 && command.tick <= OPEN_TRAVEL_MAX_TICKS_V227 &&
         HOUND_ORDER_IDS_V147.includes(command.order) && (index === 0 || command.tick >= o.houndOrders![index - 1].tick)))) return false;
-  return (o.companionMotionVersion === undefined || o.companionMotionVersion === 246) &&
+  return (o.canopyFlightVersion === undefined || ((o.canopyFlightVersion === 262 || o.canopyFlightVersion === 263 || o.canopyFlightVersion === 264) && traversalMobilityEnabledV238(o))) &&
+    (o.canopyCarryVersion === undefined ? o.canopyCarryBackBlockedV262 === undefined
+    : o.canopyCarryVersion === 262 && traversalMobilityEnabledV238(o) && typeof o.canopyCarryBackBlockedV262 === "boolean") &&
+    (o.canopyEquipmentVersionV265 === undefined || o.canopyEquipmentVersionV265 === 265 && o.canopyCarryVersion === 262) &&
+    (o.companionMotionVersion === undefined || o.companionMotionVersion === 246) &&
     (o.worldVersion === undefined || o.worldVersion === 225 || o.worldVersion === 231) &&
     (o.explorationVersion === undefined || (o.explorationVersion === 232 && o.worldVersion === 231)) &&
     (o.roadNetworkVersion === undefined || (o.roadNetworkVersion === 237 && o.worldVersion === 231)) &&

@@ -1,0 +1,1076 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-11T10:33:17Z",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": 312,
+  "sourceCommit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+  "branch": "feat/phg-vocalisations-continuation-v278-20261210",
+  "scope": "Remote CI state for V284 only; immutable baseline audit. Local V285 checks are recorded separately.",
+  "workflowSummary": {
+    "event": "pull_request",
+    "total": 47,
+    "success": 38,
+    "failure": 9,
+    "pushRuns": 0
+  },
+  "checkRunSummary": {
+    "total": 61,
+    "success": 50,
+    "failure": 11
+  },
+  "workflows": [
+    {
+      "id": 48581837549,
+      "name": "Mobility gameplay and workbook verification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837549"
+    },
+    {
+      "id": 48581837100,
+      "name": "Homeworld V245 — action stories, dialogue and native quarry",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837100"
+    },
+    {
+      "id": 48581837103,
+      "name": "Homeworld V244 — regional stories and saved choices",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837103"
+    },
+    {
+      "id": 48581837128,
+      "name": "V112 hunt closure qualifications",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837128"
+    },
+    {
+      "id": 48581837988,
+      "name": "Reserve hunts — tactics, persistence and browser recipe",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837988"
+    },
+    {
+      "id": 48581837792,
+      "name": "P0 P1 current gameplay coherence",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837792"
+    },
+    {
+      "id": 48581837206,
+      "name": "V180-V186 Yautja official parts, anatomy and build preview",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837206"
+    },
+    {
+      "id": 48581837731,
+      "name": "Biomask fit by actual head",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837731"
+    },
+    {
+      "id": 48581837933,
+      "name": "Life paths V3 — native apprentices, clan chapters and predation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837933"
+    },
+    {
+      "id": 48581837804,
+      "name": "Yautja V25 — Physical Triad Tactical Orders",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837804"
+    },
+    {
+      "id": 48581837773,
+      "name": "Hidden developer travel and isolated sessions",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837773"
+    },
+    {
+      "id": 48581837134,
+      "name": "Consolidated Homeworld saves and planetary layouts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837134"
+    },
+    {
+      "id": 48581837745,
+      "name": "Yautja V26 — Verified Companion Loyalty + Field Mastery",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837745"
+    },
+    {
+      "id": 48581837529,
+      "name": "Yautja Companion Cooperation Combat V23",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837529"
+    },
+    {
+      "id": 48581837242,
+      "name": "Ship motion sprite rendering",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837242"
+    },
+    {
+      "id": 48581837791,
+      "name": "Clan quest dialogue native regressions",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837791"
+    },
+    {
+      "id": 48581837246,
+      "name": "V182 PHG Jotun Shock Gauntlet draft integrity",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837246"
+    },
+    {
+      "id": 48581837717,
+      "name": "V131 Gauntlet hologram dual-view checks",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837717"
+    },
+    {
+      "id": 48581837899,
+      "name": "Clan war — physical RTS and lateral contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837899"
+    },
+    {
+      "id": 48581837349,
+      "name": "Yautja V27–V29 — Companion Combat and Departure",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837349"
+    },
+    {
+      "id": 48581837137,
+      "name": "Life paths V2 — childhood, mentorship and Bad Blood",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837137"
+    },
+    {
+      "id": 48581837273,
+      "name": "Pod atmosphere and remote recovery",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837273"
+    },
+    {
+      "id": 48581837315,
+      "name": "Wolf castle and planetary arrival",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837315"
+    },
+    {
+      "id": 48581837132,
+      "name": "Yautja V23–V25 Cadet Training — station, mentors and movement QA",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837132"
+    },
+    {
+      "id": 48581837686,
+      "name": "Player prosthetics V1 — native medical journey",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837686"
+    },
+    {
+      "id": 48581837642,
+      "name": "Planetary arrival spatial audit",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837642"
+    },
+    {
+      "id": 48581837780,
+      "name": "Yautja V22 Companion Mastery — real campaign QA",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837780"
+    },
+    {
+      "id": 48581837034,
+      "name": "Current asset raccords - equipment and physical supports",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837034"
+    },
+    {
+      "id": 48581837178,
+      "name": "Badlands Prime — native assets, expedition and save continuity",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837178"
+    },
+    {
+      "id": 48581837076,
+      "name": "Modular weapons gameplay and persistence",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837076"
+    },
+    {
+      "id": 48581837894,
+      "name": "V94 transactional exercises and trophy confirmation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837894"
+    },
+    {
+      "id": 48581837656,
+      "name": "PIT riposte, precision and the Masques Brisés prologue",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837656"
+    },
+    {
+      "id": 48581837805,
+      "name": "SPACE-11 Boarding & Extraction QA",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837805"
+    },
+    {
+      "id": 48581837903,
+      "name": "V136 Full Gauntlet Campaign and Build Integration",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837903"
+    },
+    {
+      "id": 48581838026,
+      "name": "V94 campaign routes and bounded cloud transport",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581838026"
+    },
+    {
+      "id": 48581837210,
+      "name": "Homeworld V243 — fieldwork, combat and saved returns",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837210"
+    },
+    {
+      "id": 48581837399,
+      "name": "Produced arsenal asset coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837399"
+    },
+    {
+      "id": 48581837037,
+      "name": "V113/V114 candidate production and immutable workbooks",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837037"
+    },
+    {
+      "id": 48581837031,
+      "name": "Physical ship interior 2.5D",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837031"
+    },
+    {
+      "id": 48581837193,
+      "name": "V113 native PHG-inspired materials and renderer wiring",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837193"
+    },
+    {
+      "id": 48581837053,
+      "name": "V179 PHG detailed sprite prompt fidelity contract",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837053"
+    },
+    {
+      "id": 48581837632,
+      "name": "Yautja face, biomask and stealth V267",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837632"
+    },
+    {
+      "id": 48581837689,
+      "name": "V94 ship training persistence",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837689"
+    },
+    {
+      "id": 48581837918,
+      "name": "Yautja universal pigments and native rendering",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837918"
+    },
+    {
+      "id": 48581837059,
+      "name": "Clan field props — individual sprites and controls",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837059"
+    },
+    {
+      "id": 48581837171,
+      "name": "Ship boarding V2 - escape and return",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837171"
+    },
+    {
+      "id": 48581837324,
+      "name": "V94 regression tests",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837324"
+    }
+  ],
+  "checkRuns": [
+    {
+      "id": 149353644113,
+      "name": "Application compile, types, runtime lint and browser integration",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837324/job/149353644113",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149293737560,
+      "name": "Vercel Preview Comments",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://vercel.com/github",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149288555044,
+      "name": "cadet-training",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837132/job/149288555044",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149282225201,
+      "name": "mastery",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837780/job/149282225201",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149281273438,
+      "name": "Application audit (history)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837324/job/149281273438",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149281273302,
+      "name": "Application audit (models)",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837324/job/149281273302",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149281273252,
+      "name": "Application audit (application)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837324/job/149281273252",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149281272677,
+      "name": "Targeted V94 regressions (not full game QA)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837324/job/149281272677",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149280512223,
+      "name": "Amengi native A01 — full physical route and durable report",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837178/job/149280512223",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149280511737,
+      "name": "Amengi native P01 — full physical route and durable report",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837178/job/149280511737",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149280511079,
+      "name": "Badlands source bytes, real controls and native panorama",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837178/job/149280511079",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277670316,
+      "name": "Full repository TypeScript graph",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837988/job/149277670316",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277669547,
+      "name": "Reserve and legacy regressions, then the real browser recipe",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837988/job/149277669547",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277659422,
+      "name": "spatial",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837642/job/149277659422",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277613900,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837100/job/149277613900",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277604441,
+      "name": "travel",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837773/job/149277604441",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277516313,
+      "name": "verify-campaign-integration",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837745/job/149277516313",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277430023,
+      "name": "ship-motion",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837242/job/149277430023",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277420279,
+      "name": "combat-progression",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837529/job/149277420279",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277419289,
+      "name": "Runtime assets and sequential campaign regressions",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837137/job/149277419289",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277418741,
+      "name": "verify-companion-melee",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837349/job/149277418741",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277415327,
+      "name": "The Isles V277 native receiver",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837076/job/149277415327",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277415318,
+      "name": "weapon-runtime",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837076/job/149277415318",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277414994,
+      "name": "The Isles V277 native multiclient",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837076/job/149277414994",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277414400,
+      "name": "PHG device programming and recovery in native HuntCanvas",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837076/job/149277414400",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277412606,
+      "name": "persistence",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837894/job/149277412606",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277408781,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837103/job/149277408781",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277407267,
+      "name": "regressions",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837792/job/149277407267",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277407034,
+      "name": "gameplay-cloud",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581838026/job/149277407034",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277406548,
+      "name": "Native bodies, save transactions and chapter assets",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837933/job/149277406548",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277406493,
+      "name": "castle-arrival",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837315/job/149277406493",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277406246,
+      "name": "ship-training",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837689/job/149277406246",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277405670,
+      "name": "validate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837549/job/149277405670",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277405443,
+      "name": "Official current runtime candidate and required inventory check",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837034/job/149277405443",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277405277,
+      "name": "Native rules, types, CPU and reproducible workbook",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837128/job/149277405277",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277405262,
+      "name": "boarding",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837171/job/149277405262",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277404933,
+      "name": "Equipment continuity, physical support bindings and native browser evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837034/job/149277404933",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277404824,
+      "name": "Native GameClient skinning, sidecar resume and canopy",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837128/job/149277404824",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277404469,
+      "name": "Mounted hunting controls, guide, lifecycle and durable workshop",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837128/job/149277404469",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277402425,
+      "name": "field-tactics",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837804/job/149277402425",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277400381,
+      "name": "GameClient ship and clan treatment, departure and reload",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837686/job/149277400381",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277400078,
+      "name": "Pigment saves, renderer contracts and Chromium pixels",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837918/job/149277400078",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277399633,
+      "name": "source",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837656/job/149277399633",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277399604,
+      "name": "boarding",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837805/job/149277399604",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277399517,
+      "name": "dialogue",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837791/job/149277399517",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277399296,
+      "name": "asset-coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837399/job/149277399296",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277399174,
+      "name": "Full repository typecheck and production frontend build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837903/job/149277399174",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277399121,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837731/job/149277399121",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277399069,
+      "name": "Single live atlas, preference fallback and projector typecheck",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837717/job/149277399069",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277398895,
+      "name": "physical-contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837899/job/149277398895",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277398489,
+      "name": "pod-systems",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837273/job/149277398489",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277398323,
+      "name": "4 anatomy families, 7 cues, 4 cloaks and 13 optics",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837632/job/149277398323",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277397867,
+      "name": "Verify V182 archive, provisional gallery and unchanged current selection",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837246/job/149277397867",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277397498,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837210/job/149277397498",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277397040,
+      "name": "106 PHG briefs, reproducible docs and JSONL, no fabricated 1to1",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837053/job/149277397040",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277397000,
+      "name": "source-save-and-customizer",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837206/job/149277397000",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277396862,
+      "name": "V113/V114 source cells, native candidate pins and historical preservation",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837037/job/149277396862",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277396835,
+      "name": "integration",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837134/job/149277396835",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277396740,
+      "name": "interior",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837031/job/149277396740",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277396705,
+      "name": "V113 PNG integrity, registration and cosmetic surfaces",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837193/job/149277396705",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    },
+    {
+      "id": 149277396491,
+      "name": "verify-committed-pack",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837059/job/149277396491",
+      "headSha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da"
+    }
+  ],
+  "failures": [
+    {
+      "runId": 48581837529,
+      "workflow": "Yautja Companion Cooperation Combat V23",
+      "jobId": 149277420279,
+      "job": "combat-progression",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837529/job/149277420279",
+      "failedSteps": [
+        "Typecheck all code"
+      ],
+      "category": "typescript-input-scope",
+      "cause": "Four TS2307 errors originate only from the archived compile-diagnostic V284 fixture copied below production. Its relative ../../app imports resolve from the archive instead of repository root.",
+      "correction": "Exclude this exact archived TSX root, preserve its original bytes and keep tests/browser/isles-phg-v284.fixture.tsx included.",
+      "observedTests": {
+        "passed": 132,
+        "failed": 0
+      }
+    },
+    {
+      "runId": 48581837791,
+      "workflow": "Clan quest dialogue native regressions",
+      "jobId": 149277399517,
+      "job": "dialogue",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837791/job/149277399517",
+      "failedSteps": [
+        "Check official current inventory without rewriting evidence"
+      ],
+      "category": "official-inventory-not-admitted",
+      "cause": "The committed current inventory does not match the official V113 generator. Expected 1296281 bytes / bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88; generated candidate 1306469 bytes / 879ee9e458f61b9a94695ae2a654d99fd9eb6ae60e0a947907d4d5464b025848.",
+      "correction": "Preserve protected inventories and candidate. Follow independent review/admission for the exact current source; do not replace historical evidence or suppress the comparison."
+    },
+    {
+      "runId": 48581837717,
+      "workflow": "V131 Gauntlet hologram dual-view checks",
+      "jobId": 149277399069,
+      "job": "Single live atlas, preference fallback and projector typecheck",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837717/job/149277399069",
+      "failedSteps": [],
+      "category": "external-runner-acquisition",
+      "cause": "The job was not started because it repeatedly failed to be acquired (5 attempts).",
+      "annotationVerifiedInBrowser": true,
+      "stepsExecuted": 0,
+      "logAvailability": "GitHub job logs return 404 BlobNotFound",
+      "correction": "A future successful runner allocation is required; no source-level failure was observed."
+    },
+    {
+      "runId": 48581837273,
+      "workflow": "Pod atmosphere and remote recovery",
+      "jobId": 149277398489,
+      "job": "pod-systems",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837273/job/149277398489",
+      "failedSteps": [
+        "Check the reviewed current inventory and preserve an official candidate"
+      ],
+      "category": "official-inventory-not-admitted",
+      "cause": "The committed current inventory does not match the official V113 generator. Expected 1296281 bytes / bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88; generated candidate 1306469 bytes / 879ee9e458f61b9a94695ae2a654d99fd9eb6ae60e0a947907d4d5464b025848.",
+      "correction": "Preserve protected inventories and candidate. Follow independent review/admission for the exact current source; do not replace historical evidence or suppress the comparison."
+    },
+    {
+      "runId": 48581837034,
+      "workflow": "Current asset raccords - equipment and physical supports",
+      "jobId": 149277405443,
+      "job": "Official current runtime candidate and required inventory check",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837034/job/149277405443",
+      "failedSteps": [
+        "Require the committed current inventory to match the official generator"
+      ],
+      "category": "official-inventory-not-admitted",
+      "cause": "The committed current inventory does not match the official V113 generator. Expected 1296281 bytes / bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88; generated candidate 1306469 bytes / 879ee9e458f61b9a94695ae2a654d99fd9eb6ae60e0a947907d4d5464b025848.",
+      "correction": "Preserve protected inventories and candidate. Follow independent review/admission for the exact current source; do not replace historical evidence or suppress the comparison."
+    },
+    {
+      "runId": 48581837076,
+      "workflow": "Modular weapons gameplay and persistence",
+      "jobId": 149277414400,
+      "job": "PHG device programming and recovery in native HuntCanvas",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837076/job/149277414400",
+      "failedSteps": [
+        "Render the separate Crossbolt round through native reload, aim and projectile drawing"
+      ],
+      "category": "failed-native-qualification",
+      "cause": "Native Crossbolt browser report failed two of 17 gates: exact component count in loaded/empty/compact/remote cases; cooldown restores the loaded bolt while the previous shot remains alive.",
+      "correction": "Inspect the original native report and reproduce the affected lifecycle/rendering case; preserve both assertions.",
+      "observedCases": 34,
+      "observedAssets": 56,
+      "missingAssets": [],
+      "failedChecks": [
+        "loaded, empty, compact and remote cases paint exactly the required component count",
+        "native cooldown restores the loaded bolt while the previous shot remains alive"
+      ],
+      "laterIslesV284Step": "skipped"
+    },
+    {
+      "runId": 48581837076,
+      "workflow": "Modular weapons gameplay and persistence",
+      "jobId": 149277415318,
+      "job": "weapon-runtime",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837076/job/149277415318",
+      "failedSteps": [
+        "Exercise PHG mimicry devices, durable programmes, thermal payloads and campaign writes"
+      ],
+      "category": "sparse-checkout-input",
+      "cause": "ENOENT in tests/mimicry-qa-diagnostics-v282.test.mjs:9 reading scripts/qa-hunt-mimicry-management-v276.mjs; the exact file is absent from weapon-runtime sparse checkout but already selected by the native UI job.",
+      "correction": "Add that exact script to weapon-runtime sparse checkout.",
+      "observedTests": {
+        "passed": 516,
+        "failed": 1
+      }
+    },
+    {
+      "runId": 48581837031,
+      "workflow": "Physical ship interior 2.5D",
+      "jobId": 149277396740,
+      "job": "interior",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837031/job/149277396740",
+      "failedSteps": [
+        "Generate and verify the canonical runtime inventory with the official script"
+      ],
+      "category": "official-inventory-not-admitted",
+      "cause": "The committed current inventory does not match the official V113 generator. Expected 1296281 bytes / bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88; generated candidate 1306469 bytes / 879ee9e458f61b9a94695ae2a654d99fd9eb6ae60e0a947907d4d5464b025848.",
+      "correction": "Preserve protected inventories and candidate. Follow independent review/admission for the exact current source; do not replace historical evidence or suppress the comparison."
+    },
+    {
+      "runId": 48581837918,
+      "workflow": "Yautja universal pigments and native rendering",
+      "jobId": 149277400078,
+      "job": "Pigment saves, renderer contracts and Chromium pixels",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837918/job/149277400078",
+      "failedSteps": [
+        "Verify that all arsenal pigments still match their native PNGs"
+      ],
+      "category": "unassigned-native-pigment-sources",
+      "cause": "build-yautja-arsenal-colors.py --check raises ValueError for unassigned source IDs elder-sword-phg, feral-crossbolt-gun-phg, war-club-phg.",
+      "correction": "Explicitly preserve each source identity in the current pigment catalogue and regenerate current palettes/receipts from source PNG bytes."
+    },
+    {
+      "runId": 48581837324,
+      "workflow": "V94 regression tests",
+      "jobId": 149281273302,
+      "job": "Application audit (models)",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837324/job/149281273302",
+      "failedSteps": [
+        "Verify the consolidated runtime inventory and every current V113 model"
+      ],
+      "category": "official-inventory-not-admitted",
+      "cause": "The committed current inventory does not match the official V113 generator. Expected 1296281 bytes / bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88; generated candidate 1306469 bytes / 879ee9e458f61b9a94695ae2a654d99fd9eb6ae60e0a947907d4d5464b025848.",
+      "correction": "Preserve protected inventories and candidate. Follow independent review/admission for the exact current source; do not replace historical evidence or suppress the comparison."
+    },
+    {
+      "runId": 48581837324,
+      "workflow": "V94 regression tests",
+      "jobId": 149353644113,
+      "job": "Application compile, types, runtime lint and browser integration",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837324/job/149353644113",
+      "failedSteps": [
+        "Require every independent application audit group"
+      ],
+      "category": "dependent-aggregate-gate",
+      "cause": "Application audit (models) failed its official inventory comparison; Application audit (application), Application audit (history) and Targeted V94 regressions succeeded.",
+      "correction": "Require the independent audit groups to pass; do not bypass the aggregate gate."
+    }
+  ],
+  "inventoryCandidate": {
+    "generator": "scripts/snapshot-runtime-v113.mjs",
+    "sourceCommit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+    "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "admission": "pending-independent-review",
+    "runtimeFiles": 6742,
+    "runtimeBytes": 2764309338,
+    "bytes": 1306469,
+    "sha256": "879ee9e458f61b9a94695ae2a654d99fd9eb6ae60e0a947907d4d5464b025848",
+    "committedInventoryUnchanged": true,
+    "completeInventoryInArtifact": true,
+    "admittedInventorySelfReference": false
+  },
+  "vercel": {
+    "id": "dpl_HSY5b61dWXiYBcNVFpctoFWDEqDC",
+    "project": "yautja-la-longue-chasse",
+    "url": "https://yautja-la-longue-chasse-5nthrg6ak-darknigthmares-projects.vercel.app",
+    "inspectorUrl": "https://vercel.com/darknigthmares-projects/yautja-la-longue-chasse/HSY5b61dWXiYBcNVFpctoFWDEqDC",
+    "state": "READY",
+    "target": null,
+    "source": "git",
+    "commit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+    "branch": "feat/phg-vocalisations-continuation-v278-20261210",
+    "readyAt": "2026-12-10T15:56:07.550Z",
+    "aliasError": null,
+    "githubStatus": "success",
+    "deployedBrowserVerified": false
+  },
+  "artifacts": [
+    {
+      "id": 16429281501,
+      "name": "isles-v277-multiclient",
+      "bytes": 2333299,
+      "expired": false,
+      "createdAt": "2026-12-10T16:44:44Z"
+    },
+    {
+      "id": 16428203361,
+      "name": "isles-v277-receiver",
+      "bytes": 1027527,
+      "expired": false,
+      "createdAt": "2026-12-10T16:43:08Z"
+    },
+    {
+      "id": 16427272961,
+      "name": "phg-native-ui-v284",
+      "bytes": 4849414,
+      "expired": false,
+      "createdAt": "2026-12-10T16:38:31Z"
+    },
+    {
+      "id": 16427765102,
+      "name": "asset-raccords-native-e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+      "bytes": 15407108,
+      "expired": false,
+      "createdAt": "2026-12-10T16:25:06Z"
+    },
+    {
+      "id": 16427078208,
+      "name": "asset-raccords-runtime-e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+      "bytes": 1321395,
+      "expired": false,
+      "createdAt": "2026-12-10T16:27:34Z"
+    }
+  ],
+  "limits": [
+    "No workflow rerun, commit, branch update or deployment was performed during this audit.",
+    "The native Isles V284 step following Crossbolt was skipped in this CI run.",
+    "Vercel READY establishes deployment completion, not browser gameplay qualification.",
+    "The generated inventory candidate remains non-admitted.",
+    "No private user addresses, credentials or signed download URLs are retained in this report."
+  ]
+}

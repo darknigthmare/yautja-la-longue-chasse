@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "role": "Independent audio source provenance and CI integration reviewer; not author of the transition or reviewed workflow changes",
+  "reviewedAtUtc": "2026-12-10T12:19:56.719067+00:00",
+  "sourceBaseCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+  "decision": "APPROVED",
+  "blockingFindings": [],
+  "reviewedSourceHashes": {
+    "scripts/lib/runtime-audio-sound-v281.mjs": "286734fe9de8de2366d6b9ea97f0ae16fb716e16acbc6985c53290f1013f02b5",
+    "scripts/materialize-bible-runtime-20261203.mjs": "81fb6e6ee387855be4cb45463f8dec7561684998b9d4458384aad423519cc7b1",
+    "tests/runtime-audio-mimicry-20261209.test.mjs": "32439320fbab30d558a2207f1ddb1d9102e8b6dae2015b8584d76a10457e2283",
+    ".github/workflows/assets-raccords-20261120.yml": "ed6ecac7e5b0d8ec63e3ff7c151cd2d168359a4a60ec5572ac103da3c73f044d",
+    ".github/workflows/hunt-closure-v112.yml": "bcaa1208705d1a3aaa8fdbefa3ae5073e9b2abe2b0203b79d6c56d61c8c58cb9",
+    "scripts/runtime-v113-inputs.json": "08df58dfb0166846e3d345be00969c9bdeb161d81fcb5d8130fb0c628db6ba2e"
+  },
+  "previousReview": {
+    "path": "production/phg-mimicry-arsenal-20261210/v281/qualification/review-ci-audio-independent.json",
+    "sha256": "85a453d65a5fbf070de651f47f7efd17dca093e341c25e36e4108d78eb031ad4",
+    "scope": "The earlier 5-workflow/CLI/browser-code review remains preserved. This review covers the additional audio source transition, its 2 workflows and the final tenth declaration addition."
+  },
+  "executedChecks": {
+    "command": "node --test --test-reporter=spec tests/runtime-audio-mimicry-20261209.test.mjs",
+    "tests": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "log": "independent-audio-source-transition-tests.log",
+    "logSha256": "32b0860c93c75da0e883d43986c4ccb734915489964bbd35d49ed82b948f87da",
+    "yamlParsed": 2
+  },
+  "verifiedPins": {
+    "sourceCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+    "sourceTree": "15225d7edb549e61b629f047ac1e2d59cd9a62f9",
+    "sourceParent": "0d4edafb8f22e1d61247e94b7f127600c6ca77c8",
+    "sourceObjectBytes": 742,
+    "sourceObjectSha256": "89999a1f1fb89d1b550f1ff9e5e5197d13c08c928810080781f0cb4809d9b014",
+    "currentSoundBytes": 56059,
+    "currentSoundSha256": "6b9383109dec0eee651e03f9c85ca405c58d32125e43b16331c945864e999fd1",
+    "currentSoundGitBlob": "88393c48a18ab5cc166896aae724a5d981c51562",
+    "manifestSha256": "39044a0518b9accf6a9344c9ba9d019b2d00aa047a3b3a6110c9a8d0582f4806",
+    "slots": 81,
+    "recordings": 41
+  },
+  "declaration": {
+    "count": 3067,
+    "added": [
+      ".github/workflows/clan-quest-dialogue.yml",
+      ".github/workflows/pod-systems.yml",
+      ".github/workflows/ship-interior-25d.yml",
+      "app/game/isles/islesVocalOcclusionV281.ts",
+      "scripts/lib/runtime-audio-sound-v281.mjs",
+      "scripts/materialize-current-source-inputs-v281.mjs",
+      "scripts/qa-isles-vocal-occlusion-v281.mjs",
+      "tests/isles-vocal-occlusion-v281.test.mjs",
+      "tests/phg-device-lifecycle-native-v281.test.mjs",
+      "tests/runtime-declared-source-ci-v281.test.mjs"
+    ],
+    "removed": [],
+    "duplicateCount": 0
+  },
+  "reviewConclusions": [
+    "The raw published V280 commit object, parent, tree and sound bytes independently match the pinned identities; the source diff only adds selection of the existing effects or music bus to scene-owned audio.",
+    "Both actual integration call sites bind the parent and current source to exact sound, producer and manifest blobs. Current HEAD must preserve the published V280 sound source and the pinned atomic producer.",
+    "The additive verifier reexecutes all historical 56/57/78/81-slot verifications and returns the earlier content and producer receipts unchanged. It reproduces exactly the same manifest from the current source with write:false.",
+    "All 41 recording pins remain exact. Tests reject stale HEAD, changed source, fabricated commit provenance, missing or corrupted Congo recordings and changed original recordings.",
+    "The new module is included in the final 3067-path runtime declaration. Both affected workflows include /scripts/ in sparse checkout; all required source commits are hydrated before exact object verification.",
+    "The two Assets uploads retain the new standalone audio-slot-source-transition-v281.json. The materialization report also embeds the additive receipt; Hunt Closure reports it in its exact materializer output.",
+    "The original audio admission/generation/mimicry verifier modules, sound.ts, atomic producer, manifest and protected inventory directories have no working diff from HEAD.",
+    "The author qualification honestly preserves the first local sparse preflight failure. The independent final run passed all 13 tests including extraction and execution of the actual Hunt Closure preflight without weakening assertions."
+  ],
+  "limits": [
+    "No official candidate inventory is admitted by this review.",
+    "This is source provenance and manifest-byte reproduction, not a new browser/audio playback or artwork qualification.",
+    "The actual Hunt Closure preflight is executed before its sparse checkout mutation. Full GitHub jobs and the multi-gigabyte materialization were not rerun by this reviewer."
+  ]
+}

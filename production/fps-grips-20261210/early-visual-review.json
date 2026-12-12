@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "scope": "Read-only visual review of a few unqualified iterative raw PNGs. It is not human franchise validation or final-source qualification.",
+  "status": "ITERATIVE_FINDINGS_NOT_A_GLOBAL_PASS",
+  "goalSatisfied": false,
+  "observations": [
+    {
+      "file": "baseline-exploratory/grip-weapon-rifle-classic-desktop-rest-idle-default.png",
+      "result": "REJECTED_GENERIC_GRIP",
+      "finding": "Generic fists do not enclose the actual separate vertical handles. Parts of the native illustration cross the finger mass."
+    },
+    {
+      "file": "baseline-exploratory/grip-weapon-plasma-caster-classic-desktop-rest-idle-default.png",
+      "result": "REJECTED_CANNON_POV",
+      "finding": "Front aperture faces the observer and a very large side-view mount occupies the left sight picture. Bore-line convergence alone is not the required rear/dorsal POV."
+    },
+    {
+      "file": "cannon-framing-preflight-01/grip-weapon-plasma-caster-classic-portrait-tall-rest-idle-default.png",
+      "result": "REJECTED_FRAMING_REGRESSION",
+      "finding": "The bounded projection leaves an almost edge-on wire/fragment rather than a legible tube. Nonzero pixels are insufficient. Sent to renderer and cannon owners for rejection/rework."
+    },
+    {
+      "file": "classic-a-composition-01/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-idle-default.png",
+      "result": "REJECTED_HANDLE_PLANE",
+      "finding": "New trigger-hand source is really used, but the gun handle is foreshortened along the barrel plane, leaving a metal plate across palm/wrist and the index far from its command area."
+    },
+    {
+      "file": "classic-composition-02/grip-weapon-combistick-classic-desktop-rest-idle-default.png",
+      "result": "IMPROVED_WORKING_CONTACTS",
+      "finding": "Two distinct hand roles visibly meet the same shaft. Both forearms continue out of the lower frame. This observation does not certify the exact licensed stance or every combistick variant."
+    },
+    {
+      "file": "classic-composition-02/grip-weapon-sword-classic-desktop-rest-idle-default.png",
+      "result": "IMPROVED_WORKING_CONTACTS",
+      "finding": "Vertical hand encloses the actual hilt and fingers redraw in front of it; blade points upward and only its distant end leaves the frame. Not a canonical physical-scale certificate."
+    },
+    {
+      "file": "classic-composition-02/grip-weapon-smart-disc-classic-desktop-rest-idle-default.png",
+      "result": "IMPROVED_DISTINCT_PINCH",
+      "finding": "Rim/aperture pinch is visibly distinct from the old full fist, with a separate relaxed left hand. The low-resolution native disc and its exact movie handling remain unvalidated."
+    },
+    {
+      "file": "classic-composition-02/grip-weapon-yautja-bow-classic-desktop-rest-idle-default.png",
+      "result": "IMPROVED_DISTINCT_BOW_HANDS",
+      "finding": "Bow grip and string hand are visibly different source cells with continuous forearms. Exact finger/string/nock contact still requires close artistic review, not merely a source-point coincidence."
+    },
+    {
+      "file": "classic-a-composition-01/grip-weapon-wristblades-classic-desktop-rest-idle-default.png",
+      "result": "REVIEWED_BRACED_STUDY",
+      "finding": "Closed braced hand, wrist hardware and forearm are continuous in the visible region. Existing blade/housing art is not requalified as movie1:1."
+    },
+    {
+      "file": "wolf-rigid-preflight-01/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-idle-default.png",
+      "result": "HANDLE_IMPROVED_AIM_ORIENTATION_REJECTED",
+      "finding": "Rigid source transform restores a vertical grip in the hand and removes the earlier slab across the wrist. However the displayed barrel projects beyond the vanishing point toward the far left; the reticle lies between the apparent rear and mouth. This remains a mirrored lateral source study rather than a faithful POV."
+    },
+    {
+      "file": "anatomy-preflight-01/grip-weapon-yautja-bow-avp-desktop-rest-idle-default.png",
+      "result": "REVIEWED_FAMILY_STUDY_CONTACT_UNCERTAINTY",
+      "finding": "AVP bow grip and separate string pinch visibly use different measured atlas cells, with continuous arm exits. String crosses the pinch opening, but exact finger/string/nock contact is not certified."
+    },
+    {
+      "file": "anatomy-preflight-01/grip-weapon-sword-feral-desktop-rest-idle-default.png",
+      "result": "REVIEWED_FAMILY_HILT_CONTACT",
+      "finding": "Feral palm and fingers surround the vertical native hilt, with foreground fingers in front of the handle. Both arms leave the lower frame without an exposed source cut in this view. The native blade source and anatomical movie likeness remain unvalidated."
+    },
+    {
+      "file": "contact-fit-preflight-01/grip-weapon-rifle-classic-desktop-rest-idle-default.png",
+      "result": "REJECTED_RIFLE_HANDLE_AND_SUPPORT",
+      "finding": "New right trigger and left support sprites are decoded, but Broken Tusk rifle remains projected as a lateral plate/crosspiece through the wrist region. Its sling crosses the finger mass and no coherent handle plus fore-end hold is visible."
+    },
+    {
+      "file": "rifles-source-preflight-01/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png",
+      "result": "REJECTED_RIFLE_FLOATING_SUPPORT",
+      "finding": "The support hand closes in empty space while the flat lateral rifle lies diagonally under the trigger hand. Source contacts and role names do not produce a visible two-handed grip."
+    },
+    {
+      "file": "rifles-source-preflight-01/grip-model-fugitive-lab-rifle-neca-classic-desktop-rest-idle-default.png",
+      "result": "REJECTED_RIFLE_HANDLE_PLANE",
+      "finding": "The open support palm sits above the thin projected rifle body and the trigger hand intersects a long lateral shape. A readable fore-end and trigger/handle arrangement is not established."
+    },
+    {
+      "file": "wolf-coupled-preflight-02/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-idle-default.png",
+      "result": "IMPROVED_WORKING_RIGID_STUDY_NOT_CANONICAL_POV",
+      "finding": "Moving and rolling the entire hand/gun pair restores a visible handle and points the apparent barrel forward toward the reticle instead of extending past it away from the target. The source remains mirrored lateral artwork, the front opening still shows, and a large body occupies part of the central sight area. Only a bounded source-study improvement is observed."
+    },
+    {
+      "file": "wolf-coupled-preflight-02/grip-model-wolf-plasma-pistol-avpr-classic-portrait-short-rest-idle-default.png",
+      "result": "REVIEWED_RIGID_STUDY_PORTRAIT",
+      "finding": "The barrel is legible and the central sight area remains clear. The grip and hand partly leave the lower/right frame, with the arm cut outside it. This is not new rear/dorsal art or a movie-faithful stance."
+    },
+    {
+      "file": "cannon-rigid-preflight-02/grip-weapon-plasma-caster-classic-desktop-rest-idle-default.png",
+      "result": "BOUNDED_SOURCE_FRAMING_IMPROVED_CANON_POV_BLOCKED",
+      "finding": "The native source is now a legible uniform-scale tube at the left edge rather than a large support or edge-on needle. The painted front aperture still faces the observer, so it cannot satisfy rear/dorsal POV1:1."
+    },
+    {
+      "file": "anatomy-preflight-01/grip-weapon-yautja-bow-feral-desktop-rest-idle-default.png",
+      "result": "REVIEWED_IDLE_ONLY_CONTINUOUS_FAMILY_STUDY",
+      "reviewer": "fps_grips_reference_docs, read-only review against original feral-c source",
+      "finding": "No cut digit or neighbouring-cell fragment is visible; wrists and forearms continue to the lower edges. The right C0 hand leaves a string corridor between fingers/thumb. This idle view does not establish string tension, nock/arrow contact or the variable C1/C2 cuts."
+    },
+    {
+      "file": "rifle-long-arm-preflight-02/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png",
+      "result": "REJECTED_ISOLATED_FOREARM_CUT",
+      "finding": "The new exact-profile left hand meets the rifle fore-end, but the forearm ends with a clear visible cut inside the viewport, leaving a floating arm. Exit endpoints remain at y645/y705 in a 720px surface. A measured source-width fit cannot override the arm-continuity criterion."
+    },
+    {
+      "file": "rifle-long-arm-preflight-02/grip-model-emissary-neca-rifle-classic-portrait-short-rest-idle-default.png",
+      "result": "REJECTED_ISOLATED_FOREARM_CUT",
+      "finding": "The left forearm again ends inside the 608px surface (exit y506/y531). The source is really drawn, but it cannot be accepted as an immersive continuous arm."
+    },
+    {
+      "file": "rifle-long-arm-preflight-02/grip-weapon-rifle-classic-desktop-rest-idle-default.png",
+      "result": "HANDLE_CONTACT_IMPROVED_HAND_PROPORTIONS_REJECTED",
+      "finding": "The new long left hand visibly encloses the Broken Tusk forward grip and leaves its cut far outside the viewport. However the left hand is disproportionately large relative to the right, covers most of the useful rifle body and still produces a conspicuous perspective mismatch. The 79px native handle versus 34px source corridor fit does not certify anatomical scale."
+    },
+    {
+      "file": "rifle-long-arm-preflight-03/grip-weapon-rifle-classic-desktop-rest-attack-default.png",
+      "result": "PROPORTIONS_AND_CONTACT_IMPROVED_BOUNDED_2D_STUDY",
+      "finding": "The long left-hand source now uses the explicit opposite-hand palm-to-wrist estimate rather than the narrow-gap width proxy. Both hands have compatible proportions and visibly enclose the two green grips. This is still a lateral 2D study, not a licensed physical-scale or rear/dorsal POV certificate."
+    },
+    {
+      "file": "rifle-long-arm-preflight-03/grip-weapon-rifle-classic-portrait-short-rest-attack-default.png",
+      "result": "REJECTED_DYNAMIC_FOREARM_CUT",
+      "finding": "At the exact illustrative native attack=0.5, with vanishingPoint=(0.5,0.44), width390 and height608, the left complete-cut endpoint is (15.33,599.34). The source ends visibly8.66px inside the viewport. Rejected even though the primary-only coupledPose flag reported its own exit outside. Final QA now checks both actual hand cuts with the existing8px margin."
+    },
+    {
+      "file": "rifle-long-arm-preflight-03/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png",
+      "result": "REVIEWED_IDLE_BOUNDED_2D_STUDY",
+      "reviewer": "fps_grips_reference_docs",
+      "finding": "The revised left C-wrap surrounds the folded forward grip, with compatible two-hand proportions and a continuous arm exiting below. The left wrist is heavily occluded and full continuity cannot be visually inspected through the body/magazine. No certification of action or1:1."
+    }
+  ],
+  "unreviewed": "Other models, anatomy/action combinations and exact source contacts are not accepted by these observations. Final captures need frozen runtime/registry/art manifest and their own bounded review."
+}

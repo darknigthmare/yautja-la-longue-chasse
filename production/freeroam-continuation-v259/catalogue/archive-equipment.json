@@ -1,0 +1,53 @@
+{
+  "version": 259,
+  "note": "Archives raccordées séparément des références officielles. Ces deux sources ne sont pas ajoutées au total du catalogue officiel.",
+  "count": 2,
+  "entries": [
+    {
+      "sourceId": "archive-20261204:jungle-knee-guard-left",
+      "label": "Jungle — étude gauche",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-knee-guard-left.png",
+      "sha256": "9dc876eeacf9baffb915d6c4af19c338047844890b2c08e1f8ccd576281f83f7",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 1278207,
+      "sourceManifest": "app/game/data/archiveRecoveredSprites20261204.json",
+      "status": "accessoire-raccorde-selection-independante",
+      "slots": [
+        "back",
+        "front"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "note": "Forme triangulaire arrondie conservée ; bombé, relief et patine restent interprétés. Le nom gauche identifie la source, pas un côté imposé au squelette.",
+      "limits": [
+        "Étude générée non validée artistiquement.",
+        "L'orientation et l'échelle sont une adaptation au rig du jeu.",
+        "Aucune nouvelle référence canonique n'est ajoutée au catalogue officiel."
+      ]
+    },
+    {
+      "sourceId": "archive-20261204:jungle-knee-guard-right",
+      "label": "Jungle — étude droite",
+      "src": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-knee-guard-right.png",
+      "sha256": "545bc54300416b211cda128a5c216f512652e9fbb235ac17db37c4bbd6e5fff1",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 1693284,
+      "sourceManifest": "app/game/data/archiveRecoveredSprites20261204.json",
+      "status": "accessoire-raccorde-selection-independante",
+      "slots": [
+        "back",
+        "front"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "note": "Coque arrondie et arête diagonale conservées ; volume et usure restent interprétés. Le nom droite identifie la source, pas un côté imposé au squelette.",
+      "limits": [
+        "Étude générée non validée artistiquement.",
+        "L'orientation et l'échelle sont une adaptation au rig du jeu.",
+        "Aucune nouvelle référence canonique n'est ajoutée au catalogue officiel."
+      ]
+    }
+  ]
+}

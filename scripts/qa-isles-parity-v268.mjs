@@ -69,7 +69,7 @@ try{
   const quit=async()=>{await settleNative();await page.getByRole('button',{name:'Quitter',exact:true}).click();await settleNative();};
   const state=()=>page.evaluate(()=>{const q=window.__islesV1;return{actor:q.actor(),equipment:q.equipment(),leap:q.leap(),vision:q.vision(),paused:q.paused(),mask:q.mask(),seconds:q.seconds(),face:q.face(),stats:q.stats()};});
   const shot=async(name,ui=false)=>{
-    const bytes=ui?await page.screenshot():Buffer.from((await page.locator('[data-isles-play-v1] > canvas').evaluate(canvas=>canvas.toDataURL('image/png'))).split(',')[1],'base64');
+    const bytes=ui?await page.screenshot():Buffer.from((await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').evaluate(canvas=>canvas.toDataURL('image/png'))).split(',')[1],'base64');
     await writeFile(resolve(out,name+'.png'),bytes);report.captures.push({file:name+'.png',sha256:createHash('sha256').update(bytes).digest('hex')});return bytes;
   };
   const start=async kind=>{
@@ -79,7 +79,7 @@ try{
     await page.waitForFunction(()=>window.__islesV1?.stats().hunterReady,null,{timeout:240000});
     await page.waitForFunction(()=>window.__islesV1.seconds()>.1);
     assert.equal((await state()).stats.hunterMissing,0,'native modular assets must all load');
-    await page.locator('[data-isles-play-v1] > canvas').focus();
+    await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();
     const response=await manifest;assert.equal(response.status(),200);assert.equal(await response.finished(),null);
   };
   await page.goto(origin,{timeout:240000});await page.bringToFront();
@@ -160,7 +160,7 @@ try{
   await page.keyboard.press('KeyQ');await page.locator('[data-isles-support-panel]').waitFor();
   await page.getByRole('button',{name:'Tenir',exact:true}).first().click();
   await page.waitForFunction(()=>window.__islesV1.support().companions[0].order==='hold');
-  assert.equal(await page.locator('[data-isles-play-v1] > canvas').evaluate(canvas=>document.activeElement===canvas),true,'pointer order must return keyboard movement focus');
+  assert.equal(await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').evaluate(canvas=>document.activeElement===canvas),true,'pointer order must return keyboard movement focus');
   await page.getByRole('button',{name:'Tenir',exact:true}).first().focus();await page.keyboard.press('Enter');
   assert.equal(await page.getByRole('button',{name:'Tenir',exact:true}).first().evaluate(button=>document.activeElement===button),true,'keyboard button activation preserves panel focus');
   await shot('10-owned-native-support',true);
@@ -195,7 +195,7 @@ try{
   // Place the player beside an existing living animal; no corpse, damage or prize is fabricated.
   const animal=await page.evaluate(()=>{const q=window.__islesV1,f=q.free(),a=f.npcs.find(n=>n.role==='animal'&&n.state!=='dead'&&n.type==='jaguar')??f.npcs.find(n=>n.role==='animal'&&n.state!=='dead');
     if(!a)throw Error('Real free-hunt fauna did not spawn');q.place(a.x,a.z-1.6);q.actor().facing=0;return{id:a.id,type:a.type,health:a.health};});
-  await page.locator('[data-isles-play-v1] > canvas').focus();await page.keyboard.press('KeyN');
+  await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();await page.keyboard.press('KeyN');
   await page.waitForFunction(()=>window.__islesV1.fieldView().wristcomp.journal.length>0);
   await page.keyboard.press('KeyI');await page.locator('[data-isles-field-panel]').waitFor();
   await page.getByRole('button',{name:'Marquer',exact:true}).first().click();
@@ -206,7 +206,7 @@ try{
   for(let blow=0;blow<12;blow++){
     const alive=await page.evaluate(id=>{const q=window.__islesV1,a=q.free().npcs.find(n=>n.id===id);if(!a||a.state==='dead')return false;q.place(a.x,a.z-1.2);q.actor().facing=0;return true;},animal.id);
     if(!alive)break;
-    await page.locator('[data-isles-play-v1] > canvas').focus();await page.keyboard.press('KeyE');await page.waitForTimeout(600);
+    await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();await page.keyboard.press('KeyE');await page.waitForTimeout(600);
   }
   assert.equal(await page.evaluate(id=>window.__islesV1.free().npcs.find(n=>n.id===id)?.state,animal.id),'dead');
   await page.evaluate(id=>{const q=window.__islesV1,a=q.free().npcs.find(n=>n.id===id);q.place(a.x,a.z-1);},animal.id);

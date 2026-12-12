@@ -1,0 +1,69 @@
+✔ freshly launched Combistick hits an exposed audio-decoy during its initial grace (19.852759ms)
+✔ freshly launched Combistick hits an exposed snare during its initial grace (8.719404ms)
+✔ freshly launched Combistick hits an exposed motion-sensor during its initial grace (4.541502ms)
+✔ launch grace excludes only the containing device and preserves the next device and wall contacts (11.425739ms)
+✔ native blade contact neutralizes audio-decoy once, only in active frames, including after resume (18.538708ms)
+✔ native blade contact neutralizes snare once, only in active frames, including after resume (13.608803ms)
+✔ native blade contact neutralizes motion-sensor once, only in active frames, including after resume (9.330105ms)
+✔ native blades require actual device overlap and an unblocked path for both orientations (27.319693ms)
+✖ devices and actors share nearest contact order and the same per-swing limit across resume (7.463095ms)
+✖ a native corpse-attached emitter is neutralized by its real blade contact without harming the corpse (5.014662ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 8
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3574.524769
+
+✖ failing tests:
+
+test at tests/phg-device-contact-native-v279.test.mjs:189:1
+✖ devices and actors share nearest contact order and the same per-swing limit across resume (7.463095ms)
+  AssertionError [ERR_ASSERTION]: the farther device lies beyond the shared hit budget
+  + actual - expected
+  
+  + 'snare:0'
+  - 'snare:1'
+           ^
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/phg-device-contact-native-v279.test.mjs:203:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'snare:0',
+    expected: 'snare:1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/phg-device-contact-native-v279.test.mjs:217:1
+✖ a native corpse-attached emitter is neutralized by its real blade contact without harming the corpse (5.014662ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/phg-device-contact-native-v279.test.mjs:232:46)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,19 @@
+{
+  "baseRef": "b0e1d1af03a3f3b27cba692e41832bb583cad14f",
+  "base": "b0e1d1af03a3f3b27cba692e41832bb583cad14f",
+  "head": "b0e1d1af03a3f3b27cba692e41832bb583cad14f",
+  "targets": [
+    "app/game/HuntCanvas.tsx"
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "85e6a68cb2afca396e40eb6facc5651cc0c1070e860fe09d051fda39ee0de006"
+  },
+  "workers": [
+    {
+      "id": "remaining",
+      "targets": [
+        "app/game/HuntCanvas.tsx"
+      ]
+    }
+  ]
+}

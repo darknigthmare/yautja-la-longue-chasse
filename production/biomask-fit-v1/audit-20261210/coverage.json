@@ -1,0 +1,763 @@
+{
+  "schemaVersion": 1,
+  "scope": "Selectable fit inventory and historical browser-case evidence; no new rendering or artistic qualification.",
+  "generator": {
+    "path": "scripts/audit-biomask-fit-coverage-v1.mjs",
+    "sha256": "539e3f8dc21cfe8cd59e4197f91a06cf184daffb0523ed83cff1c0a04b418b72"
+  },
+  "catalogueSources": {
+    "binding": "Imported source bytes verified against the report commit and its recorded working-source hashes.",
+    "snapshotSha256": "d608dac485a41af5407f75af5d67bcf12c67611964a496434b36b0de2761935c",
+    "files": [
+      {
+        "path": "app/game/biomaskCatalogueV62.ts",
+        "bytes": 4950,
+        "sha256": "f3f32609f9eb67d92ab1f1cccfacedd8c06dcb530cafcb3bb80b5d6440b8359b",
+        "gitBlob": "cfb3fee887c499727f17e6610a5efbd9e55ed476"
+      },
+      {
+        "path": "app/game/biomaskEditions.ts",
+        "bytes": 1541,
+        "sha256": "3334ce3d51846a571e7ad29874116d0f61620d24cd5b7ebdacf5fa9e760e8041",
+        "gitBlob": "c943c04457f8053bc6e0bbee1f2187cfb35621cc"
+      },
+      {
+        "path": "app/game/biomaskFitProfilesV1.ts",
+        "bytes": 7004,
+        "sha256": "8d264a8e24e4b09dfb731b257b56e39f8172c1eef01a646912cce488d1783cfc",
+        "gitBlob": "6034055ebe65d0d0467c44e12b74925a9cd0571a"
+      },
+      {
+        "path": "app/game/conceptBiomasksV133.ts",
+        "bytes": 408,
+        "sha256": "0604a2a5d9572c2b5eb448a82150005e4972a7548885e284d525b3ab933c2d60",
+        "gitBlob": "fdc147e0bb019cd4a7c32311f70b03a177ea5805"
+      },
+      {
+        "path": "app/game/conceptMaskFitV137.ts",
+        "bytes": 1406,
+        "sha256": "cd93ef3e19eb8d78b91bd06d0d2cd9b015f3ba57f7362f16caeb5cf1c737afc3",
+        "gitBlob": "75dde3176a69daf27d59736c7243c9288da40290"
+      },
+      {
+        "path": "app/game/data/biomaskEditions.json",
+        "bytes": 447110,
+        "sha256": "b45049490cae09d6f4690e5b971edd3a45190005fbdcb7fc6256d52eaba70ead",
+        "gitBlob": "ea872545443a44b998d25c609bd8afe530331e05"
+      },
+      {
+        "path": "app/game/data/biomaskEditionsArchives.json",
+        "bytes": 131935,
+        "sha256": "cf7eb9652ef6d2a8e97ce1303c6e2b5b7a85bfb562bb89d6336b7c0121880e21",
+        "gitBlob": "8f2c770eb44b7cc09506ec434ac070cad5bc6618"
+      },
+      {
+        "path": "app/game/data/biomaskFitCatalogueV1.json",
+        "bytes": 43,
+        "sha256": "74c84379139321d7e25daf6075bab596ad85bdd7d8f669a4b0ed702630f56b20",
+        "gitBlob": "039eb8f703530659f7001fbaa8834400935e268b"
+      },
+      {
+        "path": "app/game/data/biomaskSocket.json",
+        "bytes": 46076,
+        "sha256": "f5309c1aaaef1e6001332badbba9b107db1191a31fe3e738a8cca3d9866f6840",
+        "gitBlob": "95e799a695cdf1a0f29d9b793bd4afa992b47023"
+      },
+      {
+        "path": "app/game/data/conceptBiomasksV133.json",
+        "bytes": 3575,
+        "sha256": "6c827ff1ad772883c74cffc3158f5558feec8a42f12ec1ddbaea34a15b5c040b",
+        "gitBlob": "66cc1c71a868bbc871f313cf8e54cc2c0b78686b"
+      },
+      {
+        "path": "app/game/data/decalCatalogV133.json",
+        "bytes": 23194,
+        "sha256": "96e234f6d88e067aecb1543d0db56d1dcc88c94e3b7830164a26eb945ead886e",
+        "gitBlob": "337c68eafea9982c9e1d3ea3ea01401025b021a3"
+      },
+      {
+        "path": "app/game/data/feralBackpackV253.json",
+        "bytes": 1797,
+        "sha256": "731c94afe8a290d86c22b933ef433626a3d5f330d9be509bcffb8ba7502de5ad",
+        "gitBlob": "3c007957be1bb40bac7ef9bd94af47f9b4058aab"
+      },
+      {
+        "path": "app/game/data/phgBiomaskV132Catalog.json",
+        "bytes": 1486,
+        "sha256": "15be8e3a86cc4ecb94d654f427eb7ef5e46871ee30d02d18e637ea8b08f02c81",
+        "gitBlob": "8f48c5c9bf23e353be2dfb446c829b666900308a"
+      },
+      {
+        "path": "app/game/data/phgBiomaskV132Installed.json",
+        "bytes": 263,
+        "sha256": "af3296695e42490273a109be97d9daf4f0b72bfb4077cc2ccb3825cfbecb6dc8",
+        "gitBlob": "9fc603fc74ee2a5e24168f7dd3f0d9fce2ca6a30"
+      },
+      {
+        "path": "app/game/data/phgDriveV120Catalog.json",
+        "bytes": 98166,
+        "sha256": "57e2c6adc17e632287600392aabbcd6e477dd5ec39eda33ff4fb24bf54ad5e0f",
+        "gitBlob": "41f8d35bad7507bce57ac6ece542777930518f61"
+      },
+      {
+        "path": "app/game/data/phgDriveV120Installed.json",
+        "bytes": 76,
+        "sha256": "cdce8eb35001650de1739e6c275f3f121ed333dcdadb169fd48b982c4e4541eb",
+        "gitBlob": "4c1fe259cbc18563e56aad5cc6e85942cebeae2c"
+      },
+      {
+        "path": "app/game/data/phgPatchV129References.json",
+        "bytes": 2405,
+        "sha256": "3982538a2582241b68eef0e7f309431c51f34ddc118cd7894f786a519b06af25",
+        "gitBlob": "7c02de90ba7e5382a92ca59700dc3ea235ff1173"
+      },
+      {
+        "path": "app/game/data/phgRecentV126Catalog.json",
+        "bytes": 2401,
+        "sha256": "6d1e2b5e5930ee384a52e2a69663aeefd5b3d2e744ca795f16ad978de18be9e7",
+        "gitBlob": "62246d93a432502d6908125c897a411631d226b4"
+      },
+      {
+        "path": "app/game/data/phgRecentV126Installed.json",
+        "bytes": 277,
+        "sha256": "2d212ba3b24e253675c4b480c1382fc051e9b64aec39b3e6b05948ab7b10ab59",
+        "gitBlob": "c3bb9ddd3c7177207999b92e02cf19548764c6f8"
+      },
+      {
+        "path": "app/game/data/userHunterVariants.json",
+        "bytes": 1485855,
+        "sha256": "bbd505ab56997ee7db7d476b8592672af86026f93f206ade3b39c26651ea6442",
+        "gitBlob": "cc3b03dcbcbd681f58898ab33c3752f90caa176f"
+      },
+      {
+        "path": "app/game/hunterBodyIdentityV253.ts",
+        "bytes": 1936,
+        "sha256": "0968f1a44426f3b81d6d77b9ce49e4648eba0fb41a3c3f44b365dcb1def0c1d7",
+        "gitBlob": "76f662dec51f06594cb562f8fa7dc6ee2648c5c3"
+      },
+      {
+        "path": "app/game/hunterChromaticsV113.ts",
+        "bytes": 28651,
+        "sha256": "de376a5e48991493ef462cba96446bec2f80670e6265a591df4d5cb09d0be0d4",
+        "gitBlob": "314118017a20691bab83ec4820216e71306375fc"
+      },
+      {
+        "path": "app/game/hunterHeadArtV62.ts",
+        "bytes": 3614,
+        "sha256": "d1d226ca30a0bb50943508dbc6936b5e1f5bc18de9a47545706f35c57feeaee0",
+        "gitBlob": "9be830faf5021d127573b9784ebea422d5ac6991"
+      },
+      {
+        "path": "app/game/hunterLookOptions.ts",
+        "bytes": 4428,
+        "sha256": "80a79ef6432bd0fd68766b40c7bfc03905e4d5143a31fb9b33dc626a433a6252",
+        "gitBlob": "3ff46cbe80fd41b79ea164ee0c0ef6df7445f425"
+      },
+      {
+        "path": "app/game/hunterMaterialsV113.ts",
+        "bytes": 16576,
+        "sha256": "5349e6cded5287ca3ccded1b2a1935767152e651e7d1388c9595e2dcc81c5531",
+        "gitBlob": "6d9bd943e647549f5d3aee8af430842363c7d492"
+      },
+      {
+        "path": "app/game/hunterPiecesV146.ts",
+        "bytes": 17977,
+        "sha256": "d1684d19ac5061983c3609d6309a475f1627dbb28b4e82efbab32b38fec872a7",
+        "gitBlob": "7fd910d14d085cc8beb8f464e153e8470e6301ee"
+      },
+      {
+        "path": "app/game/hunterRig.ts",
+        "bytes": 21007,
+        "sha256": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64",
+        "gitBlob": "d4c2ac6162bbdf2e59b43491c14a00102df191fe"
+      },
+      {
+        "path": "app/game/hunterVisuals.ts",
+        "bytes": 19152,
+        "sha256": "fd22be8d5efebee8f9a47e6ef20d3357c4e6e8571653f3c8c5073b5efd4d164c",
+        "gitBlob": "02a71ee405e3c729d529d3db960378ea9d86decc"
+      },
+      {
+        "path": "app/game/phgBiomaskStudiesV132.ts",
+        "bytes": 3213,
+        "sha256": "e250e4a9d49607b5351e941c3aca4618e82d1072e192bee5f48873efc196141e",
+        "gitBlob": "eb6f167936476542a4f25891b53826590faf0884"
+      },
+      {
+        "path": "app/game/phgBiomaskTintsV131.ts",
+        "bytes": 2383,
+        "sha256": "ccb01eef1230fc2c2d24d3645272f82010a608f3a3c38c27409835b48ca8c4bb",
+        "gitBlob": "9b66ea21a3e7bc5639e0e9f018e8564ef7fc9dce"
+      },
+      {
+        "path": "app/game/phgHistoricalMaterialsV127.ts",
+        "bytes": 3657,
+        "sha256": "c7aebba801e5e74b2cc48f072ca62a1603bcf27d86fb3f88e9f256c21bf6d999",
+        "gitBlob": "cb824b57f4af694a881377cee55b67720b5f13c1"
+      },
+      {
+        "path": "app/game/phgPatchStudiesV129.ts",
+        "bytes": 1517,
+        "sha256": "22f7c329322412ca1f54b4cde9e20dfe990afb5973a3866418cd10d1d618f063",
+        "gitBlob": "230e2c4bcb1b8dcf01e0627b4cbf21e680da96c6"
+      },
+      {
+        "path": "app/game/phgPlatformStudiesV128.ts",
+        "bytes": 2332,
+        "sha256": "f0e271430f87b0975609fa1ff65814548ad5df6076e98c28ff2dd9174b3e5c89",
+        "gitBlob": "da00afb13ad3dbdd30b2d9ad9369ae4d2b33dd58"
+      },
+      {
+        "path": "app/game/phgRecentMaterialsV126.ts",
+        "bytes": 1864,
+        "sha256": "cff95e2b5a506f09d7da72c8b9f804b3240236fc2a613c84c2d85278d3c8d4dc",
+        "gitBlob": "d772cce057d4c6e50adb22d2e863622a0b147e99"
+      },
+      {
+        "path": "app/game/userHunterPartFitV251.ts",
+        "bytes": 2175,
+        "sha256": "435e6e82c0277f46b518e51f6bcf35f5d9bd02f38635090c2aa97fdceb601eb9",
+        "gitBlob": "7af02f60f714f9c3d98c6b3f832db986f595b593"
+      },
+      {
+        "path": "app/game/userHunterVariants.ts",
+        "bytes": 33473,
+        "sha256": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852",
+        "gitBlob": "a92bd87d41b5de52792fc1a7435631df83c7bd44"
+      },
+      {
+        "path": "app/game/yautjaDecalsV133.ts",
+        "bytes": 3508,
+        "sha256": "42721b8ece6aec3047b9f9803847bebe0ce6725d005924ab1ced3ec091335f40",
+        "gitBlob": "3d2f346c59b8f640b0a410b6afec036d0c05b339"
+      },
+      {
+        "path": "package-lock.json",
+        "bytes": 392816,
+        "sha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+        "gitBlob": "7f2e99740b4466cd8494d48c5457d92cccd5d0c2"
+      }
+    ]
+  },
+  "evidence": {
+    "report": {
+      "path": "production/biomask-fit-v1/bare-anatomy/bare-audit-final-20261210/report-all.json",
+      "bytes": 699689,
+      "sha256": "3c2101db9c7b21dec4b8e81b50c320295d16a37e33b90c9d45dbaf8b9cf6af9d"
+    },
+    "recordedSourceCommit": "38257758c6870b68e0a5063f4f77e03a44a5e851",
+    "generatedAt": "2026-12-10T09:35:45.066Z",
+    "runId": "bare-audit-final-20261210",
+    "phase": "all",
+    "sourceBinding": "The recorded Git commit plus the report working-source SHA-256 values, not a browser run of the audit commit.",
+    "recordedWorkingSources": [
+      {
+        "path": "scripts/qa-biomask-fit-v1.mjs",
+        "sha256": "15b1fc4f1af9ac66ad87d5bd8c25006f4e66f731428b66e88633451f69ee72fa"
+      },
+      {
+        "path": "app/game/BiomaskFitEditorV1.tsx",
+        "sha256": "e91961460bfa86e289986f17398eb9033493525fcc312c9f07ebfa67e7d4a8f7"
+      },
+      {
+        "path": "app/game/BiomaskFitEditorV1.module.css",
+        "sha256": "e88c7e3c9f37b9429f5e88d28fadc7acc85b8046b0b30122e5a41a2d5583af9a"
+      },
+      {
+        "path": "app/game/biomaskFitProfilesV1.ts",
+        "sha256": "8d264a8e24e4b09dfb731b257b56e39f8172c1eef01a646912cce488d1783cfc"
+      },
+      {
+        "path": "app/game/data/biomaskFitCatalogueV1.json",
+        "sha256": "74c84379139321d7e25daf6075bab596ad85bdd7d8f669a4b0ed702630f56b20"
+      },
+      {
+        "path": "app/game/hunterVisuals.ts",
+        "sha256": "fd22be8d5efebee8f9a47e6ef20d3357c4e6e8571653f3c8c5073b5efd4d164c"
+      },
+      {
+        "path": "app/game/HunterRigPreview.tsx",
+        "sha256": "3d1ae8480c6632a3d2ae10ac818b885b982774b4d01112dffed942ac5b698774"
+      },
+      {
+        "path": "app/game/homeworldTraversalAvatarV246.ts",
+        "sha256": "3ddc43d2ce7c5487b673045ad3d0846bd77e6f47f811565f8f5bfc831ea38bb4"
+      },
+      {
+        "path": "app/game/hunterBiomaskInspectionV1.ts",
+        "sha256": "cbd18de021f9d846456f5a8206fc8b612cf0577c0c147ff7c4487e8f4255ea55"
+      },
+      {
+        "path": "app/game/hunterHeadArtV62.ts",
+        "sha256": "d1d226ca30a0bb50943508dbc6936b5e1f5bc18de9a47545706f35c57feeaee0"
+      },
+      {
+        "path": "app/game/userHunterVariants.ts",
+        "sha256": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852"
+      }
+    ],
+    "recordedSourcesMatchCheckout": true,
+    "catalogueInputsMatchRecordedSnapshot": true,
+    "browserExecutedByThisAudit": false,
+    "currentCommitBrowserQualificationGranted": false,
+    "integrity": {
+      "workingSourcesVerified": 11,
+      "captureHashesAndSizesVerified": 42,
+      "originalGitBlobsRehashed": 123,
+      "originalBytesRehashed": 17104385,
+      "originalAssetsMatchRecordedAndCurrentGitTrees": true
+    },
+    "passedGroups": 17,
+    "captures": 42,
+    "layerChecks": 55,
+    "framedMaskChecks": 30,
+    "minimumFramingMargin": {
+      "label": "jump-droite-jungle",
+      "minimumMarginCssPx": 8.91658187507079
+    },
+    "unavailableAssets": 0,
+    "skippedCases": []
+  },
+  "sharedFitCatalogue": {
+    "path": "app/game/data/biomaskFitCatalogueV1.json",
+    "schemaVersion": 1,
+    "rawRecords": 0,
+    "normalizedRecords": 0,
+    "keys": [],
+    "meaning": "Explicit shared corrections only. Inherited automatic registration and temporary QA edits are not shared calibrations."
+  },
+  "native": {
+    "selectableMaskEntries": 475,
+    "uniqueResolvedSpritePaths": 475,
+    "uniqueTrackedSpriteGitBlobs": 475,
+    "allResolvedSpritePathsPresentInGitTree": true,
+    "distinctAlphaSilhouettesMeasuredByThisAudit": false,
+    "familyCounts": {
+      "clan-original": 1,
+      "concept-v133": 7,
+      "edition": 442,
+      "preserved-clan-v62": 11,
+      "reference-v62": 14
+    },
+    "editionRecords": 445,
+    "equippableEditionEntries": 442,
+    "uniqueEditionModelIds": 232,
+    "bodyMorphs": [
+      "classic",
+      "elder",
+      "super",
+      "feral",
+      "huntress",
+      "young"
+    ],
+    "headStyles": [
+      "reference",
+      "legacy-clan"
+    ],
+    "referenceHeadFamilies": {
+      "classic": "classic",
+      "elder": "elder",
+      "super": "super",
+      "feral": "feral",
+      "huntress": "classic",
+      "young": "classic"
+    },
+    "distinctReferenceHeadArtworkFamilies": 4,
+    "possibleFitKeys": 5700,
+    "browserObservedKeys": 13,
+    "keysNotObservedInReport": 5687,
+    "maskEntriesObservedInReport": [
+      "feral",
+      "jungle"
+    ],
+    "loadedMaskEntriesWithoutFitCase": [
+      "city"
+    ],
+    "maskAssetPathsAbsentFromCurrentGitTree": [],
+    "csv": "native.csv"
+  },
+  "modular": {
+    "bodyPresets": 83,
+    "headParts": 83,
+    "maskParts": 80,
+    "totalParts": 2460,
+    "accessoryCollections": 7,
+    "uniqueHeadSpritePaths": 83,
+    "uniqueMaskSpritePaths": 80,
+    "uniqueTrackedHeadSpriteGitBlobs": 83,
+    "uniqueTrackedMaskSpriteGitBlobs": 80,
+    "uniqueDefaultHeadAndMaskSourcePaths": 147,
+    "defaultHeadAndMaskPathsAbsentFromCurrentGitTree": [],
+    "allHeadAndMaskPartsPresentInGitTree": true,
+    "headAndMaskPartsAbsentFromCurrentGitTree": [],
+    "defaultsWithMask": 64,
+    "defaultsWithoutMask": 19,
+    "defaultMaskedKeysObservedInReport": 1,
+    "defaultMaskedKeysNotObservedInReport": 63,
+    "browserObservedKeys": 1,
+    "theoreticalAddressableKeys": 551120,
+    "theoreticalKeyFormula": "mask parts × head parts × body presets; selectable cross-part combinations, not a count of approved designs.",
+    "csv": "modular-defaults.csv"
+  },
+  "recordedCases": [
+    {
+      "key": "modular|observations-spiked-tail-mask|observations-spiked-tail-head|observations-spiked-tail",
+      "kind": "modular",
+      "maskId": "observations-spiked-tail-mask",
+      "headId": "observations-spiked-tail-head",
+      "variantId": "observations-spiked-tail",
+      "checkLabels": [
+        "final-state",
+        "spiked-tail-masque",
+        "spiked-tail-masque-reglage-gauche"
+      ],
+      "captures": [
+        "all-spiked-tail-masque-reglage-gauche.jpg",
+        "all-spiked-tail-masque.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        -1,
+        1
+      ],
+      "cameras": [
+        "head"
+      ]
+    },
+    {
+      "key": "native|feral|super|reference",
+      "kind": "native",
+      "maskId": "feral",
+      "morph": "super",
+      "headStyle": "reference",
+      "checkLabels": [
+        "feral-ouvert-sur-super"
+      ],
+      "captures": [
+        "all-feral-ouvert-sur-super.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        -1
+      ],
+      "cameras": [
+        "head"
+      ]
+    },
+    {
+      "key": "native|jungle|classic|legacy-clan",
+      "kind": "native",
+      "maskId": "jungle",
+      "morph": "classic",
+      "headStyle": "legacy-clan",
+      "checkLabels": [
+        "legacy-classic-jungle-essai"
+      ],
+      "captures": [
+        "all-legacy-classic-jungle-essai.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        1
+      ],
+      "cameras": [
+        "head"
+      ]
+    },
+    {
+      "key": "native|jungle|classic|reference",
+      "kind": "native",
+      "maskId": "jungle",
+      "morph": "classic",
+      "headStyle": "reference",
+      "checkLabels": [
+        "full-body-classic-worn",
+        "reference-classic-jungle"
+      ],
+      "captures": [
+        "all-reference-classic-jungle.jpg",
+        "all-six-gabarits-corps-entier-jungle.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        1
+      ],
+      "cameras": [
+        "body",
+        "head"
+      ]
+    },
+    {
+      "key": "native|jungle|elder|legacy-clan",
+      "kind": "native",
+      "maskId": "jungle",
+      "morph": "elder",
+      "headStyle": "legacy-clan",
+      "checkLabels": [
+        "legacy-elder-jungle-essai"
+      ],
+      "captures": [
+        "all-legacy-elder-jungle-essai.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        1
+      ],
+      "cameras": [
+        "head"
+      ]
+    },
+    {
+      "key": "native|jungle|elder|reference",
+      "kind": "native",
+      "maskId": "jungle",
+      "morph": "elder",
+      "headStyle": "reference",
+      "checkLabels": [
+        "full-body-elder-worn",
+        "reference-elder-jungle"
+      ],
+      "captures": [
+        "all-reference-elder-jungle.jpg",
+        "all-six-gabarits-corps-entier-jungle.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        1
+      ],
+      "cameras": [
+        "body",
+        "head"
+      ]
+    },
+    {
+      "key": "native|jungle|feral|legacy-clan",
+      "kind": "native",
+      "maskId": "jungle",
+      "morph": "feral",
+      "headStyle": "legacy-clan",
+      "checkLabels": [
+        "legacy-feral-jungle-essai"
+      ],
+      "captures": [
+        "all-legacy-feral-jungle-essai.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        1
+      ],
+      "cameras": [
+        "head"
+      ]
+    },
+    {
+      "key": "native|jungle|feral|reference",
+      "kind": "native",
+      "maskId": "jungle",
+      "morph": "feral",
+      "headStyle": "reference",
+      "checkLabels": [
+        "full-body-feral-worn",
+        "reference-feral-jungle"
+      ],
+      "captures": [
+        "all-reference-feral-jungle.jpg",
+        "all-six-gabarits-corps-entier-jungle.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        1
+      ],
+      "cameras": [
+        "body",
+        "head"
+      ]
+    },
+    {
+      "key": "native|jungle|huntress|legacy-clan",
+      "kind": "native",
+      "maskId": "jungle",
+      "morph": "huntress",
+      "headStyle": "legacy-clan",
+      "checkLabels": [
+        "legacy-huntress-jungle-essai"
+      ],
+      "captures": [
+        "all-legacy-huntress-jungle-essai.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        1
+      ],
+      "cameras": [
+        "head"
+      ]
+    },
+    {
+      "key": "native|jungle|huntress|reference",
+      "kind": "native",
+      "maskId": "jungle",
+      "morph": "huntress",
+      "headStyle": "reference",
+      "checkLabels": [
+        "full-body-huntress-worn",
+        "reference-huntress-jungle"
+      ],
+      "captures": [
+        "all-reference-huntress-jungle.jpg",
+        "all-six-gabarits-corps-entier-jungle.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        1
+      ],
+      "cameras": [
+        "body",
+        "head"
+      ]
+    },
+    {
+      "key": "native|jungle|super|legacy-clan",
+      "kind": "native",
+      "maskId": "jungle",
+      "morph": "super",
+      "headStyle": "legacy-clan",
+      "checkLabels": [
+        "legacy-super-jungle-essai"
+      ],
+      "captures": [
+        "all-legacy-super-jungle-essai.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        1
+      ],
+      "cameras": [
+        "head"
+      ]
+    },
+    {
+      "key": "native|jungle|super|reference",
+      "kind": "native",
+      "maskId": "jungle",
+      "morph": "super",
+      "headStyle": "reference",
+      "checkLabels": [
+        "02-super-jungle-base",
+        "03-super-jungle-reglages-essai",
+        "full-body-super-worn",
+        "jump-droite-jungle",
+        "jump-gauche-jungle",
+        "mobile-anatomie-et-reglage",
+        "reference-super-jungle",
+        "reload-adjusted",
+        "run-droite-jungle",
+        "run-gauche-jungle"
+      ],
+      "captures": [
+        "all-02-super-jungle-base.jpg",
+        "all-03-super-jungle-reglages-essai.jpg",
+        "all-jump-droite-jungle.jpg",
+        "all-jump-gauche-jungle.jpg",
+        "all-mobile-anatomie-et-reglage.jpg",
+        "all-reference-super-jungle.jpg",
+        "all-run-droite-jungle.jpg",
+        "all-run-gauche-jungle.jpg",
+        "all-six-gabarits-corps-entier-jungle.jpg"
+      ],
+      "poses": [
+        "idle",
+        "jump",
+        "run"
+      ],
+      "facings": [
+        -1,
+        1
+      ],
+      "cameras": [
+        "body",
+        "head"
+      ]
+    },
+    {
+      "key": "native|jungle|young|legacy-clan",
+      "kind": "native",
+      "maskId": "jungle",
+      "morph": "young",
+      "headStyle": "legacy-clan",
+      "checkLabels": [
+        "legacy-young-jungle-essai"
+      ],
+      "captures": [
+        "all-legacy-young-jungle-essai.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        1
+      ],
+      "cameras": [
+        "head"
+      ]
+    },
+    {
+      "key": "native|jungle|young|reference",
+      "kind": "native",
+      "maskId": "jungle",
+      "morph": "young",
+      "headStyle": "reference",
+      "checkLabels": [
+        "full-body-young-worn",
+        "reference-young-jungle"
+      ],
+      "captures": [
+        "all-reference-young-jungle.jpg",
+        "all-six-gabarits-corps-entier-jungle.jpg"
+      ],
+      "poses": [
+        "idle"
+      ],
+      "facings": [
+        1
+      ],
+      "cameras": [
+        "body",
+        "head"
+      ]
+    }
+  ],
+  "limits": [
+    "The CSV states describe this report only; a recorded case is not an artistic 1:1 approval or a newly shared fit.",
+    "Edition entries can share a shell or differ only by finish. They are counted as selectable IDs, not unique sculptures.",
+    "Git-tree presence is distinct from a sparse working copy, successful image decoding, alpha correctness and visual approval. Only the supplied report assets are byte-rehashed.",
+    "Reference Young and Huntress reuse Classic head artwork while retaining independent fit keys.",
+    "The modular Cartesian product is informational; the CSV inventories complete default presets, including those without a separate mask.",
+    "Equipment already painted into head or body source images remains present when separate equipment layers are hidden.",
+    "Loading an asset or changing a selection without a recorded fit case does not add a covered key.",
+    "The supplied report samples poses, facings and animation phases; it does not qualify every animation frame, equipment contact, full GameClient or deployment.",
+    "A later source or asset change must pass these integrity checks or be accompanied by a fresh explicitly selected report."
+  ]
+}

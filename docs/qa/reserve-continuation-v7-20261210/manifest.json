@@ -1,0 +1,291 @@
+{
+  "version": 7,
+  "gitParent": "b78edcca2fbc0340989215ac3007b51df3c0c2f2",
+  "scope": "Final V7 receipts and explicitly dated parent-V6 evidence; not a deployment or admission claim",
+  "nodeTests": 139,
+  "hunterChecks": 160,
+  "faunaChecks": 1604,
+  "screenshots": 28,
+  "files": {
+    "README.md": {
+      "bytes": 11842,
+      "sha256": "17f5634910b3412e089681ed22c2baa84538793fc629d477ec9028c44a0ec6c6"
+    },
+    "art/continuity.json": {
+      "bytes": 4670,
+      "sha256": "a967a67a9ceecb142d418be044ab9047d3b51826105b39f8c3ae3628a1afe6dc"
+    },
+    "art/independent-review.json": {
+      "bytes": 48163,
+      "sha256": "eab7f1e1278cc070ced32b48b8702d824f65cfd14af714bff31fe36bb4f8e89f"
+    },
+    "art/measurements.json": {
+      "bytes": 82177,
+      "sha256": "ba5b68ae3a99e643092eca94abde38bd43dce379dccbb85dbaee67702247377b"
+    },
+    "fauna/README.md": {
+      "bytes": 2700,
+      "sha256": "2e48ac08143890f5ba635098846cb1f3c3190577203489585dc40a934aff0118"
+    },
+    "fauna/desktop-frame-11.png": {
+      "bytes": 267259,
+      "sha256": "02e2fcabe032582052e34d1e1932a80a76143e08d68deb12884dbdb5fd167dbb"
+    },
+    "fauna/desktop-frame-2.png": {
+      "bytes": 329102,
+      "sha256": "a6b3a68b0e1173fcf0c1c37391181ebf8ded9a7c01fdb28a73874b4f4f5d184c"
+    },
+    "fauna/desktop-frame-8.png": {
+      "bytes": 304939,
+      "sha256": "3e11ae29abf41e1fdb731d43b6ffbb23badb823d5e68d11aa79578fee92c9b39"
+    },
+    "fauna/desktop-restrained.png": {
+      "bytes": 287512,
+      "sha256": "fe337d2c362f5a66d409cd3407e095b3daed0736e95f083f6a640d4173063f04"
+    },
+    "fauna/desktop-walk.png": {
+      "bytes": 311401,
+      "sha256": "89dd3dde7aaa97536aabb8863e5ae70da41e1e7480a4b539d55c4af3325a5b9c"
+    },
+    "fauna/diagnostics-manifest.json": {
+      "bytes": 2505,
+      "sha256": "2fccf8abf272e53deba8d8d0a9dbfcced37971f2cb5a71e7552cbff0592efbec"
+    },
+    "fauna/diagnostics.zip": {
+      "bytes": 3513303,
+      "sha256": "a1ba317d939fd4d2c487ac9522e73888228fecf522d97b99786a5a482f2f70ce"
+    },
+    "fauna/eslint-final.json": {
+      "bytes": 274,
+      "sha256": "b16006fafc28df167a4e71edbf5d67c5207ceacd4cc802d3eeeae321eaf8a0b2"
+    },
+    "fauna/mobile-stasis.png": {
+      "bytes": 293725,
+      "sha256": "69e3af90f3a73533b80f4bf0d7518eccca9317b2b6a49962ed308da0054c2189"
+    },
+    "fauna/raw-proof-manifest.json": {
+      "bytes": 1444,
+      "sha256": "f0ad4c14f094350b25e1aa8b2c1f920a6fe5116728d6c7c3873a07f6ee9b4645"
+    },
+    "fauna/raw-proof.zip": {
+      "bytes": 3308578,
+      "sha256": "a1d1991bde9adf3e1e3ae34ec181a4af15a710f8f1250283dfe2ee3c835dab7a"
+    },
+    "fauna/summary.json": {
+      "bytes": 12943,
+      "sha256": "057ffabd8a220ddd122b417975ac3bd4e4129b488f710b729e8dc0370c33573a"
+    },
+    "hunter/README.md": {
+      "bytes": 4299,
+      "sha256": "416782e5c291d39358d834f0d45eeb709fbdf1b6c1ec073ed6c5ec81794db488"
+    },
+    "hunter/artifact-sha256.json": {
+      "bytes": 2633,
+      "sha256": "5e8c1e395bb3a42745ec15337f944b86ec565ab69a0400305d15778acf84b304"
+    },
+    "hunter/body-gallery-body-assassin-proxy.png": {
+      "bytes": 66058,
+      "sha256": "915e8bb1ee6b713a833d01aea4c753bd9f2cf1b5dc62e8b8955c2e4036f872da"
+    },
+    "hunter/body-gallery-body-classic.png": {
+      "bytes": 55333,
+      "sha256": "62d52649db041903381acb2c5b4dce3d1965973525edb3003475d41ef4e62f51"
+    },
+    "hunter/body-gallery-body-elder.png": {
+      "bytes": 55553,
+      "sha256": "843409d096be071aa03194368b457e42c11ff29073545484e777e641d9fcef99"
+    },
+    "hunter/body-gallery-body-feral.png": {
+      "bytes": 55835,
+      "sha256": "9229431fe81707d1b46dd60a75d1a42a3713bf94a4e92bf012c90a0c12dbf461"
+    },
+    "hunter/body-gallery-body-huntress.png": {
+      "bytes": 54282,
+      "sha256": "e7950d76cf7d05f7ee34e08dfa251275914028a371056fb6730139f44641ce15"
+    },
+    "hunter/body-gallery-body-super.png": {
+      "bytes": 57688,
+      "sha256": "6dc8a9876bbb1bdaa014206f4d35f84d6320ce23015f67eb4806c08ed82e892a"
+    },
+    "hunter/body-gallery-body-young.png": {
+      "bytes": 52179,
+      "sha256": "cb1dea0334433241586dc2d198d6023d184a5ded772f9d0e3683ac5ed486ccd3"
+    },
+    "hunter/browser.log": {
+      "bytes": 41205,
+      "sha256": "ddaf171898636edb2cbf449586e1c60cb3b0d2f16a4b4b273bd4ee93e87a2116"
+    },
+    "hunter/desktop-alternate-kit.png": {
+      "bytes": 84637,
+      "sha256": "84909d94d35336ee5186aff18e25b7fdf87dcdc5464d297682aea7f1a70c933b"
+    },
+    "hunter/desktop-classic-after-exchange.png": {
+      "bytes": 84472,
+      "sha256": "424fdf2a855ab309d5a662b15ad04e72f327b7b2819674901ff4f9add4bc327a"
+    },
+    "hunter/desktop-classic-equipped.png": {
+      "bytes": 91660,
+      "sha256": "b5c56e626a2809efc6453ce162577b6c622e29eb2f27b3ba60d8119d81680f3e"
+    },
+    "hunter/desktop-live-net-decision.png": {
+      "bytes": 121758,
+      "sha256": "1de5d3d167add1377b0338e66d5f900ebf9da3ad2feec2faf3742187d0f2700f"
+    },
+    "hunter/desktop-native-face.png": {
+      "bytes": 84409,
+      "sha256": "25822bc833dd16bc926ec142648562b18b5d0d8fdc71fa41bb65366bd0a87ed3"
+    },
+    "hunter/desktop-net-armed.png": {
+      "bytes": 49382,
+      "sha256": "71dada9447adda8b50748c37594c01c0023f77debeb1a0c713fa4abd301b62c2"
+    },
+    "hunter/desktop-net-flight-paused.png": {
+      "bytes": 58681,
+      "sha256": "9003a40081dbbe6847ae3d011167cf2ee4079c2ee0c06f320fa4fed71b54b6cf"
+    },
+    "hunter/desktop-net-recover.png": {
+      "bytes": 48893,
+      "sha256": "be1a87065d665e734b64bbcd41f647060579099f29953f3696b7b08b26dcdedf"
+    },
+    "hunter/desktop-released-alive.png": {
+      "bytes": 113477,
+      "sha256": "3a8f455a85608d37ba9d5f4fdc0b11cb113956c0da213ad01428ee4a71989d78"
+    },
+    "hunter/desktop-ui-refusal-before-retry.png": {
+      "bytes": 111072,
+      "sha256": "e8cf54d8b198aace090393486d0a3a5be5629ba3214959a61d51789c7d687ba8"
+    },
+    "hunter/mobile-reduced-largest-reduced.png": {
+      "bytes": 68625,
+      "sha256": "ae203a1979a1d8ee322f65e9178105212cc45ad252ed22959e7e492a5c3b9087"
+    },
+    "hunter/mobile-reduced-live-net-decision.png": {
+      "bytes": 76212,
+      "sha256": "b95eeece276ed3a7b420598995462325c6450d26155a165ad565246d7c773f39"
+    },
+    "hunter/mobile-reduced-modular-bare-reduced.png": {
+      "bytes": 63804,
+      "sha256": "0fec2abd44916f57b7892a2cc9e5230a7b3cd120ee35785681ceccccd0c58959"
+    },
+    "hunter/modular-gallery-modular-rhino-bare.png": {
+      "bytes": 52957,
+      "sha256": "bf1ed9b5ed70c819cb28d977b2e3e964eeac3b46e0bdcda89bef6cd67852112c"
+    },
+    "hunter/modular-gallery-modular-rhino.png": {
+      "bytes": 53049,
+      "sha256": "bd8475d7b0224985d4773dc7050975334c8eef4f49d63c493fec382c3cb276e4"
+    },
+    "hunter/motion-metrics.json": {
+      "bytes": 1421,
+      "sha256": "de523f3b9c4deb189bca51c5d53e027add85bf309986f3665dcd549934f81db5"
+    },
+    "hunter/report.json": {
+      "bytes": 2095200,
+      "sha256": "55f2869768746f98937c5242c93db10aa35eef865813cc1bc187966688fc3687"
+    },
+    "local/eslint-result.json": {
+      "bytes": 5201,
+      "sha256": "5c786f4edd8551019cf0a5bbb8d6a34e0d3f2b9626c154bebeefa5eedc22b38a"
+    },
+    "local/eslint-stderr.log": {
+      "bytes": 176,
+      "sha256": "a141315c8fedeb268c0ee983fcf3c45a1a81e4c3e5bb898a108ca99b51912039"
+    },
+    "local/eslint.json": {
+      "bytes": 16723,
+      "sha256": "e50bd58979bffbdd04dbc28067a72247a2a3cd064789064c9f666bf4fdfce077"
+    },
+    "local/final-source-alignment.json": {
+      "bytes": 1289,
+      "sha256": "531649364e2248f0df8b1f8bb33c56ec350bd3cd4797a8df41da0de8ffe97401"
+    },
+    "local/node-result.json": {
+      "bytes": 6159,
+      "sha256": "8770bc64e79955f6a3f80ce5f9a31f57ee2209e8f3aa6cf0aff7549bd39cbc71"
+    },
+    "local/node-tests.log": {
+      "bytes": 37625,
+      "sha256": "3ea18ec637a7612ae2f7a109e5ebb18abcf1ee7583600e72e2a7714e251dff40"
+    },
+    "local/types.json": {
+      "bytes": 236969,
+      "sha256": "c2be40320a27832233659fababcea32b590121b1f320bf95536decd5431151ce"
+    },
+    "local/types.log": {
+      "bytes": 2500,
+      "sha256": "bdbc0ffc4d30ab9345805c4d0e9254e09b8a63a6625c4bcf282603ff79eb062d"
+    },
+    "local/workflow.json": {
+      "bytes": 363,
+      "sha256": "2c15675a72ee27b34cd5e991a99ce0e9da3d0c2a57bec2d10f1315a5e3d21888"
+    },
+    "parent-v6-ci/1500/README.md": {
+      "bytes": 1745,
+      "sha256": "17f33c526782744e9904e480eee4d8eea610166f51281d6ec90085fc68fa9f4e"
+    },
+    "parent-v6-ci/1500/candidate-artifacts-1500.tool-response.json": {
+      "bytes": 2069,
+      "sha256": "b4cec7cf779d46344193a6396b9171a1bf8974f22b1188d6b98c3db71ae9caa5"
+    },
+    "parent-v6-ci/1500/candidate-jobs-1500.tool-response.json": {
+      "bytes": 8640,
+      "sha256": "0a257794723b9f4dde7db21bf649cbf1e038738b461ce93d057f0c2ee73af7ba"
+    },
+    "parent-v6-ci/1500/check-runs-1500.json": {
+      "bytes": 238150,
+      "sha256": "741f2162db8deb8f690d7e66787e37ea9510e02a5ba2e9d9888a2395d4cff7d0"
+    },
+    "parent-v6-ci/1500/ci-v6-1500-raw-logs.zip": {
+      "bytes": 353910,
+      "sha256": "75052313260db9908649678b311f0a2d8c91a8bdce901889fb5c7c424c038c83"
+    },
+    "parent-v6-ci/1500/equipment-native-gameclient-summary.json": {
+      "bytes": 268,
+      "sha256": "2cd39497f8824202989b8c1b695585882dc4f221b2538ef4226df1258c063b53"
+    },
+    "parent-v6-ci/1500/equipment-next-smoke-summary.json": {
+      "bytes": 212,
+      "sha256": "c07307997bba0c7a6024055c506193ab8dd056c09e69b3371e461c1f52ceef3d"
+    },
+    "parent-v6-ci/1500/equipment-production-assets-summary.json": {
+      "bytes": 145,
+      "sha256": "163b44a928566ecc162b2528d463f00a7a98827ce9ba479145b3cf0002cfb85c"
+    },
+    "parent-v6-ci/1500/official-candidate-receipt.json": {
+      "bytes": 1257,
+      "sha256": "4b0fcbd22822e62468425c576efe8efc5a633a8666e4d0bfe7f02c6265447850"
+    },
+    "parent-v6-ci/1500/provenance.json": {
+      "bytes": 6148,
+      "sha256": "c5a3d5d17ce23eccc861f8212502cc1feb47461e0aa62384601607ee961bc360"
+    },
+    "parent-v6-ci/1500/receipt-byte-verification.json": {
+      "bytes": 3763,
+      "sha256": "f3bdc248313fffc0b5cd5394c6c1ce0c7ca5a97085b8616399e4749e574c322d"
+    },
+    "parent-v6-ci/1500/summary-1500.json": {
+      "bytes": 1384,
+      "sha256": "49b3b62b13874f2a29faa150dffc830d5b3d96b1a3c16862034474464d86544a"
+    },
+    "parent-v6-ci/1500/vercel-deployment-1500.json": {
+      "bytes": 1218,
+      "sha256": "5567c6255da87e429a6a25533e8ea2e374526be238415dc529d4b2ab38ce63e1"
+    },
+    "parent-v6-ci/1500/workflow-runs-1500.json": {
+      "bytes": 718090,
+      "sha256": "67118f6d3629a015844d1d22989ac4108b80159cbd68c51f5a1666c331aea2f1"
+    },
+    "parent-v6-ci/raw-receipts-manifest.json": {
+      "bytes": 5198,
+      "sha256": "ab773e18d7f8298d160e7f3a14cbc3cbf9babb4218899be13b86cb5b7e5676c3"
+    },
+    "parent-v6-ci/raw-receipts.zip": {
+      "bytes": 299712,
+      "sha256": "5dc922f8436fb0cda39e60eb528168a7bcf021c579634ba666ebd2b188098b5c"
+    },
+    "parent-v6-ci/summary-view.json": {
+      "bytes": 22600,
+      "sha256": "6c082fe59ed0d2afcba8d68cfdc8d5712b58af10960e9b1139d61f824282849a"
+    }
+  }
+}

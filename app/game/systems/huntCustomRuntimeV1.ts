@@ -421,7 +421,9 @@ export function huntTerrainOpenProgressV1(state: HuntTerrainStateV1, primitive: 
 export function stepHuntTerrainV1(
   previous: HuntTerrainStateV1,
   primitives: readonly HuntTerrainPrimitiveV1[],
-  input: { body: HuntTerrainBodyV1; floorY: number; elapsed: number; deltaSeconds: number },
+  input: { body: HuntTerrainBodyV1; floorY: number; elapsed: number; deltaSeconds: number;
+    /** Optional hosted-city power state: only these automatic door motors are unavailable. */
+    unpoweredDoorIds?: readonly string[] },
 ): HuntTerrainFrameV1 {
   const t = HUNT_TERRAIN_TUNING_V1;
   const { body, floorY, elapsed, deltaSeconds } = input;
@@ -445,7 +447,8 @@ export function stepHuntTerrainV1(
     if (p.kind !== "pressure-plate" || !onFloor || !overlapping(p)) continue;
     if (!pressed.includes(p.id)) { pressed = [...pressed, p.id]; events.push("plate-pressed"); }
     for (const door of primitives) {
-      if ((door.kind === "sealed-door" || door.kind === "enclosure-gate") && door.plateId === p.id) {
+      if ((door.kind === "sealed-door" || door.kind === "enclosure-gate") && door.plateId === p.id &&
+        !input.unpoweredDoorIds?.includes(door.id)) {
         open(door.id, door.kind === "sealed-door" ? "door-opened" : "gate-opened");
       }
       if (door.kind === "vacuum-leak" && door.sealPlateId === p.id) {

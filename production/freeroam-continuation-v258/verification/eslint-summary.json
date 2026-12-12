@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-10T08:36:41.240375+00:00",
+  "files": 50,
+  "errors": 0,
+  "warnings": 3,
+  "exitCode": 0,
+  "scope": "Tous les 50 fichiers JS/TS modifiés : 48 par lots, HuntCanvas et GameClient séparément ; générateur catalogue revérifié après clarification du libellé",
+  "log": "eslint.json",
+  "earlierAttempt": "eslint-broad-attempt2-summary.json",
+  "note": "Le contrôle en une fois avait été arrêté par la limite mémoire ; les contrôles par lots ont tous terminé."
+}

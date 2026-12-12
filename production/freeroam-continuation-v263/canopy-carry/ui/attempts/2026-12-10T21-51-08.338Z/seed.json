@@ -1,0 +1,1017 @@
+{
+  "checkpoint": {
+    "version": 236,
+    "runId": "qa-carry-v263-ui",
+    "leaseId": "qa-carry-v263-seed",
+    "sequence": 1,
+    "savedAt": "2026-12-10T00:00:00.000Z",
+    "baseline": {
+      "ownerCreatedAt": "2026-12-10T00:00:00.000Z",
+      "modelId": "canopy_glider",
+      "isMount": false,
+      "energy": 0,
+      "condition": 84.19999999999999,
+      "levels": {
+        "drive": 0,
+        "armor": 0,
+        "cargo": 0,
+        "cooling": 0
+      },
+      "mobilityRevision": 1,
+      "mountsRevision": null,
+      "setup": {
+        "canopyFlightVersion": 263,
+        "canopyCarryVersion": 262,
+        "canopyCarryBackBlockedV262": false,
+        "rulesVersion": 2,
+        "worldVersion": 231,
+        "explorationVersion": 232,
+        "companionMotionVersion": 246,
+        "roadNetworkVersion": 237,
+        "traversalMobilityVersion": 238,
+        "instancesVersion": 241,
+        "companions": [],
+        "convoy": null,
+        "expeditions": [],
+        "net": false,
+        "mountBond": 0
+      }
+    },
+    "segments": [
+      [
+        0,
+        0,
+        64,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        22
+      ],
+      [
+        0,
+        0,
+        1,
+        25
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        10
+      ],
+      [
+        0,
+        -1,
+        1,
+        54
+      ],
+      [
+        1,
+        -1,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        -1,
+        1,
+        55
+      ],
+      [
+        1,
+        -1,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        65
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  "appearance": {
+    "presetId": "jungle-hunter",
+    "bodyMorphId": "classic",
+    "headStyleId": "reference",
+    "skinId": "ochre-mottle",
+    "biomaskId": "jungle",
+    "dreadStyleId": "classic",
+    "dreadTintId": "obsidian",
+    "armorStyleId": "classic",
+    "armorTintId": "bronze",
+    "trophyAdornmentId": "skull-spine",
+    "laserColorId": "crimson",
+    "chromaticsV113": {
+      "skinHex": null,
+      "dreadHex": null,
+      "outfitHex": null,
+      "armorHex": null,
+      "maskHex": null,
+      "maskOriginId": null,
+      "maskDecalId": null,
+      "faceDecalId": null,
+      "bodyDecalId": null,
+      "armorDecalId": null,
+      "skinMaterialId": null,
+      "dreadMaterialId": null,
+      "outfitMaterialId": null,
+      "armorMaterialId": null,
+      "maskMaterialId": null
+    }
+  },
+  "flight": {
+    "rulesVersion": 2,
+    "worldVersion": 231,
+    "explorationVersion": 232,
+    "exploration": {
+      "visitedSites": [],
+      "surveyedDistricts": [],
+      "restedSites": [],
+      "interactionHeld": false
+    },
+    "roadNetworkVersion": 237,
+    "traversalMobilityVersion": 238,
+    "mobilityV238": {
+      "parked": null,
+      "footEnergy": 100,
+      "footHeat": 0,
+      "footOverheated": false,
+      "transportDistance": 157.29999999996065,
+      "toggleHeld": false
+    },
+    "canopyFlightVersion": 263,
+    "canopyFlightV262": {
+      "phase": "gliding",
+      "altitude": 122.04863437178129,
+      "groundElevation": 0,
+      "verticalSpeed": -5.602511780746693,
+      "airspeed": 78,
+      "bank": 0.48,
+      "held": false,
+      "mountedTicks": 48,
+      "flights": 1,
+      "flightTicks": 121,
+      "flightDistance": 157.29999999996065,
+      "landings": 0,
+      "hardLandings": 0,
+      "currentTicks": 40,
+      "currentId": "pillar-jungle-district-3-terrasse-launch-v262"
+    },
+    "canopyCarryVersion": 262,
+    "canopyCarryV262": {
+      "carried": null,
+      "gesture": null,
+      "held": false,
+      "wasMounted": true,
+      "readyTick": 0,
+      "backBlocked": false
+    },
+    "instancesVersion": 241,
+    "instancesV241": {
+      "activeZoneId": null,
+      "returnPoint": null,
+      "visitedZones": [],
+      "recordedFeatures": [],
+      "restedZones": [],
+      "interactHeld": false
+    },
+    "companionMotionVersion": 246,
+    "companionTrailV246": {
+      "points": [
+        {
+          "x": 47650,
+          "y": 31670,
+          "distance": 0
+        },
+        {
+          "x": 35994.54239952161,
+          "y": 45691.41212582249,
+          "distance": 18233.202951722757
+        },
+        {
+          "x": 35989.66689853363,
+          "y": 45679.3610059527,
+          "distance": 18246.20295172275
+        },
+        {
+          "x": 35984.79139754565,
+          "y": 45667.309886082905,
+          "distance": 18259.202951722742
+        },
+        {
+          "x": 35979.915896557664,
+          "y": 45655.25876621311,
+          "distance": 18272.202951722735
+        },
+        {
+          "x": 35975.04039556968,
+          "y": 45643.20764634332,
+          "distance": 18285.202951722727
+        },
+        {
+          "x": 35970.1648945817,
+          "y": 45631.156526473525,
+          "distance": 18298.20295172272
+        },
+        {
+          "x": 35965.28939359372,
+          "y": 45619.10540660373,
+          "distance": 18311.202951722713
+        },
+        {
+          "x": 35960.413892605735,
+          "y": 45607.05428673394,
+          "distance": 18324.202951722706
+        },
+        {
+          "x": 35955.53839161775,
+          "y": 45595.003166864146,
+          "distance": 18337.2029517227
+        },
+        {
+          "x": 35950.66289062977,
+          "y": 45582.95204699435,
+          "distance": 18350.20295172269
+        },
+        {
+          "x": 35946.821211694776,
+          "y": 45570.552198617836,
+          "distance": 18363.202951722684
+        },
+        {
+          "x": 35945.347488938125,
+          "y": 45557.65480050671,
+          "distance": 18376.202951722677
+        },
+        {
+          "x": 35946.29292447543,
+          "y": 45544.70795191544,
+          "distance": 18389.20295172267
+        }
+      ],
+      "head": {
+        "x": 35946.29292447543,
+        "y": 45544.70795191544,
+        "distance": 18389.20295172267
+      }
+    },
+    "elevation": 122.04863437178129,
+    "modelId": "canopy_glider",
+    "isMount": false,
+    "x": 35946.29292447543,
+    "y": 45544.70795191544,
+    "heading": -1.4139013395121538,
+    "speed": 78,
+    "tick": 121,
+    "energy": 0,
+    "heat": 0,
+    "condition": 100,
+    "distance": 157.29999999996065,
+    "impacts": 0,
+    "hitCooldown": 0,
+    "overheated": false,
+    "convoy": null,
+    "visited": [
+      "pillar-jungle"
+    ],
+    "companions": [],
+    "openTrails": [],
+    "hound": null,
+    "log": "Canopy lancé : plané sans énergie. Avancer pique, reculer arrondit, frein ralentit.",
+    "mode": "vehicle",
+    "health": 100,
+    "enemies": {},
+    "discovered": [],
+    "kills": 0,
+    "raid": "none",
+    "hitCooldownLife": 0,
+    "takes": [],
+    "captured": [],
+    "looted": [],
+    "prayed": [],
+    "houndWounded": false,
+    "net": false,
+    "mountBond": 0,
+    "patrols": {
+      "patrouille-glass-desert": {
+        "x": 66770.84459987869,
+        "y": 49319.37982931724
+      },
+      "patrouille-ash-marches": {
+        "x": 68224.94338255184,
+        "y": 62819.93407291031
+      },
+      "patrouille-pillar-jungle": {
+        "x": 40000.57058536052,
+        "y": 47647.04722356706
+      },
+      "patrouille-luminous-marshes": {
+        "x": 16521.25111238137,
+        "y": 47170.303867669805
+      },
+      "patrouille-storm-chain": {
+        "x": 69529.36113396348,
+        "y": 9547.548326915568
+      },
+      "patrouille-leviathan-coast": {
+        "x": 21064.673345861764,
+        "y": 29934.53794370714
+      },
+      "patrouille-cold-crown": {
+        "x": 28761.999555760423,
+        "y": 10127.293496556085
+      },
+      "patrouille-thermal-caves": {
+        "x": 33982.39094186183,
+        "y": 55876.11380615404
+      },
+      "patrouille-first-city-ruins": {
+        "x": 46492.68242120721,
+        "y": 42116.16332305138
+      },
+      "patrouille-forbidden-reserve": {
+        "x": 84582.86598621844,
+        "y": 31562.8313720754
+      }
+    }
+  },
+  "acquisition": {
+    "fixturePrerequisites": "Isolated normalized alpha hunt plus permit/rank; no user campaign",
+    "grantReceipt": {
+      "version": 262,
+      "courseId": "pillar-jungle-currents-v262",
+      "claimRevision": 1,
+      "hunt": {
+        "trophyId": "homeworld-trophy-pillar-jungle-alpha",
+        "attempts": 1,
+        "lastPlayedAt": "2026-12-10T00:00:00.000Z"
+      },
+      "segments": [
+        [
+          0,
+          0,
+          16384,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1499
+        ]
+      ],
+      "summary": {
+        "ticks": 1500,
+        "flights": 1,
+        "flightTicks": 1327,
+        "currentTicks": 223,
+        "landings": 1,
+        "hardLandings": 0,
+        "condition": 84.19999999999999,
+        "energy": 100,
+        "distance": 1589.2651666682875
+      }
+    }
+  },
+  "flightSeed": {
+    "site": {
+      "x": 35995.02994962041,
+      "y": 45692.61723780947,
+      "id": "pillar-jungle-district-3-terrasse-launch-v262",
+      "label": "Cascade des chasseurs · bord de lancement",
+      "heading": -1.9552346728454837,
+      "elevation": 124,
+      "drop": 124,
+      "current": {
+        "x": 35901.270315235706,
+        "y": 45460.86493262127,
+        "radius": 145,
+        "lift": 12,
+        "ceiling": 284
+      }
+    },
+    "actualStepsAfterLaunch": 120,
+    "launchEvents": [
+      {
+        "type": "mobility",
+        "accepted": true,
+        "text": "Canopy lancé : plané sans énergie. Avancer pique, reculer arrondit, frein ralentit."
+      },
+      {
+        "type": "region",
+        "regionId": "pillar-jungle"
+      }
+    ]
+  }
+}

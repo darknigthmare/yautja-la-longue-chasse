@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-10",
+  "status": "PASS",
+  "baselineCommit": "6b7c9e086bc4a9c1dd83f3aea992f59bb3eddf63",
+  "command": "NODE_OPTIONS=--max-old-space-size=640 node --test --test-concurrency=1 tests/warp-prototype-campaign-v9.test.mjs",
+  "exitCode": 0,
+  "tests": 19,
+  "passed": 19,
+  "failed": 0,
+  "skipped": 0,
+  "durationMs": 24301.118764,
+  "classification": {
+    "domainAndCampaignServiceTests": 18,
+    "reserveProjectionOnlyTests": 1,
+    "partialReserveProjectionSamples": 6,
+    "fullEliteAdjutantReserveJourneyQualified": false,
+    "browserJourneyQualified": false,
+    "fullCampaignQualified": false
+  },
+  "sourceScope": "Fourteen direct production/test/fixture inputs; not the complete transitive dependency graph",
+  "sourcesUnchangedDuringExecution": true,
+  "sources": [
+    {
+      "path": "app/game/save.ts",
+      "bytes": 185689,
+      "sha256": "dda9fd8ccc641a58a2d7054a807f2d946b92da6d3a21a9b1ce8d260e19d42958"
+    },
+    {
+      "path": "app/game/systems/warpEpochsV165.ts",
+      "bytes": 95923,
+      "sha256": "ec1a1e619d2c6a3adbf2c12e1f5d9b16633eb639707c0061d53c92455d7bbabb"
+    },
+    {
+      "path": "app/game/systems/warpPrototypeLeadV9.ts",
+      "bytes": 14846,
+      "sha256": "b8a34edcc94cd019ecca21d40fbe4a24babf9dbcdf3fccb7c3e7602835b3f0be"
+    },
+    {
+      "path": "app/game/systems/warpPrototypeLeadCampaignV9.ts",
+      "bytes": 3683,
+      "sha256": "433abc57130e0761e0d816ea99c0b34359957ee7e41a5263d187dd8d8f892ef1"
+    },
+    {
+      "path": "app/game/systems/tantalusV164.ts",
+      "bytes": 13322,
+      "sha256": "2ba19a07aa8f7ad94ae2b19ceeff601b57fbc398bf7834e116fef5cffb15503a"
+    },
+    {
+      "path": "app/game/systems/amengiCampaignV1.ts",
+      "bytes": 82783,
+      "sha256": "e1372b75aff7f10b77694102ff09a8dd43afa0c5cc4a0bd6c44e9894b772b1b5"
+    },
+    {
+      "path": "app/game/systems/mainMenuModesV81.ts",
+      "bytes": 3960,
+      "sha256": "cbcf5160f205d4e66cd2445d5f2b393b0b8d280f89167b301ed7549b7735ec63"
+    },
+    {
+      "path": "app/game/systems/shipReceiptV161.ts",
+      "bytes": 4931,
+      "sha256": "682aad133a60d4b73b5dfeaf7e3f3e7d7f9f568f55215fbbdf71635db8494115"
+    },
+    {
+      "path": "tests/warp-prototype-campaign-v9.test.mjs",
+      "bytes": 21707,
+      "sha256": "e6b621a2714d8849bee7e3949bcde9ed9b886d3f108bb8923a09e16ec78191e7"
+    },
+    {
+      "path": "tests/helpers/warp-prototype-campaign-v9.mjs",
+      "bytes": 5532,
+      "sha256": "6491dbad62ea99df466eff0bc6f365adbe708612fe23210b89e86ab5fb021203"
+    },
+    {
+      "path": "tests/helpers/warp-contract-admission-20261203.mjs",
+      "bytes": 11094,
+      "sha256": "d4f66401cd1494edf2eefb3780d2c1093aaa2493350fd5daeff21ee9ad8391ca"
+    },
+    {
+      "path": "tests/helpers/blooded-temple-fixture-v174.mjs",
+      "bytes": 1195,
+      "sha256": "9acd8dec11c25c78cf40bb840f4688e6ca75f75bc1160e6849bad6727c54c585"
+    },
+    {
+      "path": "tests/helpers/ship-receipt-v161.mjs",
+      "bytes": 1795,
+      "sha256": "fd9fa4de7a9a38da45196eeee19fc7b26ab3cd11a61623ee1cbcc540134f1245"
+    },
+    {
+      "path": "tests/helpers/homeworld-scene-ssr-v78.mjs",
+      "bytes": 2367,
+      "sha256": "ea697f288730834a90e4c4b4ba9a8a055455969fe19081ec3197fc4f506c1399"
+    }
+  ],
+  "log": {
+    "path": "docs/qa/life-paths-v9-20261210/prototype-campaign-final.log",
+    "bytes": 2273,
+    "sha256": "9f499526e162073ba3fc86b5216072ccbba04625ac29cbe68aae9893be4f7f4d"
+  },
+  "lint": {
+    "command": "NODE_OPTIONS=--max-old-space-size=640 node node_modules/eslint/bin/eslint.js --max-warnings=0 tests/warp-prototype-campaign-v9.test.mjs tests/helpers/warp-prototype-campaign-v9.mjs",
+    "sources": 2,
+    "exitCode": 0
+  },
+  "limits": [
+    "Historical career honor and main-mission prerequisites retain the existing explicit fixture admissions.",
+    "Pre-Warp boundary removes only common-Warp register/evidence and requires actual valid import.",
+    "Only browser Storage is simulated; UI and GameClient callbacks are not mounted.",
+    "No complete Elite plus Adjutant plus Reserve route, no artistic certification, no CI success or deployment claim."
+  ]
+}

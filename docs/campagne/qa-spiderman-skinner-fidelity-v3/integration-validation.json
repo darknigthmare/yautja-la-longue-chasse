@@ -1,0 +1,65 @@
+{
+  "baselineCommit": "5660c429a5a6b46d7b8f767a2421b8f85d2b2757",
+  "partCount": 170,
+  "variantCount": 5,
+  "partIdsPreserved": true,
+  "variantIdsPreserved": true,
+  "legacyRatHoodConsumers": [],
+  "mouthCoverParts": [
+    {
+      "id": "spiderman-skinner-neck-wrap",
+      "slot": "neck-wrap",
+      "bone": "head",
+      "z": 64,
+      "placement": {
+        "x": 96,
+        "y": 56,
+        "width": 64,
+        "height": 56
+      },
+      "sourceRect": {
+        "x": 75,
+        "y": 134,
+        "width": 1097,
+        "height": 959,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    },
+    {
+      "id": "spiderman-skinner-rat-outfit-neck-wrap",
+      "slot": "neck-wrap",
+      "bone": "head",
+      "z": 64,
+      "placement": {
+        "x": 96,
+        "y": 56,
+        "width": 64,
+        "height": 56
+      },
+      "sourceRect": {
+        "x": 75,
+        "y": 134,
+        "width": 1097,
+        "height": 959,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      }
+    }
+  ],
+  "ratChestAccentDefault": false,
+  "ratChestAccentAvailable": true,
+  "testCommand": "CHROMIUM_PATH=/tmp/chromium node --experimental-strip-types --test --test-concurrency=1 tests/spiderman-skinner-sprites-v1.test.mjs tests/user-hunter-variants.test.mjs",
+  "testOutput": "targeted-tests.txt",
+  "testSummary": {
+    "tests": 40,
+    "pass": 40,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 12308.673738
+  },
+  "qaCommand": "SPRITES_QA_OUTPUT_DIR=/tmp/skinner-mouth-v3-qa CHROMIUM_PATH=/tmp/chromium node scripts/qa-spiderman-skinner-sprites-v1.mjs",
+  "artStatus": "generated-unvalidated",
+  "registrationStatus": "working-placement"
+}

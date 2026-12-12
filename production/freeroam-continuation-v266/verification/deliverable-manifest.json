@@ -1,0 +1,781 @@
+{
+  "version": 266,
+  "status": "READY_FOR_COMMIT",
+  "recordedAtUtc": "2026-12-11T08:47:46.464721+00:00",
+  "baseCommit": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+  "destinationBranch": "fix/modular-characters-recovery-v258-20261210",
+  "pullRequest": 318,
+  "productionFiles": [
+    "app/game/HomeworldOpenWorldV225.tsx",
+    "app/game/UtilityAvailabilityV265.tsx",
+    "app/game/UtilityCrewWorkshopV263.tsx",
+    "app/game/hunterHeadArtV62.ts",
+    "app/game/systems/homeworldCanopyNavigationV266.ts",
+    "app/game/systems/homeworldNavigationCacheV263.ts",
+    "app/game/systems/homeworldUtilityWorkV263.ts",
+    "app/game/systems/mobility/ledger.ts"
+  ],
+  "newProductionArtFiles": 0,
+  "pathCountExcludingThisManifest": 125,
+  "bytesExcludingThisManifest": 7710331,
+  "files": [
+    {
+      "path": "app/game/HomeworldOpenWorldV225.tsx",
+      "bytes": 101898,
+      "sha256": "68b1dcbc2e4210585bfe6b74b8cf80b524ca8367f1e14f44e73a249ccdffd6b3",
+      "role": "production"
+    },
+    {
+      "path": "app/game/UtilityAvailabilityV265.tsx",
+      "bytes": 1982,
+      "sha256": "2eecaa951636ca6cb49b1e1a0778fcd029b48d3cb960ab9c05467e42c0eeeb55",
+      "role": "production"
+    },
+    {
+      "path": "app/game/UtilityCrewWorkshopV263.tsx",
+      "bytes": 12785,
+      "sha256": "8df659bbeec6b446986e81296ab0eed65ed55a0fa671246cfb95fd0775236e65",
+      "role": "production"
+    },
+    {
+      "path": "app/game/hunterHeadArtV62.ts",
+      "bytes": 5272,
+      "sha256": "8034fc9c0b4f76f581529056b30b3cd48e236d9b5e50f4fb59290e8b370701ac",
+      "role": "production"
+    },
+    {
+      "path": "app/game/systems/homeworldCanopyNavigationV266.ts",
+      "bytes": 10025,
+      "sha256": "a30b98aa5387c5c9a7d13e6691b33458d210f467eaad959679a322b6694a0cdd",
+      "role": "production"
+    },
+    {
+      "path": "app/game/systems/homeworldNavigationCacheV263.ts",
+      "bytes": 6036,
+      "sha256": "f74f5f99da67b38c7a659a91f1154fe7c44f79cfedfc195d7af0759e9fd1df56",
+      "role": "production"
+    },
+    {
+      "path": "app/game/systems/homeworldUtilityWorkV263.ts",
+      "bytes": 10289,
+      "sha256": "b56772fa6f5700574cd523372f9769af3919988b5722eaef0b9169ea3e3b5b44",
+      "role": "production"
+    },
+    {
+      "path": "app/game/systems/mobility/ledger.ts",
+      "bytes": 61552,
+      "sha256": "779ad33f82bce509990620f751971984bb179f9dd17b4cbb246fb98f77acda4d",
+      "role": "production"
+    },
+    {
+      "path": "docs/canopy-navigation-v266.md",
+      "bytes": 9087,
+      "sha256": "6af695bef832cc1f3f3805e031aa60d92798a068e7048a045284937dec40d1c9",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "docs/freeroam-modular-suite-v265.md",
+      "bytes": 11774,
+      "sha256": "942fb599e42202823b72bf1bb7b2b79359f9efef76dea5df31469a394d421db0",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "docs/freeroam-modular-suite-v266.md",
+      "bytes": 11741,
+      "sha256": "6a506142d4b9a8bab0a839b9d811a037da5eafe8e5d39b869075203a54292375",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "docs/freeroam-utility-maintenance-v266.md",
+      "bytes": 9680,
+      "sha256": "160d68e5b4708aa0749299f2c94eefa439ea85593c27496c4f57a4b3531895d2",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "docs/young-limb-clipping-v266.md",
+      "bytes": 11476,
+      "sha256": "b9e4bdb7a9cd309cc44171c28489140fda6683f51ce382fa184c464916cd4a23",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-34-07.873Z/01-wide-carried-route.jpg",
+      "bytes": 157909,
+      "sha256": "7ea7f2558788487da6eee64517ad54c95c24b5f444c9e33b325995bf4541110a",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-34-07.873Z/02-placed-pedestrian-route.jpg",
+      "bytes": 166840,
+      "sha256": "ccaa592c16d8f30d6de334387fd9304f22ee008f1ec3162dda442ba57ca77be8",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-34-07.873Z/03-narrow-trail-refusal.jpg",
+      "bytes": 254606,
+      "sha256": "21a182066afc7b72c8847d67f0fbe48b30905e480f548f7fb73904541651dc62",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-34-07.873Z/04-threshold-placement-instruction.jpg",
+      "bytes": 245455,
+      "sha256": "1b267a94c93bd87acf2400a78d5292ee64cfe3cc145fc3c344f99ab4d75e8933",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-34-07.873Z/failure.json",
+      "bytes": 143254,
+      "sha256": "933af67b1e7c9afd1287cddf3c347343b5d1f07e7897bd3c405b981a54b5bfdf",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-34-07.873Z/seeds.json",
+      "bytes": 90680,
+      "sha256": "7e9117b43e7c84d7714ebb9e871968b0ab6dede686059bf74be95f51d1ac22e8",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/01-wide-carried-route.jpg",
+      "bytes": 157909,
+      "sha256": "7ea7f2558788487da6eee64517ad54c95c24b5f444c9e33b325995bf4541110a",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/02-placed-pedestrian-route.jpg",
+      "bytes": 166840,
+      "sha256": "ccaa592c16d8f30d6de334387fd9304f22ee008f1ec3162dda442ba57ca77be8",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/03-narrow-trail-refusal.jpg",
+      "bytes": 254634,
+      "sha256": "360948d503a4befa5c0003c0bb4335a3c18da7c2c2878d49533273deba9dc44d",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/04-threshold-placement-instruction.jpg",
+      "bytes": 247143,
+      "sha256": "48c90a9611f708e69d33d090c9c690cdb277904f22b31b8bd23bd685a0f101e3",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/report.json",
+      "bytes": 138737,
+      "sha256": "e94a9f2abd745332ae8587cc2c6d4e2bdbc895d21b4a0dd474e1abf62463b081",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/seeds.json",
+      "bytes": 90680,
+      "sha256": "7e9117b43e7c84d7714ebb9e871968b0ab6dede686059bf74be95f51d1ac22e8",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/latest-report.json",
+      "bytes": 138737,
+      "sha256": "e94a9f2abd745332ae8587cc2c6d4e2bdbc895d21b4a0dd474e1abf62463b081",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/legacy-source-identity.json",
+      "bytes": 2328,
+      "sha256": "10ea1ab76c6d95f0e00c72f933823d4d0f30d90c2e5899025f42f42e19ffb200",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/summary.json",
+      "bytes": 6891,
+      "sha256": "784d8591217506fc20beceba3b1d68259c1116297e1d5fa7f37c9f6a5b65a76c",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/unit-tests/attempt-01.tap",
+      "bytes": 4585,
+      "sha256": "be3bb8c09c6a56b962f5da41d9911c61b5c32b5fb12982c26e58b027c6a58636",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/unit-tests/attempt-02.tap",
+      "bytes": 4583,
+      "sha256": "027b6baaaec1e3a7b35ffb95b439d6b64efab54a2cc6970d597b739d3d61d9b7",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/unit-tests/report.json",
+      "bytes": 1603,
+      "sha256": "d67be96aa01dc1a36c35389e9e5a145fe3ff15238a61fa5bec8849e5599a08a6",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/visual-review.json",
+      "bytes": 4620,
+      "sha256": "7bf77eceaaf1310097557137a9c98ffa4b84cb03f574bcd59c10a10e9d41d5cc",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-28-12+00-00-unit/exit.json",
+      "bytes": 20,
+      "sha256": "ff8ae5796bcef71911ff9c5c3eaea341819c471f669549e252b830106edd4305",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-28-12+00-00-unit/report.json",
+      "bytes": 1116,
+      "sha256": "bd383158ff16a741ba969b83872615fb4982ccd4c8c4f797d00e65aa45fc36e5",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-28-12+00-00-unit/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-28-12+00-00-unit/stdout.log",
+      "bytes": 2225,
+      "sha256": "aa358ce765fb559eb71303dc8fc677b8531a841ce776866773341db018493089",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/01-detailed-quote-secondary-chassis.jpg",
+      "bytes": 250164,
+      "sha256": "ca2de69055bf27bf1efd53e85656bff72853ee5c87f7c28d075932e28e2f9659",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/02-confirmed-complete-service.jpg",
+      "bytes": 265163,
+      "sha256": "a49f7d763984531883db901cf82925411a8c5ef26e297a5ede3867e2a1d0db96",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/03-retry-exact-quote-after-storage-failure.jpg",
+      "bytes": 251126,
+      "sha256": "7ba15ba287b938bb7db16bb99ca7379ea4aadd305b7cc9163917629f71e4586b",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/04-reloaded-newer-campaign-remaining-repair.jpg",
+      "bytes": 249936,
+      "sha256": "8ab812c9e2164c887a026cf47d36a90e125c1cdd8a2cc9e286cf067c1d3a6ff7",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/receipt.json",
+      "bytes": 126757,
+      "sha256": "1fcab21f357becd1705ff76b28860bc80d79f36abf349fc9cdfe777d512e3154",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/runner.mjs",
+      "bytes": 21301,
+      "sha256": "9899e3c5aca02ed7e6202c8ff305f277fd05c5530b73dd04efdd17df2264cb0f",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/seed.json",
+      "bytes": 49814,
+      "sha256": "4f807518a87c27c0e6ef85010ad9b49d73be72e54538fbabbf85593ebd60ab86",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/initial-sparse-import-block.json",
+      "bytes": 268,
+      "sha256": "31e1ddce888da678a9389ec047c7f8da86e889cdcfb8900e2e496dac92c9af84",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/browser-2026-12-11T08-32-41+00-00.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/browser-2026-12-11T08-32-41+00-00.stdout.log",
+      "bytes": 113,
+      "sha256": "3770e947778c7178b4e2ca358f08b92b5850ccc15ab9a40f045be5342f5040c1",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/browser.json",
+      "bytes": 126757,
+      "sha256": "1fcab21f357becd1705ff76b28860bc80d79f36abf349fc9cdfe777d512e3154",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/native-contract-reconciliation.json",
+      "bytes": 2177,
+      "sha256": "cf2114ddfccdac913faef06262eaf90b111cedecaab2f13c4036e7a8e5d51408",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/source-audit.json",
+      "bytes": 3741,
+      "sha256": "f2d5ae6c0c694a3135e7897f04f1e264478e0f362a0f7cb6f96edf296b16213b",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/summary.json",
+      "bytes": 1119,
+      "sha256": "8b66790f9c6bcbdd458f53c1b49590e7f7bd772562c849817100fcb5705a183a",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/unit-tests.json",
+      "bytes": 1335,
+      "sha256": "e898a9b72bdd98a79df27be1245fec6e5fc41ab10b8ad3f196a9a9afbd07a789",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/visual-review.json",
+      "bytes": 2629,
+      "sha256": "ee24d68424deec39fce0e259a85bb57110bf6e745c2edc9a48582b34ca2216ef",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/browser-source-reconciliation-attempt-01.json",
+      "bytes": 10359,
+      "sha256": "001d3ccd8273aeb2a6018070805748aa73599afe171746bd12459adb47b345ca",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/browser-source-reconciliation.json",
+      "bytes": 117835,
+      "sha256": "07f66b4681842851fc98511b420002d05dce5d102bbd6de721174d950135a4e0",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/environment.json",
+      "bytes": 2096,
+      "sha256": "b6a83fbd4cbd2286cab5c634173a764a67b5d774e9315fc4f968e4fe532ceaa2",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/eslint/2026-12-11T08-38-07.222503+00-00/output.log",
+      "bytes": 5704,
+      "sha256": "0e6be8db54aeb8c9e80899f9491e17938070402ca1c842f2ab9e8e399b32d5d1",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/eslint/2026-12-11T08-38-07.222503+00-00/report.json",
+      "bytes": 5419,
+      "sha256": "08e6a00e40953e9211f7aee1caba1b6c34dd769ccb0dc958bd4bf166c764fe58",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/eslint/2026-12-11T08-43-27.038849+00-00-canopy-final/output.log",
+      "bytes": 263,
+      "sha256": "c833b6f489cb760ff2460f74a294fcdf59b602c656305574896dea304d4f8a67",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/eslint/2026-12-11T08-43-27.038849+00-00-canopy-final/report.json",
+      "bytes": 1568,
+      "sha256": "b943d849eb3e89fdb2d74ea4ad159191aacb9ec4463a09d7aa948d5e6580c4a0",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/eslint/2026-12-11T08-43-27.038849+00-00-canopy-final/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/eslint/consolidated-report.json",
+      "bytes": 9682,
+      "sha256": "ee3175c69c1be4239142a217ad1e5ebc4e87a528669cad79d806598b7563ca46",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/eslint/latest-report.json",
+      "bytes": 5419,
+      "sha256": "08e6a00e40953e9211f7aee1caba1b6c34dd769ccb0dc958bd4bf166c764fe58",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/lint-files-before-consolidation.json",
+      "bytes": 715,
+      "sha256": "cb0ef4fe575acac1a78cdae9a0c56739ec8eae38adb43244d92d9b27a51a3129",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/lint-files-reconciliation.json",
+      "bytes": 926,
+      "sha256": "51c089f849b895e08ea868af16799fb48b747c2fe2d3f45c55ceef9fbd37bd82",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/lint-files.json",
+      "bytes": 807,
+      "sha256": "aa99b93e550fd0f46ddf22e358544b398872fd0741e18419da1868e10a5264e3",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/reconcile-v266.py",
+      "bytes": 19743,
+      "sha256": "78640341442763c6fb668a8cbc0e1e073d08afd1faff3d424a06b742aba2c75a",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/root-visual-review.json",
+      "bytes": 6987,
+      "sha256": "651d92f0d2e38c6cee5d17f9efb7e120b7d07f545561d2e8fdc2a94d9a193fed",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/summary.json",
+      "bytes": 4748,
+      "sha256": "8518f5ad105e8604e597d650b958182b72e64c87886040c1338fee6968b11b62",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/typescript/2026-12-11T08-38-07.223505+00-00/output.log",
+      "bytes": 156505,
+      "sha256": "5b93e42fd7772ceb31f6d19edbb9851bbc6ea97d2bd47d151d415c24e1344a1e",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/typescript/2026-12-11T08-38-07.223505+00-00/report.json",
+      "bytes": 127773,
+      "sha256": "77f9946171f4a7f52fa33a99302df416cbd9883a1ee245aa522139c0cf22632c",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/typescript/latest-report.json",
+      "bytes": 127773,
+      "sha256": "77f9946171f4a7f52fa33a99302df416cbd9883a1ee245aa522139c0cf22632c",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/typescript/reconciliation.json",
+      "bytes": 132967,
+      "sha256": "f456a8e6e8e41ab0cd1ac0914ac07e88313da4440151b7dea7d80a600613788b",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/output.tap",
+      "bytes": 46024,
+      "sha256": "f2f21f6a1f9c4b5361b1c49f3ea9945666cdec7640789fe1315f5e468c163f4f",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-32-12.151971+00-00/report.json",
+      "bytes": 4743,
+      "sha256": "b8dc332850d899095cee55d40e01c9a591754ef278bf4bead0a85d24fe0845dc",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/output.tap",
+      "bytes": 1777,
+      "sha256": "f91473b209f5833bfa55a70e7ae57a48a59ec42ea2e3c9ffa34cb9cd9f4eaeb7",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-38-07.250268+00-00/report.json",
+      "bytes": 2139,
+      "sha256": "c836d79ad2f54bcd13610b82eaf4908bff0546db787d643d1b53e1a5f2d1e3cb",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+      "bytes": 4583,
+      "sha256": "de6b87cb5d94fd06d20d1ab36bbaf504b2425adf1aa27dc9ff32635243c8b673",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/report.json",
+      "bytes": 1943,
+      "sha256": "763227351ef159bd23f7716f2c7a921e943878b7f70e4cb9945ad537fdbd5835",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/consolidated-report.json",
+      "bytes": 108143,
+      "sha256": "fa3244066317841471ac17f63a490e946274e5668b0c6056cf60fbc1b3c9de0e",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/verification/unit-tests/latest-report.json",
+      "bytes": 1943,
+      "sha256": "763227351ef159bd23f7716f2c7a921e943878b7f70e4cb9945ad537fdbd5835",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-30-42-413Z/failure.jpg",
+      "bytes": 69980,
+      "sha256": "dd47eef6c62bf3f4a7b171875905186d673893c440783822ce1e18c6c0002e31",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-30-42-413Z/report.json",
+      "bytes": 99539,
+      "sha256": "0a25ffe02b44bc637ef572cdb0241a300d9c44a175eb9b03e8fe2e7dafbc1ad9",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-07-924Z/report.json",
+      "bytes": 125815,
+      "sha256": "f979bcc51ea83b3f4a46cee6e2839c408e69a6f445564773eb7462160d42a666",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-07-924Z/young-after-climb--1-grip.jpg",
+      "bytes": 71747,
+      "sha256": "ef6917c05ffb11ebb469f9e361abfbd94535119cff91f2b8488f0de488c249c5",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-07-924Z/young-after-climb--1-native.jpg",
+      "bytes": 71540,
+      "sha256": "f48d408dc754daed77ed97e717178cf13dab2f750feb99b485c602f0493b3e25",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-07-924Z/young-after-climb-1-grip.jpg",
+      "bytes": 71846,
+      "sha256": "054087e9e27527a6f312bd817c1257f35bc7b6b3fe40417259766072a2bd6bc4",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-07-924Z/young-after-climb-1-native.jpg",
+      "bytes": 71662,
+      "sha256": "b6788d89f40d9ff7c3c94df437b3205c618fa514db593c8879c68c24473a23b5",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-07-924Z/young-after-idle-1-native.jpg",
+      "bytes": 72692,
+      "sha256": "dd1cd7b29b40e505fbe532f4c48a6d4483a64fee372559e80c9c28f4cba1c75c",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-07-924Z/young-before-climb--1-grip.jpg",
+      "bytes": 72841,
+      "sha256": "ca9ea584b458e093e11fdae9f2fa6b203bd436408dd93af0cb0de451d2e8e332",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-07-924Z/young-before-climb--1-native.jpg",
+      "bytes": 72677,
+      "sha256": "3ac6a1a5a7b61aa4f830f53f15f1b5c6171be42c5cc787f3268dab8c577fd205",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-07-924Z/young-before-climb-1-grip.jpg",
+      "bytes": 72899,
+      "sha256": "4b70a7e5096a0e528c887966e4f1e73be271742abe3c5dbffad6d73cd2930b8b",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-07-924Z/young-before-climb-1-native.jpg",
+      "bytes": 72698,
+      "sha256": "5bfbb01d61691282ccc4d5bf2e969f351ea2d7cad94c0cf7a75dfcfe035d98ea",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/classic-after-climb-1-native.jpg",
+      "bytes": 75510,
+      "sha256": "45b89624387b7055ae957a68810f1faa9bd249ba054d494d3c575b62a02ffa28",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/elder-after-climb-1-native.jpg",
+      "bytes": 75429,
+      "sha256": "3e17c2e62c7ce86c7b97425a9e8ec98673920e3c788e8d13aac7e7274d16c4d2",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/feral-after-climb-1-native.jpg",
+      "bytes": 71629,
+      "sha256": "1a49bad1e75e056c2a3a22a1b275c86c4f07b8559048592c2b98265316ca1f90",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/hornhead-life-and-death-after-climb-1-native.jpg",
+      "bytes": 65417,
+      "sha256": "efe2c7b889806efad96bab68da714831d9b0abaa410868758a276f338697cb57",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/huntress-after-climb-1-native.jpg",
+      "bytes": 72279,
+      "sha256": "f639533ccfa501f2b5abf762a931590f8bdfac9bd9ba4e6f0d325c76f4a5ec09",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/report.json",
+      "bytes": 274145,
+      "sha256": "126b2c400131bb4321383805f09fe25879713ba2a55bdb96202304219b91d3f4",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/spiked-tail-kenner-after-climb-1-native.jpg",
+      "bytes": 65280,
+      "sha256": "d253cbe4c69f70cd1c9eed228cccf284b98726cdaef223c0ee7ae71ad1fd24c9",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/super-after-climb-1-native.jpg",
+      "bytes": 64272,
+      "sha256": "1091d00dee8829109e774b278281d6967f0e80f0f82b1aeeb36c00fa304ab219",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb--1-grip.jpg",
+      "bytes": 71758,
+      "sha256": "b29d36b9d24a3d052de924059028e4aef6572f5e00f9bdf89714a6ce4bfb21a3",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb--1-native.jpg",
+      "bytes": 71573,
+      "sha256": "3ac76e719b4494a221e20129b944510d0b30f9cd2103d82f20999fbb27f4b1e7",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb-1-grip.jpg",
+      "bytes": 71814,
+      "sha256": "2a04175f8006c71380690b96f507f82baa9c7df43ea265e6f28779347a3e3c18",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb-1-native.jpg",
+      "bytes": 71625,
+      "sha256": "4c645c95260af7e0c75a504e2177e5e82c2f1628768d840708e742ce4f275eb6",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-idle-1-native.jpg",
+      "bytes": 72737,
+      "sha256": "98b3c162fc3af7f8eefe718f448086d504c0540de25cffa9726f8241fe44c8bb",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb--1-grip.jpg",
+      "bytes": 72856,
+      "sha256": "fd8e77f113a1ac7935a61fd0ea0b835ee560b344b68a793eaa72eb3cde29e2a1",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb--1-native.jpg",
+      "bytes": 72647,
+      "sha256": "d26d5683978e975f713cc2e824d6b9d7a5ffa04c8921465c5e303793a9a5546e",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb-1-grip.jpg",
+      "bytes": 72896,
+      "sha256": "108ad1f9b87b15bca96eb7b95f3e5496c6c04751b0cb67898ba53ce379590969",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb-1-native.jpg",
+      "bytes": 72741,
+      "sha256": "0eb44c994e476703982b0f80596c526fa6067d8fceffd397e2d771dea55de89c",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/exploratory-report.json",
+      "bytes": 125815,
+      "sha256": "f979bcc51ea83b3f4a46cee6e2839c408e69a6f445564773eb7462160d42a666",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/latest-report.json",
+      "bytes": 274145,
+      "sha256": "126b2c400131bb4321383805f09fe25879713ba2a55bdb96202304219b91d3f4",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/source-audit.json",
+      "bytes": 8655,
+      "sha256": "46a02f03ca2d917de58f8dd6b6e9763ba745040879f08ea5baf139d0bb59e8c2",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/summary.json",
+      "bytes": 6108,
+      "sha256": "1abb74f8fa93af72c0a4bada64811d80f24f27ff22abc5a62b28d50bf88a60de",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/visual-review.json",
+      "bytes": 13348,
+      "sha256": "06f09f1efe1f85322e46dce874e6cc079a9d6620e3bc99c3eb6b88f6dec40e5a",
+      "role": "proof-or-documentation"
+    },
+    {
+      "path": "scripts/qa-canopy-navigation-v266.mjs",
+      "bytes": 16373,
+      "sha256": "463ac59ec588b8d8f9cead895bdc5a0885c0b814e45b766c2fce88a9ebf7dd46",
+      "role": "test-or-recipe"
+    },
+    {
+      "path": "scripts/qa-utility-maintenance-v266.mjs",
+      "bytes": 21301,
+      "sha256": "9899e3c5aca02ed7e6202c8ff305f277fd05c5530b73dd04efdd17df2264cb0f",
+      "role": "test-or-recipe"
+    },
+    {
+      "path": "scripts/qa-young-limb-browser-v266.mjs",
+      "bytes": 12952,
+      "sha256": "6142a4a49e8ab0db33c7ecd958b1f4b23938e67e55cf5013f5955fb5ab125503",
+      "role": "test-or-recipe"
+    },
+    {
+      "path": "scripts/qa-young-limb-source-v266.py",
+      "bytes": 8488,
+      "sha256": "8d9bc0df7f3f0e6a0d8d61fc4066eef575f87de031ac574b2247905b0304859a",
+      "role": "test-or-recipe"
+    },
+    {
+      "path": "tests/browser/canopy-navigation-v266.fixture.tsx",
+      "bytes": 4666,
+      "sha256": "5c4d142470d75017a614f08ab14653546b0f33eef6bcefa248b8bb66e55604f2",
+      "role": "test-or-recipe"
+    },
+    {
+      "path": "tests/browser/utility-maintenance-v266.fixture.tsx",
+      "bytes": 7636,
+      "sha256": "555804d81f8fa54d52df84bf0e8b2f8785ee1dacd818f2a49d0220ee275ee065",
+      "role": "test-or-recipe"
+    },
+    {
+      "path": "tests/browser/young-limb-clipping-v266.fixture.tsx",
+      "bytes": 6102,
+      "sha256": "b92fe7716ca0e9b09c736686127983aefb57043d98f525e7909859c02ebd292e",
+      "role": "test-or-recipe"
+    },
+    {
+      "path": "tests/canopy-navigation-v266.test.mjs",
+      "bytes": 16559,
+      "sha256": "c4afa5b21482e7ec4cce245b950d2d645131204b804ab1be31b483e01a98afdd",
+      "role": "test-or-recipe"
+    },
+    {
+      "path": "tests/homeworld-utility-maintenance-v266.test.mjs",
+      "bytes": 17100,
+      "sha256": "c2adbc34df72ad10fee39a0d7d23f750bddf6eab302f80f9f67848a310ec3df2",
+      "role": "test-or-recipe"
+    },
+    {
+      "path": "tests/hunter-native-hand-clip-v259.test.mjs",
+      "bytes": 3557,
+      "sha256": "2066e0803a40271e7815dcaae71c23efd656d20816148210e600b695f35f587c",
+      "role": "test-or-recipe"
+    },
+    {
+      "path": "tsconfig.freeroam-v266.json",
+      "bytes": 1006,
+      "sha256": "e7af2128c644239f7964c3837494589f5a7e267ea8d44aa8f9b775978c321c3e",
+      "role": "test-or-recipe"
+    }
+  ],
+  "selfExclusion": "This manifest cannot contain its own final hash; the immutable Git commit and publication receipt identify the complete tree.",
+  "validation": [
+    "183 distinct tests passed",
+    "Scoped strict TypeScript: 1687 files, 0 diagnostics, reconciled out-of-graph test edit",
+    "ESLint: 17 distinct files, 0 errors, 0 warnings",
+    "Browser: 72 Young comparisons, 9 utility checks, 6 Canopy checks, 24 final captures",
+    "2581 source-hash entries and 321 served-asset entries match final sources"
+  ]
+}

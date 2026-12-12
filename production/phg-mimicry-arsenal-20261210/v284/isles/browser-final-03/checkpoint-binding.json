@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "createdAtUtc": "2026-12-10T15:15:04.339937+00:00",
+  "requestedPublishedCheckpoint": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+  "requestedPublishedTree": "7e7b3683da43ce356f5fa04fd100b4dd2c78838e",
+  "checkpointSource": "Root reports the exact frozen local tree published before authorizing this run. The native harness separately records every compiled input digest.",
+  "localGitHeadForCommittedAssets": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+  "harnessFiles": {
+    "scripts/qa-isles-phg-v284.mjs": {
+      "bytes": 34208,
+      "sha256": "648fd2858ff1731920cc78e98511e11b0b42d08ee5ba85cda0c16dd86d73bb07"
+    },
+    "tests/browser/isles-phg-v284.fixture.tsx": {
+      "bytes": 2099,
+      "sha256": "7a56b221e4bebdb754f48533ffbd772d1d35da03c19a70dd9dfa6ff8bc5789ed"
+    }
+  }
+}

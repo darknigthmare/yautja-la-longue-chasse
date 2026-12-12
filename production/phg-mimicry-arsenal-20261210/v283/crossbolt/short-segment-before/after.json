@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-10T14:19:18.109339+00:00",
+  "finishedAt": "2026-12-10T14:19:18.355497+00:00",
+  "command": [
+    "node",
+    "--test",
+    "tests/isles-projectile-collision-v283.test.mjs"
+  ],
+  "exitCode": 0,
+  "sourceSha256": {
+    "app/game/isles/islesMapV1.ts": "a424770b9930ebc6059c62e0157f0929d3157362653776ccdebddd0536e23710",
+    "app/game/isles/islesEquipmentV268.ts": "4dd98e2e54a551e17aab2f8d66998b63659f335ace988fe8eb18ef0f6ff6fa2e",
+    "app/game/isles/islesProjectileCollisionV283.ts": "08820af62bddf81b3c14a95b5691e40172e08ef425af711099f63aa7bfd9d0a6",
+    "tests/isles-projectile-collision-v283.test.mjs": "354594b8cab4de5470af3b575d44291485d14417a3b5f039116a7fb02576f617"
+  },
+  "changedDuringProof": []
+}

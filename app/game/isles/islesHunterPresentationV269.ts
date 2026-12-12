@@ -18,6 +18,9 @@ import {normalizeMarksDisplayV146, SKIN_PATTERN_IDS_V146, type CustomizationV146
 import {GAUNTLET_CATALOG_V132, DEFAULT_GAUNTLET_ID_V132} from "../systems/clanWarGauntletCatalogV132";
 import {normalizeYautjaEffectsPreferences, YAUTJA_CLOAK_PROFILES_V267, type YautjaCloakStyleV267} from "../biomaskStealthEffectsV267";
 import {normalizeAssembliesV188} from "../hunterAssembliesV188";
+import {hunterBiomaskIdentityV2} from "../systems/biomaskIdentityV2";
+import {createIslesBiomaskTrackV3, parseIslesBiomaskPacketV3, receiveIslesBiomaskTrackV3,
+  viewIslesBiomaskTrackV3, type IslesBiomaskTrackV3, type IslesBiomaskViewV3} from "./islesBiomaskNetworkV3";
 
 export const ISLES_PRESENTATION_LIMITS_V269 = Object.freeze({version: 1, peers: 8, profileBytes: 12288, frameBytes: 2048,
   transportBytes: 16384, freshMs: 750, cueMs: 2000, presentationIntervalMs: 75, appearanceIntervalMs: 500});
@@ -31,6 +34,8 @@ export interface IslesHunterPresentationFrameV269 {
   pose: HunterRigPose; phase: number; speed: number; verticalVelocity: number;
   maskWorn: boolean; weaponSlot: 0 | 1; aiming: boolean; aimAngle: number; bladeExtension: number;
   cloakProfile: YautjaCloakStyleV267; cloakAmount: number; mud?: number; weaponChargeSeconds?: number; weaponHeat?: number; plasmaHeat?: number;
+  /** Cosmetic loaded-round bit only. It never grants ammunition or a shot. */
+  crossboltLoaded?: boolean;
   leap?: {phase: "aim" | "flight" | "land"; charge: number; elapsedSeconds: number};
   /** Keep a monotonically increasing sequence for each cue stream. No timestamps from the save. */
   maskFlash?: {seq: number}; faceCue?: {seq: number; cue: IslesFaceCueV269};
@@ -42,6 +47,8 @@ export interface IslesHunterPresentationViewV269 {
   session: string; revision: number; profile: IslesHunterAppearanceV269; frame: IslesHunterPresentationFrameV269 | null;
   receivedAt: number; ageMs: number; fresh: boolean; maskFlashAt: number | null;
   faceCue: {cue: IslesFaceCueV269; at: number; seq: number} | null;
+  /** Additive V3 companion stream; undefined is an older peer. */
+  biomask?: IslesBiomaskViewV3;
 }
 export const islesRecordV269 = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === "object" && !Array.isArray(value);
@@ -115,10 +122,10 @@ export function buildIslesHunterAppearanceV269(input: unknown): IslesHunterAppea
     bodyMorphId: raw.bodyMorphId as HunterAppearance["bodyMorphId"],
     headStyleId: raw.headStyleId === "legacy-clan" ? "legacy-clan" : "reference",
     skinId: raw.skinId as HunterAppearance["skinId"], biomaskId: raw.biomaskId as HunterAppearance["biomaskId"],
-    dreadStyleId: pick(raw.dreadStyleId, ["classic", "ringed", "braided", "veteran", "elder", "temple", "feral", "huntress"] as const, "classic"),
-    dreadTintId: pick(raw.dreadTintId, ["obsidian", "umber", "ashen"] as const, "obsidian"),
+    dreadStyleId: pick(raw.dreadStyleId, ["classic", "ringed", "braided", "veteran", "elder", "temple", "feral", "huntress", "thick", "thin", "swept", "crest"] as const, "classic"),
+    dreadTintId: pick(raw.dreadTintId, ["obsidian", "umber", "ashen", "copper", "bone", "moss", "blue-black"] as const, "obsidian"),
     armorStyleId: pick(raw.armorStyleId, ["classic", "city", "avp", "super", "feral"] as const, "classic"),
-    armorTintId: pick(raw.armorTintId, ["gunmetal", "bronze", "obsidian"] as const, "bronze"),
+    armorTintId: pick(raw.armorTintId, ["gunmetal", "bronze", "obsidian", "crimson", "rust", "bone", "jade"] as const, "bronze"),
     trophyAdornmentId: pick(raw.trophyAdornmentId, ["none", "skull-spine"] as const, "none"),
     laserColorId: pick(raw.laserColorId, ["crimson", "electric", "amber", "violet", "cyan"] as const, "crimson"),
   };
@@ -155,12 +162,13 @@ export function parseIslesAppearancePacketV269(value: unknown): IslesAppearanceP
 }
 export function parseIslesPresentationFrameV269(value: unknown): IslesHunterPresentationFrameV269 | null {
   if (!islesRecordV269(value) || !bounded(value, ISLES_PRESENTATION_LIMITS_V269.frameBytes) ||
-    !keys(value, ["pose", "phase", "speed", "verticalVelocity", "maskWorn", "weaponSlot", "aiming", "aimAngle", "bladeExtension", "cloakProfile", "cloakAmount", "mud", "weaponChargeSeconds", "weaponHeat", "plasmaHeat", "leap", "maskFlash", "faceCue"]) ||
+    !keys(value, ["pose", "phase", "speed", "verticalVelocity", "maskWorn", "weaponSlot", "aiming", "aimAngle", "bladeExtension", "cloakProfile", "cloakAmount", "mud", "weaponChargeSeconds", "weaponHeat", "plasmaHeat", "crossboltLoaded", "leap", "maskFlash", "faceCue"]) ||
     !["idle", "run", "jump", "fall", "climb", "extract"].includes(value.pose as string) || !number(value.phase, -1e6, 1e6) ||
     !number(value.speed, 0, 100) || !number(value.verticalVelocity, -100, 100) || typeof value.maskWorn !== "boolean" ||
     !(value.weaponSlot === 0 || value.weaponSlot === 1) || typeof value.aiming !== "boolean" || !number(value.aimAngle, -Math.PI * 2, Math.PI * 2) ||
     !number(value.bladeExtension, 0, 1) || typeof value.cloakProfile !== "string" || !Object.hasOwn(YAUTJA_CLOAK_PROFILES_V267, value.cloakProfile) || !number(value.cloakAmount, 0, 1)) return null;
   if (value.weaponChargeSeconds !== undefined && !number(value.weaponChargeSeconds, 0, 10)) return null;
+  if (value.crossboltLoaded !== undefined && typeof value.crossboltLoaded !== "boolean") return null;
   if (value.plasmaHeat !== undefined && !number(value.plasmaHeat, 0, 1)) return null;
   if (value.weaponHeat !== undefined && !number(value.weaponHeat, 0, 1)) return null;
   if (value.mud !== undefined && !number(value.mud, 0, 1)) return null;
@@ -184,6 +192,7 @@ interface Peer {
   session: string; revision: number; profile: IslesHunterAppearanceV269 | null; frame: IslesHunterPresentationFrameV269 | null;
   seq: number; t: number; offset: number | null; receivedAt: number; arrivalAt: number; pacedAt: number; cuedAt: number; appearanceAt: number; flashSeq: number; faceSeq: number;
   flashAt: number | null; face: IslesHunterPresentationViewV269["faceCue"];
+  biomask: IslesBiomaskTrackV3;
 }
 /** Local-only clock mapping shared by transient companion streams; never sent on V269 wire. */
 export interface IslesPresentationClockV269 {
@@ -225,14 +234,24 @@ export function createIslesPresentationStoreV269(maxPeers: number = ISLES_PRESEN
       for (const id of peers.keys()) if (!ids.has(id)) peers.delete(id);
       for (const member of accepted) if (peers.get(member.id)?.session !== member.presentationSession) peers.set(member.id, {
         session: member.presentationSession!, revision: 0, profile: null, frame: null, seq: 0, t: -1, offset: null, receivedAt: -Infinity, arrivalAt: -Infinity, pacedAt: -Infinity, cuedAt: -Infinity, appearanceAt: -Infinity,
-        flashSeq: 0, faceSeq: 0, flashAt: null, face: null});
+        flashSeq: 0, faceSeq: 0, flashAt: null, face: null, biomask: createIslesBiomaskTrackV3()});
     },
     appearance(id: string, raw: unknown, now: number): boolean {
       const peer = peers.get(id); if (!peer || !Number.isFinite(now)) return false;
       const packet = parseIslesAppearancePacketV269(raw);
       if (!packet || packet.session !== peer.session || packet.revision <= peer.revision || now - peer.appearanceAt < 250) return false;
       peer.appearanceAt = now; peer.profile = packet.profile; peer.revision = packet.revision; peer.frame = null; peer.flashAt = null; peer.face = null;
+      peer.biomask = createIslesBiomaskTrackV3();
       return true;
+    },
+    biomask(id: string, raw: unknown, now: number): boolean {
+      const peer = peers.get(id), packet = parseIslesBiomaskPacketV3(raw);
+      return !!peer?.profile && !!packet && packet.session === peer.session && packet.revision === peer.revision &&
+        receiveIslesBiomaskTrackV3(peer.biomask, packet, hunterBiomaskIdentityV2(peer.profile.appearance), now, peer.offset);
+    },
+    biomaskReceivedAt(id: string): number | null {
+      const track = peers.get(id)?.biomask;
+      return track?.seq ? track.receivedAt : null;
     },
     receivePresentation,
     // Legacy publication admission. False may still replace a valid
@@ -244,7 +263,8 @@ export function createIslesPresentationStoreV269(maxPeers: number = ISLES_PRESEN
       return {session: peer.session, revision: peer.revision, profile: peer.profile, frame: peer.frame, receivedAt: peer.receivedAt, ageMs,
         fresh: ageMs <= ISLES_PRESENTATION_LIMITS_V269.freshMs,
         maskFlashAt: peer.flashAt !== null && now / 1000 - peer.flashAt < ISLES_PRESENTATION_LIMITS_V269.cueMs / 1000 ? peer.flashAt : null,
-        faceCue: peer.face && now / 1000 - peer.face.at < ISLES_PRESENTATION_LIMITS_V269.cueMs / 1000 ? peer.face : null};
+        faceCue: peer.face && now / 1000 - peer.face.at < ISLES_PRESENTATION_LIMITS_V269.cueMs / 1000 ? peer.face : null,
+        ...(peer.biomask.seq ? {biomask: viewIslesBiomaskTrackV3(peer.biomask, now)} : {})};
     },
     clock(id: string): IslesPresentationClockV269 | null {
       const peer = peers.get(id);

@@ -1,0 +1,34 @@
+✔ free: the existing shot selects the closer visible partner and never hits both hunters (9.141719ms)
+✔ free: a nearer visible player retains the shot; downed and absent partners cannot intercept it (1.880821ms)
+✔ free: obstruction and native 11.5 m escort reach refuse a fabricated remote target (2.601781ms)
+✔ free: seeing an escort does not write a sighting or a mark on the concealed player (0.60031ms)
+✔ free: a real lethal impact downs the partner through the existing damage reducer (0.552719ms)
+✔ reverse: the existing shot selects the closer visible partner and never hits both hunters (5.26179ms)
+✔ reverse: a nearer visible player retains the shot; downed and absent partners cannot intercept it (1.25399ms)
+✔ reverse: obstruction and native 11.5 m escort reach refuse a fabricated remote target (4.89454ms)
+✔ reverse: seeing an escort does not write a sighting or a mark on the concealed player (0.384777ms)
+✔ reverse: a real lethal impact downs the partner through the existing damage reducer (0.394592ms)
+✔ free: an existing animal bite has one destination, native cadence and height/cover limits (1.150365ms)
+✔ reverse: the wounded human's existing pistol and wildlife bite can each hit the partner once (0.898938ms)
+✔ reverse: a companion can trigger a real trap once without revealing or hurting the player (0.504707ms)
+✔ reverse: a declared duel keeps its existing exclusive human/player target (0.325588ms)
+✔ one existing world gun cadence selects the visible closer companion without shooting the hunter too (5.796021ms)
+✔ world guns reject a downed, obscured or farther companion as their alternate target (2.498246ms)
+✔ the real world predator bite chooses one companion and retains cooldown and vertical reach (2.875663ms)
+✔ an explicit zero aim height uses the scout centre while existing companions keep their one-metre aim (0.981963ms)
+✔ native terrain hides the true centre even when a phantom point one metre higher would clear it (0.856764ms)
+✔ reverse: a real native bite cannot reach a scout at 3.15 m, and a reachable target still takes the native damage (5.044724ms)
+✔ reverse: the existing firearm can still hit an airborne scout at its true centre (0.56657ms)
+✔ free: a real native bite cannot reach a scout at 3.15 m, and a reachable target still takes the native damage (1.905136ms)
+✔ free: the existing firearm can still hit an airborne scout at its true centre (0.535653ms)
+✔ the actual world predator keeps its native vertical bite limit with the scout's true y (2.295422ms)
+✔ the actual world guard dog cannot turn an elevated scout into a ground-level melee target (3.590224ms)
+✔ the old y-minus-one bridge demonstrably lets the native jaguar bite the 3.15 m scout (1.002814ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1953.298433

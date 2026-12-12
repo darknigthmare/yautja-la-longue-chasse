@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "createdAtUtc": "2026-12-10T08:27:03.151150+00:00",
+  "method": "built-in image_gen transparent edit",
+  "status": "generated-unvalidated",
+  "scope": "Specific City biomask and Super reference morphology; project anatomical adaptation, not certification of a named film portrait",
+  "inputs": [
+    {
+      "path": "public/game/sprites/v62/heads/super-head.png",
+      "bytes": 1802252,
+      "sha256": "8d6009d77cbd860a67b2adec2864c15b0ad998aa15cd9034284091b603f399d9",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/super-reference.webp",
+      "bytes": 942392,
+      "sha256": "bc2e6a696fa9278a1780206edc67906450ab10cb48b4dd1269d3bfe4f9a7df15",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "mode": "RGBA"
+    }
+  ],
+  "output": {
+    "path": "public/game/customisation/biomasks/rig-heads/super-reference-city-v2.png",
+    "bytes": 1784044,
+    "sha256": "f89b305d530778d76d74dd99b51dc9f775aa04aba50f6cd1ba6b063d7f58392b",
+    "dimensions": [
+      1199,
+      1312
+    ],
+    "mode": "RGBA"
+  },
+  "prompt": "Use case: precise-object-edit. Project asset: transparent isolated 2D Yautja Super anatomy head for fitting underneath an independently rendered closed City Hunter biomask. Image 1 is the complete original head and the EDIT TARGET; image 2 is the flawed old mask-underlay cutout, only a technical reference. Create a corrected sibling of image 1, same identity, same exact skull shape, eye locations, ridged red crown, gray/olive spotted skin, surface rendering, three-quarter angle facing screen-right, same framing and scale and neck base. Change ONLY the lower facial articulation: fold all four mandibular appendages inward naturally into a compact closed relaxed position compatible with a close-fitting biomask. No splayed jaws, no protruding lateral tusks, no open mouth or dangling red/white jaw fragments at the lateral lower cheek. Reconstruct the genuine continuous cheek-to-throat anatomy and a compact neck so there are no polygon-cut holes in the throat; keep the outer rear skull and neck contour of image1. Absolutely no human nose, human lips, human jaw, humanoid face simplification. No new armor, no helmet or mask in this asset, no dreadlocks, no body or shoulders, no added objects, no shadows on background, no text or guides. This is a faithful repair of the supplied game sprite, not a redesign or portrait. Preserve full true transparent background and clean alpha edges. Aim to preserve the original1199x1312 composition and landmark positions; do not zoom or recenter the skull. The second reference has destructive cuts and invisible-color artifacts; do not copy any rectangular color streaks or missing mouth regions from it.",
+  "sourceRepositoryCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "originalSharedAssetPreserved": true,
+  "integrationRequiresNativeVisualReview": true,
+  "humanArtApprovalClaimed": false
+}

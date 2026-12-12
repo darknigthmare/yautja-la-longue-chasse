@@ -1,0 +1,12 @@
+✔ a pending planetary result blocks all replacement entry points before any storage or file access (1.574644ms)
+✔ failed import and reset confirmations preserve the old clock and never clear planetary runtime state (0.539843ms)
+✔ an integral import rechecks pending planetary writes after acquiring its asynchronous archive lock (0.389437ms)
+✔ clock confirmation only acknowledges the requested active time after an older write is reconciled (0.226281ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 530.83595

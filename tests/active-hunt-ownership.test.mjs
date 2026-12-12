@@ -5,12 +5,16 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 const bundled = await build({
-  entryPoints: [fileURLToPath(new URL("../app/game/systems/activeHuntSave.ts", import.meta.url))],
+  stdin: { contents: `export * from "./app/game/systems/activeHuntSave";
+export { defaultSave } from "./app/game/save";
+export { recordCampaignBiomaskCheckpointV2 } from "./app/game/biomaskCampaignBridgeV2";`,
+    resolveDir: fileURLToPath(new URL("../", import.meta.url)), loader: "ts" },
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent",
 });
 const {
   ACTIVE_HUNT_SAVE_VERSION, ACTIVE_HUNT_RUNTIME_REVISION, ACTIVE_HUNT_STORAGE_KEY,
   claimActiveHuntSave, clearActiveHuntSave, loadActiveHuntSave, writeActiveHuntSave,
+  defaultSave, recordCampaignBiomaskCheckpointV2,
 } = await import("data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64"));
 
 function candidate(overrides = {}) {
@@ -62,6 +66,10 @@ function campaignCheckpoint(f) {
   const environment = {
     exports, useCallback: callback => callback, sessionAliveRef: alive,
     activeHuntSessionRef: session, activeHuntWriteFailureRef: failure,
+    saveRef: { current: defaultSave(initial.ownerSaveCreatedAt) },
+    pendingSocialWriteRef: { current: null }, recordCampaignBiomaskCheckpointV2,
+    persistSocialProgress: () => assert.fail("A legacy checkpoint without a biomask contract must not request a campaign mutation"),
+    setToast: message => assert.fail("Unexpected biomask checkpoint refusal: " + message),
     ACTIVE_HUNT_SAVE_VERSION, ACTIVE_HUNT_RUNTIME_REVISION,
     loadActiveHuntSave: () => loadActiveHuntSave({ storage: f.storage }),
     writeActiveHuntSave: value => writeActiveHuntSave(value, { storage: f.storage }),

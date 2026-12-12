@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "version": "V287",
+  "artStatus": "generated-review-draft",
+  "createdAt": "2026-12-11T16:09:41.756878+00:00",
+  "identity": {
+    "speciesId": "bad-blood-duelist",
+    "partId": "tooth",
+    "stage": "cleaned",
+    "anatomySlot": "selected-tooth",
+    "parentPartId": "mandible",
+    "parentSlot": "left-lower-mandible"
+  },
+  "selectionDecision": "Only the large visible terminal ivory crown removed in V286. No scaly collar, support, hidden root or other tooth is included.",
+  "source": {
+    "path": "public/game/assets/v284/hunt-trophy-art/cleaned-badblood-left-mandible.png",
+    "sha256": "d227b652da406e3435099f6b3b3bd092d999048a613e209bcfbb16e2a6cdaeda",
+    "bytes": 1406994,
+    "imageWidth": 1024,
+    "imageHeight": 1536,
+    "mode": "RGBA",
+    "alphaBounds": {
+      "left": 268,
+      "top": 122,
+      "width": 408,
+      "height": 1157
+    },
+    "alphaBoundsThreshold": 24,
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 1356159,
+    "visiblePixels24": 207583
+  },
+  "withoutToothReference": {
+    "path": "public/game/assets/v286/hunt-trophy-art/cleaned-badblood-left-mandible-without-tooth.png",
+    "sha256": "b1073647869f3d8af718fc7926420c7f02c9bc173215d1b676365dbb79a980e7",
+    "bytes": 1298556,
+    "imageWidth": 1024,
+    "imageHeight": 1536,
+    "mode": "RGBA",
+    "alphaBounds": {
+      "left": 268,
+      "top": 122,
+      "width": 410,
+      "height": 837
+    },
+    "alphaBoundsThreshold": 24,
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 1389482,
+    "visiblePixels24": 178323
+  },
+  "output": {
+    "path": "public/game/assets/v287/hunt-trophy-art/cleaned-badblood-selected-tooth.png",
+    "sha256": "86b9ea8328df9d61b933ff422dea44feddf1b2a32b14267b83a9057db73a6e2f",
+    "bytes": 994494,
+    "imageWidth": 1024,
+    "imageHeight": 1536,
+    "mode": "RGBA",
+    "alphaBounds": {
+      "left": 385,
+      "top": 888,
+      "width": 275,
+      "height": 390
+    },
+    "alphaBoundsThreshold": 24,
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 1533556,
+    "visiblePixels24": 36815
+  },
+  "sourceVisibleCrown": {
+    "root": {
+      "x": 592,
+      "y": 902,
+      "alpha": 253
+    },
+    "tip": {
+      "x": 392,
+      "y": 1272,
+      "alpha": 249
+    },
+    "rootToTipPixels": 420.5948168962618,
+    "rootMeaning": "Visible crown attachment near the occluding collar. This does not claim the position or length of any hidden anatomical root.",
+    "estimatedLandmarkUncertaintyPixels": 6
+  },
+  "outputVisibleCrown": {
+    "root": {
+      "x": 592,
+      "y": 902,
+      "alpha": 252
+    },
+    "tip": {
+      "x": 392,
+      "y": 1272,
+      "alpha": 248
+    },
+    "rootToTipPixels": 420.5948168962618,
+    "rootMeaning": "Visible crown attachment near the occluding collar. This does not claim the position or length of any hidden anatomical root.",
+    "estimatedLandmarkUncertaintyPixels": 6
+  },
+  "sourceManualOcclusionBoundary": [
+    [
+      528,
+      941
+    ],
+    [
+      544,
+      914
+    ],
+    [
+      568,
+      897
+    ],
+    [
+      600,
+      880
+    ],
+    [
+      623,
+      880
+    ],
+    [
+      641,
+      894
+    ],
+    [
+      652,
+      920
+    ],
+    [
+      660,
+      946
+    ],
+    [
+      680,
+      1285
+    ],
+    [
+      375,
+      1285
+    ]
+  ],
+  "physicalCalibration": {
+    "sourcePixelsPerOutputPixel": 1,
+    "uniformScale": 1,
+    "rotationDeltaDegrees": 0,
+    "pivot": {
+      "x": 592,
+      "y": 902
+    },
+    "tip": {
+      "x": 392,
+      "y": 1272
+    },
+    "sourceCrownLengthPixels": 420.5948168962618,
+    "outputCrownLengthPixels": 420.5948168962618,
+    "rule": "Use the intact parent pixel-to-world scale directly. This retained native-coordinate output uses one parent pixel per output pixel. Do not use a generic procedural tooth size.",
+    "hiddenRootLengthIncluded": false
+  },
+  "generation": {
+    "tool": "image_gen.imagegen",
+    "mode": "referenced-edit",
+    "selectedAttempt": 2,
+    "transparentBackground": true,
+    "originalOutputPath": "/workspace/scratch/d052a02814c0/generated_images/exec-131f4bdd-fc88-442b-b81b-e14ee8d7c30f.png",
+    "prompt": "Use case: precise-object-edit / background-extraction. Exact surgical isolation of an existing sprite element, not a new tooth design.\nImage 1 is the exact CLEANED mandible source to edit. Image 2 is the same mandible WITHOUT its terminal tusk, provided only to identify which ONE tooth to retain. The result must keep only the visible ivory terminal crown from image 1.\nMANDATORY 1:1 FRAMING: keep the original 1024x1536 canvas and keep every part of the retained ivory tooth at the SAME original pixel position, SAME size and SAME orientation. DO NOT enlarge it, recenter it, crop the canvas, rescale it, straighten it, mirror it, rotate it, or make it thinner. Leave the now-empty upper canvas transparent. The visible crown remains approximately x386..660,y880..1279; visible attachment (592,902), tip (392,1272).\nMake ALL other elements fully transparent: remove the scaly support, collar, cut flesh, body and all backdrop/halo. Preserve the actual visible tooth exactly, including its original outer convex bulge, concave left contour, bluntly sharp leftward terminal point, worn ivory grain, dark grooves, brown marks and highlights. No smoothing, beautification or generic fang substitution. Reference source row extents for the visible shaft are approximately x529..646 at y1000, x523..628 at y1050, x508..603 at y1100, x485..570 at y1150, x453..528 at y1200, x408..464 at y1250. Preserve this thickness, do not slim the convex right edge.\nAt the upper crown boundary, retain only the ivory ALREADY VISIBLE below the original collar. Follow that existing occlusion edge. Do NOT invent a hidden root, a newly revealed top surface, gum, skin, collar, cut face, second tip or detached fragment. The tooth is the same physical tooth missing from image 2.\nKeep the exact cleaned source tooth's existing finish and fine scratches. Do not bleach or redesign it.\nOne single tooth, genuine transparent alpha, no background, floor, added shadow, glow, text, label, border or watermark. Priority is fidelity to the existing crown over filling the canvas.",
+    "referencedImagePaths": [
+      "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-badblood-left-mandible.png",
+      "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v286/hunt-trophy-art/cleaned-badblood-left-mandible-without-tooth.png"
+    ],
+    "copiedByteForByte": true,
+    "scriptPixelEditing": false
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "rejected-for-final-use",
+      "reason": "The enlarged tooth is too slim after landmark alignment; unoccluded-shaft IoU is about 0.846.",
+      "originalOutput": {
+        "path": "/workspace/scratch/d052a02814c0/generated_images/exec-b070a4e2-00e3-43c7-b959-cafbad97eb33.png",
+        "sha256": "f1895cd2ab268f8c29ec588e0efd6eb71dc2a89cc7959cb234e794546423a446",
+        "bytes": 1608386,
+        "imageWidth": 1024,
+        "imageHeight": 1536,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 101,
+          "top": 204,
+          "width": 821,
+          "height": 1212
+        },
+        "alphaBoundsThreshold": 24,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 1228706,
+        "visiblePixels24": 334578
+      },
+      "promptRecord": "production/hunt-feedback-v287/art/badblood-selected-tooth-prompts.json"
+    },
+    {
+      "attempt": 2,
+      "status": "selected-generated-review-draft",
+      "reason": "Native canvas, coordinates and scale retained. Remaining contour and texture differences are documented; this is not pixel-identical.",
+      "originalOutput": {
+        "path": "/workspace/scratch/d052a02814c0/generated_images/exec-131f4bdd-fc88-442b-b81b-e14ee8d7c30f.png",
+        "sha256": "86b9ea8328df9d61b933ff422dea44feddf1b2a32b14267b83a9057db73a6e2f",
+        "bytes": 994494,
+        "imageWidth": 1024,
+        "imageHeight": 1536,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 385,
+          "top": 888,
+          "width": 275,
+          "height": 390
+        },
+        "alphaBoundsThreshold": 24,
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "fullyTransparentPixels": 1533556,
+        "visiblePixels24": 36815
+      },
+      "promptRecord": "production/hunt-feedback-v287/art/badblood-selected-tooth-prompts.json"
+    }
+  ],
+  "comparison": {
+    "alphaThreshold": 24,
+    "canvasAndPixelCoordinatesComparedDirectly": true,
+    "noAlignmentRescaleForFinalComparison": true,
+    "fullVisibleCrownMaskIoUUsingManualOcclusionBoundary": 0.9670294579419356,
+    "unoccludedShaftRegion": {
+      "left": 360,
+      "top": 980,
+      "width": 340,
+      "height": 305
+    },
+    "unoccludedShaftMaskIoU": 0.9863483802843459,
+    "unoccludedRowEdgeDisplacementMedianPx": 0.0,
+    "unoccludedRowEdgeDisplacementP95Px": 2.0,
+    "meanAbsoluteRGBDifferenceWithinCommonCrown": 13.855494404696387,
+    "limitation": "The upper occlusion boundary is manually interpreted; its full-crown IoU is a review aid, not a certified anatomical mask. The unoccluded shaft metric uses the original alpha directly."
+  },
+  "review": {
+    "referenceAndOutputVisuallyInspected": true,
+    "correctSelectedTooth": true,
+    "noHiddenRootAddedObserved": true,
+    "scalySupportRemoved": true,
+    "nativeOrientationAndPlacementRetained": true,
+    "fidelityStatus": "Reference-guided crown, not pixel-identical; human artistic approval pending.",
+    "deviations": [
+      "The image generator reinterpreted texture, highlights and small grooves; original pixel values are not preserved.",
+      "The upper visible crown boundary differs slightly near the occluding collar; the output starts at y888 rather than the manually interpreted crest near y880.",
+      "Antialiased boundary pixels below alpha 24 remain; alpha>=24 bounds are used for placement. RGB in fully transparent pixels is not displayed."
+    ],
+    "rejectedAttempts": "Attempt01 was too slim after enlargement and was rejected.",
+    "noRuntimeOrCanonicalApprovalClaim": true,
+    "finalComparisonPlotVisuallyInspected": true
+  },
+  "guidance": [
+    "AGENTS.md",
+    "docs/GAMEDEV_AGENT_GUIDE.md",
+    "docs/campagne/culture-yautja/README.md",
+    "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md"
+  ],
+  "culturalScope": "Existing project Bad Blood art and selected-tooth catalogue resource only; no new rite, anatomy grant, rank or franchise fact introduced.",
+  "inspection": "production/hunt-feedback-v287/art/badblood-selected-tooth-inspection-final.png"
+}

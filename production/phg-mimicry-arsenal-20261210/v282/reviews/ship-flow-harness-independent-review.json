@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "reviewer": "/root/phg_gameplay_audit",
+  "verdict": "EXPERIMENTAL_SOURCE_PRESERVATION_ONLY_NOT_DELIVERED",
+  "independent": true,
+  "scope": "tests/game-client-ship-flow.test.mjs",
+  "source": {
+    "bytes": 117068,
+    "sha256": "a31d555b318838c07e08adb8ca753e06cf60201e5bdab82a2e9c8f320f1f739e"
+  },
+  "baseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "preserved": {
+    "expandedCases": 64,
+    "testDeclarations": 59,
+    "assertionCalls": 542,
+    "allTestCallBodiesByteIdentical": true,
+    "allAssertionCallsByteIdentical": true,
+    "loopInputsIdentical": true,
+    "dependencyExportsAndBundleConfigurationIdentical": true,
+    "fixtureEnvironmentConstructionIdentical": true,
+    "allTailCodeIdenticalApartFromDependencyExecutionExpression": true
+  },
+  "findings": [],
+  "reasoning": [
+    "The dependency cache is a vm.Script only. Each fixture still allocates a fresh environment object and executes the original native dependency bundle inside that environment before constructing its save.",
+    "No dependency exports object, save, validator result or returned handler is shared across fixtures. The existing per-realm structuredClone adapter and strict arrival/save validators are unchanged.",
+    "Callback and named-function caches are separate Map<name, Script> values. Their source AST is one immutable GameClient snapshot. Both paths execute their cached IIFE in the requested environment on every call, producing a newly bound function; they do not cache functions bound to a previous environment.",
+    "The TypeScript target/module options, AST selectors and extracted implementation texts are unchanged. Only transpilation and compilation are reused.",
+    "The durable storage mocks, native write/load validators, quota/readback refusal branches, callbacks and all test assertions remain byte-identical below the one dependency execution substitution."
+  ],
+  "evidence": {
+    "path": "ship-flow-harness-independent-comparison.json",
+    "bytes": 7949,
+    "sha256": "0e44ab04818fb86ded4dd395b6fa60e0225d6ced13124c579a9d66899fed3fb5"
+  },
+  "limitations": [
+    "This is a read-only source-preservation review. The reviewer did not execute the 64 cases, the heavy dependency bundle, Chromium or a broad suite.",
+    "This approval does not turn the earlier SIGKILL into a test pass or qualify the remaining full suite.",
+    "The reviewed source SHA identifies only the experimental cache patch. It must not be used to claim that the cache is delivered, that 64 cases passed, or that host resource pressure was resolved."
+  ],
+  "deliveryStatus": "The cached harness is an unsuccessful local experiment, not an approved delivery. Root requested preserving the attempt and restoring the exact HEAD test.",
+  "executionUpdate": {
+    "source": "Reported by /root after this source-only review; original run artifacts are owned by ci_visual_audit.",
+    "original": {
+      "status": "SIGKILL",
+      "seconds": 148
+    },
+    "cachedExperiment": {
+      "status": "SIGKILL",
+      "seconds": 12.5,
+      "reportedHostAvailable": "1.28 Go",
+      "reportedPeakRss": "617 Mo"
+    },
+    "qualified": false
+  }
+}

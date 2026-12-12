@@ -1,0 +1,31 @@
+{
+  "purpose": "Published proof locations preserve exact reviewed inputs; replay only in a separate scratch workspace.",
+  "pathsRelativeToThisProofDirectory": {
+    "runtime-inputs.candidate.json": "../runtime-inputs.json",
+    "previous-admitted-runtime-inputs.json": "../history/359cec26/runtime-inputs.json",
+    "runtime-generator-receipt.json": "../runtime-generator-receipt.json",
+    "runtime-generator.log": "../runtime-generator.log",
+    "secondary --d002-inventory": {
+      "extractArchive": "historical-d002/candidate-not-admitted/official-candidate-16526493876.zip",
+      "member": "qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+      "destination": "a separate scratch file",
+      "passExtractedPathAs": "--d002-inventory"
+    }
+  },
+  "repository": {
+    "commit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "tree": "b9052af701fee374930a1cb3e7beb37f3e7b178e",
+    "gitLazyFetchDisabled": true
+  },
+  "reviewReportsRemainHistorical": true,
+  "reviewScriptsPreservedVerbatim": true,
+  "portabilityValidated": false,
+  "originalRepositoryPath": "/workspace/scratch/4d274cd880e5/yautja-planets",
+  "originalEvidencePath": "/tmp/planetary-v4-admission-d1224cc4-20261211",
+  "rootScriptRequiresCleanHead": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "originalPlanetaryExtractionPath": "/tmp/planetary-v4-ci-d1224cc4-20261211",
+  "planetaryReplayInputs": "Extract the three retained official planetary ZIPs into separate regressions, reload and fauna-v4 directories using their preserved archive members; the root/browser/source-binding scripts retain these original paths.",
+  "replayRequiresSeparateCopiesAndExplicitPathAdaptation": true,
+  "independentApiReadsArePreservedSeparatelyAndNotReplayedByAllScripts": true,
+  "runtimeGeneratorExecuted": false
+}

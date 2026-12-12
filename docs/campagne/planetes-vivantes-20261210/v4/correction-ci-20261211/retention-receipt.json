@@ -1,0 +1,351 @@
+{
+  "kind": "Targeted correction after direct source d002 CI failures",
+  "parentSource": "d0029e98450a982659b99e319528736cbfd984e3",
+  "parentTree": "6d8434e5107172f3e86dc064d2d7b8a00979dd11",
+  "parentAppTree": "db43f0798085de76b95cea19ccde7671773e949f",
+  "correctedSourceSha256": {
+    "app/game/systems/planetaryFaunaV4.ts": "a5bd1082b7c4ed54c5370c5b72d48a882d0a3e6dd6fd8c88d07cc01739123aa2",
+    "tests/planetary-fauna-v4.test.mjs": "f96da40089a29ed084ba8d662bb15d12eba0882060981ea0b34df7936cde9b3d",
+    "scripts/qa-planetary-fauna-browser-v4.mjs": "e2bef8d1b46de2e32182cc3fa9be4bcff813dc088804468a1b5030ffdef892b3",
+    "tests/browser/planetary-camp-cargo-v1.fixture.tsx": "69c280c9e3cf45b41529fbf08b2f5d6b029a65cfcd870828abd2d5cd94ae38fa",
+    "tests/browser/planetary-camp-reload-v1.fixture.tsx": "4d0b71b1bb35c2f3be8b602b5c17ab37d7ec519665397e89ce1e76d1249e9631"
+  },
+  "expectedCorrectedAppTree": "bd2af478e1c57338e061749391c6b8347c7eddf6",
+  "files": [
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-type-narrowing-lvof3qhl/summary.json",
+      "path": "domain-fix/summary.json",
+      "originalBytes": 1472,
+      "originalSha256": "81e06e10a81d99c335ae5573918b8e8d02d43977b1b76d1272e524eaf2462601",
+      "bytes": 1472,
+      "sha256": "81e06e10a81d99c335ae5573918b8e8d02d43977b1b76d1272e524eaf2462601",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-type-narrowing-lvof3qhl/domain.log",
+      "path": "domain-fix/domain.log.gz",
+      "originalBytes": 1510,
+      "originalSha256": "eee76dd6dcf74fb9de87c71280fcf27fe7f6a6a534eaeaa38df3d9b12579c117",
+      "bytes": 819,
+      "sha256": "43b366db3ef8027112ebf8a60623bf15ef737d2e1dedbdebea6699baf7f96267",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-type-narrowing-lvof3qhl/lint.log",
+      "path": "domain-fix/lint.log.gz",
+      "originalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/after-planetary-camp-cargo-v1.fixture.narrowing.ts",
+      "path": "harness-fix/after-planetary-camp-cargo-v1.fixture.narrowing.ts.gz",
+      "originalBytes": 826,
+      "originalSha256": "1971fa9e0c5282e22a7325a07e93cb026f3a1da865b1314823beb5fafb9a6a4f",
+      "bytes": 285,
+      "sha256": "d5b7083caadf9033a9b3e1e4e78814ae5e1bed576775c790239e8bcbc04a180e",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/after-planetary-camp-reload-v1.fixture.narrowing.ts",
+      "path": "harness-fix/after-planetary-camp-reload-v1.fixture.narrowing.ts.gz",
+      "originalBytes": 814,
+      "originalSha256": "23835501d9b2fc9b4d4d5a213fb92d712e298251905c4efa20dedeb04061c05b",
+      "bytes": 282,
+      "sha256": "3c32c233aaa4f7f1d40c99ac9015a2c460ede12f6965183f5e3a1eb7054e1764",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/before-manifest.json",
+      "path": "harness-fix/before-manifest.json",
+      "originalBytes": 995,
+      "originalSha256": "99e968fdcf250ea6cd9b4024fdb578e3e7befe216624f615f0b88cc8da4f5c01",
+      "bytes": 995,
+      "sha256": "99e968fdcf250ea6cd9b4024fdb578e3e7befe216624f615f0b88cc8da4f5c01",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/before-planetary-camp-cargo-v1.fixture.narrowing.ts",
+      "path": "harness-fix/before-planetary-camp-cargo-v1.fixture.narrowing.ts.gz",
+      "originalBytes": 793,
+      "originalSha256": "1983f304601c8c32ef1010e06ad9c433da72094468a6efd493b9a3999db6c222",
+      "bytes": 275,
+      "sha256": "4fbbcd7c323f2d9555940a03cd9304c17b14409bd18fa3bbd05a8ce8f4482ea7",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/before-planetary-camp-cargo-v1.fixture.tsx",
+      "path": "harness-fix/before-planetary-camp-cargo-v1.fixture.tsx.gz",
+      "originalBytes": 16805,
+      "originalSha256": "a9de99adf7b380cc1afeb7ca02c7403c376cc587c0e4dcc138a498b862c92a32",
+      "bytes": 5380,
+      "sha256": "a5b8368606049f8e6387fbd47947dbc65da9804b15781e5c93d7e14174d2fdbb",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/before-planetary-camp-reload-v1.fixture.narrowing.ts",
+      "path": "harness-fix/before-planetary-camp-reload-v1.fixture.narrowing.ts.gz",
+      "originalBytes": 781,
+      "originalSha256": "226747870de68c80011bf5bd731994c1430ca2529746f290e46a57f5a17b60f8",
+      "bytes": 271,
+      "sha256": "741562911a641e433a74732f9377b5979340a2350ac07a81a21f3d2877200d42",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/before-planetary-camp-reload-v1.fixture.tsx",
+      "path": "harness-fix/before-planetary-camp-reload-v1.fixture.tsx.gz",
+      "originalBytes": 9136,
+      "originalSha256": "fbb8ea15800178ddd667099428a33cf9d07d4896f208e3ea229b241a703fdcce",
+      "bytes": 3070,
+      "sha256": "6ec37888faeacd302f31927eda4a2c02b7ee2d0232590e5c94b43caa8b682643",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/before-qa-planetary-fauna-browser-v4.mjs",
+      "path": "harness-fix/before-qa-planetary-fauna-browser-v4.mjs.gz",
+      "originalBytes": 41755,
+      "originalSha256": "5e18755238e41502d73a44483af50b121f166006d67fb0ed2a479f53ba1c63da",
+      "bytes": 12775,
+      "sha256": "893c957b40a16dc1a5fec4ee112211fffb7cc4c4856e268def3cbbeabcc67e17",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/changes.patch",
+      "path": "harness-fix/changes.patch.gz",
+      "originalBytes": 2394,
+      "originalSha256": "5a35d68125e9ad90a313131551341fab691c314edc387aa78b0811006445b515",
+      "bytes": 832,
+      "sha256": "88a320576492f207f5dee6c73f6b48db4c0b4b7d794665b0e9bb0724ecb9b926",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/lint.log",
+      "path": "harness-fix/lint.log.gz",
+      "originalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/probe.json",
+      "path": "harness-fix/probe.json",
+      "originalBytes": 6103,
+      "originalSha256": "408aaf15fcfde63b1fb5a99ae9ea649f2524e797872354fcbb19130b4708f663",
+      "bytes": 6103,
+      "sha256": "408aaf15fcfde63b1fb5a99ae9ea649f2524e797872354fcbb19130b4708f663",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/probe.log",
+      "path": "harness-fix/probe.log.gz",
+      "originalBytes": 947,
+      "originalSha256": "9a6639dd4273bf1a80a7fe9155054fe9d4f93998282b47ed44957319273e8092",
+      "bytes": 477,
+      "sha256": "10eb41d26aae4f6721d655e0de924edb0cb3a187a258c95f90e5e0ed8a3225d3",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/probe.mjs",
+      "path": "harness-fix/probe.mjs.gz",
+      "originalBytes": 8228,
+      "originalSha256": "614370ee8d4bb712259cf56bdb32ca321728fa376875287c3160bd1805e75b8a",
+      "bytes": 3004,
+      "sha256": "8c41a0b9234f1022695cbbae1e371b20f8afcce8fbdd0eb2817ddfa609b16371",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/syntax.log",
+      "path": "harness-fix/syntax.log.gz",
+      "originalBytes": 0,
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/validation-receipt.json",
+      "path": "harness-fix/validation-receipt.json",
+      "originalBytes": 2300,
+      "originalSha256": "20f6c7445f994753d0feffa85bc78e753b66a9ae8162b992d1afffe8e9fd472b",
+      "bytes": 2300,
+      "sha256": "20f6c7445f994753d0feffa85bc78e753b66a9ae8162b992d1afffe8e9fd472b",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-ci-monitor-20261211/review-d002.json",
+      "path": "ci-d002/planetary/review-d002.json",
+      "originalBytes": 9792,
+      "originalSha256": "56ac1d16d2eab72de79ad49688ef9b8c09d7f5421db946f47087e392af9a9fee",
+      "bytes": 9792,
+      "sha256": "56ac1d16d2eab72de79ad49688ef9b8c09d7f5421db946f47087e392af9a9fee",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-ci-monitor-20261211/final-api-evidence.json",
+      "path": "ci-d002/planetary/final-api-evidence.json",
+      "originalBytes": 39225,
+      "originalSha256": "607b90a65bfd85836f5ad565980e4f96c3f1a6605f858b0bac712347f6969dc2",
+      "bytes": 39225,
+      "sha256": "607b90a65bfd85836f5ad565980e4f96c3f1a6605f858b0bac712347f6969dc2",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/planetary-v4-ci-monitor-20261211/workflow-job-150010161996.log",
+      "path": "ci-d002/planetary/workflow-job-150010161996.log.gz",
+      "originalBytes": 172901,
+      "originalSha256": "d8af0ef881d27bcd5cfc87103f2635761ce46e7e066baacd664b21aa39f9bb3b",
+      "bytes": 39694,
+      "sha256": "49c1a9a295ad870c4cfb2ce1f3e09043c6ebd949c7a0c00c7ab5e4954b5e123c",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/v4-inventory-d0029e98/official-api-evidence.json",
+      "path": "ci-d002/raccords/official-api-evidence.json",
+      "originalBytes": 36311,
+      "originalSha256": "154a442c69dff8afcdbc799d2e0e80c97a4a40986036abb87ce0f749846a2b29",
+      "bytes": 36311,
+      "sha256": "154a442c69dff8afcdbc799d2e0e80c97a4a40986036abb87ce0f749846a2b29",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/v4-inventory-d0029e98/artifact-extraction.json",
+      "path": "ci-d002/raccords/artifact-extraction.json",
+      "originalBytes": 3399,
+      "originalSha256": "530c4367fbdfea952ce926388cfd69010aa62f726e4351c7725cb6adbf858197",
+      "bytes": 3399,
+      "sha256": "530c4367fbdfea952ce926388cfd69010aa62f726e4351c7725cb6adbf858197",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/v4-inventory-d0029e98/runtime-generator-receipt.json",
+      "path": "ci-d002/raccords/runtime-generator-receipt.json",
+      "originalBytes": 1437,
+      "originalSha256": "73b1249f46187bfa51ebf9b3630680e04d8b54f3253b3dbabbc69f63954bf943",
+      "bytes": 1437,
+      "sha256": "73b1249f46187bfa51ebf9b3630680e04d8b54f3253b3dbabbc69f63954bf943",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/v4-inventory-d0029e98/runtime-generator.log",
+      "path": "ci-d002/raccords/runtime-generator.log.gz",
+      "originalBytes": 262,
+      "originalSha256": "03972ea8469381b5a6d5fdd3d819015d4aaf6dcabbc743876f501fc9e9c5da51",
+      "bytes": 221,
+      "sha256": "e6c1b2d88ecda6677d10c8b15c562155d960a03b911a70559748e3c30efcf4c3",
+      "gzipLossless": true
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/v4-inventory-d0029e98/raccords-verify-150010161801.log.gz",
+      "path": "ci-d002/raccords/raccords-verify-150010161801.log.gz",
+      "originalBytes": 9399,
+      "originalSha256": "921a18385d6b1e8d0b10624efd3968cfd6faef140ae49d9d9019d582fdeea51f",
+      "bytes": 9399,
+      "sha256": "921a18385d6b1e8d0b10624efd3968cfd6faef140ae49d9d9019d582fdeea51f",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/v4-inventory-d0029e98/raccords-verify-150010161801.log.receipt.json",
+      "path": "ci-d002/raccords/raccords-verify-150010161801.log.receipt.json",
+      "originalBytes": 261,
+      "originalSha256": "19fbeaa1ddcbcd10712ebec9a55ccb343fe7f0f2840707975d79d4374a245545",
+      "bytes": 261,
+      "sha256": "19fbeaa1ddcbcd10712ebec9a55ccb343fe7f0f2840707975d79d4374a245545",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/v4-inventory-d0029e98/official-generator-150010162546.log.gz",
+      "path": "ci-d002/raccords/official-generator-150010162546.log.gz",
+      "originalBytes": 15936,
+      "originalSha256": "9f48f1656a39ca375633dfa6414852557763d1e7586b417295297bf7e2ee9e94",
+      "bytes": 15936,
+      "sha256": "9f48f1656a39ca375633dfa6414852557763d1e7586b417295297bf7e2ee9e94",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/v4-inventory-d0029e98/official-generator-150010162546.log.receipt.json",
+      "path": "ci-d002/raccords/official-generator-150010162546.log.receipt.json",
+      "originalBytes": 265,
+      "originalSha256": "e6b25ad752bb0a4bae324409aebf404485fc1d8cd43499817af4080033083d25",
+      "bytes": 265,
+      "sha256": "e6b25ad752bb0a4bae324409aebf404485fc1d8cd43499817af4080033083d25",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/v4-inventory-d0029e98/pod-inventory-check/evidence.json",
+      "path": "ci-d002/pods/evidence.json",
+      "originalBytes": 6285,
+      "originalSha256": "def1b13121034236a23acefd2a7c984395e439631f80539d8c274b720ae37b4e",
+      "bytes": 6285,
+      "sha256": "def1b13121034236a23acefd2a7c984395e439631f80539d8c274b720ae37b4e",
+      "gzipLossless": false
+    },
+    {
+      "origin": "/workspace/scratch/4d274cd880e5/v4-inventory-d0029e98/pod-inventory-check/job-150010167576.log.gz",
+      "path": "ci-d002/pods/job-150010167576.log.gz",
+      "originalBytes": 10083,
+      "originalSha256": "c676747d0ef2e6f493bf2bf1319e832bd0d945dabfab7b3eb4b9cbd738ce6bb8",
+      "bytes": 10083,
+      "sha256": "c676747d0ef2e6f493bf2bf1319e832bd0d945dabfab7b3eb4b9cbd738ce6bb8",
+      "gzipLossless": false
+    }
+  ],
+  "unitTestsAfterCorrection": {
+    "domain": 11,
+    "totalCiExpected": 513,
+    "newTestCountAdded": 0
+  },
+  "fullProjectTypecheckAfterCorrection": "PENDING_CI",
+  "browserV4AfterCorrection": "PENDING_CI",
+  "nextProductionBuildAfterCorrection": "PENDING_CI",
+  "inventoryAdmission": "NONE; a new official candidate must be produced for the corrected app tree",
+  "largeOfficialArchives": "Preserved exactly in scratch and on GitHub Actions; their metadata and digests are retained here, not duplicated in this corrective commit.",
+  "archivedCodeEvidence": {
+    "reason": "Avoid compiling historical and deliberately invalid TypeScript proof copies through the unchanged **/*.ts and **/*.tsx project includes.",
+    "files": [
+      {
+        "storedPath": "harness-fix/after-planetary-camp-cargo-v1.fixture.narrowing.ts.gz",
+        "originalBytes": 826,
+        "originalSha256": "1971fa9e0c5282e22a7325a07e93cb026f3a1da865b1314823beb5fafb9a6a4f"
+      },
+      {
+        "storedPath": "harness-fix/after-planetary-camp-reload-v1.fixture.narrowing.ts.gz",
+        "originalBytes": 814,
+        "originalSha256": "23835501d9b2fc9b4d4d5a213fb92d712e298251905c4efa20dedeb04061c05b"
+      },
+      {
+        "storedPath": "harness-fix/before-planetary-camp-cargo-v1.fixture.narrowing.ts.gz",
+        "originalBytes": 793,
+        "originalSha256": "1983f304601c8c32ef1010e06ad9c433da72094468a6efd493b9a3999db6c222"
+      },
+      {
+        "storedPath": "harness-fix/before-planetary-camp-cargo-v1.fixture.tsx.gz",
+        "originalBytes": 16805,
+        "originalSha256": "a9de99adf7b380cc1afeb7ca02c7403c376cc587c0e4dcc138a498b862c92a32"
+      },
+      {
+        "storedPath": "harness-fix/before-planetary-camp-reload-v1.fixture.narrowing.ts.gz",
+        "originalBytes": 781,
+        "originalSha256": "226747870de68c80011bf5bd731994c1430ca2529746f290e46a57f5a17b60f8"
+      },
+      {
+        "storedPath": "harness-fix/before-planetary-camp-reload-v1.fixture.tsx.gz",
+        "originalBytes": 9136,
+        "originalSha256": "fbb8ea15800178ddd667099428a33cf9d07d4896f208e3ea229b241a703fdcce"
+      },
+      {
+        "storedPath": "harness-fix/before-qa-planetary-fauna-browser-v4.mjs.gz",
+        "originalBytes": 41755,
+        "originalSha256": "5e18755238e41502d73a44483af50b121f166006d67fb0ed2a479f53ba1c63da"
+      },
+      {
+        "storedPath": "harness-fix/probe.mjs.gz",
+        "originalBytes": 8228,
+        "originalSha256": "614370ee8d4bb712259cf56bdb32ca321728fa376875287c3160bd1805e75b8a"
+      }
+    ],
+    "replay": "Recover original bytes into a separate scratch directory; no tsconfig inclusion/exclusion or guard was changed."
+  }
+}

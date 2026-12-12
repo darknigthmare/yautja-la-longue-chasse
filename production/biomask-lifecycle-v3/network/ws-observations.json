@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "transport": "actual loopback WebSocket service and production clients",
+  "observations": [
+    {
+      "stage": "damage",
+      "mask": {
+        "version": 1,
+        "maskId": "jungle",
+        "condition": 73,
+        "location": "worn",
+        "ground": null,
+        "operation": null
+      }
+    },
+    {
+      "stage": "late-join-ground",
+      "owner": "p1",
+      "item": {
+        "mask": {
+          "version": 1,
+          "maskId": "jungle",
+          "condition": 73,
+          "location": "ground",
+          "ground": {
+            "x": 1048,
+            "y": 800
+          },
+          "operation": null
+        },
+        "world": "view:test-island-v1",
+        "elevation": 2
+      }
+    },
+    {
+      "stage": "recovered-equipped",
+      "owner": "p4",
+      "mask": {
+        "version": 1,
+        "maskId": "jungle",
+        "location": "worn",
+        "condition": 73,
+        "ground": null,
+        "operation": null
+      }
+    }
+  ],
+  "ownership": "Each remote snapshot stays in presentation memory; no foreign recovery/repair command or campaign writer is called."
+}

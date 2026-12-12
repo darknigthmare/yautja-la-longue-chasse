@@ -136,6 +136,8 @@ class RendererStub {
   setPixelRatio(value) { this.ratio = value; }
   setSize(width, height) { this.width = width; this.height = height; }
   getDrawingBufferSize(value) { return value.set(this.width * this.ratio, this.height * this.ratio); }
+  getContext() { return {isContextLost: () => false}; }
+  initTexture(texture) { assert.equal(texture.isTexture, true); }
   setRenderTarget() {}
   // The scene skips native texture uploads on a lost context (V276); the stub's context is never lost.
   getContext() { return {isContextLost: () => false}; }

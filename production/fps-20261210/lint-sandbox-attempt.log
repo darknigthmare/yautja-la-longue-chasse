@@ -1,0 +1,232 @@
+node:internal/child_process:1160
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync git EPERM
+    at Object.spawnSync (node:internal/child_process:1160:20)
+    at spawnSync (node:child_process:928:24)
+    at execFileSync (node:child_process:971:15)
+    at file:///workspace/yautja-fps-latest/[eval1]:1:83
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:224:26
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:221:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -1,
+  code: 'EPERM',
+  syscall: 'spawnSync git',
+  path: 'git',
+  spawnargs: [ 'ls-files', '-m', '-o', '--exclude-standard' ],
+  error: [Circular *1],
+  status: 0,
+  signal: null,
+  output: [
+    null,
+    'app/game/fps/fpsBiomaskHudV1.ts\n' +
+      'app/game/fps/fpsHandAssetsV1.ts\n' +
+      'app/game/fps/fpsHandsV1.ts\n' +
+      'app/game/fps/huntFirstPersonV1.ts\n' +
+      'app/game/isles/islesFirstPersonV1.ts\n' +
+      'app/game/isles/islesFpsControlsV1.ts\n' +
+      'docs/MODE_FPS_YAUTJA.md\n' +
+      'docs/gameplay/fps-native-20261210.md\n' +
+      'production/fps-20261210/dependency-setup.json\n' +
+      'production/fps-20261210/final-lint.log\n' +
+      'production/fps-20261210/final-regressions.log\n' +
+      'production/fps-20261210/isles-camera-checks.json\n' +
+      'production/fps-20261210/isles-camera-tests.log\n' +
+      'production/fps-20261210/isles-caster-calibration-02/desktop-caster-calibration.png\n' +
+      'production/fps-20261210/isles-caster-calibration-02/desktop-isometric.png\n' +
+      'production/fps-20261210/isles-caster-calibration-02/desktop-mobile.png\n' +
+      'production/fps-20261210/isles-caster-calibration-02/findings.json\n' +
+      'production/fps-20261210/isles-caster-calibration-02/isles-fps.json\n' +
+      'production/fps-20261210/isles-caster-calibration-02/portrait-caster-calibration.png\n' +
+      'production/fps-20261210/isles-caster-calibration-02/portrait-isometric.png\n' +
+      'production/fps-20261210/isles-caster-calibration-02/portrait-mobile.png\n' +
+      'production/fps-20261210/isles-caster-calibration-03-retry/desktop-caster-calibration.png\n' +
+      'production/fps-20261210/isles-caster-calibration-03-retry/desktop-isometric.png\n' +
+      'production/fps-20261210/isles-caster-calibration-03-retry/desktop-mobile.png\n' +
+      'production/fps-20261210/isles-caster-calibration-03-retry/isles-fps.json\n' +
+      'production/fps-20261210/isles-caster-calibration-03-retry/portrait-caster-calibration.png\n' +
+      'production/fps-20261210/isles-caster-calibration-03-retry/portrait-isometric.png\n' +
+      'production/fps-20261210/isles-caster-calibration-03-retry/portrait-mobile.png\n' +
+      'production/fps-20261210/isles-caster-calibration-04/desktop-caster-calibration.png\n' +
+      'production/fps-20261210/isles-caster-calibration-04/desktop-isometric.png\n' +
+      'production/fps-20261210/isles-caster-calibration-04/desktop-mobile.png\n' +
+      'production/fps-20261210/isles-caster-calibration-04/isles-fps.json\n' +
+      'production/fps-20261210/isles-caster-calibration-04/portrait-caster-calibration.png\n' +
+      'production/fps-20261210/isles-caster-calibration-04/portrait-isometric.png\n' +
+      'production/fps-20261210/isles-caster-calibration-04/portrait-mobile.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/desktop-fixed-actual-shot.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/desktop-fixed-reticle.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/desktop-isometric.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/desktop-mask-off.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/desktop-mobile-actual-shot.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/desktop-mobile.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/desktop-vision.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/isles-fps.json\n' +
+      'production/fps-20261210/isles-pre-look-a11y/portrait-fixed-actual-shot.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/portrait-fixed-reticle.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/portrait-isometric.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/portrait-mask-off.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/portrait-mobile-actual-shot.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/portrait-mobile.png\n' +
+      'production/fps-20261210/isles-pre-look-a11y/portrait-vision.png\n' +
+      'production/fps-20261210/isles-preflight-01/desktop-actual-shot.png\n' +
+      'production/fps-20261210/isles-preflight-01/desktop-fixed-reticle.png\n' +
+      'production/fps-20261210/isles-preflight-01/desktop-isometric.png\n' +
+      'production/fps-20261210/isles-preflight-01/desktop-mask-off.png\n' +
+      'production/fps-20261210/isles-preflight-01/desktop-mobile.png\n' +
+      'production/fps-20261210/isles-preflight-01/desktop-vision.png\n' +
+      'production/fps-20261210/isles-preflight-01/findings.json\n' +
+      'production/fps-20261210/isles-preflight-01/isles-fps.json\n' +
+      'production/fps-20261210/isles-render-resources-v270.log\n' +
+      'production/fps-20261210/known-legacy-parity/CASE-SOURCE.txt\n' +
+      'production/fps-20261210/known-legacy-parity/CHECKSUMS.sha256\n' +
+      'production/fps-20261210/known-legacy-parity/README.md\n' +
+      'production/fps-20261210/known-legacy-parity/TEST-SOURCE.txt\n' +
+      'production/fps-20261210/known-legacy-parity/provenance.json\n' +
+      'production/fps-20261210/known-legacy-parity/run-01/run.log\n' +
+      'production/fps-20261210/known-legacy-parity/run-01/summary.json\n' +
+      'production/fps-20261210/legacy-parity/CHECKSUMS.sha256\n' +
+      'production/fps-20261210/legacy-parity/ORIGINAL-COMPARATOR.txt\n' +
+      'production/fps-20261210/legacy-parity/README.md\n' +
+      'production/fps-20261210/legacy-parity/SOURCE.txt\n' +
+      'production/fps-20261210/legacy-parity/run-01/run.log\n' +
+      'production/fps-20261210/legacy-parity/run-01/summary.json\n' +
+      'production/fps-20261210/legacy-parity/source-provenance.json\n' +
+      'production/fps-20261210/native-materialization.json\n' +
+      'production/fps-20261210/selected-regressions.log\n' +
+      'public/game/assets/fps/hands-v1/avp-arms.png\n' +
+      'public/game/assets/fps/hands-v1/classic-arms.png\n' +
+      'public/game/assets/fps/hands-v1/feral-arms.png\n' +
+      'public/game/assets/fps/hands-v1/manifest.json\n' +
+      'scripts/check-isles-fps-legacy-parity-20261210.mjs\n' +
+      'scripts/check-isles-known-legacy-parity-20261210.mjs\n' +
+      'scripts/qa-fps-materialize-native-20261210.mjs\n' +
+      'scripts/qa-isles-fps-20261210.mjs\n' +
+      'scripts/qa-native-hunt-fps-20261210.mjs\n' +
+      'tests/browser/isles-fps-20261210.fixture.tsx\n' +
+      'tests/fps-biomask-hud-v1.test.mjs\n' +
+      'tests/fps-hands-v1.test.mjs\n' +
+      'tests/hunt-first-person-v1.test.mjs\n' +
+      'tests/isles-equipment-models-v1.test.mjs\n' +
+      'tests/isles-first-person-scene-v1.test.mjs\n' +
+      'tests/isles-first-person-v1.test.mjs\n' +
+      'tests/isles-fps-controls-v1.test.mjs\n' +
+      'tests/isles-line-of-sight-v1.test.mjs\n' +
+      'app/game/HuntCanvas.module.css\n' +
+      'app/game/HuntCanvas.tsx\n' +
+      'app/game/IslesModeV1.module.css\n' +
+      'app/game/IslesModeV1.tsx\n' +
+      'app/game/isles/islesEquipmentV268.ts\n' +
+      'app/game/isles/islesFreeHuntV1.ts\n' +
+      'app/game/isles/islesSceneV1.ts\n' +
+      'tests/isles-render-resources-v270.test.mjs\n',
+    ''
+  ],
+  pid: 14752,
+  stdout: 'app/game/fps/fpsBiomaskHudV1.ts\n' +
+    'app/game/fps/fpsHandAssetsV1.ts\n' +
+    'app/game/fps/fpsHandsV1.ts\n' +
+    'app/game/fps/huntFirstPersonV1.ts\n' +
+    'app/game/isles/islesFirstPersonV1.ts\n' +
+    'app/game/isles/islesFpsControlsV1.ts\n' +
+    'docs/MODE_FPS_YAUTJA.md\n' +
+    'docs/gameplay/fps-native-20261210.md\n' +
+    'production/fps-20261210/dependency-setup.json\n' +
+    'production/fps-20261210/final-lint.log\n' +
+    'production/fps-20261210/final-regressions.log\n' +
+    'production/fps-20261210/isles-camera-checks.json\n' +
+    'production/fps-20261210/isles-camera-tests.log\n' +
+    'production/fps-20261210/isles-caster-calibration-02/desktop-caster-calibration.png\n' +
+    'production/fps-20261210/isles-caster-calibration-02/desktop-isometric.png\n' +
+    'production/fps-20261210/isles-caster-calibration-02/desktop-mobile.png\n' +
+    'production/fps-20261210/isles-caster-calibration-02/findings.json\n' +
+    'production/fps-20261210/isles-caster-calibration-02/isles-fps.json\n' +
+    'production/fps-20261210/isles-caster-calibration-02/portrait-caster-calibration.png\n' +
+    'production/fps-20261210/isles-caster-calibration-02/portrait-isometric.png\n' +
+    'production/fps-20261210/isles-caster-calibration-02/portrait-mobile.png\n' +
+    'production/fps-20261210/isles-caster-calibration-03-retry/desktop-caster-calibration.png\n' +
+    'production/fps-20261210/isles-caster-calibration-03-retry/desktop-isometric.png\n' +
+    'production/fps-20261210/isles-caster-calibration-03-retry/desktop-mobile.png\n' +
+    'production/fps-20261210/isles-caster-calibration-03-retry/isles-fps.json\n' +
+    'production/fps-20261210/isles-caster-calibration-03-retry/portrait-caster-calibration.png\n' +
+    'production/fps-20261210/isles-caster-calibration-03-retry/portrait-isometric.png\n' +
+    'production/fps-20261210/isles-caster-calibration-03-retry/portrait-mobile.png\n' +
+    'production/fps-20261210/isles-caster-calibration-04/desktop-caster-calibration.png\n' +
+    'production/fps-20261210/isles-caster-calibration-04/desktop-isometric.png\n' +
+    'production/fps-20261210/isles-caster-calibration-04/desktop-mobile.png\n' +
+    'production/fps-20261210/isles-caster-calibration-04/isles-fps.json\n' +
+    'production/fps-20261210/isles-caster-calibration-04/portrait-caster-calibration.png\n' +
+    'production/fps-20261210/isles-caster-calibration-04/portrait-isometric.png\n' +
+    'production/fps-20261210/isles-caster-calibration-04/portrait-mobile.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/desktop-fixed-actual-shot.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/desktop-fixed-reticle.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/desktop-isometric.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/desktop-mask-off.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/desktop-mobile-actual-shot.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/desktop-mobile.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/desktop-vision.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/isles-fps.json\n' +
+    'production/fps-20261210/isles-pre-look-a11y/portrait-fixed-actual-shot.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/portrait-fixed-reticle.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/portrait-isometric.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/portrait-mask-off.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/portrait-mobile-actual-shot.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/portrait-mobile.png\n' +
+    'production/fps-20261210/isles-pre-look-a11y/portrait-vision.png\n' +
+    'production/fps-20261210/isles-preflight-01/desktop-actual-shot.png\n' +
+    'production/fps-20261210/isles-preflight-01/desktop-fixed-reticle.png\n' +
+    'production/fps-20261210/isles-preflight-01/desktop-isometric.png\n' +
+    'production/fps-20261210/isles-preflight-01/desktop-mask-off.png\n' +
+    'production/fps-20261210/isles-preflight-01/desktop-mobile.png\n' +
+    'production/fps-20261210/isles-preflight-01/desktop-vision.png\n' +
+    'production/fps-20261210/isles-preflight-01/findings.json\n' +
+    'production/fps-20261210/isles-preflight-01/isles-fps.json\n' +
+    'production/fps-20261210/isles-render-resources-v270.log\n' +
+    'production/fps-20261210/known-legacy-parity/CASE-SOURCE.txt\n' +
+    'production/fps-20261210/known-legacy-parity/CHECKSUMS.sha256\n' +
+    'production/fps-20261210/known-legacy-parity/README.md\n' +
+    'production/fps-20261210/known-legacy-parity/TEST-SOURCE.txt\n' +
+    'production/fps-20261210/known-legacy-parity/provenance.json\n' +
+    'production/fps-20261210/known-legacy-parity/run-01/run.log\n' +
+    'production/fps-20261210/known-legacy-parity/run-01/summary.json\n' +
+    'production/fps-20261210/legacy-parity/CHECKSUMS.sha256\n' +
+    'production/fps-20261210/legacy-parity/ORIGINAL-COMPARATOR.txt\n' +
+    'production/fps-20261210/legacy-parity/README.md\n' +
+    'production/fps-20261210/legacy-parity/SOURCE.txt\n' +
+    'production/fps-20261210/legacy-parity/run-01/run.log\n' +
+    'production/fps-20261210/legacy-parity/run-01/summary.json\n' +
+    'production/fps-20261210/legacy-parity/source-provenance.json\n' +
+    'production/fps-20261210/native-materialization.json\n' +
+    'production/fps-20261210/selected-regressions.log\n' +
+    'public/game/assets/fps/hands-v1/avp-arms.png\n' +
+    'public/game/assets/fps/hands-v1/classic-arms.png\n' +
+    'public/game/assets/fps/hands-v1/feral-arms.png\n' +
+    'public/game/assets/fps/hands-v1/manifest.json\n' +
+    'scripts/check-isles-fps-legacy-parity-20261210.mjs\n' +
+    'scripts/check-isles-known-legacy-parity-20261210.mjs\n' +
+    'scripts/qa-fps-materialize-native-20261210.mjs\n' +
+    'scripts/qa-isles-fps-20261210.mjs\n' +
+    'scripts/qa-native-hunt-fps-20261210.mjs\n' +
+    'tests/browser/isles-fps-20261210.fixture.tsx\n' +
+    'tests/fps-biomask-hud-v1.test.mjs\n' +
+    'tests/fps-hands-v1.test.mjs\n' +
+    'tests/hunt-first-person-v1.test.mjs\n' +
+    'tests/isles-equipment-models-v1.test.mjs\n' +
+    'tests/isles-first-person-scene-v1.test.mjs\n' +
+    'tests/isles-first-person-v1.test.mjs\n' +
+    'tests/isles-fps-controls-v1.test.mjs\n' +
+    'tests/isles-line-of-sight-v1.test.mjs\n' +
+    'app/game/HuntCanvas.module.css\n' +
+    'app/game/HuntCanvas.tsx\n' +
+    'app/game/IslesModeV1.module.css\n' +
+    'app/game/IslesModeV1.tsx\n' +
+    'app/game/isles/islesEquipmentV268.ts\n' +
+    'app/game/isles/islesFreeHuntV1.ts\n' +
+    'app/game/isles/islesSceneV1.ts\n' +
+    'tests/isles-render-resources-v270.test.mjs\n',
+  stderr: ''
+}
+
+Node.js v24.19.0

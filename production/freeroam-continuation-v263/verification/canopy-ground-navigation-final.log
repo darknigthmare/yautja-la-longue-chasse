@@ -1,0 +1,17 @@
+✔ four fixed V262 / V238 simulations retain the complete pre-edit state hash, including resources and ownership (2512.87842ms)
+✔ V263 throttle and boost cannot drive a grounded Canopy, spend energy, create heat or increment distance (167.251317ms)
+✔ a pilot can orient without battery; full-wing pivot sweep refuses an obstruction without moving or causing artificial wear (16.543169ms)
+✔ dismounting restores real pedestrian motion while the parked glider retains its resources (26.768042ms)
+✔ the same real terrace launches and lands V263 at zero energy; post-landing boost cannot turn it into a ground vehicle (1068.907257ms)
+✔ V263 is explicit in compressed recording and replay; unsupported versions and old launch-bit injection remain rejected (70.045254ms)
+✔ real departure, checkpoint and ledger accept an empty reserve only for the opted-in passive Canopy (52.104598ms)
+✔ guidance is immediately available on selection and cached until destination, mode, eligibility or off-road threshold changes (80.787172ms)
+✔ mounted V263 guidance explains carrying or flight instead of drawing a fictitious driving route (27.577906ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4897.323665

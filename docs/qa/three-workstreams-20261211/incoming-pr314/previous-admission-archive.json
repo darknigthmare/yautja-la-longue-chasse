@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "9a01d9cb33b3cbcbe7a8344911737b1e43e4ed0a",
+  "archiveRoot": "history/74a20326-before-reserve-v8",
+  "mode": "exact-git-blob-copies",
+  "files": [
+    {
+      "original": "docs/qa/current-integration-20261208/README.md",
+      "archived": "docs/qa/current-integration-20261208/history/74a20326-before-reserve-v8/README.md",
+      "gitBlob": "5dff9f5e20bf8cf47d38f68b6f79f2d885a38177"
+    },
+    {
+      "original": "docs/qa/current-integration-20261208/admission.json",
+      "archived": "docs/qa/current-integration-20261208/history/74a20326-before-reserve-v8/admission.json",
+      "gitBlob": "16f0d3bc52d298cabb8d952758be9a9d6339aa67"
+    },
+    {
+      "original": "docs/qa/current-integration-20261208/candidate-review.json",
+      "archived": "docs/qa/current-integration-20261208/history/74a20326-before-reserve-v8/candidate-review.json",
+      "gitBlob": "6c535f57eae1b4131a302731a7db3a82801ea25a"
+    },
+    {
+      "original": "docs/qa/current-integration-20261208/previous-admission-archive.json",
+      "archived": "docs/qa/current-integration-20261208/history/74a20326-before-reserve-v8/previous-admission-archive.json",
+      "gitBlob": "d19c6ba8141f18ee1e8a1a1a1e5c35839d814faf"
+    },
+    {
+      "original": "docs/qa/current-integration-20261208/root-review.json",
+      "archived": "docs/qa/current-integration-20261208/history/74a20326-before-reserve-v8/root-review.json",
+      "gitBlob": "31c98d53de2589375a5420851c8173d3b671e1de"
+    },
+    {
+      "original": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+      "archived": "docs/qa/current-integration-20261208/history/74a20326-before-reserve-v8/runtime-generator-receipt.json",
+      "gitBlob": "405ed4cafe85a55ca1cf493c798a1b9fe65047d1"
+    },
+    {
+      "original": "docs/qa/current-integration-20261208/runtime-generator.log",
+      "archived": "docs/qa/current-integration-20261208/history/74a20326-before-reserve-v8/runtime-generator.log",
+      "gitBlob": "e17e889c73e3fbb6529085604d78e0b4e15f267f"
+    },
+    {
+      "original": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "archived": "docs/qa/current-integration-20261208/history/74a20326-before-reserve-v8/runtime-inputs.json",
+      "gitBlob": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1"
+    },
+    {
+      "original": "docs/qa/current-integration-20261208/runtime-reproduction.log",
+      "archived": "docs/qa/current-integration-20261208/history/74a20326-before-reserve-v8/runtime-reproduction.log",
+      "gitBlob": "1c0620e0031700c805d81a1de4a65f0ffa78efc5"
+    }
+  ],
+  "note": "Nine original admission files copied byte-for-byte. Existing historical directories and unchanged evidence retain their original paths and provenance."
+}

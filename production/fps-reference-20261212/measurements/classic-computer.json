@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "status": "generated-unvalidated",
+  "depiction": "original-viewmodel-study-not-certified-1to1",
+  "src": "/game/assets/fps/reference-v1/classic-computer.png",
+  "width": 1024,
+  "height": 1536,
+  "crop": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "bytes": 1819690,
+  "sha256": "a34e10663b8e006bfc70ed6e886a240431691f34070e2bf6955fd81b73e2f822",
+  "originalGenerationPath": "/workspace/generated_images/exec-d3ff9a06-a87b-4356-b218-f0384b9b249a.png",
+  "byteIdenticalToGeneration": true,
+  "alphaAudit": {
+    "thresholdForCompleteVisibleCuts": 16,
+    "transparentPixels": 1150546,
+    "alphaGe200Pixels": 405585,
+    "maxAlpha": 254,
+    "edgeRanges": {
+      "16": {
+        "left": [
+          [
+            1339,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1533,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            254
+          ],
+          [
+            684,
+            1023
+          ]
+        ]
+      },
+      "200": {
+        "left": [
+          [
+            1341,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1534,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            253
+          ],
+          [
+            686,
+            1023
+          ]
+        ]
+      }
+    },
+    "actualBorderPixelsAtThreshold": 793,
+    "unrepresentedBorderPixels": 0
+  },
+  "mode": "wrist-computer",
+  "sourceAim": [
+    512,
+    600
+  ],
+  "sourceAimMeaning": "Authored body-relative layout anchor in transparent space; it is not a weapon bore or measured target.",
+  "hands": {
+    "left": {
+      "grip": [
+        426,
+        780
+      ],
+      "wrist": [
+        295,
+        874
+      ],
+      "cutBoundary": [
+        [
+          0,
+          1339
+        ],
+        [
+          0,
+          1535
+        ],
+        [
+          254,
+          1535
+        ]
+      ],
+      "contactMeaning": "Curled left palm and anatomical wrist; computer is mounted to this forearm, not held as a separate object.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        19,
+        249,
+        120
+      ]
+    },
+    "right": {
+      "grip": [
+        567,
+        1270
+      ],
+      "wrist": [
+        766,
+        1350
+      ],
+      "interactionTip": [
+        322,
+        1157
+      ],
+      "cutBoundary": [
+        [
+          684,
+          1535
+        ],
+        [
+          1023,
+          1535
+        ],
+        [
+          1023,
+          1533
+        ]
+      ],
+      "contactMeaning": "Right palm anchor is distinct from the index tip touching the left computer button.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 252,
+        "interactionTip": 253
+      },
+      "cutBoundaryAlpha": [
+        51,
+        219,
+        97
+      ]
+    }
+  },
+  "landmarkUncertaintyPx": 18,
+  "limits": [
+    "Landmarks are inspected 2D estimates from the generated study, not certified anatomy or franchise dimensions.",
+    "Both actual L-shaped boundary paths include their opaque corner; two endpoints alone are insufficient after rotation.",
+    "Technical alpha identity does not establish a correct in-game composition; the complete foreground still needs viewport review."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+  "harnessSha256": "7880b83dd45766bf787b2553372694df985fea5e2d08284ed310c6b464137f26",
+  "assetInventorySha256": "5ba2dd23a494b0f0b311ea7bf67f3796d861e3b0fb162db2af619bb3e4ef74b2",
+  "cases": [
+    "burn"
+  ],
+  "priorRunPreserved": "browser-final-04; Jotun6, Shield6, Drone8 PASS and Burn5 behavior checks with strict resource FAIL remain untouched",
+  "productionChanges": [],
+  "preparationDiagnostic": "production/phg-mimicry-arsenal-20261210/v284/isles/native-kit-server-fix/audio-load-diagnostic.json",
+  "preparationDiagnosticSha256": "5af07b4dbbe16fd587a4e628261a7ecaa63f1e5acb016e258d302c1bb610b322"
+}

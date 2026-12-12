@@ -1,0 +1,39 @@
+{
+  "scope": "Same 19 targets in two sequential isolated processes",
+  "groups": [
+    {
+      "group": "game-client",
+      "targets": [
+        "app/game/GameClient.tsx"
+      ],
+      "heapMiB": 1500,
+      "exitCode": -9
+    },
+    {
+      "group": "remaining",
+      "targets": [
+        "app/game/GalacticChronologyPanelV1.tsx",
+        "app/game/LifePathsPanelV1.tsx",
+        "app/game/save.ts",
+        "app/game/systems/apprenticeLifeReadoutV8.ts",
+        "app/game/systems/chronologyArrivalClockV8.ts",
+        "app/game/systems/galacticChronologyV1.ts",
+        "app/game/systems/lifePathsV1.ts",
+        "app/game/systems/spaceRoutesV159.ts",
+        "app/game/systems/successionV6.ts",
+        "scripts/check-life-paths-v5-types.mjs",
+        "scripts/qa-life-memory-v8.mjs",
+        "tests/browser/life-memory-v8.fixture.tsx",
+        "tests/chronology-arrivals-v8.test.mjs",
+        "tests/chronology-campaign-v8.test.mjs",
+        "tests/helpers/chronology-campaign-v8.mjs",
+        "tests/helpers/life-memory-v8-fixtures.mjs",
+        "tests/life-path-memory-v8.test.mjs",
+        "tests/space-routes-v159.test.mjs"
+      ],
+      "heapMiB": 650,
+      "exitCode": 0
+    }
+  ],
+  "status": "incomplete"
+}

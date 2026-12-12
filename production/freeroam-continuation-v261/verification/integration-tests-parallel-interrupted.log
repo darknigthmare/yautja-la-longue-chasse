@@ -1,0 +1,18 @@
+{"meshStates":194,"triangles":2716,"maximumRadialError":3.410605131648481e-13,"maximumStep":13.488673901487514}
+✔ one unchanged original master supplies the continuous wings and only exact decoded dimensions activate it (10.433598ms)
+✔ both wing meshes remain finite, oriented and radially continuous throughout deployment without a second contour (45.114233ms)
+✔ composition reuses one surface per owner, shares source masks and invalidates when the decoded image changes (3.285458ms)
+✔ real world owner deploys, holds open at zero speed, folds while parked and reverses continuously on remount (11.238709ms)
+✔ world owner freezes at the paused simulation tick and snaps correctly for reduced motion and rewind (1.378477ms)
+✔ two actual world canvases retain independent owner states and model switches clear the prior cache (0.529564ms)
+{"configurations":1818,"appearances":101,"worstFootError":4.0194366942304644e-14,"worstHandError":5.6871505617685205,"worstHandCase":{"modelId":"escape_orb","appearanceId":"series03-narin-twin-cannon","heading":0,"speed":200,"distance":137,"errors":{"saddle":2.842170943040401e-14,"handFront":0.13754349269691793,"handBack":5.6871505617685205,"footFront":1.4210854715202004e-14,"footBack":0}}}
+✔ three observed seats retain exact source images, source roles and four unresolved driver stations (997.737663ms)
+✔ three new seats keep contacts and limb lengths for 67 appearances, two directions and three speeds (5677.506685ms)
+✔ actual renderer clips all occupant passes, restores state and puts glass patches after hands (2.812022ms)
+✔ previous stations preserve their pass order and closed cabins still have no exterior rider (0.470198ms)
+{"configurations":1926,"appearances":107,"worstContactError":0.000009662939684484987,"worstFootAndSeatError":5.818755025955795e-14,"worstSupportDisplacementAtZoom1":17.557753149705867}
+✔ Deployment Skiff uses the observed passenger seat with unchanged source and ownership (342.713673ms)
+✔ adjustable rests retain source distances, all anatomy and the seat across every body, build, heading and zoom (9779.278241ms)
+✔ the short-leg failure is detected without the declared rest adaptation, while prior stations opt out (65.796043ms)
+✔ real renderer draws the passenger before restraints and links each adjusted foot to its unchanged source socket (1.91396ms)
+✔ missing stations do not paint a fictitious driver in the cargo cage or workshop (0.751531ms)

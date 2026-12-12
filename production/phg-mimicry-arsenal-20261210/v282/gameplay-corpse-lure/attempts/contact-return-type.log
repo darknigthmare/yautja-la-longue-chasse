@@ -1,0 +1,42 @@
+✔ native carry, keyboard movement, turn and drop preserve the paid body lure and its current acoustic anchor (124.66352ms)
+✔ a cold native archive preserves carrying, the original pulse and paid identity without queued playback replay (70.621551ms)
+✔ occupied hands still block new placement and management; after dropping an unused lure refunds exactly once (235.003571ms)
+✖ physical contact destroys the same carried speaker without refund or resurrection on transport and resume (42.866836ms)
+✔ a completed native body erasure still retires its attached lure and acoustic source after transport (376.712603ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3630.208968
+
+✖ failing tests:
+
+test at tests/phg-carried-mimicry-native-v282.test.mjs:155:1
+✖ physical contact destroys the same carried speaker without refund or resurrection on transport and resume (42.866836ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   x: 1160,
+  +   y: 612
+  + }
+  - true
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/phg-carried-mimicry-native-v282.test.mjs:159:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { x: 1160, y: 612 },
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

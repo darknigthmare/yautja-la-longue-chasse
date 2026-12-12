@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: every installed whole-body selection drops unrelated Assassin and PHG identities without changing native controls or equipment
+ok 1 - every installed whole-body selection drops unrelated Assassin and PHG identities without changing native controls or equipment
+  ---
+  duration_ms: 13.640407
+  type: 'test'
+  ...
+# Subtest: the three exact V250 profile/body links survive matching reselection and reject cross-body identities
+ok 2 - the three exact V250 profile/body links survive matching reselection and reject cross-body identities
+  ---
+  duration_ms: 2.543951
+  type: 'test'
+  ...
+# Subtest: returning explicitly to native bodies removes a source-bound profile but preserves a native Assassin fallback
+ok 3 - returning explicitly to native bodies removes a source-bound profile but preserves a native Assassin fallback
+  ---
+  duration_ms: 2.328048
+  type: 'test'
+  ...
+# Subtest: raw legacy saves repair only an admitted modular body and preserve all nonappearance campaign state through real persistence
+ok 4 - raw legacy saves repair only an admitted modular body and preserve all nonappearance campaign state through real persistence
+  ---
+  duration_ms: 15.186859
+  type: 'test'
+  ...
+# Subtest: invalid, missing and accessory-only preset IDs keep the legitimate native Assassin proportions
+ok 5 - invalid, missing and accessory-only preset IDs keep the legitimate native Assassin proportions
+  ---
+  duration_ms: 0.840129
+  type: 'test'
+  ...
+# Subtest: individual grafts preserve their source-bound base identity and measured parts through normalization
+ok 6 - individual grafts preserve their source-bound base identity and measured parts through normalization
+  ---
+  duration_ms: 20.160666
+  type: 'test'
+  ...
+# Subtest: the real DOM world preview reports the effective modular proportions for a stale Assassin save
+ok 7 - the real DOM world preview reports the effective modular proportions for a stale Assassin save
+  ---
+  duration_ms: 40.643575
+  type: 'test'
+  ...
+# Subtest: each actual PHG reference replaces the masking modular body and round-trips before a new modular selection
+ok 8 - each actual PHG reference replaces the masking modular body and round-trips before a new modular selection
+  ---
+  duration_ms: 27.903397
+  type: 'test'
+  ...
+# Subtest: an explicit valid modular backpack takes over Feral while invalid choices and other slots preserve it
+ok 9 - an explicit valid modular backpack takes over Feral while invalid choices and other slots preserve it
+  ---
+  duration_ms: 12.898105
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1957.958917

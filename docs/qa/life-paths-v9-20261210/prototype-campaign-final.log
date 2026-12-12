@@ -1,0 +1,27 @@
+✔ a genuinely importable appointment and ship start the enquiry without any Warp register (8944.782041ms)
+✔ normalization and key order cannot block the first real command or mutate unrelated campaign facts (35.837593ms)
+✔ every walked position and all three observations survive native writes, reload and export/import (682.309375ms)
+✔ start: quota retains the confirmed scene and reconciles the exact command without duplication (60.876063ms)
+✔ start: readback retains the confirmed scene and reconciles the exact command without duplication (59.359534ms)
+✔ report: quota retains the confirmed scene and reconciles the exact command without duplication (599.993781ms)
+✔ report: readback retains the confirmed scene and reconciles the exact command without duplication (51.554504ms)
+✔ a failed attempt cannot be reconciled by another owner, another disk or an invented receipt (23.081282ms)
+✔ out-of-range observation, stale revision and unsupported conclusions cannot produce a campaign write (28.271169ms)
+✔ ordinary writes reject an old revision, a removed journal and an unplayed two-command jump (95.709754ms)
+✔ wrong-owner, wrong-hull and impossible records fail actual import and cannot be written (35.706967ms)
+✔ a future prototype journal is protected rather than normalized away or replaced (23.920157ms)
+✔ a valid observation command cannot smuggle currency, honor, an equipment upgrade or a Warp branch change (84.620137ms)
+✔ ordinary playtime/settings changes coexist with one command and unrelated writes preserve the journal (48.555986ms)
+✔ explicit same-owner restore remains separate from an ordinary stale journal write (71.14439ms)
+✔ an empty supported Tantalus archive migrates in the same start write, without inventing a voyage or Echo-8 (49.953618ms)
+✔ a real active Tantalus trip blocks the enquiry; its real return and Echo-8 remain unchanged afterwards (135.632289ms)
+✔ a native active Amengi departure blocks both the projected command and a direct campaign write (26.939196ms)
+✔ projection only: Reserve activities block until their owning archive or settlement is finished (8.247974ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24301.118764

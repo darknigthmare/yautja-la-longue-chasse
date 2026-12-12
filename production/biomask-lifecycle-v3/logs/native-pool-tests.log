@@ -1,0 +1,12 @@
+✔ departed and superseded native decodes dispose instead of resurrecting a hunter (3.784418ms)
+✔ global decoder bound survives rapid leave and rejoin (1.221519ms)
+✔ a failed native decode stays in fallback until appearance changes (0.801451ms)
+✔ the scene's nine body slots admit seven peers and two companions (4.384636ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126.731384

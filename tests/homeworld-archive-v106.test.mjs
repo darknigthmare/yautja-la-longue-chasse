@@ -71,7 +71,7 @@ test('V106 refused durable actions remain atomic and expose recoverable refusal 
 });
 
 test('V106 optional save field stays absent on legacy saves and strictly rejects incompatible or foreign carried data',()=>{
- const save=saves.normalizeSave({}),{ledger,actor}=carried();assert(!Object.hasOwn(save.homeworld,'archiveV106'));save.createdAt=owner;save.homeworld.visitedDistrictIds=['port'];save.homeworld.archiveV106=ledger;save.homeworld.locationV77=location.createHomeworldCheckpointV77(owner,'0',actor,null,actor);
+ const save=saves.normalizeSave({createdAt:owner}),{ledger,actor}=carried();assert(!Object.hasOwn(save.homeworld,'archiveV106'));save.homeworld.visitedDistrictIds=['port'];save.homeworld.archiveV106=ledger;save.homeworld.locationV77=location.createHomeworldCheckpointV77(owner,'0',actor,null,actor);
  assert(saves.parseSaveImport(JSON.stringify(save)).save,'carried state and ordinary checkpoint reload together');
  for(const coordinate of[null,'invalid',Infinity,NaN]){const malformed=structuredClone(save);malformed.homeworld.locationV77.exterior.x=coordinate;assert.equal(saves.parseSaveImport(JSON.stringify(malformed)).failure,'invalid-save');}
  const bad=structuredClone(save);bad.homeworld.locationV77.exterior.x+=30;assert.equal(saves.parseSaveImport(JSON.stringify(bad)).failure,'invalid-save');
@@ -104,7 +104,7 @@ test('V106 carries through genuinely walkable foreground occlusion to7000,3000 a
  ({ledger,actor}=walk(ledger,actor,{x:7000,y:3000},(l,a)=>{if(!hiddenState&&visibility.homeworldResidentOccludedV100('0',a))hiddenState={ledger:structuredClone(l),actor:{...a}};}));
  assert(Math.hypot(actor.x-7000,actor.y-3000)<6);assert(ledger.receipt.walked>3700);assert.equal(ledger.receipt.carrier,'A');assert(hiddenState,'the real route crosses the painted foreground');
  ({ledger,actor}=hiddenState);assert(civic.homeworldCivicWalkableV80('0',actor));assert(visibility.homeworldResidentOccludedV100('0',actor));assert(api.archiveWalkableV106(context(actor)));assert(!api.archiveGroundV106(context(actor)));
- const assertSaved=()=>{const save=saves.normalizeSave({});save.createdAt=owner;save.homeworld.visitedDistrictIds=['port'];save.homeworld.archiveV106=ledger;save.homeworld.locationV77=location.createHomeworldCheckpointV77(owner,'0',actor,null,actor);assert(saves.parseSaveImport(JSON.stringify(save)).save,'carried case and actor remain a valid importable pair');};
+ const assertSaved=()=>{const save=saves.normalizeSave({createdAt:owner});save.homeworld.visitedDistrictIds=['port'];save.homeworld.archiveV106=ledger;save.homeworld.locationV77=location.createHomeworldCheckpointV77(owner,'0',actor,null,actor);assert(saves.parseSaveImport(JSON.stringify(save)).save,'carried case and actor remain a valid importable pair');};
  assertSaved();ledger=act(ledger,'interrupt',actor,{active:false});assertSaved();assert.equal(api.archiveNearbyActionV106(ledger,context(actor)),null);assert.equal(api.applyArchiveActionV106(ledger,'park',ledger.revision,context(actor)).changed,false,'no hidden ground manipulation');
  ledger=act(ledger,'resume',actor);assertSaved();assert.equal(ledger.receipt.phase,'working');({ledger,actor}=walk(ledger,actor,{x:7000,y:3000}));assertSaved();
 });

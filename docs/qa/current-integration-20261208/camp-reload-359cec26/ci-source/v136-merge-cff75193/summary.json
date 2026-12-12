@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-12-11T11:30:01.963431+00:00",
+  "scope": "V136 full TypeScript check and Vinext/Vite diagnostic build on PR 322 technical merge; not a direct check of source 359cec26 and not a Next production build.",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "run": {
+    "id": 48769283408,
+    "attempt": 1,
+    "event": "pull_request",
+    "headSha": "359cec2608c572e363d158f4eb7e42177fb87166",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48769283408"
+  },
+  "job": {
+    "id": 149928947211,
+    "name": "Full repository typecheck and production frontend build",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48769283408/job/149928947211"
+  },
+  "actualCheckout": {
+    "sha": "cff7519381aa55883a3db0fffa4922af47afe53b",
+    "tree": "7f03750a68d52ca5f27c5f041e3ab32ca15e2731",
+    "parents": [
+      "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "359cec2608c572e363d158f4eb7e42177fb87166"
+    ],
+    "evidence": "Actual checkout output and git log -1 --format=%H at 2026-12-11T11:20:31 UTC; tree and parents verified through the Git commit API."
+  },
+  "sourceCommit": {
+    "sha": "359cec2608c572e363d158f4eb7e42177fb87166",
+    "tree": "573c232f6075cb2fe12ad6651afbdddae23a7c33",
+    "differentTreeFromActualCheckout": true
+  },
+  "typecheck": {
+    "stepName": "Full TypeScript graph, including GameClient, save and live scenarios",
+    "command": "npm run typecheck -> tsc --noEmit",
+    "conclusion": "success",
+    "commandLogTimestamp": "2026-12-11T11:20:43.5883038Z",
+    "followingStepLogTimestamp": "2026-12-11T11:22:44.9630434Z",
+    "typeScriptDiagnosticsMatched": 0,
+    "diagnosticPatterns": [
+      "error TS[0-9]+",
+      "TS[0-9]{4}:"
+    ]
+  },
+  "build": {
+    "stepName": "Frontend production build (code-only checkout, diagnostic)",
+    "command": "npm run build -> vinext build",
+    "toolVersion": "Vite 8.1.5",
+    "conclusion": "success",
+    "isNextProductionBuild": false
+  },
+  "log": {
+    "sourceTool": "github_fetch_workflow_job_logs",
+    "scope": "Complete decoded UTF-8 job log returned by the connector; gzip packaging of the already-read text.",
+    "gzipFile": "job-149928947211.log.gz",
+    "decodedUtf8Bytes": 349960,
+    "decodedUtf8Sha256": "0430a5b29c2efae74497d5d5cfe906e0cbff482fbe07da055a66aab1311a291e",
+    "gzipBytes": 74643,
+    "gzipMtime": 0
+  },
+  "files": {
+    "job-149928947211.log.gz": {
+      "bytes": 74643,
+      "sha256": "1ff0669f098b4ef2cdb343b1fd9deb07090b84a1ebd500cee83223b00b649eb1"
+    },
+    "api-run.json": {
+      "bytes": 638,
+      "sha256": "d8dd3876c0c553a1d5ed8a7cccaec51b9faa8656c52a154563421fbab0d4d091"
+    },
+    "api-jobs.json": {
+      "bytes": 6628,
+      "sha256": "414a9273e581d2b771a17a700b3fe18d7a7dfca2ba1b38a4b43450e8508ea07a"
+    },
+    "api-commits.json": {
+      "bytes": 2512,
+      "sha256": "144d8e80bcce844eb4ab5266a6352466867e0e186ea14233599e137320ae702c"
+    },
+    "log-excerpts.txt": {
+      "bytes": 1945,
+      "sha256": "8530df601929d816d0d3eba28941660c121aaffc3a6350b9cb3848968e32a7fe"
+    }
+  },
+  "limits": [
+    "The successful typecheck applies to the actual PR merge tree cff751, not directly to the distinct 359cec26 tree.",
+    "Vinext/Vite success is not a Next production-build qualification.",
+    "Evidence was packaged from responses already read; no new tests or remote mutation were performed.",
+    "API JSON files retain relevant metadata and explicitly state their selected-field provenance."
+  ]
+}

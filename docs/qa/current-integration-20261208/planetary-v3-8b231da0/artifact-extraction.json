@@ -1,0 +1,19 @@
+{
+  "sourceCommit": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+  "runId": 48676331208,
+  "runAttempt": 1,
+  "jobId": 149615224289,
+  "artifactId": 16470599353,
+  "archiveBytes": 352910,
+  "archiveSha256": "393c0c9440b0678acff412259aa15371fa0c509214dba84c173cb37c1e70b2ef",
+  "allCrcValid": true,
+  "members": [
+    "runtime-inputs.json"
+  ],
+  "candidateMember": "runtime-inputs.json",
+  "candidateBytes": 1301124,
+  "candidateSha256": "cb66dfb4a797a90f34fcd1776b7b94ed7c49eb76b24716ec7d20ef1a9d87398d",
+  "candidateReserialized": false,
+  "rawReceiptInArchive": false,
+  "admitted": false
+}

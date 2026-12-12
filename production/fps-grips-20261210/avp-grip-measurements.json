@@ -1,0 +1,3690 @@
+{
+  "schema": 1,
+  "family": "avp",
+  "status": "generated-unvalidated; source-pixels-measured; not-certified-1to1",
+  "coordinateSystem": "absolute original PNG pixels",
+  "inspection": "All four original AvP sheets opened and row/column pose crops inspected; source files never modified. Row extents use actual alpha gaps, including variable C row boundaries.",
+  "exitPolicy": "Use measured complete cut at the last foreground row, at the complete alpha1 span on the opaque-core cut line. Alpha8/16/200 spans and any fringe are reported separately. Require full cut outside viewport with padding in the renderer.",
+  "sources": [
+    {
+      "src": "/game/assets/fps/grips-v2/avp-a.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "05ea7e536a708ad7a31354e09e00e85ef2837ca21e04e72e492c4a47097159a5",
+      "cells": [
+        {
+          "sourceCellId": "avp-a-r0-left",
+          "side": "left",
+          "row": 0,
+          "role": "pistol-trigger",
+          "requestedRole": "pistol-trigger",
+          "observedRole": "cylinder-cradle",
+          "pose": "grip",
+          "crop": [
+            0,
+            0,
+            512,
+            384
+          ],
+          "grip": [
+            318,
+            95
+          ],
+          "wrist": [
+            232,
+            181
+          ],
+          "exit": [
+            [
+              65,
+              383
+            ],
+            [
+              255,
+              383
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                222,
+                42
+              ],
+              [
+                272,
+                16
+              ],
+              [
+                333,
+                17
+              ],
+              [
+                367,
+                33
+              ],
+              [
+                371,
+                59
+              ],
+              [
+                323,
+                60
+              ],
+              [
+                292,
+                84
+              ],
+              [
+                228,
+                115
+              ]
+            ],
+            [
+              [
+                306,
+                142
+              ],
+              [
+                351,
+                121
+              ],
+              [
+                369,
+                100
+              ],
+              [
+                379,
+                129
+              ],
+              [
+                360,
+                166
+              ],
+              [
+                320,
+                185
+              ],
+              [
+                282,
+                169
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate. Observed C-wrap with bent index: do not call this an index-on-trigger pose; use the actual trigger-index row1 for that task."
+        },
+        {
+          "sourceCellId": "avp-a-r0-right",
+          "side": "right",
+          "row": 0,
+          "role": "pistol-trigger",
+          "requestedRole": "pistol-trigger",
+          "observedRole": "cylinder-cradle",
+          "pose": "grip",
+          "crop": [
+            512,
+            0,
+            512,
+            384
+          ],
+          "grip": [
+            709,
+            96
+          ],
+          "wrist": [
+            793,
+            180
+          ],
+          "exit": [
+            [
+              735,
+              383
+            ],
+            [
+              958,
+              383
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                653,
+                37
+              ],
+              [
+                683,
+                16
+              ],
+              [
+                741,
+                18
+              ],
+              [
+                790,
+                43
+              ],
+              [
+                796,
+                117
+              ],
+              [
+                735,
+                81
+              ],
+              [
+                708,
+                63
+              ],
+              [
+                652,
+                62
+              ]
+            ],
+            [
+              [
+                646,
+                102
+              ],
+              [
+                675,
+                121
+              ],
+              [
+                717,
+                144
+              ],
+              [
+                744,
+                169
+              ],
+              [
+                700,
+                185
+              ],
+              [
+                661,
+                163
+              ],
+              [
+                643,
+                130
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate. Observed C-wrap with bent index: do not call this an index-on-trigger pose; use the actual trigger-index row1 for that task."
+        },
+        {
+          "sourceCellId": "avp-a-r1-left",
+          "side": "left",
+          "row": 1,
+          "role": "rifle-trigger",
+          "requestedRole": "rifle-trigger",
+          "observedRole": "index-trigger",
+          "pose": "grip",
+          "crop": [
+            0,
+            384,
+            512,
+            384
+          ],
+          "grip": [
+            304,
+            538
+          ],
+          "wrist": [
+            231,
+            570
+          ],
+          "exit": [
+            [
+              65,
+              767
+            ],
+            [
+              497,
+              767
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                243,
+                448
+              ],
+              [
+                293,
+                412
+              ],
+              [
+                344,
+                401
+              ],
+              [
+                391,
+                404
+              ],
+              [
+                411,
+                419
+              ],
+              [
+                388,
+                439
+              ],
+              [
+                338,
+                448
+              ],
+              [
+                304,
+                479
+              ]
+            ],
+            [
+              [
+                307,
+                509
+              ],
+              [
+                335,
+                484
+              ],
+              [
+                365,
+                476
+              ],
+              [
+                371,
+                503
+              ],
+              [
+                350,
+                529
+              ],
+              [
+                328,
+                543
+              ],
+              [
+                300,
+                534
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate.",
+          "gripChannel": {
+            "axis": [
+              [
+                320,
+                499
+              ],
+              [
+                287,
+                580
+              ]
+            ],
+            "widthPx": 30,
+            "uncertaintyPx": 6
+          }
+        },
+        {
+          "sourceCellId": "avp-a-r1-right",
+          "side": "right",
+          "row": 1,
+          "role": "rifle-trigger",
+          "requestedRole": "rifle-trigger",
+          "observedRole": "index-trigger",
+          "pose": "grip",
+          "crop": [
+            512,
+            384,
+            512,
+            384
+          ],
+          "grip": [
+            718,
+            538
+          ],
+          "wrist": [
+            795,
+            570
+          ],
+          "exit": [
+            [
+              625,
+              767
+            ],
+            [
+              959,
+              767
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                613,
+                404
+              ],
+              [
+                660,
+                402
+              ],
+              [
+                713,
+                414
+              ],
+              [
+                762,
+                450
+              ],
+              [
+                700,
+                480
+              ],
+              [
+                666,
+                449
+              ],
+              [
+                620,
+                441
+              ],
+              [
+                604,
+                421
+              ]
+            ],
+            [
+              [
+                653,
+                476
+              ],
+              [
+                684,
+                485
+              ],
+              [
+                713,
+                509
+              ],
+              [
+                724,
+                535
+              ],
+              [
+                697,
+                543
+              ],
+              [
+                675,
+                528
+              ],
+              [
+                650,
+                503
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate.",
+          "gripChannel": {
+            "axis": [
+              [
+                702,
+                499
+              ],
+              [
+                735,
+                580
+              ]
+            ],
+            "widthPx": 30,
+            "uncertaintyPx": 6
+          }
+        },
+        {
+          "sourceCellId": "avp-a-r2-left",
+          "side": "left",
+          "row": 2,
+          "role": "rifle-support",
+          "requestedRole": "rifle-support",
+          "observedRole": "underbarrel-cradle",
+          "pose": "open",
+          "crop": [
+            0,
+            768,
+            512,
+            384
+          ],
+          "grip": [
+            303,
+            894
+          ],
+          "wrist": [
+            225,
+            946
+          ],
+          "exit": [
+            [
+              65,
+              1151
+            ],
+            [
+              427,
+              1151
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                184,
+                825
+              ],
+              [
+                208,
+                793
+              ],
+              [
+                244,
+                782
+              ],
+              [
+                260,
+                802
+              ],
+              [
+                248,
+                841
+              ],
+              [
+                218,
+                870
+              ]
+            ],
+            [
+              [
+                277,
+                849
+              ],
+              [
+                291,
+                817
+              ],
+              [
+                307,
+                805
+              ],
+              [
+                316,
+                831
+              ],
+              [
+                307,
+                868
+              ]
+            ],
+            [
+              [
+                331,
+                842
+              ],
+              [
+                344,
+                812
+              ],
+              [
+                367,
+                809
+              ],
+              [
+                377,
+                836
+              ],
+              [
+                364,
+                869
+              ]
+            ],
+            [
+              [
+                375,
+                859
+              ],
+              [
+                391,
+                830
+              ],
+              [
+                412,
+                841
+              ],
+              [
+                420,
+                870
+              ],
+              [
+                398,
+                891
+              ],
+              [
+                366,
+                888
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-a-r2-right",
+          "side": "right",
+          "row": 2,
+          "role": "rifle-support",
+          "requestedRole": "rifle-support",
+          "observedRole": "underbarrel-cradle",
+          "pose": "open",
+          "crop": [
+            512,
+            768,
+            512,
+            384
+          ],
+          "grip": [
+            720,
+            893
+          ],
+          "wrist": [
+            795,
+            946
+          ],
+          "exit": [
+            [
+              553,
+              1151
+            ],
+            [
+              958,
+              1151
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                764,
+                803
+              ],
+              [
+                782,
+                782
+              ],
+              [
+                812,
+                790
+              ],
+              [
+                842,
+                824
+              ],
+              [
+                809,
+                869
+              ],
+              [
+                779,
+                843
+              ]
+            ],
+            [
+              [
+                709,
+                833
+              ],
+              [
+                718,
+                807
+              ],
+              [
+                737,
+                816
+              ],
+              [
+                753,
+                851
+              ],
+              [
+                737,
+                870
+              ]
+            ],
+            [
+              [
+                650,
+                838
+              ],
+              [
+                659,
+                811
+              ],
+              [
+                681,
+                814
+              ],
+              [
+                695,
+                845
+              ],
+              [
+                683,
+                870
+              ]
+            ],
+            [
+              [
+                605,
+                870
+              ],
+              [
+                615,
+                845
+              ],
+              [
+                635,
+                832
+              ],
+              [
+                655,
+                864
+              ],
+              [
+                657,
+                888
+              ],
+              [
+                625,
+                891
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-a-r3-left",
+          "side": "left",
+          "row": 3,
+          "role": "shaft-forward",
+          "requestedRole": "shaft-forward",
+          "observedRole": "transverse-closed-fist",
+          "pose": "fist",
+          "crop": [
+            0,
+            1152,
+            512,
+            384
+          ],
+          "grip": [
+            337,
+            1237
+          ],
+          "wrist": [
+            224,
+            1316
+          ],
+          "exit": [
+            [
+              66,
+              1535
+            ],
+            [
+              454,
+              1535
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                242,
+                1194
+              ],
+              [
+                279,
+                1175
+              ],
+              [
+                331,
+                1176
+              ],
+              [
+                365,
+                1195
+              ],
+              [
+                389,
+                1217
+              ],
+              [
+                389,
+                1241
+              ],
+              [
+                361,
+                1248
+              ],
+              [
+                326,
+                1237
+              ],
+              [
+                280,
+                1251
+              ]
+            ],
+            [
+              [
+                321,
+                1238
+              ],
+              [
+                365,
+                1235
+              ],
+              [
+                393,
+                1254
+              ],
+              [
+                395,
+                1284
+              ],
+              [
+                370,
+                1307
+              ],
+              [
+                330,
+                1298
+              ],
+              [
+                303,
+                1271
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-a-r3-right",
+          "side": "right",
+          "row": 3,
+          "role": "shaft-forward",
+          "requestedRole": "shaft-forward",
+          "observedRole": "transverse-closed-fist",
+          "pose": "fist",
+          "crop": [
+            512,
+            1152,
+            512,
+            384
+          ],
+          "grip": [
+            687,
+            1237
+          ],
+          "wrist": [
+            800,
+            1316
+          ],
+          "exit": [
+            [
+              763,
+              1535
+            ],
+            [
+              957,
+              1535
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                634,
+                1194
+              ],
+              [
+                670,
+                1176
+              ],
+              [
+                725,
+                1175
+              ],
+              [
+                765,
+                1196
+              ],
+              [
+                746,
+                1251
+              ],
+              [
+                700,
+                1237
+              ],
+              [
+                663,
+                1248
+              ],
+              [
+                635,
+                1243
+              ],
+              [
+                615,
+                1219
+              ]
+            ],
+            [
+              [
+                629,
+                1255
+              ],
+              [
+                658,
+                1236
+              ],
+              [
+                702,
+                1239
+              ],
+              [
+                722,
+                1271
+              ],
+              [
+                695,
+                1300
+              ],
+              [
+                655,
+                1307
+              ],
+              [
+                628,
+                1285
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        }
+      ]
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/avp-b.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "7a5fc5c5ab264372cc945cfd14f2e91936851c7edfffbee377c9d55f7c2dd70f",
+      "cells": [
+        {
+          "sourceCellId": "avp-b-r0-left",
+          "side": "left",
+          "row": 0,
+          "role": "shaft-rear",
+          "requestedRole": "shaft-rear",
+          "observedRole": "shaft-power-wrap",
+          "pose": "grip",
+          "crop": [
+            0,
+            0,
+            512,
+            384
+          ],
+          "grip": [
+            357,
+            112
+          ],
+          "wrist": [
+            231,
+            167
+          ],
+          "exit": [
+            [
+              26,
+              382
+            ],
+            [
+              289,
+              382
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                209,
+                42
+              ],
+              [
+                252,
+                16
+              ],
+              [
+                310,
+                18
+              ],
+              [
+                351,
+                27
+              ],
+              [
+                391,
+                47
+              ],
+              [
+                430,
+                58
+              ],
+              [
+                445,
+                82
+              ],
+              [
+                422,
+                101
+              ],
+              [
+                372,
+                91
+              ],
+              [
+                325,
+                115
+              ],
+              [
+                270,
+                122
+              ]
+            ],
+            [
+              [
+                351,
+                104
+              ],
+              [
+                397,
+                98
+              ],
+              [
+                423,
+                115
+              ],
+              [
+                404,
+                140
+              ],
+              [
+                363,
+                151
+              ],
+              [
+                330,
+                134
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-b-r0-right",
+          "side": "right",
+          "row": 0,
+          "role": "shaft-rear",
+          "requestedRole": "shaft-rear",
+          "observedRole": "shaft-power-wrap",
+          "pose": "grip",
+          "crop": [
+            512,
+            0,
+            512,
+            384
+          ],
+          "grip": [
+            666,
+            112
+          ],
+          "wrist": [
+            794,
+            167
+          ],
+          "exit": [
+            [
+              779,
+              382
+            ],
+            [
+              996,
+              382
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                578,
+                83
+              ],
+              [
+                595,
+                60
+              ],
+              [
+                633,
+                47
+              ],
+              [
+                673,
+                29
+              ],
+              [
+                718,
+                18
+              ],
+              [
+                773,
+                18
+              ],
+              [
+                813,
+                43
+              ],
+              [
+                756,
+                122
+              ],
+              [
+                702,
+                114
+              ],
+              [
+                651,
+                93
+              ],
+              [
+                601,
+                102
+              ]
+            ],
+            [
+              [
+                600,
+                113
+              ],
+              [
+                628,
+                98
+              ],
+              [
+                673,
+                105
+              ],
+              [
+                694,
+                135
+              ],
+              [
+                660,
+                151
+              ],
+              [
+                618,
+                140
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-b-r1-left",
+          "side": "left",
+          "row": 1,
+          "role": "blade-hilt",
+          "requestedRole": "blade-hilt",
+          "observedRole": "vertical-hilt-wrap",
+          "pose": "grip",
+          "crop": [
+            0,
+            384,
+            512,
+            384
+          ],
+          "grip": [
+            302,
+            524
+          ],
+          "wrist": [
+            229,
+            568
+          ],
+          "exit": [
+            [
+              42,
+              766
+            ],
+            [
+              255,
+              766
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                296,
+                409
+              ],
+              [
+                322,
+                394
+              ],
+              [
+                348,
+                397
+              ],
+              [
+                371,
+                416
+              ],
+              [
+                368,
+                441
+              ],
+              [
+                344,
+                453
+              ],
+              [
+                316,
+                444
+              ]
+            ],
+            [
+              [
+                320,
+                453
+              ],
+              [
+                352,
+                448
+              ],
+              [
+                377,
+                470
+              ],
+              [
+                375,
+                562
+              ],
+              [
+                351,
+                604
+              ],
+              [
+                326,
+                595
+              ],
+              [
+                328,
+                559
+              ],
+              [
+                327,
+                517
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate.",
+          "gripChannel": {
+            "axis": [
+              [
+                321,
+                455
+              ],
+              [
+                280,
+                605
+              ]
+            ],
+            "widthPx": 26,
+            "uncertaintyPx": 6
+          }
+        },
+        {
+          "sourceCellId": "avp-b-r1-right",
+          "side": "right",
+          "row": 1,
+          "role": "blade-hilt",
+          "requestedRole": "blade-hilt",
+          "observedRole": "vertical-hilt-wrap",
+          "pose": "grip",
+          "crop": [
+            512,
+            384,
+            512,
+            384
+          ],
+          "grip": [
+            721,
+            524
+          ],
+          "wrist": [
+            797,
+            566
+          ],
+          "exit": [
+            [
+              767,
+              766
+            ],
+            [
+              981,
+              766
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                655,
+                415
+              ],
+              [
+                675,
+                395
+              ],
+              [
+                702,
+                397
+              ],
+              [
+                729,
+                410
+              ],
+              [
+                709,
+                447
+              ],
+              [
+                682,
+                454
+              ],
+              [
+                658,
+                441
+              ]
+            ],
+            [
+              [
+                649,
+                469
+              ],
+              [
+                674,
+                449
+              ],
+              [
+                706,
+                455
+              ],
+              [
+                698,
+                517
+              ],
+              [
+                698,
+                559
+              ],
+              [
+                699,
+                598
+              ],
+              [
+                675,
+                606
+              ],
+              [
+                651,
+                562
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate.",
+          "gripChannel": {
+            "axis": [
+              [
+                701,
+                455
+              ],
+              [
+                743,
+                605
+              ]
+            ],
+            "widthPx": 26,
+            "uncertaintyPx": 6
+          }
+        },
+        {
+          "sourceCellId": "avp-b-r2-left",
+          "side": "left",
+          "row": 2,
+          "role": "disc-rim",
+          "requestedRole": "disc-rim",
+          "observedRole": "thumb-index-rim-pinch",
+          "pose": "pinch",
+          "crop": [
+            0,
+            768,
+            512,
+            384
+          ],
+          "grip": [
+            415,
+            855
+          ],
+          "wrist": [
+            224,
+            949
+          ],
+          "exit": [
+            [
+              24,
+              1150
+            ],
+            [
+              236,
+              1150
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                262,
+                811
+              ],
+              [
+                312,
+                784
+              ],
+              [
+                357,
+                783
+              ],
+              [
+                396,
+                803
+              ],
+              [
+                421,
+                830
+              ],
+              [
+                429,
+                847
+              ],
+              [
+                409,
+                859
+              ],
+              [
+                381,
+                839
+              ],
+              [
+                339,
+                829
+              ],
+              [
+                307,
+                855
+              ]
+            ],
+            [
+              [
+                309,
+                892
+              ],
+              [
+                347,
+                888
+              ],
+              [
+                387,
+                870
+              ],
+              [
+                415,
+                852
+              ],
+              [
+                430,
+                872
+              ],
+              [
+                418,
+                898
+              ],
+              [
+                385,
+                922
+              ],
+              [
+                344,
+                938
+              ],
+              [
+                305,
+                921
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-b-r2-right",
+          "side": "right",
+          "row": 2,
+          "role": "disc-rim",
+          "requestedRole": "disc-rim",
+          "observedRole": "thumb-index-rim-pinch",
+          "pose": "pinch",
+          "crop": [
+            512,
+            768,
+            512,
+            384
+          ],
+          "grip": [
+            609,
+            855
+          ],
+          "wrist": [
+            797,
+            949
+          ],
+          "exit": [
+            [
+              786,
+              1150
+            ],
+            [
+              1007,
+              1150
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                593,
+                847
+              ],
+              [
+                602,
+                830
+              ],
+              [
+                627,
+                804
+              ],
+              [
+                666,
+                784
+              ],
+              [
+                712,
+                786
+              ],
+              [
+                761,
+                812
+              ],
+              [
+                716,
+                857
+              ],
+              [
+                682,
+                830
+              ],
+              [
+                639,
+                839
+              ],
+              [
+                612,
+                859
+              ]
+            ],
+            [
+              [
+                593,
+                872
+              ],
+              [
+                608,
+                852
+              ],
+              [
+                636,
+                870
+              ],
+              [
+                677,
+                891
+              ],
+              [
+                716,
+                894
+              ],
+              [
+                719,
+                922
+              ],
+              [
+                677,
+                939
+              ],
+              [
+                639,
+                923
+              ],
+              [
+                607,
+                898
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-b-r3-left",
+          "side": "left",
+          "row": 3,
+          "role": "bow-grip",
+          "requestedRole": "bow-grip",
+          "observedRole": "vertical-bow-wrap",
+          "pose": "grip",
+          "crop": [
+            0,
+            1152,
+            512,
+            384
+          ],
+          "grip": [
+            333,
+            1294
+          ],
+          "wrist": [
+            217,
+            1360
+          ],
+          "exit": [
+            [
+              31,
+              1535
+            ],
+            [
+              259,
+              1535
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                291,
+                1181
+              ],
+              [
+                316,
+                1166
+              ],
+              [
+                341,
+                1172
+              ],
+              [
+                357,
+                1194
+              ],
+              [
+                350,
+                1219
+              ],
+              [
+                325,
+                1231
+              ],
+              [
+                298,
+                1221
+              ]
+            ],
+            [
+              [
+                318,
+                1232
+              ],
+              [
+                348,
+                1226
+              ],
+              [
+                374,
+                1246
+              ],
+              [
+                376,
+                1329
+              ],
+              [
+                354,
+                1370
+              ],
+              [
+                329,
+                1366
+              ],
+              [
+                325,
+                1323
+              ],
+              [
+                323,
+                1281
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-b-r3-right",
+          "side": "right",
+          "row": 3,
+          "role": "bow-grip",
+          "requestedRole": "bow-grip",
+          "observedRole": "vertical-bow-wrap",
+          "pose": "grip",
+          "crop": [
+            512,
+            1152,
+            512,
+            384
+          ],
+          "grip": [
+            690,
+            1296
+          ],
+          "wrist": [
+            804,
+            1358
+          ],
+          "exit": [
+            [
+              519,
+              1535
+            ],
+            [
+              992,
+              1535
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                670,
+                1193
+              ],
+              [
+                687,
+                1171
+              ],
+              [
+                712,
+                1167
+              ],
+              [
+                738,
+                1182
+              ],
+              [
+                731,
+                1224
+              ],
+              [
+                702,
+                1231
+              ],
+              [
+                676,
+                1219
+              ]
+            ],
+            [
+              [
+                647,
+                1245
+              ],
+              [
+                673,
+                1228
+              ],
+              [
+                705,
+                1232
+              ],
+              [
+                700,
+                1283
+              ],
+              [
+                698,
+                1326
+              ],
+              [
+                695,
+                1366
+              ],
+              [
+                669,
+                1371
+              ],
+              [
+                650,
+                1330
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        }
+      ]
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/avp-c.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "83536d74a31aaa89ec4bfe62f2bae25b2a9f8cb6fdfff5f00c9f189e5c8f2d2c",
+      "cells": [
+        {
+          "sourceCellId": "avp-c-r0-left",
+          "side": "left",
+          "row": 0,
+          "role": "bow-string",
+          "requestedRole": "bow-string",
+          "observedRole": "string-finger-pinch",
+          "pose": "pinch",
+          "crop": [
+            0,
+            0,
+            512,
+            384
+          ],
+          "grip": [
+            392,
+            110
+          ],
+          "wrist": [
+            222,
+            197
+          ],
+          "exit": [
+            [
+              62,
+              380
+            ],
+            [
+              465,
+              380
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                263,
+                37
+              ],
+              [
+                310,
+                24
+              ],
+              [
+                361,
+                29
+              ],
+              [
+                403,
+                47
+              ],
+              [
+                428,
+                67
+              ],
+              [
+                432,
+                89
+              ],
+              [
+                411,
+                102
+              ],
+              [
+                374,
+                84
+              ],
+              [
+                333,
+                79
+              ],
+              [
+                302,
+                103
+              ]
+            ],
+            [
+              [
+                307,
+                119
+              ],
+              [
+                341,
+                106
+              ],
+              [
+                375,
+                106
+              ],
+              [
+                414,
+                95
+              ],
+              [
+                422,
+                118
+              ],
+              [
+                402,
+                143
+              ],
+              [
+                365,
+                161
+              ],
+              [
+                330,
+                162
+              ],
+              [
+                302,
+                143
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-c-r0-right",
+          "side": "right",
+          "row": 0,
+          "role": "bow-string",
+          "requestedRole": "bow-string",
+          "observedRole": "string-finger-pinch",
+          "pose": "pinch",
+          "crop": [
+            512,
+            0,
+            512,
+            384
+          ],
+          "grip": [
+            634,
+            110
+          ],
+          "wrist": [
+            800,
+            196
+          ],
+          "exit": [
+            [
+              768,
+              380
+            ],
+            [
+              961,
+              380
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                588,
+                88
+              ],
+              [
+                591,
+                67
+              ],
+              [
+                618,
+                45
+              ],
+              [
+                660,
+                28
+              ],
+              [
+                710,
+                25
+              ],
+              [
+                759,
+                37
+              ],
+              [
+                721,
+                103
+              ],
+              [
+                691,
+                80
+              ],
+              [
+                651,
+                83
+              ],
+              [
+                612,
+                102
+              ]
+            ],
+            [
+              [
+                598,
+                96
+              ],
+              [
+                639,
+                108
+              ],
+              [
+                675,
+                108
+              ],
+              [
+                710,
+                121
+              ],
+              [
+                722,
+                144
+              ],
+              [
+                694,
+                163
+              ],
+              [
+                655,
+                161
+              ],
+              [
+                618,
+                143
+              ],
+              [
+                599,
+                119
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-c-r1-left",
+          "side": "left",
+          "row": 1,
+          "role": "whip-handle",
+          "requestedRole": "whip-handle",
+          "observedRole": "whip-power-wrap",
+          "pose": "grip",
+          "crop": [
+            0,
+            384,
+            512,
+            364
+          ],
+          "grip": [
+            356,
+            494
+          ],
+          "wrist": [
+            219,
+            566
+          ],
+          "exit": [
+            [
+              41,
+              734
+            ],
+            [
+              240,
+              734
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                262,
+                438
+              ],
+              [
+                300,
+                410
+              ],
+              [
+                343,
+                401
+              ],
+              [
+                387,
+                410
+              ],
+              [
+                424,
+                439
+              ],
+              [
+                443,
+                466
+              ],
+              [
+                432,
+                489
+              ],
+              [
+                407,
+                471
+              ],
+              [
+                376,
+                452
+              ],
+              [
+                347,
+                467
+              ]
+            ],
+            [
+              [
+                300,
+                509
+              ],
+              [
+                337,
+                493
+              ],
+              [
+                377,
+                493
+              ],
+              [
+                391,
+                512
+              ],
+              [
+                381,
+                539
+              ],
+              [
+                345,
+                558
+              ],
+              [
+                306,
+                546
+              ],
+              [
+                286,
+                528
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-c-r1-right",
+          "side": "right",
+          "row": 1,
+          "role": "whip-handle",
+          "requestedRole": "whip-handle",
+          "observedRole": "whip-power-wrap",
+          "pose": "grip",
+          "crop": [
+            512,
+            384,
+            512,
+            364
+          ],
+          "grip": [
+            658,
+            494
+          ],
+          "wrist": [
+            800,
+            568
+          ],
+          "exit": [
+            [
+              791,
+              734
+            ],
+            [
+              982,
+              734
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                581,
+                468
+              ],
+              [
+                598,
+                439
+              ],
+              [
+                636,
+                410
+              ],
+              [
+                681,
+                402
+              ],
+              [
+                722,
+                410
+              ],
+              [
+                761,
+                439
+              ],
+              [
+                679,
+                470
+              ],
+              [
+                648,
+                452
+              ],
+              [
+                617,
+                471
+              ],
+              [
+                591,
+                491
+              ]
+            ],
+            [
+              [
+                633,
+                511
+              ],
+              [
+                649,
+                493
+              ],
+              [
+                689,
+                495
+              ],
+              [
+                727,
+                510
+              ],
+              [
+                742,
+                530
+              ],
+              [
+                722,
+                547
+              ],
+              [
+                681,
+                559
+              ],
+              [
+                646,
+                540
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-c-r2-left",
+          "side": "left",
+          "row": 2,
+          "role": "hook-handle",
+          "requestedRole": "hook-handle",
+          "observedRole": "hook-handle-wrap",
+          "pose": "grip",
+          "crop": [
+            0,
+            748,
+            512,
+            406
+          ],
+          "grip": [
+            336,
+            892
+          ],
+          "wrist": [
+            221,
+            953
+          ],
+          "exit": [
+            [
+              50,
+              1143
+            ],
+            [
+              395,
+              1143
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                277,
+                793
+              ],
+              [
+                301,
+                763
+              ],
+              [
+                338,
+                761
+              ],
+              [
+                376,
+                776
+              ],
+              [
+                399,
+                799
+              ],
+              [
+                408,
+                827
+              ],
+              [
+                387,
+                840
+              ],
+              [
+                365,
+                819
+              ],
+              [
+                337,
+                814
+              ],
+              [
+                310,
+                833
+              ]
+            ],
+            [
+              [
+                317,
+                850
+              ],
+              [
+                351,
+                844
+              ],
+              [
+                378,
+                868
+              ],
+              [
+                379,
+                937
+              ],
+              [
+                358,
+                963
+              ],
+              [
+                333,
+                960
+              ],
+              [
+                327,
+                919
+              ],
+              [
+                325,
+                887
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-c-r2-right",
+          "side": "right",
+          "row": 2,
+          "role": "hook-handle",
+          "requestedRole": "hook-handle",
+          "observedRole": "hook-handle-wrap",
+          "pose": "grip",
+          "crop": [
+            512,
+            748,
+            512,
+            406
+          ],
+          "grip": [
+            688,
+            892
+          ],
+          "wrist": [
+            804,
+            954
+          ],
+          "exit": [
+            [
+              617,
+              1143
+            ],
+            [
+              975,
+              1143
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                617,
+                799
+              ],
+              [
+                641,
+                777
+              ],
+              [
+                676,
+                762
+              ],
+              [
+                712,
+                763
+              ],
+              [
+                747,
+                793
+              ],
+              [
+                716,
+                833
+              ],
+              [
+                686,
+                815
+              ],
+              [
+                657,
+                819
+              ],
+              [
+                636,
+                841
+              ],
+              [
+                614,
+                827
+              ]
+            ],
+            [
+              [
+                645,
+                867
+              ],
+              [
+                672,
+                846
+              ],
+              [
+                705,
+                850
+              ],
+              [
+                700,
+                887
+              ],
+              [
+                697,
+                918
+              ],
+              [
+                694,
+                961
+              ],
+              [
+                666,
+                965
+              ],
+              [
+                648,
+                937
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-c-r3-left",
+          "side": "left",
+          "row": 3,
+          "role": "palm-device",
+          "requestedRole": "palm-device",
+          "observedRole": "cupped-palm",
+          "pose": "open",
+          "crop": [
+            0,
+            1154,
+            512,
+            382
+          ],
+          "grip": [
+            318,
+            1288
+          ],
+          "wrist": [
+            221,
+            1359
+          ],
+          "exit": [
+            [
+              49,
+              1528
+            ],
+            [
+              253,
+              1528
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                199,
+                1206
+              ],
+              [
+                220,
+                1176
+              ],
+              [
+                251,
+                1172
+              ],
+              [
+                270,
+                1198
+              ],
+              [
+                263,
+                1229
+              ],
+              [
+                238,
+                1252
+              ],
+              [
+                207,
+                1243
+              ]
+            ],
+            [
+              [
+                286,
+                1257
+              ],
+              [
+                305,
+                1231
+              ],
+              [
+                325,
+                1238
+              ],
+              [
+                333,
+                1268
+              ],
+              [
+                316,
+                1290
+              ]
+            ],
+            [
+              [
+                334,
+                1255
+              ],
+              [
+                346,
+                1228
+              ],
+              [
+                370,
+                1231
+              ],
+              [
+                382,
+                1262
+              ],
+              [
+                363,
+                1289
+              ]
+            ],
+            [
+              [
+                376,
+                1276
+              ],
+              [
+                390,
+                1251
+              ],
+              [
+                413,
+                1257
+              ],
+              [
+                424,
+                1289
+              ],
+              [
+                407,
+                1311
+              ],
+              [
+                373,
+                1309
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-c-r3-right",
+          "side": "right",
+          "row": 3,
+          "role": "palm-device",
+          "requestedRole": "palm-device",
+          "observedRole": "cupped-palm",
+          "pose": "open",
+          "crop": [
+            512,
+            1154,
+            512,
+            382
+          ],
+          "grip": [
+            698,
+            1283
+          ],
+          "wrist": [
+            801,
+            1358
+          ],
+          "exit": [
+            [
+              778,
+              1528
+            ],
+            [
+              973,
+              1528
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                756,
+                1200
+              ],
+              [
+                773,
+                1173
+              ],
+              [
+                803,
+                1176
+              ],
+              [
+                827,
+                1209
+              ],
+              [
+                818,
+                1245
+              ],
+              [
+                785,
+                1252
+              ],
+              [
+                761,
+                1230
+              ]
+            ],
+            [
+              [
+                692,
+                1267
+              ],
+              [
+                701,
+                1237
+              ],
+              [
+                718,
+                1231
+              ],
+              [
+                736,
+                1259
+              ],
+              [
+                707,
+                1290
+              ]
+            ],
+            [
+              [
+                642,
+                1261
+              ],
+              [
+                655,
+                1231
+              ],
+              [
+                677,
+                1230
+              ],
+              [
+                690,
+                1257
+              ],
+              [
+                660,
+                1290
+              ]
+            ],
+            [
+              [
+                601,
+                1289
+              ],
+              [
+                612,
+                1257
+              ],
+              [
+                635,
+                1251
+              ],
+              [
+                649,
+                1279
+              ],
+              [
+                651,
+                1310
+              ],
+              [
+                615,
+                1311
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        }
+      ]
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/avp-d.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "c59499501120cb2a8df79c2b91be2070a5754d0f1fb7dae2a1bebaafc230f390",
+      "cells": [
+        {
+          "sourceCellId": "avp-d-r0-left",
+          "side": "left",
+          "row": 0,
+          "role": "syringe-pinch",
+          "requestedRole": "syringe-pinch",
+          "observedRole": "fine-thumb-index-pinch",
+          "pose": "pinch",
+          "crop": [
+            0,
+            0,
+            512,
+            384
+          ],
+          "grip": [
+            385,
+            82
+          ],
+          "wrist": [
+            233,
+            181
+          ],
+          "exit": [
+            [
+              62,
+              381
+            ],
+            [
+              254,
+              381
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                246,
+                43
+              ],
+              [
+                292,
+                18
+              ],
+              [
+                338,
+                18
+              ],
+              [
+                375,
+                34
+              ],
+              [
+                399,
+                59
+              ],
+              [
+                395,
+                80
+              ],
+              [
+                371,
+                85
+              ],
+              [
+                342,
+                62
+              ],
+              [
+                306,
+                68
+              ],
+              [
+                274,
+                96
+              ]
+            ],
+            [
+              [
+                307,
+                113
+              ],
+              [
+                341,
+                100
+              ],
+              [
+                375,
+                84
+              ],
+              [
+                403,
+                76
+              ],
+              [
+                418,
+                97
+              ],
+              [
+                398,
+                126
+              ],
+              [
+                366,
+                147
+              ],
+              [
+                327,
+                157
+              ],
+              [
+                292,
+                137
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-d-r0-right",
+          "side": "right",
+          "row": 0,
+          "role": "syringe-pinch",
+          "requestedRole": "syringe-pinch",
+          "observedRole": "fine-thumb-index-pinch",
+          "pose": "pinch",
+          "crop": [
+            512,
+            0,
+            512,
+            384
+          ],
+          "grip": [
+            639,
+            82
+          ],
+          "wrist": [
+            790,
+            181
+          ],
+          "exit": [
+            [
+              767,
+              381
+            ],
+            [
+              959,
+              381
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                622,
+                57
+              ],
+              [
+                646,
+                33
+              ],
+              [
+                685,
+                17
+              ],
+              [
+                730,
+                18
+              ],
+              [
+                777,
+                43
+              ],
+              [
+                750,
+                96
+              ],
+              [
+                718,
+                68
+              ],
+              [
+                681,
+                62
+              ],
+              [
+                653,
+                86
+              ],
+              [
+                626,
+                81
+              ]
+            ],
+            [
+              [
+                606,
+                96
+              ],
+              [
+                619,
+                76
+              ],
+              [
+                647,
+                85
+              ],
+              [
+                681,
+                102
+              ],
+              [
+                718,
+                114
+              ],
+              [
+                733,
+                136
+              ],
+              [
+                696,
+                156
+              ],
+              [
+                657,
+                148
+              ],
+              [
+                625,
+                128
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-d-r1-left",
+          "side": "left",
+          "row": 1,
+          "role": "canister-grip",
+          "requestedRole": "canister-grip",
+          "observedRole": "open-canister-wrap",
+          "pose": "grip",
+          "crop": [
+            0,
+            384,
+            512,
+            384
+          ],
+          "grip": [
+            333,
+            505
+          ],
+          "wrist": [
+            226,
+            566
+          ],
+          "exit": [
+            [
+              61,
+              765
+            ],
+            [
+              253,
+              765
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                250,
+                419
+              ],
+              [
+                289,
+                397
+              ],
+              [
+                330,
+                402
+              ],
+              [
+                362,
+                421
+              ],
+              [
+                379,
+                449
+              ],
+              [
+                372,
+                470
+              ],
+              [
+                345,
+                463
+              ],
+              [
+                310,
+                458
+              ],
+              [
+                281,
+                478
+              ]
+            ],
+            [
+              [
+                293,
+                524
+              ],
+              [
+                329,
+                514
+              ],
+              [
+                366,
+                530
+              ],
+              [
+                393,
+                535
+              ],
+              [
+                410,
+                555
+              ],
+              [
+                395,
+                579
+              ],
+              [
+                358,
+                596
+              ],
+              [
+                319,
+                584
+              ],
+              [
+                287,
+                555
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-d-r1-right",
+          "side": "right",
+          "row": 1,
+          "role": "canister-grip",
+          "requestedRole": "canister-grip",
+          "observedRole": "open-canister-wrap",
+          "pose": "grip",
+          "crop": [
+            512,
+            384,
+            512,
+            384
+          ],
+          "grip": [
+            691,
+            505
+          ],
+          "wrist": [
+            798,
+            566
+          ],
+          "exit": [
+            [
+              665,
+              765
+            ],
+            [
+              963,
+              765
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                644,
+                421
+              ],
+              [
+                678,
+                402
+              ],
+              [
+                718,
+                398
+              ],
+              [
+                755,
+                420
+              ],
+              [
+                742,
+                478
+              ],
+              [
+                712,
+                460
+              ],
+              [
+                677,
+                464
+              ],
+              [
+                652,
+                470
+              ],
+              [
+                645,
+                448
+              ]
+            ],
+            [
+              [
+                616,
+                535
+              ],
+              [
+                642,
+                530
+              ],
+              [
+                680,
+                515
+              ],
+              [
+                716,
+                525
+              ],
+              [
+                740,
+                556
+              ],
+              [
+                709,
+                586
+              ],
+              [
+                672,
+                597
+              ],
+              [
+                634,
+                580
+              ],
+              [
+                614,
+                558
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-d-r2-left",
+          "side": "left",
+          "row": 2,
+          "role": "wrist-control",
+          "requestedRole": "wrist-control",
+          "observedRole": "wrist-control",
+          "pose": "open",
+          "crop": [
+            0,
+            768,
+            512,
+            384
+          ],
+          "grip": [
+            346,
+            854
+          ],
+          "wrist": [
+            230,
+            941
+          ],
+          "exit": [
+            [
+              61,
+              1148
+            ],
+            [
+              272,
+              1148
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                230,
+                814
+              ],
+              [
+                271,
+                788
+              ],
+              [
+                315,
+                783
+              ],
+              [
+                357,
+                795
+              ],
+              [
+                400,
+                815
+              ],
+              [
+                435,
+                849
+              ],
+              [
+                421,
+                874
+              ],
+              [
+                393,
+                851
+              ],
+              [
+                352,
+                840
+              ],
+              [
+                315,
+                859
+              ],
+              [
+                267,
+                870
+              ]
+            ],
+            [
+              [
+                305,
+                892
+              ],
+              [
+                346,
+                880
+              ],
+              [
+                383,
+                885
+              ],
+              [
+                402,
+                909
+              ],
+              [
+                386,
+                934
+              ],
+              [
+                344,
+                951
+              ],
+              [
+                303,
+                933
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-d-r2-right",
+          "side": "right",
+          "row": 2,
+          "role": "wrist-control",
+          "requestedRole": "wrist-control",
+          "observedRole": "wrist-control",
+          "pose": "pinch",
+          "crop": [
+            512,
+            768,
+            512,
+            384
+          ],
+          "grip": [
+            719,
+            946
+          ],
+          "wrist": [
+            786,
+            875
+          ],
+          "exit": [
+            [
+              852,
+              1148
+            ],
+            [
+              1005,
+              1148
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                635,
+                942
+              ],
+              [
+                665,
+                912
+              ],
+              [
+                692,
+                913
+              ],
+              [
+                711,
+                940
+              ],
+              [
+                701,
+                973
+              ],
+              [
+                675,
+                990
+              ],
+              [
+                647,
+                981
+              ]
+            ],
+            [
+              [
+                619,
+                1029
+              ],
+              [
+                630,
+                1004
+              ],
+              [
+                647,
+                1017
+              ],
+              [
+                646,
+                1055
+              ],
+              [
+                635,
+                1091
+              ],
+              [
+                618,
+                1105
+              ],
+              [
+                612,
+                1087
+              ],
+              [
+                615,
+                1055
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate. Down-pointing index has a separate interactionTip; grip is a palm anchor so the entire arm is not magnified to place a near-cut fingertip. No held-object channel is inferred.",
+          "interactionTip": [
+            627,
+            1104
+          ]
+        },
+        {
+          "sourceCellId": "avp-d-r3-left",
+          "side": "left",
+          "row": 3,
+          "role": "mounted-relaxed",
+          "requestedRole": "mounted-relaxed",
+          "observedRole": "relaxed-curl",
+          "pose": "open",
+          "crop": [
+            0,
+            1152,
+            512,
+            384
+          ],
+          "grip": [
+            311,
+            1277
+          ],
+          "wrist": [
+            226,
+            1350
+          ],
+          "exit": [
+            [
+              49,
+              1526
+            ],
+            [
+              254,
+              1526
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                225,
+                1205
+              ],
+              [
+                269,
+                1175
+              ],
+              [
+                314,
+                1168
+              ],
+              [
+                355,
+                1179
+              ],
+              [
+                395,
+                1199
+              ],
+              [
+                428,
+                1230
+              ],
+              [
+                431,
+                1253
+              ],
+              [
+                409,
+                1264
+              ],
+              [
+                379,
+                1237
+              ],
+              [
+                338,
+                1225
+              ],
+              [
+                301,
+                1244
+              ],
+              [
+                259,
+                1260
+              ]
+            ],
+            [
+              [
+                294,
+                1284
+              ],
+              [
+                331,
+                1264
+              ],
+              [
+                371,
+                1265
+              ],
+              [
+                404,
+                1274
+              ],
+              [
+                410,
+                1296
+              ],
+              [
+                391,
+                1314
+              ],
+              [
+                354,
+                1330
+              ],
+              [
+                316,
+                1327
+              ],
+              [
+                290,
+                1306
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        },
+        {
+          "sourceCellId": "avp-d-r3-right",
+          "side": "right",
+          "row": 3,
+          "role": "mounted-relaxed",
+          "requestedRole": "mounted-relaxed",
+          "observedRole": "relaxed-curl",
+          "pose": "open",
+          "crop": [
+            512,
+            1152,
+            512,
+            384
+          ],
+          "grip": [
+            714,
+            1277
+          ],
+          "wrist": [
+            797,
+            1355
+          ],
+          "exit": [
+            [
+              772,
+              1526
+            ],
+            [
+              973,
+              1526
+            ]
+          ],
+          "foreground": [
+            [
+              [
+                594,
+                1230
+              ],
+              [
+                627,
+                1200
+              ],
+              [
+                668,
+                1179
+              ],
+              [
+                711,
+                1168
+              ],
+              [
+                754,
+                1176
+              ],
+              [
+                798,
+                1206
+              ],
+              [
+                765,
+                1261
+              ],
+              [
+                723,
+                1246
+              ],
+              [
+                685,
+                1225
+              ],
+              [
+                645,
+                1239
+              ],
+              [
+                615,
+                1266
+              ],
+              [
+                594,
+                1253
+              ]
+            ],
+            [
+              [
+                615,
+                1275
+              ],
+              [
+                648,
+                1266
+              ],
+              [
+                688,
+                1266
+              ],
+              [
+                724,
+                1285
+              ],
+              [
+                736,
+                1307
+              ],
+              [
+                706,
+                1328
+              ],
+              [
+                667,
+                1331
+              ],
+              [
+                630,
+                1316
+              ],
+              [
+                613,
+                1297
+              ]
+            ]
+          ],
+          "note": "New AvP source inspected directly. Native source pixels and all measurements are independent of Classic; finger/thumb contours are composition estimates, not a canonical anatomy certificate."
+        }
+      ]
+    }
+  ]
+}

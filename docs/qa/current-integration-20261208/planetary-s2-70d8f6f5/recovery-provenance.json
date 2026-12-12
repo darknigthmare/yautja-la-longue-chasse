@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "status": "RECOVERY_AFTER_TMP_LOSS_NOT_AN_ADMISSION",
+  "sourceCommit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "sourceTree": "45bb4a74646d21cb58617f093d4083ee68c41ad9",
+  "sourceAppTree": "f67b2ff1e9b8ac76a194f8e494abf076f14434ef",
+  "comparator": {
+    "path": "compare-candidate.py",
+    "characters": 8727,
+    "previousFileBytes": 8727,
+    "recovery": "Own previously executed apply_patch input preserved in conversation; same length, no new algorithm. Paths still refer to the original checkout and /tmp proof locations and must be restored or explicitly adapted before execution."
+  },
+  "sourceMetadata": {
+    "path": "source-commit.github.json",
+    "recovery": "Exact stored GitHub response body for S2."
+  },
+  "previousArchive": {
+    "readCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+    "previousGenerationSource": "74a2032654278ad877e38f68ececc9d2a208ab14",
+    "files": 43,
+    "bytes": 17585184,
+    "manifest": {
+      "bytes": 16405,
+      "sha256": "20e57b30619d0906afcda21323b46533ec0e2f59fb6ce98c31e8c51a6fdd808e",
+      "gitBlob": "b5f77e1f1bca0a58a996e1b39861fdae513bfd2a"
+    },
+    "previousRuntime": {
+      "bytes": 1297106,
+      "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
+      "gitBlob": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1"
+    },
+    "lastVerifiedAtUtc": "2026-12-10T22:25:37.111692+00:00",
+    "requiresRematerialization": true
+  },
+  "priorSourceBytePrecheck": {
+    "files": 60,
+    "bytes": 3216139,
+    "sourceTree": "45bb4a74646d21cb58617f093d4083ee68c41ad9",
+    "detailRowsLostWithTmp": true,
+    "canBeRecomputedFromGit": true
+  },
+  "candidateAvailable": false,
+  "admissionPerformed": false,
+  "repositoryModified": false
+}

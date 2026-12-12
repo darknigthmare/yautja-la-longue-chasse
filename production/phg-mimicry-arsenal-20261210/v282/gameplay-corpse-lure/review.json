@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2026-12-10T13:06:50.153633+00:00",
+  "sourceBaseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "status": "PASS_TARGETED_NATIVE_CONTINUATION",
+  "scope": "Carry, walking, turn, drop and cold archive of one genuinely admitted corpse carrying a paid programmable lure; unchanged busy-hand permissions, single recovery, physical damage and real erase lifecycle. Not a complete browser route or art qualification.",
+  "problems": [
+    {
+      "issue": "Carrying the body destroyed its attached paid lure",
+      "cause": "The same anchor availability helper served both new placement and ongoing speaker lifetime, and rejected carryingCorpseId. The next native trap step destroyed the lure even though its actual body remained present.",
+      "change": "Retain a carried body as a valid existing speaker support. Existing placement and management permissions still refuse occupied hands."
+    },
+    {
+      "issue": "After preserving the lure, its position lagged actual native corpse transport by one tick",
+      "cause": "updateHuntTraps precedes updateHuntRitesV77 in stepGame. Existing tests moved corpse.x directly before stepping the device and did not expose the real ordering.",
+      "change": "After corpse transport, reconcile x/y/destination and the ongoing NoiseEvent to the physical anchor. No second step, timer advance, serial change or playback event is produced."
+    }
+  ],
+  "sourceSnapshotAtReportTime": {
+    "app/game/HuntCanvas.tsx": "88069d653222d6b14224038bf4f7ed7bf175ea8ad2fdf950200afe66bb3a35fd",
+    "tests/phg-carried-mimicry-native-v282.test.mjs": "97fdaf1bb8eb741b1267a0d093020cf94f86a2a0a44e58cfded7d83cd041c46a",
+    "scripts/test-phg-continuation-v276.mjs": "563286019b86ba2fa5610ba10e23cf3ba4ccb48e03120083b45dbe9658bba41e"
+  },
+  "ownedGameplayFunctions": {
+    "path": "gameplay-functions.json",
+    "sha256": "81720aa937d27c58f2ceb2ac3428c3f2951f27621abe1602ff911946cbcfd87d",
+    "note": "Function-level source evidence isolates these gameplay changes from parallel Crossbolt render work in HuntCanvas."
+  },
+  "verification": {
+    "before": {
+      "command": "node --test --test-reporter=spec /workspace/scratch/5909d0da3cca/v282-gameplay/baseline-carried-lure.test.mjs",
+      "passed": 0,
+      "failed": 5,
+      "exitCode": 1,
+      "log": "before.log",
+      "sha256": "64e3fe51cccd29e619489b7a120de4cf7e31dc4cb7fd95b77962f073485c07d5",
+      "baselineCanvasCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+      "sameFinalTestCases": true,
+      "resolverDerivation": "The retained harness only switches dependency/root resolution and reads HuntCanvas from the exact published Git commit. All five final tests and their native fixture bodies are unchanged; dependencies otherwise use the active checkout."
+    },
+    "afterAndRegressions": {
+      "command": "node --test --test-reporter=spec --test-concurrency=1 tests/phg-carried-mimicry-native-v282.test.mjs tests/hunt-carcass-transport-v277.test.mjs tests/hunt-mimicry-native-v275.test.mjs tests/phg-device-lifecycle-native-v281.test.mjs",
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "newTests": 5,
+      "existingTests": 24,
+      "log": "after-and-regression.log",
+      "sha256": "23a93141953607a358d5401da5c9ef2bd9cdb907c7db741e9310f897d46532a2"
+    },
+    "lint": {
+      "command": "node node_modules/eslint/bin/eslint.js --max-warnings=0 tests/phg-carried-mimicry-native-v282.test.mjs scripts/test-phg-continuation-v276.mjs",
+      "exitCode": 0,
+      "log": "lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "diffCheck": {
+      "exitCode": 0
+    }
+  },
+  "assertedBoundaries": [
+    "Actual damageEnemy admits the native body; startHuntRiteV77 admits carrying/dropping/erasure and stepGame advances the real simulation.",
+    "Keyboard walking and direction reversal preserve the same device identity, charge and serial while moving the acoustic point.",
+    "Paused and zero-time transport synchronization does not advance device playback or the corpse.",
+    "Native archive encode/decode/restore preserves the carried body and consumed pulse without queued audio replay.",
+    "Occupied hands still block corpse placement, recovery and neutralization; after dropping an unused device, recovery refunds once and survives the native codec.",
+    "Physical swept contact and a completed native erase still remove the device and future sound without refunds or resurrection."
+  ],
+  "preservedAttempts": [
+    {
+      "log": "attempts/initial-three-before.log",
+      "note": "The first three native regressions all reproduced loss of the paid device."
+    },
+    {
+      "log": "attempts/anchor-only.log",
+      "note": "An intermediate patch preserving the anchor exposed the one-tick native position lag. The third case also revealed its fixture had waited only two seconds for a three-second native cooldown; the fixture now advances the real clock until that cooldown ends."
+    },
+    {
+      "log": "attempts/initial-three-after.log",
+      "note": "The three initial native cases passed after synchronizing the attachment."
+    },
+    {
+      "log": "attempts/contact-return-type.log",
+      "note": "The first extended suite passed four cases; its contact assertion incorrectly expected boolean true although the native API returns the actual contact point. The assertion was corrected to require the real point; no production contact rule changed."
+    }
+  ],
+  "limits": [
+    "The clear encounter is controlled; this native function suite does not execute a browser or an entire campaign.",
+    "Source hashes above describe the report-time checkout. Function-level hashes delimit this work while other agents complete render changes; the combined final source gate belongs to the root qualification.",
+    "No art, canonical fidelity, physical controller or deployment result is claimed."
+  ],
+  "historicalReportsChanged": false,
+  "commitOrPushPerformed": false
+}
