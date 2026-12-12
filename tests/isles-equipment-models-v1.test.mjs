@@ -165,3 +165,120 @@ test("the real sonic and targeting cones follow vertical FPS aim instead of stri
     assert.deepEqual(run({ x: 100, y: 1.35, z: 10 }), []);
   }
 });
+
+const shieldKit = () => fixture("wrist-shield", "feral-wrist-shield");
+
+test("one shield press pays the native costs once and lasts 1.4 seconds through release, hold and pause", () => {
+  const f = shieldKit(), { state } = f;
+  const cost = m.resolveWeaponModelAttack("wrist-shield", state.weapons["wrist-shield"], 0, "feral-wrist-shield");
+  const loadout = structuredClone(f.input.loadout), ammo = structuredClone(state.ammo);
+  const initial = state.weaponMechanics;
+  const activated = shot(f, { fireHeld: true });
+  assert.deepEqual(activated.fired, ["wrist-shield"]);
+  assert.deepEqual(activated.events, ["weapon-switch"]);
+  assert.equal(activated.noise, 0);
+  assert.deepEqual(activated.hits, []);
+  assert.deepEqual(state.projectiles, []);
+  assert.equal(state.chargeWeapon, null);
+  assert.equal(state.energy, state.maxEnergy - cost.energyCost);
+  assert.equal(state.stamina, state.maxStamina - cost.staminaCost);
+  assert.equal(state.cooldowns["wrist-shield"], cost.cooldownSeconds);
+  assert.equal(state.weaponMechanics.shieldRemainingSeconds, 1.4);
+  assert.equal(state.weaponMechanics.shieldModelId, "feral-wrist-shield");
+  assert.equal(initial.shieldRemainingSeconds, 0, "the previous snapshot stays unchanged");
+  assert.ok(m.isWeaponMechanicsSnapshot(state.weaponMechanics));
+  assert.deepEqual(shot(f).fired, [], "a second press during recovery cannot refresh the guard");
+  assert.ok(state.weaponMechanics.shieldRemainingSeconds < 1.4);
+  assert.ok(state.weaponMechanics.shieldRemainingSeconds > 1.3, "release does not retract the guard");
+  const paused = JSON.stringify(state);
+  ticks(f, 2, { paused: true, firePressed: true, switchWeapon: true });
+  assert.equal(JSON.stringify(state), paused);
+  const held = ticks(f, 1.4 - 2 * dt, { fireHeld: true });
+  assert.equal(held.flatMap(step => step.fired).length, 0);
+  assert.ok(state.weaponMechanics.shieldRemainingSeconds > 0);
+  ticks(f, dt, { fireHeld: false });
+  assert.equal(state.weaponMechanics.shieldRemainingSeconds, 0);
+  assert.equal(state.weaponMechanics.shieldModelId, null);
+  assert.equal(state.energy, state.maxEnergy - cost.energyCost);
+  assert.deepEqual(state.ammo, ammo);
+  assert.deepEqual(f.input.loadout, loadout);
+  assert.deepEqual(shot(f).fired, ["wrist-shield"]);
+});
+
+test("shield activation respects input locks, resources and the opt-in model contract", () => {
+  for (const [resources, input] of [[{ energy: 0 }, {}], [{ stamina: 0 }, {}], [{}, { locked: true }],
+    [{}, { rangedLocked: true }], [{}, { health: 0 }], [{}, { parry: true }]]) {
+    const f = shieldKit();
+    Object.assign(f.state, resources);
+    const energy = f.state.energy;
+    assert.deepEqual(shot(f, input).fired, []);
+    assert.equal(f.state.energy, energy);
+    assert.equal(f.state.weaponMechanics.shieldRemainingSeconds, 0);
+    assert.equal(f.state.cooldowns["wrist-shield"], undefined);
+  }
+  const legacy = fixture("wrist-shield");
+  assert.deepEqual(shot(legacy).fired, []);
+  assert.equal(Object.hasOwn(legacy.state, "weaponMechanics"), false);
+  const other = fixture("articulated-arm", "jungle-articulated-arm");
+  assert.deepEqual(shot(other).fired, []);
+  assert.equal(other.state.weaponMechanics.shieldModelId, null);
+  assert.equal(other.state.energy, other.state.maxEnergy);
+});
+
+test("a shield reads current world facing and debits the live cloak reserve exactly once per frontal hit", () => {
+  const f = shieldKit(), { state } = f;
+  shot(f);
+  const actor = { ...f.input.actor, facing: Math.PI / 2, cloakEnergy: 60, cloaked: true };
+  const incoming = source => m.mitigateIslesHitV268(state, 50, "prey", { actor, source });
+  const before = JSON.stringify(state);
+  assert.equal(incoming({ x: 5, z: 15 }), 50);
+  assert.equal(incoming({ x: NaN, z: 10 }), 50);
+  assert.equal(m.mitigateIslesHitV268(state, 50), 50, "no position for environmental damage");
+  assert.equal(JSON.stringify(state), before);
+  assert.equal(actor.cloakEnergy, 60);
+  assert.equal(incoming({ x: 15, z: 5 }), 5);
+  assert.equal(actor.cloakEnergy, 42);
+  assert.equal(state.energy, 42);
+  assert.equal(actor.cloaked, true);
+  actor.facing = Math.PI;
+  state.energy = actor.cloakEnergy;
+  m.stepIslesEquipmentV268(state, { ...f.input, actor });
+  assert.equal(incoming({ x: 15, z: 15 }), 50);
+  assert.equal(incoming({ x: 5, z: 5 }), 5);
+  assert.equal(actor.cloakEnergy, 24);
+  assert.equal(state.energy, actor.cloakEnergy);
+});
+
+test("a shield overload ends the guard and only the direct part of a mixed boss hit can be absorbed", () => {
+  const f = shieldKit(), { state } = f;
+  shot(f);
+  const actor = { ...f.input.actor, cloakEnergy: 22, cloaked: true };
+  const incoming = (amount, directDamage) => m.mitigateIslesHitV268(state, amount, "boss",
+    { actor, source: { x: 10, z: 20 }, directDamage });
+  assert.equal(incoming(4, 0), 4, "gas alone");
+  assert.equal(incoming(54, 50), 9, "four gas damage and five after the block");
+  assert.equal(actor.cloakEnergy, 4);
+  assert.equal(incoming(50, 50), 40);
+  assert.equal(actor.cloakEnergy, 0);
+  assert.equal(state.energy, 0);
+  assert.equal(actor.cloaked, false);
+  assert.equal(state.weaponMechanics.shieldRemainingSeconds, 0);
+  assert.equal(state.weaponMechanics.shieldModelId, null);
+  assert.ok(m.isWeaponMechanicsSnapshot(state.weaponMechanics));
+  actor.cloakEnergy = 30;
+  assert.equal(incoming(50, 50), 50);
+  assert.equal(actor.cloakEnergy, 30, "regeneration must not restore a broken guard");
+});
+
+test("switching away from the shield by key or at a rack folds it without affecting later hits", () => {
+  for (const byKey of [true, false]) {
+    const f = shieldKit(), { state } = f;
+    shot(f);
+    if (!byKey) state.selected = 1;
+    m.stepIslesEquipmentV268(state, { ...f.input, switchWeapon: byKey });
+    assert.equal(state.weaponMechanics.shieldModelId, null);
+    assert.equal(state.weaponMechanics.shieldRemainingSeconds, 0);
+    assert.equal(state.energy, state.maxEnergy - 4);
+    assert.equal(m.mitigateIslesHitV268(state, 10, "prey"), 10);
+  }
+});

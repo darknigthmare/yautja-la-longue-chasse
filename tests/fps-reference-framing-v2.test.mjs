@@ -24,6 +24,22 @@ function pose(entry, camera, { aim = rest, body = rest, attack = 0, phase = 'app
   return layout(entry, selection, camera, aim, body, attack);
 }
 
+// Parametric clipping checks every point on a cut, including the part
+// between endpoints which can leave the viewport through different sides.
+function crossesViewport(a, b, width, height, margin) {
+  let first = 0, last = 1;
+  for (const [start, end, size] of [[a.x, b.x, width], [a.y, b.y, height]]) {
+    if (start === end) {
+      if (start < -margin || start > size + margin) return false;
+      continue;
+    }
+    const min = (-margin - start) / (end - start), max = (size + margin - start) / (end - start);
+    first = Math.max(first, Math.min(min, max));
+    last = Math.min(last, Math.max(min, max));
+  }
+  return first <= last;
+}
+
 function checkFrame(f, camera) {
   const { width, height } = camera;
   const margin = 8 * Math.min(width / 390, height / 520);
@@ -33,8 +49,9 @@ function checkFrame(f, camera) {
     const { x, y } = project(hand.grip, camera);
     assert.ok(x > margin && y > margin && x < width - margin && y < height - margin, label + ' grip');
     const cuts = hand.cutBoundary.map(p => project(p, camera));
-    assert.ok(cuts.every(p => p.y > height + margin) || cuts.every(p => p.x < -margin) ||
-      cuts.every(p => p.x > width + margin), label + ' arm edge');
+    for (let i = 1; i < cuts.length; i++) {
+      assert.equal(crossesViewport(cuts[i - 1], cuts[i], width, height, margin), false, label + ' arm edge');
+    }
   }
   if (f.sourceBore) {
     const a = project(f.boreRear, camera), b = project(f.muzzle, camera);
@@ -77,9 +94,11 @@ test('the opaque resting silhouettes leave the sight clear, the wrist computer t
       samples++;
     }
     const coverage = samples * 16 * scale * scale / (camera.width * camera.height);
-    assert.ok(coverage > .03 && coverage < .20, entry.id + ' occupied area ' + coverage);
+    const shield = entry.mode === 'wrist-shield' && entry.states[0] !== 'folded';
+    assert.ok(coverage > .03 && coverage < (shield ? .30 : .20), entry.id + ' occupied area ' + coverage);
     assert.ok(sightDistance > 12 ** 2, entry.id + ' clear reticle');
-    if (entry.mode === 'sword') assert.ok(top > 12 && tipX > frame.aimPixels.x + 30);
+    if (shield || entry.mode === 'polearm') assert.ok(top > 12 && tipX < frame.aimPixels.x - 30);
+    else if (entry.mode === 'sword' || entry.mode === 'shuriken') assert.ok(top > 12 && tipX > frame.aimPixels.x + 30);
     else assert.ok(top > frame.aimPixels.y + 12, entry.id + ' upper contour ' + top);
     if (entry.mode === 'wrist-computer') {
       assert.ok(project(frame.hands.left.grip, camera).x < .38 * camera.width);
@@ -160,7 +179,11 @@ test('a narrow off-centre view can change roll around the true sight without exp
       right: { grip: [700, 1140], wrist: [828, 1275], cutBoundary: [[756, 1535], [1023, 1535], [1023, 1393]] },
     },
   };
-  const camera = view(390, 844), aim = { x: .72, y: .39 };
+  const camera = view(375, 896), aim = { x: .72, y: .39 };
+  // The cut now rounds the corner in the wider view without needing roll.
+  const wider = view(390, 844), fixed = pose(entry, wider, { aim });
+  checkFrame(fixed, wider);
+  assert.equal(fixed.transform.rotationRadians, entry.rotationRadians);
   const shifted = pose(entry, camera, { aim });
   checkFrame(shifted, camera);
   assert.notEqual(shifted.transform.rotationRadians, entry.rotationRadians);

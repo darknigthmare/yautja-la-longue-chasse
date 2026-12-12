@@ -12,8 +12,9 @@ import { createWeaponMechanicsState, selectWeaponMechanism, tickWeaponMechanics,
   requestWeaponMechanismFire, weaponMechanismMessage, weaponMeleeDeploymentSeconds, isWeaponMechanicsSnapshot,
   resolveWeaponModelGameplay, resolveWeaponModelAttack, weaponModelChargeRatio, weaponModelImpactControl,
   weaponModelAmmunitionCapacity, weaponModelMeleeWeaponFor, weaponSonicConeContains,
-  applyWeaponBleed, tickWeaponBleed,
+  applyWeaponBleed, tickWeaponBleed, resolveWeaponShieldBlock,
   type WeaponModelGameplay, type WeaponMechanicsState, type WeaponBleedState } from "../systems/weaponModelGameplay";
+import type { IslesActorV1 } from "./islesMovementV1";
 
 /** Authored conversion, not a canonical measurement. 40 side-view pixels are one metre. */
 export const ISLES_HUNT_PIXELS_PER_METRE_V268 = 40;
@@ -174,12 +175,34 @@ export function suspendIslesEquipmentV268(state: IslesEquipmentV268): void {
   state.melee=cancelHuntMeleeAttack(state.melee);
   if(state.weaponMechanics)state.weaponMechanics=interruptWeaponMechanics(state.weaponMechanics);
 }
+interface IslesShieldImpactV268 {
+  /** The live actor owns the energy reserve after movement and cloak drain. */
+  actor: Pick<IslesActorV1, "x" | "z" | "facing" | "cloakEnergy" | "cloaked">;
+  source: Pick<IslesPointV268, "x" | "z">;
+  /** A boss can deal environmental damage on the same step as a direct hit. */
+  directDamage?: number;
+}
 /** An incoming real hit asks the common defense windows; no healing after a fatal hit. */
-export function mitigateIslesHitV268(state: IslesEquipmentV268,amount:number,attackerId?:string): number {
+export function mitigateIslesHitV268(state: IslesEquipmentV268,amount:number,attackerId?:string,impact?:IslesShieldImpactV268): number {
   if (!(amount>0) || !Number.isFinite(amount)) return 0;
   state.healRemaining=0;
   if(isHuntMeleeDodgeInvulnerable(state.melee))return 0;
   if(canHuntMeleeParry(state.melee)){state.melee=consumeHuntMeleeParry(state.melee,attackerId);return amount*.15;}
+  if(impact && state.weaponMechanics?.shieldRemainingSeconds){
+    const {actor,source,directDamage=amount}=impact;
+    if(!(directDamage>0 && directDamage<=amount) || !Number.isFinite(actor.cloakEnergy))return amount;
+    // Project the source onto the hunter's forward axis for the shared side-view rule.
+    const along=(source.x-actor.x)*Math.sin(actor.facing)+(source.z-actor.z)*Math.cos(actor.facing);
+    const block=resolveWeaponShieldBlock(state.weaponMechanics,directDamage,actor.cloakEnergy,0,1,along);
+    if(block.blocked||block.overloaded){
+      state.weaponMechanics=block.state;
+      state.energy=block.energy;
+      actor.cloakEnergy=block.energy;
+      if(block.energy===0)actor.cloaked=false;
+      if(block.overloaded)state.message="Bouclier surchargé. Garde rompue.";
+      return amount-directDamage+block.damage;
+    }
+  }
   return amount;
 }
 /** Mutates only a live session. It neither reads nor writes campaign/profile storage. */
@@ -204,7 +227,8 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
   if(input.switchWeapon&&!locked){state.selected=state.selected===0?1:0;state.chargeWeapon=null;state.chargeSeconds=0;out.events.push("weapon-switch");}
   const weapon=input.loadout.weaponIds[state.selected],origin={x:input.actor.x,y:input.actor.y+1.35,z:input.actor.z};
   const model=state.modelProfiles?.[weapon];
-  if(model&&input.switchWeapon&&!locked)state.weaponMechanics=selectWeaponMechanism(state.weaponMechanics,model,state.ammo[weapon]??-1);
+  if(model&&!locked&&(input.switchWeapon||state.weaponMechanics?.shieldModelId&&state.weaponMechanics.shieldModelId!==model.modelId))
+    state.weaponMechanics=selectWeaponMechanism(state.weaponMechanics,model,state.ammo[weapon]??-1);
   const fx=Math.sin(input.actor.facing),fz=Math.cos(input.actor.facing);
   if(input.heal&&!locked&&input.health<input.maxHealth&&state.medicomps>0&&state.healRemaining<=0){
     state.healRemaining=2;state.message="Médicomp en cours…";out.events.push("medicomp");
@@ -260,7 +284,8 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
     else if((state.cooldowns[weapon]??0)<=0){
       const a=attackFor(state,weapon,state.chargeSeconds);
       const cone=model&&(model.mechanism==="sonic"||model.mechanism==="targeting");
-      if(a.projectileSpeedPx<=0&&!cone){state.message="Cette arme se manie au corps à corps.";}
+      const shield=model?.mechanism==="shield";
+      if(a.projectileSpeedPx<=0&&!cone&&!shield){state.message="Cette arme se manie au corps à corps.";}
       else if(!model&&a.family==="energy"&&state.overheated){state.message="Le canon doit refroidir.";}
       else if(state.energy<a.energyCost||state.stamina<a.staminaCost||(state.ammo[weapon]??Infinity)<a.ammoCost){state.message="Énergie, endurance ou munitions insuffisantes.";}
       else if(!requestModel(state,weapon,input.actor.grounded,a.chargeRatio)){/* The common mechanism supplies the refusal message without spending resources. */}
@@ -269,7 +294,12 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
         state.cooldowns[weapon]=a.cooldownSeconds;const speed=a.projectileSpeedPx/PX;
         const rawAim=input.aimPoint,aim=model&&rawAim&&![rawAim.x,rawAim.y,rawAim.z].every(Number.isFinite)?undefined:rawAim,aimDistance=aim?distance(origin,aim):0;
         const direction=aim&&aimDistance>.01?{x:(aim.x-origin.x)/aimDistance,y:(aim.y-origin.y)/aimDistance,z:(aim.z-origin.z)/aimDistance}:{x:fx,y:0,z:fz};
-        if(cone){
+        if(shield){
+          // A press starts the same timed guard as the main hunt. Releasing
+          // the button does not end it or spend a second activation cost.
+          state.weaponMechanics!.shieldModelId=model.modelId;
+          state.weaponMechanics!.shieldRemainingSeconds=1.4;
+        }else if(cone){
           const targets=input.targets.filter(t=>!t.dead&&distance(origin,{...t,y:t.y+1})<=a.rangePx/PX&&input.clear(origin,{...t,y:t.y+1})&&
             modelConeContains(origin,{...t,y:t.y+1},direction,a.rangePx/PX,model.mechanism==="targeting"?Math.PI/3:Math.PI/5))
             .sort((left,right)=>distance(origin,left)-distance(origin,right)).slice(0,a.maxTargetHits);
@@ -277,9 +307,10 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
             else{const c=impactFor(state,weapon,model.modelId);out.hits.push({targetId:target.id,amount:a.damage,weapon,melee:false,restrain:c.restrainSeconds,pull:c.pullSpeedPx/PX,knockback:c.pushSpeedPx/PX,hitStun:c.restrainSeconds});}}
         }else state.projectiles.push({...origin,id:++state.sequence,weapon,vx:direction.x*speed,vy:direction.y*speed,vz:direction.z*speed,travelled:0,remaining:a.rangePx/a.projectileSpeedPx+2,
           attack:a,hit:[],returning:false,dropped:false,...(model?{modelId:model.modelId}:{})});
-        out.fired.push(weapon);out.events.push(cone?model.mechanism==="sonic"?"plasma":"scan":a.family==="energy"?"plasma":"slash");
+        out.fired.push(weapon);out.events.push(shield?"weapon-switch":cone?model.mechanism==="sonic"?"plasma":"scan":a.family==="energy"?"plasma":"slash");
         if(!model&&a.family==="energy"){state.heat+=plasma.plasmaHeat*(1+a.chargeRatio*.5);state.overheated=state.heat>=plasma.plasmaOverheat;}
-        out.noise=Math.max(out.noise,a.noiseRadius/PX);state.message=state.overheated?"Le canon plasma surchauffe.":"";
+        if(!shield)out.noise=Math.max(out.noise,a.noiseRadius/PX);
+        state.message=state.overheated?"Le canon plasma surchauffe.":"";
       }
     }
     state.chargeSeconds=0;state.chargeWeapon=null;

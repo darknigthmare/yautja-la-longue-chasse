@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "sourceCommit": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
+  "node": "v24.19.0",
+  "regressions": {
+    "command": "bash production/fps-field-20261212/regressions-command.txt",
+    "files": 60,
+    "tests": 655,
+    "pass": 655,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "typecheck": {
+    "commands": [
+      "node_modules/.bin/next typegen",
+      "npm run typecheck"
+    ],
+    "exit": 0
+  },
+  "lint": {
+    "command": "node_modules/.bin/eslint app/game/IslesModeV1.tsx app/game/fps/fpsArsenalV1.ts app/game/fps/fpsGripProfilesV1.ts app/game/fps/fpsHandsV1.ts app/game/fps/fpsReferenceViewmodelsV1.ts app/game/isles/islesEquipmentV268.ts scripts/qa-fps-field-20261212.mjs scripts/qa-fps-field-hosts-20261212.mjs tests/browser/fps-field-20261212.fixture.tsx tests/fps-field-v3.test.mjs tests/fps-hands-v1.test.mjs tests/fps-isles-gear-pose-v1.test.mjs tests/fps-portrait-sweep-v3.test.mjs tests/fps-reference-art-v1.test.mjs tests/fps-reference-framing-v2.test.mjs tests/fps-worn-fallback-v3.test.mjs tests/isles-equipment-models-v1.test.mjs tests/isles-parity-v268.test.mjs production/fps-field-20261212/verify.mjs production/fps-field-20261212/measure-portrait.mjs",
+    "exit": 0
+  },
+  "web": {
+    "command": "npm run build",
+    "exit": 0,
+    "prebuild": [
+      "dlc:prepare",
+      "audio:manifest",
+      "biome-decor:v19:runtime-data"
+    ],
+    "pitPacks": 201,
+    "biomePairsDeclared": 800,
+    "audioSlots": 81,
+    "audioProvided": 41,
+    "sha256MatchedInClient": 72,
+    "scope": "Copie isolée des sources et des ressources du dépôt partiel. Compilation Vinext avec préparation locale. Installateur PC et exhaustivité des médias hors périmètre.",
+    "warnings": [
+      "Certains fichiers client minifiés dépassent 500 ko.",
+      "La classification statique de certaines routes reste indéterminée."
+    ]
+  },
+  "browser": {
+    "version": "154.0.8037.57",
+    "neutralBefore": 333,
+    "neutralAfter": 333,
+    "poses": 72,
+    "comparisons": 15,
+    "gameChecks": 26,
+    "gameCaptures": 16,
+    "errors": 0
+  },
+  "sha256": {
+    "regressions-command.txt": "b20f66a0c75192a14aba2c48044d90183e56ba8fa1bf5bba6ded306d766b2546",
+    "generated-assets.json": "8e5d733fe8008b78c62ef2db2da3c630c5224c1ec96f9aa1716dd75dca6c543e",
+    "portrait.json": "83129c1c03a730381e387fb5a27b9b8e9a824d04d739dfc4a3f27dd8694d108e",
+    "qa/report.json": "d6084b39103387c09de99797803044789f013436ab9d555857902c7a25f66938",
+    "hosts/report.json": "a7df49db3ff9a7e187b6aa479eaeef38c8203b8c7eb59c93a49d96c971786661"
+  }
+}
