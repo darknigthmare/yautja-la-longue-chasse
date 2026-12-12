@@ -60,6 +60,8 @@ export interface IslesPropRulesV1 {
   /** Props by kind of place; they are drawn `placeShare` of the time, the island set the rest of the time. */
   stamps?: Record<string, IslesPlacePropSetV1>;
   placeShare?: number;
+  /** Places closed to traffic (a park, a churchyard, an ancient theatre): their own lists only, never the cars of the island. */
+  closedPlaces?: string[];
   /** Pavements: share of their tiles that carry street furniture, the furniture of a place without a `walk` list, and the
    * kinds of place whose junctions have traffic lights (a lamp post stands at the others). */
   walk?: {density: number; props: IslesPropKindV1[]; signalStamps: string[]; kerbOnly?: IslesPropKindV1[]};
@@ -142,7 +144,7 @@ function propDrawV1(rules: IslesPropRulesV1, ctx: IslesPropContextV1): IslesProp
   const set = rules.islands[ctx.islandId];
   if (!set || ctx.roadEdge <= 0) return null;
   const {tx, tz, seed} = ctx, r = hash(tx, tz, seed + 811), choice = hash(tz, tx, seed + 823);
-  const place = ctx.stamp && !set.ownOnly ? rules.stamps?.[ctx.stamp] : undefined, share = rules.placeShare ?? 0.75;
+  const place = ctx.stamp && !set.ownOnly ? rules.stamps?.[ctx.stamp] : undefined, share = ctx.stamp && rules.closedPlaces?.includes(ctx.stamp) ? 1 : rules.placeShare ?? 0.75;
   /** The list of the place most of the time, the list of the island otherwise: a school of Hollowpine is a school first. */
   const from = (own: IslesPropKindV1[] | undefined, island: IslesPropKindV1[] | undefined) =>
     own?.length && (!island?.length || hash(tx + 17, tz - 5, seed + 829) < share) ? own : island ?? [];

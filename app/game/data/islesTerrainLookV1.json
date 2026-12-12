@@ -1,6 +1,8 @@
 {
  "version": 1,
  "source": "Demande du propriétaire du 12 décembre 2026 : terrain moins cubique et plus naturel, flore plus variée, perspective du personnage 2D. Réglages de rendu seulement : aucune règle de déplacement, de couvert ou de ligne de vue ne lit ce fichier.",
+ "doorsNote": "portes des bâtiments (islesDoorsV1.ts) : une par tronçon de façade, au niveau du sol, sur un trottoir, une cour ou une ruelle, jamais sur la chaussée ; à défaut de sol pavé, la porte regarde le sud.",
+ "doors": {"every": 7, "reach": 24, "minWall": 2.6, "width": 1.2, "height": 2.2, "color": "#3a2a20", "frameColor": "#d8cdb8"},
  "cliffMeters": 7,
  "bareFrom": 0.1,
  "bareTo": 0.42,

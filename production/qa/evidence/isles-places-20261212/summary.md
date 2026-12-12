@@ -133,3 +133,43 @@ deux rangs de trois parcelles, chacune à sa hauteur, et six îlots sur dix ont 
 
 Non vu à l'image : les ruelles (cachées par les tours). Le test de foule de Midtown dépendait d'un tirage : il vérifie
 maintenant que la majorité de six tirages atteint le niveau d'alerte 2.
+
+## Neuvième passe — revue complète des types de lieux, portes, parc, étangs
+
+Revue demandée par le propriétaire : une capture par type de lieu présent sur la carte (46 types), lues une à une.
+
+Ce qui se lisait bien : mur de quarantaine, camp ARGOS, Grayhaven, village, scierie, tour de guet, école, ferme,
+géothermie, lac, banlieue, marina, plage, chantier, aéroport, aérodrome et son avion, zoo, parc aquatique, croft, église
+(tombes alignées), camp, fouilles, village sur pilotis, station polaire, lodge, ranch.
+
+Défauts relevés et suite donnée :
+
+| Défaut vu | Suite |
+|---|---|
+| Aucun bâtiment n'avait de porte | Corrigé : `islesDoorsV1.ts` |
+| Parc 4.4 : étendue plate et terne, presque vide | Corrigé : nouveau plan du parc ; l'étendue terne était son étang, dessiné comme un sol |
+| Voitures sur les pelouses du parc, voiture dans l'amphithéâtre 11.4 | Corrigé : lieux fermés à la circulation (`closedPlaces`) |
+| Circuit 4.14, parking 6.6, centre commercial 6.1, observatoire 3.4, manoir 8.1 : seulement des toits | Défaut de cadrage : le repère du lieu est au milieu du bâtiment principal. À recapturer à côté |
+| Port 5.2 et foire 6.3 vides en leur centre | Le centre est une allée ; à recapturer à côté avant de conclure |
+| Motel 1S.2 sans bâtiment visible au centre, mine 1S.4 pauvre | Reste à faire |
+
+Règles posées, tirées de la vie réelle :
+
+- Porte : au niveau du sol, sur un trottoir, une cour ou une ruelle, jamais sur la chaussée ni sur un passage piéton.
+  Une porte par tronçon de 7 tuiles de façade (14 m), réparties régulièrement ; un mur court a sa porte au milieu.
+  Un bâtiment sans sol pavé à son pied ouvre au sud. Il faut 2,6 m de mur pour loger la porte.
+- Parc : promenade circulaire et boucle intérieure, deux allées bordées d'arbres tous les 10 m qui se croisent à un
+  kiosque, étang à l'écart des axes avec roseaux, berge de sable et sentier, jardin de haies, aire de jeux sur sable,
+  pelouses ouvertes entre des bosquets, ceinture boisée au-delà de la promenade pour la transition avec les alentours.
+- Eau dormante au-dessus du niveau de la mer (étang, bassin, marais) : une nappe de la même eau que la mer.
+- Parc, église, amphithéâtre, pyramide : fermés à la circulation, aucun véhicule de l'île n'y est posé.
+
+| Fichier | Ce qu'on y voit |
+|---|---|
+| `maple-hollow-2.4-doors.png` | Maple Hollow : portes sombres à cadre clair au pied des façades, côté trottoir |
+| `park-4.4-allee.png` | Commons Park : allée bordée d'arbres, bancs, poubelles, statue, jeux, tables ; plus de voitures |
+| `park-4.4-pond.png` | Commons Park : étang en eau, berge de sable, roseaux, sentier |
+
+Non vu à l'image : le kiosque, le jardin de haies, la ceinture boisée ; les portes des ruelles de Calder ; les étangs
+de la géothermie et du zoo avec leur nouvelle nappe. Les repères restent tirés de la connaissance générale des parcs
+et des rues, sans relevé sur une carte en ligne.

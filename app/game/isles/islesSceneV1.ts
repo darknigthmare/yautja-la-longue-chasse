@@ -35,11 +35,16 @@ import undergroundLook from "../data/islesUndergroundLookV1.json";
 import ambientJson from "../data/islesAmbientV1.json";
 import {islesZoneLodV1, type IslesLodRulesV1} from "./islesAmbientV1";
 import terrainLook from "../data/islesTerrainLookV1.json";
+import {islesDoorSidesV1, type IslesDoorRulesV1} from "./islesDoorsV1";
 import {createIslesSurfaceV1, isOpenGroundV1, islesBareShareV1, islesCellHashV1, islesCoverCountV1, islesPatchNoiseV1, islesSteepnessV1, type IslesSurfaceV1, type IslesTerrainLookV1} from "./islesTerrainSurfaceV1";
 
 /** Night lights and level of detail (app/game/data/islesAmbientV1.json, decisions of 6 December 2026). */
 const NIGHT = ambientJson.night;
 const LOD = ambientJson.lod as IslesLodRulesV1;
+/** Inland shallow water stands this far above the sea before it takes its own sheet, drawn this far over its bed (metres). */
+const POND_OVER_SEA = 0.5, POND_SHEET = 0.27;
+/** Doors of the buildings (islesDoorsV1.ts). */
+const DOORS = terrainLook.doors as IslesDoorRulesV1;
 
 export const ISLES_ZONE_TILES_V1 = 32;
 
@@ -842,6 +847,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   };
   interface ZoneV1 { objects: Mesh[]; triangles: number; instances: number; lod: 0 | 1; loadedTriangles: number; lights: Mesh[]; beams: Mesh[]; resources: IslesResourceScopeV270 }
   // Night: lit windows, lamp heads and lighthouse beams, shown when the night factor passes `lightsOn`.
+  const doorMaterial = lambert(DOORS.color, uniforms), doorFrameMaterial = lambert(DOORS.frameColor, uniforms);
   const windowMaterial = new MeshBasicMaterial({color: NIGHT.windowColor}), lampMaterial = new MeshBasicMaterial({color: NIGHT.lampColor});
   // Soft-edged pool: a radial alpha falloff (generated, no file) on the disc, bright under the lamp and fading to nothing.
   const poolSize = 64, poolPixels = new Uint8Array(poolSize * poolSize * 4);
@@ -853,6 +859,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const poolMaterial = new MeshBasicMaterial({color: NIGHT.lampColor, map: poolTexture, transparent: true, opacity: NIGHT.poolOpacity, depthWrite: false, blending: AdditiveBlending});
   const beamMaterial = new MeshBasicMaterial({color: NIGHT.beamColor, transparent: true, opacity: 0.3, depthWrite: false, blending: AdditiveBlending, side: DoubleSide});
   const windowGeometry = new BoxGeometry(1, 1, 1), lampGeometry = new OctahedronGeometry(0.45, 0), poolGeometry = new CylinderGeometry(NIGHT.poolRadius, NIGHT.poolRadius, 0.05, 12, 1, false);
+  const pondGeometry = new PlaneGeometry(1, 1); pondGeometry.rotateX(-Math.PI / 2); sharedResources.own(pondGeometry, "geometry");
   const beamGeometry = new ConeGeometry(9, NIGHT.beamLength, 12, 1, true); beamGeometry.rotateZ(Math.PI / 2); beamGeometry.translate(NIGHT.beamLength / 2, 0, 0);
   const farCrownGeometry = new OctahedronGeometry(1, LOD.crownDetail);
   let lightsShown = false;
@@ -978,14 +985,19 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     if (!far) instance(crateGeometry, crateMaterial, cells.crate, (tx, tz) => [(tx + .5) * t, base(tx, tz) + 0.5, (tz + .5) * t, 1, 1, 1, hash(tx, tz) * 0.6]);
     // Small props of the streamed world (islesPropsV1.ts): one instanced volume per kind and per zone.
     // Night lights of the zone: lamp posts, windows on the faces of tall buildings, the lantern of a lighthouse.
+    const doors: [number, number, number, number][] = [];
+    // Still water above the sea (a park pond, a pool, a marsh): a sheet of the sea's own water just under its banks.
+    const ponds: [number, number][] = [];
     const lamps: [number, number][] = [], windows: [number, number, number, number, number][] = [], towers: [number, number, number][] = [];
     for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
       const kind = kindAtV1(map, tx, tz);
       if (map.sample && (map.sample(tx, tz) as {prop?: string}).prop === "lamp") lamps.push([tx, tz]);
+      if (kind === "ford" && heightAtV1(map, tx, tz) > POND_OVER_SEA) ponds.push([tx, tz]);
       // A lighthouse: a pillar standing `lighthouseMinHeight` over the ground four tiles around (a lookout tower stays dark).
       if (kind === "pillar" && heightAtV1(map, tx, tz) - Math.min(...[[4, 0], [-4, 0], [0, 4], [0, -4]].map(([dx, dz]) => base(Math.max(0, Math.min(map.width - 1, tx + dx)), Math.max(0, Math.min(map.depth - 1, tz + dz))))) >= NIGHT.lighthouseMinHeight
         && !towers.some(([ax, az]) => Math.abs(ax - tx) < 6 && Math.abs(az - tz) < 6)) towers.push([tx, tz, heightAtV1(map, tx, tz)]);
       if (kind !== "building" && kind !== "roof") continue;
+      if (!far && map.sample) for (const [dx, dz] of islesDoorSidesV1(DOORS, (x, z) => map.sample!(x, z), tx, tz)) doors.push([tx, tz, dx, dz]);
       // A facade: the face over a lower neighbour (a street, a yard), from the neighbour's ground up to under the roof.
       const top = heightAtV1(map, tx, tz);
       for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
@@ -1003,6 +1015,20 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       mesh.visible = lightsShown; mesh.frustumCulled = false; zone.lights.push(mesh); zone.objects.push(mesh);
       zone.loadedTriangles += count * triangleCount(shape);
     };
+    if (ponds.length) {
+      const sheet = new InstancedMesh(pondGeometry, sea.material, ponds.length);
+      ponds.forEach(([tx, tz], i) => { p.set((tx + .5) * t, heightAtV1(map, tx, tz) + POND_SHEET, (tz + .5) * t); q.identity(); s.set(t, 1, t); matrix.compose(p, q, s); sheet.setMatrixAt(i, matrix); });
+      sheet.castShadow = false; sheet.receiveShadow = true; zone.objects.push(sheet); zone.instances += ponds.length; zone.loadedTriangles += ponds.length * triangleCount(pondGeometry);
+    }
+    // Doors: a dark leaf in a pale frame, standing on the ground the facade looks on.
+    for (const [material, wide, high, deep] of [[doorFrameMaterial, DOORS.width + 0.3, DOORS.height + 0.15, 0.1], [doorMaterial, DOORS.width, DOORS.height, 0.18]] as [MeshLambertMaterial, number, number, number][]) {
+      if (!doors.length) break;
+      const mesh = new InstancedMesh(windowGeometry, material, doors.length);
+      doors.forEach(([tx, tz, dx, dz], i) => {
+        p.set((tx + .5 + dx * .5) * t, base(tx + dx, tz + dz) + high / 2, (tz + .5 + dz * .5) * t); q.setFromAxisAngle(up, dx ? Math.PI / 2 : 0); s.set(wide, high, deep); matrix.compose(p, q, s); mesh.setMatrixAt(i, matrix);
+      });
+      mesh.castShadow = false; mesh.receiveShadow = true; zone.objects.push(mesh); zone.instances += doors.length; zone.loadedTriangles += doors.length * triangleCount(windowGeometry);
+    }
     lit(windowGeometry, windowMaterial, windows.length, i => {
       const [tx, tz, dx, dz, y] = windows[i];
       p.set((tx + .5 + dx * .52) * t, y, (tz + .5 + dz * .52) * t); q.setFromAxisAngle(up, dx ? Math.PI / 2 : 0); s.set(1.1, 1.3, 0.08); matrix.compose(p, q, s);
