@@ -1,0 +1,24 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "--test",
+    "--test-concurrency=1",
+    "tests/biomask-ground-contact-v4.test.mjs",
+    "tests/biomask-ground-hunt-v4.test.mjs",
+    "tests/biomask-lifecycle-v1.test.mjs",
+    "tests/biomask-presentation-v1.test.mjs",
+    "tests/biomask-hunt-integration-v1.test.mjs",
+    "tests/biomask-capture-checkpoint-v1.test.mjs",
+    "tests/biomask-campaign-hunt-v2.test.mjs"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB"
+  },
+  "exitCode": 0,
+  "seconds": 25.219,
+  "maxRssKiB": 424288,
+  "log": "production/biomask-lifecycle-v4/ground/runtime-regression.log"
+}

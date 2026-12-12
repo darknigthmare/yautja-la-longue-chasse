@@ -1,0 +1,47 @@
+✔ V15 campaign setup requires actual ship ownership, paid installed berths and ready recruits (2.560356ms)
+✔ V15 prepares one route, payment, journal, crew and archive update without mutating its campaign (46.01592ms)
+✔ V15 a failed durable write preserves every old field; retry commits all fields once (19.277847ms)
+✔ V15 binds every launch identity field and refuses a foreign or unreadable active archive (87.721903ms)
+✔ V15 refuses settled or foreign journals and inconsistent existing crew receipts before payment (5.990904ms)
+✔ V15 rechecks actual installation, assignment, availability and relation at settlement (8.563988ms)
+✖ V15 actual native final death commits crew loss and captive fate, never a living checkpoint (32.833163ms)
+✔ V15 native participants cannot be omitted, swapped, duplicated or invented in the terminal report (243.89332ms)
+✔ V15 malformed captive bodies and receipts are refused without throwing or producing a patch (6.22136ms)
+✔ V15 direct outbound victory, passing an engaged hull and premature decision results stay blocked (53.264628ms)
+✔ V15 a real native return lease accepts later injuries and safe receipts while binding its disposition (263.876594ms)
+✔ V15 recorded captive death and abandoned crew remain irreversible terminal facts (107.282965ms)
+✔ V15 terminal carried bodies keep native dodge speed without discarding identity or finite bounds (16.245995ms)
+✔ V15 a terminal result cannot erase dishonour already committed during combat (25.070304ms)
+✔ V15 keeps legacy solo contacts and V2 return archives compatible without creating a roster (82.106441ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6991.552897
+
+✖ failing tests:
+
+test at tests/ship-boarding-campaign-settlement-v15.test.mjs:264:1
+✖ V15 actual native final death commits crew loss and captive fate, never a living checkpoint (32.833163ms)
+  AssertionError [ERR_ASSERTION]: save-conflict
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/ship-boarding-campaign-settlement-v15.test.mjs:278:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

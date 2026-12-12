@@ -1,0 +1,41 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/systems/biomaskLifecycleV1.ts",
+    "app/game/biomaskPresentationV1.ts",
+    "app/game/biomaskGroundContactV4.ts",
+    "app/game/isles/islesBiomaskSfxV4.ts",
+    "app/game/isles/islesBiomaskSfxProtocolV4.ts",
+    "app/game/isles/islesRemoteBiomaskAudioV4.ts",
+    "app/game/isles/islesNetClientV1.ts",
+    "app/game/isles/islesRealtimeV1.ts",
+    "app/game/isles/islesRoomV1.ts",
+    "app/game/systems/biomaskReserveCaptureV3.ts",
+    "app/game/systems/biomaskReserveEntryV3.ts",
+    "app/game/systems/biomaskReserveReconciliationV4.ts",
+    "app/game/systems/campaignSaveLimitsV1.ts",
+    "app/game/systems/reserveCaptureExpeditionV2.ts",
+    "app/game/ReserveCaptureExpeditionRunV2.tsx",
+    "tests/browser/isles-biomask-peer-v3.fixture.tsx",
+    "scripts/typecheck-biomask-targets-v4.mjs",
+    "scripts/qa-isles-biomask-peer-v3.mjs",
+    "tests/helpers/biomask-hunt-runtime-v1.mjs",
+    "tests/biomask-ground-hunt-v4.test.mjs",
+    "app/game/save.ts",
+    "tests/helpers/biomask-capture-host-v4.mjs",
+    "tests/biomask-reserve-reconciliation-v4.test.mjs",
+    "tests/biomask-specialized-hosts-v3.test.mjs",
+    "tests/game-client-reserve-capture-v2.test.mjs"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB"
+  },
+  "exitCode": 0,
+  "seconds": 4.474,
+  "maxRssKiB": 572468,
+  "log": "production/biomask-lifecycle-v4/lint/scoped-lint.log"
+}

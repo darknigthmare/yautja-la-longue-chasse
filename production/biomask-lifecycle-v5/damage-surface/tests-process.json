@@ -1,0 +1,33 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=384",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "tests/biomask-damage-surface-v5.test.mjs",
+    "tests/biomask-presentation-v1.test.mjs"
+  ],
+  "startedUtc": "2026-12-11T08:47:11.969843+00:00",
+  "durationSeconds": 1.99,
+  "exitCode": 0,
+  "testFiles": 2,
+  "distinctTests": 28,
+  "newTests": 17,
+  "presentationRegressionTests": 11,
+  "sourceHashScope": "Named renderer inputs, tests and documentation; not a full transitive dependency manifest. Root V5 verification owns integration evidence.",
+  "sourceHashes": {
+    "app/game/biomaskDamageSurfaceV5.ts": "4dc6aac558d5abba83463607796a63d9e1829dfb2bf36faa802f3e72367e7ce8",
+    "app/game/biomaskPresentationV1.ts": "93fd0f57ed8c953229265b7041b912470c58bae79948026e608b0dcceaad809a",
+    "app/game/hunterMaskEyes.ts": "32b0db31552e98e3988d64b927dca26396006a5f4446a8d6c293da5a5f439bad",
+    "app/game/visionCanvas.ts": "06ad329481c50e9245b7b3a2d9216d3ade65ae634fda91c061aea6f1a87e44e7",
+    "app/game/visionMaterials.ts": "fafa484f368782d617fd31435e9d790ab5b443e97eb36cdc61a44f5a26411777",
+    "app/game/visionPaintV271.ts": "835a6d2e307e26f627b8963e17bd7047167f746b3076a6e791acad3b5d83d839",
+    "tests/biomask-damage-surface-v5.test.mjs": "b12b048fdf6a71dcbb5a7c596ace4cee8144c8880de53ac233e8a849500c763a",
+    "tests/biomask-presentation-v1.test.mjs": "ea5d35316c4e4ec12a2ca1f509e35d1e6345ac6c9906a142ba29751883e8a9c0",
+    "docs/gameplay/biomask-damage-surface-v5.md": "9908abeefc8eadd96efa2fde037ac3d479d250e9c31f0347a1aed9953d53e8d2"
+  },
+  "sourcesUnchangedDuringRun": true,
+  "browserProof": false,
+  "verificationNote": "Final rerun after replacing the test Canvas this-alias with arrow-function closures for ESLint; runtime renderer sources unchanged."
+}

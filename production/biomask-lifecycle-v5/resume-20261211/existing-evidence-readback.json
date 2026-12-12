@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-11T16:10:09.968682+00:00",
+  "sourceCommit": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+  "checks": [
+    {
+      "report": "typecheck/hunt-and-surface.json",
+      "field": "sourceSHA256",
+      "files": 932,
+      "mismatches": []
+    },
+    {
+      "report": "typecheck/isles.json",
+      "field": "sourceSHA256",
+      "files": 1035,
+      "mismatches": []
+    },
+    {
+      "report": "damage-surface/report.json",
+      "field": "sources",
+      "files": 876,
+      "mismatches": []
+    },
+    {
+      "report": "isles-ground-final/verification.json",
+      "field": "sources",
+      "files": 987,
+      "mismatches": []
+    },
+    {
+      "report": "isles-engine/verification.json",
+      "field": "productSourceSha256",
+      "files": 12,
+      "mismatches": []
+    },
+    {
+      "report": "isles-engine/verification.json",
+      "field": "testSourceSha256",
+      "files": 3,
+      "mismatches": []
+    },
+    {
+      "report": "damage-surface/tests-process.json",
+      "field": "sourceHashes",
+      "files": 9,
+      "mismatches": []
+    }
+  ],
+  "limitations": "Source identity preserves the scope of each existing result. It does not expand targeted diagnostics into a full build, nor validate artistic 1:1."
+}

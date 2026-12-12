@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "feature": "biomask-lifecycle-v1",
+  "recordedAtUtc": "2026-12-10T11:15:47.025934+00:00",
+  "status": "passed",
+  "scope": "Targeted behavior and compatibility tests, ESLint, and TypeScript validation.",
+  "repository": {
+    "branch": "feature/biomask-lifecycle-v1-20261210",
+    "headCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+    "sourceState": "Working tree, including staged and new source files; exact validated bytes are recorded below.",
+    "commandWorkingDirectory": "repository root"
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "typescript": "5.9.3",
+    "eslint": "9.39.4"
+  },
+  "checks": {
+    "tests": {
+      "argv": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "tests/biomask-lifecycle-v1.test.mjs",
+        "tests/biomask-presentation-v1.test.mjs",
+        "tests/biomask-native-vision-v1.test.mjs",
+        "tests/biomask-capture-checkpoint-v1.test.mjs",
+        "tests/biomask-hunt-integration-v1.test.mjs",
+        "tests/vision-materials.test.mjs",
+        "tests/vision-paint-v271.test.mjs",
+        "tests/ship-boarding-native-resume-v13.test.mjs",
+        "tests/ship-boarding-native-resume-v14.test.mjs",
+        "tests/ship-boarding-native-lifecycle-v14.test.mjs",
+        "tests/yautja-mask-runtime-v270.test.mjs",
+        "tests/user-hunter-mask-runtime.test.mjs",
+        "tests/sound-lifecycle.test.mjs",
+        "tests/biomask-native-render-fit-v1.test.mjs",
+        "tests/biomask-modular-fit-v1.test.mjs",
+        "tests/biomask-limb-clip-v1.test.mjs"
+      ],
+      "startedAtUtc": "2026-12-10T11:13:33.443820+00:00",
+      "finishedAtUtc": "2026-12-10T11:14:00.730154+00:00",
+      "durationSeconds": 27.286,
+      "exitCode": 0,
+      "testFileCount": 16,
+      "command": "node --experimental-strip-types --test --test-concurrency=1 tests/biomask-lifecycle-v1.test.mjs tests/biomask-presentation-v1.test.mjs tests/biomask-native-vision-v1.test.mjs tests/biomask-capture-checkpoint-v1.test.mjs tests/biomask-hunt-integration-v1.test.mjs tests/vision-materials.test.mjs tests/vision-paint-v271.test.mjs tests/ship-boarding-native-resume-v13.test.mjs tests/ship-boarding-native-resume-v14.test.mjs tests/ship-boarding-native-lifecycle-v14.test.mjs tests/yautja-mask-runtime-v270.test.mjs tests/user-hunter-mask-runtime.test.mjs tests/sound-lifecycle.test.mjs tests/biomask-native-render-fit-v1.test.mjs tests/biomask-modular-fit-v1.test.mjs tests/biomask-limb-clip-v1.test.mjs",
+      "log": {
+        "scratchPath": "/tmp/yautja-mask-final-tests.log",
+        "sha256": "7ad7499b39f4dfe63a5b88c0337f578f616404c892edd57fd0c82b4d3e890db9",
+        "byteLength": 13806
+      },
+      "counts": {
+        "tests": 136,
+        "suites": 0,
+        "pass": 136,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "runnerDurationMs": 27190.384085,
+      "summary": [
+        "ℹ tests 136",
+        "ℹ suites 0",
+        "ℹ pass 136",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 27190.384085"
+      ]
+    },
+    "lint": {
+      "argv": [
+        "node_modules/.bin/eslint",
+        "--max-warnings=0",
+        "app/dev/biomask-lifecycle/BiomaskLifecycleLab.tsx",
+        "app/dev/biomask-lifecycle/page.tsx",
+        "app/game/HuntCanvas.tsx",
+        "app/game/biomaskLimbClipV1.ts",
+        "app/game/biomaskPresentationV1.ts",
+        "app/game/biomaskVisionV1.ts",
+        "app/game/sound.ts",
+        "app/game/systems/biomaskLifecycleV1.ts",
+        "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+        "app/game/systems/shipBoardingNativeResumeV13.ts",
+        "app/game/systems/shipBoardingNativeResumeV14.ts",
+        "app/game/visionCanvas.ts",
+        "app/game/visionMaterials.ts",
+        "app/game/visionPaintV271.ts",
+        "scripts/qa-biomask-lifecycle-v1.mjs",
+        "tests/biomask-capture-checkpoint-v1.test.mjs",
+        "tests/biomask-hunt-integration-v1.test.mjs",
+        "tests/biomask-lifecycle-v1.test.mjs",
+        "tests/biomask-limb-clip-v1.test.mjs",
+        "tests/biomask-native-vision-v1.test.mjs",
+        "tests/biomask-presentation-v1.test.mjs",
+        "tests/browser/biomask-lifecycle-v1.fixture.tsx",
+        "tests/helpers/biomask-hunt-runtime-v1.mjs",
+        "tests/user-hunter-mask-runtime.test.mjs"
+      ],
+      "startedAtUtc": "2026-12-10T11:14:09.038106+00:00",
+      "finishedAtUtc": "2026-12-10T11:14:23.655319+00:00",
+      "durationSeconds": 14.617,
+      "exitCode": 0,
+      "fileCount": 24,
+      "command": "node_modules/.bin/eslint --max-warnings=0 app/dev/biomask-lifecycle/BiomaskLifecycleLab.tsx app/dev/biomask-lifecycle/page.tsx app/game/HuntCanvas.tsx app/game/biomaskLimbClipV1.ts app/game/biomaskPresentationV1.ts app/game/biomaskVisionV1.ts app/game/sound.ts app/game/systems/biomaskLifecycleV1.ts app/game/systems/huntCaptureCheckpointCodecV2.ts app/game/systems/shipBoardingNativeResumeV13.ts app/game/systems/shipBoardingNativeResumeV14.ts app/game/visionCanvas.ts app/game/visionMaterials.ts app/game/visionPaintV271.ts scripts/qa-biomask-lifecycle-v1.mjs tests/biomask-capture-checkpoint-v1.test.mjs tests/biomask-hunt-integration-v1.test.mjs tests/biomask-lifecycle-v1.test.mjs tests/biomask-limb-clip-v1.test.mjs tests/biomask-native-vision-v1.test.mjs tests/biomask-presentation-v1.test.mjs tests/browser/biomask-lifecycle-v1.fixture.tsx tests/helpers/biomask-hunt-runtime-v1.mjs tests/user-hunter-mask-runtime.test.mjs",
+      "log": {
+        "scratchPath": "/tmp/yautja-mask-final-lint.log",
+        "sha256": "b458ede6f7800c29ee5f8c98fcca88221f367ff5b8935082cbff0e35b4efc8cb",
+        "byteLength": 174
+      },
+      "errorCount": 0,
+      "warningCount": 0,
+      "notes": [
+        "[BABEL] Note: The code generator has deoptimised the styling of /workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/app/game/HuntCanvas.tsx as it exceeds the max of 500KB."
+      ]
+    },
+    "typecheck": {
+      "argv": [
+        "node",
+        "--max-old-space-size=3072",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--project",
+        "tsconfig.biomask-lifecycle-v1.json"
+      ],
+      "startedAtUtc": "2026-12-10T11:14:39.803457+00:00",
+      "finishedAtUtc": "2026-12-10T11:15:26.179781+00:00",
+      "durationSeconds": 46.376,
+      "exitCode": 0,
+      "config": "tsconfig.biomask-lifecycle-v1.json",
+      "command": "node --max-old-space-size=3072 node_modules/typescript/bin/tsc --noEmit --project tsconfig.biomask-lifecycle-v1.json",
+      "log": {
+        "scratchPath": "/tmp/yautja-mask-targeted-tsc.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byteLength": 0
+      },
+      "diagnostics": [],
+      "scope": "Portable targeted config, including HuntCanvas, lab routes, browser fixture and their actual transitive TypeScript dependencies."
+    }
+  },
+  "sourceIntegrity": {
+    "algorithm": "sha256",
+    "fileCount": 35,
+    "unchangedDuringChecks": true,
+    "changedFiles": [],
+    "sourcesSHA256": {
+      "app/dev/biomask-lifecycle/BiomaskLifecycleLab.tsx": "bc5d34126a6fb755f5bd10b99a3c5fa6269ae3881bfdd44fb491c392c9bf96ab",
+      "app/dev/biomask-lifecycle/page.tsx": "b0245970a0ea9eefed3e42dc30af8b05f8c751778c7e7b60244ee23de5909795",
+      "app/game/HuntCanvas.tsx": "a29977a1627526d3f7e522b1eb4186267ce29e2ba545029d199a348ed1f0fe14",
+      "app/game/biomaskLimbClipV1.ts": "a8a8f6798b76d98621678c305d1481f667c995bdbf5705bdad5b03b96aaee7a9",
+      "app/game/biomaskPresentationV1.ts": "06b42373ff2a4c1e51a82fa4b7358a0cff8d3bee85bc0395dcdc760505b93145",
+      "app/game/biomaskVisionV1.ts": "c5182ecd3d41ad32338eb90298d8532df3f04cad73fd74ad1fc75fa862a3eb94",
+      "app/game/sound.ts": "25afb09b1450b347321e001426326acc06b58947f4d97f535c3e2edcba12a6f5",
+      "app/game/systems/biomaskLifecycleV1.ts": "393ccdcf78ba7467a68125ff9da2818ecdd9ab4b1cb8b81cdd651fee163fcd5a",
+      "app/game/systems/huntCaptureCheckpointCodecV2.ts": "a3222d53960dc32f550efcd2d22271edb39bd8cf8809c9fdf0d35a060dc9aa34",
+      "app/game/systems/shipBoardingNativeResumeV13.ts": "874780bcf9130a9dded3e854708d6fbc0820344095c383e06b34f4008aaf35b0",
+      "app/game/systems/shipBoardingNativeResumeV14.ts": "c8ec52b09c4acfa5d5801db2bf58594ad9d2e0c4ef9783768d51deadc0e20955",
+      "app/game/visionCanvas.ts": "06ad329481c50e9245b7b3a2d9216d3ade65ae634fda91c061aea6f1a87e44e7",
+      "app/game/visionMaterials.ts": "fafa484f368782d617fd31435e9d790ab5b443e97eb36cdc61a44f5a26411777",
+      "app/game/visionPaintV271.ts": "835a6d2e307e26f627b8963e17bd7047167f746b3076a6e791acad3b5d83d839",
+      "scripts/qa-biomask-lifecycle-v1.mjs": "7bdf792f978f74f4c9d47f0856d93e0a28a377ccd7b496b1fa1fb2321b4c27f1",
+      "tests/biomask-capture-checkpoint-v1.test.mjs": "7b0ea6cb7589822944b424c816a86e7be0de2a693a2b3acfcf7e1dba7fd69f0a",
+      "tests/biomask-hunt-integration-v1.test.mjs": "09f825fa4e49532b37187f4e1b5fbe3c5f9d2841edd6b3fdf286786fd8bf5d21",
+      "tests/biomask-lifecycle-v1.test.mjs": "400b25e748a22e35ef3a9e8b251719ba87872d073a868565ca862ed95726e11f",
+      "tests/biomask-limb-clip-v1.test.mjs": "459044abab91decb52b80aad3ef62c49c4b1521a04153e06f4fcbadffba725a0",
+      "tests/biomask-modular-fit-v1.test.mjs": "37bf2055f97142f6f5bc491838509d263051b0626963252d63d455c9263dff1c",
+      "tests/biomask-native-render-fit-v1.test.mjs": "0cf9c88e15bddcd3fd1e975cb07cfb681d7a2ca2274ba3956946c1ff1400d832",
+      "tests/biomask-native-vision-v1.test.mjs": "8fb45acf72352079aad6c99c2778d25c32beca94f9387bcf7cc67a0c0f42bf3b",
+      "tests/biomask-presentation-v1.test.mjs": "ea5d35316c4e4ec12a2ca1f509e35d1e6345ac6c9906a142ba29751883e8a9c0",
+      "tests/browser/biomask-lifecycle-v1.fixture.tsx": "80d813f22ce232b7bdafda33cc32189a31f1fd27dbff708fd91eee6d11b4b68f",
+      "tests/helpers/biomask-hunt-runtime-v1.mjs": "9c41cb1a3df7c5cc8c166d1fc20346b6ecdf1268b90bcefcbd1bd4c6f6b1771e",
+      "tests/ship-boarding-native-lifecycle-v14.test.mjs": "69f9451077b3f7c9f498e8329c142916db417ed1bae7d45664d585fbda31cb8b",
+      "tests/ship-boarding-native-resume-v13.test.mjs": "c208b6098d3ab3f05874d6a731268ff4ed1e0891081685be6a0c0a254e798c15",
+      "tests/ship-boarding-native-resume-v14.test.mjs": "392b023aacd825a4d4a46a20e16d3fdbf07b4fdce266f2409da5c6762eec387a",
+      "tests/sound-lifecycle.test.mjs": "4a4d97598a5c9f71d09740d6bab0ca599db999c3c23af2b6a5a962ee14ab39c4",
+      "tests/user-hunter-mask-runtime.test.mjs": "f92a22179b54adc8aa6f81122b0a7f7895d1fc62105c422cbae9783cda062e8d",
+      "tests/vision-materials.test.mjs": "2166ef5f39d43692681e6bc6ca44e9c5087c26cb855496ff3ed09a5d0de86e73",
+      "tests/vision-paint-v271.test.mjs": "a36eac9deb22a901d9da0a998bd2790d6375a71ad7d32fb5e1a68ac8a7c00843",
+      "tests/yautja-mask-runtime-v270.test.mjs": "c1e49554a4c065f2dfa07d9b6071a293419bd6c50cf14cba2e5519f875460e1c",
+      "tsconfig.biomask-lifecycle-v1.json": "7664eaf5392dd34644b1b7a5e0716e551cd86a73cec258916c0a8bf5fdd77385",
+      "tsconfig.json": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba"
+    }
+  },
+  "relatedEvidence": [
+    {
+      "kind": "browser-interaction-and-visual-evidence",
+      "path": "production/biomask-lifecycle-v1/browser/verification.json",
+      "scope": "Separate browser QA run; its own results and source/asset hashes are recorded in that artifact."
+    }
+  ],
+  "limitations": {
+    "globalTypecheck": {
+      "status": "not-completed",
+      "previousAttempt": {
+        "command": "node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit --incremental false",
+        "exitCode": 137,
+        "result": "System killed the full-repository TypeScript process under memory pressure before it emitted diagnostics.",
+        "diagnosticCountBeforeTermination": 0,
+        "scratchLog": "/tmp/yautja-mask-full-tsc.log"
+      },
+      "consequence": "The passing targeted TypeScript check does not establish a successful global typecheck."
+    },
+    "globalBuild": {
+      "status": "not-run",
+      "reason": "This verification covers the requested targeted feature scope; no global build result is claimed."
+    },
+    "artisticFidelity": {
+      "status": "not-established-by-these-checks",
+      "reason": "Source checks and behavior tests do not certify frame-exact cinematic or artistic fidelity."
+    }
+  }
+}

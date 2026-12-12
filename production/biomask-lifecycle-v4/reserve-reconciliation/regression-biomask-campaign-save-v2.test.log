@@ -1,0 +1,15 @@
+✔ legacy saves keep the campaign mask field absent through normalization, durable reload and export (22.625728ms)
+✔ damage, loss and live ground checkpoints survive export and reload without repair or shared references (14.95362ms)
+✔ corrupt, foreign and future mask ledgers remain protected instead of loading an older pristine backup (18.367296ms)
+✔ campaign writes reject deleted wear, silent healing and fake higher-revision restoration (5.195305ms)
+✔ a workshop receipt and its exact clan-mark debit must commit together (8.943554ms)
+✔ quota failure preserves the previous durable damage and balance, then retry charges exactly once (5.300764ms)
+✔ a V1 terminal runtime is adopted and settled in one durable transition without dropping its damage (3.124013ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6509.013852

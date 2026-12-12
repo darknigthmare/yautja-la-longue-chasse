@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "feature": "Explicit reserve capture biomask reconciliation V4",
+  "generatedAtUtc": "2026-12-11T01:19:19.562657+00:00",
+  "baseCommit": "8a535b4829800832c3a04e0e927c7f541200b87d",
+  "branch": "feature/biomask-lifecycle-v1-20261210",
+  "status": "behavioral-tests-pass-static-checks-reported-separately",
+  "scope": "Legacy reserve capture admission through the real wrapper, extracted GameClient callbacks, production reducers, campaign writer, native checkpoint codec and HuntCanvas restore. No global build or browser panel claim.",
+  "runner": {
+    "nodeVersion": "v24.22.3",
+    "workingDirectory": "/workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle",
+    "execution": "One test file per bounded Node process; the six final processes ran sequentially.",
+    "environment": {
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "GOMAXPROCS": "1",
+      "GOMEMLIMIT": "128MiB"
+    }
+  },
+  "finalTestFiles": 6,
+  "finalDistinctTests": {
+    "tests": 69,
+    "pass": 69,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "finalRuns": [
+    {
+      "testFile": "tests/biomask-reserve-reconciliation-v4.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/biomask-reserve-reconciliation-v4.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "summary": {
+        "tests": 16,
+        "suites": 0,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 12226.159853
+      },
+      "log": {
+        "path": "production/biomask-lifecycle-v4/reserve-reconciliation/new-suite-3-final.log",
+        "sha256": "5c5e32ba24269e46f49dffc1b0d4c765d849c901ba99fa0b006edaf556ccaa38",
+        "bytes": 1752,
+        "sourceLogPath": "/tmp/biomask-reserve-reconciliation-v4-third.log"
+      },
+      "countedInFinalTotal": true
+    },
+    {
+      "testFile": "tests/biomask-specialized-hosts-v3.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/biomask-specialized-hosts-v3.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "summary": {
+        "tests": 19,
+        "suites": 0,
+        "pass": 19,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 12220.016199
+      },
+      "log": {
+        "path": "production/biomask-lifecycle-v4/reserve-reconciliation/regression-biomask-specialized-hosts-v3.test.log",
+        "sha256": "e2cf695f053137b73808ae021c54bfa7e1550a57135b8126206645ad3955ce3a",
+        "bytes": 2547,
+        "sourceLogPath": "/tmp/biomask-v4-related-biomask-specialized-hosts-v3.test.log"
+      },
+      "countedInFinalTotal": true
+    },
+    {
+      "testFile": "tests/game-client-reserve-capture-v2.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/game-client-reserve-capture-v2.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "summary": {
+        "tests": 15,
+        "suites": 0,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 11462.561844
+      },
+      "log": {
+        "path": "production/biomask-lifecycle-v4/reserve-reconciliation/regression-game-client-reserve-capture-v2.test.log",
+        "sha256": "090902a6158649cfc7f1918816d01f222f2cd8e05506dd21bcf3158221118482",
+        "bytes": 1784,
+        "sourceLogPath": "/tmp/biomask-v4-related-game-client-reserve-capture-v2.test.log"
+      },
+      "countedInFinalTotal": true
+    },
+    {
+      "testFile": "tests/reserve-capture-expedition-v2.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/reserve-capture-expedition-v2.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "summary": {
+        "tests": 11,
+        "suites": 0,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 14210.388408
+      },
+      "log": {
+        "path": "production/biomask-lifecycle-v4/reserve-reconciliation/regression-reserve-capture-expedition-v2.test.log",
+        "sha256": "5b0e9bca4a65e24c20bbd159759e819d3a1fd0d9db6b91795d444bafafe30879",
+        "bytes": 1412,
+        "sourceLogPath": "/tmp/biomask-v4-related-reserve-capture-expedition-v2.test.log"
+      },
+      "countedInFinalTotal": true
+    },
+    {
+      "testFile": "tests/biomask-capture-checkpoint-v1.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/biomask-capture-checkpoint-v1.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "summary": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 7777.239144
+      },
+      "log": {
+        "path": "production/biomask-lifecycle-v4/reserve-reconciliation/regression-biomask-capture-checkpoint-v1.test.log",
+        "sha256": "c551b05a81fe1000a36fff5821d4c2ebd704e7306a2074f0ae3b217ef13f838d",
+        "bytes": 225,
+        "sourceLogPath": "/tmp/biomask-v4-related-biomask-capture-checkpoint-v1.test.log"
+      },
+      "countedInFinalTotal": true
+    },
+    {
+      "testFile": "tests/biomask-campaign-save-v2.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/biomask-campaign-save-v2.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "summary": {
+        "tests": 7,
+        "suites": 0,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 6509.013852
+      },
+      "log": {
+        "path": "production/biomask-lifecycle-v4/reserve-reconciliation/regression-biomask-campaign-save-v2.test.log",
+        "sha256": "b695ee5c9c86bfe890adf93da94909e05ef0a314e96cc86db364cfb821f69148",
+        "bytes": 895,
+        "sourceLogPath": "/tmp/biomask-v4-related-biomask-campaign-save-v2.test.log"
+      },
+      "countedInFinalTotal": true
+    }
+  ],
+  "aggregateDeduplication": {
+    "deduplicateBy": "testFile",
+    "sharedCodecCandidate": "tests/biomask-capture-checkpoint-v1.test.mjs",
+    "sharedCodecTestCount": 1,
+    "instruction": "The same codec file may also occur in the root runtime batch; count it only once in a project-wide aggregate."
+  },
+  "historicalRuns": [
+    {
+      "testFile": "tests/biomask-reserve-reconciliation-v4.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/biomask-reserve-reconciliation-v4.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 1,
+      "summary": {
+        "tests": 16,
+        "suites": 0,
+        "pass": 8,
+        "fail": 8,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 12716.231144
+      },
+      "log": {
+        "path": "production/biomask-lifecycle-v4/reserve-reconciliation/new-suite-1-failure.log",
+        "sha256": "c62bb3f6b3bf2dbcb74eddd4ecf74584990e1b90560b338d85ba47724ecc7d59",
+        "bytes": 74865,
+        "sourceLogPath": "/tmp/biomask-reserve-reconciliation-v4-first.log"
+      },
+      "countedInFinalTotal": false
+    },
+    {
+      "testFile": "tests/biomask-reserve-reconciliation-v4.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/biomask-reserve-reconciliation-v4.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 1,
+      "summary": {
+        "tests": 16,
+        "suites": 0,
+        "pass": 14,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 12365.951766
+      },
+      "log": {
+        "path": "production/biomask-lifecycle-v4/reserve-reconciliation/new-suite-2-failure.log",
+        "sha256": "e5cc1e6e4f653f46fd15a6191028a00f4f6a83b484791c2c0c8daf49ce31490f",
+        "bytes": 3761,
+        "sourceLogPath": "/tmp/biomask-reserve-reconciliation-v4-second.log"
+      },
+      "countedInFinalTotal": false
+    }
+  ],
+  "historicalFindings": [
+    {
+      "run": 1,
+      "diagnosis": "New fields were added by object spread and validated, but the returned session was not the canonical normalized object expected by strict JSON replay comparison.",
+      "correction": "Return the normalized session from the preparer. No successor guard was weakened."
+    },
+    {
+      "run": 2,
+      "diagnosis": "A newly created broken stowed seed had a different field order from the normalized flight seed; one test also attempted to progress a real restore while it was intentionally paused.",
+      "correction": "Normalize the new broken seed. Assert the paused gesture is frozen, then send the real pause input and step the actual simulation. No production pause bypass."
+    }
+  ],
+  "coverage": [
+    "Unplayed and snapshot100 legacy capture reconciled explicitly with registered condition37; no Canvas and no write before consent.",
+    "Writer confirmation, durable reload, idempotent repeated choice and adoption-only host remount key.",
+    "Ground position and opaque checkpoint/player extensions preserved; immutable full source receipt survives checkpoint, abandonment and settlement.",
+    "Positive worn mask reconciled to zero through actual V1 damage API with exact player position; pause freeze and real resume.",
+    "Unplayed zero-condition seed stays broken and stowed.",
+    "Quota and readback failures retain the exact pending candidate and block premature resume or menu escape.",
+    "Foreign/stale choices, tampered receipt, lost or mismatched pieces, interrupted gesture, opaque/future runtime and explicit absent object refused without changing saved bytes.",
+    "Oversized full-source preservation refuses before write or candidate retention; corrupt/future receipts remain protected at import."
+  ],
+  "staticChecks": {
+    "diffCheck": {
+      "command": [
+        "git",
+        "diff",
+        "HEAD",
+        "--check",
+        "--",
+        "app/game/GameClient.tsx",
+        "app/game/ReserveCaptureExpeditionRunV2.tsx",
+        "app/game/save.ts",
+        "app/game/systems/campaignSaveLimitsV1.ts",
+        "app/game/systems/biomaskReserveReconciliationV4.ts",
+        "app/game/systems/biomaskReserveCaptureV3.ts",
+        "app/game/systems/reserveCaptureExpeditionV2.ts",
+        "app/game/systems/biomaskReserveEntryV3.ts",
+        "tests/helpers/biomask-capture-host-v4.mjs",
+        "tests/biomask-reserve-reconciliation-v4.test.mjs",
+        "tests/biomask-specialized-hosts-v3.test.mjs",
+        "tests/game-client-reserve-capture-v2.test.mjs",
+        "docs/gameplay/biomask-reserve-reconciliation-v4.md"
+      ],
+      "exitCode": 0,
+      "log": {
+        "path": "production/biomask-lifecycle-v4/reserve-reconciliation/diff-check.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "lint": {
+      "status": "delegated-to-root",
+      "scopeRequested": [
+        "app/game/ReserveCaptureExpeditionRunV2.tsx",
+        "app/game/save.ts",
+        "app/game/systems/campaignSaveLimitsV1.ts",
+        "app/game/systems/biomaskReserveReconciliationV4.ts",
+        "app/game/systems/biomaskReserveCaptureV3.ts",
+        "app/game/systems/reserveCaptureExpeditionV2.ts",
+        "app/game/systems/biomaskReserveEntryV3.ts",
+        "tests/helpers/biomask-capture-host-v4.mjs",
+        "tests/biomask-reserve-reconciliation-v4.test.mjs",
+        "tests/biomask-specialized-hosts-v3.test.mjs",
+        "tests/game-client-reserve-capture-v2.test.mjs"
+      ],
+      "gameClientChecker": "scripts/lint-biomask-host-hooks-v2.mjs",
+      "resultClaimedHere": false
+    },
+    "TypeScript": {
+      "status": "delegated-to-root-targeted-checker",
+      "checker": "scripts/typecheck-biomask-targets-v4.mjs",
+      "resultClaimedHere": false,
+      "knownFollowup": "After the final runtime test runs, root changed the command DTO from an interface to a closed type alias to fix TS2367 narrowing through Record<string,unknown>. This change erases at runtime and is present in the source hashes below."
+    }
+  },
+  "originalRelatedProcessManifest": {
+    "path": "production/biomask-lifecycle-v4/reserve-reconciliation/related-process-results-original.json",
+    "sha256": "82261e0cda10b494f21edc000eead41a63a901867beae5411a510ae5f071dfb3",
+    "bytes": 1998,
+    "sourceLogPath": "/tmp/biomask-v4-related-results.json"
+  },
+  "sourceSnapshot": {
+    "capturedAfterTestRuns": true,
+    "scope": "Selected final sources and direct verification dependencies; not the complete transitive graph and not a claim of hashes captured at each test start.",
+    "files": [
+      {
+        "path": "app/game/GameClient.tsx",
+        "sha256": "f792c1731ee672f6ec4b2c6472205e27514a7351af5123ca8fd294911c56053f",
+        "bytes": 731256,
+        "role": "owned-source-or-test"
+      },
+      {
+        "path": "app/game/ReserveCaptureExpeditionRunV2.tsx",
+        "sha256": "3df6b8cefb4a1c00709a5b6d43d642df871151e7bc4831b05f27b881dd77e5e5",
+        "bytes": 5946,
+        "role": "owned-source-or-test"
+      },
+      {
+        "path": "app/game/save.ts",
+        "sha256": "4ab1b072c0ddcc855840f52c5cb34abbc139e7a0482e9e340b2cd1a0a455da81",
+        "bytes": 186447,
+        "role": "owned-source-or-test"
+      },
+      {
+        "path": "app/game/systems/campaignSaveLimitsV1.ts",
+        "sha256": "dd5b7ca641a8e585fab82a1328c7610f40b60eec8586a67ac83ba6d70db8a49f",
+        "bytes": 182,
+        "role": "owned-source-or-test"
+      },
+      {
+        "path": "app/game/systems/biomaskReserveReconciliationV4.ts",
+        "sha256": "e2e9a17087e12d64c3a5bd34e0635d033462427edb49a091ec2af7c4e2e2a123",
+        "bytes": 16995,
+        "role": "owned-source-or-test"
+      },
+      {
+        "path": "app/game/systems/biomaskReserveCaptureV3.ts",
+        "sha256": "28d5dff05e2d8408c7f2f34a756a0c94f215c19be900357a38e3b9e4fbee9df0",
+        "bytes": 11899,
+        "role": "owned-source-or-test"
+      },
+      {
+        "path": "app/game/systems/reserveCaptureExpeditionV2.ts",
+        "sha256": "3127a7b043142c4fc0409ce6a791ccc7323bcc5043d28258b7f8b73f554cbd5c",
+        "bytes": 56041,
+        "role": "owned-source-or-test"
+      },
+      {
+        "path": "app/game/systems/biomaskReserveEntryV3.ts",
+        "sha256": "a9643d2423b9c94b8c2bf7bd8aac66f3c91d1a8f095134cfb9cd50edc680e7c7",
+        "bytes": 2687,
+        "role": "owned-source-or-test"
+      },
+      {
+        "path": "tests/helpers/biomask-capture-host-v4.mjs",
+        "sha256": "59af030f944a2f45d678c7fdfc336bda0cc1a58db06ba80fd2af2a423f4ba840",
+        "bytes": 10843,
+        "role": "owned-source-or-test"
+      },
+      {
+        "path": "tests/biomask-reserve-reconciliation-v4.test.mjs",
+        "sha256": "e04214f8071cdc27fa8c916e8c727695d993f6b17d55fb6828894a6fbf89fe90",
+        "bytes": 16846,
+        "role": "owned-source-or-test"
+      },
+      {
+        "path": "tests/biomask-specialized-hosts-v3.test.mjs",
+        "sha256": "fffb886f8ef664a50aacbfd5d06658d9b375f81e102d5c22af69b0510705331a",
+        "bytes": 36699,
+        "role": "owned-source-or-test"
+      },
+      {
+        "path": "tests/game-client-reserve-capture-v2.test.mjs",
+        "sha256": "a393f0bbc5310512c75fd04225361eb309b9d7f9eee907221b75255955845793",
+        "bytes": 30844,
+        "role": "owned-source-or-test"
+      },
+      {
+        "path": "app/game/HuntCanvas.tsx",
+        "sha256": "fb0bafd4a5641941b471b0d261d821abe40ed202127b7bca63bfadcb53653c46",
+        "bytes": 1060534,
+        "role": "selected-dependency-test-or-document"
+      },
+      {
+        "path": "app/game/types.ts",
+        "sha256": "e524e311185113344bf0a249a73e6f5e16d1841fece29a03248d41f33b1368d8",
+        "bytes": 42125,
+        "role": "selected-dependency-test-or-document"
+      },
+      {
+        "path": "app/game/biomaskCampaignBridgeV2.ts",
+        "sha256": "9f74b835f90ff6274c4effd5ba3d7f1b94d57cb329822a2a8ec2f254177fe426",
+        "bytes": 11831,
+        "role": "selected-dependency-test-or-document"
+      },
+      {
+        "path": "app/game/systems/biomaskLifecycleV1.ts",
+        "sha256": "f28af1c206c5fa4b4fa9a0dcfc82b594cad1022636abcd082597c037d579e1b1",
+        "bytes": 20922,
+        "role": "selected-dependency-test-or-document"
+      },
+      {
+        "path": "app/game/systems/biomaskCampaignV2.ts",
+        "sha256": "328370a77a9e63aac71bfe9073e7d4e48a303a3230a0343fc11c056566f4ac0f",
+        "bytes": 36998,
+        "role": "selected-dependency-test-or-document"
+      },
+      {
+        "path": "app/game/systems/activeHuntSave.ts",
+        "sha256": "168ee2087792bc5c0c7f5938f9f904aec83ae0d8aa0eadd255413849eba80c60",
+        "bytes": 23593,
+        "role": "selected-dependency-test-or-document"
+      },
+      {
+        "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+        "sha256": "a3222d53960dc32f550efcd2d22271edb39bd8cf8809c9fdf0d35a060dc9aa34",
+        "bytes": 38212,
+        "role": "selected-dependency-test-or-document"
+      },
+      {
+        "path": "app/game/systems/biomaskIdentityV2.ts",
+        "sha256": "828def634393cbf0c7760d6a0cd5b3d791497453fac32b99f8fb8691128de259",
+        "bytes": 601,
+        "role": "selected-dependency-test-or-document"
+      },
+      {
+        "path": "tests/helpers/biomask-hunt-runtime-v1.mjs",
+        "sha256": "1b0456140a59a384587007408cebbe01b47eba4bbccbcb2ef90e073b2f7eb7ac",
+        "bytes": 4418,
+        "role": "selected-dependency-test-or-document"
+      },
+      {
+        "path": "tests/reserve-capture-expedition-v2.test.mjs",
+        "sha256": "2fd80be8fc83917141e49efa1a1da5aa48b6e9374d12cfabfa9d7510e6d8c30c",
+        "bytes": 24544,
+        "role": "selected-dependency-test-or-document"
+      },
+      {
+        "path": "tests/biomask-capture-checkpoint-v1.test.mjs",
+        "sha256": "7b0ea6cb7589822944b424c816a86e7be0de2a693a2b3acfcf7e1dba7fd69f0a",
+        "bytes": 3514,
+        "role": "selected-dependency-test-or-document"
+      },
+      {
+        "path": "tests/biomask-campaign-save-v2.test.mjs",
+        "sha256": "7e6eda48b7136af8dae4de78215406aeb83a01c340c0aceac92eaa42ee70e563",
+        "bytes": 9419,
+        "role": "selected-dependency-test-or-document"
+      },
+      {
+        "path": "docs/gameplay/biomask-reserve-reconciliation-v4.md",
+        "sha256": "714e0479804aecc6bbc0c7ee19ac9ef5ab27af9f25bd76d31d7c3a65d1e95b5b",
+        "bytes": 6782,
+        "role": "selected-dependency-test-or-document"
+      }
+    ]
+  },
+  "limitations": [
+    "No Next production build, whole-repository TypeScript/lint or full-suite test claim.",
+    "The V4 runtime baseline TypeScript process was killed for memory pressure before these targeted checks; root preserves that failure separately.",
+    "Browser Free proof after the terminal type fix predates this reconciliation implementation and does not prove this adoption panel.",
+    "Original source is preserved as its full JSON envelope, not as the original text file formatting.",
+    "Unsupported/future, lost, different-identity, interrupted-operation or explicitly absent mask archives remain refused rather than silently converted.",
+    "Source hashes are a final snapshot; subsequent changes require new attribution or checks."
+  ]
+}

@@ -26,10 +26,13 @@ const {spaceRescuePlayerPresenceR1EE}=qa.load("app/game/systems/spaceRescuePrese
 const {activeSpaceRescuePresenceR1EF}=qa.load("app/game/systems/spaceRescuePresenceR1EF.ts");
 const {readCampaignHuntSupportFlightV2}=qa.load("app/game/huntSupportCampaignV2.ts");
 const {readCampaignFieldSupplyFlightV3}=qa.load("app/game/fieldSupplyCampaignV3.ts");
+const {readCampaignBiomaskFlightV2}=qa.load("app/game/biomaskCampaignBridgeV2.ts");
+const {hunterBiomaskIdentityV2}=qa.load("app/game/systems/biomaskIdentityV2.ts");
+const {emptyCustomizationV146,outfitForModeV146}=qa.load("app/game/systems/hunterCustomizationV146.ts");
 const {inspectPlayerProstheticsV1}=qa.load("app/game/systems/playerProstheticsV1.ts");
 const {isShipId}=qa.load("app/game/shipCatalogue.ts");
 const {
-  defaultSave,exportSave,parseSaveImport,normalizeSave,RANK_THRESHOLDS,
+  defaultSave,exportSave,parseSaveImport,normalizeSave,normalizeHunterAppearanceV146,RANK_THRESHOLDS,
 }=qa.load("app/game/save.ts");
 const {
   normalizeActiveHuntSave,ACTIVE_HUNT_SAVE_VERSION,ACTIVE_HUNT_RUNTIME_REVISION,
@@ -175,6 +178,8 @@ test("Arrival handoff and first-mount recovery retain the captured gauntlet afte
     expeditionTrioReady,hasShipInsertionDebit,blackGodStatusV162,
     currentSpaceRescueRecoveryR1EH,spaceRescuePlayerPresenceR1EE,activeSpaceRescuePresenceR1EF,
     readCampaignHuntSupportFlightV2,readCampaignFieldSupplyFlightV3,
+    readCampaignBiomaskFlightV2,hunterBiomaskIdentityV2,
+    emptyCustomizationV146,outfitForModeV146,normalizeHunterAppearanceV146,
     inspectPlayerProstheticsV1,
     setHuntResumePayload(value){environment.huntResumePayload=value;},
     setHuntRuntimeSave(value){environment.huntRuntimeSave=value;},
@@ -190,7 +195,10 @@ test("Arrival handoff and first-mount recovery retain the captured gauntlet afte
       (ts.isVariableDeclaration(node)&&node.name.getText(ast)===name));
     return evaluate((ts.isFunctionDeclaration(node)?node:node.initializer.arguments[0]).getText(ast));
   };
-  for(const name of ["isJsonObject","huntConfiguration","normalizeHuntConfiguration","rescuePhysicalActivityRefusalR1EE"]) environment[name]=implementation(name);
+  // Capture and normalization now also carry the campaign biomask appearance.
+  // Execute that actual local helper with its production wardrobe dependencies;
+  // replacing it with save.appearance would hide the assigned-outfit contract.
+  for(const name of ["isJsonObject","campaignAppearanceV146","huntConfiguration","normalizeHuntConfiguration","rescuePhysicalActivityRefusalR1EE"]) environment[name]=implementation(name);
   const arrival=completePlanetArrivalHandoff(requestPlanetArrivalHandoff(createPlanetArrival({
     ownerCreatedAt:owner,runId:"v142-arrival-001",missionId:"jungle-vey",encounterRun:save.missionProgress["jungle-vey"].attempts,
     personalShipId:"classic-predator-spaceship",hunterPresetId:save.appearance.presetId,

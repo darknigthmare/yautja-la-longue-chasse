@@ -1,0 +1,48 @@
+Compiled actual client (10877065 bytes, 983 source hashes)
+Loaded hub b
+Opening actual test island
+Native resources served: 46
+Native local client b ready
+Native resources served: 91
+PASS Two actual production clients exchange exact physical identity
+PASS Confirmed source pause preserves the disconnected gesture and extinguishes remote electronics
+PASS Remote disconnection starts real native WebAudio through GameAudio; source pause releases the voices
+PASS Browser O completes the other player’s native gesture while the owner remains paused
+PASS One fixed native ground object reuses one remote painter without a duplicate in the body
+PASS A declared bounded position trace over the real client leaves the ground contact and pixels fixed
+Opening actual test island
+PASS A newly joined browser receives the retained ground mask baseline
+PASS Owner departure disposes the private ground texture and remote native painter
+PASS A new owner session retains, recovers and equips its own saved piece with real Isles transitions
+PASS Declared head contacts replicate breakage; the observer’s real recovery command cannot take the owner’s piece
+PASS Pause/resume replays no old physical audio and the emitted stream excludes private HUD boot/failure
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: 'Quitter', exact: true })[22m
+[2m    - locator resolved to <button class="Bi" type="button">Quitter</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div class="ge" role="dialog" aria-modal="true" aria-label="Chasse en pause">…</div> intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div class="ge" role="dialog" aria-modal="true" aria-label="Chasse en pause">…</div> intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    27 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <div class="ge" role="dialog" aria-modal="true" aria-label="Chasse en pause">…</div> intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+
+    at nodeOwnerScenario (/workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/scripts/qa-isles-biomask-peer-v3.mjs:198:64)
+    at async file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/scripts/qa-isles-biomask-peer-v3.mjs:248:20

@@ -1,0 +1,12 @@
+✔ the in-mission control removes and replaces the native mask despite a historically unmasked appearance (26.807727ms)
+✔ an explicitly removed native mask never becomes an invisible active historical biomask (18.989185ms)
+✔ target lock and mask status follow the native mask and the real fallback appearance (483.107866ms)
+✔ loaded and restarted checkpoints cannot leave maskOn enabled for a missing runtime mask (28.07546ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5387.711626

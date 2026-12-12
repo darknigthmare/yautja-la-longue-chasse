@@ -45,6 +45,7 @@ import { temporalDepartureWarningV1, temporalDeparturePreflightBlockV1,
   temporalWarningFingerprintV1 } from "./app/game/systems/temporalDepartureWarningV1";
 import { inspectSpaceRoutesV159 } from "./app/game/systems/spaceRoutesV159";
 import { settleBoardingSupportV14 } from "./app/game/systems/shipBoardingSupportCampaignV14";
+import { settleBoardingBiomaskV3 } from "./app/game/systems/biomaskBoardingV3";
 import { prepareSpaceTravelContactSettlementV15 } from "./app/game/systems/shipBoardingCampaignSettlementV15";
 export { createBoardingCampaignV15, createBoardingResultFixtureV15 } from "./scripts/fixtures/ship-boarding-campaign-v15";
 export { pendingSpaceTravelContactV1 } from "./app/game/systems/spaceTravelBoardingV1";

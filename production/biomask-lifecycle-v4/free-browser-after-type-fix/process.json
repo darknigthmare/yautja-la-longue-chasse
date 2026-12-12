@@ -1,0 +1,13 @@
+{
+  "exitCode": 0,
+  "durationSeconds": 30.029,
+  "maxRssKiB": 546620,
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "NODE_OPTIONS": "--max-old-space-size=512",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB",
+    "ISLES_BIOMASK_COMBAT_OUTPUT": "production/biomask-lifecycle-v4/free-browser-after-type-fix"
+  },
+  "scope": "Same V3 gameplay with the explicit terminal-validator type correction; source hashes are in verification.json"
+}

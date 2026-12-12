@@ -1,0 +1,14 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=550",
+    "--test",
+    "--test-reporter=spec",
+    "--test-concurrency=1",
+    "tests/gauntlet-mission-resume-v142.test.mjs"
+  ],
+  "exitCode": 1,
+  "seconds": 8.814,
+  "sourceSha256": "53a86619e415ece8c6eb08fee737fdc2d0263c767638f6c770c62fcf3ecf633b",
+  "finishedAt": "2026-12-11T16:45:35.560622+00:00"
+}

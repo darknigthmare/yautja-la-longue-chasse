@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "feature": "Biomask ground attacks V5 in HuntCanvas",
+  "generatedAtUtc": "2026-12-11T08:47:20.111697+00:00",
+  "baseCommit": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+  "headAtReport": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+  "branch": "feature/biomask-lifecycle-v1-20261210",
+  "status": "behavioral-tests-pass-static-and-browser-checks-reported-separately",
+  "runner": {
+    "nodeVersion": "v24.24.0",
+    "workingDirectory": "/workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle",
+    "environment": {
+      "NODE_DISABLE_COMPILE_CACHE": "1",
+      "GOMAXPROCS": "1",
+      "GOMEMLIMIT": "128MiB"
+    },
+    "execution": "Sequential bounded Node processes; no global build."
+  },
+  "finalDistinctTests": {
+    "tests": 32,
+    "pass": 32,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "finalTestFiles": 2,
+  "runs": [
+    {
+      "testFile": "tests/biomask-ground-attacks-v5.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/biomask-ground-attacks-v5.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 1,
+      "countedInFinalTotal": false,
+      "summary": {
+        "tests": 15,
+        "suites": 0,
+        "pass": 0,
+        "fail": 15,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 7219.553985
+      },
+      "log": {
+        "path": "production/biomask-lifecycle-v5/ground-attacks/initial-source-failure.log",
+        "sourcePath": "/tmp/biomask-ground-attacks-v5-first.log",
+        "bytes": 17301,
+        "sha256": "ebf85d8c5646f545587cdf375e50637939024388f25bd7f212676e2d4910f13b"
+      }
+    },
+    {
+      "testFile": "tests/biomask-ground-attacks-v5.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/biomask-ground-attacks-v5.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 1,
+      "countedInFinalTotal": false,
+      "summary": {
+        "tests": 15,
+        "suites": 0,
+        "pass": 14,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 9993.981127
+      },
+      "log": {
+        "path": "production/biomask-lifecycle-v5/ground-attacks/initial-fixture-failure.log",
+        "sourcePath": "/tmp/biomask-ground-attacks-v5-second.log",
+        "bytes": 2863,
+        "sha256": "c8445cd19c545660a65aa736b5955fc339837c2e54b232b8883e4d0716b9b63f"
+      }
+    },
+    {
+      "testFile": "tests/biomask-ground-attacks-v5.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/biomask-ground-attacks-v5.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "countedInFinalTotal": true,
+      "summary": {
+        "tests": 19,
+        "suites": 0,
+        "pass": 19,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 8942.542603
+      },
+      "log": {
+        "path": "production/biomask-lifecycle-v5/ground-attacks/attacks-v5-final.log",
+        "sourcePath": "/tmp/biomask-ground-attacks-v5-third.log",
+        "bytes": 2324,
+        "sha256": "ed10e74ca280fe88a9660ea79c4c906af36928c4b213250a93fdc002e71c8c51"
+      }
+    },
+    {
+      "testFile": "tests/biomask-ground-hunt-v4.test.mjs",
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "--experimental-strip-types",
+        "--test",
+        "--test-isolation=none",
+        "--test-concurrency=1",
+        "tests/biomask-ground-hunt-v4.test.mjs"
+      ],
+      "environment": {
+        "NODE_DISABLE_COMPILE_CACHE": "1",
+        "GOMAXPROCS": "1",
+        "GOMEMLIMIT": "128MiB"
+      },
+      "exitCode": 0,
+      "countedInFinalTotal": true,
+      "summary": {
+        "tests": 13,
+        "suites": 0,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 7891.805439
+      },
+      "log": {
+        "path": "production/biomask-lifecycle-v5/ground-attacks/projectile-v4-regression.log",
+        "sourcePath": "/tmp/biomask-ground-attacks-v5-v4-regression.log",
+        "bytes": 1494,
+        "sha256": "6a9db21ff3b5b364fc3f88ab6c9181347b2757d05f656d0ea5534efa0239e001"
+      }
+    }
+  ],
+  "aggregateDeduplication": {
+    "key": "testFile",
+    "regressionFile": "tests/biomask-ground-hunt-v4.test.mjs",
+    "regressionCases": 13,
+    "instruction": "Count this V4 file once if included again in a root regression batch. Historical failed runs are not additional cases."
+  },
+  "verifiedBehavior": [
+    "Real playerWeapon plasma and energy-rifle emissions: radial splash on a real primary enemy impact, one direct dose on a direct mask hit, no duplicate splash.",
+    "Cover attenuation, solid-platform blocking, out-of-radius contacts, original body and device projectile priority preserved.",
+    "Real player aerial-melee input, actual two-target budget, one hit per action, persisted hit ledger and actual paused restore/resume.",
+    "Real regular-enemy telegraph and boss melee commit: closer ground piece or earlier body, one executed strike and cooldown.",
+    "Physical boss area attacks and existing terminal sanctuary purge; neurospores retain their living-body damage without shell wear.",
+    "Zero condition remains physical and recoverable; no owner-body damage from object wear, no second mask removal, exact identity and pickup point retained.",
+    "No phantom collision for missing art; attacks stop following the object after pickup transfer.",
+    "Three HuntCanvas damage-overlay calls forward the actual native/modular image or explicit null; visual validation belongs to the separate root report."
+  ],
+  "asset": {
+    "path": "public/game/sprites/v62/masks/jungle.png",
+    "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709",
+    "bytes": 2624929,
+    "width": 1254,
+    "height": 1254,
+    "method": "Exact unchanged Jungle PNG decoded with sharp; fixture only supplies the browser pixel-read boundary."
+  },
+  "historicalFindings": [
+    {
+      "log": "initial-source-failure.log",
+      "diagnosis": "The source-image line was inserted into the similarly shaped attachment helper, which has no assets argument. Every fixture stopped before combat.",
+      "correction": "Move the image lookup into drawHuntBiomaskObjectV1, where the actual image bank is available."
+    },
+    {
+      "log": "initial-fixture-failure.log",
+      "diagnosis": "The first body-priority scenario incorrectly assumed an aerial attack could hit only one target. The real profile allows two.",
+      "correction": "Keep the production budget of two and place two actual bodies before the shell; assert both bodies receive their normal hit and exhaust that budget."
+    }
+  ],
+  "readOnlyReview": {
+    "reviewer": "biomask_references",
+    "scope": "Polygon/radial contacts, body/cover ordering and per-action target ledger.",
+    "result": "No remaining concrete defect identified. Suggested execution-message risk was withdrawn after checking mandatory lockedTargetId and canHuntMeleeHitTarget."
+  },
+  "staticChecks": {
+    "diffCheck": {
+      "command": [
+        "git",
+        "diff",
+        "HEAD",
+        "--check",
+        "--",
+        "app/game/HuntCanvas.tsx",
+        "app/game/biomaskGroundAttacksV5.ts",
+        "tests/helpers/biomask-hunt-runtime-v1.mjs",
+        "tests/biomask-ground-attacks-v5.test.mjs",
+        "docs/gameplay/biomask-ground-attacks-v5.md"
+      ],
+      "exitCode": 0,
+      "log": "production/biomask-lifecycle-v5/ground-attacks/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint": {
+      "status": "delegated-to-root",
+      "resultClaimedHere": false
+    },
+    "TypeScript": {
+      "status": "delegated-to-root",
+      "resultClaimedHere": false
+    }
+  },
+  "sourceSnapshot": {
+    "capturedAfterRuns": true,
+    "scope": "Selected final sources and direct dependencies. Not a complete transitive graph or an attestation of capture at each process start.",
+    "files": [
+      {
+        "path": "app/game/HuntCanvas.tsx",
+        "role": "owned-source-test-or-doc",
+        "bytes": 1067320,
+        "sha256": "b0e590086dde1a3006c56f9443cf0da0caaab98fca7ca81b58dd3a6d1b7ec873"
+      },
+      {
+        "path": "app/game/biomaskGroundAttacksV5.ts",
+        "role": "owned-source-test-or-doc",
+        "bytes": 4275,
+        "sha256": "ab69fcadc6135789b47eec4756e7750d9e62b8e18dd771635546446f755b622c"
+      },
+      {
+        "path": "tests/helpers/biomask-hunt-runtime-v1.mjs",
+        "role": "owned-source-test-or-doc",
+        "bytes": 4656,
+        "sha256": "c93459eeed0164c891a69536bf5e231f4d87c151314394192786eae8c1776f0a"
+      },
+      {
+        "path": "tests/biomask-ground-attacks-v5.test.mjs",
+        "role": "owned-source-test-or-doc",
+        "bytes": 14965,
+        "sha256": "a8925c9a3a1505713c42e0854702e7e8b7c4a706113204a9cc59e35b1bfd555b"
+      },
+      {
+        "path": "docs/gameplay/biomask-ground-attacks-v5.md",
+        "role": "owned-source-test-or-doc",
+        "bytes": 7645,
+        "sha256": "89ec2f18ce84744940438a343f9e3b70b54ad36cfbf1e47ea5ae6f29e8da032b"
+      },
+      {
+        "path": "app/game/biomaskGroundContactV4.ts",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 8395,
+        "sha256": "72ead7da9a2e0d73f841096e923c968fe789a9b09539cb98c84aecee4645c573"
+      },
+      {
+        "path": "app/game/biomaskPresentationV1.ts",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 24352,
+        "sha256": "93fd0f57ed8c953229265b7041b912470c58bae79948026e608b0dcceaad809a"
+      },
+      {
+        "path": "app/game/systems/biomaskLifecycleV1.ts",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 20922,
+        "sha256": "f28af1c206c5fa4b4fa9a0dcfc82b594cad1022636abcd082597c037d579e1b1"
+      },
+      {
+        "path": "app/game/systems/huntMeleeCombat.ts",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 37619,
+        "sha256": "f3498e3a0445c82c453695bf823983e6fe79e0388a048d28ab33224c0d542a14"
+      },
+      {
+        "path": "app/game/systems/huntSystems.ts",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 75469,
+        "sha256": "4540ae7235d7708446a7607db9121f2b3bf79e496d24ccfa3f291f6f913753d2"
+      },
+      {
+        "path": "app/game/systems/activeHuntSave.ts",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 23593,
+        "sha256": "168ee2087792bc5c0c7f5938f9f904aec83ae0d8aa0eadd255413849eba80c60"
+      },
+      {
+        "path": "app/game/hunterRig.ts",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 21007,
+        "sha256": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64"
+      },
+      {
+        "path": "app/game/data.ts",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 71997,
+        "sha256": "b9a1f74bb0824a92f73e2d73ba10f91c0efb3d17c3932542642abb99fa1e7846"
+      },
+      {
+        "path": "app/game/systems/weaponModelGameplay.ts",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 50808,
+        "sha256": "8519a6453b2416c070546bb29752fd8912f239bd88781aa4fa104cc79a22de44"
+      },
+      {
+        "path": "tests/biomask-ground-hunt-v4.test.mjs",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 7937,
+        "sha256": "8ecd911c5075d1fda73ed0d3eb92804977409652102a1de6578382636bf2eadd"
+      },
+      {
+        "path": "package.json",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 14564,
+        "sha256": "44513710c176a3980ef395a3d8ea62fa59ec479786e755f11590b660c87cb370"
+      },
+      {
+        "path": "package-lock.json",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 392816,
+        "sha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+      },
+      {
+        "path": "tsconfig.json",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 985,
+        "sha256": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba"
+      },
+      {
+        "path": "app/game/biomaskDamageSurfaceV5.ts",
+        "role": "selected-production-dependency-or-config",
+        "bytes": 11119,
+        "sha256": "4dc6aac558d5abba83463607796a63d9e1829dfb2bf36faa802f3e72367e7ce8"
+      }
+    ]
+  },
+  "limitations": [
+    "Node integration proof only here; no local full Next build, global TypeScript, whole-repository test or browser result is claimed.",
+    "Ground geometry is the fitted alpha bounding rectangle, not per-pixel holes or a deforming 3D shell. No object impulse is added.",
+    "Splash is added to the existing native radial-impact branch; no new wall/expiry detonation is invented.",
+    "Capsule self-destruction remains noise-only. Hound, mount-charge and companion-strike resolvers are outside this integration.",
+    "Gameplay damage, reaches and timing are existing adaptations, not a film frame/audio 1:1 certification.",
+    "Source hashes are a final snapshot; later code changes require new attribution or checks."
+  ]
+}

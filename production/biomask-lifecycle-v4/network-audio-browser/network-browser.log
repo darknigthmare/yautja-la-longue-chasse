@@ -1,0 +1,36 @@
+Compiled actual client (10877065 bytes, 983 source hashes)
+Loaded hub b
+Opening actual test island
+Native resources served: 53
+Native local client b ready
+Native resources served: 96
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-isles-play-v1] > canvas')[22m
+[2m    - locator resolved to <canvas class="Hi" width="960" tabindex="0" height="562" data-engine="three.js r186" aria-label="Île de test, vue isométrique"></canvas>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <button type="button" data-isles-action="KeyX">Vision</button> from <footer class="A">…</footer> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <button type="button" data-isles-action="KeyX">Vision</button> from <footer class="A">…</footer> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    26 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <button type="button" data-isles-action="KeyX">Vision</button> from <footer class="A">…</footer> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+
+    at nodeOwnerScenario (/workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/scripts/qa-isles-biomask-peer-v3.mjs:116:57)
+    at async file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/scripts/qa-isles-biomask-peer-v3.mjs:240:20

@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "status": "PASS_WITH_LIMITATIONS",
+  "date": "2026-12-10",
+  "scope": "Nine functional checks across a real Node NetClient owner and a real IslesMode browser observer, complemented by an isolated native-copy diagnostic on identical product sources.",
+  "checks": [
+    {
+      "name": "Two actual production clients exchange exact physical identity",
+      "status": "PASS",
+      "evidence": {
+        "owner": "p2",
+        "observer": "p1",
+        "ownerRuntime": "Node NetClientV1",
+        "observerRuntime": "IslesModeV1 Chromium"
+      }
+    },
+    {
+      "name": "Confirmed source pause preserves the disconnected gesture and extinguishes remote electronics",
+      "status": "PASS",
+      "evidence": {
+        "elapsed": 0.55
+      }
+    },
+    {
+      "name": "Browser O completes the other player’s native gesture while the owner remains paused",
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "name": "One fixed native ground object reuses one remote painter without a duplicate in the body",
+      "status": "PASS",
+      "evidence": {
+        "point": {
+          "x": 8480,
+          "y": 8848
+        },
+        "condition": 100,
+        "readyPainters": 1
+      }
+    },
+    {
+      "name": "A declared bounded position trace over the real client leaves the ground contact and pixels fixed",
+      "status": "PASS",
+      "evidence": {
+        "from": {
+          "x": 53,
+          "y": 0,
+          "z": 55,
+          "facing": 0,
+          "grounded": true,
+          "health": 100,
+          "cloaked": false
+        },
+        "to": {
+          "x": 55.10000000000008,
+          "y": 0,
+          "z": 55,
+          "facing": 0,
+          "grounded": true,
+          "health": 100,
+          "cloaked": false
+        }
+      }
+    },
+    {
+      "name": "A newly joined browser receives the retained ground mask baseline",
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "name": "Owner departure disposes the private ground texture and remote native painter",
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "name": "A new owner session retains, recovers and equips its own saved piece with real Isles transitions",
+      "status": "PASS",
+      "evidence": {
+        "retiredOwner": "p2",
+        "owner": "p4"
+      }
+    },
+    {
+      "name": "Declared head contacts replicate breakage; the observer’s real recovery command cannot take the owner’s piece",
+      "status": "PASS",
+      "evidence": {
+        "entry": "QA call to the production command gate at a declared contact"
+      }
+    },
+    {
+      "name": "Pure copies preserve exact body and optical pixels, pulse intensities and subsequent body output",
+      "status": "PASS",
+      "evidence": {
+        "copied": true,
+        "opaquePixels": 3958,
+        "bodyBefore": "f2f1778d521d8e325bee330a64554f1c74bb6f750da811071d77faefb1c6d074",
+        "bodyAfter": "f2f1778d521d8e325bee330a64554f1c74bb6f750da811071d77faefb1c6d074",
+        "opticsBefore": "40ed7ed0e9afd4110639e09f33a4492c7fa09dbf0242cb6d15083899a7804615",
+        "opticsAfter": "40ed7ed0e9afd4110639e09f33a4492c7fa09dbf0242cb6d15083899a7804615",
+        "intensityBefore": 0.28,
+        "intensityAfter": 0.28,
+        "laterBody": "f2f1778d521d8e325bee330a64554f1c74bb6f750da811071d77faefb1c6d074",
+        "controlBody": "f2f1778d521d8e325bee330a64554f1c74bb6f750da811071d77faefb1c6d074",
+        "laterOptics": "63366588bf3e5d74139b8e055c08101d4f34c56563d0388d68fca5c817ff5379",
+        "controlOptics": "63366588bf3e5d74139b8e055c08101d4f34c56563d0388d68fca5c817ff5379",
+        "controlBodyBefore": "f2f1778d521d8e325bee330a64554f1c74bb6f750da811071d77faefb1c6d074",
+        "controlOpticsBefore": "40ed7ed0e9afd4110639e09f33a4492c7fa09dbf0242cb6d15083899a7804615",
+        "controlBodyAfter": "f2f1778d521d8e325bee330a64554f1c74bb6f750da811071d77faefb1c6d074",
+        "controlOpticsAfter": "40ed7ed0e9afd4110639e09f33a4492c7fa09dbf0242cb6d15083899a7804615",
+        "laterIntensity": 0.28,
+        "controlIntensity": 0.28,
+        "opticsDifference": {
+          "differingPixels": 0,
+          "maxChannelDelta": 0
+        },
+        "rejectsOwnerCanvas": true,
+        "missing": [],
+        "normalGroundHash": "d9a531df68d16359e644ba24fb2ea8097d7547b580150cd59226773c0ca5dcc6"
+      }
+    }
+  ],
+  "reports": {
+    "networkCycle": {
+      "path": "cycle/verification.json",
+      "rawStatus": "FAIL",
+      "processExitCode": 1,
+      "note": "All9 functional checks passed. The added subsequent-optics SHA assertion used asymmetric Canvas readbacks and failed; the isolated diagnostic below resolves it without runtime changes."
+    },
+    "nativeCopy": {
+      "path": "native-copy/verification.json",
+      "rawStatus": "PASS",
+      "processExitCode": 0,
+      "diagnostics": {
+        "subsequentOpticsHashEqual": true,
+        "differingPixels": 0,
+        "maxChannelDelta": 0
+      }
+    },
+    "twoBrowserHosts": {
+      "path": "two-ui-partial/verification.json",
+      "rawStatus": "FAIL",
+      "passedChecks": 2,
+      "note": "Partial only: Chromium Target crashed. No completed two-UI cycle is claimed."
+    }
+  },
+  "runtimeSourcesIdentical": true,
+  "harnessChanges": [
+    "tests/browser/isles-biomask-peer-v3.fixture.tsx",
+    "scripts/qa-isles-biomask-peer-v3.mjs"
+  ],
+  "groundOriginalSha256": "d9a531df68d16359e644ba24fb2ea8097d7547b580150cd59226773c0ca5dcc6",
+  "limitations": [
+    "The final functional owner is the production Node client and actual1/60s Isles lifecycle adapter, not a second graphical UI.",
+    "Positions, ground contacts and head impacts are explicit QA inputs; this is not evidence of live enemy combat or physical travel.",
+    "Realtime production clients are exercised by the separate protocol test; this browser recipe uses the real local WebSocket service.",
+    "No target-device performance, remote biomask audio or cinematic1:1 fidelity is certified."
+  ],
+  "errors": []
+}

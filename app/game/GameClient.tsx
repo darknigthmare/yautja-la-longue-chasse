@@ -8,6 +8,15 @@ import { HuntFieldAudioProviderV275 } from "./HuntFieldAudioContextV275";
 import { inspectPlayerProstheticsV1, playerProstheticsEffectsV1, playerProstheticsSavePatchV1, settlePlayerProstheticsHuntV1, transactPlayerProstheticsV1, type PlayerProstheticsCommandV1, type PlayerWorkshopPresenceV1 } from "./systems/playerProstheticsV1";
 import { playerHomeworldWorkshopPresenceV1, playerShipWorkshopPresenceV1, type PlayerMedicalStationObserverV1 } from "./systems/playerProstheticsAccessV1";
 import PlayerMedicalReturnNoticeV1 from "./PlayerMedicalReturnNoticeV1";
+import { hunterBiomaskIdentityV2 } from "./systems/biomaskIdentityV2";
+import type { ReserveCaptureBiomaskReconcileCommandV4 } from './systems/biomaskReserveReconciliationV4';
+import { homeworldBiomaskWorkshopPresenceV2, shipBiomaskWorkshopPresenceV2,
+  type BiomaskWorkshopObserverV2, type BiomaskWorkshopPresenceV2 } from "./systems/biomaskWorkshopAccessV2";
+import { applyBiomaskWorkshopV2, initializeBiomaskCampaignV2, registerBiomaskPieceV2,
+  type BiomaskFlightV2, type BiomaskSortieReportV2, type BiomaskWorkshopCommandV2,
+  type BiomaskWorkshopContextV2 } from "./systems/biomaskCampaignV2";
+import { prepareCampaignBiomaskV2, readCampaignBiomaskFlightV2, recordCampaignBiomaskCheckpointV2,
+  settleCampaignBiomaskV2, abandonCampaignBiomaskV2, forfeitCampaignBiomaskV2 } from "./biomaskCampaignBridgeV2";
 import { huntCargoWasExtractedV1 } from "./systems/huntRetreatV1";
 import { preySectorLabelR4 } from "./systems/huntPreyIntersectorR4";
 import { settlePitCareerWin } from "./systems/pitCampaignCareerSave";
@@ -206,6 +215,8 @@ import { captureShipBoardingResumeV4, matchingShipBoardingResumeV4, boardingResu
   type ShipBoardingResumeV4 } from './systems/shipBoardingResumeV4';
 import { captureShipBoardingNativeResumeV13, boardingNativeResumeCanAdvanceV13 } from './systems/shipBoardingNativeResumeV13';
 import { prepareShipBoardingNativeCheckpointV14 } from './systems/shipBoardingCampaignCheckpointV14';
+import { prepareBoardingBiomaskDepartureV3, commitBoardingBiomaskCheckpointV3, settleBoardingBiomaskV3, abandonLegacyBoardingBiomaskV3,
+  type BoardingBiomaskPatchV3 } from './systems/biomaskBoardingV3';
 import { prepareSpaceTravelContactSettlementV15 } from './systems/shipBoardingCampaignSettlementV15';
 import type { BoardingNativeConfigurationV14 } from './systems/shipBoardingNativeResumeV14';
 import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingApproachV2, type BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
@@ -578,6 +589,7 @@ const PitCanvas = React.lazy(() => import("./PitExperienceV79"));
 const PitNarrativeTrials = React.lazy(() => import("./PitNarrativeTrials"));
 const ShipHub = React.lazy(() => import("./ShipHub"));
 const ProstheticsWorkshopPanelV1 = React.lazy(() => import("./ProstheticsWorkshopPanelV1"));
+const BiomaskWorkshopPanelV2 = React.lazy(() => import("./BiomaskWorkshopPanelV2"));
 const PlayerAnchorage = React.lazy(() => import("./PlayerAnchorage"));
 const BuriedCradleScene = React.lazy(() => import('./BuriedCradleScene'));
 const BuriedCradleApproach = React.lazy(() => import('./BuriedCradleApproach'));
@@ -733,15 +745,20 @@ interface UnreadableHuntRecoveryV2 extends Pick<ActiveHuntSession,
   supportKind: HuntSupportFlightConfigurationV2['lease']['kind'];
   fieldSupplyRevision?: number;
   fieldSupplyRunId?: string;
+  biomaskRevisionV2?: number;
+  biomaskRunIdV2?: string;
 }
 
 interface HuntRetirementReportsV3 {
+  biomaskReportV2?: BiomaskSortieReportV2;
   supportReport?: HuntSupportSortieReportV2;
   fieldSupplyReport?: FieldSupplyReportV3;
-  renounce?: Pick<UnreadableHuntRecoveryV2, 'supportRevision' | 'fieldSupplyRevision' | 'fieldSupplyRunId'>;
+  renounce?: Pick<UnreadableHuntRecoveryV2, 'supportRevision' | 'fieldSupplyRevision' | 'fieldSupplyRunId' | 'biomaskRevisionV2' | 'biomaskRunIdV2'>;
 }
 
 interface HuntResumePayload {
+  biomaskFlightV2?: BiomaskFlightV2;
+  biomaskAppearanceV2?: HunterAppearance;
   snapshot: JsonObject | null;
   retryCheckpoint: JsonObject | null;
   insertionPlan?: PlanetInsertionPlan;
@@ -789,6 +806,7 @@ function huntConfiguration(save: SaveGame, gauntletVariantId: string, elapsed = 
     prostheticsV1: save.prostheticsV1 ? save.prostheticsV1 as unknown as JsonObject : null,
     loadout: save.loadout as unknown as JsonObject,
     appearance: save.appearance as unknown as JsonObject,
+    biomaskAppearanceV2: campaignAppearanceV146(save) as unknown as JsonObject,
     gauntletVariantId: captureHuntGauntletV142(gauntletVariantId,save.profile.rankId,save.gauntletV134?.claimedStudies??[]),
     visualOptions: {
       screenShake: save.settings.screenShake,
@@ -809,9 +827,15 @@ function normalizeHuntConfiguration(
   if (medical.status !== "ready" && medical.status !== "legacy") return null;
   if (!readCampaignHuntSupportFlightV2(baseSave, configuration).ok) return null;
   if (!readCampaignFieldSupplyFlightV3(baseSave, configuration).ok) return null;
+  const biomaskDepartureV2 = readCampaignBiomaskFlightV2(baseSave, configuration);
+  if (!biomaskDepartureV2.ok) return null;
   const inventory = configuration.inventory;
   const loadout = configuration.loadout;
   const appearance = configuration.appearance;
+  const frozenBiomaskAppearanceV2 = configuration.biomaskAppearanceV2;
+  if (frozenBiomaskAppearanceV2 !== undefined && !isJsonObject(frozenBiomaskAppearanceV2)) return null;
+  if (biomaskDepartureV2.flight && (!isJsonObject(frozenBiomaskAppearanceV2) ||
+      hunterBiomaskIdentityV2(normalizeHunterAppearanceV146(frozenBiomaskAppearanceV2)) !== biomaskDepartureV2.flight.maskId)) return null;
   const visualOptions = configuration.visualOptions;
   const insertion = normalizePlanetInsertionPlan(configuration.insertion);
   if (
@@ -840,7 +864,7 @@ function normalizeHuntConfiguration(
     ...(configuration.prostheticsV1 !== undefined ? { prostheticsV1: medical.state } : {}),
     inventory,
     loadout,
-    appearance,
+    appearance: frozenBiomaskAppearanceV2 ?? appearance,
     settings: {
       ...baseSave.settings,
       difficultyId: sidecar.difficultyId,
@@ -1213,6 +1237,12 @@ function campaignAppearanceV146(save: SaveGame): HunterAppearance {
   return outfit ? normalizeHunterAppearanceV146(outfit.appearance) : save.appearance;
 }
 
+/** Old archives bind their part to the recorded look, never to a later wardrobe selection. */
+function legacyHuntBiomaskIdentityV2(configuration: JsonObject | undefined): string | null {
+  const appearance = configuration?.biomaskAppearanceV2 ?? configuration?.appearance;
+  return isJsonObject(appearance) ? hunterBiomaskIdentityV2(normalizeHunterAppearanceV146(appearance)) : null;
+}
+
 /**
  * V147: the campaign Yautja for THE PIT personal slot: its name, the outfit
  * assigned to the Pit (else the campaign look) and its equipment. Read only.
@@ -1454,6 +1484,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     closeWorkshop: () => setTrophyWorkshop(null),
   });
   const medicalStationObserverRefV1 = useRef<PlayerMedicalStationObserverV1 | null>(null);
+  const [biomaskWorkshopOpenV2, setBiomaskWorkshopOpenV2] = useState(false);
+  const biomaskWorkshopObserverRefV2 = useRef<BiomaskWorkshopObserverV2 | null>(null);
+  const [biomaskWorkshopDisplayV2, setBiomaskWorkshopDisplayV2] = useState<{
+    ownerCreatedAt: string; presence: BiomaskWorkshopPresenceV2;
+  } | null>(null);
+  const registerBiomaskWorkshopObserverV2 = useCallback((observer: BiomaskWorkshopObserverV2 | null) => {
+    biomaskWorkshopObserverRefV2.current = observer;
+  }, []);
   const [medicalStationDisplayV1, setMedicalStationDisplayV1] = useState<{
     ownerCreatedAt: string; presence: PlayerWorkshopPresenceV1;
   } | null>(null);
@@ -2688,7 +2726,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // City choices are acknowledged only after durable storage confirms the write.
   // A failed write must not announce a completed investigation or apply a reward.
-  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "lifePathsV1" | "apprenticeMentorshipV2" | "badBloodPredationV2" | "badBloodNativeV3" | "codex" | "badlandsNativeV1" | "amengiCampaignV1" | "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "customizationV146" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "reserveCaptureExpeditionV2" | "reserveCaptureIntakeV2" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
+  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "biomaskCampaignV2" | "lifePathsV1" | "apprenticeMentorshipV2" | "badBloodPredationV2" | "badBloodNativeV3" | "codex" | "badlandsNativeV1" | "amengiCampaignV1" | "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "customizationV146" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "reserveCaptureExpeditionV2" | "reserveCaptureIntakeV2" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
     if (current.amengiCampaignV1?.activeRun && update.amengiCampaignV1 === undefined) {
@@ -2701,7 +2739,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Termine la sauvegarde du résultat de chasse avant de poursuivre le dossier.");
       return false;
     }
-    const updateSerialized = JSON.stringify({ lifePathsV1: update.lifePathsV1, apprenticeMentorshipV2: update.apprenticeMentorshipV2, badBloodPredationV2: update.badBloodPredationV2, badBloodNativeV3: update.badBloodNativeV3, codex: update.codex, badlandsNativeV1: update.badlandsNativeV1, amengiCampaignV1: update.amengiCampaignV1, supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, customizationV146: update.customizationV146, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, reserveCaptureExpeditionV2: update.reserveCaptureExpeditionV2, reserveCaptureIntakeV2: update.reserveCaptureIntakeV2, lastLooks: update.lastLooks, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, homeworldQuestsV244: update.homeworldQuestsV244, homeworldQuestsV245: update.homeworldQuestsV245, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, spaceBoardingJournalV2: update.spaceBoardingJournalV2, spaceBoardingResumeV4: update.spaceBoardingResumeV4, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, prostheticsV1: update.prostheticsV1, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
+    const updateSerialized = JSON.stringify({ biomaskCampaignV2: update.biomaskCampaignV2, lifePathsV1: update.lifePathsV1, apprenticeMentorshipV2: update.apprenticeMentorshipV2, badBloodPredationV2: update.badBloodPredationV2, badBloodNativeV3: update.badBloodNativeV3, codex: update.codex, badlandsNativeV1: update.badlandsNativeV1, amengiCampaignV1: update.amengiCampaignV1, supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, customizationV146: update.customizationV146, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, reserveCaptureExpeditionV2: update.reserveCaptureExpeditionV2, reserveCaptureIntakeV2: update.reserveCaptureIntakeV2, lastLooks: update.lastLooks, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, homeworldQuestsV244: update.homeworldQuestsV244, homeworldQuestsV245: update.homeworldQuestsV245, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, spaceBoardingJournalV2: update.spaceBoardingJournalV2, spaceBoardingResumeV4: update.spaceBoardingResumeV4, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, prostheticsV1: update.prostheticsV1, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
     const pending = pendingSocialWriteRef.current;
     if (reserveCapturePendingUpdateRefV1.current !== null && reserveCapturePendingUpdateRefV1.current !== updateSerialized) {
       setToast("Le geste de capture attend sa confirmation. Réessaie son enregistrement avant une autre action.");
@@ -2965,6 +3003,67 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return { ok: true, message: result.message };
   }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89,
     pendingHuntResult, persistSocialProgress, playerWorkshopPresenceV1, resumableHunt, screen, settingsOpen]);
+
+  const biomaskWorkshopContextV2 = useCallback((display = false): BiomaskWorkshopContextV2 => {
+    const current = saveRef.current;
+    const presence: BiomaskWorkshopPresenceV2 = hubLocation === "homeworld"
+      ? homeworldBiomaskWorkshopPresenceV2(current)
+      : hubLocation === "deck" ? display && biomaskWorkshopDisplayV2?.ownerCreatedAt === current.createdAt
+        ? biomaskWorkshopDisplayV2.presence : shipBiomaskWorkshopPresenceV2(biomaskWorkshopObserverRefV2.current?.() ?? null)
+        : { kind: "remote", inInteractionRange: false };
+    return { ...presence, ownerCreatedAt: current.createdAt,
+      active: sessionAliveRef.current && current.createdAt === entry.ownerCreatedAt && !newGamePhase &&
+        (screen === "armory" || screen === "customization"),
+      accessible: hubLocation !== "homeworld" || tribunalAccessV147(current.tribunalV147).city,
+      paused: !gameFocusedV89 || settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy,
+      huntActive: !!(pendingHuntResult || resumableHunt || activeHuntSessionRef.current || current.planetArrival ||
+        current.planetArrivalRun || current.spaceBoardingResumeV4 || current.reserveHuntV1?.active ||
+        current.reserveCaptureExpeditionV2 && current.reserveCaptureExpeditionV2.status !== "settled") };
+  }, [archiveRecoveryIssue, archiveTransferBusy, biomaskWorkshopDisplayV2, campaignSaveBusy, entry.ownerCreatedAt,
+    gameFocusedV89, hubLocation, newGamePhase, pendingHuntResult, resumableHunt, screen, settingsOpen]);
+
+  const openBiomaskWorkshopV2 = useCallback(() => {
+    const current = saveRef.current, context = biomaskWorkshopContextV2();
+    if (!context.active || context.paused) return;
+    const initialized = initializeBiomaskCampaignV2(current.biomaskCampaignV2, current.createdAt);
+    const maskId = hunterBiomaskIdentityV2(campaignAppearanceV146(current));
+    if (initialized.ok && initialized.state && maskId && !context.huntActive && !initialized.state.activeSortie) {
+      const registered = registerBiomaskPieceV2(initialized.state, { ownerCreatedAt: current.createdAt,
+        expectedRevision: initialized.state.revision, maskId });
+      if (!registered.ok || !registered.repeated && !persistSocialProgress({ biomaskCampaignV2: registered.state })) {
+        setToast(registered.ok ? "Le registre du biomask attend sa sauvegarde. Réessaie d’ouvrir l’établi." : registered.message); return;
+      }
+    }
+    setBiomaskWorkshopOpenV2(true);
+  }, [biomaskWorkshopContextV2, persistSocialProgress]);
+
+  const commitBiomaskWorkshopV2 = useCallback((command: BiomaskWorkshopCommandV2) => {
+    const current = saveRef.current, context = biomaskWorkshopContextV2();
+    if (!biomaskWorkshopOpenV2 || !context.active || context.paused || context.huntActive)
+      return { ok: false, message: "L’intervention attend la fin de la chasse et la disponibilité de la sauvegarde." };
+    const rescueRefusal = rescuePhysicalActivityRefusalR1EE(current);
+    if (rescueRefusal) return { ok: false, message: rescueRefusal };
+    const initialized = initializeBiomaskCampaignV2(current.biomaskCampaignV2, current.createdAt);
+    if (!initialized.ok || !initialized.state) return { ok: false, message: initialized.message };
+    const result = applyBiomaskWorkshopV2(initialized.state, command, context, current.profile.clanMarks);
+    if (!result.ok) return { ok: false, message: result.message };
+    if (!result.repeated && !persistSocialProgress({ biomaskCampaignV2: result.state,
+      profile: { ...current.profile, clanMarks: result.clanMarks } }))
+      return { ok: false, message: "L’intervention n’est pas confirmée dans la sauvegarde. Le devis reste à vérifier avant de réessayer." };
+    return { ok: true, message: result.message };
+  }, [biomaskWorkshopContextV2, biomaskWorkshopOpenV2, persistSocialProgress]);
+
+  const biomaskWorkshopV2 = <section className="panel" aria-label="Établi du biomask" data-biomask-workshop-entry-v2>
+    <h3>Établi du biomask</h3>
+    <p>Consulte les pièces enregistrées et l’intégrité du masque équipé. Les réparations se font au poste de l’armurerie du vaisseau ou à l’établi des Forges du monde natal.</p>
+    {!biomaskWorkshopOpenV2 ? <button type="button" className="alien-button" onClick={openBiomaskWorkshopV2}
+      disabled={!biomaskWorkshopContextV2(true).active || biomaskWorkshopContextV2(true).paused}>Ouvrir l’établi du biomask</button>
+      : <Suspense fallback={<p>Ouverture de l’établi…</p>}><BiomaskWorkshopPanelV2
+        state={save.biomaskCampaignV2} ownerCreatedAt={save.createdAt} appearance={campaignAppearanceV146(save)}
+        selectedMaskId={hunterBiomaskIdentityV2(campaignAppearanceV146(save))} clanMarks={save.profile.clanMarks}
+        context={biomaskWorkshopContextV2(true)} onCommand={commitBiomaskWorkshopV2}
+        onClose={() => setBiomaskWorkshopOpenV2(false)} /></Suspense>}
+  </section>;
 
   const elderRiteAvailable = useCallback((allowLifeOperation = false) => sessionAliveRef.current &&
     saveRef.current.createdAt === entry.ownerCreatedAt && screen === "clan-chronicle" &&
@@ -3998,14 +4097,20 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const prepared = prepareSpaceTravelContactSettlementV15(current, resolution, expectedContact);
     if (!prepared.accepted) { setToast(prepared.message); return false; }
     let boardingSupportPatch: BoardingSupportPatchV14 = {};
+    let boardingBiomaskPatch: BoardingBiomaskPatchV3 = {};
     if (resolution.kind === "boarding" && current.spaceBoardingResumeV4?.version === 3) {
       const support = settleBoardingSupportV14(current, expectedContact,
         current.spaceBoardingResumeV4.configuration, resolution.result, supportReports);
       if (!support.ok) { setToast(support.message); return false; }
       boardingSupportPatch = support.patch;
     }
+    if (resolution.kind === "boarding" && current.spaceBoardingResumeV4) {
+      const biomask = settleBoardingBiomaskV3(current, expectedContact, resolution.result, supportReports);
+      if (!biomask.ok) { setToast(biomask.message); return false; }
+      boardingBiomaskPatch = biomask.patch;
+    }
     // Route, passengers, journal and real support stock share one durable write.
-    if (!persistSocialProgress({ ...prepared.patch, ...boardingSupportPatch })) {
+    if (!persistSocialProgress({ ...prepared.patch, ...boardingSupportPatch, ...boardingBiomaskPatch })) {
       setToast('Contact non confirmé dans la sauvegarde. Le dernier relevé enregistré reste conservé ; réessaie.');
       return false;
     }
@@ -4174,7 +4279,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     const support = commitBoardingSupportCheckpointV14(current, contact, configuration, checkpoint);
     if (!support.ok) { setToast(support.message); return false; }
-    if (!persistSocialProgress({ ...support.patch, spaceBoardingResumeV4: checkpoint })) {
+    const biomask = commitBoardingBiomaskCheckpointV3(current, contact, configuration, checkpoint);
+    if (!biomask.ok) { setToast(biomask.message); return false; }
+    if (!persistSocialProgress({ ...support.patch, ...biomask.patch, spaceBoardingResumeV4: checkpoint })) {
       setToast("L’abordage attend la confirmation de sa sauvegarde. Réessaie depuis le dialogue de pause.");
       return false;
     }
@@ -4188,6 +4295,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (contact.direction === "attack") {
       const support = prepareBoardingSupportDepartureV14(saveRef.current, contact);
       if (!support.ok) { setToast(support.message); return; }
+      const biomask = prepareBoardingBiomaskDepartureV3(saveRef.current, contact);
+      if (!biomask.ok) { setToast(biomask.message); return; }
     }
     setSpaceTravelBoardingV1({ contact, fighting: true, result: null });
   };
@@ -4211,6 +4320,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // departure transaction; merely opening or cancelling the briefing spends nothing.
   const spaceBoardingSupportDepartureV14 = spaceTravelBoardingV1?.fighting && spaceTravelBoardingV1.contact.direction === "attack"
     ? prepareBoardingSupportDepartureV14(save, spaceTravelBoardingV1.contact) : null;
+  const spaceBoardingBiomaskDepartureV3 = spaceTravelBoardingV1?.fighting && spaceTravelBoardingV1.contact.direction === "attack"
+    ? prepareBoardingBiomaskDepartureV3(save, spaceTravelBoardingV1.contact) : null;
   const spaceTravelContactPromptV1 = spaceTravelContactV1 ? <SpaceTravelContactV1 contact={spaceTravelContactV1}
     disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || spaceTravelFightingV1}
     unsettled={!!spaceTravelUnsettledV1} resumeAvailable={!!resumeSpaceBoardingV4}
@@ -4232,7 +4343,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setToast("Cet abordage est engagé. Reprends la rencontre puis regagne physiquement le sas pour te replier.");
         return;
       }
-      if (persistSocialProgress({ spaceBoardingResumeV4: null })) {
+      const biomask = abandonLegacyBoardingBiomaskV3(current, stillPending);
+      if (!biomask.ok) { setToast(biomask.message); return; }
+      if (persistSocialProgress({ ...biomask.patch, spaceBoardingResumeV4: null })) {
         setToast("Point de reprise abandonné. Aucun trophée, navire ou crédit n'a été attribué.");
       }
     }}
@@ -5494,6 +5607,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setToast("Les services du clan sont fermés pendant l’exil. Le dossier de justice est accessible depuis le pont."); return;
       }
       if (pendingTrophyCommitRef.current) { setToast("Confirmez le rite en attente avant de changer d’installation."); return; }
+      setBiomaskWorkshopOpenV2(false);
+      setBiomaskWorkshopDisplayV2(next === "armory" && returnScreen === "deck" ? {
+        ownerCreatedAt: saveRef.current.createdAt,
+        presence: shipBiomaskWorkshopPresenceV2(biomaskWorkshopObserverRefV2.current?.() ?? null),
+      } : null);
       setMedicalStationDisplayV1(next === "medbay" && returnScreen === "deck" ? {
         ownerCreatedAt: saveRef.current.createdAt,
         presence: playerShipWorkshopPresenceV1(medicalStationObserverRefV1.current?.() ?? null),
@@ -5721,6 +5839,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     'ownerSaveCreatedAt' | 'missionId' | 'encounterRun' | 'runId' | 'sequence'> | null = activeHuntSessionRef.current,
     releaseContract = false, reports: HuntRetirementReportsV3 = {}): boolean => {
     if (!sessionAliveRef.current) return false;
+    if (pendingSocialWriteRef.current && !persistSocialProgress({})) return false;
     const current = saveRef.current;
     const hasArrival = !!(current.planetArrival || current.planetArrivalRun);
     const operations = current.clanShipOperations;
@@ -5728,10 +5847,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const residenceRelease = releaseContract && !!current.companionResidence &&
       (current.companionResidence.contacts.some(contact => contact.encounterRun !== null) ||
        current.companionResidence.members.some(member => member.deployment));
-    const terminal = !!reports.supportReport || !!reports.fieldSupplyReport;
+    const terminal = !!reports.supportReport || !!reports.fieldSupplyReport || !!reports.biomaskReportV2;
     const supportRelease = (releaseContract || terminal) && !!current.supportFacilitiesV2?.activeSortie;
     const fieldSupplyRelease = (releaseContract || terminal) && !!current.fieldSupplyV3?.activeSortie;
-    if (!hasArrival && !needsRelease && !residenceRelease && !supportRelease && !fieldSupplyRelease) return true;
+    const biomaskReleaseV2 = (releaseContract || terminal) && !!current.biomaskCampaignV2?.activeSortie;
+    if (!hasArrival && !needsRelease && !residenceRelease && !supportRelease && !fieldSupplyRelease && !biomaskReleaseV2 && !(releaseContract && expected)) return true;
     const arrival = current.planetArrival;
     if (!expected || current.createdAt !== expected.ownerSaveCreatedAt ||
         (hasArrival && (!arrival || arrival.status !== 'complete' || arrival.ownerCreatedAt !== current.createdAt ||
@@ -5758,7 +5878,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const live = activeHuntSessionRef.current;
     const configuration = latest.save?.configuration ?? (live?.runId === expected.runId ? live.configuration : undefined)
       ?? current.planetArrivalRun?.configuration;
-    if (terminal && (supportRelease && !reports.supportReport || fieldSupplyRelease && !reports.fieldSupplyReport)) {
+    if (terminal && (supportRelease && !reports.supportReport || fieldSupplyRelease && !reports.fieldSupplyReport || biomaskReleaseV2 && !reports.biomaskReportV2)) {
       setSaveFailure('save-conflict'); setToast('Le bilan de fin doit inclure tous les soutiens et consommables emportés.'); return false;
     }
     const support = supportRelease && configuration
@@ -5780,24 +5900,36 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast(fieldSupply?.message ?? 'Le retour des consommables doit être confirmé avant de retirer cette chasse.');
       return false;
     }
+    const biomaskV2 = biomaskReleaseV2 || releaseContract
+      ? reports.renounce?.biomaskRevisionV2 !== undefined && reports.renounce.biomaskRunIdV2 && releaseContract && !terminal
+        ? forfeitCampaignBiomaskV2(current, { runId: reports.renounce.biomaskRunIdV2, missionId: expected.missionId,
+          expectedRevision: reports.renounce.biomaskRevisionV2 })
+        : abandonCampaignBiomaskV2(current, configuration ?? {}, latest.save?.snapshot ?? null, expected.sequence + 1, reports.biomaskReportV2, false,
+          { runId: expected.runId, missionId: expected.missionId, maskId: legacyHuntBiomaskIdentityV2(configuration) })
+      : null;
+    if (biomaskV2 && !biomaskV2.ok || biomaskReleaseV2 && !biomaskV2?.state) {
+      setSaveFailure("save-conflict"); setToast(biomaskV2?.message ?? "Le biomask attend la confirmation de son retour."); return false;
+    }
     return persistSocialProgress({ planetArrival: null, planetArrivalRun: null,
       ...(released?.changed ? { clanShipOperations: released.state } : {}),
       ...(companions?.changed ? { companionResidence: companions.state } : {}),
       ...(support?.state ? { supportFacilitiesV2: support.state } : {}),
       ...(fieldSupply?.state ? { fieldSupplyV3: fieldSupply.state } : {}),
+      ...(biomaskV2?.state ? { biomaskCampaignV2: biomaskV2.state } : {}),
     });
   }, [persistSocialProgress, reconcileHuntWrite]);
 
-  const invalidateActiveHuntPersistence = useCallback((supportReport?: HuntSupportSortieReportV2, fieldSupplyReport?: FieldSupplyReportV3) => {
+  const invalidateActiveHuntPersistence = useCallback((supportReport?: HuntSupportSortieReportV2, fieldSupplyReport?: FieldSupplyReportV3,
+    biomaskReportV2?: BiomaskSortieReportV2) => {
     if (!sessionAliveRef.current) return;
     reconcileHuntWrite();
     const session = activeHuntSessionRef.current;
     // Managed normal hunts keep their durable retry point after death. Retiring
     // it here would strand the sortie register on a reload before choosing retry
     // or the failure report. Hardcore supplies the actual terminal scout state.
-    if ((session?.configuration.supportSortieV2 !== undefined || session?.configuration.fieldSupplyFlightV3 !== undefined) &&
-        !supportReport && !fieldSupplyReport) return;
-    if (!retireArrivalRecovery(session, false, { supportReport, fieldSupplyReport })) {
+    if ((session?.configuration.supportSortieV2 !== undefined || session?.configuration.fieldSupplyFlightV3 !== undefined || session?.configuration.biomaskFlightV2 !== undefined) &&
+        !supportReport && !fieldSupplyReport && !biomaskReportV2) return;
+    if (!retireArrivalRecovery(session, false, { supportReport, fieldSupplyReport, biomaskReportV2 })) {
       setToast('La fin de l’arrivée n’a pas pu être sauvegardée. Les archives de chasse restent conservées.'); return;
     }
     const result = session ? clearActiveHuntSave({ expectedRunId: session.runId, expectedSequence: session.sequence }) : { cleared: true, failure: null };
@@ -5813,15 +5945,19 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!sessionAliveRef.current || !expected || expected.ownerSaveCreatedAt !== current.createdAt) return false;
     const flight = readCampaignHuntSupportFlightV2(current, configuration);
     const fieldSupply = readCampaignFieldSupplyFlightV3(current, configuration);
+    const biomaskV2 = initializeBiomaskCampaignV2(current.biomaskCampaignV2, current.createdAt);
     if (!flight.ok || !fieldSupply.ok ||
         flight.flight && flight.flight.lease.missionId !== expected.missionId ||
         fieldSupply.flight && fieldSupply.flight.lease.missionId !== expected.missionId ||
-        !current.supportFacilitiesV2?.activeSortie && !current.fieldSupplyV3?.activeSortie) return false;
+        !biomaskV2.ok || biomaskV2.state?.activeSortie && biomaskV2.state.activeSortie.flight.lease.missionId !== expected.missionId ||
+        !current.supportFacilitiesV2?.activeSortie && !current.fieldSupplyV3?.activeSortie && !biomaskV2.state?.activeSortie) return false;
     setUnreadableHuntRecoveryV2({ ownerSaveCreatedAt: expected.ownerSaveCreatedAt, missionId: expected.missionId,
       encounterRun: expected.encounterRun, runId: expected.runId, sequence: expected.sequence,
       supportRevision: flight.flight ? current.supportFacilitiesV2?.revision : undefined, supportKind: flight.flight?.lease.kind ?? null,
       fieldSupplyRevision: fieldSupply.flight ? current.fieldSupplyV3?.revision : undefined,
-      fieldSupplyRunId: fieldSupply.flight?.lease.runId });
+      fieldSupplyRunId: fieldSupply.flight?.lease.runId,
+      biomaskRevisionV2: biomaskV2.state?.activeSortie ? biomaskV2.state.revision : undefined,
+      biomaskRunIdV2: biomaskV2.state?.activeSortie?.flight.lease.runId });
     setToast('Cette reprise est illisible. Conserve ses archives ou confirme son abandon sans récupérer les réserves non vérifiées.');
     return true;
   }, []);
@@ -5871,6 +6007,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const persistActiveHunt = useCallback(
     (payload: HuntPersistencePayload): ActiveHuntSaveV1 | null => {
       if (!sessionAliveRef.current) return null;
+      if (pendingSocialWriteRef.current && !persistSocialProgress({})) {
+        activeHuntWriteFailureRef.current = "write-failed"; return null;
+      }
       const session = activeHuntSessionRef.current;
       if (!session) return null;
 
@@ -5884,6 +6023,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         ),
       };
       session.configuration = configuration;
+      const biomaskCheckpointV2 = recordCampaignBiomaskCheckpointV2(saveRef.current, configuration, payload.snapshot, sequence);
+      if (!biomaskCheckpointV2.ok) {
+        activeHuntWriteFailureRef.current = "save-conflict";
+        setToast(biomaskCheckpointV2.message); return null;
+      }
       const savedAt = new Date().toISOString();
       const result = writeActiveHuntSave({
         version: ACTIVE_HUNT_SAVE_VERSION,
@@ -5905,11 +6049,17 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (result.persisted && result.save) {
         session.sequence = sequence;
         session.lastPersisted = result.save;
+        if (biomaskCheckpointV2.state && !biomaskCheckpointV2.repeated &&
+            !persistSocialProgress({ biomaskCampaignV2: biomaskCheckpointV2.state })) {
+          activeHuntWriteFailureRef.current = "write-failed";
+          setToast("Le checkpoint de chasse est conservé, mais l’état du biomask attend encore la confirmation de la campagne.");
+          return null;
+        }
       }
       if (result.failure === "stale-sequence" || result.failure === "stale-run" || result.failure === "protected-save") return null;
       return result.persisted ? result.save : session.lastPersisted;
     },
-    [reconcileHuntWrite],
+    [persistSocialProgress, reconcileHuntWrite],
   );
 
   const persistActiveHuntCheckpoint = useCallback((payload: HuntPersistencePayload): boolean => {
@@ -5943,6 +6093,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setHuntResumePayload({ snapshot: null, retryCheckpoint: null,
       supportSortieV2: readCampaignHuntSupportFlightV2(current, run.configuration).flight ?? undefined,
       fieldSupplyFlightV3: readCampaignFieldSupplyFlightV3(current, run.configuration).flight ?? undefined,
+      biomaskFlightV2: readCampaignBiomaskFlightV2(current, run.configuration).flight ?? undefined,
+      biomaskAppearanceV2: run.configuration.biomaskAppearanceV2 !== undefined ? runtime.appearance : undefined,
       insertionPlan: normalizePlanetInsertionPlan(run.configuration.insertion) ?? undefined,
       insertionRunId: arrival.runId,
       insertionShipId: isShipId(run.configuration.insertionShipId) ? run.configuration.insertionShipId : undefined,
@@ -6065,6 +6217,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!fieldSupplyDeparture.ok || !fieldSupplyDeparture.state || !fieldSupplyDeparture.flight) {
       setToast(fieldSupplyDeparture.message); return;
     }
+    const biomaskDepartureV2 = prepareCampaignBiomaskV2(runtimeSave, runId, selectedMission.id, campaignAppearanceV146(runtimeSave));
+    if (!biomaskDepartureV2.ok || !biomaskDepartureV2.state || !biomaskDepartureV2.flight) {
+      setToast(biomaskDepartureV2.message); return;
+    }
     const personalShipId = loadShipProgression(runtimeSave).selectedShipId;
     let arrival: PlanetArrivalState;
     try {
@@ -6076,6 +6232,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       difficultyId: runtimeSave.settings.difficultyId, configuration: { ...huntConfiguration(runtimeSave, hunterGauntlet.equippedId),
         supportSortieV2: supportDeparture.flight as unknown as JsonObject,
         fieldSupplyFlightV3: fieldSupplyDeparture.flight as unknown as JsonObject,
+        biomaskFlightV2: biomaskDepartureV2.flight as unknown as JsonObject,
         insertion: chosenInsertion as unknown as JsonObject, insertionShipId: personalShipId,
         ...(chosenInsertion.shipCloak ? { insertionEnergyRunId: runId } : {}) } };
     const cloakDebit = chosenInsertion.shipCloak
@@ -6096,6 +6253,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!persistSocialProgress({ planetArrival: arrival, planetArrivalRun: run,
       supportFacilitiesV2: supportDeparture.state,
       fieldSupplyV3: fieldSupplyDeparture.state,
+      biomaskCampaignV2: biomaskDepartureV2.state,
       ...(cloakDebit ? { shipInsertionEnergy: cloakDebit.state } : {}),
       ...(binding?.changed ? { clanShipOperations: binding.state } : {}),
       ...(companions.changed ? { companionResidence: companions.state } : {}),
@@ -6164,6 +6322,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return;
     }
 
+    const biomaskResumeV2 = recordCampaignBiomaskCheckpointV2(saveRef.current, resumableHunt.configuration,
+      resumableHunt.snapshot, resumableHunt.sequence);
+    if (!biomaskResumeV2.ok) {
+      offerUnreadableHuntRecoveryV2(resumableHunt, resumableHunt.configuration);
+      setToast(biomaskResumeV2.message); return;
+    }
     const claimed = claimActiveHuntSave(resumableHunt, createHuntRunId());
     if (!claimed.persisted || !claimed.save) {
       setResumableHunt(loadActiveHuntSave().save);
@@ -6171,6 +6335,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return;
     }
     const resumed = claimed.save;
+    if (biomaskResumeV2.state && !biomaskResumeV2.repeated &&
+        !persistSocialProgress({ biomaskCampaignV2: biomaskResumeV2.state })) {
+      setResumableHunt(resumed); setToast("La reprise est conservée. Confirme son état de biomask avant de retourner sur le terrain."); return;
+    }
     setPendingHuntResult(null);
     missionSettlementRef.current = false;
     activeHuntWriteFailureRef.current = null;
@@ -6193,6 +6361,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       retryCheckpoint: resumed.retryCheckpoint,
       supportSortieV2: readCampaignHuntSupportFlightV2(runtimeSave, resumed.configuration).flight ?? undefined,
       fieldSupplyFlightV3: readCampaignFieldSupplyFlightV3(runtimeSave, resumed.configuration).flight ?? undefined,
+      biomaskFlightV2: readCampaignBiomaskFlightV2(runtimeSave, resumed.configuration).flight ?? undefined,
+      biomaskAppearanceV2: resumed.configuration.biomaskAppearanceV2 !== undefined ? runtimeSave.appearance : undefined,
       insertionPlan: normalizePlanetInsertionPlan(resumed.configuration.insertion) ?? undefined,
       insertionRunId: resumed.runId,
       insertionShipId: isShipId(resumed.configuration.insertionShipId) ? resumed.configuration.insertionShipId : undefined,
@@ -6205,7 +6375,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     });
     void playSound("select");
     setScreen("mission");
-  }, [clearHuntSession, hunterGauntlet.equippedId, offerUnreadableHuntRecoveryV2, playSound, resumableHunt, retireArrivalRecovery, save]);
+  }, [clearHuntSession, hunterGauntlet.equippedId, offerUnreadableHuntRecoveryV2, persistSocialProgress, playSound, resumableHunt, retireArrivalRecovery, save]);
 
   useEffect(() => {
     if (!hydrated || arrivalStartupRef.current || !save.planetArrival) return;
@@ -6354,6 +6524,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (pendingTrophyCommitRef.current) { setToast("Un rite attend sa sauvegarde ; le résultat de chasse ne peut pas remplacer la campagne."); return; }
       // Runtime callbacks can race at a terminal frame. Settle this run once.
       if (!sessionAliveRef.current || missionSettlementRef.current) return;
+      if (pendingSocialWriteRef.current && !persistSocialProgress({})) {
+        setPendingHuntResult({ result, returnToDeck });
+        setToast("Le résultat attend la confirmation du dernier état du biomask. Réessaie son enregistrement depuis cet écran.");
+        return;
+      }
       if (reconcileMimicryAttemptV276()) {
         setPendingHuntResult({ result, returnToDeck });
         setToast("Le résultat de chasse est conservé. Réessaie sa sauvegarde pour confirmer aussi les réglages des pièges.");
@@ -6380,6 +6555,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setPendingHuntResult({ result, returnToDeck });
         setToast(fieldSupply.message); return;
       }
+      const biomaskV2 = settleCampaignBiomaskV2(current, session.configuration, result, session.sequence + 1,
+        { runId: session.runId, missionId: session.missionId, maskId: legacyHuntBiomaskIdentityV2(session.configuration) });
+      if (!biomaskV2.ok) {
+        setPendingHuntResult({ result, returnToDeck }); setToast(biomaskV2.message); return;
+      }
       const settled = applyMissionResult(current, result);
       if (settled.missionProgress[result.missionId]?.attempts !== current.missionProgress[result.missionId]?.attempts + 1) {
         setPendingHuntResult({ result, returnToDeck });
@@ -6388,7 +6568,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       }
       let next: SaveGame = { ...settled, planetArrival: null, planetArrivalRun: null,
         ...(support.state ? { supportFacilitiesV2: support.state } : {}),
-        ...(fieldSupply.state ? { fieldSupplyV3: fieldSupply.state } : {}) };
+        ...(fieldSupply.state ? { fieldSupplyV3: fieldSupply.state } : {}),
+        ...(biomaskV2.state ? { biomaskCampaignV2: biomaskV2.state } : {}) };
       // An identified Guardian strike carries its exact arm; generic failure
       // after Second Wind remains a torso trauma and never invents limb loss.
       // The first guided hunt and the supervised youth campaign remain protected.
@@ -6491,7 +6672,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       );
       void playSound(result.outcome === "success" ? "victory" : "defeat");
     },
-    [checkHuntSessionForSettlement, clearHuntSession, playSound, writeCampaignAfterMimicryV276, reconcileMimicryAttemptV276],
+    [checkHuntSessionForSettlement, clearHuntSession, persistSocialProgress, playSound, writeCampaignAfterMimicryV276, reconcileMimicryAttemptV276],
   );
 
   const updateSettings = useCallback(
@@ -7338,6 +7519,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!candidate) {
       const result = runReserveCaptureExpeditionCommandV2(current, command);
       if (!result.ok) { setCaptureExpeditionFailureV2(result.message); return false; }
+      if (result.repeated) {
+        setCaptureExpeditionFailureV2(""); setCaptureExpeditionMessageV2(result.message); return true;
+      }
       candidate = { commandKey, command, update: result.update, message: result.message };
       captureExpeditionCandidateRefV2.current = candidate;
     }
@@ -7369,6 +7553,26 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (session.snapshot?.checksum === payload.snapshot.checksum && session.elapsed === payload.elapsed) return true;
     return commitCaptureExpeditionV2(reserveCaptureCheckpointCommandV2(session, payload));
   }, [commitCaptureExpeditionV2]);
+  const returnFromUnavailableCaptureV3 = useCallback((runId: string) => {
+    const current = saveRef.current, session = current.reserveCaptureExpeditionV2;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || !session || session.status !== 'active' ||
+        session.config.sourceRunId !== runId || session.biomaskV3 !== undefined || captureExpeditionCandidateRefV2.current ||
+        reserveCapturePendingUpdateRefV1.current !== null || pendingSocialWriteRef.current || pendingTrophyCommitRef.current ||
+        pendingTerminalRunRef.current || campaignOperationRef.current || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy) return;
+    // The wrapper has mounted no simulation and changed no archive. Returning
+    // to the menu must preserve this conflicting historical save byte for byte.
+    sessionAliveRef.current = false; activeHuntSessionRef.current = null; ++archiveSelectionRef.current;
+    onMainMenu();
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, onMainMenu]);
+  const reconcileCaptureBiomaskV4 = useCallback((command: ReserveCaptureBiomaskReconcileCommandV4): boolean => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || settingsOpen || !gameFocusedV89 ||
+        archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || campaignOperationRef.current ||
+        captureExpeditionCandidateRefV2.current || reserveCapturePendingUpdateRefV1.current !== null || pendingSocialWriteRef.current ||
+        pendingTrophyCommitRef.current || pendingTerminalRunRef.current || captureExpeditionFinishRefV2.current ||
+        captureExpeditionSuspendRefV2.current) return false;
+    return commitCaptureExpeditionV2(command);
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, commitCaptureExpeditionV2, entry.ownerCreatedAt, gameFocusedV89, settingsOpen]);
   const finishCaptureExpeditionV2 = useCallback((result: HuntCaptureResultV2) => {
     const session = saveRef.current.reserveCaptureExpeditionV2;
     if (!session || session.status !== "active") { captureExpeditionFinishRefV2.current = null; return; }
@@ -7903,10 +8107,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             if (reserveCapturePendingUpdateRefV1.current !== null || captureExpeditionCandidateRefV2.current || session && session.status !== "settled") return;
             setCaptureExpeditionOpenV2(false); setCaptureExpeditionFailureV2(""); setCaptureExpeditionMessageV2("");
           }}
-          scene={captureExpeditionSessionV2?.status === "active" ? <ReserveCaptureExpeditionRunV2 key={captureExpeditionSessionV2.config.sourceRunId}
+          scene={captureExpeditionSessionV2?.status === "active" ? <ReserveCaptureExpeditionRunV2 key={`${captureExpeditionSessionV2.config.sourceRunId}:${captureExpeditionSessionV2.biomaskReconciliationV4?.appliedRevision ?? 0}`}
             save={save} appearance={campaignAppearanceV146(save)} session={captureExpeditionSessionV2}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy || !gameFocusedV89 || captureExpeditionWritePendingV2 || !!captureExpeditionFailureV2}
             onCheckpoint={checkpointCaptureExpeditionV2} onSuspend={suspendCaptureExpeditionV2} onFinish={finishCaptureExpeditionV2}
+            onUnavailableReturn={returnFromUnavailableCaptureV3}
+            onReconcileBiomaskV4={reconcileCaptureBiomaskV4}
             onPersistMimicryProgramV276={commitCaptureMimicryProgramV2}
             onResumeFailure={() => setCaptureExpeditionFailureV2("Le point de reprise de cette capture n’a pas pu être rétabli. Il reste conservé ; aucune nouvelle rencontre n’a remplacé cette expédition.")}
             createYautjaVocalAudio={createYautjaVocalAudio} onSound={playGameplaySound} onMusicContext={setHuntMusicContext} /> : undefined} /> :
@@ -8803,6 +9009,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   ? () => openLegacyFinaleR2("epilogue", legacyDeckSiteR2, "Archives du vaisseau personnel") : undefined}
                 onOpenAppearanceForge={() => openStationScreen("customization", "deck")}
                 onMedicalStationObserverV1={registerMedicalStationObserverV1}
+                onBiomaskWorkshopObserverV2={registerBiomaskWorkshopObserverV2}
                 onOpenMedbay={() => openStationScreen("medbay", "deck")}
                 onOpenTraining={() => openStationScreen("training", "deck")}
                 onOpenAirlock={() => {
@@ -9379,6 +9586,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 </div>
               </aside>
               <div className="armory-sections">
+                {!newGamePhase && biomaskWorkshopV2}
                 <section className="panel" data-testid="hunter-gauntlet-slot-v133" aria-label="Gauntlet équipé du chasseur">
                   <h3>Ordinateur de poignet · emplacement indépendant</h3>
                   <p>Gauntlet équipé : <strong>{gauntletByIdV132(hunterGauntlet.equippedId)?.name ?? "Jungle Hunter"}</strong>. Utilisé dans l&apos;aperçu du chasseur et la projection des guerres de clans. Cosmétique et lecture tactique seulement.</p>
@@ -9576,6 +9784,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               id="customization-title"
               onBack={() => newGamePhase ? void returnToMainMenu() : go(stationReturnScreen)}
             />
+            {!newGamePhase && biomaskWorkshopV2}
             {newGamePhase === "identity" && <section className="save-transfer" aria-label="Début de campagne jouable" data-new-game-identity>
               <h2>{save.profile.hunterName} · Première chasse</h2>
               <p>Ce checkpoint conserve l’ancien départ de campagne : personnalisation, briefing de Vey puis chasse en jungle. Aucun rite de jeunesse n’est attribué par ce raccourci historique. Pour commencer par la nurserie et poursuivre la formation Unblooded, crée une nouvelle partie dans un emplacement libre depuis le menu principal ; cette sauvegarde restera disponible.</p>
@@ -10544,6 +10753,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             insertionPlan={huntResumePayload?.insertionPlan}
             supportSortieV2={huntResumePayload?.supportSortieV2}
             fieldSupplyFlightV3={huntResumePayload?.fieldSupplyFlightV3}
+            biomaskFlightV2={huntResumePayload?.biomaskFlightV2}
             insertionRunId={huntResumePayload?.insertionRunId}
             insertionShipId={huntResumePayload?.insertionShipId}
             loyaltyCombatV26={verifiedLoyaltyCombatForHuntV26(
@@ -10561,7 +10771,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             onExplorationProgress={persistExplorationProgress}
             heritageFieldRoute={lineageField}
             onHeritageFieldReading={commitHeritageFieldReadingV152}
-            appearance={campaignAppearanceV146(activeMissionSave)}
+            appearance={huntResumePayload?.biomaskAppearanceV2 ?? campaignAppearanceV146(activeMissionSave)}
             heavyWearV146={activeMissionSave.customizationV146?.heavyWear}
             playerRecoverySpeedV1={playerProstheticsEffectsV1(activeMissionSave.prostheticsV1, activeMissionSave.createdAt).moveSpeedMultiplier}
             playerInjuryModeV1={inspectPlayerProstheticsV1(activeMissionSave.prostheticsV1, activeMissionSave.createdAt).state?.mode ?? "standard"}
@@ -10882,7 +11092,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               personalShipId: spacePersonalShipV159(save).owned ? spacePersonalShipV159(save).shipId : null,
               playerShipId: spacePersonalShipV159(save).shipId ?? undefined,
               boardingCrewCandidatesV6: eligibleShipBoardingCrewV6(save, spacePersonalShipV159(save).shipId),
-              ...(spaceBoardingSupportDepartureV14?.ok ? spaceBoardingSupportDepartureV14.configuration : {}) }}
+              ...(spaceBoardingSupportDepartureV14?.ok ? spaceBoardingSupportDepartureV14.configuration : {}),
+              ...(spaceBoardingBiomaskDepartureV3?.ok ? spaceBoardingBiomaskDepartureV3.configuration : {}) }}
             onComplete={result => concludeSpaceTravelBoardingV1(spaceTravelBoardingV1.contact, result)}
             onExit={() => setSpaceTravelBoardingV1(null)} />
         </Suspense>

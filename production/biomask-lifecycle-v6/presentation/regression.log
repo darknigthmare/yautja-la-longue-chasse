@@ -1,0 +1,44 @@
+✔ alpha bounds measure occupied pixel edges and leave source RGBA untouched (1.417515ms)
+✔ native image pixels map into the renderer placement, including offset full plates (0.234553ms)
+✔ full-canvas transparent padding is never a fallback collider and empty compact art is refused (1.08213ms)
+✔ ground collider follows the real ground fit once, at each scale and facing (1.489763ms)
+✔ no physical collider exists while worn or stowed, but the broken ground shell remains solid (0.253572ms)
+✔ fast crossing returns the first contact with the actual square projectile radius (0.336336ms)
+✔ rotated silhouette bounds do not acquire the empty corners of their world AABB (0.148234ms)
+✔ earlier cover/body and exact ties exclude mask contact; end-of-step contact is retained otherwise (0.172229ms)
+✔ invalid sweep values cannot produce a hit or alter the saved object (0.180282ms)
+✔ a ground impact reduces the same item only, without modifying an operation or actor health (0.623389ms)
+✔ broken ground shell remains recoverable and repeated impacts never repeat its failure (0.289736ms)
+✔ ground damage rejects a stale identity, moved item, invalid amount or transferred item (0.178659ms)
+✔ pickup boundary uses physical transfer: the item can break before the hand takes it, never after (0.24533ms)
+✔ the release boundary admits damage during the remaining drop animation, for Classic and Feral (0.410518ms)
+✔ paused recovery and serialized cursor keep condition and emit no repeated impact at resume (0.19952ms)
+✔ ground events use physical cues and the worn head-hit contract remains separate (0.243477ms)
+✔ ground roll is a world rotation about the source rim and lift stays in world pixels (3.293ms)
+✔ Hunt collider corners follow the exact lifted native matrix without moving its identity anchor (1.509143ms)
+✔ a lifted mask is hittable at its drawn altitude and no longer intercepts its old silhouette (0.348735ms)
+✔ pickup preserves every fitted pixel from the canonical ground pose in either hunter facing (6.398678ms)
+✔ saved pickup angle stays fixed during reach and eases to storage without a render clock (1.261881ms)
+✔ projection uses the saved operation clock and identifies each physical transfer (2.292693ms)
+✔ optical faults stay on the borders and reduced motion freezes their pattern (0.648807ms)
+✔ only the referenced hose-equipped mask emits air release, including reduced motion (0.318029ms)
+✔ hands meet the fitted mask at detach and seat in both facings and at every output scale (2.911776ms)
+✔ all six production body fits and both head families retain real rim contact (79.123856ms)
+✔ carried texture follows the actual grip and the registered drawing adapter applies fitting exactly once (1.42773ms)
+✔ ground pickup has real palm contact, planted feet and a continuous texture transfer (5.042345ms)
+✔ legacy full-canvas masks use the face rim rather than a transparent atlas corner (0.145449ms)
+✔ dropping a stored mask starts at the belt and never returns it to the face (0.502957ms)
+✔ vapor and damage balance their canvas scopes and remain bounded without random particle clocks (0.661045ms)
+✔ mechanical events map to bounded original synthesis and unknown events do not produce sound (0.350087ms)
+✔ native canvas roll inverts into world up around the measured grip and preserves source alpha (1.724477ms)
+✔ moving Isles contact follows altitude but retains ground ownership and refuses invalid motion (0.709388ms)
+✔ the actual scene mesh rolls around its grip and agrees with collision bounds at every billboard yaw (8.610998ms)
+✔ the actual scene cache ignores motion/ground/gesture but refreshes condition and observer palette (6.959371ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1776.66696

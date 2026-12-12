@@ -1,0 +1,25 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=3000",
+    "scripts/typecheck-biomask-targets-v4.mjs",
+    "--report",
+    "production/biomask-lifecycle-v5/typecheck/isles.json",
+    "app/game/IslesModeV1.tsx",
+    "app/game/isles/islesGroundMaskGeometryV5.ts",
+    "app/game/isles/islesLocalGroundMaskAudioV5.ts",
+    "app/game/isles/islesBiomaskV1.ts",
+    "app/game/isles/islesEquipmentV268.ts",
+    "app/game/isles/islesFreeHuntV1.ts",
+    "app/game/isles/islesPeopleV1.ts",
+    "app/game/isles/islesReverseHuntV1.ts",
+    "app/game/isles/islesSceneV1.ts",
+    "app/game/isles/islesShotContactV3.ts",
+    "app/game/isles/islesBiomaskSfxV4.ts",
+    "app/game/isles/islesRemoteBiomaskAudioV4.ts",
+    "tests/browser/isles-biomask-ground-v5.fixture.tsx"
+  ],
+  "exitCode": 0,
+  "seconds": 9.373,
+  "log": "production/biomask-lifecycle-v5/typecheck/isles.log"
+}

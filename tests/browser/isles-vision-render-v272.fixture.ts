@@ -33,11 +33,15 @@ const nativeColours: Record<VisionMode, [string, string]> = {
 const painter = {canvas: source, maskOpticsCanvas: optics, maskOpticsIntensity: 0,
   footAnchor: {x: .5, y: 436 / 512}, missingAssets: [] as string[],
   render(frame: ModularHunterCanvasFrame) {
-    const colours = nativeColours[frame.visionMode ?? "normal"];
+    // The fixture paints the four selectable visions; the native red view reuses the normal colours.
+    const requested = frame.visionMode ?? "normal", colours = nativeColours[requested === "native-red" ? "normal" : requested];
     sourceContext.clearRect(0, 0, 384, 512);
     sourceContext.fillStyle = colours[0]; sourceContext.fillRect(16, 32, 176, 448);
     sourceContext.fillStyle = colours[1]; sourceContext.fillRect(192, 32, 176, 448);
-  }, dispose() {},
+  },
+  // The fixture never detaches a biomask: nothing is painted into the separate object texture.
+  renderBiomaskObjectV3() { return false; },
+  dispose() {},
 };
 const map: IslesMapV1 = {id: "vision-v272", name: "Material fixture", width: 24, depth: 24, tileMeters: 1,
   kinds: [], heights: new Float32Array(), markers: {},

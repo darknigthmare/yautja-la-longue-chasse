@@ -1,0 +1,84 @@
+{
+  "checkedAtUtc": "2026-12-11T08:45:56.047968+00:00",
+  "branchHead": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+  "mainHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+  "mergeBase": "47e43fe35612d761af98f25980b3b424db43290c",
+  "simulation": {
+    "command": [
+      "git",
+      "merge-tree",
+      "--write-tree",
+      "--name-only",
+      "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+      "b897c8e2bb91bd59cf7956787c90b190a81ce984"
+    ],
+    "exitCode": 0,
+    "stdout": "e4b4c1785b563a8a9fa47f34fb3d969193c82e3d\n",
+    "stderr": ""
+  },
+  "simulatedTree": "e4b4c1785b563a8a9fa47f34fb3d969193c82e3d",
+  "conflictingPaths": [],
+  "conflictingPathCount": 0,
+  "changesOnMainSinceBase": [
+    {
+      "status": "A",
+      "path": "docs/audits/conversations-old-2026-12-11/CONCEPTS_CONNUS.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/audits/conversations-old-2026-12-11/README.md"
+    },
+    {
+      "status": "A",
+      "path": "docs/audits/conversations-old-2026-12-11/REMOTE_READBACK_C1_2026-12-11.json"
+    },
+    {
+      "status": "A",
+      "path": "docs/audits/conversations-old-2026-12-11/VERIFICATION.json"
+    }
+  ],
+  "metadataChecks": {
+    "mergeBase": {
+      "command": [
+        "git",
+        "merge-base",
+        "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+        "b897c8e2bb91bd59cf7956787c90b190a81ce984"
+      ],
+      "exitCode": 0,
+      "stdout": "47e43fe35612d761af98f25980b3b424db43290c\n",
+      "stderr": ""
+    },
+    "mainChanges": {
+      "command": [
+        "git",
+        "diff",
+        "--name-status",
+        "47e43fe35612d761af98f25980b3b424db43290c",
+        "b897c8e2bb91bd59cf7956787c90b190a81ce984"
+      ],
+      "exitCode": 0,
+      "stdout": "A\tdocs/audits/conversations-old-2026-12-11/CONCEPTS_CONNUS.md\nA\tdocs/audits/conversations-old-2026-12-11/README.md\nA\tdocs/audits/conversations-old-2026-12-11/REMOTE_READBACK_C1_2026-12-11.json\nA\tdocs/audits/conversations-old-2026-12-11/VERIFICATION.json\n",
+      "stderr": ""
+    },
+    "refs": {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "refs/remotes/origin/main"
+      ],
+      "exitCode": 0,
+      "stdout": "37ffd25699eb3b4a29ef3971822e6f19f207a86b\nb897c8e2bb91bd59cf7956787c90b190a81ce984\n",
+      "stderr": ""
+    }
+  },
+  "apiObservation": {
+    "source": "PR #319 metadata reported by the root agent during this turn",
+    "reportedHead": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+    "reportedBase": "47e43fe35612d761af98f25980b3b424db43290c",
+    "mergeable": false,
+    "qualification": "The API boolean disagrees with this content-merge simulation at the pinned Git commits. This does not establish GitHub merge eligibility, checks, branch rules or later remote state."
+  },
+  "worktreeAction": "No checkout, merge, source edit, index update, branch move or deployment. Fetch updated Git metadata only; merge-tree wrote an unreferenced simulated tree object."
+}

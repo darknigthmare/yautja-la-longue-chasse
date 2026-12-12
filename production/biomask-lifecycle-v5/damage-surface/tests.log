@@ -1,0 +1,36 @@
+✔ damage stages retain the existing integrity thresholds without a clock (1.84039ms)
+✔ visible source bounds replace the full-atlas classic box (25.048171ms)
+✔ all transparent holes and padding remain empty; partial alpha is never exceeded (8.925945ms)
+✔ only overlay ink is excluded from a measured lens contour (9.443624ms)
+✔ existing fracture branches stay deterministic and cumulative within the same piece (14.906947ms)
+✔ empty, invalid or unbounded pixel inputs cannot produce ghost marks (0.301183ms)
+✔ opaque optics are protected only for the exact existing local registration (0.54512ms)
+✔ SSR and an explicit missing source never enter the legacy geometric fallback (0.492382ms)
+✔ loaded image pixels are read once across opacity changes and all three cached stages (7.029581ms)
+✔ currentSrc, readiness, dimensions and explicit revision prevent stale source reuse (10.051319ms)
+✔ mutable canvases require a nonempty revision, and a new revision samples their new pixels (4.592012ms)
+✔ source crops match the complete destination placement and have separate cache identities (2.643219ms)
+✔ unreadable image failures are cached but recover after a source revision (3.714811ms)
+✔ reads are bounded to 512 pixels per side and entry eviction never mutates completed surfaces (67.693248ms)
+✔ pixel budget evicts large overlays before the entry-count limit is reached (1096.601812ms)
+✔ worn, carried and ground placements reuse one immutable pattern and preserve caller compositing (4.53156ms)
+✔ target context is balanced even when a draw throws, and invalid placements draw nothing (2.811693ms)
+✔ projection uses the saved operation clock and identifies each physical transfer (2.996209ms)
+✔ optical faults stay on the borders and reduced motion freezes their pattern (0.832783ms)
+✔ only the referenced hose-equipped mask emits air release, including reduced motion (0.336517ms)
+✔ hands meet the fitted mask at detach and seat in both facings and at every output scale (4.613043ms)
+✔ all six production body fits and both head families retain real rim contact (115.839195ms)
+✔ carried texture follows the actual grip and the registered drawing adapter applies fitting exactly once (1.794071ms)
+✔ ground pickup has real palm contact, planted feet and a continuous texture transfer (1.828332ms)
+✔ legacy full-canvas masks use the face rim rather than a transparent atlas corner (0.133651ms)
+✔ dropping a stored mask starts at the belt and never returns it to the face (0.488596ms)
+✔ vapor and damage balance their canvas scopes and remain bounded without random particle clocks (5.818682ms)
+✔ mechanical events map to bounded original synthesis and unknown events do not produce sound (0.267292ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1893.2109

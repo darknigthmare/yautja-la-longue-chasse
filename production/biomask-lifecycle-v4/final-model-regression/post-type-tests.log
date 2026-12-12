@@ -1,0 +1,42 @@
+✔ explicit unplayed capture adoption keeps37 and mounts only after the actual durable owner confirms (422.509353ms)
+✔ explicit snapshot100 capture adoption keeps37 and mounts only after the actual durable owner confirms (273.261025ms)
+✔ a stable ground mask keeps its exact coordinates and opaque native fields while the source archive remains immutable (287.19961ms)
+✔ a worn positive snapshot reconciled to zero uses the real V1 failure gesture and its recorded body position (285.302056ms)
+✔ an unplayed old departure reconciled to zero seeds the already broken shell as stowed (177.823796ms)
+✔ real quota failure keeps the original host blocked and retries the same adoption once (238.569317ms)
+✔ real readback failure keeps the original host blocked and retries the same adoption once (225.936415ms)
+✔ stale or foreign choices and writer-tampered source receipts are refused without changing the saved bytes (206.939585ms)
+✔ excluded lost keeps the historical source unchanged (93.240524ms)
+✔ excluded other identity keeps the historical source unchanged (91.311213ms)
+✔ excluded interrupted gesture keeps the historical source unchanged (95.775445ms)
+✔ excluded opaque mask keeps the historical source unchanged (90.803641ms)
+✔ excluded future registry keeps the historical source unchanged (93.596209ms)
+✔ excluded absent object keeps the historical source unchanged (92.44967ms)
+✔ oversized immutable-source preservation is refused before retaining a candidate or performing any write (295.818079ms)
+✔ corrupt and future adoption receipts remain protected at the real importer (200.198096ms)
+✔ only explicit public mechanical cues cross the boundary; Feral has no hose release or private HUD audio (8.129899ms)
+✔ real lifecycle events use native rig heights and retain the actual ground point after the pickup cursor disappears (2.224896ms)
+✔ closed, byte-bounded envelopes reject internal sounds, invalid profiles, history, owner IDs and accessors (2.128911ms)
+✔ sender drops unavailable calls and bounds starts while retaining one immediate owner stop (0.510546ms)
+✔ fresh events bind exact identity/session/revision and consume stale, future, foreign or already used sequences (2.953248ms)
+✔ confirmed pause blocks events without consulting interpolated phases; unpause never replays the prior batch (1.024566ms)
+✔ late admission and old physical baselines create no audio history (0.706429ms)
+✔ the dispatcher skips join baselines and never infers an onset from a visual gesture, calibration or duplicate receipt (1.058067ms)
+✔ a later latch does not truncate an already audible air release; each expires at its own source deadline (0.455413ms)
+✔ stereo and attenuation use world metres; a ground impact remains at its contact when the owner moves (0.393329ms)
+✔ blocked autoplay and out-of-range events are consumed, with no deferred playback on unlock or approach (0.349624ms)
+✔ pause, hidden, owner stop, reconnect and disposal cannot cut another owner or resurrect a suspended sound (0.4268ms)
+✔ source pause, stale membership and a backwards observer clock establish silent baselines (0.181112ms)
+✔ peer and simultaneous sound budgets remain bounded without touching a local channel (0.332208ms)
+✔ two actual production WebSocket clients transmit physical cues once, exclude join replay and stop before the75ms state throttle (662.47674ms)
+✔ room coalescing publishes prerequisites before audio and excludes a newly joined seat from a pending event (4.601219ms)
+✔ production Realtime clients carry explicit cues, reject stale source sessions and never reannounce audio to a late peer (116.105407ms)
+✔ the real scene-audio channel crops elapsed synthesis and routes every source through its owned stereo bus to shared effects (2.049933ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13574.098698

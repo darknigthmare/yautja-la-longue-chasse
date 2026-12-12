@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "createdAtUtc": "2026-12-11T16:09:49.274332+00:00",
+  "head": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+  "status": "PASS_AFTER_CORRECTING_DOCUMENTED_MELEE_FALLBACK_EXPECTATIONS",
+  "node": "v24.24.0",
+  "modifiedSourceFiles": [
+    "tests/isles-parity-v268.test.mjs"
+  ],
+  "productCodeModified": false,
+  "finding": "Four pre-existing test cases assumed every zero-projectile-speed item was itself a melee weapon. The four documented support families use ordinary wristblades for melee. The production resolver and the pre-existing independent weapon-model gameplay contract both explicitly require that fallback.",
+  "supportIds": [
+    "wrist-gauntlet",
+    "wrist-shield",
+    "articulated-arm",
+    "recon-drone"
+  ],
+  "contractEvidence": [
+    {
+      "path": "app/game/data.ts",
+      "symbols": [
+        "WEAPONS"
+      ],
+      "detail": "Support roles: wrist control, directional protection, shoulder cannon stabilizer and flying reconnaissance."
+    },
+    {
+      "path": "app/game/systems/huntSystems.ts",
+      "symbols": [
+        "HUNTER_WEAPON_IDENTITIES",
+        "hunterMeleeWeaponFor"
+      ],
+      "detail": "Four support families have zero melee reach; the resolver explicitly selects wristblades."
+    },
+    {
+      "path": "tests/weapon-model-gameplay.test.mjs",
+      "test": "support activation expires in game time while ordinary melee remains available",
+      "detail": "Existing independent assertions explicitly require wristblades for all four IDs."
+    }
+  ],
+  "assertionsPreserved": [
+    "every equipped family still executes its real runtime scenario",
+    "at least one positive-damage hit",
+    "exact expected hit identity",
+    "finite ammunition launch for applicable projectile families",
+    "activation energy consumption for applicable non-support firing scenarios"
+  ],
+  "additionalSupportAssertions": [
+    "melee flag on every hit",
+    "stamina consumed on the melee request",
+    "support activation energy unchanged",
+    "ammunition unchanged",
+    "no launched support or projectile",
+    "equipped loadout unchanged",
+    "selected slot unchanged"
+  ],
+  "before": {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--max-old-space-size=900",
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "tests/isles-parity-v268.test.mjs"
+    ],
+    "exitCode": 1,
+    "log": "before.log",
+    "tests": 43,
+    "pass": 39,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 3143.684874,
+    "testSha256": "27f1027cdc92225cb84b624cb1f9a8d5676151090d2aab6e1b329876ec1078f5"
+  },
+  "after": {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--max-old-space-size=900",
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "tests/isles-shot-contact-v3.test.mjs",
+      "tests/isles-biomask-combat-v3.test.mjs",
+      "tests/isles-biomask-lifecycle-v1.test.mjs",
+      "tests/isles-parity-v268.test.mjs",
+      "tests/isles-biomask-sfx-v4.test.mjs",
+      "tests/isles-biomask-network-v3.test.mjs",
+      "tests/isles-native-pool-v269.test.ts"
+    ],
+    "environment": {
+      "GOMAXPROCS": "2",
+      "GOMEMLIMIT": "256MiB"
+    },
+    "exitCode": 0,
+    "log": "after-isles-regressions.log",
+    "tests": 125,
+    "pass": 125,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 15138.013353
+  },
+  "independentContract": {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--max-old-space-size=900",
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "tests/weapon-model-gameplay.test.mjs"
+    ],
+    "environment": {
+      "GOMAXPROCS": "2",
+      "GOMEMLIMIT": "256MiB"
+    },
+    "exitCode": 0,
+    "log": "weapon-model-contract.log",
+    "tests": 20,
+    "pass": 20,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 471.779703
+  },
+  "lint": {
+    "command": [
+      "node",
+      "--max-old-space-size=700",
+      "node_modules/eslint/bin/eslint.js",
+      "tests/isles-parity-v268.test.mjs"
+    ],
+    "exitCode": 0,
+    "log": "eslint.log"
+  },
+  "diffCheck": {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "tests/isles-parity-v268.test.mjs"
+    ],
+    "exitCode": 0,
+    "log": "diff-check.log"
+  },
+  "sourceSha256": {
+    "tests/isles-shot-contact-v3.test.mjs": "fb480e0293d12f86f2a66019ceb669187a30ea1615a008b070cf6eb0525919c5",
+    "tests/isles-biomask-combat-v3.test.mjs": "8bc3544b05385813ef62233eb747a9242661eaac69abfc811c9982e8062e06f9",
+    "tests/isles-biomask-lifecycle-v1.test.mjs": "0a88b01e601e0491aa05bb3540fdee12d63bc5483fc8278e51dc23de22f7bcac",
+    "tests/isles-parity-v268.test.mjs": "b1be2661e982531db8070e44dd0a8812013f86225ce5811d48646e27d96ef61e",
+    "tests/isles-biomask-sfx-v4.test.mjs": "f2f96ea373c972eab380caf12df68306744e9056ca4affc1ad2a73bcf2dc23e0",
+    "tests/isles-biomask-network-v3.test.mjs": "0102d21a4c9647fe8682f2460cbe644885ab358ce16e47f5fcf46832356a8c1e",
+    "tests/isles-native-pool-v269.test.ts": "4c5e678aa4755fbc98a76b76fb4591f1c9aeac37ea90c7db206c2eb04575d9f1",
+    "tests/weapon-model-gameplay.test.mjs": "1d35058dae4f8bd1a1d8365ab20ed4c880a8642e1d4cd2d68fd0d40517dee892",
+    "app/game/data.ts": "b9a1f74bb0824a92f73e2d73ba10f91c0efb3d17c3932542642abb99fa1e7846",
+    "app/game/systems/huntSystems.ts": "4540ae7235d7708446a7607db9121f2b3bf79e496d24ccfa3f291f6f913753d2",
+    "app/game/isles/islesEquipmentV268.ts": "12e98e7e18e8c77a53d112e281e7a2b097e7dc16949121da3a0938267ab9be8b"
+  },
+  "logs": {
+    "diff-check.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "before.log": {
+      "bytes": 8172,
+      "sha256": "95f06cc377347f300f173c51b1224d49597295067ccf5d0d7cc50610f81d6016"
+    },
+    "eslint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial-runtime-unavailable.log": {
+      "bytes": 1366,
+      "sha256": "4ead6ce6f24a58b33d5c9e8ea43ecb07a31de3bcafa81ae300284395c8edf934"
+    },
+    "after-isles-regressions.log": {
+      "bytes": 13110,
+      "sha256": "7670f94b82dba3fe5ca43c4dd4e6b395f53af19cbee60144ba0bd4026a8c198d"
+    },
+    "weapon-model-contract.log": {
+      "bytes": 2226,
+      "sha256": "3838dceb243695590cc405bce155326b47914e3f72ca659e9ae382df3bd372e7"
+    }
+  },
+  "limits": [
+    "No whole-project build, browser or artistic review is claimed by this report.",
+    "This correction verifies ordinary melee with a support selected, not the separate support-activation feature in the Isles.",
+    "The initial attempt failed before tests because the old temporary dependency directory no longer existed; its raw log is preserved.",
+    "Historical reports and failed test logs are unchanged."
+  ]
+}

@@ -1,0 +1,30 @@
+✔ legacy packets keep their original fields and absent or null motion stays at rest (3.865131ms)
+✔ V6 transport retains exact rotation, velocities, lift and serialized fractional step (0.826194ms)
+✔ recovery carries the resting angle across the pickup transfer without keeping ground motion on the carried item (1.206688ms)
+✔ closed V6 shapes refuse damage, owner, source and repair instructions at every new boundary (1.04192ms)
+✔ invalid motion, future versions and impossible operation combinations cannot replace an admitted item condition (5.954939ms)
+✔ accessors and exotic motion records are refused before a getter or serializer can run (0.791202ms)
+✔ UTF-8 packet budgets reserve 512 bytes for V6 while enforcing the complete envelope and the legacy ceiling (1.65961ms)
+✔ confirmed motion samples are held without interpolating ground, predicting a bounce or consuming remainder (1.143011ms)
+✔ pause and late baseline preserve sleeping angle and exact moving state without manufacturing events (0.739764ms)
+✔ membership and clone boundaries isolate foreign condition and motion from the local owned state (1.907943ms)
+✔ remote ground geometry receives its own motion copy while the native bitmap and world anchor remain stable (2.048505ms)
+✔ room and realtime decoders carry the same read-only V6 payload and reject actor-targeted material commands (1.836446ms)
+✔ actual room clients relay V6 motion, paused resume and a sleeping late baseline without replaying sound or modifying local wear (964.442897ms)
+✔ bounded biomask envelopes retain exact condition, operation and fixed terrain point without shared references (3.162093ms)
+✔ closed network shapes reject owner commands, sources, impossible phases and unbounded numbers (0.816389ms)
+✔ membership, exact appearance, revision and monotonic source clocks reject stale or cross-owner mask packets (2.766306ms)
+✔ gesture interpolation stays between received samples inside one phase and never crosses a disconnect latch alone (2.011539ms)
+✔ pause holds the received simulation phase; a baseline restores ground condition without replaying a gesture (1.02308ms)
+✔ remote native frames carry exact physical state and one owner-bound fixed ground object (1.961083ms)
+✔ old presentation parsers still accept unchanged frames and ignore the additive mask message (320.517117ms)
+✔ two actual WebSocket clients relay the cycle, late join baseline and reconnect without sharing ownership (1966.170569ms)
+✔ two production realtime clients preserve confirmed phases, late replay and same-id reconnect session boundaries (138.909087ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5028.881239
