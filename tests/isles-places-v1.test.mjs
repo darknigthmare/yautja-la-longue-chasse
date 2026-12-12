@@ -110,6 +110,11 @@ test('places carry their own props: a school, a farm, a harbour, warehouses, a s
   // Coherence: no school bus on the docks, no forklift at school, no playground in the warehouses.
   assert.equal(counts(around('5.1'))['playground'] ?? 0, 0);
   assert.equal(counts(around('2.7'))['traffic-light'] ?? 0, 0, 'pas de feu à la ferme');
+  // A paved yard is the ground of its place: the stalls of the fair stand on its tarmac, not only vans.
+  const fair = around('6.3', 40), yard = fair.filter(t => t.kind === 'road' && !t.mark), onYard = counts(yard);
+  assert.ok(yard.length > 500, 'la foire a une place pavée : ' + yard.length);
+  assert.ok(['market-stall', 'kiosk', 'tent', 'umbrella'].filter(prop => onYard[prop] > 0).length >= 3, 'foire : ' + JSON.stringify(onYard));
+  assert.ok(Object.values(onYard).reduce((sum, n) => sum + n, 0) / yard.length > 0.02, 'la place de la foire est meublée');
   const ashgrove = counts(around('1N.4'));
   for (const prop of ['car', 'taxi', 'traffic-light', 'street-tree', 'bus-stop']) assert.equal(ashgrove[prop] ?? 0, 0, prop + ' dans la ville abandonnée');
 });

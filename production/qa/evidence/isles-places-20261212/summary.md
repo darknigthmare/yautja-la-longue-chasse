@@ -36,3 +36,18 @@ Story : ISLES-PLACES-20261212. Captures prises avec `node scripts/perf-isles-arc
 - Navigateur : le jeu charge avec les nouvelles données à Harvest Flats (2.7) et à l'autel de Verdant (9.1), sans erreur de page.
 - **Non vu à l'écran** : aucune des 17 espèces ni aucun des 18 métiers n'a été identifié sur une capture. La recette a cherché
   une vache et un gnou près de ces deux lieux et n'en a trouvé aucun.
+
+## Troisième passe : places pavées (foire, port, quai, parking)
+
+Avant, le sol pavé d'une foire ou d'un port était traité comme une rue : seuls quelques véhicules y étaient posés
+(la foire 6.3 ne montrait qu'un fourgon). Une tuile de route sans marque dans un lieu est maintenant sa place pavée
+et reçoit les objets du lieu.
+
+| Fichier | Lieu | Ce qu'on y voit |
+|---|---|---|
+| `fair-6.3.png` | Fête foraine (6.3) | étals, tentes, kiosque, parasol, mât et drapeau, bancs, poubelles, lampadaires |
+| `port-5.2.png` | Port (5.2) | camions, conteneurs, touret de câble, chariot élévateur, piles de caisses |
+| `beach-4.13.png` | Plage (4.13) | parasol, transats, cabines, bancs, poubelles, lampadaires, voiture, palmiers |
+
+Défaut vu et laissé : la cour du centre commercial (6.1) reste vide sur la capture ; l'aéroport (4.16), la marina (4.12),
+l'église (7.3) et le ranch (14.3) ont été capturés mais pas regardés.

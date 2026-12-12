@@ -10,8 +10,9 @@ export type {IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
 import {islesUndergroundAtV1, islesUndergroundBandTilesV1, islesUndergroundTileV1, type IslesUndergroundPlaceV1, type IslesUndergroundRegistryV1} from "./islesUndergroundV1";
 import {ISLES_PROP_GROUND_V1, ISLES_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
 
-/** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place (the corner of a junction is pavement). */
-export type IslesTileMarkV1 = 1 | 2 | 3;
+/** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place, 4 carriageway left in the colour of the road (a village lane); the corner of a junction is pavement.
+ * A road tile of a place without a mark is its paved yard: a fairground, a quay, a car park. */
+export type IslesTileMarkV1 = 1 | 2 | 3 | 4;
 const PAVE_MARK: Record<IslesPaveV1, IslesTileMarkV1> = {walk: 1, corner: 1, crossing: 2};
 
 type Point = [number, number];
@@ -409,7 +410,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       if (lx < 2 || lz < 2) {
         // A crossing on each side of a junction, in towns, in line with the pavements.
         if (kind === "town" && ((lx < 2 && (lz === 2 || lz === cell - 1)) || (lz < 2 && (lx === 2 || lx === cell - 1)))) last.pave = "crossing";
-        last.asphalt = paved;
+        last.lane = true; last.asphalt = paved;
         return up(ground(street));
       }
       const cx = Math.floor(Math.round(dx) / cell), cz = Math.floor(Math.round(dz) / cell);
@@ -445,7 +446,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       // Pedestrian crossings on the four sides of a junction, one tile in two painted; avenues keep theirs at the same places.
       const across = lx < 6 && lz >= 5 && (lz === 6 || lz === block - 2) && lx % 2 === 0, along = lz < 5 && lx >= 6 && (lx === 7 || lx === block - 2) && lz % 2 === 0;
       if (across || along) last.pave = "crossing";
-      last.asphalt = true;
+      last.lane = true; last.asphalt = true;
       return ground("road");
     }
     const bx = Math.floor(x / block), bz = Math.floor(z / block), pick = hash2(bx, bz, seed + 61);
@@ -464,7 +465,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   }
 
   // What compute() learnt about the last tile, for the prop that stands on it.
-  const last: {shape: Shape | null; edge: number; pave?: IslesPaveV1; asphalt?: boolean} = {shape: null, edge: 99};
+  const last: {shape: Shape | null; edge: number; pave?: IslesPaveV1; asphalt?: boolean; lane?: boolean} = {shape: null, edge: 99};
   /** Kind of zone a tile of a shape belongs to: the nearest anchor that reaches it, or null in the wild. */
   const zoneStampAt = (shape: Shape, tx: number, tz: number): string | null => {
     let best: string | null = null, nearest = Infinity;
@@ -477,12 +478,12 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   /** A tile and the prop on it. Props stand only on open, flat ground: never on a road, in water or on a building. */
   function computeTile(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1; mark?: IslesTileMarkV1} {
     if (underground && tz >= surfaceDepth) return tx < 0 || tx >= width || tz >= depth ? water : islesUndergroundTileV1(underground, tx, tz, seed);
-    last.shape = null; last.edge = 99; last.pave = undefined; last.asphalt = false;
+    last.shape = null; last.edge = 99; last.pave = undefined; last.asphalt = false; last.lane = false;
     const t = compute(tx, tz);
     const shape = last.shape as Shape | null, pave = t.kind === "road" ? last.pave as IslesPaveV1 | undefined : undefined;
-    const marked = pave ? {...t, mark: PAVE_MARK[pave]} : last.asphalt && t.kind === "road" ? {...t, mark: 3 as IslesTileMarkV1} : t;
+    const marked = pave ? {...t, mark: PAVE_MARK[pave]} : last.lane && t.kind === "road" ? {...t, mark: (last.asphalt ? 3 : 4) as IslesTileMarkV1} : t;
     if (!living?.props || !shape || !ISLES_PROP_GROUND_V1.has(t.kind) || t.height !== t.base) return marked;
-    const prop = islesPropAtV1(living.props, {tx, tz, seed, islandId: baseId(shape.id), stamp: zoneStampAt(shape, tx, tz), roadEdge: last.edge, street: t.kind === "road", pave});
+    const prop = islesPropAtV1(living.props, {tx, tz, seed, islandId: baseId(shape.id), stamp: zoneStampAt(shape, tx, tz), roadEdge: last.edge, street: t.kind === "road" && (last.lane || !!pave), pave});
     return prop ? {...marked, prop} : marked;
   }
 
