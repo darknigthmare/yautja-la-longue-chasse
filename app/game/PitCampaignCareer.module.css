@@ -19,3 +19,6 @@
 .rules { border-inline-start: 2px solid #927b4d; padding-inline-start: .8rem; color: #e0d9c6; }
 .root .depart { background: transparent; margin-block-start: .6rem; }
 .receipt button + button { margin: .4rem; }
+.roll { padding-inline-start: 1.5rem; border-inline-start: 2px solid #8bd1ac; color: #b9efcf; }
+.roll li { padding: .2rem; }
+.refusal { border-inline-start: 3px solid #f59d79; color: #ffe4d5; background: #422b24; padding: .6rem 1rem; }

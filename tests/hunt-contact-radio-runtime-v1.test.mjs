@@ -12,7 +12,7 @@ const source=homeworldSceneSsrV78();
 const harness=reserveCaptureCampaignV2({source,key:"contact-radio-runtime-v1"});
 const file=path.resolve("app/game/HuntCanvas.tsx");
 const text=fs.readFileSync(file,"utf8")+
-  "\nexport {makeEnemy,makeGameState,updateRegularEnemy,updateHuntContactRadioV1,captureCheckpoint,serializeActiveHuntCheckpoint,deserializeActiveHuntCheckpoint,restoreCheckpoint};\n";
+  "\nexport {makeEnemy,makeGameState,updateRegularEnemy,updateHuntContactRadioV1,radioGuardCueV1,captureCheckpoint,serializeActiveHuntCheckpoint,deserializeActiveHuntCheckpoint,restoreCheckpoint};\n";
 const code=ts.transpileModule(text,{fileName:file,compilerOptions:{target:ts.ScriptTarget.ES2022,
   module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText
   .replace(/\bimport\.meta\.url\b/g,JSON.stringify(pathToFileURL(file).href));
@@ -201,4 +201,102 @@ test("older relayed coordinates never overwrite a more recent search memory or r
   state.elapsed=2;runtime.updateHuntContactRadioV1(state);
   assert.equal(state.contactRadioV1.messages[2].acknowledgedAt,2);
   assert.deepEqual(state.aiBrains.D,before);
+});
+
+/** Keep the native Vey constructors, AI, collisions and checkpoint writers.
+ * The declared ground strip only removes incidental cover from the route. */
+function searchScene() {
+  const state=scene();
+  state.world={...state.world,platforms:[],pits:[],covers:[]};
+  const observation=originate(state);
+  state.player.x=7000;
+  return {state,observation};
+}
+
+test("Vey receivers walk distinct sectors and only a returned visit informs their sender",()=>{
+  const {state,observation}=searchScene();
+  state.elapsed=.8;
+  runtime.updateHuntContactRadioV1(state);
+  const visitors=state.enemies.slice(1);
+  const targets=visitors.map(actor=>radio.huntRadioOrderV1(state.contactRadioV1,actor.id));
+  assert(targets.every(Boolean));
+  assert.notEqual(targets[0].x,targets[1].x);
+  assert.equal(runtime.radioGuardCueV1(state,visitors[0]),"Fouille");
+  const starts=visitors.map(actor=>actor.x);
+  const cell=()=>radio.huntRadioCellV1(state.contactRadioV1,"A",observation.id);
+  for(let tick=1;tick<=30*35;tick++){
+    state.elapsed=.8+tick/30;
+    runtime.updateHuntContactRadioV1(state);
+    for(const enemy of visitors){
+      const before=enemy.x;
+      runtime.updateRegularEnemy(state,enemy,mission,1/30);
+      assert(Math.abs(enemy.x-before)<=enemy.moveSpeed/30+1e-6,"the walk and return never snap to a patrol edge");
+    }
+    if(tick===15){
+      assert.deepEqual(cell(),{phase:"search",reports:[]});
+      assert(visitors.every((actor,index)=>actor.x<starts[index]));
+    }
+    if(cell().phase==="reported")break;
+  }
+  assert.equal(cell().phase,"reported");
+  assert.equal(cell().reports.length,2);
+  assert.equal(runtime.radioGuardCueV1(state,state.enemies[0]),"Retours reçus");
+  for(const [index,actor] of visitors.entries()){
+    const receipt=state.contactRadioV1.messages.find(m=>m.recipient===actor.id);
+    assert.deepEqual(receipt.observation,observation);
+    assert(Math.abs(receipt.sector.checkedX-targets[index].x)<=12);
+    assert(receipt.sector.checkedAt>receipt.acknowledgedAt);
+    assert(receipt.sector.reportedAt+1e-6>=receipt.sector.checkedAt+.8);
+    assert.deepEqual(state.aiBrains[actor.id].lastKnownTarget,observation.position);
+  }
+  assert.equal(state.contactRadioV1.messages.length,2);
+});
+
+test("walls, pits and elevated observations cannot produce a fictitious ground visit",()=>{
+  for(const obstruction of ["wall","pit","height"]){
+    const {state}=searchScene();
+    const visitor=state.enemies[1];
+    // Put every candidate behind the obstruction while retaining the live A→B link.
+    visitor.x=state.enemies[0].x+500;
+    if(obstruction==="wall")state.world.platforms=[{x:visitor.x-16,y:0,width:8,height:state.world.floorY,collision:"solid"}];
+    if(obstruction==="pit")state.world.pits=[{x:visitor.x-16,width:8}];
+    if(obstruction==="height")visitor.y-=200;
+    state.elapsed=.8;
+    runtime.updateHuntContactRadioV1(state);
+    assert.equal(state.contactRadioV1.messages[0].receivedAt,.8,obstruction);
+    assert.equal(radio.huntRadioOrderV1(state.contactRadioV1,visitor.id),null,obstruction);
+    assert.equal(state.contactRadioV1.messages[0].sector,undefined,obstruction);
+  }
+});
+
+test("a native search order survives both codecs and a new sight takes priority over its walk",()=>{
+  const {state,observation}=searchScene();
+  state.elapsed=.8;
+  runtime.updateHuntContactRadioV1(state);
+  const snapshot=runtime.serializeActiveHuntCheckpoint(runtime.captureCheckpoint(state,"resume"),0);
+  assert(snapshot);
+  const order=radio.huntRadioOrderV1(state.contactRadioV1,"B");
+  assert(order);
+  assert(codec.decodeHuntCaptureNativeCheckpointV2(snapshot));
+  const decoded=runtime.deserializeActiveHuntCheckpoint(snapshot);
+  assert(decoded);
+  const resumed=runtime.restoreCheckpoint(state,decoded.checkpoint,"resume");
+  runtime.updateHuntContactRadioV1(resumed);
+  assert.deepEqual(radio.huntRadioOrderV1(resumed.contactRadioV1,"B"),order);
+  const visitor=resumed.enemies.find(enemy=>enemy.id==="B");
+  resumed.player.x=visitor.x+90;
+  visitor.facing=1;
+  resumed.elapsed+=1/30;
+  runtime.updateHuntContactRadioV1(resumed);
+  runtime.updateRegularEnemy(resumed,visitor,mission,1/30);
+  assert.equal(resumed.aiBrains.B.lostContactSeconds,0);
+  assert.notDeepEqual(resumed.aiBrains.B.lastKnownTarget,observation.position);
+  assert.equal(resumed.contactRadioV1.messages[0].sector.checkedAt,null);
+  for(const edit of [s=>{s.lane=99;},s=>{s.reportedAt=.8;},s=>{s.checkedX=2000;}]){
+    const bad=structuredClone(snapshot);
+    edit(bad.checkpoint.contactRadioV1.messages[0].sector);
+    bad.checksum=checksum(JSON.stringify(bad.checkpoint));
+    assert.equal(codec.decodeHuntCaptureNativeCheckpointV2(bad),null);
+    assert.equal(runtime.deserializeActiveHuntCheckpoint(bad),null);
+  }
 });

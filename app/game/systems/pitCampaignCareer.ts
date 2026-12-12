@@ -22,7 +22,7 @@ export interface PitCareerAttempt {
   leg: number;
   hp?: number;
   replay: boolean;
-  phase: "fight" | "between" | "lost" | "earned" | "unsaved" | "leave";
+  phase: "registered" | "fight" | "between" | "lost" | "earned" | "unsaved" | "leave";
 }
 
 export function startPitCareerAttempt(completed: number, eventIndex: number): PitCareerAttempt | null {

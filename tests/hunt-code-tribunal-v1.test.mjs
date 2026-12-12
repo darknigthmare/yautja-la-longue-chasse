@@ -10,7 +10,7 @@ const output = await build({
   },
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent",
 });
-const { applyMissionResult, defaultSave, MISSION_BY_ID } =
+const { applyMissionResult, applyTribunalActionToSaveV147, defaultSave, MISSION_BY_ID } =
   await import("data:text/javascript;base64," + Buffer.from(output.outputFiles[0].text).toString("base64"));
 
 const owner = "2026-12-05T10:00:00.000Z";
@@ -129,4 +129,27 @@ test("each infraction retains the sensor state at the instant of the act across 
   }
   const malformed = { ...report.honorEvents[0], maskRecordingV147: "true" };
   assert.equal(applyMissionResult(save, huntResult([malformed])).tribunalV147 ?? null, null);
+});
+
+test("SYS06 · a real hunt report exposes two independent local relays without copying knowledge", () => {
+  const report = huntResult(["a", "b"].map(target => ({
+    id: "infraction:kill-defenseless-or-unworthy:" + target, kind: "violation",
+    label: "Code rompu", value: -15, maskRecordingV147: true,
+  })));
+  const save = applyMissionResult(defaultSave(owner), report);
+  const [a, b] = save.tribunalV147.infractions;
+  const step = (s, action) => {
+    const { result, update } = applyTribunalActionToSaveV147(s, action, completedAt);
+    assert.equal(result.ok, true, result.message);
+    return { ...s, ...update };
+  };
+  const stopped = step(save, { type: "destroy-relay", infractionId: a.id, revision: 0 });
+  const sent = step(stopped, { type: "transmit-trace", infractionId: b.id, judge: "clan-elder",
+    traceId: b.traces[0].id, revision: 1 });
+  assert.equal(sent.tribunalV147.relay.events[1].source.target, "b");
+  assert.equal(sent.profile.honor, save.profile.honor);
+  assert.equal(sent.tribunalV147.trial, null);
+  assert.equal(applyTribunalActionToSaveV147(sent, {
+    type: "open-received-trial", infractionId: a.id, receipt: 2,
+  }, completedAt).result.ok, false);
 });

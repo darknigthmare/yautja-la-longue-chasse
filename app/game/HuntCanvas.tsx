@@ -2,6 +2,7 @@
 import { CLAN_LEADER_TENTACLE_V264, producedArsenalWristOwnerV264 } from "./hunterClanLeaderTentacleV266";
 import { createHuntContactRadioV1, cloneHuntContactRadioV1, queueHuntContactRadioV1,
   stepHuntContactRadioV1, restoreHuntContactRadioV1,
+  assignHuntRadioSectorV1, inspectHuntRadioSectorV1, huntRadioOrderV1, huntRadioCellV1, HUNT_RADIO_SEARCH_V1,
   type HuntContactRadioV1, type HuntRadioActorV1 } from "./systems/huntContactRadioV1";
 import { clanLeaderShoulderMountV265 } from "./hunterClanLeaderTentacleV265";
 import { usePlanetarySceneActivityV1 } from './PlanetaryClockContextV1';
@@ -236,9 +237,12 @@ import {normalizeHuntAccessibilityV112,DEFAULT_HUNT_GAMEPAD_V112,stepHoldToggles
   type HuntAccessibilityV112,type HoldToggleStateV112,type RitualAssistStateV112,type RitualAssistEventV112} from "./systems/huntAccessibilityV112";
 import { missionOpeningV78, missionActionTextV78 } from "./missionOpeningV78";
 import presentationStyles from "./HuntCanvas.module.css";
+import { paintHuntEnemyFacingV1, type FpsEnemyImagesV1 } from "./fps/fpsEnemyFacingV1";
+import { huntCrowdSidesV1, paintHuntCrowdBodyV1 } from "./fps/huntCrowdV1";
 import { canUseHuntFixedPostV1, drawHuntFirstPersonV1, HUNT_FIXED_POST_ACTIONS_V1, huntFirstPersonAimV1,
   huntFirstPersonCameraV1, huntFirstPersonPrimaryActionV1, huntFirstPersonUnavailableV1, huntFixedPostDisplacedV1, type HuntFirstPersonModeV1, type HuntFpsActorV1,
   projectHuntFirstPersonV1, type HuntFpsFrameV1, type HuntFpsPointV1 } from "./fps/huntFirstPersonV1";
+import { drawHuntFpsRockV1, loadHuntFpsReliefV1, type HuntFpsReliefV1 } from "./fps/huntPassageReliefV1";
 import { drawFpsHandsV1, fpsHandsAssetPathsV1, resolveFpsHandsLayoutV1, projectFpsHandsPointV1, type FpsHandsFrameV1 } from "./fps/fpsHandsV1";
 import { resolveFpsTargetingPresentationV1 } from "./fps/fpsTargetingPresentationV1";
 import { clearFpsHudBottomOcclusionV1, fpsHandsDiagnosticsV1, fpsHudBottomOcclusionV1,
@@ -550,6 +554,7 @@ import {
   environmentDecorPlacementsForMission,
   environmentGameplayPropForGeometryId,
   CINDER_FALLEN_HUNTER_MARKER_V19,
+  ENVIRONMENT_PROP_AVAILABLE_RUNTIME_ASSETS,
   environmentPropRuntimeUrlsForSector,
   type EnvironmentDecorPropPlacement,
   type EnvironmentPropRuntimeAsset,
@@ -1536,7 +1541,9 @@ interface AssetBank {
     fragment: HTMLImageElement | null; vapor: HTMLImageElement | null };
   insertionCompanions?: Partial<Record<ExpeditionMemberId, { appearance: HunterAppearance; loadout: Loadout; assets: AssetBank }>>;
   fpsHandsV1?: Record<string, HTMLImageElement | null>;
+  fpsEnemyViewsV1?: FpsEnemyImagesV1;
   fpsGroundV1?: HTMLImageElement | null;
+  fpsReliefV1?: HuntFpsReliefV1;
   background: HTMLImageElement | null;
   farLake: HTMLImageElement | null;
   hunterBodyFull: HTMLImageElement | null;
@@ -9416,7 +9423,7 @@ function drawHuntPods(context: CanvasRenderingContext2D, state: GameState, asset
 }
 
 function drawNativeHuntEnemyV1(context: CanvasRenderingContext2D, enemy: EnemyState,
-  state: GameState, mission: MissionDefinition, assets: AssetBank, reducedMotion: boolean): void {
+  state: GameState, mission: MissionDefinition, assets: AssetBank, reducedMotion: boolean, firstPerson = false, side = 0): void {
   const palette = mission.palette;
     const authoredActor = authoredActorForV1(state, enemy);
     const v8Enemy = ecologyV8EnemyForId(enemy.archetype);
@@ -9427,18 +9434,29 @@ function drawNativeHuntEnemyV1(context: CanvasRenderingContext2D, enemy: EnemySt
         ? (assets.enemyV7[v7Enemy.id] ?? null)
         : null;
     const image = sheetImage ?? enemySprite(enemy, mission, assets);
+    // At eye level the front contact must actually occlude the next one.
+    // Its anticipation pose and foot-braced motion carry the warning.
     const telegraphAlpha =
-      enemy.telegraph > 0 ? 0.72 + Math.sin(state.elapsed * 22) * 0.2 : 1;
+      enemy.telegraph > 0 && (!firstPerson || enemy.boss) ? 0.72 + Math.sin(state.elapsed * 22) * 0.2 : 1;
     const alpha =
       telegraphAlpha *
       (enemy.boss ? Math.max(0.18, state.bossThermalVisibility) : 1);
     const signature = enemyVisionSignature(enemy, state.elapsed);
     if (enemy.boss) signature.mud = 1 - state.bossThermalVisibility;
     let renderedAsAdultHydraV276 = false;
-    withVisionSignature(context, signature, () => {
+    const paintBody = () => withVisionSignature(context, signature, () => {
     const captureProfile = state.reserveCaptureV2?.config.actorId === enemy.id
       ? reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId) : null;
     const skullStudy = state.customLevel?.skullAnalogueV6?.skullId;
+    // Keep bespoke scripted actions, bosses and deaths on their own native
+    // art. A missing directional source must never replace a roster identity.
+    if (firstPerson && enemy.alive && !enemy.boss && !captureProfile && !skullStudy &&
+        (!authoredActor || authoredActorSpriteV1(authoredActor, enemy, state.elapsed).src === authoredActor.sprite.src)) {
+      const step = enemyAnimationFrame(enemy, state.elapsed);
+      const pose = step === 3 || step === 4 ? step : !reducedMotion && (step === 1 || step === 2) ? step : 0;
+      if (paintHuntEnemyFacingV1(context, enemy.authoredRosterIdV1 ?? enemy.archetype, enemy,
+        state.player.facing, side, pose, alpha, assets.fpsEnemyViewsV1 ??= {}, loadImage)) return;
+    }
     if ((state.badBloodNativeV3 || state.enforcerPursuitV5) && enemy.boss) {
       drawNativePredationTargetV3(context, state, assets.nativePredationV3, alpha, reducedMotion);
     } else if (enemy.boss && state.customLevel?.id === "earth-field-t-ny-skinner" &&
@@ -9518,6 +9536,12 @@ function drawNativeHuntEnemyV1(context: CanvasRenderingContext2D, enemy: EnemySt
       );
     }
     });
+    if (firstPerson) {
+      const bottom = enemy.y + enemy.height, center = enemy.x + enemy.width / 2;
+      const grounded = Math.abs(bottom - state.world.floorY) <= 3 || state.world.platforms.some(platform =>
+        center >= platform.x && center <= platform.x + platform.width && Math.abs(bottom - platform.y) <= 3);
+      paintHuntCrowdBodyV1(context, enemy, state.elapsed, reducedMotion, grounded, paintBody);
+    } else paintBody();
     if (state.reserveCaptureV2?.secure && enemy.id === state.reserveCaptureV2.config.actorId) {
       const captureProfile = reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId)!;
       context.save(); context.strokeStyle = '#b7d7b4'; context.lineWidth = 2;
@@ -9584,6 +9608,19 @@ function drawNativeHuntEnemyV1(context: CanvasRenderingContext2D, enemy: EnemySt
     const discoverySignal=corpseDiscoveryReactionV112(state.ecosystem,enemy.id,state.elapsed);
     if(enemy.alive&&discoverySignal)drawDiscoverySignalV112(context,discoverySignal,
       enemy.x+enemy.width/2,enemy.y-23);
+    if(enemy.active&&enemy.alive&&enemy.scanned&&!discoverySignal&&state.contactRadioV1?.messages?.length&&
+      Math.hypot(enemy.x-state.player.x,enemy.y-state.player.y)<=360&&
+      !huntStructuralBarrierV94({x:state.player.x+state.player.width/2,y:state.player.y+state.player.height/2},
+        {x:enemy.x+enemy.width/2,y:enemy.y+enemy.height/2},state.world.platforms)){
+      const cue=radioGuardCueV1(state,enemy);
+      if(cue){
+        const x=enemy.x+enemy.width/2,y=enemy.y-23;
+        context.save();context.font="bold 12px system-ui";context.textAlign="center";context.textBaseline="middle";
+        const width=context.measureText(cue).width+14;
+        context.fillStyle="#071715e8";context.fillRect(x-width/2,y-9,width,18);
+        context.fillStyle="#bcf8dd";context.fillText(cue,x,y);context.restore();
+      }
+    }
     if (enemy.alive && (enemy.hitFlash > 0 || enemy.scanned)) {
       context.strokeStyle =
         enemy.hitFlash > 0 ? "#ffffff" : `${palette.accent}cc`;
@@ -9904,7 +9941,11 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     (enemy.alive || enemy.deathAnimation > 0) && !state.huntRites.corpses.some(c => c.id === enemy.id && !c.erased))
     .map(enemy => ({ id: enemy.id, x: enemy.x, y: enemy.y, width: enemy.width, height: enemy.height,
       hostile: true, alive: enemy.alive, occluded: hidden({ x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 }),
-      paint: ctx => drawNativeHuntEnemyV1(ctx, enemy, state, mission, assets, reducedMotion) }));
+      paint: (ctx, side) => drawNativeHuntEnemyV1(ctx, enemy, state, mission, assets, reducedMotion, true, side) }));
+  if (actors.length > 1) {
+    const sides = huntCrowdSidesV1(camera, actors, state.boss.id);
+    for (const actor of actors) actor.side = sides.get(actor.id);
+  }
   for (const member of state.insertion.companions) {
     if (member.status === 'extracted') continue;
     const facade = { ...state, cameraX: member.x - VIEW_WIDTH / 2, insertion: { ...state.insertion, companions: [member] } };
@@ -9988,11 +10029,20 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     }
   }
   for (const cover of state.world.covers) actors.push({ ...cover, id: 'cover:' + cover.id, hostile: false, alive: false,
-    paint: ctx => drawNativeHuntCoverV1(ctx, cover, state, mission, assets, encounterRun) });
+    paint: ctx => {
+      const kind = state.brokenPillarIds.has(cover.id) ? "rubble" : "cover";
+      if (!cover.solid && assets.fpsReliefV1?.[kind] && !environmentGameplayPropForGeometryId(mission.id, cover.id, encounterRun) &&
+        drawHuntFpsRockV1(ctx, cover, kind, assets.fpsReliefV1[kind], mission.palette)) return;
+      drawNativeHuntCoverV1(ctx, cover, state, mission, assets, encounterRun);
+    } });
   for (const hazard of state.world.hazards) actors.push({ ...hazard, id: 'hazard:' + hazard.id, hostile: false, alive: false,
     paint: ctx => drawNativeHuntHazardV1(ctx, hazard, state, mission, assets, encounterRun, reducedMotion) });
   for (const zone of state.world.climbables) actors.push({ ...zone, id: 'climb:' + zone.id, hostile: false, alive: false,
-    paint: ctx => drawWorldClimbable(ctx, zone, assets, mission, mission.palette, encounterRun, state.player.canopySwing) });
+    paint: ctx => {
+      if (zone.kind === "rock-face" && assets.fpsReliefV1?.climb && !environmentGameplayPropForGeometryId(mission.id, zone.id, encounterRun) &&
+        drawHuntFpsRockV1(ctx, zone, "climb", assets.fpsReliefV1.climb, mission.palette)) return;
+      drawWorldClimbable(ctx, zone, assets, mission, mission.palette, encounterRun, state.player.canopySwing);
+    } });
   const escortConfig = state.customLevel?.escort, escort = state.customRuntimeV1?.escort;
   if (escortConfig && escort) {
     const holds = escortConfig.holds;
@@ -10150,7 +10200,7 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     (!!gearId || weapon.id !== "plasma-caster" || !state.energyWeaponsLocked);
   const nativeLock = laserActive && !gearId && weapon.id === "plasma-caster" ? state.plasmaLock : null;
   const lockTarget = nativeLock && actors.find(actor => actor.id === nativeLock.targetId && actor.alive && !actor.occluded);
-  const lockProjection = lockTarget && nativeLock ? projectHuntFirstPersonV1(camera, nativeLock.point) : null;
+  const lockProjection = lockTarget && nativeLock ? projectHuntFirstPersonV1(camera, nativeLock.point, lockTarget.side) : null;
   const lockPoint = lockProjection && lockProjection.x >= 0 && lockProjection.x <= camera.width &&
     lockProjection.y >= 0 && lockProjection.y <= camera.height ? lockProjection : null;
   const manualPoint = huntFirstPersonAimV1(camera, aim, actors.filter(actor => actor.hostile));
@@ -10163,8 +10213,9 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     ? Math.hypot(rangedPoint.x - eye.x, rangedPoint.y - eye.y) / NATIVE_FPS_PIXELS_PER_METRE_V1 : null;
   const laserColor = hunterLaserHex(appearance);
   // The actual firing endpoint remains manual until the simulation commits its lock.
-  const fireProjection = gearId ? projectHuntFirstPersonV1(camera, manualPoint)
-    : projectHuntFirstPersonV1(camera, p.aimPoint);
+  const fireSide = lockTarget && nativeLock && nativeLock.progress >= 1 ? lockTarget.side : manualTarget?.side;
+  const fireProjection = gearId ? projectHuntFirstPersonV1(camera, manualPoint, manualTarget?.side)
+    : projectHuntFirstPersonV1(camera, p.aimPoint, fireSide);
   const plasmaLock = lockPoint && nativeLock ? { point: { x: lockPoint.x, y: lockPoint.y }, progress: nativeLock.progress } : null;
   const targetingPose = resolveFpsTargetingPresentationV1({ width: camera.width, height: camera.height,
     seconds: state.elapsed, reticle: aim, firePoint: fireProjection ?? aim,
@@ -10195,6 +10246,8 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
       state.arsenal.slots[selectedSlot!].charges === 0 && !gearAttack)
       : !(handsWeapon.id === weapon.id && ["combistick", "smart-disc", "shuriken"].includes(handsWeapon.id) && p.weaponAmmo[p.activeWeaponSlot] === 0) };
   return { camera, seconds: state.elapsed, floorY: state.world.floorY, palette: mission.palette,
+    materials: state.customLevel?.materials, relief: assets.fpsReliefV1, passageWidth: state.world.width,
+    backdropParallax: state.customLevel?.backdrop?.imageParallax ?? .06,
     backdrop: assets.customBackdropV1 ?? assets.background, groundTexture: assets.fpsGroundV1, platforms: state.world.platforms, actors, segments, hands,
     projectiles: state.projectiles.filter(projectile => projectile.life > 0).map(projectile => ({ x: projectile.x, y: projectile.y,
       radius: projectile.radius, color: projectile.color, hostile: projectile.hostile })),
@@ -10250,6 +10303,7 @@ function renderGame(
     // Defer this material until the first passage, outside normal mission loading.
     if (assets.fpsGroundV1 === undefined) {
       assets.fpsGroundV1 = null;
+      assets.fpsReliefV1 = loadHuntFpsReliefV1(state.customLevel?.materials, ENVIRONMENT_PROP_AVAILABLE_RUNTIME_ASSETS, loadImage);
       void loadImage("/game/assets/fps/terrain-v1/surface.png").then(image => { assets.fpsGroundV1 = image; });
     }
     const spectral = createVisionCanvasContext(context, huntBiomaskVisionV1(state));
@@ -12916,6 +12970,40 @@ function contactRadioActorsV1(enemies:readonly EnemyState[]):HuntRadioActorV1[] 
     x:enemy.x+enemy.width/2,y:enemy.y+enemy.height/2,alive:enemy.alive,active:enemy.active,
     radio:enemyUsesContactRadio(enemy)}));
 }
+/** Ordinary ground walkers can only inspect a continuous segment on this
+ * floor. Sweep the entire hull so narrow walls cannot fall between samples. */
+function radioSectorReachableV1(state:GameState,enemy:EnemyState,x:number,y:number):boolean {
+  const {world}=state;
+  if(enemy.boss||enemy.moveSpeed<=0||Math.abs(enemy.y+enemy.height-world.floorY)>1||
+    Math.abs(enemy.y+enemy.height/2-y)>HUNT_RADIO_SEARCH_V1.floorTolerance)return false;
+  const leash=resolveAiMovementLeash("search",enemy.patrolLeft,enemy.patrolRight,world.width,enemy.width);
+  const desired=x-enemy.width/2;
+  if(desired<leash.left||desired>leash.right)return false;
+  const from=enemy.x+enemy.width/2;
+  if(world.pits?.some(pit=>Math.min(x,from)<pit.x+pit.width&&Math.max(x,from)>pit.x))return false;
+  return !overlapsSolidPlatform({x:Math.min(enemy.x,desired),y:enemy.y,
+    width:enemy.width+Math.abs(desired-enemy.x),height:enemy.height},world.platforms);
+}
+
+/** A scan shows the local actor's behaviour and a received reply, never
+ * another cell's route, occupancy or pending inspection. */
+function radioGuardCueV1(state:GameState,enemy:EnemyState):string|null {
+  const radio=state.contactRadioV1;
+  const last=radio.messages.find(m=>m.origin===enemy.id&&m.sector?.reportedAt!=null&&
+    radio.elapsed-m.sector.reportedAt<2.5);
+  if(last){
+    const cell=huntRadioCellV1(radio,enemy.id,last.observation.id);
+    if(cell?.reports.length)return cell.phase==="reported"?"Retours reçus":"Retour reçu";
+  }
+  const order=huntRadioOrderV1(radio,enemy.id);
+  if(!order)return null;
+  if(order.checked)return "Compte rendu";
+  const brain=state.aiBrains[enemy.id];
+  return brain?.mode==="search"&&brain.lastKnownTarget?.x===order.observed.x&&
+    brain.lastKnownTarget.y===order.observed.y&&brain.lostContactSeconds+1e-6>=radio.elapsed-order.observedAt
+    ? "Fouille":null;
+}
+
 /** Receive delayed contact once, before the ordinary enemy decision/movement.
  * Receipt and content already belong to the same checkpoint-owned update. */
 function updateHuntContactRadioV1(state:GameState):void {
@@ -12934,6 +13022,12 @@ function updateHuntContactRadioV1(state:GameState):void {
     state.aiBrains[ally.id]=received.mode==="search"
       ? {...received,lostContactSeconds:Math.max(received.lostContactSeconds,state.elapsed-message.observation.observedAt)}
       : received;
+    if(received.mode==="search"){
+      const profile=ecologyV8EnemyForId(ally.archetype);
+      const mobility=profile?ecologyV8RuntimeProfile(profile).mobility:undefined;
+      if(!mobility||mobility==="ground")state.contactRadioV1=assignHuntRadioSectorV1(
+        state.contactRadioV1,message.id,(x,y)=>radioSectorReachableV1(state,ally,x,y));
+    }
   }
 }
 
@@ -16715,6 +16809,13 @@ function updateRegularEnemy(
   const predatorContact = state.customLevel && ecologyProfile?.aggression === "predator" && !structuralOcclusion
     ? clamp(1 - targetDistance / (420 * Math.max(0.25, detectionMultiplier)), 0, 1) * clamp(cloakVisibility, 0, 1)
     : 0;
+  const searchOrder=senderUsesRadio&&state.contactRadioV1?.messages?.length&&previousBrain.mode==="search"&&
+    !investigatingInsertion&&(!mobility||mobility==="ground")
+    ? huntRadioOrderV1(state.contactRadioV1,enemy.id):null;
+  const pursuingOrder=searchOrder&&previousBrain.lastKnownTarget?.x===searchOrder.observed.x&&
+    previousBrain.lastKnownTarget.y===searchOrder.observed.y&&
+    previousBrain.lostContactSeconds+delta+1e-6>=state.elapsed-searchOrder.observedAt
+    ? searchOrder:null;
   const aiStep = stepAiBrain(previousBrain, {
     deltaSeconds: delta,
     elapsedSeconds: state.elapsed,
@@ -16737,7 +16838,8 @@ function updateRegularEnemy(
       (allyId) => state.aiBrains[allyId]?.mode === "engage",
     ).length,
     nearbyCovers,
-  }, aiConfig);
+  }, pursuingOrder&&!pursuingOrder.checked
+    ? {...aiConfig,searchSeconds:HUNT_RADIO_SEARCH_V1.budgetSeconds}:aiConfig);
   state.aiBrains[enemy.id] = aiStep.brain;
 
   if (aiStep.raisedAlert) {
@@ -16801,10 +16903,32 @@ function updateRegularEnemy(
     : ecosystemReaction?.response==="guard" ? discoveryDistance<90?discoveryAway:discoveryDistance>160?discoveryDirection:0
     : discoveryDistance<38?0:discoveryDirection;
   if(riteInvestigation&&riteInvestigation.until<=state.elapsed&&aiStep.brain.mode==='patrol')enemy.riteInvestigate=undefined;
+  // A sector affects walking only. Local evidence and direct contact always
+  // win, and the original remembered position stays the sole observation.
+  let sectorMove:-1|0|1|undefined;
+  if(pursuingOrder&&!pursuingOrder.checked&&!aiStep.hasDirectContact&&!inspectingRite&&
+    aiStep.brain.mode==="search"&&aiStep.brain.lastKnownTarget?.x===pursuingOrder.observed.x&&
+    aiStep.brain.lastKnownTarget.y===pursuingOrder.observed.y){
+    const dx=pursuingOrder.x-selfPosition.x;
+    sectorMove=0;
+    if(radioSectorReachableV1(state,enemy,pursuingOrder.x,pursuingOrder.observed.y)){
+      if(Math.abs(dx)>HUNT_RADIO_SEARCH_V1.arrivalRadius)sectorMove=dx>0?1:-1;
+      else state.contactRadioV1=inspectHuntRadioSectorV1(state.contactRadioV1,pursuingOrder.messageId,{
+        id:enemy.id,factionId:enemy.factionId,...selfPosition,alive:enemy.alive,active:enemy.active,radio:senderUsesRadio,
+      });
+    }
+  }
+  // A finished search can end outside the ordinary patrol leash. Walk back
+  // under the same collision rules instead of snapping to its boundary.
+  const returningFromSector=aiStep.brain.mode==="patrol"&&!inspectingRite&&!investigatingInsertion&&
+    (enemy.x<enemy.patrolLeft||enemy.x>enemy.patrolRight)&&
+    state.contactRadioV1?.messages?.some(m=>m.recipient===enemy.id&&m.sector&&
+      aiStep.brain.lastKnownTarget?.x===m.observation.position.x&&aiStep.brain.lastKnownTarget.y===m.observation.position.y);
   const moveIntent = mobility === "stationary" ? 0 : inspectingRite
     ? discoveryMove
     : investigatingInsertion ? Math.abs(selfPosition.x - investigationPoint.x) < 80 ? 0 : investigationPoint.x < selfPosition.x ? -1 : 1
-    : aiStep.intent.moveX;
+    : returningFromSector ? enemy.x<enemy.patrolLeft ? 1 : -1
+    : sectorMove??aiStep.intent.moveX;
   if (moveIntent !== 0) {
     enemy.facing = moveIntent;
   }
@@ -16903,8 +17027,10 @@ function updateRegularEnemy(
     enemy.width,
   );
   const nextX = clamp(enemy.x + enemy.velocityX * delta,
-    investigatingInsertion ? Math.min(movementLeash.left, investigationPoint.x - enemy.width / 2) : movementLeash.left,
-    investigatingInsertion ? Math.max(movementLeash.right, investigationPoint.x + enemy.width / 2) : movementLeash.right);
+    investigatingInsertion ? Math.min(movementLeash.left, investigationPoint.x - enemy.width / 2)
+      : returningFromSector ? Math.min(movementLeash.left,enemy.x) : movementLeash.left,
+    investigatingInsertion ? Math.max(movementLeash.right, investigationPoint.x + enemy.width / 2)
+      : returningFromSector ? Math.max(movementLeash.right,enemy.x) : movementLeash.right);
   // Hosted pits: ground fauna stops at the lip and turns back instead of walking on air.
   const pitAheadOfEnemy = mobility !== "flying" && state.world.pits?.some(pit =>
     nextX + enemy.width / 2 > pit.x && nextX + enemy.width / 2 < pit.x + pit.width);
@@ -23620,6 +23746,8 @@ export default function HuntCanvas({
                   visitedScreenIds={ui.visitedScreenIds}
                   objectiveLabel={ui.objective}
                   fieldPin={ui.wristcomp.pin}
+                  journal={ui.wristcomp.journal}
+                  elapsed={ui.elapsed}
                 />
               </>}
               </fieldset>

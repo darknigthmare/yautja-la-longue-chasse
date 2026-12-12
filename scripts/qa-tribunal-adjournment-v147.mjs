@@ -35,7 +35,7 @@ const server = createServer(async (request, response) => {
 });
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 const base = "http://127.0.0.1:" + server.address().port;
-const scenarios = [];
+const scenarios = [], relayChecks = [];
 let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE ?? "/usr/bin/chromium", args: ["--no-sandbox"] });
@@ -120,6 +120,44 @@ try {
     await page.reload();
     await page.locator("[data-tribunal-v147]").waitFor();
     assert.deepEqual((await read()).tribunalV147, judged.tribunalV147);
+    // The historical adjournment fixture and its eight captures remain separate.
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(base + "/?scenario=relay");
+    const dossier = page.locator("[data-tribunal-relay]");
+    const button = name => dossier.getByRole("button", { name, exact: true });
+    const unfold = () => dossier.locator("summary").click();
+    await unfold();
+    await failStorage();
+    await button("Transmettre").click();
+    await page.getByText("Écriture refusée. Le relais et les accusés restent inchangés.", { exact: true }).waitFor();
+    assert.equal((await read()).tribunalV147.relay, undefined);
+    await allowStorage();
+    await button("Transmettre").click();
+    await button("Comparaître sur accusé").waitFor();
+    const [receipt] = (await read()).tribunalV147.relay.events;
+    assert.equal(receipt.judge, "clan-elder");
+    await button("Détruire le relais").click();
+    await button("Annuler").click();
+    assert.equal((await read()).tribunalV147.relay.events.length, 1);
+    await button("Détruire le relais").click();
+    await button("Confirmer la destruction").click();
+    await dossier.locator("summary").filter({ hasText: "détruit" }).waitFor();
+    await page.reload();
+    await unfold();
+    await button("L'Adjudicator").click();
+    await dossier.getByText("Aucune pièce reçue par cette autorité.", { exact: true }).waitFor();
+    assert.equal(await button("Transmettre").count(), 0);
+    assert.equal(await button("Comparaître sur accusé").count(), 0);
+    await button("Un Elder du clan").click();
+    await dossier.getByText("Accusé n° 1", { exact: true }).waitFor();
+    const archive = (await read()).tribunalV147.relay.events;
+    assert.deepEqual(archive[0], receipt);
+    assert.equal(archive[1].type, "destroyed");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
+    await button("Comparaître sur accusé").press("Enter");
+    await page.getByRole("button", { name: "Entendre l'accusation", exact: true }).waitFor();
+    assert.equal((await read()).tribunalV147.trial.summonsReceipt, 1);
+    relayChecks.push({ viewport, receipt: receipt.judge, rejectedWrite: true, destroyed: true, resumed: true });
     assert.deepEqual(errors, []);
     assert.deepEqual(httpErrors, []);
     await context.close();
@@ -129,7 +167,7 @@ try {
     screenshots.push({ file: name, sha256: hash(await readFile(resolve(output, name))) });
   await writeFile(resolve(output, "verification.json"), JSON.stringify({
     scope: "Isolated production HonorTribunalPanel, prepared campaign, actual reducers and localStorage persistence. Not a complete GameClient or physical hearing traversal.",
-    executedAt: new Date().toISOString(), browser: browser.version(), scenarios, screenshots, sourceHashes,
+    executedAt: new Date().toISOString(), browser: browser.version(), scenarios, relayChecks, screenshots, sourceHashes,
   }, null, 2) + "\n");
   console.log(JSON.stringify({ passed: scenarios.length, captures: screenshots.length, output }, null, 2));
 } finally {

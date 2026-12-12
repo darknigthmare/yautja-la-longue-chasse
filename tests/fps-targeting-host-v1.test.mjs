@@ -47,7 +47,7 @@ function nativeFixture(r,modelId=null,gearIds){
     state,mission,save.loadout,save.appearance,assets,presentation,false,1);
   const aim=()=>r.updateAimState(state,input,save.loadout,dt,save.inventory,save.appearance);
   const step=()=>r.stepGame(state,mission,save.loadout,save.inventory,save.appearance,"hunter",input,dt,()=>{});
-  return{save,mission,state,target,input,frame,aim,step};
+  return{save,mission,state,target,input,frame,aim,step,assets};
 }
 function pointNative(r,f,width,height,mode){
   const initial=f.frame(width,height,{mode,pointer:null}),actor=initial.actors.find(a=>a.id===f.target.id);
@@ -312,4 +312,60 @@ test("the actual native primary action uses held FPS gear while the classic prim
   assert.ok(classic.state.player.energy<energy);
   assert.ok(classic.state.projectiles.some(p=>p.weaponId==="plasma-caster"));
   assert.equal(classic.state.projectiles.some(p=>p.netCaptureV275),false);
+});
+
+test("the native FPS scene draws all nine roster sheets from the actor bank and keeps the foot anchor",async()=>{
+  const r=await nativeRuntime();
+  const sheets=JSON.parse(await readFile("app/game/data/fpsEnemyFacingV1.json","utf8"));
+  const f=nativeFixture(r);
+  Object.assign(f.target,{boss:false,scanned:false,telegraph:0,velocityX:0,hitFlash:0,hitStunSeconds:0,pendingAttackId:null});
+  const calls=[];
+  const ctx={globalAlpha:1,save(){},restore(){},translate(...xy){calls.push(xy);},drawImage(...args){calls.push(args);}};
+  for(const sheet of sheets){
+    const image={complete:true,naturalWidth:sheet.width,naturalHeight:sheet.height};
+    f.assets.fpsEnemyViewsV1={[sheet.src]:image};
+    f.target.authoredRosterIdV1=sheet.id;
+    for(const [facing,index,mode] of [[-1,0,"fixed"],[1,6,"mobile"]]){
+      f.target.facing=facing;
+      const frame=f.frame(960,600,{mode,pointer:null});
+      const actor=frame.actors.find(a=>a.id===f.target.id);
+      assert.ok(actor&&!actor.occluded);
+      calls.length=0;
+      actor.paint(ctx,actor.side);
+      const cell=sheet.frames[index];
+      assert.deepEqual(calls[0],[f.target.x+f.target.width/2,f.target.y+f.target.height]);
+      assert.equal(calls[1][0],image);
+      assert.deepEqual(calls[1].slice(1,5),[cell.x,cell.y,cell.width,cell.height]);
+      assert.equal(calls.length,2);
+    }
+  }
+});
+
+test("visible followers share one projected body with picking and lock, without moving native contacts",async()=>{
+  const r=await nativeRuntime();
+  for(const mode of ["fixed","mobile"])for(const [width,height] of [[640,480],[390,844]]){
+    const f=nativeFixture(r);
+    const front={...f.target,id:"nearest",x:880},third={...f.target,id:"third",x:1100};
+    f.state.enemies=[third,front,f.target];
+    const before=JSON.stringify(f.state);
+    const presentation=pointNative(r,f,width,height,mode);
+    const frame=f.frame(width,height,presentation),actors=frame.actors.filter(a=>a.hostile);
+    assert.equal(JSON.stringify(f.state),before);
+    const picked=actors.find(a=>a.id===f.target.id);
+    assert.ok(picked.side<0);
+    assert.ok(actors.find(a=>a.id==="third").side>0);
+    assert.equal(actors.find(a=>a.id==="nearest").side,undefined);
+    assert.equal(f.input.firstPersonAimV1.x,f.target.x+f.target.width/2);
+    f.input.keyboardHeld.add("aim");
+    for(let i=0;i<30;i++)f.aim();
+    assert.equal(f.state.plasmaLock?.targetId,picked.id);
+    assert.equal(f.state.plasmaLock.progress,1);
+    const locked=f.frame(width,height,presentation);
+    assertNativeTargeting(r,locked,"locked");
+    const lock=r.projectHuntFirstPersonV1(locked.camera,f.state.plasmaLock.point,picked.side);
+    assert.ok(Math.abs(locked.hud.targetingPose.aimPixels.x-lock.x)<1e-6);
+    front.active=false;third.alive=false;
+    const solo=f.frame(width,height,presentation);
+    assert.equal(solo.actors.find(a=>a.id===f.target.id).side,undefined);
+  }
 });

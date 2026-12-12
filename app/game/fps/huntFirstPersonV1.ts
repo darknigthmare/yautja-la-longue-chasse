@@ -1,4 +1,6 @@
 import { drawHuntGroundV1 } from "./huntGroundV1.ts";
+import { drawHuntFpsLedgeV1, drawHuntFpsPlatformShadowV1, shadeHuntFpsPlatformV1, type HuntFpsReliefV1 } from "./huntPassageReliefV1.ts";
+import type { HuntCustomMaterialsV1 } from "../systems/huntCustomLevelV1.ts";
 import type { FpsHandsFrameV1 } from "./fpsHandsV1.ts";
 import type { WeaponDefinition } from "../types";
 import { drawFpsBiomaskHudV1, fpsBiomaskHudReadoutBottomV1, type FpsBiomaskHudFrameV1 } from "./fpsBiomaskHudV1.ts";
@@ -25,7 +27,7 @@ export function huntFirstPersonUnavailableV1(facts: { primitives?: boolean; wate
   return null;
 }
 export interface HuntFpsPointV1 { x: number; y: number }
-export interface HuntFpsRectV1 extends HuntFpsPointV1 { width: number; height: number }
+export interface HuntFpsRectV1 extends HuntFpsPointV1 { width: number; height: number; side?: number }
 export type HuntFirstPersonZoomV1 = 1 | 2 | 4;
 export interface HuntFpsPlatformV1 extends HuntFpsRectV1 { collision?: "solid" | "one-way" }
 export interface HuntFpsCameraV1 {
@@ -37,15 +39,19 @@ export interface HuntFpsProjectionV1 { x: number; y: number; depth: number; scal
 export interface HuntFpsProjectedRectV1 extends HuntFpsRectV1 { depth: number; scale: number }
 export interface HuntFpsActorV1 extends HuntFpsRectV1 {
   id: string; hostile: boolean; alive: boolean; occluded?: boolean;
-  paint(context: CanvasRenderingContext2D): void;
+  paint(context: CanvasRenderingContext2D, side?: number): void;
 }
 export interface HuntFpsProjectileV1 extends HuntFpsPointV1 { radius: number; color: string; hostile: boolean }
 export interface HuntFpsSegmentV1 { from: HuntFpsPointV1; to: HuntFpsPointV1; color: string; width: number }
 export interface HuntFpsMarkerV1 extends HuntFpsPointV1 { label: string; color?: string }
 export interface HuntFpsFrameV1 {
   camera: HuntFpsCameraV1; seconds: number; floorY: number;
-  palette: { sky: string; haze: string; ground: string; accent: string; danger: string };
+  palette: { sky: string; haze: string; ground: string; platform?: string; accent: string; danger: string };
   backdrop?: CanvasImageSource | null;
+  passageWidth?: number;
+  backdropParallax?: number;
+  materials?: HuntCustomMaterialsV1;
+  relief?: HuntFpsReliefV1;
   groundTexture?: HTMLImageElement | null;
   platforms: readonly HuntFpsPlatformV1[];
   actors: readonly HuntFpsActorV1[]; projectiles: readonly HuntFpsProjectileV1[];
@@ -78,7 +84,7 @@ export function projectHuntFirstPersonV1(camera: HuntFpsCameraV1, point: HuntFps
   return { x: camera.width / 2 + side * scale, y: camera.horizon + (point.y - camera.eyeY) * scale, depth, scale };
 }
 export function projectHuntFirstPersonRectV1(camera: HuntFpsCameraV1, rect: HuntFpsRectV1): HuntFpsProjectedRectV1 | null {
-  const p = projectHuntFirstPersonV1(camera, { x: rect.x + rect.width / 2, y: rect.y });
+  const p = projectHuntFirstPersonV1(camera, { x: rect.x + rect.width / 2, y: rect.y }, rect.side);
   if (!p) return null;
   return { x: p.x - rect.width * p.scale / 2, y: p.y, width: rect.width * p.scale,
     height: rect.height * p.scale, depth: p.depth, scale: p.scale };
@@ -142,6 +148,8 @@ function clipScreenSegmentV1(a: HuntFpsPointV1, b: HuntFpsPointV1, width: number
   return { from: at(low), to: at(high) };
 }
 
+const platformHalfWidth = (platform: HuntFpsPlatformV1) => platform.collision === "solid" && platform.height >= 96 ? 115 : 80;
+
 /** A finite display extrusion of the native X/Y rectangle. Its width is a
  * drawing convention, never a third movement axis or a new collision envelope.
  * Tall solid walls span the passage; thin supports leave their side silhouette.
@@ -152,7 +160,7 @@ export function projectHuntFirstPersonPlatformV1(camera: HuntFpsCameraV1, platfo
   const actualNear = Math.min(a, b), actualFar = Math.max(a, b);
   const near = Math.max(camera.near, actualNear), far = Math.min(camera.far, actualFar);
   if (far <= near) return [];
-  const halfWidth = platform.collision === "solid" && platform.height >= 96 ? 115 : 80;
+  const halfWidth = platformHalfWidth(platform);
   type Vertex = { depth: number; side: number; y: number };
   const at = (depth: number, side: number, y: number): Vertex => ({ depth, side, y });
   const project = (v: Vertex): HuntFpsPointV1 => ({ x: camera.width / 2 + v.side * camera.focal / v.depth,
@@ -194,11 +202,15 @@ export interface HuntFpsMarkerLayoutV1 { fontSize: number; labels: readonly Hunt
  * cluster; excess distinct groups share an explicitly counted summary. Every
  * source marker, its true projected anchor and native depth stays in members. */
 export function layoutHuntFirstPersonMarkersV1(camera: HuntFpsCameraV1, markers: readonly HuntFpsMarkerV1[],
-  measureText?: (text: string, fontSize: number) => number): HuntFpsMarkerLayoutV1 {
+  measureText?: (text: string, fontSize: number) => number, occupiedHalfWidth = 0): HuntFpsMarkerLayoutV1 {
   const unit = Math.min(camera.width / 390, camera.height / 520), fontSize = 11 * unit;
   const gap = 4 * unit, padding = 6 * unit, margin = 12 * unit, height = fontSize * 1.5 + padding * 2;
   const top = camera.height * .42, bottom = camera.height * .60;
-  const columnWidth = camera.width / 2 - margin - gap;
+  // Reserve the visible group in the middle and leave the coloured HUD rails
+  // outside both columns. Long names are still retained in the label record.
+  const clearance = clamp(occupiedHalfWidth, 0, camera.width * .30);
+  const outer = clearance > 0 ? Math.max(margin, camera.width * .07) : margin;
+  const columnWidth = camera.width / 2 - outer - gap - clearance;
   const perColumn = Math.max(1, Math.floor((bottom - top + gap) / (height + gap))), capacity = Math.min(6, perColumn * 2);
   const visible = markers.flatMap((marker, index) => {
     const anchor = projectHuntFirstPersonV1(camera, marker);
@@ -225,7 +237,7 @@ export function layoutHuntFirstPersonMarkersV1(camera: HuntFpsCameraV1, markers:
     }
     const width = Math.min(columnWidth, measured(text) + padding * 2);
     return { label, text, count: members.length, members,
-      rect: { x: index % 2 === 0 ? camera.width / 2 - gap - width : camera.width / 2 + gap,
+      rect: { x: index % 2 === 0 ? camera.width / 2 - clearance - gap - width : camera.width / 2 + clearance + gap,
         y: clamp(members[0].anchor.y - height / 2, top, bottom - height), width, height },
       leaders: [], depth: members[0].anchor.depth, farDepth: Math.max(...members.map(member => member.anchor.depth)),
       color: members.every(m => m.marker.color === members[0].marker.color) ? members[0].marker.color : undefined };
@@ -288,6 +300,7 @@ export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: 
   sky.addColorStop(0, palette.sky); sky.addColorStop(.55, palette.haze); sky.addColorStop(1, palette.ground);
   context.fillStyle = sky; context.fillRect(0, 0, w, h);
   drawHuntGroundV1(context, frame);
+  for (const platform of frame.platforms) drawHuntFpsPlatformShadowV1(context, frame, platform, platformHalfWidth(platform));
   type Layer = { depth: number; paint(): void };
   const layers: Layer[] = frame.platforms.flatMap(platform => projectHuntFirstPersonPlatformV1(c, platform).map(face => ({
     depth: face.depth, paint() {
@@ -298,17 +311,26 @@ export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: 
       if (shadow > 0) {
         context.save(); context.globalAlpha = shadow; poly(context, face.points, "#000"); context.restore();
       }
+      shadeHuntFpsPlatformV1(context, frame, platform, face);
+      // The stone sprite supplies the irregular light-catching edge. Keep
+      // the underlying geometry opaque through the gaps between its blocks.
+      if (drawHuntFpsLedgeV1(context, frame, platform, face, platformHalfWidth(platform))) return;
+      if (frame.relief?.ledge && platform.collision === "one-way" && face.kind !== "top") return;
       context.strokeStyle = face.kind === "top" ? palette.haze : palette.ground;
       context.lineWidth = Math.max(.5, w / 960);
       for (const edge of face.outline) { context.beginPath(); context.moveTo(edge.from.x, edge.from.y); context.lineTo(edge.to.x, edge.to.y); context.stroke(); }
     },
   })));
+  let occupiedHalfWidth = 0;
   for (const actor of frame.actors) {
     if (actor.occluded) continue;
     const projected = projectHuntFirstPersonRectV1(c, actor); if (!projected) continue;
+    if (actor.hostile && actor.alive && projected.y < h * .60 && projected.y + projected.height > h * .42) {
+      occupiedHalfWidth = Math.max(occupiedHalfWidth, w / 2 - projected.x, projected.x + projected.width - w / 2);
+    }
     layers.push({ depth: projected.depth, paint() {
       context.save(); context.translate(projected.x, projected.y); context.scale(projected.scale, projected.scale);
-      context.translate(-actor.x, -actor.y); actor.paint(context); context.restore();
+      context.translate(-actor.x, -actor.y); actor.paint(context, actor.side); context.restore();
     } });
   }
   for (const projectile of frame.projectiles) {
@@ -331,11 +353,11 @@ export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: 
   if (frame.hud) drawFpsBiomaskHudV1(context, frame.hud);
   const markerLayout = layoutHuntFirstPersonMarkersV1(c, frame.markers, (text, size) => {
     context.font = `${size}px monospace`; return context.measureText(text).width;
-  });
+  }, occupiedHalfWidth);
   context.save(); context.font = `${markerLayout.fontSize}px monospace`; context.textAlign = "center"; context.textBaseline = "middle";
   for (const label of markerLayout.labels) {
     const ink = label.color ?? palette.accent;
-    context.strokeStyle = ink; context.lineWidth = Math.max(.5, w / 960); context.globalAlpha = .68;
+    context.strokeStyle = ink; context.lineWidth = Math.max(.5, w / 960); context.globalAlpha = occupiedHalfWidth > 0 ? .19 : .68;
     for (const leader of label.leaders) { context.beginPath(); context.moveTo(leader.from.x, leader.from.y); context.lineTo(leader.to.x, leader.to.y); context.stroke(); }
     for (const { anchor } of label.members) if (anchor.x >= 0 && anchor.x <= w && anchor.y >= 0 && anchor.y <= h) {
       const radius = 2.5 * Math.min(w / 390, h / 520);

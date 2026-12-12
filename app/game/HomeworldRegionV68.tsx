@@ -38,6 +38,7 @@ import { homeworldClanNpcSourceV115 } from './systems/homeworldClanCastingV115';
 import { homeworldNpcVariantV115 } from './systems/homeworldNpcCastingV115';
 import { HOMEWORLD_VILLAGE_SERVICE_NPCS_V115, HOMEWORLD_VILLAGE_SPECIALISTS_V115, homeworldVillageServiceNpcV115, nearestHomeworldVillageSpecialistV115, type VillageServiceNpcV115, type VillageSpecialistV115 } from './systems/homeworldVillageServiceNpcsV115';
 import HomeworldVillageLifeV69 from './HomeworldVillageLifeV69';
+import HomeworldVillageDutyV87 from './HomeworldVillageDutyV87';
 import { HOMEWORLD_VILLAGE_LIFE_V69, nearestHomeworldVillageResidentV69 } from './systems/homeworldVillageLifeV69';
 import { HOMEWORLD_VILLAGE_ACTIVITIES_V70, createVillageActivitySessionV70, nearestVillageActivityV70, stepVillageActivityV70 } from './systems/homeworldVillageActivitiesV70';
 import { villageDestinationsV70, villageGroundRouteV70, villageRouteRemainingV70 } from './systems/homeworldVillageRoutesV70';
@@ -592,7 +593,10 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
             }
           } : undefined} /> : localPanel === 'atlas' ? <HomeworldVillageAtlasV70 regionId={regionId} actor={state.actor} disabled={!localAllowed} onChoose={chooseDestination} /> : selectedActivity ? <div data-village-service-v70={selectedActivity.id} data-service-progress={activityProgress}>
         {activityHost && <p data-region-specialist-dialogue={activityHost.id}><b>{activityHost.displayName}.</b> {activityHost.greeting}</p>}
-        <p>{selectedActivity.description}</p><p className={styles.serviceInstruction}>{activityProgress >= 3 ? selectedActivity.completion : `${activityProgress + 1}/3 · ${selectedActivity.steps[activityProgress]}`}</p>
+        <p>{selectedActivity.description}</p>
+        <div className={styles.serviceInstruction}>
+          <HomeworldVillageDutyV87 key={selectedActivity.id} regionId={regionId} activity={selectedActivity} progress={activityProgress} />
+        </div>
         {activityProgress < 3 && <div className={styles.serviceChoices}>{selectedActivity.choices.map((choice, i) => <button key={choice} data-village-activity-choice-v70={i} disabled={!localAllowed} onClick={() => setActivitySession(previous => stepVillageActivityV70(previous, current.current ?? state, selectedActivity.id, i, localAllowed))}>{choice}</button>)}</div>}
         {activityProgress < 3 && <p role="status">{activitySession.feedback[selectedActivity.id]}</p>}
         {activityProgress >= 3 && <button data-village-service-route-v70 disabled={!localAllowed} onClick={() => chooseDestination(selectedActivity.destinationId)}>Voir le chemin : {villageDestinationsV70(regionId).find(d => d.id === selectedActivity.destinationId)?.name}</button>}

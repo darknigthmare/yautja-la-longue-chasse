@@ -89,3 +89,63 @@ test("legacy empty discovery still shows the saved current room after resume", (
   assert.equal((html.match(/Secteur inexploré/g) ?? []).length, 5);
   assert.ok(!html.includes(layout.screens[0].label));
 });
+
+const contact = Object.freeze({ id: "contact:secret", kind: "contact", label: "Avant-poste secret",
+  x: layout.screens[1].startX, y: 120, observedAt: 12.25 });
+
+test("a remote contact leaves discovery at 1/6 and hides both journal and pin names", () => {
+  const props = { journal: [contact], elapsed: 16, fieldPin: contact };
+  const unseen = render(props);
+  assert.match(unseen, /data-sector-reading="contact"> · Contact relevé il y a 3 s/);
+  assert.match(unseen, /value="1" max="6"/);
+  assert.match(unseen, /Secteur non parcouru/);
+  assert.ok(!unseen.includes(layout.screens[1].label));
+  assert.doesNotMatch(unseen, /secret|<button|<a /);
+  const entered = render({ ...props, visitedScreenIds: [layout.screens[0].id], playerX: contact.x });
+  assert.match(entered, /value="2" max="6"/);
+  assert.ok(entered.includes(layout.screens[1].label));
+  assert.ok(entered.includes(contact.label));
+});
+
+test("readings respect real boundaries, subsecond order and immutable journal entries", () => {
+  const journal = Object.freeze([Object.freeze({ ...contact, kind: "track", id: "track:other", observedAt: 12.5 }),
+    contact, Object.freeze({ ...contact, kind: "signature", id: "signature:s", x: contact.x - 0.1 })]);
+  const bySector = compiled.exports.sectorReadings(missionId, journal, 13);
+  assert.equal(bySector.size, 2);
+  assert.deepEqual(plain(bySector.get(layout.screens[0].id)), { count: 1, source: "signature", ageSeconds: 0.75 });
+  assert.deepEqual(plain(bySector.get(layout.screens[1].id)), { count: 2, source: "track", ageSeconds: 0.5 });
+  const html = render({ journal, elapsed: 13 });
+  assert.match(html, /Empreinte laissée à l’instant · 2 relevés/);
+  assert.match(html, /Signature détectée à l’instant/);
+  assert.equal(render({ journal, elapsed: 13 }), html);
+});
+
+test("historical evidence ages on the simulation clock and never reports a live sighting", () => {
+  const journal = [{ ...contact, kind: "signature", id: "signature:prey-r4:trophy-vey" }];
+  const html = render({ journal, elapsed: 81.5 });
+  assert.match(html, /Ancienne piste scannée il y a 1 min 9 s/);
+  assert.doesNotMatch(html, /Signature détectée|Contact relevé|trophy-vey/);
+  assert.match(html, /présence actuelle reste à vérifier/);
+});
+
+test("a pin survives an updated position and journal eviction without generating readings", () => {
+  const props = { fieldPin: { ...contact, x: 90 }, elapsed: 18.5 };
+  const before = render({ ...props, journal: [{ ...contact, observedAt: 18 }] });
+  const after = render({ ...props, journal: [] });
+  const marker = /<path data-map-wristcomp-pin[^>]+>/;
+  assert.ok(marker.test(before));
+  assert.equal(before.match(marker)[0], after.match(marker)[0]);
+  assert.match(before, /relevé il y a 6 s/);
+  assert.match(before, /Contact relevé à l’instant/);
+  assert.doesNotMatch(after, /data-sector-reading/);
+});
+
+test("invalid coordinates or clocks cannot create a reading at a clamped border", () => {
+  const journal = [{ x: NaN }, { x: -1 }, { x: layout.worldWidth + 1 }, { y: Infinity },
+    { observedAt: -1 }, { observedAt: Infinity }, { observedAt: 14.01 }].map(p => ({ ...contact, ...p }));
+  assert.doesNotMatch(render({ elapsed: 14, journal, fieldPin: { ...contact, x: Infinity } }),
+    /data-sector-reading|data-map-wristcomp-pin|Infinity/);
+  for (const elapsed of [NaN, Infinity, -1, undefined]) {
+    assert.equal(render({ elapsed, journal: [contact] }), render({}));
+  }
+});

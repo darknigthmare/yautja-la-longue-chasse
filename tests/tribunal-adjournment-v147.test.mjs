@@ -227,3 +227,116 @@ test("An active hearing accepts one native step, never a skipped stage, rewound 
   assert.equal(allowed(erased,base),true);
   assert.equal(allowed(erased,heard),false);
 });
+
+function relayFixture(m) {
+  const traces = [
+    { id: "mask-jungle-vey-target", kind: "mask-recording", label: "Constat local", shows: "act" },
+    { id: "duplicate", kind: "mask-recording", label: "Copie du constat", shows: "act", copyOf: "mask-jungle-vey-target" },
+  ];
+  const record = m.recordInfractionV147(null, {
+    kind: "kill-defenseless-or-unworthy", jurisdiction: "internal", recordedAt: OPENED,
+    source: { owner: "hunt-v1", missionId: "jungle-vey", target: "target" }, witnesses: [], traces,
+  });
+  const base = m.normalizeSave({ ...m.defaultSave(OWNER), tribunalV147: record.tribunal, updatedAt: OPENED });
+  const transmit = { type: "transmit-trace", infractionId: record.infractionId, traceId: traces[0].id, judge: "clan-elder", revision: 0 };
+  const destroy = { type: "destroy-relay", infractionId: record.infractionId, revision: 1 };
+  const appear = { type: "open-received-trial", infractionId: record.infractionId, receipt: 1 };
+  return { base, transmit, destroy, appear };
+}
+
+test("SYS06-QA-003 · durable receipt survives destruction, refusal, reload and a resumed hearing", async () => {
+  const m = await bundle, storage = memoryStorage(), { base, transmit, destroy, appear } = relayFixture(m);
+  const write = save => m.writeSaveWithStatus(save, storage).persisted;
+  const read = () => m.loadSave(storage);
+  assert.equal(write(base), true);
+  const sent = play(m, base, { ...transmit, traceId: "duplicate" }, ADJOURNED);
+  storage.fail = true;
+  assert.equal(write(sent), false);
+  assert.equal(read().tribunalV147.relay, undefined);
+  storage.fail = false;
+  assert.equal(write(sent), true);
+  const [receipt] = read().tribunalV147.relay.events;
+  const [original] = base.tribunalV147.infractions;
+  assert.deepEqual(receipt.trace, original.traces[0]);
+  assert.deepEqual(receipt.source, original.source);
+  assert.equal(receipt.recordedAt, OPENED);
+  assert.equal(receipt.at, ADJOURNED);
+  assert.equal(receipt.judge, "clan-elder");
+  const stopped = play(m, read(), destroy, RESUMED);
+  storage.fail = true;
+  assert.equal(write(stopped), false);
+  assert.deepEqual(read().tribunalV147.relay.events, [receipt]);
+  storage.fail = false;
+  assert.equal(write(stopped), true);
+  assert.equal(write(sent), false);
+  const reloaded = read();
+  assert.deepEqual(reloaded.tribunalV147.relay.events, [receipt, {
+    type: "destroyed", infractionId: transmit.infractionId, at: RESUMED,
+  }]);
+  assert.equal(reloaded.profile.honor, base.profile.honor);
+  assert.deepEqual(reloaded.justice, base.justice);
+  const retry = m.applyTribunalActionToSaveV147(reloaded, transmit, RESUMED).result;
+  assert.equal(retry.ok, true);
+  assert.equal(retry.changed, false);
+  const other = m.applyTribunalActionToSaveV147(reloaded, { ...transmit, judge: "adjudicator", revision: 2 }, RESUMED).result;
+  assert.equal(other.ok, false);
+  assert.match(other.message, /détruit/);
+  assert.equal(other.tribunal, reloaded.tribunalV147);
+  for (const action of [appear, { type: "adjourn-trial" }, { type: "resume-trial" }, { type: "hear-accusation" }]) {
+    assert.equal(write(play(m, read(), action, RESUMED)), true, action.type);
+    assert.equal(read().tribunalV147.trial.summonsReceipt, 1);
+    assert.deepEqual(read().tribunalV147.relay, reloaded.tribunalV147.relay);
+  }
+  for (const type of ["close-evidence", "close-witnesses", "hear-verdict"])
+    assert.equal(write(play(m, read(), { type }, RESUMED)), true, type);
+  assert.deepEqual(read().tribunalV147.relay, reloaded.tribunalV147.relay);
+  assert.equal(read().tribunalV147.verdicts.length, 1);
+});
+
+test("SYS06 · destination, owner, chronology, scope and one append per commit are enforced", async () => {
+  const m = await bundle, { base, transmit, destroy, appear } = relayFixture(m);
+  const other = { ...transmit, judge: "adjudicator" };
+  const first = play(m, base, other, ADJOURNED);
+  const both = play(m, first, { ...transmit, revision: 1 }, RESUMED);
+  const ended = play(m, first, destroy, RESUMED);
+  const allowed = (a,b) => m.isTribunalSaveSuccessorV147(a,b,m.RANK_THRESHOLDS[a.profile.rankId]);
+  assert.equal(allowed(base, first), true);
+  assert.equal(allowed(first, both), true);
+  assert.equal(allowed(base, both), false);
+  assert.equal(allowed(both, ended), false);
+  assert.equal(allowed(ended, both), false);
+  const extra = structuredClone(first);
+  extra.profile.honor++;
+  assert.equal(allowed(base, extra), false);
+  for (const action of [transmit, appear, { ...destroy, revision: 0 }, { ...transmit, judge: "unknown", revision: 1 },
+                         { ...transmit, traceId: "missing", revision: 1 }])
+    assert.equal(m.applyTribunalActionToSaveV147(first, action, RESUMED).result.ok, false);
+  assert.equal(m.applyTribunalActionToSaveV147(first, destroy, OPENED).result.ok, false);
+  const called = play(m, both, { ...appear, receipt: 2 }, RESUMED);
+  assert.equal(allowed(both, called), true);
+  const changedJudge = structuredClone(called);
+  changedJudge.tribunalV147.trial.summonsReceipt = 1;
+  assert.equal(m.normalizeHonorTribunalV147(changedJudge.tribunalV147), null);
+  const legacy = { ...base.tribunalV147, version: 4 };
+  assert.deepEqual(m.normalizeHonorTribunalV147(legacy), base.tribunalV147);
+  const historical = structuredClone(base);
+  delete historical.tribunalV147.infractions[0].source;
+  assert.equal(m.applyTribunalActionToSaveV147(historical, transmit, RESUMED).result.ok, false);
+  assert.ok(play(m, historical, { type: "open-trial", infractionId: transmit.infractionId }, RESUMED).tribunalV147.trial);
+  for (const edit of [
+    (ledger) => { ledger.ownerCreatedAt = "2026-12-10T08:01:00.000Z"; },
+    (_, events) => { events[0].trace.shows = "contrary"; },
+    (_, events) => { events[0].source.target = "another"; },
+    (_, events) => { events[0].recordedAt = OWNER; },
+    (_, events) => { events[0].at = OWNER; },
+    (_, events) => { events[0].judge = "unknown"; },
+    (_, events) => { events[1].at = OPENED; },
+    (_, events) => { events.push(events[0]); },
+    (_, events) => { events.splice(1, 0, events[0]); },
+    (_, events) => { events.reverse(); events[1].at = RESUMED; },
+  ]) {
+    const bad = structuredClone(ended);
+    edit(bad.tribunalV147.relay, bad.tribunalV147.relay.events);
+    assert.equal(m.parseSaveImport(JSON.stringify(bad)).failure, "invalid-save", String(edit));
+  }
+});

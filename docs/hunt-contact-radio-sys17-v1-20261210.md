@@ -1,5 +1,29 @@
 # SYS17 — radio locale, relais et mémoire de contact
 
+## Fouille locale et comptes rendus du 12 décembre 2026
+
+Cette tranche fait avancer `SYS17-R2-04` et la reprise de `SYS17-R2-10`. Elle concerne les acteurs ordinaires déjà équipés dans une chasse, dont les gardes de Vey.
+
+### En jeu
+
+1. Scanner les membres d’un groupe équipé puis se laisser apercevoir par l’un d’eux. Rompre le contact et quitter le dernier emplacement observé.
+2. Les destinataires disponibles cherchent autour du point transmis. Chaque garde reçoit un secteur différent lorsque le terrain le permet. Son souvenir conserve la position, la date et l’incertitude du témoin. Une perception plus récente, une réaction à un corps ou une enquête sur le lieu d’insertion garde sa priorité.
+3. En restant à proximité d’un garde scanné, chercher l’indication « Fouille ». Lorsqu’il atteint le point, elle devient « Compte rendu ». Le garde ayant émis l’ordre affiche brièvement « Retour reçu » ou « Retours reçus » une fois le trajet de retour accompli. Ces indications sont limitées à 360 unités, hors occultation structurelle et hors signal de découverte d’un corps.
+4. Suspendre et reprendre la même sortie. Un accusé de réception confirme seulement la transmission initiale. Un retour évoque un lieu visité à un instant donné. La zone peut être retraversée.
+
+### Règles de simulation
+
+- Neuf secteurs candidats sont examinés autour de la position mémorisée. Les centres sont espacés de 96 à 128 unités selon l’incertitude reçue. Une même observation réserve au plus une fois chaque secteur, relais compris. Un destinataire trop éloigné ou dépourvu de trajet reste sans secteur.
+- Le test de passage porte sur tout le volume balayé par le garde entre ses pieds et sa tête. Il tient compte des murs pleins, des fosses, de sa zone de marche et de la proximité du sol de la scène. Les déplacements utilisent les collisions existantes. En fin de fouille, le garde revient à pied vers sa ronde.
+- La recherche expire 45 secondes de simulation après l’observation. Une visite nécessite un garde présent à 12 unités horizontales du point sans nouveau contact direct. L’envoi du résultat vers l’émetteur immédiat demande 0,8 seconde de liaison. Une rupture pendant ce délai conserve la visite et retarde le retour. Le témoin initial ne reçoit pas automatiquement les résultats d’un relais distant.
+- Le secteur, l’arrivée, le délai de retour et le résultat sont stockés sur le message d’origine. Les deux décodeurs natifs contrôlent doublons, ordre temporel et cohérence de la position de visite. Les archives dépourvues de secteur restent lisibles. Un ancien reçu n’attribue jamais de secteur au rechargement.
+
+### Couverture et limites
+
+`tests/hunt-contact-radio-v1.test.mjs` vérifie les secteurs, la reprise après interruption, les délais de retour, les rapports locaux et les refus d’import. `tests/hunt-contact-radio-runtime-v1.test.mjs` fait marcher les gardes natifs de Vey sur une bande de terrain déclarée, vérifie les obstacles, la priorité à une nouvelle observation et la reprise via les deux décodeurs. La recette Chromium historique conserve ses quatre gardes fixes pour isoler les relais.
+
+Ce premier groupe local partage une observation. Il reste à relier les postes des quatre réseaux de la Bible, les itinéraires entre étages, les sorties réservées, les demandes de renforts, la relève d’un destinataire indisponible et la mémoire durable de site. Un compte rendu reste attaché à son trajet local. Les paramètres de distance et de temps sont propres au jeu.
+
 ## Relais de terrain du 12 décembre 2026
 
 Dans la chasse de Vey, un garde placé hors de portée du premier témoin peut désormais rejoindre la recherche par l’intermédiaire d’un allié équipé. Chaque garde relaie au moment où il reçoit son premier exemplaire du rapport. La réception peut précéder le retour de l’accusé. Le groupe conserve le point vu et l’heure de cette observation même lorsque le témoin quitte la scène. Si le chasseur a bougé, le garde lointain peut donc fouiller un endroit vide. Un rapport en retard ne remplace pas un souvenir plus récent.

@@ -4,6 +4,7 @@ import {
   drawFpsBiomaskHudV1, fpsBiomaskHudFamilyV1, fpsBiomaskHudReadoutBottomV1, fpsBiomaskHudChargeBarV1, FPS_BIOMASK_HUD_PROVENANCE_V1,
 } from "../app/game/fps/fpsBiomaskHudV1.ts";
 import { resolveFpsTargetingPresentationV1 } from "../app/game/fps/fpsTargetingPresentationV1.ts";
+import { REFERENCE_BIOMASKS_V62 } from "../app/game/biomaskCatalogueV62.ts";
 
 const base = (patch = {}) => ({
   width: 1278, height: 640, maskId: "jungle", worn: true, jammed: false,
@@ -29,7 +30,7 @@ function recorder() {
     clip() { calls.push({ kind: "clip", path: structuredClone(path) }); },
     moveTo(...values) { path.push(["move", ...values]); },
     lineTo(...values) { path.push(["line", ...values]); },
-    stroke() { calls.push({ kind: "stroke", path: structuredClone(path), ink: this.strokeStyle, width: this.lineWidth, blur: this.shadowBlur, shadowY: this.shadowOffsetY }); },
+    stroke() { calls.push({ kind: "stroke", path: structuredClone(path), ink: this.strokeStyle, alpha: this.globalAlpha, width: this.lineWidth, blur: this.shadowBlur, shadowY: this.shadowOffsetY }); },
     fillRect(x, y, width, height) { calls.push({ kind: "rect", x, y, width, height, alpha: this.globalAlpha, ink: this.fillStyle }); },
     measureText(text) { return { width: text.length * Number(this.font.match(/([\d.]+)px/)?.[1] ?? 10) * .6 }; },
     fillText(text, x, y, maxWidth) { calls.push({ kind: "text", text, x, y, maxWidth, font: this.font, ink: this.fillStyle, measured: this.measureText(text).width, blur: this.shadowBlur, shadowY: this.shadowOffsetY }); },
@@ -39,6 +40,90 @@ function recorder() {
 }
 const paint = frame => { const r = recorder(); drawFpsBiomaskHudV1(r.ctx, frame); return r; };
 const labels = r => r.calls.filter(call => call.kind === "text").map(call => call.text);
+
+function sideStrokes(r, frame, left) {
+  const gutter = 39 * Math.min(frame.width / 390, frame.height / 520);
+  return r.calls.filter(c => c.kind === "stroke" && c.path.length > 0 &&
+    c.path.every(([, x]) => left ? x < gutter : x > frame.width - gutter));
+}
+
+test("Les glyphes latéraux suivent séparément les valeurs natives, y compris les niveaux partiels, nuls et inconnus", () => {
+  const frame = base({ width: 390, height: 844, reticle: { x: 195, y: 380 }, health: 100, maxHealth: 100, energy: 100 });
+  const left = patch => sideStrokes(paint({ ...frame, ...patch }), frame, true);
+  const right = patch => sideStrokes(paint({ ...frame, ...patch }), frame, false);
+  for (const [read, key, max, ink] of [[left, "health", "maxHealth", "#ff2236"], [right, "energy", "maxEnergy", "#00ecfa"]]) {
+    const full = read({});
+    const glow = rows => rows.find(c => c.ink === ink && c.alpha === 1 && c.blur > 0);
+    assert.ok(glow(full));
+    assert.deepEqual(read({ [key]: 240 }), full);
+    assert.deepEqual(read({ [key]: NaN }), []);
+    assert.deepEqual(read({ [max]: 0 }), []);
+    const empty = read({ [key]: 0 });
+    assert.ok(empty.some(c => c.ink === ink && c.alpha < 1));
+    assert.equal(glow(empty), undefined);
+    assert.deepEqual(read({ [key]: -2 }), empty);
+    const half = glow(read({ [key]: 50 }));
+    assert.equal(half.path.length * 2, glow(full).path.length);
+    const partial = glow(read({ [key]: 52 }));
+    assert.ok(partial.path.length > half.path.length);
+    assert.ok(Math.abs(Math.max(...partial.path.map(p => p[2])) - (9 + .52 * 8 * 38)) < .001);
+  }
+  assert.deepEqual(left({ energy: 2, maxEnergy: 80, charge: 1 }), left({}));
+  assert.deepEqual(right({ health: 1, stamina: 0, heat: 1 }), right({}));
+  assert.ok(labels(paint({ ...frame, health: NaN, energy: 0 })).includes("VITAL —"));
+  assert.ok(labels(paint({ ...frame, health: NaN, energy: 0 })).includes("ÉNERGIE 0/100"));
+});
+
+test("Les masques natifs ont des motifs distincts, sans changer les mesures ni reconnaître de faux identifiants", () => {
+  const normal = base({ health: 100, maxHealth: 100, energy: 100 });
+  const signature = maskId => sideStrokes(paint({ ...normal, maskId }), normal, true)[0].path;
+  const shapes = new Set();
+  for (const { id } of REFERENCE_BIOMASKS_V62) {
+    shapes.add(JSON.stringify(signature(id)));
+    assert.deepEqual(labels(paint({ ...normal, maskId: id })), labels(paint(normal)));
+  }
+  assert.equal(shapes.size, REFERENCE_BIOMASKS_V62.length);
+  for (const id of ["custom-wolf", "not-scar", "__proto__", null]) assert.deepEqual(signature(id), signature("jungle"));
+});
+
+test("Le portrait tactile réserve les commandes sans recouvrir les textes, les mains ni le rail de charge", () => {
+  for (const density of [1, 2]) for (const maskId of ["jungle", "scar", "feral"]) {
+    const frame = base({ width: 390 * density, height: 844 * density, insetTop: 120 * density,
+      insetBottom: 190 * density, reticle: { x: 195 * density, y: 380 * density },
+      chargeWeapon: "plasma-caster", laser: { active: true }, maskId });
+    const r = paint(frame), bar = fpsBiomaskHudChargeBarV1(frame);
+    const rows = r.calls.filter(c => c.kind === "text");
+    const left = Math.min(...rows.map(c => c.x)), right = Math.max(...rows.map(c => c.x + c.maxWidth));
+    for (const side of [true, false]) {
+      const tracks = sideStrokes(r, frame, side);
+      assert.ok(tracks.length > 0);
+      for (const line of tracks) for (const [, x, y] of line.path) {
+        const pad = line.width / 2 + line.blur;
+        assert.ok(x - pad >= 0 && x + pad < frame.width);
+        assert.ok(side ? x + pad < left : x - pad > right);
+        assert.ok(y - pad >= frame.insetTop && y + pad < frame.height / 2);
+      }
+    }
+    assert.ok(bar && bar.y + bar.height + 8 * density < frame.height - frame.insetBottom);
+  }
+});
+
+test("En paysage mobile, le texte exploite la largeur entre les commandes et garde la visée libre", () => {
+  for (const [width, height] of [[844, 286], [640, 256], [844, 390]]) for (const density of [1, 2]) {
+    const frame = base({ width: width * density, height: height * density,
+      reticle: { x: width * density / 2, y: height * density / 2 }, laser: { active: true } });
+    const rows = paint(frame).calls.filter(c => c.kind === "text");
+    const bottom = fpsBiomaskHudReadoutBottomV1(frame);
+    for (const row of rows) {
+      const size = Number(row.font.match(/([\d.]+)px/)?.[1]);
+      assert.ok(size >= 8 * density, row.text);
+      if (row.text.startsWith("VITAL")) assert.ok(size >= (width === 844 ? 10 : 9) * density);
+      assert.ok(row.y + size + row.blur + row.shadowY <= bottom);
+      assert.ok(row.x + row.maxWidth < frame.width * .3 || row.x > frame.width * .7);
+    }
+    assert.ok(bottom <= frame.height / 2);
+  }
+});
 
 test("La barre du canon reprend la charge native connue, sans timer, et conserve le Canvas", () => {
   const barRects = r => r.calls.filter(c => c.kind === "rect" && c.ink === "#b3a0ff");
@@ -291,7 +376,8 @@ test("Le triangle et les glyphes reflètent uniquement une acquisition native va
   for (const plasmaLock of [null, { point, progress: NaN }, { point, progress: -1 }, { point, progress: 1.01 }, { point: { x: Infinity, y: 470 }, progress: 1 }, { point: { x: -1, y: 470 }, progress: .5 }]) {
     const r = paint(base({ laser: { active: true }, plasmaLock }));
     assert.equal(labels(r).some(t => /ACQUISITION|VERROUILLÉ|RECHERCHE/.test(t)), false);
-    assert.equal(r.calls.filter(c => c.kind === "stroke" && c.path.some(([, x]) => x > 750)).length, 0);
+    assert.deepEqual(r.calls, paint(base({ laser: { active: true }, plasmaLock: null })).calls,
+      "une acquisition invalide ne déplace ni le viseur, ni les points, ni les jauges latérales");
   }
   const inactive = paint(base({ laser: { active: false }, plasmaLock: { point, progress: 1 } }));
   assert.equal(labels(inactive).some(t => /ACQUISITION|VERROUILLÉ/.test(t)), false);

@@ -19,6 +19,22 @@ const controller = `
   import { useState } from "react";
   import { createRoot } from "react-dom/client";
   import Career from "./app/game/PitCampaignCareer";
+  import { defaultSave, SAVE_STORAGE_KEY } from "./app/game/save";
+  import { settlePitCareerWin } from "./app/game/systems/pitCampaignCareerSave";
+
+  const owner = "2026-11-20T06:34:12.993Z";
+  let primary = defaultSave(owner);
+  window.primary = mode => {
+    if (mode === "absent") return localStorage.removeItem(SAVE_STORAGE_KEY);
+    const save = mode === "foreign" ? defaultSave("2026-11-21T06:34:12.993Z") : primary;
+    localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(save));
+  };
+  window.holdPlace = () => new Promise(resolve => {
+    void navigator.locks.request("pit-career:" + owner, () => new Promise(release => {
+      window.freePlace = release;
+      resolve();
+    }));
+  });
 
   window.observed = { writes: [], exits: 0, backs: 0 };
   function Host() {
@@ -29,11 +45,13 @@ const controller = `
         const { writes } = window.observed;
         writes.push([index, rules]);
         if (index === 2 && writes.length === 3) return false;
+        primary = settlePitCareerWin(primary, owner, index);
+        window.primary("restore");
         setCompleted(index + 1);
         return true;
       },
     };
-    return <Career campaign={campaign} onBack={() => window.observed.backs++}
+    return <Career owner={owner} campaign={campaign} onBack={() => window.observed.backs++}
       personal={{ name: "J1", baseFighterId: "jungle-hunter", loadout: { weaponIds: [] } }}
       pit={{ exitLabel: "Retour à la cité", onExit: () => window.observed.exits++ }} />;
   }
@@ -88,23 +106,66 @@ try {
   });
   const button = name => page.getByRole("button", { name, exact: true }).click();
   const phase = name => page.locator('[data-pit-career="' + name + '"]').waitFor();
+  const reserve = () => button("Inscrire les participants");
+  const primary = mode => page.evaluate(mode => window.primary(mode), mode);
+  const admit = async () => {
+    await phase("registered");
+    await button("Entrer dans l’arène");
+  };
   const enter = async () => {
     await phase("card");
     await page.locator("article img").evaluateAll(images => Promise.all(images.map(image => image.decode())));
-    await button("Entrer dans l’arène");
+    await reserve();
+    await admit();
   };
   await page.goto("https://career.invalid/");
-  await enter();
+  await phase("card");
+  await reserve();
+  await page.getByRole("alert").filter({ hasText: /inaccessible/ }).waitFor();
+  await primary("restore");
+  await page.evaluate(() => window.holdPlace());
+  await reserve();
+  await page.getByRole("alert").filter({ hasText: /déjà inscrit/ }).waitFor();
+  await page.evaluate(() => window.freePlace());
+  await reserve();
+  await phase("registered");
+  await primary("foreign");
+  await button("Entrer dans l’arène");
+  await page.getByRole("alert").filter({ hasText: /autre campagne/ }).waitFor();
+  assert.deepEqual(await page.evaluate(() => window.observed.writes), []);
+  await primary("restore");
+  await admit();
   await button("Perdre");
   await phase("lost");
   await button("Réessayer l’épreuve");
+  await admit();
   await button("Gagner");
   await button("Voir ma carrière");
+  await enter();
+  await button("Gagner");
+  await phase("between");
+  await button("Se retirer…");
+  await phase("withdraw");
+  await button("Confirmer le retrait");
+  await phase("card");
+  assert.deepEqual(await page.evaluate(() => window.observed.writes), [[0, 1]]);
   await enter();
   for (const [leg, id] of ["campaign-nathi", "campaign-orek", "campaign-hesh"].entries()) {
     const fighter = page.locator('[data-rival="' + id + '"]');
     assert.equal(await fighter.getAttribute("data-hp"), String(100 - leg * 10));
     await button("Gagner");
+    if (leg === 0) {
+      await phase("between");
+      await page.keyboard.press("Escape");
+      await phase("withdraw");
+      await button("Garder les places");
+      await primary("absent");
+      await button("Affronter le suivant");
+      await page.getByRole("alert").filter({ hasText: /inaccessible/ }).waitFor();
+      assert.match(await page.getByRole("status").innerText(), /90 PV/);
+      assert.deepEqual(await page.evaluate(() => window.observed.writes), [[0, 1]]);
+      await primary("restore");
+    }
     if (leg < 2) await button("Affronter le suivant");
   }
   await button("Voir ma carrière");
@@ -123,6 +184,7 @@ try {
   await page.locator('article img[src*="campaign-yari"]').evaluate(image => image.decode());
   await page.locator("summary").click();
   await button("Rejouer le rang 1, Champion");
+  await admit();
   await button("Gagner");
   await phase("earned");
   assert.match(await page.getByRole("status").innerText(), /Épreuve rejouée/);
@@ -132,7 +194,7 @@ try {
   assert.equal(served.size, 6);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ controller: "PitCampaignCareer", title: "Gardien du seuil", portraits: served.size,
-    host: "fixture", fight: "prepared-verdict", retry: true, replayWithNoWrite: true, errors }));
+    host: "fixture", fight: "prepared-verdict", registration: true, exclusive: true, withdrawal: true, retry: true, replayWithNoWrite: true, errors }));
 } finally {
   await browser.close();
 }

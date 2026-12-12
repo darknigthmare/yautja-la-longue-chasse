@@ -383,3 +383,25 @@ Chaque ensemble peint se déplace d’un bloc. Le moteur conserve la proportion 
 Dans les Îles, le premier affichage prépare les poses des différents états de l’objet et le soin. Les images déjà préparées sont réutilisées lors du retour au même modèle. Les variantes sans vue complète gardent leurs propres calques. Ces derniers corrigent aussi la position du carter sur le poignet, le contact avec le clavier et le passage des doigts autour du moyeu.
 
 [Voir les comparaisons avant et après, les captures de jeu et les limites de la recette](../production/fps-field-20261212/README.md)
+
+## 24. Orientations, relief et lecture du masque en vue subjective
+
+Cette intégration du 12 décembre 2026 reprend la partie visuelle de la mise à jour `4036b7c6`. Les contrôles précédents restent documentés à la section 23.
+
+### Orientations et appuis
+
+Les neuf planches contiennent 81 poses. Le jeu choisit la planche par identifiant exact, puis sélectionne une vue de face, de trois quarts ou de dos. Les acteurs concernés sont les quatre adversaires AME-P01, AME-P02, AME-P03 et AME-P06, la patrouille coloniale, la tique à spores, le drone errant, le drone et le prétorien. Les deux drones ont chacun leur propre source.
+
+En campagne, les poursuivants visibles se décalent légèrement si leurs silhouettes se superposent. Le premier reste sur l’axe. Les repères suivent la projection à l’écran et les pieds restent à la hauteur simulée. La réduction des mouvements limite les oscillations. Pendant le chargement ou en cas d’image invalide, le dessin habituel reste disponible. Les captures, les boss et les poses spéciales gardent leurs propres illustrations.
+
+Dans les Îles, les patrouilles sans modèle 3D tournent en fonction de la position de la caméra. Le déplacement réel cadence les pas. Les civils, les personnages nommés et les modèles 3D existants conservent leur représentation. Le retour en vue isométrique rétablit les volumes habituels.
+
+### Sols, surfaces et masque
+
+Dans les passages, les matériaux V19 compatibles habillent les corniches, les parois, les piliers et les gravats. Le grain reste attaché à la surface lors d’un déplacement ou d’un changement de zoom. Dans les Îles, la finition des sols et le ciel suivent la lumière du jour en vue subjective normale. Les sous-sols et les autres visions conservent leurs couleurs, y compris le rouge natif.
+
+Le masque affiche la vitalité en rouge et l’énergie en cyan sur ses bords. La dernière graduation se remplit en proportion de la valeur restante. Les motifs graphiques sont propres au jeu. Les étiquettes d’objectif s’écartent des silhouettes visibles au centre.
+
+### Vérification
+
+Depuis la racine du dépôt, `node scripts/measure-fps-facing-20261212.mjs` contrôle les dimensions, les empreintes des sources et les marges des poses. Les tests de rendu à exécuter sont `fps-enemy-facing-v1`, `fps-targeting-host-v1`, `fps-hunt-passage-relief-v1`, `fps-biomask-hud-v1` et `isles-first-person-scene-v1` dans `tests/*.test.mjs`.

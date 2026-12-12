@@ -35,6 +35,8 @@ export function bindTribunalReparationDepartureV147(
 /** Published v2 hunts remain readable; historical counts never manufacture one.
  * Every terminal hunt was settled through the modern harvest encounter ledger. */
 export function tribunalEvidenceMatchesCampaignV147(save: SaveGame): boolean {
+  const relay = save.tribunalV147?.relay;
+  if (relay && relay.ownerCreatedAt !== save.createdAt) return false;
   if (!tribunalReparationMatchesCampaignV147(save.tribunalV147, save.createdAt, save.missionProgress)) return false;
   const hunt = save.tribunalV147?.reparation?.hunt;
   return !hunt || hunt.outcome === "active" ||
@@ -84,7 +86,9 @@ function newlySettledHunt(previous: SaveGame, requested: SaveGame): boolean {
 /** Derive one possible button press. The native reducer and canonical reader
  * below still check the case, all receipts, the stage and the exact result. */
 function hearingAction(before: TribunalTrialV147 | null | undefined, after: TribunalTrialV147): TribunalActionV147 | null {
-  if (!before) return { type: "open-trial", infractionId: after.infractionId };
+  if (!before) return after.summonsReceipt !== undefined
+    ? { type: "open-received-trial", infractionId: after.infractionId, receipt: after.summonsReceipt }
+    : { type: "open-trial", infractionId: after.infractionId };
   if (before.step === "accusation") return { type: "hear-accusation" };
   if (before.step === "defense") {
     const traceId = after.presentedTraceIds.find(id => !before.presentedTraceIds.includes(id));
@@ -114,6 +118,21 @@ export function isTribunalSaveSuccessorV147(previous: SaveGame, requested: SaveG
     ownerCreatedAt: previous.createdAt, declaration: previous.justice.declaration,
     now: requested.updatedAt,
   };
+
+  if (!same(before?.relay, after?.relay)) {
+    // Replay a single durable operation. No batch, truncation, revision fork,
+    // combined verdict, or old tab can replace a receipt or resurrect a relay.
+    const revision = before?.relay?.events.length ?? 0;
+    const event = after?.relay?.events[revision];
+    if (!before || !event || after?.relay?.events.length !== revision + 1 ||
+        Date.parse(event.at) > Date.parse(requested.updatedAt)) return false;
+    const action: TribunalActionV147 = event.type === "received"
+      ? { type: "transmit-trace", infractionId: event.infractionId, judge: event.judge, traceId: event.trace.id, revision }
+      : { type: "destroy-relay", infractionId: event.infractionId, revision };
+    const played = applyTribunalActionV147(before, action, { ...context, now: event.at });
+    return played.ok && played.changed && same(played.tribunal, after) &&
+      requested.profile.honor === played.honor && requested.justice.declaration === played.declaration;
+  }
 
   if (newVerdicts.length) {
     // The hearing commits one verdict from its already durable deliberation.

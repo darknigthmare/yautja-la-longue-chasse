@@ -13,6 +13,7 @@ export interface HuntRadioMessageV1 {
   /** origin is the immediate sender. The original witness stays in the
    * observation. Missing on pre-relay saves, which remain direct only. */
   relayHops?:number;
+  sector?:HuntRadioSectorV1;
   observation:HuntRadioObservationV1; sentAt:number; dueAt:number;
   receivedAt:number|null; ackDueAt:number|null; acknowledgedAt:number|null;
 }
@@ -28,7 +29,8 @@ export function createHuntContactRadioV1(runId:string,sceneId:string):HuntContac
   return {version:1,runId,sceneId,elapsed:0,messages:[]};
 }
 export function cloneHuntContactRadioV1(state:HuntContactRadioV1):HuntContactRadioV1 {
-  return {...state,messages:state.messages.map(m=>({...m,observation:{...m.observation,position:{...m.observation.position}}}))};
+  return {...state,messages:state.messages.map(m=>({...m,
+    ...(m.sector?{sector:{...m.sector}}:{}),observation:{...m.observation,position:{...m.observation.position}}}))};
 }
 const finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n)&&n>=0&&n<=1e9;
 const identifier=(v:unknown):v is string=>typeof v==="string"&&v.length>0&&v.length<=512;
@@ -47,6 +49,100 @@ function sameObservation(a:HuntRadioObservationV1,b:HuntRadioObservationV1):bool
   return a.id===b.id&&a.observerId===b.observerId&&a.observedAt===b.observedAt&&
     a.uncertainty===b.uncertainty&&a.position.x===b.position.x&&a.position.y===b.position.y;
 }
+/** One order per receiver, owned by a delivered packet. A sector is an offset
+ * from the frozen observation, never a new lastKnownTarget. */
+export interface HuntRadioSectorV1 {
+  lane:number;
+  checkedX:number|null;
+  checkedAt:number|null;
+  reportDueAt:number|null;
+  reportedAt:number|null;
+}
+export const HUNT_RADIO_SEARCH_V1=Object.freeze({
+  budgetSeconds:45, arrivalRadius:12, floorTolerance:96, reportSeconds:.8,
+});
+const lanes=[0,1,-1,2,-2,3,-3,4,-4] as const;
+function sectorX(observation:HuntRadioObservationV1,lane:number):number {
+  return observation.position.x+lane*(96+Math.min(32,observation.uncertainty));
+}
+function currentOrder(state:HuntContactRadioV1,recipient:string):HuntRadioMessageV1|undefined {
+  let latest:HuntRadioMessageV1|undefined;
+  for(const message of state.messages){
+    if(message.recipient!==recipient||message.receivedAt===null)continue;
+    if(!latest||message.observation.observedAt>=latest.observation.observedAt)latest=message;
+  }
+  if(!latest||state.elapsed-latest.observation.observedAt>=HUNT_RADIO_SEARCH_V1.budgetSeconds)return;
+  return latest;
+}
+/** Called once on acceptance by the real brain. The scene tests each proposed
+ * sector against the walker's actual floor, leash, pits and collision hull. */
+export function assignHuntRadioSectorV1(state:HuntContactRadioV1,messageId:string,
+  reachable:(x:number,y:number)=>boolean):HuntContactRadioV1 {
+  const index=state.messages.findIndex(m=>m.id===messageId);
+  const message=state.messages[index];
+  if(!message||message.sector||message.receivedAt!==state.elapsed||message.relayHops===undefined||
+    currentOrder(state,message.recipient)!==message)return state;
+  const {observation}=message;
+  const lane=lanes.find(candidate=>!state.messages.some(other=>
+    other.observation.id===observation.id&&other.sector?.lane===candidate)&&
+    reachable(sectorX(observation,candidate),observation.position.y));
+  if(lane===undefined)return state;
+  const next=cloneHuntContactRadioV1(state);
+  next.messages[index].sector={lane,checkedX:null,checkedAt:null,reportDueAt:null,reportedAt:null};
+  return next;
+}
+export function huntRadioOrderV1(state:HuntContactRadioV1,recipient:string) {
+  const message=currentOrder(state,recipient);
+  if(!message?.sector||message.sector.reportedAt!==null)return null;
+  const {observation,sector}=message;
+  return {messageId:message.id,x:sectorX(observation,sector.lane),observed:{...observation.position},
+    observedAt:observation.observedAt,checked:sector.checkedAt!==null};
+}
+/** A physical visit records a limited local result. Even an acknowledged
+ * assignment still needs its own successful trip back to the immediate sender. */
+export function inspectHuntRadioSectorV1(state:HuntContactRadioV1,messageId:string,
+  actor:HuntRadioActorV1):HuntContactRadioV1 {
+  const order=huntRadioOrderV1(state,actor.id);
+  if(!order||order.messageId!==messageId||order.checked||!actor.active||!actor.alive||!actor.radio||
+    !Number.isFinite(actor.x)||!Number.isFinite(actor.y)||
+    Math.abs(actor.x-order.x)>HUNT_RADIO_SEARCH_V1.arrivalRadius||
+    Math.abs(actor.y-order.observed.y)>HUNT_RADIO_SEARCH_V1.floorTolerance)return state;
+  const next=cloneHuntContactRadioV1(state);
+  const sector=next.messages.find(m=>m.id===messageId)!.sector!;
+  sector.checkedAt=state.elapsed;sector.checkedX=actor.x;
+  sector.reportDueAt=state.elapsed+HUNT_RADIO_SEARCH_V1.reportSeconds;
+  return next;
+}
+/** Sender-side context exposes only returned visits. An ACK alone says
+ * nothing about what the other guard has checked. Expiry never clears a zone. */
+export function huntRadioCellV1(state:HuntContactRadioV1,origin:string,observationId:string) {
+  const sent=state.messages.filter(m=>m.origin===origin&&m.observation.id===observationId);
+  if(!sent.length)return null;
+  const reports=sent.flatMap(m=>m.sector&&m.sector.reportedAt!==null
+    ? [{recipient:m.recipient,x:sectorX(m.observation,m.sector.lane),
+      checkedAt:m.sector.checkedAt!,reportedAt:m.sector.reportedAt}]:[]);
+  const expired=state.elapsed-sent[0].observation.observedAt>=HUNT_RADIO_SEARCH_V1.budgetSeconds;
+  const phase=reports.length===sent.length?"reported":expired?"expired":
+    reports.length||sent.some(m=>m.acknowledgedAt!==null)?"search":"sending";
+  return {phase,reports};
+}
+function validSector(message:HuntRadioMessageV1,elapsed:number):boolean {
+  const s=message.sector;
+  if(!s||typeof s!=="object"||Array.isArray(s)||
+    Object.keys(s).sort().join()!=="checkedAt,checkedX,lane,reportDueAt,reportedAt"||
+    !lanes.some(lane=>lane===s.lane)||message.relayHops===undefined||message.receivedAt===null||
+    message.receivedAt-message.observation.observedAt>=HUNT_RADIO_SEARCH_V1.budgetSeconds)return false;
+  if(s.checkedAt===null)return s.checkedX===null&&s.reportDueAt===null&&s.reportedAt===null;
+  if(!finite(s.checkedAt)||s.checkedAt<message.receivedAt||s.checkedAt>elapsed||
+    s.checkedAt-message.observation.observedAt>=HUNT_RADIO_SEARCH_V1.budgetSeconds||
+    typeof s.checkedX!=="number"||!Number.isFinite(s.checkedX)||
+    Math.abs(s.checkedX-sectorX(message.observation,s.lane))>HUNT_RADIO_SEARCH_V1.arrivalRadius||
+    !finite(s.reportDueAt)||s.reportDueAt+1e-6<s.checkedAt+HUNT_RADIO_SEARCH_V1.reportSeconds||
+    s.reportDueAt>elapsed+HUNT_RADIO_SEARCH_V1.reportSeconds+1e-6)return false;
+  return s.reportedAt===null||finite(s.reportedAt)&&s.reportedAt>=s.reportDueAt-1e-6&&
+    s.reportedAt<=elapsed&&message.acknowledgedAt!==null&&message.acknowledgedAt<=s.reportedAt;
+}
+
 /** Only the first live delivery can forward. Each subsequent link has its
  * own sender, preparation and acknowledgement. A checkpoint already carrying
  * a receipt cannot originate a second wave. */
@@ -114,6 +210,11 @@ export function stepHuntContactRadioV1(previous:HuntContactRadioV1,now:number,
   }
   for(const receipt of deliveries)forwardReceipt(state,receipt,actors);
   for(const m of state.messages){
+    const sector=m.sector;
+    if(sector&&sector.reportDueAt!==null&&sector.reportedAt===null){
+      if(!linked(actors,m.recipient,m.origin))sector.reportDueAt=now+HUNT_RADIO_SEARCH_V1.reportSeconds;
+      else if(now+1e-9>=sector.reportDueAt)sector.reportedAt=now;
+    }
     if(m.receivedAt===null||m.acknowledgedAt!==null||m.ackDueAt===null)continue;
     if(!linked(actors,m.recipient,m.origin)){m.ackDueAt=now+HUNT_CONTACT_RADIO_V1.ackDelaySeconds;continue;}
     // This loop owns the exact receipt and a detached state. Replacing the
@@ -139,7 +240,7 @@ export function restoreHuntContactRadioV1(raw:unknown,runId:string,sceneId:strin
   const observations=new Map<string,HuntRadioObservationV1>();
   for(const m of s.messages){
     if(!m||typeof m!=="object"||Array.isArray(m)||
-      Object.keys(m).sort().join()!==(m.relayHops===undefined
+      Object.keys(m).filter(key=>key!=="sector").sort().join()!==(m.relayHops===undefined
         ?"ackDueAt,acknowledgedAt,dueAt,id,observation,origin,receivedAt,recipient,revision,sentAt"
         :"ackDueAt,acknowledgedAt,dueAt,id,observation,origin,receivedAt,recipient,relayHops,revision,sentAt")||
       m.relayHops!==undefined&&(!Number.isInteger(m.relayHops)||m.relayHops<0||m.relayHops>HUNT_CONTACT_RADIO_V1.maxRelayHops)||
@@ -158,6 +259,8 @@ export function restoreHuntContactRadioV1(raw:unknown,runId:string,sceneId:strin
       m.ackDueAt>s.elapsed+HUNT_CONTACT_RADIO_V1.ackDelaySeconds+1e-6||
       m.acknowledgedAt!==null&&(!finite(m.acknowledgedAt)||m.acknowledgedAt>s.elapsed||
         m.acknowledgedAt+1e-6<m.ackDueAt))return null;
+    if("sector" in m&&(!validSector(m,s.elapsed)||[...received.values()].some(other=>
+      other.observation.id===o.id&&other.sector?.lane===m.sector?.lane)))return null;
     const first=observations.get(o.id);
     if(first&&!sameObservation(first,o))return null;
     if(m.relayHops){

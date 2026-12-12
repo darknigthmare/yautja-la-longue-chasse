@@ -81,3 +81,16 @@ export function tribunalOriginLabelV147(i: InfractionRecordV147 | undefined): st
     default: return "Origine non précisée au registre";
   }
 }
+
+/** A receipt for the context alone cannot disclose the separate accusation. */
+export function tribunalReceiptOriginV147(source: TribunalSourceV147): string {
+  switch (source.owner) {
+    case "earth-pack": {
+      const region = PACK_SITES.find(site => site.id === source.contractId)?.region ?? source.contractId;
+      return `${region} · ordre ${source.orderNumber}, tour ${source.turn} · Unblooded ${source.member}`;
+    }
+    case "hunt-v1": return "Chasse de campagne · relevé du masque";
+    case "earth-duel-v171": return "Duel terrestre · relevé du masque";
+    case "reserve-v213": return "Arène de la réserve · relevé du masque";
+  }
+}

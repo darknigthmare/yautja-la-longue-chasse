@@ -27,6 +27,10 @@ const {
   stepHuntContactRadioV1: step,
   acknowledgeHuntContactRadioV1: acknowledge,
   restoreHuntContactRadioV1: restore,
+  assignHuntRadioSectorV1: assign,
+  inspectHuntRadioSectorV1: inspect,
+  huntRadioOrderV1: order,
+  huntRadioCellV1: cell,
 } = await import(
   "data:text/javascript;base64," + Buffer.from(compiled.outputText).toString("base64")
 );
@@ -455,4 +459,100 @@ test("one ACK cannot overwrite the interrupted return delay of another recipient
   assert.equal(cut.messages[1].ackDueAt, 1.6);
   assert.equal(step(cut, 1.599, people).state.messages[1].acknowledgedAt, null);
   assert.equal(step(cut, 1.6, people).state.messages[1].acknowledgedAt, 1.6);
+});
+
+test("each receiver gets a different walkable sector without altering contact or inventing a report", () => {
+  const people = [...actors(), { ...actors()[1], id:"other", x:230 }];
+  const input = queue(create("run-one","scene-one"), observation(), ["post","other"], people);
+  const received = step(input,.8,people).state;
+  const [a,b] = received.messages;
+  const first = assign(received,a.id,x=>x>=40);
+  const assigned = assign(first,b.id,x=>x>=40);
+  assert.equal(received.messages[0].sector,undefined);
+  assert.equal(first.messages[1].sector,undefined);
+  assert.equal(order(assigned,"post").x,42);
+  assert.equal(order(assigned,"other").x,164);
+  assert.deepEqual(order(assigned,"other").observed,observation().position);
+  assert.equal(assign(assigned,b.id,()=>true),assigned);
+  assert.equal(assign(first,b.id,()=>false),first);
+  assert.equal(assign(input,a.id,()=>true),input);
+  assert.equal(order(input,"post"),null);
+  const acknowledged=step(assigned,1.2,people).state;
+  assert.deepEqual(cell(acknowledged,"lookout",a.observation.id),{phase:"search",reports:[]});
+  assert.equal(cell(acknowledged,"other",a.observation.id),null);
+  assert.equal(order(step(assigned,45,people).state,"other"),null);
+  assert.deepEqual(cell(step(assigned,45,people).state,"lookout",a.observation.id),{phase:"expired",reports:[]});
+});
+
+test("checking requires physical presence and the result needs a separate connected return after ACK", () => {
+  const people=actors();
+  const received=step(pending(people),.8,people).state;
+  const {id,observation:o}=received.messages[0];
+  const assigned=assign(received,id,()=>true);
+  const ack=step(assigned,1.2,people).state;
+  const visitor={...people[1],x:42};
+  for(const wrong of [{x:60},{y:150},{id:"foreign"},{active:false},{alive:false},{radio:false},{x:NaN}]){
+    assert.equal(inspect(ack,id,{...visitor,...wrong}),ack);
+  }
+  const checked=inspect(ack,id,visitor);
+  assert.equal(ack.messages[0].sector.checkedAt,null);
+  assert.equal(inspect(checked,id,visitor),checked);
+  assert.deepEqual(cell(checked,"lookout",o.id).reports,[]);
+  const cut=step(checked,2,[visitor]).state;
+  assert.equal(cut.messages[0].sector.reportDueAt,2.8);
+  assert.equal(cut.messages[0].acknowledgedAt,1.2);
+  const resumed=restore(saved(cut),"run-one","scene-one",[],2);
+  assert.deepEqual(resumed,cut);
+  assert.equal(step(resumed,2.799,people).state.messages[0].sector.reportedAt,null);
+  const result=step(resumed,2.8,people);
+  assert.deepEqual(result.deliveries,[]);
+  assert.deepEqual(cell(result.state,"lookout",o.id),{phase:"reported",
+    reports:[{recipient:"post",x:42,checkedAt:1.2,reportedAt:2.8}]});
+  const archive=restore(saved(result.state),"run-one","scene-one",[],2.8);
+  assert.deepEqual(step(archive,6,[]).state.messages,result.state.messages);
+  assert.equal(order(archive,"post"),null);
+  const copy=clone(archive);
+  copy.messages[0].sector.lane=4;
+  assert.equal(archive.messages[0].sector.lane,0);
+});
+
+test("a delayed order never resurrects an older sector and relayed visits return only to the local sender", () => {
+  const people=[...actors(),{...actors()[1],id:"distant",x:600}];
+  const relay=step(step(pending(people),.8,people).state,1.6,people).state;
+  const message=relay.messages.find(m=>m.recipient==="distant");
+  const assigned=assign(relay,message.id,()=>true);
+  const newer=queue(assigned,observation({id:"next",observerId:"post",observedAt:1.6}),["distant"],people);
+  const updated=step(newer,2.4,people).state;
+  assert.equal(order(updated,"distant"),null);
+  const visitor={...people[2],x:42};
+  assert.equal(inspect(updated,message.id,visitor),updated);
+  const checked=inspect(assigned,message.id,visitor);
+  const reported=step(checked,2.4,[people[0],people[1],visitor]).state;
+  assert.equal(cell(reported,"post",message.observation.id).reports.length,1);
+  assert.equal(cell(reported,"lookout",message.observation.id).reports.length,0);
+});
+
+test("strict import rejects duplicate sectors, fabricated coordinates, impossible times and legacy upgrades", () => {
+  const people=[...actors(),{...actors()[1],id:"other",x:230}];
+  const pendingBoth=queue(create("run-one","scene-one"),observation(),["post","other"],people);
+  const received=step(pendingBoth,.8,people).state;
+  const [a,b]=received.messages;
+  const assigned=assign(assign(received,a.id,()=>true),b.id,()=>true);
+  const inspected=inspect(assigned,a.id,{...people[1],x:42});
+  const state=step(inspected,1.6,people).state;
+  assert.deepEqual(restore(saved(state),"run-one","scene-one",people,1.6),state);
+  for(const corrupt of [
+    m=>{m[1].sector.lane=0;},m=>{m[0].sector.lane=5;},m=>{m[0].sector.checkedX=1000;},
+    m=>{m[0].sector.checkedAt=.1;},m=>{m[0].sector.reportDueAt=.9;},m=>{m[0].sector.reportedAt=1;},
+    m=>{m[0].acknowledgedAt=null;},m=>{m[0].sector.reportedAt=10;},m=>{m[0].sector.playerX=100;},m=>{m[0].sector=null;},
+    m=>{delete m[0].relayHops;},m=>{m[1].sector.reportedAt=1.6;},
+  ]){
+    const bad=saved(state);corrupt(bad.messages);
+    assert.equal(restore(bad,"run-one","scene-one",people,1.6),null);
+  }
+  const legacy=saved(received);
+  delete legacy.messages[0].relayHops;
+  const loaded=restore(legacy,"run-one","scene-one",people,.8);
+  assert.deepEqual(loaded,legacy);
+  assert.equal(assign(loaded,a.id,()=>true),loaded);
 });

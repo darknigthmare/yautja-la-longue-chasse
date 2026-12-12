@@ -38,7 +38,12 @@ import {
   validTribunalLinksV147, type TribunalSourceV147,
 } from "./tribunalEvidenceV147";
 
-export const HONOR_TRIBUNAL_VERSION_V147 = 4 as const;
+import {
+  competentReceiptV147, readTribunalRelayV147, relayStepV147,
+  type TribunalRelayActionV147, type TribunalRelayV147,
+} from "./tribunalRelayV147";
+
+export const HONOR_TRIBUNAL_VERSION_V147 = 5 as const;
 
 // ---------------------------------------------------------------------------
 // Infractions du clan jouable — tableau de la bible, sans loi universelle
@@ -150,6 +155,8 @@ export type TribunalTrialStepV147 = "accusation" | "defense" | "witnesses" | "de
 export interface TribunalTrialV147 {
   infractionId: string; judge: TribunalJudgeV147; step: TribunalTrialStepV147;
   presentedTraceIds: string[]; calledWitnessIds: string[]; openedAt: string;
+  /** Optional receipt invoked at appearance. Local hearings have no such reference. */
+  summonsReceipt?: number;
   /** Adjournment pauses this same hearing without erasing what was heard. */
   adjournedAt?: string;
   /** Monotone receipt retained after resumption; stale pre-pause writes cannot resume it. */
@@ -181,6 +188,7 @@ export interface HonorTribunalV147 {
   version: typeof HONOR_TRIBUNAL_VERSION_V147;
   nextId: number;
   infractions: InfractionRecordV147[];
+  relay?: TribunalRelayV147;
   trial: TribunalTrialV147 | null;
   verdicts: TribunalVerdictV147[];
   /** Rang le plus haut acquis au moment d'une peine : « le rang acquis reste ». */
@@ -237,7 +245,7 @@ function uniqueById<T extends { id: string }>(items: (T | null)[], max: number):
 
 /** Lecture tolérante : les éléments invalides sont écartés, une version inconnue donne null. */
 export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | null {
-  if (!record(value) || (value.version !== 1 && value.version !== 2 && value.version !== 3 && value.version !== HONOR_TRIBUNAL_VERSION_V147)) return null;
+  if (!record(value) || (value.version !== 1 && value.version !== 2 && value.version !== 3 && value.version !== 4 && value.version !== HONOR_TRIBUNAL_VERSION_V147)) return null;
   // v1 stores only a count. Keep old verdicts, including completed repairs, but
   // never infer an unrecorded hunt's conduct for a still-pending sentence.
   if (value.version !== 1 && value.reparation != null && (!record(value.reparation) ||
@@ -245,7 +253,7 @@ export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | 
         !parseTribunalReparationHuntV147(value.reparation.hunt)))) return null;
   const t = emptyHonorTribunalV147();
   const rawVerdicts = Array.isArray(value.verdicts) ? value.verdicts.slice(0, MAX_VERDICTS) : [];
-  const strict = value.version === HONOR_TRIBUNAL_VERSION_V147;
+  const strict = value.version === 4 || value.version === HONOR_TRIBUNAL_VERSION_V147;
   if (strict && (!Array.isArray(value.infractions) || value.infractions.length > MAX_INFRACTIONS)) return null;
   if (Array.isArray(value.infractions)) for (const raw of value.infractions.slice(0, MAX_INFRACTIONS)) {
     if (!record(raw) || !idOk(raw.id) || !oneOf(raw.kind, INFRACTION_KINDS_V147) || !oneOf(raw.jurisdiction, ["internal", "inter-clan"] as const) ||
@@ -270,6 +278,12 @@ export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | 
       if (t.infractions.some(other => sameTribunalEventV147(other, infraction))) return null;
     }
     t.infractions.push(infraction);
+  }
+  if (value.relay !== undefined) {
+    if (value.version !== HONOR_TRIBUNAL_VERSION_V147) return null;
+    const relay = readTribunalRelayV147(value.relay, t.infractions);
+    if (!relay) return null;
+    t.relay = relay;
   }
   for (const raw of rawVerdicts) {
     if (!record(raw) || !idOk(raw.id) || t.verdicts.some(v => v.id === raw.id)) continue;
@@ -350,9 +364,14 @@ export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | 
       t.trial = { infractionId: infraction.id, judge: judgeForJurisdictionV147(infraction.jurisdiction), step: raw.step, openedAt: raw.openedAt,
         presentedTraceIds: Array.isArray(raw.presentedTraceIds) ? defense.filter(id => (raw.presentedTraceIds as unknown[]).includes(id)) : [],
         calledWitnessIds: Array.isArray(raw.calledWitnessIds) ? callable.filter(id => (raw.calledWitnessIds as unknown[]).includes(id)) : [],
+        ...(typeof raw.summonsReceipt === "number" ? { summonsReceipt: raw.summonsReceipt } : {}),
         ...(revision === undefined ? {} : { adjournmentRevision: revision as number }),
         ...(raw.adjournedAt === undefined ? {} : { adjournedAt: raw.adjournedAt as string }) };
-    } else if (raw.adjournedAt !== undefined || revision !== undefined) return null;
+      if (raw.summonsReceipt !== undefined) {
+        if (typeof raw.summonsReceipt !== "number" ||
+            !competentReceiptV147(t.relay, raw.summonsReceipt, infraction.id, t.trial.judge, raw.openedAt)) return null;
+      }
+    } else if (raw.adjournedAt !== undefined || revision !== undefined || raw.summonsReceipt !== undefined) return null;
   }
   return t;
 }
@@ -567,6 +586,8 @@ export function recordInfractionV147(value: HonorTribunalV147 | null | undefined
 // ---------------------------------------------------------------------------
 
 export type TribunalActionV147 =
+  | TribunalRelayActionV147
+  | { type: "open-received-trial"; infractionId: string; receipt: number }
   | { type: "open-trial"; infractionId: string }
   | { type: "hear-accusation" }
   | { type: "adjourn-trial" }
@@ -627,16 +648,39 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
   });
   const trial = t.trial;
   const infraction = trial ? t.infractions.find(i => i.id === trial.infractionId) : undefined;
+  if (t.relay && t.relay.ownerCreatedAt !== context.ownerCreatedAt)
+    return reply(false, "Ce registre de remise appartient à une autre campagne.");
   if (trial?.adjournedAt !== undefined && action.type !== "resume-trial" && action.type !== "adjourn-trial" &&
       action.type !== "surrender" && action.type !== "complete-reparation")
     return reply(false, "L’audience est ajournée. Reprends-la avant de poursuivre le procès.");
   switch (action.type) {
+    case "transmit-trace":
+    case "destroy-relay": {
+      if (trial) return reply(false, "Audience en cours. Les pièces ne peuvent plus être transmises pendant les débats.");
+      if (t.exile?.definitive) return reply(false, "Le clan a clos le registre après ton exil définitif.");
+      const relay = t.relay ?? { ownerCreatedAt: context.ownerCreatedAt, events: [] };
+      const count = relay.events.length;
+      const error = relayStepV147(relay, t.infractions.find(i => i.id === action.infractionId), action, context.now);
+      if (error) return reply(false, error);
+      if (relay.events.length === count)
+        return reply(true, action.type === "destroy-relay" ? "Relais déjà détruit." : "Accusé déjà inscrit pour cet original et ce destinataire.");
+      t.relay = relay;
+      return reply(true, action.type === "destroy-relay"
+        ? "Relais du dossier détruit. Les copies déjà reçues et les pièces locales sont conservées."
+        : `Accusé n° ${relay.events.length} · ${JUDGE_LABELS_V147[action.judge]} a reçu cette pièce. Aucune autre autorité n’en reçoit copie.`);
+    }
+    case "open-received-trial":
     case "open-trial": {
       if (t.trial) return reply(false, "Un procès est déjà ouvert : il doit aller jusqu'au verdict.");
       if (t.exile?.definitive) return reply(false, "L'exil est définitif : le clan ne te juge plus.");
       const i = t.infractions.find(x => x.id === action.infractionId);
       if (!i || i.verdictId) return reply(false, "Aucune affaire en attente sous ce nom.");
       t.trial = { infractionId: i.id, judge: judgeForJurisdictionV147(i.jurisdiction), step: "accusation", presentedTraceIds: [], calledWitnessIds: [], openedAt: context.now };
+      if (action.type === "open-received-trial") {
+        if (!competentReceiptV147(t.relay, action.receipt, i.id, t.trial.judge, context.now))
+          return reply(false, "Il faut un accusé de l’acte remis au juge compétent dans cette affaire.");
+        t.trial.summonsReceipt = action.receipt;
+      }
       return reply(true, `${JUDGE_LABELS_V147[t.trial.judge]} ouvre le procès : ${INFRACTION_BY_ID[i.kind].label}. L'accusation parle d'abord.`);
     }
     case "adjourn-trial": {

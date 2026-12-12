@@ -200,6 +200,63 @@ test("a source declaration cannot import unrelated public files, traversal paths
   assert.throws(() => planDlcBuildInputs(root), /regular tracked file/);
 });
 
+const resetLine = "fatal: unable to access 'https://example.invalid/repo/': Recv failure: Connection reset by peer";
+const promisorLine = "fatal: could not fetch " + "a".repeat(40) + " from promisor remote";
+const reset = (fields = {}) => Object.assign(new Error("checkout"), {
+  status: 128, signal: null, stderr: Buffer.from(resetLine + "\n" + promisorLine + "\n"), ...fields,
+});
+
+test("a promisor reset retries the identical sparse plan and still verifies the restored bytes", async t => {
+  const { root, git } = await fixture(t);
+  git("sparse-checkout", "init", "--no-cone");
+  git("sparse-checkout", "set", "--no-cone", "/app/");
+  const plan = planDlcBuildInputs(root), waits = [];
+  let calls = 0;
+  const receipt = await materializeDlcBuildInputs(root, {
+    pause: ms => waits.push(ms),
+    checkout(command, args, options) {
+      assert.equal(command, "git");
+      assert.deepEqual(args, ["sparse-checkout", "add", "--stdin"]);
+      assert.equal(options.cwd, root);
+      assert.equal(options.input, plan.entries.map(entry => "/" + entry.path + "\n").join(""));
+      if (++calls === 1) throw reset();
+      return execFileSync(command, args, options);
+    },
+  });
+  assert.equal(calls, 2);
+  assert.deepEqual(waits, [1000]);
+  assert.deepEqual(receipt, await verifyDlcBuildInputs(plan, root));
+  assert.equal(git("diff", "--name-only").toString(), "");
+});
+
+test("only an isolated promisor reset retries, at most twice, preserving the final error", async t => {
+  const { root } = await fixture(t);
+  for (const [failure, expected] of [
+    [reset(), [1000, 3000]], [reset({ status: 1 }), []], [reset({ signal: "SIGTERM" }), []],
+    [reset({ stderr: resetLine }), []], [reset({ stderr: promisorLine }), []],
+    [reset({ stderr: "fatal: authentication failed\n" + promisorLine }), []],
+    [reset({ stderr: resetLine + "\n" + promisorLine + "\nfatal: index.lock exists" }), []],
+  ]) {
+    const waits = [];
+    let calls = 0;
+    await assert.rejects(materializeDlcBuildInputs(root, {
+      pause: ms => waits.push(ms), checkout() { calls++; throw failure; },
+    }), error => error === failure);
+    assert.deepEqual(waits, expected);
+    assert.equal(calls, expected.length + 1);
+  }
+});
+
+test("a changed HEAD during backoff cannot widen the retry plan", async t => {
+  const { root, git } = await fixture(t);
+  let calls = 0;
+  await assert.rejects(materializeDlcBuildInputs(root, {
+    checkout() { calls++; throw reset(); },
+    pause() { git("commit", "--allow-empty", "-qm", "changed source"); },
+  }), /exact source commit/);
+  assert.equal(calls, 1);
+});
+
 test("an actual sparse Git checkout restores exact blobs and refuses altered or truncated working bytes", async t => {
   const { root, git } = await fixture(t);
   git("sparse-checkout", "init", "--no-cone");

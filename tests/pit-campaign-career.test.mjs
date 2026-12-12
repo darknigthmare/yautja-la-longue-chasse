@@ -4,6 +4,9 @@ import { build } from "esbuild";
 
 const bundle = await build({ stdin: { resolveDir: process.cwd(), contents: [
   'export * from "./app/game/systems/pitCampaignCareer";',
+  'export * from "./app/game/systems/pitCareerAdmissionV1";',
+  'export { ACTIVE_HUNT_STORAGE_KEY } from "./app/game/systems/activeHuntSave";',
+  'export { recordPlayerSevereInjuryV1, transactPlayerProstheticsV1 } from "./app/game/systems/playerProstheticsV1";',
   'export * from "./app/game/systems/pitCampaignCareerSave";',
   'export { createPitCombatState, stepPitCombat, PIT_FIGHTERS, PIT_ARENAS } from "./app/game/systems/pitCombat";',
   'export { defaultSave, parseSaveImport, writeSaveWithStatus, reconcileSaveWrite, SAVE_STORAGE_KEY } from "./app/game/save";',
@@ -261,4 +264,99 @@ test("legacy title without a ledger is preserved without backpay, including afte
   assert.equal(save.honorSourcesV169.outsideBalance, 20);
   assert.deepEqual(save.honorSourcesV169.entries.filter(e => e.source === "pit-career").map(e => e.id),
     ["pit-career:v1:champion-2"]);
+});
+
+test("registration reads the real primary, rejects a competing entry and releases only its own places", async () => {
+  const disk = careerDisk();
+  const reserve = () => pit.registerPitCareer(owner, 0, 0, disk);
+  assert.match((await reserve()).reason, /inaccessible/);
+  disk.setItem(pit.SAVE_STORAGE_KEY, "{");
+  assert.match((await reserve()).reason, /inaccessible/);
+  disk.setItem(pit.SAVE_STORAGE_KEY, JSON.stringify(pit.defaultSave(other)));
+  assert.match((await reserve()).reason, /autre campagne/);
+  disk.removeItem(pit.SAVE_STORAGE_KEY);
+  write(pit.defaultSave(owner), disk);
+  const primary = disk.getItem(pit.SAVE_STORAGE_KEY);
+  assert.match((await pit.registerPitCareer(owner, 0, 1, disk)).reason, /correspond/);
+  const first = await reserve();
+  assert.equal(first.attempt?.phase, "registered", first.reason);
+  try {
+    assert.match((await reserve()).reason, /déjà inscrit/);
+    assert.match(first.ticket.enter({ ...first.attempt }, 0), /correspond/);
+    assert.match(first.ticket.enter(first.attempt, 1), /correspond/);
+  } finally { first.ticket.release(); }
+  const next = await reserve();
+  assert(next.ticket, next.reason);
+  try {
+    first.ticket.release();
+    assert.match(first.ticket.enter(first.attempt, 0), /correspond/);
+    assert.match((await reserve()).reason, /déjà inscrit/);
+    assert.equal(disk.getItem(pit.SAVE_STORAGE_KEY), primary);
+  } finally { next.ticket.release(); }
+});
+
+test("a real injury needs stabilization, while a stabilized condition does not bar the hunter", () => {
+  const save = pit.defaultSave(owner);
+  const injury = pit.recordPlayerSevereInjuryV1(save.prostheticsV1, owner, {
+    id: "pit-trauma", sessionId: "before-pit", missionId: "hunt", source: "severe-incapacitation",
+    severity: "serious", slot: "torso", at: owner,
+  }, { confirmedSevere: true, protectedEncounter: false });
+  assert(injury.ok, injury.reason);
+  const hurt = { ...save, prostheticsV1: injury.state };
+  assert.match(pit.pitCareerAbsence(hurt), /stabiliser/);
+  const care = pit.transactPlayerProstheticsV1(injury.state, {
+    ownerCreatedAt: owner, clanMarks: 0, isBadBlood: false, now: other,
+    presence: { kind: "ship", roomId: "medbay", atTreatmentStation: true },
+  }, { id: "pit-care", expectedRevision: injury.state.revision, action: "stabilize", slot: "torso" });
+  assert(care.ok, care.reason);
+  assert.equal(care.state.limbs.torso.condition, "disabled");
+  assert.equal(pit.pitCareerAbsence({ ...save, prostheticsV1: care.state }), null);
+  assert.equal(injury.state.limbs.torso.stabilized, false);
+});
+
+test("a relay rechecks the hunt, cursor and roster without losing HP or accepting a duplicate verdict", async () => {
+  const disk = careerDisk();
+  const fresh = write(pit.defaultSave(owner), disk);
+  const prior = write(pit.settlePitCareerWin(fresh, owner, 0), disk);
+  const primary = disk.getItem(pit.SAVE_STORAGE_KEY);
+  const reserve = () => pit.registerPitCareer(owner, 1, 1, disk);
+  const hunt = JSON.stringify({ version: 1, runtimeRevision: 1, ownerSaveCreatedAt: owner, missionId: "hunt",
+    difficultyId: "normal", encounterRun: 1, runId: "other-run", sequence: 0, startedAt: owner, savedAt: owner,
+    configuration: {}, snapshot: {}, retryCheckpoint: null });
+  disk.setItem(pit.ACTIVE_HUNT_STORAGE_KEY, hunt);
+  assert.match((await reserve()).reason, /chasse attend/);
+  disk.removeItem(pit.ACTIVE_HUNT_STORAGE_KEY);
+  const { ticket, attempt, reason } = await reserve();
+  assert(ticket, reason);
+  try {
+    const duel = ticket.enter(attempt, 1);
+    assert.equal(duel.phase, "fight");
+    assert.match(ticket.enter(attempt, 1), /correspond/);
+    const paused = ticket.verdict(duel, true, 37);
+    assert.equal(paused.phase, "between");
+    assert.equal(ticket.verdict(duel, true, 100), null);
+    assert.match(ticket.enter({ ...paused, hp: 100 }, 1), /correspond/);
+    disk.setItem(pit.ACTIVE_HUNT_STORAGE_KEY, hunt);
+    assert.match(ticket.enter(paused, 1), /chasse attend/);
+    assert.equal(disk.getItem(pit.ACTIVE_HUNT_STORAGE_KEY), hunt);
+    disk.removeItem(pit.ACTIVE_HUNT_STORAGE_KEY);
+    disk.setItem(pit.SAVE_STORAGE_KEY, JSON.stringify(pit.settlePitCareerWin(prior, owner, 1)));
+    assert.match(ticket.enter(paused, 1), /correspond/);
+    disk.setItem(pit.SAVE_STORAGE_KEY, primary);
+    const rival = events[1].rivals[1];
+    try {
+      events[1].rivals[1] = events[1].rivals[0];
+      assert.match(ticket.enter(paused, 1), /indisponible/);
+    } finally { events[1].rivals[1] = rival; }
+    const second = ticket.enter(paused, 1);
+    assert.equal(second.leg, 1);
+    assert.equal(second.hp, 37);
+    const last = ticket.enter(ticket.verdict(second, true, 6), 1);
+    assert.equal(last.hp, 6);
+    const verdict = ticket.verdict(last, true, 1);
+    assert.equal(verdict.phase, "unsaved");
+    assert.match((await reserve()).reason, /déjà inscrit/);
+    assert.equal(disk.getItem(pit.SAVE_STORAGE_KEY), primary);
+    assert.equal(ticket.verdict(last, true, 1), null);
+  } finally { ticket.release(); }
 });
