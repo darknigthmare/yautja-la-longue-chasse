@@ -102,7 +102,11 @@ function collectScoutLoop(node) {
   if (ts.isForOfStatement(node) && node.statement.getText(ast).includes("drawHuntScoutV1(")) scoutLoops.push(node);
   ts.forEachChild(node, collectScoutLoop);
 }
-collectScoutLoop(ast);
+// Inspect the classic world pass only. The first-person frame separately
+// projects the scout and each observation into depth-sorted actors.
+const classicPass = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === "renderGame");
+assert.ok(classicPass?.body, "production world painter");
+collectScoutLoop(classicPass.body);
 assert.equal(scoutLoops.length, 1, "one production world scout dispatch");
 const scoutDispatch = `function drawNativeHuntScouts(context, state, assets) { ${scoutLoops[0].getText(ast)} }`;
 const code = ts.transpileModule([...declarations, scoutDispatch].join("\n"), {

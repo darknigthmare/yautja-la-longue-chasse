@@ -1,0 +1,591 @@
+{
+  "schema": 1,
+  "sourceCommit": "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8",
+  "entries": [
+    {
+      "src": "/game/assets/fps/materials-v2/classic-netgun.png",
+      "family": "classic",
+      "mode": "netgun",
+      "visualId": "legacy-netgun",
+      "modelId": null,
+      "sha256": "5927d5cc78256bfd8766b3ad945618f8eb1cc8ff534b7e4d707b207cdbf2ca7e",
+      "bytes": 1685768,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-9291968f-717e-4f5f-ad8a-9fdc0ff595f9.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-wolf.png",
+        "/game/assets/v3/actors/yautja/hunter/gear/registered/netgun.webp"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/avp-netgun.png",
+      "family": "avp",
+      "mode": "netgun",
+      "visualId": "legacy-netgun",
+      "modelId": null,
+      "sha256": "a7ff32c2bcf8136bcb59f7f4a79a04d381beb20c10f8977364c4c2430b850baf",
+      "bytes": 1667762,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-da83a846-3ed1-4f8c-813a-a1cf8c812837.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/avp-wolf.png",
+        "/game/assets/v3/actors/yautja/hunter/gear/registered/netgun.webp"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/feral-netgun.png",
+      "family": "feral",
+      "mode": "netgun",
+      "visualId": "legacy-netgun",
+      "modelId": null,
+      "sha256": "f8e15b7fa4a70d2bd62ebf54697a8b6b6d0093bdb73cdc6b5ae54d3813853367",
+      "bytes": 1655428,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-bb678488-8dad-4f28-8bff-d8df58018e10.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/feral-wolf.png",
+        "/game/assets/v3/actors/yautja/hunter/gear/registered/netgun.webp"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/classic-burner.png",
+      "family": "classic",
+      "mode": "rifle",
+      "visualId": "broken-tusk-rifle-neca",
+      "modelId": "broken-tusk-rifle-neca",
+      "sha256": "e27fa0b49ff19c56319bed0275650213c8632abdb98015f65e89851db082afda",
+      "bytes": 1642092,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-8f03c64b-e3b8-4cff-b872-2e614946bdc9.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/avp-burner.png",
+      "family": "avp",
+      "mode": "rifle",
+      "visualId": "broken-tusk-rifle-neca",
+      "modelId": "broken-tusk-rifle-neca",
+      "sha256": "538e3d6db58dd1ad38ec31b3c58d78b0fdba6eb869b21a542238fa724dcaa78b",
+      "bytes": 1671122,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-f87befbb-4e75-4f6a-95ab-f960a2af8749.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/avp-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/feral-burner.png",
+      "family": "feral",
+      "mode": "rifle",
+      "visualId": "broken-tusk-rifle-neca",
+      "modelId": "broken-tusk-rifle-neca",
+      "sha256": "a8f13fc54c177fa81307e971ef8e36477ed56e7d8e009b2c6e762442e49bf72e",
+      "bytes": 1864462,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-55ac7fe7-3569-40fc-8f85-167097e133d2.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/feral-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/classic-wolf.png",
+      "family": "classic",
+      "mode": "rifle",
+      "visualId": "wolf-plasma-pistol-avpr",
+      "modelId": "wolf-plasma-pistol-avpr",
+      "sha256": "3caf73de9b4d09adc2277e794ad32ae2fd3b2a3d0e5ccac0f6e6cbfc2d8180a1",
+      "bytes": 1671896,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-541b1e79-5a54-4c75-9f11-68dece88336d.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-burner.png",
+        "/assets/produced-arsenal/wolf-plasma-pistol-avpr.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/avp-wolf.png",
+      "family": "avp",
+      "mode": "rifle",
+      "visualId": "wolf-plasma-pistol-avpr",
+      "modelId": "wolf-plasma-pistol-avpr",
+      "sha256": "67a2ab68874db3859d42d4f80bbd975f1f551990c06d4fbd81b5941fc3fa4fc8",
+      "bytes": 1659903,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-e4c3ca7c-dc86-4464-a0fe-7a81470801c2.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-wolf.png",
+        "/game/assets/fps/materials-v2/avp-burner.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/feral-wolf.png",
+      "family": "feral",
+      "mode": "rifle",
+      "visualId": "wolf-plasma-pistol-avpr",
+      "modelId": "wolf-plasma-pistol-avpr",
+      "sha256": "264b484e743a1dc944c23ff22cca42cb8ec04fda6a4ac0d88f93d0227d92b4cb",
+      "bytes": 1701546,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-dc9bd68a-1da3-4b97-84fd-e2c482bf3943.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-wolf.png",
+        "/game/assets/fps/materials-v2/feral-burner.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/classic-net.png",
+      "family": "classic",
+      "mode": "netgun",
+      "visualId": "net-gun-phg",
+      "modelId": "net-gun-phg",
+      "sha256": "d026916683b4389e29223b2f48ba7120f056e86f80b7f179ab5fa76c266ec60d",
+      "bytes": 1714242,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-3ab6cc37-6e4f-470c-bb90-e0bac05bd054.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-burner.png",
+        "/assets/produced-arsenal/net-gun-phg.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/avp-net.png",
+      "family": "avp",
+      "mode": "netgun",
+      "visualId": "net-gun-phg",
+      "modelId": "net-gun-phg",
+      "sha256": "8f3fc65e15780a493c75d23a51bd8cc3a118f27ab548f1bd79f2d5aff19ee3ba",
+      "bytes": 1766529,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-5943f414-2d89-4fae-a847-6c2b6eb6f026.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-net.png",
+        "/game/assets/fps/materials-v2/avp-burner.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/feral-net.png",
+      "family": "feral",
+      "mode": "netgun",
+      "visualId": "net-gun-phg",
+      "modelId": "net-gun-phg",
+      "sha256": "ec31752821d6fe863b94d0e8254790b8fbff6309b2e022b50cb400145eaf2038",
+      "bytes": 1741163,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-bc6b0a2d-d20e-4cca-bcf9-4394bc7c72ab.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-net.png",
+        "/game/assets/fps/materials-v2/feral-burner.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/classic-ahab.png",
+      "family": "classic",
+      "mode": "rifle",
+      "visualId": "ahab-engineer-gun",
+      "modelId": "ahab-engineer-gun",
+      "sha256": "eb401463e5a98d899c879a1a8dc8347ffde83f56785739b8ab835e96dd91140b",
+      "bytes": 1687428,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-a5f2ebbd-13c7-4f0b-a6f0-6593e4a0f661.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-rifle.png",
+        "/assets/produced-arsenal/ahab-engineer-gun.png"
+      ],
+      "firstPass": "/workspace/generated_images/exec-91be0c0f-da99-42d1-88f6-d4c092cd3567.png",
+      "firstPassSha256": "6e6e3991a490a5c637b3c416cea01f35bcf21659ca437c7623a87cb9f15702bd",
+      "directInputPaths": [
+        "/workspace/generated_images/exec-91be0c0f-da99-42d1-88f6-d4c092cd3567.png",
+        "public/game/assets/fps/reference-v1/classic-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/avp-ahab.png",
+      "family": "avp",
+      "mode": "rifle",
+      "visualId": "ahab-engineer-gun",
+      "modelId": "ahab-engineer-gun",
+      "sha256": "319e6cbadd86a662aed6f05474549dab911d567687302ff844666759f446cc75",
+      "bytes": 1734559,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-0453b2fb-8095-4a5e-9ea0-b295320af316.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/avp-rifle.png",
+        "/assets/produced-arsenal/ahab-engineer-gun.png"
+      ],
+      "firstPass": "/workspace/generated_images/exec-d12d1cec-9ecb-4e3f-b8f6-2534f76dedd5.png",
+      "firstPassSha256": "7f440a9d64d2d4c1b80166949df764e3e93c4ce3821c6b39e1cda9eff652e8f2",
+      "directInputPaths": [
+        "/workspace/generated_images/exec-a5f2ebbd-13c7-4f0b-a6f0-6593e4a0f661.png",
+        "/workspace/generated_images/exec-d12d1cec-9ecb-4e3f-b8f6-2534f76dedd5.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/feral-ahab.png",
+      "family": "feral",
+      "mode": "rifle",
+      "visualId": "ahab-engineer-gun",
+      "modelId": "ahab-engineer-gun",
+      "sha256": "3caf0ccb6f1c9ffeec5574a9361d5fdfd66670abfd24c1193d29c38dc6294e64",
+      "bytes": 1711571,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-44875a61-9cef-4365-92b4-bc935926b179.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/feral-rifle.png",
+        "/assets/produced-arsenal/ahab-engineer-gun.png"
+      ],
+      "firstPass": "/workspace/generated_images/exec-1e53ad86-14d0-423e-a8ad-4151eb5db1ba.png",
+      "firstPassSha256": "332d5c465df642d6db268c96f4ca4b4fbda7450ddff8baba4f9ca7dea4e8e7e0",
+      "directInputPaths": [
+        "/workspace/generated_images/exec-a5f2ebbd-13c7-4f0b-a6f0-6593e4a0f661.png",
+        "/workspace/generated_images/exec-1e53ad86-14d0-423e-a8ad-4151eb5db1ba.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/classic-scarface.png",
+      "family": "classic",
+      "mode": "rifle",
+      "visualId": "scarface-spear-gun-r2",
+      "modelId": "scarface-spear-gun",
+      "sha256": "eeaf4ffb2cd2baaaac93ea393d805ee06eb0b05a8fd48f80a7829bc8c9d27c6e",
+      "bytes": 1672359,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-173b4aa3-f20c-48cc-bcbe-ca9b580aa064.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/scarface-spear-gun-r2.png",
+        "/game/assets/fps/reference-v1/classic-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/avp-scarface.png",
+      "family": "avp",
+      "mode": "rifle",
+      "visualId": "scarface-spear-gun-r2",
+      "modelId": "scarface-spear-gun",
+      "sha256": "e6eeed0a58c0f84b5963ef1eb7444249c6cac18103f8ae38f64e1bc5abaae810",
+      "bytes": 1754687,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-cc13e1ed-b1e4-47ab-9a2b-4663bf78e3ed.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/scarface-spear-gun-r2.png",
+        "/game/assets/fps/reference-v1/avp-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/feral-scarface.png",
+      "family": "feral",
+      "mode": "rifle",
+      "visualId": "scarface-spear-gun-r2",
+      "modelId": "scarface-spear-gun",
+      "sha256": "5a3d934348bab532bcff50372867aea55da78279fd09216547246aaa7ac9d76b",
+      "bytes": 1786263,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-835e7d6e-1a4c-45e0-9a3b-b5bf6ae60676.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/scarface-spear-gun-r2.png",
+        "/game/assets/fps/reference-v1/feral-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "family": "classic",
+      "mode": "combistick",
+      "visualId": "legacy-combi",
+      "modelId": null,
+      "sha256": "562d800cfbcac57cfdd1049bb489cdd7376c0be6cd78c3b9645d849c914e10b9",
+      "bytes": 1450945,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-f899bd42-4450-4f63-84a7-60020571b561.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+        "/game/assets/fps/reference-v1/classic-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/avp-combi.png",
+      "family": "avp",
+      "mode": "combistick",
+      "visualId": "legacy-combi",
+      "modelId": null,
+      "sha256": "ef9b21679683b06d364b0198a2f6a80c42c1c53dac7e3062832004cfadd6be1a",
+      "bytes": 1434623,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-87363431-c8b1-433f-a7e5-2beefafa8d8d.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+        "/game/assets/fps/reference-v1/avp-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/feral-combi.png",
+      "family": "feral",
+      "mode": "combistick",
+      "visualId": "legacy-combi",
+      "modelId": null,
+      "sha256": "c260b265b91de7b7c16a5dd4dc35c17fd07f1826c254150f1226813fbfa556e0",
+      "bytes": 1392843,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-adfb53b5-89c7-424a-ae1b-d4ec474f4141.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+        "/game/assets/fps/reference-v1/feral-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/classic-disc.png",
+      "family": "classic",
+      "mode": "smart-disc",
+      "visualId": "legacy-disc",
+      "modelId": null,
+      "sha256": "9053d1b0e0d9fc613427d82701ac7be828a5226c1ce65b7052f21dbe0b5bc2f8",
+      "bytes": 1409856,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-39746424-62b8-43fe-95fb-162bb839ac81.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-wristblades.png",
+        "/game/assets/v3/actors/yautja/hunter/weapons/registered/smart-disc.webp"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/avp-disc.png",
+      "family": "avp",
+      "mode": "smart-disc",
+      "visualId": "legacy-disc",
+      "modelId": null,
+      "sha256": "ee076b6aa1ee1207d63a41f998f3032f6ea7221db44d6266f19cff68262d0f6f",
+      "bytes": 1516391,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-dead341f-1e55-4190-916f-995f2beb2cda.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-disc.png",
+        "/game/assets/fps/reference-v1/avp-wristblades.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/feral-disc.png",
+      "family": "feral",
+      "mode": "smart-disc",
+      "visualId": "legacy-disc",
+      "modelId": null,
+      "sha256": "965581d9725e7da1345f5e8a73e11ddf4ceb2ca993ed7db7568b218bab9b1ef9",
+      "bytes": 1439343,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-16583aaf-af9f-42d2-9848-e0ec5353785a.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-disc.png",
+        "/game/assets/fps/reference-v1/feral-wristblades.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/classic-bolter.png",
+      "family": "classic",
+      "mode": "rifle",
+      "visualId": "feral-spear-gun-neca-r2",
+      "modelId": "feral-spear-gun-neca",
+      "sha256": "f030c6c84147cc19e73e3070507a4afe8c6a2e8247e700503ca4d74540d8f08e",
+      "bytes": 1453446,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-5f2139a0-7e6f-4a45-be03-b9d22269630c.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+        "/game/assets/fps/reference-v1/classic-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/avp-bolter.png",
+      "family": "avp",
+      "mode": "rifle",
+      "visualId": "feral-spear-gun-neca-r2",
+      "modelId": "feral-spear-gun-neca",
+      "sha256": "73c93fb071d4aa47373a9ce9853a8483aaf32f044fb914b81fef089e47dae3cc",
+      "bytes": 1520273,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-372d7fcf-5abd-4c4d-a5e1-3b5302f4c57f.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+        "/game/assets/fps/reference-v1/avp-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/feral-bolter.png",
+      "family": "feral",
+      "mode": "rifle",
+      "visualId": "feral-spear-gun-neca-r2",
+      "modelId": "feral-spear-gun-neca",
+      "sha256": "883df84edc3fa29676db0d08f6096fe09a128f91e3bbda59782f36e9989af91c",
+      "bytes": 1700111,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-d907a8a3-f5bb-437a-8854-cd1d0972c26f.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+        "/game/assets/fps/reference-v1/feral-rifle.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/classic-sword.png",
+      "family": "classic",
+      "mode": "sword",
+      "visualId": "golden-angel-sword-r2",
+      "modelId": "golden-angel-sword",
+      "sha256": "900e48f4a8d2b442875ce8ab01d42c247f6a30bef2449651de486b88bacc9673",
+      "bytes": 1537664,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-2b196d67-78c1-4b2e-a944-cb74798db303.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/classic-disc.png",
+        "/assets/produced-arsenal/golden-angel-sword-r2.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/avp-sword.png",
+      "family": "avp",
+      "mode": "sword",
+      "visualId": "golden-angel-sword-r2",
+      "modelId": "golden-angel-sword",
+      "sha256": "51e3cdc26f00f6eddf98627c444e3b63bab1b1ac39ec40d2882ad38ef31c566e",
+      "bytes": 1524982,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-b571adf1-6edb-4cec-b6a7-66eb13a775a2.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/avp-disc.png",
+        "/assets/produced-arsenal/golden-angel-sword-r2.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/materials-v2/feral-sword.png",
+      "family": "feral",
+      "mode": "sword",
+      "visualId": "golden-angel-sword-r2",
+      "modelId": "golden-angel-sword",
+      "sha256": "06fb88af8c8d90b4362c78a65c751aa20b89590d6ff8343a8d0ffcba0a6d2354",
+      "bytes": 1558794,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-751587ff-fcab-4869-bc9d-c708070582d1.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/materials-v2/feral-disc.png",
+        "/assets/produced-arsenal/golden-angel-sword-r2.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    }
+  ]
+}

@@ -2,13 +2,13 @@
   "schema": 1,
   "entries": [
     {
-      "id": "classic-reference-rifle-v1",
+      "id": "classic-reference-netgun-v2",
       "family": "classic",
-      "mode": "rifle",
+      "mode": "netgun",
       "states": [
         "default"
       ],
-      "src": "/game/assets/fps/reference-v1/classic-rifle.png",
+      "src": "/game/assets/fps/materials-v2/classic-netgun.png",
       "width": 1024,
       "height": 1536,
       "crop": [
@@ -18,42 +18,758 @@
         1536
       ],
       "sourceAim": [
-        366,
-        681
+        208,
+        691
       ],
       "hands": {
         "left": {
           "grip": [
-            493,
-            946
+            310,
+            1035
           ],
           "wrist": [
-            351,
-            1067
+            249,
+            1121
           ],
           "cutBoundary": [
             [
               0,
-              1445
+              1392
             ],
             [
               0,
               1535
             ],
             [
-              321,
+              256,
               1535
             ]
           ]
         },
         "right": {
           "grip": [
-            700,
-            1140
+            719,
+            1075
           ],
           "wrist": [
-            828,
-            1275
+            813,
+            1192
+          ],
+          "cutBoundary": [
+            [
+              743,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1392
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "5927d5cc78256bfd8766b3ad945618f8eb1cc8ff534b7e4d707b207cdbf2ca7e",
+      "visualIds": [
+        "legacy-netgun"
+      ],
+      "itemIds": [
+        "netgun"
+      ],
+      "rotationRadians": 0.3,
+      "sourceBore": {
+        "rear": [
+          802,
+          886
+        ],
+        "muzzle": [
+          406,
+          756
+        ],
+        "uncertaintyPx": 16
+      }
+    },
+    {
+      "id": "classic-reference-burner-v2",
+      "family": "classic",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/classic-burner.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        367,
+        680
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            492,
+            939
+          ],
+          "wrist": [
+            378,
+            1048
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1451
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              319,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            690,
+            1117
+          ],
+          "wrist": [
+            819,
+            1240
+          ],
+          "cutBoundary": [
+            [
+              758,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1394
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "e27fa0b49ff19c56319bed0275650213c8632abdb98015f65e89851db082afda",
+      "visualIds": [
+        "broken-tusk-rifle-neca"
+      ],
+      "itemIds": [
+        "rifle"
+      ],
+      "rotationRadians": 0.3,
+      "sourceBore": {
+        "rear": [
+          543,
+          766
+        ],
+        "muzzle": [
+          455,
+          723
+        ],
+        "uncertaintyPx": 16
+      }
+    },
+    {
+      "id": "classic-reference-wolf-v2",
+      "family": "classic",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/classic-wolf.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        336,
+        702
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            462,
+            945
+          ],
+          "wrist": [
+            366,
+            1059
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1471
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              322,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            679,
+            1102
+          ],
+          "wrist": [
+            822,
+            1233
+          ],
+          "cutBoundary": [
+            [
+              752,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1408
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "3caf73de9b4d09adc2277e794ad32ae2fd3b2a3d0e5ccac0f6e6cbfc2d8180a1",
+      "visualIds": [
+        "wolf-plasma-pistol-avpr"
+      ],
+      "itemIds": [
+        "energy-rifle"
+      ],
+      "rotationRadians": 0.345,
+      "sourceBore": {
+        "rear": [
+          721,
+          922
+        ],
+        "muzzle": [
+          441,
+          762
+        ],
+        "uncertaintyPx": 16
+      }
+    },
+    {
+      "id": "classic-reference-net-v2",
+      "family": "classic",
+      "mode": "netgun",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/classic-net.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        454,
+        562.5
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            362,
+            869
+          ],
+          "wrist": [
+            365,
+            1014
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1410
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              291,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            727,
+            1063
+          ],
+          "wrist": [
+            822,
+            1244
+          ],
+          "cutBoundary": [
+            [
+              735,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1407
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "d026916683b4389e29223b2f48ba7120f056e86f80b7f179ab5fa76c266ec60d",
+      "visualIds": [
+        "net-gun-phg"
+      ],
+      "itemIds": [
+        "netgun"
+      ],
+      "rotationRadians": 0.04,
+      "sourceBore": {
+        "rear": [
+          694,
+          1280
+        ],
+        "muzzle": [
+          502,
+          706
+        ],
+        "uncertaintyPx": 24
+      }
+    },
+    {
+      "id": "classic-reference-ahab-v2",
+      "family": "classic",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/classic-ahab.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        269,
+        704
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            412,
+            889
+          ],
+          "wrist": [
+            338,
+            960
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1370
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              286,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            591,
+            1142
+          ],
+          "wrist": [
+            744,
+            1251
+          ],
+          "cutBoundary": [
+            [
+              665,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1400
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "eb401463e5a98d899c879a1a8dc8347ffde83f56785739b8ab835e96dd91140b",
+      "visualIds": [
+        "ahab-engineer-gun"
+      ],
+      "itemIds": [
+        "energy-rifle"
+      ],
+      "rotationRadians": 0.3,
+      "sourceBore": {
+        "rear": [
+          479,
+          772
+        ],
+        "muzzle": [
+          374,
+          738
+        ],
+        "uncertaintyPx": 22
+      }
+    },
+    {
+      "id": "classic-reference-scarface-v2",
+      "family": "classic",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/classic-scarface.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        399,
+        660
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            245,
+            1077
+          ],
+          "wrist": [
+            200,
+            1142
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1323
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              225,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            727,
+            1071
+          ],
+          "wrist": [
+            804,
+            1165
+          ],
+          "cutBoundary": [
+            [
+              736,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1376
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "eeaf4ffb2cd2baaaac93ea393d805ee06eb0b05a8fd48f80a7829bc8c9d27c6e",
+      "visualIds": [
+        "scarface-spear-gun-r2"
+      ],
+      "rotationRadians": 0.19,
+      "sourceBore": {
+        "rear": [
+          499,
+          780
+        ],
+        "muzzle": [
+          424,
+          690
+        ],
+        "uncertaintyPx": 8
+      },
+      "itemIds": [
+        "spear-gun"
+      ]
+    },
+    {
+      "id": "classic-reference-combi-v2",
+      "family": "classic",
+      "mode": "combistick",
+      "states": [
+        "default",
+        "extended"
+      ],
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        492,
+        976
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            316,
+            925
+          ],
+          "wrist": [
+            274,
+            1018
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1355
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              191,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            668,
+            1027
+          ],
+          "wrist": [
+            700,
+            1127
+          ],
+          "cutBoundary": [
+            [
+              740,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1480
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "562d800cfbcac57cfdd1049bb489cdd7376c0be6cd78c3b9645d849c914e10b9",
+      "visualIds": [
+        "legacy-combi"
+      ],
+      "itemIds": [
+        "combistick"
+      ]
+    },
+    {
+      "id": "classic-reference-disc-v2",
+      "family": "classic",
+      "mode": "smart-disc",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/classic-disc.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        515,
+        1061
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            250,
+            1067
+          ],
+          "wrist": [
+            206,
+            1181
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1460
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              238,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            780,
+            1055
+          ],
+          "wrist": [
+            853,
+            1190
+          ],
+          "cutBoundary": [
+            [
+              782,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1338
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "9053d1b0e0d9fc613427d82701ac7be828a5226c1ce65b7052f21dbe0b5bc2f8",
+      "visualIds": [
+        "legacy-disc"
+      ],
+      "itemIds": [
+        "smart-disc"
+      ]
+    },
+    {
+      "id": "classic-reference-bolter-v2",
+      "family": "classic",
+      "mode": "rifle",
+      "itemIds": [
+        "spear-gun"
+      ],
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/classic-bolter.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        340,
+        615
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            274,
+            1113
+          ],
+          "wrist": [
+            260,
+            1170
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1439
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              251,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            689,
+            1156
+          ],
+          "wrist": [
+            821,
+            1212
           ],
           "cutBoundary": [
             [
@@ -66,30 +782,110 @@
             ],
             [
               1023,
-              1393
+              1377
             ]
           ]
         }
       },
       "status": "generated-unvalidated",
       "depiction": "original-viewmodel-study-not-certified-1to1",
-      "sourceSha256": "42564e9193f08574677f19e51291b727ccc15ba98aa0ae9ccf0544026c274dda",
-      "measurementFile": "production/fps-reference-20261212/measurements/classic-rifle.json",
+      "sourceSha256": "f030c6c84147cc19e73e3070507a4afe8c6a2e8247e700503ca4d74540d8f08e",
       "visualIds": [
-        "broken-tusk-rifle-neca"
+        "feral-spear-gun-neca-r2"
       ],
-      "rotationRadians": 0.3,
+      "rotationRadians": 0.29,
       "sourceBore": {
         "rear": [
-          542,
-          767
+          540,
+          919
         ],
         "muzzle": [
-          454,
-          724
+          390,
+          691
         ],
-        "uncertaintyPx": 14
+        "uncertaintyPx": 8
       }
+    },
+    {
+      "id": "classic-reference-sword-v2",
+      "family": "classic",
+      "mode": "sword",
+      "states": [
+        "default",
+        "extended"
+      ],
+      "src": "/game/assets/fps/materials-v2/classic-sword.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        507,
+        1057
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            250,
+            1030
+          ],
+          "wrist": [
+            202,
+            1150
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1438
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              242,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            764,
+            1083
+          ],
+          "wrist": [
+            837,
+            1174
+          ],
+          "cutBoundary": [
+            [
+              762,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1385
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "900e48f4a8d2b442875ce8ab01d42c247f6a30bef2449651de486b88bacc9673",
+      "visualIds": [
+        "golden-angel-sword-r2"
+      ],
+      "itemIds": [
+        "sword"
+      ]
     },
     {
       "id": "classic-reference-computer-v1",
@@ -326,13 +1122,13 @@
       ]
     },
     {
-      "id": "avp-reference-rifle-v1",
+      "id": "avp-reference-netgun-v2",
       "family": "avp",
-      "mode": "rifle",
+      "mode": "netgun",
       "states": [
         "default"
       ],
-      "src": "/game/assets/fps/reference-v1/avp-rifle.png",
+      "src": "/game/assets/fps/materials-v2/avp-netgun.png",
       "width": 1024,
       "height": 1536,
       "crop": [
@@ -342,23 +1138,115 @@
         1536
       ],
       "sourceAim": [
-        364,
-        681
+        250,
+        674
       ],
       "hands": {
         "left": {
           "grip": [
-            491,
-            946
+            301,
+            1001
           ],
           "wrist": [
-            352,
-            1065
+            248,
+            1101
           ],
           "cutBoundary": [
             [
               0,
-              1461
+              1424
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              269,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            731,
+            1112
+          ],
+          "wrist": [
+            825,
+            1225
+          ],
+          "cutBoundary": [
+            [
+              753,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1419
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "a7ff32c2bcf8136bcb59f7f4a79a04d381beb20c10f8977364c4c2430b850baf",
+      "visualIds": [
+        "legacy-netgun"
+      ],
+      "itemIds": [
+        "netgun"
+      ],
+      "rotationRadians": 0.3,
+      "sourceBore": {
+        "rear": [
+          808,
+          914
+        ],
+        "muzzle": [
+          436,
+          754
+        ],
+        "uncertaintyPx": 16
+      }
+    },
+    {
+      "id": "avp-reference-burner-v2",
+      "family": "avp",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/avp-burner.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        362,
+        682
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            488,
+            936
+          ],
+          "wrist": [
+            369,
+            1042
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1467
             ],
             [
               0,
@@ -372,16 +1260,16 @@
         },
         "right": {
           "grip": [
-            700,
-            1137
+            681,
+            1119
           ],
           "wrist": [
-            825,
-            1270
+            815,
+            1222
           ],
           "cutBoundary": [
             [
-              762,
+              761,
               1535
             ],
             [
@@ -390,30 +1278,734 @@
             ],
             [
               1023,
-              1413
+              1414
             ]
           ]
         }
       },
       "status": "generated-unvalidated",
       "depiction": "original-viewmodel-study-not-certified-1to1",
-      "sourceSha256": "ba1906ac8db41a2a8f8de8c80ef608e8501f7b965012dbd8fc955d3dff1f64d7",
-      "measurementFile": "production/fps-reference-20261212/measurements/avp-rifle.json",
+      "sourceSha256": "538e3d6db58dd1ad38ec31b3c58d78b0fdba6eb869b21a542238fa724dcaa78b",
       "visualIds": [
         "broken-tusk-rifle-neca"
+      ],
+      "itemIds": [
+        "rifle"
       ],
       "rotationRadians": 0.3,
       "sourceBore": {
         "rear": [
           542,
-          765
+          766
         ],
         "muzzle": [
-          453,
-          723
+          452,
+          724
         ],
-        "uncertaintyPx": 14
+        "uncertaintyPx": 16
       }
+    },
+    {
+      "id": "avp-reference-wolf-v2",
+      "family": "avp",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/avp-wolf.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        335,
+        704
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            463,
+            928
+          ],
+          "wrist": [
+            374,
+            1064
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1470
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              307,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            682,
+            1109
+          ],
+          "wrist": [
+            816,
+            1225
+          ],
+          "cutBoundary": [
+            [
+              755,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1416
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "67a2ab68874db3859d42d4f80bbd975f1f551990c06d4fbd81b5941fc3fa4fc8",
+      "visualIds": [
+        "wolf-plasma-pistol-avpr"
+      ],
+      "itemIds": [
+        "energy-rifle"
+      ],
+      "rotationRadians": 0.345,
+      "sourceBore": {
+        "rear": [
+          720,
+          924
+        ],
+        "muzzle": [
+          440,
+          764
+        ],
+        "uncertaintyPx": 16
+      }
+    },
+    {
+      "id": "avp-reference-net-v2",
+      "family": "avp",
+      "mode": "netgun",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/avp-net.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        454,
+        563
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            361,
+            860
+          ],
+          "wrist": [
+            356,
+            1022
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1442
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              290,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            730,
+            1066
+          ],
+          "wrist": [
+            815,
+            1220
+          ],
+          "cutBoundary": [
+            [
+              754,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1408
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "8f3fc65e15780a493c75d23a51bd8cc3a118f27ab548f1bd79f2d5aff19ee3ba",
+      "visualIds": [
+        "net-gun-phg"
+      ],
+      "itemIds": [
+        "netgun"
+      ],
+      "rotationRadians": 0.04,
+      "sourceBore": {
+        "rear": [
+          694,
+          1278
+        ],
+        "muzzle": [
+          502,
+          706
+        ],
+        "uncertaintyPx": 24
+      }
+    },
+    {
+      "id": "avp-reference-ahab-v2",
+      "family": "avp",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/avp-ahab.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        268,
+        702
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            411,
+            888
+          ],
+          "wrist": [
+            335,
+            960
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1412
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              272,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            595,
+            1144
+          ],
+          "wrist": [
+            745,
+            1240
+          ],
+          "cutBoundary": [
+            [
+              664,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1453
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "319e6cbadd86a662aed6f05474549dab911d567687302ff844666759f446cc75",
+      "visualIds": [
+        "ahab-engineer-gun"
+      ],
+      "itemIds": [
+        "energy-rifle"
+      ],
+      "rotationRadians": 0.3,
+      "sourceBore": {
+        "rear": [
+          478,
+          772
+        ],
+        "muzzle": [
+          373,
+          737
+        ],
+        "uncertaintyPx": 22
+      }
+    },
+    {
+      "id": "avp-reference-scarface-v2",
+      "family": "avp",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/avp-scarface.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        352,
+        649
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            256,
+            1066
+          ],
+          "wrist": [
+            231,
+            1144
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1386
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              247,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            737,
+            1068
+          ],
+          "wrist": [
+            786,
+            1169
+          ],
+          "cutBoundary": [
+            [
+              755,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1399
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "e6eeed0a58c0f84b5963ef1eb7444249c6cac18103f8ae38f64e1bc5abaae810",
+      "visualIds": [
+        "scarface-spear-gun-r2"
+      ],
+      "rotationRadians": 0.25,
+      "sourceBore": {
+        "rear": [
+          504,
+          777
+        ],
+        "muzzle": [
+          390,
+          681
+        ],
+        "uncertaintyPx": 8
+      },
+      "itemIds": [
+        "spear-gun"
+      ]
+    },
+    {
+      "id": "avp-reference-combi-v2",
+      "family": "avp",
+      "mode": "combistick",
+      "states": [
+        "default",
+        "extended"
+      ],
+      "src": "/game/assets/fps/materials-v2/avp-combi.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        499,
+        994
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            320,
+            941
+          ],
+          "wrist": [
+            271,
+            1011
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1351
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              208,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            678,
+            1047
+          ],
+          "wrist": [
+            706,
+            1128
+          ],
+          "cutBoundary": [
+            [
+              757,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1475
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "ef9b21679683b06d364b0198a2f6a80c42c1c53dac7e3062832004cfadd6be1a",
+      "visualIds": [
+        "legacy-combi"
+      ],
+      "itemIds": [
+        "combistick"
+      ]
+    },
+    {
+      "id": "avp-reference-disc-v2",
+      "family": "avp",
+      "mode": "smart-disc",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/avp-disc.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        513,
+        1056
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            247,
+            1060
+          ],
+          "wrist": [
+            202,
+            1182
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1479
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              243,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            778,
+            1052
+          ],
+          "wrist": [
+            851,
+            1188
+          ],
+          "cutBoundary": [
+            [
+              776,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1343
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "ee076b6aa1ee1207d63a41f998f3032f6ea7221db44d6266f19cff68262d0f6f",
+      "visualIds": [
+        "legacy-disc"
+      ],
+      "itemIds": [
+        "smart-disc"
+      ]
+    },
+    {
+      "id": "avp-reference-bolter-v2",
+      "family": "avp",
+      "mode": "rifle",
+      "itemIds": [
+        "spear-gun"
+      ],
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/avp-bolter.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        352,
+        614
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            243,
+            1110
+          ],
+          "wrist": [
+            212,
+            1187
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1396
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              219,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            678,
+            1125
+          ],
+          "wrist": [
+            808,
+            1207
+          ],
+          "cutBoundary": [
+            [
+              752,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1398
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "73c93fb071d4aa47373a9ce9853a8483aaf32f044fb914b81fef089e47dae3cc",
+      "visualIds": [
+        "feral-spear-gun-neca-r2"
+      ],
+      "rotationRadians": 0.26,
+      "sourceBore": {
+        "rear": [
+          560,
+          918
+        ],
+        "muzzle": [
+          404,
+          690
+        ],
+        "uncertaintyPx": 8
+      }
+    },
+    {
+      "id": "avp-reference-sword-v2",
+      "family": "avp",
+      "mode": "sword",
+      "states": [
+        "default",
+        "extended"
+      ],
+      "src": "/game/assets/fps/materials-v2/avp-sword.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        494,
+        1049
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            240,
+            1030
+          ],
+          "wrist": [
+            198,
+            1151
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1436
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              246,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            748,
+            1067
+          ],
+          "wrist": [
+            830,
+            1170
+          ],
+          "cutBoundary": [
+            [
+              764,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1372
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "51e3cdc26f00f6eddf98627c444e3b63bab1b1ac39ec40d2882ad38ef31c566e",
+      "visualIds": [
+        "golden-angel-sword-r2"
+      ],
+      "itemIds": [
+        "sword"
+      ]
     },
     {
       "id": "avp-reference-computer-v1",
@@ -653,13 +2245,13 @@
       ]
     },
     {
-      "id": "feral-reference-rifle-v1",
+      "id": "feral-reference-netgun-v2",
       "family": "feral",
-      "mode": "rifle",
+      "mode": "netgun",
       "states": [
         "default"
       ],
-      "src": "/game/assets/fps/reference-v1/feral-rifle.png",
+      "src": "/game/assets/fps/materials-v2/feral-netgun.png",
       "width": 1024,
       "height": 1536,
       "crop": [
@@ -669,46 +2261,46 @@
         1536
       ],
       "sourceAim": [
-        364,
-        524
+        270,
+        687
       ],
       "hands": {
         "left": {
           "grip": [
-            493,
-            789
+            330,
+            998
           ],
           "wrist": [
-            352,
-            909
+            305,
+            1092
           ],
           "cutBoundary": [
             [
               0,
-              1329
+              1440
             ],
             [
               0,
               1535
             ],
             [
-              268,
+              293,
               1535
             ]
           ]
         },
         "right": {
           "grip": [
-            700,
-            980
+            735,
+            1093
           ],
           "wrist": [
-            825,
-            1110
+            810,
+            1212
           ],
           "cutBoundary": [
             [
-              749,
+              733,
               1535
             ],
             [
@@ -717,30 +2309,834 @@
             ],
             [
               1023,
-              1274
+              1394
             ]
           ]
         }
       },
       "status": "generated-unvalidated",
       "depiction": "original-viewmodel-study-not-certified-1to1",
-      "sourceSha256": "0ce49f301b46f45dc396ef645f6b4935f34a8f57fea27f216e6eba5d53902257",
-      "measurementFile": "production/fps-reference-20261212/measurements/feral-rifle.json",
+      "sourceSha256": "f8e15b7fa4a70d2bd62ebf54697a8b6b6d0093bdb73cdc6b5ae54d3813853367",
       "visualIds": [
-        "broken-tusk-rifle-neca"
+        "legacy-netgun"
+      ],
+      "itemIds": [
+        "netgun"
       ],
       "rotationRadians": 0.3,
       "sourceBore": {
         "rear": [
-          544,
-          608
+          810,
+          888
         ],
         "muzzle": [
-          454,
-          566
+          450,
+          754
         ],
-        "uncertaintyPx": 14
+        "uncertaintyPx": 16
       }
+    },
+    {
+      "id": "feral-reference-burner-v2",
+      "family": "feral",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/feral-burner.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        362,
+        523
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            483,
+            785
+          ],
+          "wrist": [
+            361,
+            889
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1332
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              266,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            681,
+            951
+          ],
+          "wrist": [
+            817,
+            1084
+          ],
+          "cutBoundary": [
+            [
+              748,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1275
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "a8f13fc54c177fa81307e971ef8e36477ed56e7d8e009b2c6e762442e49bf72e",
+      "visualIds": [
+        "broken-tusk-rifle-neca"
+      ],
+      "itemIds": [
+        "rifle"
+      ],
+      "rotationRadians": 0.3,
+      "sourceBore": {
+        "rear": [
+          542,
+          607
+        ],
+        "muzzle": [
+          452,
+          565
+        ],
+        "uncertaintyPx": 16
+      }
+    },
+    {
+      "id": "feral-reference-wolf-v2",
+      "family": "feral",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/feral-wolf.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        334,
+        704
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            460,
+            923
+          ],
+          "wrist": [
+            371,
+            1070
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1473
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              312,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            685,
+            1106
+          ],
+          "wrist": [
+            824,
+            1225
+          ],
+          "cutBoundary": [
+            [
+              748,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1413
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "264b484e743a1dc944c23ff22cca42cb8ec04fda6a4ac0d88f93d0227d92b4cb",
+      "visualIds": [
+        "wolf-plasma-pistol-avpr"
+      ],
+      "itemIds": [
+        "energy-rifle"
+      ],
+      "rotationRadians": 0.345,
+      "sourceBore": {
+        "rear": [
+          719,
+          924
+        ],
+        "muzzle": [
+          439,
+          764
+        ],
+        "uncertaintyPx": 16
+      }
+    },
+    {
+      "id": "feral-reference-net-v2",
+      "family": "feral",
+      "mode": "netgun",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/feral-net.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        454,
+        562.5
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            355,
+            859
+          ],
+          "wrist": [
+            347,
+            1016
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1425
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              286,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            727,
+            1063
+          ],
+          "wrist": [
+            813,
+            1238
+          ],
+          "cutBoundary": [
+            [
+              741,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1397
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "ec31752821d6fe863b94d0e8254790b8fbff6309b2e022b50cb400145eaf2038",
+      "visualIds": [
+        "net-gun-phg"
+      ],
+      "itemIds": [
+        "netgun"
+      ],
+      "rotationRadians": 0.04,
+      "sourceBore": {
+        "rear": [
+          694,
+          1280
+        ],
+        "muzzle": [
+          502,
+          706
+        ],
+        "uncertaintyPx": 24
+      }
+    },
+    {
+      "id": "feral-reference-ahab-v2",
+      "family": "feral",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/feral-ahab.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        267,
+        703
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            409,
+            889
+          ],
+          "wrist": [
+            333,
+            962
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1384
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              282,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            589,
+            1141
+          ],
+          "wrist": [
+            743,
+            1257
+          ],
+          "cutBoundary": [
+            [
+              670,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1424
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "3caf0ccb6f1c9ffeec5574a9361d5fdfd66670abfd24c1193d29c38dc6294e64",
+      "visualIds": [
+        "ahab-engineer-gun"
+      ],
+      "itemIds": [
+        "energy-rifle"
+      ],
+      "rotationRadians": 0.3,
+      "sourceBore": {
+        "rear": [
+          477,
+          771
+        ],
+        "muzzle": [
+          372,
+          737
+        ],
+        "uncertaintyPx": 22
+      }
+    },
+    {
+      "id": "feral-reference-scarface-v2",
+      "family": "feral",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/feral-scarface.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        347,
+        548
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            261,
+            1065
+          ],
+          "wrist": [
+            227,
+            1147
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1421
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              262,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            761,
+            968
+          ],
+          "wrist": [
+            809,
+            1105
+          ],
+          "cutBoundary": [
+            [
+              709,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1421
+            ],
+            [
+              1023,
+              1405
+            ],
+            [
+              1023,
+              1339
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "5a3d934348bab532bcff50372867aea55da78279fd09216547246aaa7ac9d76b",
+      "visualIds": [
+        "scarface-spear-gun-r2"
+      ],
+      "rotationRadians": 0.31,
+      "sourceBore": {
+        "rear": [
+          507,
+          688
+        ],
+        "muzzle": [
+          387,
+          583
+        ],
+        "uncertaintyPx": 8
+      },
+      "itemIds": [
+        "spear-gun"
+      ]
+    },
+    {
+      "id": "feral-reference-combi-v2",
+      "family": "feral",
+      "mode": "combistick",
+      "states": [
+        "default",
+        "extended"
+      ],
+      "src": "/game/assets/fps/materials-v2/feral-combi.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        502,
+        1004
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            330,
+            956
+          ],
+          "wrist": [
+            269,
+            1027
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1332
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              188,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            674,
+            1052
+          ],
+          "wrist": [
+            699,
+            1139
+          ],
+          "cutBoundary": [
+            [
+              748,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1470
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "c260b265b91de7b7c16a5dd4dc35c17fd07f1826c254150f1226813fbfa556e0",
+      "visualIds": [
+        "legacy-combi"
+      ],
+      "itemIds": [
+        "combistick"
+      ]
+    },
+    {
+      "id": "feral-reference-disc-v2",
+      "family": "feral",
+      "mode": "smart-disc",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/feral-disc.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        511,
+        1058
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            246,
+            1062
+          ],
+          "wrist": [
+            204,
+            1176
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1491
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              239,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            775,
+            1054
+          ],
+          "wrist": [
+            858,
+            1191
+          ],
+          "cutBoundary": [
+            [
+              770,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1408
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "965581d9725e7da1345f5e8a73e11ddf4ceb2ca993ed7db7568b218bab9b1ef9",
+      "visualIds": [
+        "legacy-disc"
+      ],
+      "itemIds": [
+        "smart-disc"
+      ]
+    },
+    {
+      "id": "feral-reference-bolter-v2",
+      "family": "feral",
+      "mode": "rifle",
+      "itemIds": [
+        "spear-gun"
+      ],
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/materials-v2/feral-bolter.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        337,
+        487
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            256,
+            1013
+          ],
+          "wrist": [
+            245,
+            1078
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1320
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              239,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            680,
+            1045
+          ],
+          "wrist": [
+            795,
+            1134
+          ],
+          "cutBoundary": [
+            [
+              751,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1318
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "883df84edc3fa29676db0d08f6096fe09a128f91e3bbda59782f36e9989af91c",
+      "visualIds": [
+        "feral-spear-gun-neca-r2"
+      ],
+      "rotationRadians": 0.26,
+      "sourceBore": {
+        "rear": [
+          529,
+          799
+        ],
+        "muzzle": [
+          385,
+          565
+        ],
+        "uncertaintyPx": 8
+      }
+    },
+    {
+      "id": "feral-reference-sword-v2",
+      "family": "feral",
+      "mode": "sword",
+      "states": [
+        "default",
+        "extended"
+      ],
+      "src": "/game/assets/fps/materials-v2/feral-sword.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        501,
+        1069
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            246,
+            1033
+          ],
+          "wrist": [
+            201,
+            1142
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1454
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              253,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            755,
+            1105
+          ],
+          "wrist": [
+            843,
+            1198
+          ],
+          "cutBoundary": [
+            [
+              765,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1412
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "06fb88af8c8d90b4362c78a65c751aa20b89590d6ff8343a8d0ffcba0a6d2354",
+      "visualIds": [
+        "golden-angel-sword-r2"
+      ],
+      "itemIds": [
+        "sword"
+      ]
     },
     {
       "id": "feral-reference-computer-v1",
