@@ -88,6 +88,8 @@ const ROAD_SHOULDER = 60, ZONE_BLEND = 260, CITY_REACH = 560;
 const SEA_LEVEL_STAMPS = new Set<string>(["city", "marina", "pier", "beach", "port", "airport", "lighthouse"]);
 const MAJOR_STAMPS = new Set<string>(["city", "mall", "port", "industrial", "airport", "refinery", "parking", "stadium"]);
 const LEGACY_PEAK = 100;
+/** Lots along the long side of a city block, and share of the blocks cut by a service alley between their two rows. */
+const CITY_LOTS_ACROSS = 3, CITY_ALLEY_SHARE = 0.6;
 const BUILT_KINDS = new Set<IslesTileKindV1>(["building", "pillar", "wall", "roof", "crate"]);
 /** Named places whose buildings stop the road that serves them (it ends at their door): a dome cannot be crossed. */
 const ROAD_ENDS_AT = new Set<string>(["observatory"]);
@@ -466,8 +468,11 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       return ground("road");
     }
     const downtown = anchors.reduce((best, a) => Math.min(best, a.zone.id === "4.1" || a.zone.id === "4.3" ? Math.hypot(x - a.x, z - a.z) : best), Infinity);
-    // Each block is split in two lots of different heights.
-    const lot = hash2(bx * 2 + (lx > block / 2 ? 1 : 0), bz, seed + 67);
+    // A block as in a real grid city (about 90 m between street axes): two rows of three lots back to back, each building
+    // with its own height, and in most blocks a service alley of one tile between the rows, where the bins stand.
+    const ix = lx - kerbX - 2, iz = lz - kerbZ - 2, wide = block - kerbX - 4, deep = block - kerbZ - 4, back = Math.floor(deep / 2);
+    if (iz === back && hash2(bx, bz, seed + 71) < CITY_ALLEY_SHARE) return ground("road");
+    const lot = hash2(bx * CITY_LOTS_ACROSS + Math.min(CITY_LOTS_ACROSS - 1, Math.floor(ix * CITY_LOTS_ACROSS / wide)), bz * 2 + (iz < back ? 0 : 1), seed + 67);
     // Towers up to about 310 m in the business district, far below the 920 m of mount Calder.
     const tall = Math.min(309, 12 + Math.round((280 * Math.exp(-downtown / 420) * (0.3 + 0.7 * lot) + 18 * lot) / 3) * 3);
     return ground("building", tall);

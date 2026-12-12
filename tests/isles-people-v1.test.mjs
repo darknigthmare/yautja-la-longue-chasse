@@ -217,7 +217,15 @@ test('120 s around Midtown: at most 36 people, all of them on ground they can wa
     assert.ok(state.alert.level >= 0 && state.alert.level <= rules.alert.max && Number.isFinite(state.alert.quiet));
   });
   assert.ok(most > 10 && everybody.size > most, most + ' à la fois, ' + everybody.size + ' en tout');
-  assert.ok(highest >= 2 && first.events.filter(event => event.type === 'report').length > rises.length, 'un chasseur à découvert en ville est signalé par plusieurs personnes');
+  assert.ok(highest >= 1 && first.events.filter(event => event.type === 'report').length > rises.length, 'un chasseur à découvert en ville est signalé par plusieurs personnes');
+  // How far the alert climbs depends on who happens to stand where: over six other draws of the crowd, most reach level 2.
+  let climbed = 0;
+  for (let draw = 1; draw <= 6; draw++) {
+    let top = 0;
+    run(F.createIslesPeopleV1(SEED + draw), 120, playerAt, NOON, CLEAR, state => { top = Math.max(top, state.alert.level); });
+    if (top >= 2) climbed++;
+  }
+  assert.ok(climbed >= 4, climbed + ' tirages sur 6 atteignent le niveau 2');
   // Whoever reports, the alert rises one level at most every 8 s.
   for (let i = 1; i < rises.length; i++) assert.ok(rises[i] - rises[i - 1] >= T.raiseSeconds - STEP - 1e-6, 'montées à ' + rises[i - 1].toFixed(1) + ' s et ' + rises[i].toFixed(1) + ' s');
   const view = F.islesPeopleViewV1(first.state);

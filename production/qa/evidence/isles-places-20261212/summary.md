@@ -118,3 +118,18 @@ Vu au lodge (14.2) : un troupeau de gnous entre les voitures et la tente. Règle
 travaillent. Oiseaux, nuisibles, animaux dressés et bétail ne sont pas concernés. Test : `tests/isles-fauna-v1.test.mjs`,
 « the wild keeps its distance from the places of people » (Tallgrass et Hollowpine). Pas encore revu à l'image ; un
 troupeau peut encore s'approcher d'un lieu en broutant ou en migrant.
+
+## Huitième passe : îlots de Calder découpés en parcelles
+
+Repères réels retenus (connaissance générale des villes en grille, pas de relevé cartographique fait ici) : 80 à 100 m
+entre axes de rues, chaussée de 10 à 12 m, avenue de 16 à 18 m, trottoirs de 4 m, immeubles mitoyens de hauteurs
+différentes, ruelle de service entre deux rangs de parcelles. La grille avait déjà ces largeurs (îlot de 92 m, rue de
+10–12 m, avenue de 16–18 m, trottoir de 4 m) ; l'îlot, lui, était un seul bloc en deux hauteurs. Il compte maintenant
+deux rangs de trois parcelles, chacune à sa hauteur, et six îlots sur dix ont une ruelle de service d'une tuile.
+
+| Fichier | Ce qu'on y voit |
+|---|---|
+| `calder-4.3-lots.png` | Midtown (4.3) vu des toits : plusieurs niveaux de toits dans un même îlot |
+
+Non vu à l'image : les ruelles (cachées par les tours). Le test de foule de Midtown dépendait d'un tirage : il vérifie
+maintenant que la majorité de six tirages atteint le niveau d'alerte 2.
