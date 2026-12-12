@@ -1,6 +1,7 @@
 import manifest from "./data/producedArsenal.json";
 import { clanLeaderSelectedVisualV265 } from "./hunterClanLeaderTentacleV265";
 import spidermanSkinnerArsenalV1 from "./data/spidermanSkinnerArsenalV1.json";
+import { badBloodContentAllowedV1, isBadBloodArsenalEntryV1 } from "./systems/badBloodContentV1";
 import { validUserHunterSourceRectV1, type UserHunterSourceRectV1 } from "./userHunterSourceRectV1";
 import { ARMOR_BY_ID, GEAR_BY_ID, PRODUCED_WEAPON_FAMILY_IDS, WEAPON_BY_ID } from "./data";
 import type { GearId, HunterAppearance, HunterBodyMorphId, Loadout, SaveGame, WeaponId } from "./types";
@@ -464,7 +465,7 @@ export function producedArsenalMuzzlePoint(
   return transformPoint(multiplyAffine(modelMatrix, producedArsenalRigPlacement(visual).sourceToRig), muzzle);
 }
 
-export type EquipProducedArsenalFailure = "unknown-item" | "locked" | "capacity-exceeded" | "era-unavailable";
+export type EquipProducedArsenalFailure = "unknown-item" | "locked" | "capacity-exceeded" | "era-unavailable" | "bad-blood-only";
 export type EquipProducedArsenalResult = { readonly ok: true; readonly save: SaveGame; readonly failure: null }
   | { readonly ok: false; readonly save: SaveGame; readonly failure: EquipProducedArsenalFailure };
 
@@ -477,6 +478,8 @@ export function equipProducedArsenal(save: SaveGame, entryId: string): EquipProd
     ? save.inventory.unlockedWeaponIds.includes(binding.id)
     : save.inventory.unlockedGearIds.includes(binding.id);
   if (!unlocked) return { ok: false, save, failure: "locked" };
+  if (isBadBloodArsenalEntryV1(entryId) && !badBloodContentAllowedV1(save.justice?.declaration))
+    return { ok: false, save, failure: "bad-blood-only" };
   if (isBadlandsArsenalModelV1(entryId) && !badlandsEquipmentEraV1(save).available)
     return { ok: false, save, failure: "era-unavailable" };
   let loadout: Loadout;

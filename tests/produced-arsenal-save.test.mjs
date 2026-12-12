@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { build } from "esbuild";
@@ -87,12 +88,19 @@ test("LOT14 Bad Blood models preserve legacy defaults and both chosen identities
   assert.equal(legacy.appearance.producedArsenalSelections, undefined);
 });
 
+// Models reserved for Bad Bloods are equipped by a hunter the clan has declared one.
+const BAD_BLOOD_MODELS = new Set(JSON.parse(readFileSync(new URL("../app/game/data/badBloodContentV1.json", import.meta.url), "utf8")).arsenalEntryIds);
+
 test("every model selection survives the real campaign serializer and reload", () => {
   for (const entry of m.PRODUCED_ARSENAL) {
     let save = m.defaultSave("2026-12-04T10:00:00.000Z");
     Object.assign(save, confirmedBadlandsEraFixtureV1(m, save.createdAt));
     save.inventory.unlockedWeaponIds = m.WEAPONS.map(weapon => weapon.id);
     save.inventory.unlockedGearIds = m.GEAR.map(gear => gear.id);
+    if (BAD_BLOOD_MODELS.has(entry.id)) {
+      assert.equal(m.equipProducedArsenal(save, entry.id).failure, "bad-blood-only", entry.id);
+      save.justice.declaration = "bad-blood";
+    }
     const equipped = m.equipProducedArsenal(save, entry.id);
     assert.equal(equipped.ok, true, entry.id);
     const values = new Map();

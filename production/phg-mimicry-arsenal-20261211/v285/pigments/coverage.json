@@ -50,8 +50,8 @@
     "app/game/data/spidermanSkinnerArsenalV1.json": "6bc13034ba3596278080c0f17cc0038d28ec72ad35d635610407d3e61ca18032",
     "public/assets/comics/spiderman-skinner/manifest.json": "5080e7f9b0ec1149a7abee736621b8a3e04b05a94b3b605ecea3be808be8611a",
     "app/game/userHunterSourceRectV1.ts": "653f80a78520164676fcd59f94b1822c72692e7b92378e46aeac92f0d0684bc1",
-    "app/game/userHunterVariants.ts": "d367a3c66fc750083e1a621d05486d61c591132012d7c10c5ab1d4cd1d1026a7",
-    "app/game/producedArsenal.ts": "a748de0a33d099da646fc730021707c88ed133cdd7ee32d19e4a4349e8607428",
+    "app/game/userHunterVariants.ts": "18921575c7ec500ccd202eb1fd95127a493288db71e1eed5edf8764cb0a1be8a",
+    "app/game/producedArsenal.ts": "b197110fe6c76fb84986caa5ffa9777aaffee777ccb179d51ca9692fc3851e86",
     "app/game/userHunterColors.ts": "3903388f41be839bd3da1471e8e55d125c98bf44712f798aca2de23faa59ac62",
     "production/yautja-colors-20261207/sampling-receipt.json": "78a1c0b027168d3c68ecfa2cf10200ca33abd8a8822c400f13b4d3adb70a7266",
     "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json": "0a818df69497ff32090c147d17543624a815ad3e0824b3ecfc15f542e959a498",
@@ -20121,7 +20121,7 @@
       "paletteIds": [
         "user-spiderman-skinner-rat-outfit"
       ],
-      "sourceUrl": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v2.png",
+      "sourceUrl": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v3.png",
       "evidence": "authored-asset-not-certified",
       "officialColorCertification": false
     }

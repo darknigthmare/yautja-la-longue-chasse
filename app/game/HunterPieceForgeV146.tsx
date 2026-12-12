@@ -56,6 +56,7 @@ import { hunterMorphologyVariantV250 } from "./hunterMorphologyAssetsV250";
 import { progressFromSaveV196 } from "./hunterAssembliesV188";
 import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
 import UserHunterVariantEditor from "./UserHunterVariantEditor";
+import { badBloodContentAllowedV1 } from "./systems/badBloodContentV1";
 import { userHunterVariantParts } from "./userHunterVariants";
 import BiomaskFitEditorV1 from "./BiomaskFitEditorV1";
 import { preserveBiomaskFitsV1 } from "./biomaskFitProfilesV1";
@@ -460,6 +461,7 @@ export default function HunterPieceForgeV146({
 
     {tab === "collection" && <div className={styles.panel} data-workshop-collection-v249>
       <UserHunterVariantEditor appearance={draft} loadout={save.loadout} gauntletVariantId={save.gauntletV134?.equippedId} disabled={disabled}
+        badBlood={badBloodContentAllowedV1(save.justice?.declaration)}
         onChange={next => { if (!disabled) setDraft(next); }} />
     </div>}
 

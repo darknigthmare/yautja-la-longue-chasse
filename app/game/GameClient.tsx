@@ -10349,6 +10349,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button>
             </section>}
             <HunterLookBasics loadout={save.loadout} gauntletVariantId={hunterGauntlet.equippedId} trainingPreview={usesHomeworldYouthAppearanceV69(save)}
+              badBlood={save.justice.declaration === "bad-blood"}
               appearance={save.appearance}
               skinOptions={SKIN_OPTIONS}
               armorName={selectedArmor.name}

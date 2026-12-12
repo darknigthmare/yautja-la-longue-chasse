@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -36,8 +37,12 @@ function saveFixture() {
   save.inventory.unlockedGearIds = m.GEAR.map(gear => gear.id);
   return save;
 }
+// Models reserved for Bad Bloods are rendered on a hunter the clan has declared one.
+const BAD_BLOOD_MODELS = new Set(JSON.parse(readFileSync(new URL("../app/game/data/badBloodContentV1.json", import.meta.url), "utf8")).arsenalEntryIds);
 function select(id) {
-  const result = m.equipProducedArsenal(saveFixture(), id);
+  const owner = saveFixture();
+  if (BAD_BLOOD_MODELS.has(id)) owner.justice = { ...owner.justice, declaration: "bad-blood" };
+  const result = m.equipProducedArsenal(owner, id);
   assert.equal(result.ok, true, id);
   return result.save;
 }

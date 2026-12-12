@@ -1,5 +1,6 @@
 import manifest from "./data/userHunterVariants.json";
 import spidermanSkinnerManifestV1 from "./data/spidermanSkinnerVariantsV1.json";
+import { reserveBadBloodContentV1 } from "./systems/badBloodContentV1";
 import feralBackpackSpecV253 from "./data/feralBackpackV253.json";
 import { HUNTER_RIG_BIND_POINTS, HUNTER_RIG_BONE_ORDER, multiplyAffine, transformPoint, relativeBoneMatrix, solveHunterRig,
   type AffineMatrix, type HunterRigBoneId, type HunterRigFrame } from "./hunterRig";
@@ -263,6 +264,12 @@ export const USER_HUNTER_ACCESSORY_COLLECTIONS = USER_HUNTER_CATALOGUE.accessory
 
 export function userHunterVariantById(value: unknown, catalogue = USER_HUNTER_CATALOGUE): UserHunterVariant | null {
   return typeof value === "string" ? catalogue.variants.find(variant => variant.id === value) ?? null : null;
+}
+/** The appearance a player of this justice standing may wear: reserved Bad Blood looks, parts and models are removed unless the player is one. */
+export function userHunterAppearanceForStandingV1(appearance: HunterAppearance, declaration: unknown): HunterAppearance {
+  return reserveBadBloodContentV1(appearance, declaration,
+    partId => USER_HUNTER_PARTS.find(part => part.id === partId)?.variantId,
+    current => selectUserHunterVariant(current, null));
 }
 export function userHunterAccessoryCollectionById(value: unknown, catalogue = USER_HUNTER_CATALOGUE): UserHunterAccessoryCollection | null {
   return typeof value === "string" ? catalogue.accessoryCollections.find(collection => collection.id === value) ?? null : null;

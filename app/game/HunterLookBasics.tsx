@@ -42,6 +42,8 @@ interface HunterLookBasicsProps {
   appearance: HunterAppearance;
   loadout?: import("./types").Loadout;
   gauntletVariantId?: string;
+  /** True once the clan has declared the player Bad Blood; forwarded to the collection editor. */
+  badBlood?: boolean;
   trainingPreview?: boolean;
   skinOptions: readonly LookOption<HunterAppearance["skinId"]>[];
   onChange: (appearance: HunterAppearance, field: HunterLookField) => void;
@@ -117,7 +119,7 @@ function Hint({ children, label = "Aide" }: { children: ReactNode; label?: strin
 
 export default function HunterLookBasics({
   appearance, trainingPreview = false, skinOptions, onChange, armorName, disabled = false, assemblyProgressV188,
-  onInspectFace, onInspectRear, onInspectMask, editorLinks, loadout, gauntletVariantId,
+  onInspectFace, onInspectRear, onInspectMask, editorLinks, loadout, gauntletVariantId, badBlood,
 }: HunterLookBasicsProps) {
   const headingId = useId();
   const choose = <Key extends HunterLookField>(field: Key, value: HunterAppearance[Key]) => {
@@ -231,7 +233,7 @@ export default function HunterLookBasics({
         </button>)}
       </nav>
       <div className={styles.drawerHost}>
-        {panel("variants", "Personnages et pièces de votre collection", <UserHunterVariantEditor appearance={appearance} loadout={loadout} gauntletVariantId={gauntletVariantId}
+        {panel("variants", "Personnages et pièces de votre collection", <UserHunterVariantEditor appearance={appearance} loadout={loadout} gauntletVariantId={gauntletVariantId} badBlood={badBlood}
           disabled={disabled} onChange={chooseVariant} />)}
         {panel("body", "Anatomie et corpulence", <>
           {trainingPreview && <TrainingPortraitV214 appearance={appearance} />}

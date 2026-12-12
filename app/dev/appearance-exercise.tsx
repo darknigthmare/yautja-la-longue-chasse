@@ -104,7 +104,7 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
         onClick={() => setAiming(value => !value)}>Viser dans l’aperçu</button>
     </div>
     <div className={styles.appearanceEditors}>
-      <HunterLookBasics appearance={save.appearance} skinOptions={HUNTER_SKIN_TONES} disabled={disabled}
+      <HunterLookBasics appearance={save.appearance} skinOptions={HUNTER_SKIN_TONES} disabled={disabled} badBlood
         assemblyProgressV188={progressFromSaveV196(save)}
         onInspectFace={() => { setInspectBiomask(true); setShowMask(false); setAiming(false); setView("right"); }}
         onInspectRear={() => { setInspectBiomask(false); setView("rear"); }} onInspectMask={inspectMask}

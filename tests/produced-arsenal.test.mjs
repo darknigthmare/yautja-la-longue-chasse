@@ -1,4 +1,5 @@
 import { assertProducedArsenalSourceCompositionV329, composedProducedArsenalSourceV329 } from "./helpers/produced-arsenal-sources-v329.mjs";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -74,9 +75,16 @@ test("states, paired components and Emissary views do not create extra inventory
   assert.equal(m.producedArsenalVisualFor(alpha.save.appearance, "wristblades").id, "alpha-wrist-blade-long-r3");
 });
 
+// Models reserved for Bad Bloods are equipped by a hunter the clan has declared one.
+const BAD_BLOOD_MODELS = new Set(JSON.parse(readFileSync(new URL("../app/game/data/badBloodContentV1.json", import.meta.url), "utf8")).arsenalEntryIds);
+
 test("all models equip their own functional family without granting or mutating inventory", () => {
   for (const entry of m.PRODUCED_ARSENAL) {
     const save = saveFixture();
+    if (BAD_BLOOD_MODELS.has(entry.id)) {
+      assert.equal(m.equipProducedArsenal(save, entry.id).failure, "bad-blood-only", entry.id);
+      save.justice = { ...save.justice, declaration: "bad-blood" };
+    }
     const before = JSON.stringify(save);
     const result = m.equipProducedArsenal(save, entry.id);
     assert.equal(result.ok, true, entry.id);

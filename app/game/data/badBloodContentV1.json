@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "rule": "Reserved for Bad Blood enemies, and for the player only once the clan has declared them Bad Blood.",
+  "playerDeclaration": "bad-blood",
+  "variantIds": ["spiderman-skinner", "spiderman-skinner-rat-outfit"],
+  "arsenalEntryIds": ["spiderman-skinner-sword", "spiderman-skinner-wristblade", "spiderman-skinner-curved-hand-blade"]
+}

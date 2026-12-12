@@ -19,6 +19,7 @@ import { userHunterMountParts } from "./userHunterMountParts";
 import type { HunterAppearance, Loadout } from "./types";
 import styles from "./UserHunterVariantEditor.module.css";
 import { UserHunterPartThumbnailV1 } from "./UserHunterSourceImageV1";
+import { isBadBloodPartV1, isBadBloodVariantV1 } from "./systems/badBloodContentV1";
 
 interface Props {
   appearance: HunterAppearance;
@@ -26,15 +27,18 @@ interface Props {
   disabled?: boolean;
   loadout?: Loadout;
   gauntletVariantId?: string;
+  /** True once the clan has declared the player Bad Blood; opens the looks and parts reserved for them. */
+  badBlood?: boolean;
 }
 
 /** Uses the same callback and durable campaign owner as the rest of the workbench. */
-export default function UserHunterVariants({ appearance, onChange, disabled = false, loadout, gauntletVariantId }: Props) {
+export default function UserHunterVariants({ appearance, onChange, disabled = false, loadout, gauntletVariantId, badBlood = false }: Props) {
+  const offered = USER_HUNTER_VARIANTS.filter(item => badBlood || !isBadBloodVariantV1(item.id));
   const heading = useId();
   const selected = normalizeUserHunterVariant(appearance.userVariant);
   const active = userHunterVariantById(selected?.variantId);
-  const [inspectId, setInspectId] = useState(USER_HUNTER_VARIANTS[0]?.id ?? "");
-  const inspected = active ?? userHunterVariantById(inspectId) ?? USER_HUNTER_VARIANTS[0];
+  const [inspectId, setInspectId] = useState(offered[0]?.id ?? "");
+  const inspected = active ?? offered.find(item => item.id === inspectId) ?? offered[0];
   const [requestedView, setView] = useState<"rig" | "complete" | "reference" | "mount" | "animation" | "falmer">("rig");
   const [group, setGroup] = useState<"equipment" | "body">("equipment");
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -49,7 +53,7 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
     : view === "mount" ? mountPart?.src ?? inspected.mountStudy?.src : inspected.fullBodySrc : null;
   const accessorySources = [...new Set(parts.map(part => part.variantId))]
     .flatMap(id => { const collection = userHunterAccessoryCollectionById(id); return collection ? [collection] : []; });
-  const matches = USER_HUNTER_VARIANTS.filter(item => `${item.name} ${item.referenceId}`.toLocaleLowerCase("fr").includes(query.toLocaleLowerCase("fr")));
+  const matches = offered.filter(item => `${item.name} ${item.referenceId}`.toLocaleLowerCase("fr").includes(query.toLocaleLowerCase("fr")));
   if (!inspected) return <p className={styles.empty}>Aucune variante modulaire installée.</p>;
   const associatedWeaponIds = [...new Set([...inspected.weaponEntryIds,
     ...accessorySources.flatMap(collection => collection.weaponEntryIds ?? [])])];
@@ -59,7 +63,7 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
     if (!disabled) onChange(selectUserHunterVariant(appearance, id));
   };
   const slots = group === "equipment" ? USER_HUNTER_EQUIPMENT_SLOTS : USER_HUNTER_BODY_SLOTS;
-  const choices = (key: UserHunterSlot) => USER_HUNTER_PARTS.filter(part => part.slot === key);
+  const choices = (key: UserHunterSlot) => USER_HUNTER_PARTS.filter(part => part.slot === key && (badBlood || !isBadBloodPartV1(part)));
   const previewAppearance = active ? appearance : selectUserHunterVariant(appearance, inspected.id);
   return <section className={styles.collection} aria-labelledby={heading} data-user-hunter-variants>
     <h3 id={heading}>Variantes de votre collection</h3>

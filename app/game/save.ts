@@ -205,7 +205,7 @@ import { normalizeOfficialSelectionsV181 } from "./hunterOfficialVariantsV181";
 import { normalizeHunterKneeGuardsV259 } from "./hunterKneeGuardsV259";
 import { normalizeProducedArsenalSelections } from "./producedArsenal";
 import { normalizeClanLeaderTentacleMountV264 } from "./hunterClanLeaderTentacleV266";
-import { normalizeUserHunterVariant } from "./userHunterVariants";
+import { normalizeUserHunterVariant, userHunterAppearanceForStandingV1 } from "./userHunterVariants";
 import { reconcileHunterBodyIdentityV253 } from "./hunterBodyIdentityV253";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
   normalizePieceColorsV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
@@ -1482,7 +1482,8 @@ export function normalizeSave(value: unknown): SaveGame {
       unlockedArmorIds,
       armorUpgrades,
     ),
-    appearance: normalizeAppearance(source.appearance),
+    // Reserved Bad Blood looks stay with those the clan has declared Bad Blood.
+    appearance: userHunterAppearanceForStandingV1(normalizeAppearance(source.appearance), normalizeJusticeProgress(source.justice).declaration),
     ...(isPitCareerProgress(source.pitCareer, validIsoDate(source.createdAt, fallback.createdAt)) ? { pitCareer: source.pitCareer } : {}),
     ...(source.trophyTutorialV6 === undefined ? {} : {
       trophyTutorialV6: inspectTrophyTutorialV6(source.trophyTutorialV6, validIsoDate(source.createdAt, fallback.createdAt)).state,
@@ -1542,7 +1543,7 @@ export function normalizeSave(value: unknown): SaveGame {
       mobilityV1: inspectMobilityLedger(source.mobilityV1,validIsoDate(source.createdAt,fallback.createdAt)).state,
     }),
     ...(source.customizationV146 === undefined || source.customizationV146 === null ? {} : {
-      customizationV146: normalizeCustomizationV146(source.customizationV146, raw => ({ ...normalizeAppearance(raw) })),
+      customizationV146: normalizeCustomizationV146(source.customizationV146, raw => ({ ...userHunterAppearanceForStandingV1(normalizeAppearance(raw), normalizeJusticeProgress(source.justice).declaration) })),
     }),
     // V147: written only when present so older saves keep their exact shape.
     // Unsupported dossiers are retained verbatim; inspectSavePayload blocks their writes.

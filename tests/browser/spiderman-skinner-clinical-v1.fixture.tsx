@@ -14,6 +14,7 @@ import { selectUserHunterVariant, userHunterVariantParts } from '../../app/game/
 import { playerProstheticsVisualV1 } from '../../app/game/playerProstheticsVisualV1';
 import { transactPlayerProstheticsV1, recordPlayerSevereInjuryV1, playerProstheticsSavePatchV1 } from '../../app/game/systems/playerProstheticsV1';
 import { defaultSave, writeSaveWithStatus, loadSaveWithStatus } from '../../app/game/save';
+import { isBadBloodVariantV1 } from '../../app/game/systems/badBloodContentV1';
 
 // Declared QA setup, not an actual new amputation or campaign unlock. All
 // medical commands, writes, frames, mask lifecycle and collisions are real.
@@ -98,7 +99,9 @@ function GroundMask({appearance}) {
 function App() {
   const [save,setSave]=useState(()=>localStorage.getItem(key)?loadSaveWithStatus(localStorage,key).save:initial());
   const [facing,setFacing]=useState(1),[refuse,setRefuse]=useState(false),[locked,setLocked]=useState(false);
-  const change=id=>{const result=writeSaveWithStatus({...save,appearance:selectUserHunterVariant(save.appearance,id)},localStorage,key);
+  // Skinner's looks are reserved for Bad Bloods: the durable writer keeps them only for a hunter declared one.
+  const change=id=>{const result=writeSaveWithStatus({...save,appearance:selectUserHunterVariant(save.appearance,id),
+    justice:isBadBloodVariantV1(id)?{...save.justice,declaration:'bad-blood'}:save.justice},localStorage,key);
     if(!result.persisted)throw Error(result.failure);setSave(result.save)};
   const command=input=>{const result=transactPlayerProstheticsV1(save.prostheticsV1,{...clinical,clanMarks:save.profile.clanMarks},input);if(!result.ok)return result;
     const storage={getItem:k=>localStorage.getItem(k),removeItem:k=>localStorage.removeItem(k),setItem:(k,v)=>{if(refuse)throw Error('fixture-quota');localStorage.setItem(k,v)}};

@@ -25,7 +25,9 @@ const loaded = { exports: {} };
 new Function('require', 'module', 'exports', bundle.outputFiles[0].text)(createRequire(import.meta.url), loaded, loaded.exports);
 const m = loaded.exports;
 const ids = ['spiderman-hunter-01', 'spiderman-hunter-02', 'spiderman-hunter-03', 'spiderman-skinner', 'spiderman-skinner-rat-outfit'];
-const save = m.defaultSave('2026-12-11T00:00:00.000Z');
+// Skinner's looks are reserved for Bad Bloods: the persistence checks below use a hunter the clan has declared one.
+const recognized = m.defaultSave('2026-12-11T00:00:00.000Z');
+const save = { ...recognized, justice: { ...recognized.justice, declaration: 'bad-blood' } };
 const appearance = id => ({ ...m.selectUserHunterVariant(save.appearance, id), piecesV146: {}, chromaticsV113: undefined, skinPatternIdV146: null });
 
 test('four identities and the named Skinner outfit use complete movable anatomy in the live catalogue', () => {
@@ -38,6 +40,8 @@ test('four identities and the named Skinner outfit use complete movable anatomy 
     assert.equal(preset.artStatus, 'generated-unvalidated');
     assert.ok(parts.every(p => p.sourceRect && m.validUserHunterSourceRectV1(p.sourceRect)));
     assert.ok(m.normalizeSave({ ...save, appearance: appearance(id) }).appearance.userVariant.variantId === id);
+    assert.equal(m.normalizeSave({ ...recognized, appearance: appearance(id) }).appearance.userVariant?.variantId,
+      id.startsWith('spiderman-skinner') ? undefined : id, 'a recognised hunter keeps the three hunters and loses Skinner');
   }
   const skinner = m.userHunterVariantParts(appearance('spiderman-skinner'));
   assert.match(skinner.find(p => p.slot === 'head').src, /skinner-head-corrected\.png$/);
