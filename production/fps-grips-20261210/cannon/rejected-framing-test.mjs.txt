@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {build} from 'esbuild';
+const bundle=await build({stdin:{contents:`export * from './app/game/fps/fpsCannonFramingV1.ts';`,resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,format:'esm',platform:'node',logLevel:'silent'});
+const m=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
+const source=(id,anchor='shoulder-cannon',shoulderBone=undefined)=>({id,registration:{anchor,...(shoulderBone?{shoulderBone}:{})}});
+const ids=['legacy-caster','jungle-plasmacaster-barrel','city-plasma-caster'];
+const formats=[[1280,720],[960,720],[390,608],[390,844]];
+
+test('framing applies only to the three individually inspected source identities and shoulder mounting',()=>{
+ for(const id of ids){assert.ok(m.fpsCannonFramingV1(source(id),{width:1280,height:720}));assert.equal(m.fpsCannonFramingV1(source(id,'hand-grip'),{width:1280,height:720}),null);}
+ assert.equal(m.fpsCannonFramingV1(source('different-cannon'),{width:1280,height:720}),null);
+ for(const viewport of [{width:NaN,height:720},{width:1280,height:0},{width:Infinity,height:700},{width:390,height:-1}])assert.equal(m.fpsCannonFramingV1(source(ids[0]),viewport),null);
+});
+
+test('the source receiver stays outside its matching viewport edge and framing is invariant under DPR',()=>{
+ for(const id of ids)for(const[width,height]of formats)for(const side of ['left','right']){
+  const visual=source(id,'shoulder-cannon',side==='right'?'armBackUpper':undefined),saved=structuredClone(visual);
+  const frame=m.fpsCannonFramingV1(visual,{width,height}),twice=m.fpsCannonFramingV1(visual,{width:width*2,height:height*2});
+  assert.deepEqual(frame,twice);assert.deepEqual(visual,saved,'a presentation fit cannot mutate native registration');
+  const focal=Math.min(height,width*.75)/(2*Math.tan(55*Math.PI/360)),pixelX=width*.5+frame.origin.x*focal/frame.origin.z;
+  assert.ok(side==='left'?pixelX<0:pixelX>width,'the attachment remains beyond the eye viewport, not a giant front-facing mast');
+  assert.equal(frame.presentation,'bounded-native-source-study');assert.equal(frame.requiresNewPovArt,true,'an old source is never relabelled as new POV art');
+ }
+});

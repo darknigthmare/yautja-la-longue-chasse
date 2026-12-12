@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "status": "reproduced-preexisting-hint-expectation",
+  "startedAt": "2026-12-10T17:55:44.196Z",
+  "node": "v24.19.0",
+  "esbuild": "0.28.1",
+  "command": "node scripts/check-ice-hint-known-failure-20261210.mjs --output-dir production/fps-20261210/known-ice-hint-failure/run-01",
+  "historicalCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "originalTest": "tests/expansion-exploration-regions.test.mjs",
+  "scope": "Exact original ice-hint test and fixture helpers. All twelve relevant runtime inputs and the original test are byte-identical to47e43fe3 by Git blobSHA1; both bundles execute these verified historical bytes. No runtime, assertion or message changes; no browser, TSC or build qualification.",
+  "scriptSha256": "9db7a557789938cb198819ae72a3dd86ec4178a2f1e6a5bb0b7cb020d4af7389",
+  "entrySha256": "a5353c48f18e2821fb5283e6fb84faf3c183753ef819596501ef3e67b2ec9e70",
+  "historical": {
+    "testName": "thermal resistance reopens a physical route in the earlier ice hunt",
+    "originalAssertionStatus": "failed",
+    "failure": {
+      "name": "AssertionError",
+      "message": "The input did not match the regular expression /volcan requise/i. Input:\n\n'Passage cryothermique scellé. Pour poursuivre la chasse, redescends par le bord ouest du gradin et passe sous la grille.'\n",
+      "actual": "Passage cryothermique scellé. Pour poursuivre la chasse, redescends par le bord ouest du gradin et passe sous la grille.",
+      "expected": "/volcan requise/i",
+      "operator": "match",
+      "stack": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /volcan requise/i. Input:\n\n'Passage cryothermique scellé. Pour poursuivre la chasse, redescends par le bord ouest du gradin et passe sous la grille.'\n\n    at Object.body (production/fps-20261210/known-ice-hint-failure/TEST-SOURCE.txt:184:10)\n    at runOriginal (file:///workspace/yautja-fps-latest/scripts/check-ice-hint-known-failure-20261210.mjs:49:16)\n    at file:///workspace/yautja-fps-latest/scripts/check-ice-hint-known-failure-20261210.mjs:62:22"
+    },
+    "observations": {
+      "worlds": [
+        {
+          "missionId": "ice-cryostalker",
+          "sha256": "7a4f548209966e8f93478ac9ae1a19d8cb947dbd5e26749db40788ae45ce3485",
+          "thermalGatePresent": true,
+          "thermalRoutePresent": false
+        }
+      ],
+      "hints": [
+        {
+          "missionId": "ice-cryostalker",
+          "progress": {
+            "abilityIds": [
+              "aerial-boost"
+            ],
+            "openedGateIds": [],
+            "secretIds": [],
+            "discoveredRoomIds": []
+          },
+          "body": {
+            "x": 2018,
+            "y": 188,
+            "width": 72,
+            "height": 116
+          },
+          "actual": "Passage cryothermique scellé. Pour poursuivre la chasse, redescends par le bord ouest du gradin et passe sous la grille."
+        }
+      ]
+    }
+  },
+  "current": {
+    "testName": "thermal resistance reopens a physical route in the earlier ice hunt",
+    "originalAssertionStatus": "failed",
+    "failure": {
+      "name": "AssertionError",
+      "message": "The input did not match the regular expression /volcan requise/i. Input:\n\n'Passage cryothermique scellé. Pour poursuivre la chasse, redescends par le bord ouest du gradin et passe sous la grille.'\n",
+      "actual": "Passage cryothermique scellé. Pour poursuivre la chasse, redescends par le bord ouest du gradin et passe sous la grille.",
+      "expected": "/volcan requise/i",
+      "operator": "match",
+      "stack": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /volcan requise/i. Input:\n\n'Passage cryothermique scellé. Pour poursuivre la chasse, redescends par le bord ouest du gradin et passe sous la grille.'\n\n    at Object.body (production/fps-20261210/known-ice-hint-failure/TEST-SOURCE.txt:184:10)\n    at runOriginal (file:///workspace/yautja-fps-latest/scripts/check-ice-hint-known-failure-20261210.mjs:49:16)\n    at file:///workspace/yautja-fps-latest/scripts/check-ice-hint-known-failure-20261210.mjs:62:94"
+    },
+    "observations": {
+      "worlds": [
+        {
+          "missionId": "ice-cryostalker",
+          "sha256": "7a4f548209966e8f93478ac9ae1a19d8cb947dbd5e26749db40788ae45ce3485",
+          "thermalGatePresent": true,
+          "thermalRoutePresent": false
+        }
+      ],
+      "hints": [
+        {
+          "missionId": "ice-cryostalker",
+          "progress": {
+            "abilityIds": [
+              "aerial-boost"
+            ],
+            "openedGateIds": [],
+            "secretIds": [],
+            "discoveredRoomIds": []
+          },
+          "body": {
+            "x": 2018,
+            "y": 188,
+            "width": 72,
+            "height": 116
+          },
+          "actual": "Passage cryothermique scellé. Pour poursuivre la chasse, redescends par le bord ouest du gradin et passe sous la grille."
+        }
+      ]
+    }
+  },
+  "byteIdenticalRuntimeInputs": 12,
+  "diagnosis": "The exact assertion fails before and after the FPS change. All twelve relevant runtime inputs and the test itself are byte-identical to47e43fe3. The actual sealed cryothermal-passage hint lacks the expected words 'volcan requise'; no changed FPS runtime participates in this function graph. Post-assertion route-unlock checks were not executed by this failing case.",
+  "finishedAt": "2026-12-10T17:55:44.380Z",
+  "bundles": {
+    "historical47": {
+      "bytes": 165413,
+      "sha256": "d421811ae73891eb3b1cc1fde14536f3a55108c95e90e6686b5559b5ef6de227"
+    },
+    "current": {
+      "bytes": 165413,
+      "sha256": "d421811ae73891eb3b1cc1fde14536f3a55108c95e90e6686b5559b5ef6de227"
+    }
+  }
+}

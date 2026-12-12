@@ -1,0 +1,21 @@
+✔ every registered grip atlas is the inspected native file with real transparent background and visible anatomy (3.461284ms)
+✔ compatible role aliases retain one untouched source cell instead of claiming extra sprites (1.132685ms)
+✔ palm, wrist and complete lower cuts are source-space contacts with safe crop boundaries (8.736402ms)
+✔ a control fingertip cannot replace the palm fit anchor and handle channels pass through their local contact (0.433224ms)
+✔ every native family and all 235 model states keep an explicit contact profile without modifying the catalogue (25.728589ms)
+✔ model morphology overrides a broad firearm family and never borrows another pistol or trigger (0.520088ms)
+✔ two netgun shapes retain individual grips and source-space contacts (0.334508ms)
+✔ verified mounts beat a family name and only real deployed controls select the control hand (0.466541ms)
+✔ bow string contacts are separate verified nocks rather than arbitrary foregrip fractions (0.474172ms)
+✔ new hand art lookup is strict, keeps missing art explicit and never relabels a legacy grip as specialised (5.155775ms)
+✔ unknown identities, foreign bindings and the prepared artless mine fail closed (0.22597ms)
+✔ long support sprites stay bound to their exact classic rifle profile without replacing atlas cells (0.946575ms)
+✔ verified handle axes and hand channels are distinct frames, not pivot-to-muzzle diagonals (0.70138ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1874.91513

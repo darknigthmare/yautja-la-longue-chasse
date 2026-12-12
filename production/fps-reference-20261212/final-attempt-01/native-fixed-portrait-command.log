@@ -1,0 +1,7 @@
+{"executable":"/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","args":["scripts/qa-fps-reference-20261212.mjs"],"envOverrides":{"FPS_REFERENCE_MODE":"fixed","FPS_REFERENCE_VIEWPORT":"portrait","FPS_REFERENCE_HOST":"native","FPS_REFERENCE_OUTPUT":"production/fps-reference-20261212/final/native-fixed-portrait"}}
+Technical local route (only while this process runs): http://127.0.0.1:36109/
+PASS native fixed selects the owned cannon and actually paints the offscreen-cannon wrist-computer composition
+PASS actual H input at full native health admits no treatment, spends no charge and paints no false healing pose
+PASS real native aim hold advances the native charge and matching HUD rail
+PASS actual pause cancels the real active native charge and freezes time; the HUD rail follows its zero owner
+PASS primary click emits a paid real projectile; releasing native aim clears both charge owner and rail

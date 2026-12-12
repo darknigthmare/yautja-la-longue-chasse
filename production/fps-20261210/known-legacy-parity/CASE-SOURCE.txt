@@ -1,0 +1,30 @@
+const dt=1/60;
+const kit=(id='plasma-caster',gear=['netgun','snare'])=>({armorId:'hunter',weaponIds:[id,'wristblades'],gearIds:gear});
+const base=(loadout=kit())=>({dt,actor:{x:10,y:0,z:10,facing:0,grounded:true,running:false},loadout,
+  targets:[{id:'prey',x:10,y:0,z:16}],clear:()=>true,health:100,maxHealth:200});
+const ticks=(state,input,seconds)=>{
+  const all=[];
+  for(let i=0;i<Math.ceil(seconds/dt);i++)all.push(G.stepIslesEquipmentV268(state,input));
+  return all;
+};
+
+for(const weapon of G.WEAPONS) test(`equipped ${weapon.id} reaches a real target with its shared weapon identity`,()=>{
+  const loadout=kit(weapon.id),state=G.createIslesEquipmentV268(loadout),input=base(loadout);
+  const results=[];
+  if(weapon.projectileSpeedPx<=0){
+    input.targets[0].z=11.2;
+    results.push(G.stepIslesEquipmentV268(state,{...input,melee:true}));
+    results.push(...ticks(state,input,1.5));
+  }else{
+    results.push(G.stepIslesEquipmentV268(state,{...input,firePressed:true,fireHeld:true}));
+    results.push(...ticks(state,{...input,fireHeld:true},.75));
+    results.push(G.stepIslesEquipmentV268(state,input));
+    results.push(...ticks(state,input,2));
+  }
+  const hits=results.flatMap(r=>r.hits).filter(h=>h.targetId==='prey');
+  assert.ok(hits.length>0,`${weapon.id} must damage through the real runtime adapter`);
+  assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id));
+  if(weapon.energyCost>0)assert.ok(state.energy<state.maxEnergy,'energy is consumed');
+  if(weapon.ammo!==null)assert.ok(results.some(r=>r.fired.includes(weapon.id)),'a finite-ammo projectile was launched');
+});
+

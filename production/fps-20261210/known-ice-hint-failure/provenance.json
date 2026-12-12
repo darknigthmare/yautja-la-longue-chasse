@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "historicalCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "originalTest": "tests/expansion-exploration-regions.test.mjs",
+  "testSha256": "9e7ed21b970d55022eaa9a2fd6fdc07cf09013de53fbd4f036641bb954dfc40c",
+  "testGitBlobSha1": "0b7af746da17d60e2c24849777dc207c34a3a300",
+  "helpersSha256": "2a69ee0747f25c30e43e1e0c33d0975e05d3715dff9922e45eb175cda4952698",
+  "helpersStartLine": 61,
+  "caseSha256": "908bdd6cbd818660bc8eead720b52493147c865fd33763b95b76cda3b37ead69",
+  "caseStartLine": 175,
+  "assertionStartLine": 184,
+  "runtimeGraph": {
+    "app/game/systems/canopyTraversalV112.ts": {
+      "bytes": 13284,
+      "gitBlobSha1": "bbc46848cb09e0c71354760b88baf498e170ba27",
+      "sha256": "36bb5a753d6b2a5ecf04d793acfe5ac4a036808196f266c6aa4e2289f5c6ed01"
+    },
+    "app/game/systems/expansionExplorationRegions.ts": {
+      "bytes": 32609,
+      "gitBlobSha1": "d8e7b1a3888cb2aa3eea5e1fa4391b1b5b8a6240",
+      "sha256": "68fdd79d727f8f9dc27386825360c30d3a311f2b1d076f6938c1582b09a12a4a"
+    },
+    "app/game/systems/explorationProgress.ts": {
+      "bytes": 8106,
+      "gitBlobSha1": "b65535def3354d3b72902b16d6ecf92ebe67beea",
+      "sha256": "8c53f0c6295ab468231ab267bad6c0e71639d331c77c45a403d46b69164f5bd5"
+    },
+    "app/game/systems/explorationRegions.ts": {
+      "bytes": 3706,
+      "gitBlobSha1": "eadb8fe3c7de77f44aab43d61c9935904ff93dab",
+      "sha256": "df46a720f65ff45d182ad8a142b5530f42b292a10dd673775a521a429d4aaabc"
+    },
+    "app/game/systems/huntExpansionLayoutsV157.ts": {
+      "bytes": 21597,
+      "gitBlobSha1": "832bfc872f69ad6d6a133a28ee7b0278a19f2fb9",
+      "sha256": "701e9dc4cc200f6a612aa68642e66e4fb4f0d71bf70b17c416c5715a9f2ea46e"
+    },
+    "app/game/systems/huntLevelCoherenceV157.ts": {
+      "bytes": 6967,
+      "gitBlobSha1": "dd7175724017d2398f16ac92bc96a8baa070f922",
+      "sha256": "9e3f50ed47108e37c84ae6b8070f748a81fd9fc9c926ff13b52a0d33b1191d75"
+    },
+    "app/game/systems/iceExplorationRegion.ts": {
+      "bytes": 11145,
+      "gitBlobSha1": "2ec80f8e3f4e7bdbe8e9544ba12f880cf0381046",
+      "sha256": "489e60132017385dd522f37c95e6075cbdae5e147b525ace3945fd5e984c4e71"
+    },
+    "app/game/systems/metroidvaniaPilot.ts": {
+      "bytes": 9770,
+      "gitBlobSha1": "37dca5335f210a9e075210ab32d067cdb34d0f0d",
+      "sha256": "ef26a4079788294739039a1ed1b8e6350bd83c603c453c46fb4a06608e30e4c7"
+    },
+    "app/game/systems/oserisLevelDesign.ts": {
+      "bytes": 10561,
+      "gitBlobSha1": "4a50e0e8aef407ac1e5dc18ddf3509df14f04572",
+      "sha256": "729c95996eb23391414f8e7e142e218ed059525e8d154ca167837e6d132e6d58"
+    },
+    "app/game/systems/platformCollision.ts": {
+      "bytes": 9706,
+      "gitBlobSha1": "93cd00a4baab245b872cd992c46116d62e6b5c81",
+      "sha256": "9d385082c94c8f878eefd61b5216f93dd25db8b0a7f13008a30d86d92b767527"
+    },
+    "app/game/systems/worldBlueprints.ts": {
+      "bytes": 69196,
+      "gitBlobSha1": "6f16a0ce89de2f06fb16494254e585b814c09e46",
+      "sha256": "85908c5e64d5633e67600ed8956739a422f32dd49aaec37046e8a2403f60d949"
+    },
+    "app/game/worldScreens.ts": {
+      "bytes": 37207,
+      "gitBlobSha1": "b7fe92dd48beee0f2604113e6acf0949a9dfef7a",
+      "sha256": "04854a87a575630fedcc6b0ac641de942c7f04e87e448da0767ef558e930d495"
+    }
+  },
+  "scope": "Exact original ice-hint test and fixture helpers. All twelve relevant runtime inputs and the original test are byte-identical to47e43fe3 by Git blobSHA1; both bundles execute these verified historical bytes. No runtime, assertion or message changes; no browser, TSC or build qualification."
+}

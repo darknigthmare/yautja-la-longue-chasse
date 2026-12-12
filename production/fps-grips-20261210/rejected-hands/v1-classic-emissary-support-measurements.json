@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "status": "generated-unvalidated; source-pixels-measured; not-certified-1to1",
+  "sources": [
+    {
+      "src": "/game/assets/fps/grips-v2/classic-emissary-support.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "2d6e7ba125129a0e29d6ed4a9bbf1f79b2a518b8489ca299cc2ac2cd7bfdec88",
+      "alphaAudit": {
+        "transparent": 1199453,
+        "opaque": 353404,
+        "threshold": 16,
+        "wristAlpha": 252,
+        "gripAlpha": 0,
+        "leftEdge": [
+          1275,
+          1535
+        ],
+        "bottomEdge": [
+          0,
+          177
+        ],
+        "openColumnWitnesses": [
+          {
+            "x": 750,
+            "transparentRuns": [
+              [
+                278,
+                392
+              ]
+            ]
+          },
+          {
+            "x": 800,
+            "transparentRuns": [
+              [
+                291,
+                385
+              ]
+            ]
+          },
+          {
+            "x": 850,
+            "transparentRuns": [
+              [
+                334,
+                382
+              ],
+              [
+                406,
+                428
+              ]
+            ]
+          }
+        ]
+      },
+      "cells": [
+        {
+          "sourceCellId": "classic-emissary-support-left",
+          "family": "classic",
+          "side": "left",
+          "profileIds": [
+            "weapon:rifle:emissary-neca-rifle:pistol-rear-and-vertical-forward-grip"
+          ],
+          "roles": [
+            "vertical-foregrip"
+          ],
+          "pose": "grip",
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "grip": [
+            770,
+            338
+          ],
+          "wrist": [
+            555,
+            484
+          ],
+          "exit": [
+            [
+              0,
+              1275
+            ],
+            [
+              177,
+              1535
+            ]
+          ],
+          "gripChannel": {
+            "axis": [
+              [
+                720,
+                327
+              ],
+              [
+                824,
+                350
+              ]
+            ],
+            "widthPx": 88,
+            "uncertaintyPx": 14
+          },
+          "foreground": [
+            [
+              [
+                623,
+                198
+              ],
+              [
+                655,
+                148
+              ],
+              [
+                711,
+                151
+              ],
+              [
+                765,
+                170
+              ],
+              [
+                823,
+                191
+              ],
+              [
+                869,
+                221
+              ],
+              [
+                910,
+                263
+              ],
+              [
+                929,
+                312
+              ],
+              [
+                929,
+                345
+              ],
+              [
+                917,
+                365
+              ],
+              [
+                903,
+                350
+              ],
+              [
+                891,
+                323
+              ],
+              [
+                875,
+                316
+              ],
+              [
+                860,
+                334
+              ],
+              [
+                843,
+                339
+              ],
+              [
+                827,
+                319
+              ],
+              [
+                811,
+                290
+              ],
+              [
+                788,
+                274
+              ],
+              [
+                779,
+                298
+              ],
+              [
+                767,
+                307
+              ],
+              [
+                752,
+                287
+              ],
+              [
+                736,
+                267
+              ],
+              [
+                714,
+                270
+              ],
+              [
+                685,
+                258
+              ],
+              [
+                652,
+                247
+              ],
+              [
+                629,
+                241
+              ]
+            ],
+            [
+              [
+                651,
+                387
+              ],
+              [
+                699,
+                399
+              ],
+              [
+                734,
+                402
+              ],
+              [
+                770,
+                393
+              ],
+              [
+                806,
+                384
+              ],
+              [
+                848,
+                381
+              ],
+              [
+                853,
+                402
+              ],
+              [
+                838,
+                426
+              ],
+              [
+                811,
+                451
+              ],
+              [
+                775,
+                471
+              ],
+              [
+                737,
+                485
+              ],
+              [
+                693,
+                478
+              ],
+              [
+                651,
+                462
+              ],
+              [
+                623,
+                438
+              ]
+            ]
+          ],
+          "note": "Original generated left dorsal C-wrap study with extended forearm toward bottom-left. The open corridor under curled fingers and above thumb is approximately horizontal with a modest downward-right slope; not the atlas vertical foregrip. Only the inspected Emissary1 profile requests this source. The gap is transparent, not painted equipment. Channel width is an image-plane working estimate, not a certified anatomical or franchise dimension. Foreground redraw uses the same curled fingers/thumb pixels. Source-edge cut includes both left and bottom edges."
+        }
+      ]
+    }
+  ]
+}

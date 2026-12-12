@@ -1,0 +1,70 @@
+{
+  "recordedAt": "2026-12-12T08:52:17.207729+00:00",
+  "reviewRecord": "production/fps-reference-20261212/visual-review-attempt-01.json",
+  "reviewRecordSha256": "2efd30deb6db16eed5c15816ab5b021a51308f2ad68d354180d61be490e3bcaf",
+  "reason": "New HUD bottom-inset correction after materially occluded charge rails in native UI; previous review remains historical and does not qualify new source.",
+  "paths": {
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-avp-reference-4x3-rest-idle-default.png": {
+      "archivedPath": "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-rifle-avp-reference-4x3-rest-idle-default.png",
+      "expectedSha256": "16850ed72338dd669cc1bd26fb8a7e9b67d4a8835616517668ae2982c1abfa46",
+      "archivePresent": true,
+      "archiveSha256": "16850ed72338dd669cc1bd26fb8a7e9b67d4a8835616517668ae2982c1abfa46"
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-avp-reference-4x3-rest-charge-default.png": {
+      "archivedPath": "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-avp-reference-4x3-rest-charge-default.png",
+      "expectedSha256": "c8bacad180562225628fd55bccfb3e94250c418c8d2e9b5994325d3905d9d7d3",
+      "archivePresent": true,
+      "archiveSha256": "c8bacad180562225628fd55bccfb3e94250c418c8d2e9b5994325d3905d9d7d3"
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-idle-extended.png": {
+      "archivedPath": "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-idle-extended.png",
+      "expectedSha256": "adbbf3682a0a2c5371c2fd714136e1126c01b8a841ec736c0a32fe9c08ee7a87",
+      "archivePresent": true,
+      "archiveSha256": "adbbf3682a0a2c5371c2fd714136e1126c01b8a841ec736c0a32fe9c08ee7a87"
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-heal-extended.png": {
+      "archivedPath": "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-heal-extended.png",
+      "expectedSha256": "fd340337966d4440921faf10976980914f68e1509ab2c8d6b0ae60883d7757ba",
+      "archivePresent": true,
+      "archiveSha256": "fd340337966d4440921faf10976980914f68e1509ab2c8d6b0ae60883d7757ba"
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-feral-reference-4x3-rest-idle-default.png": {
+      "archivedPath": "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-rifle-feral-reference-4x3-rest-idle-default.png",
+      "expectedSha256": "ce2db961def397c3460fee7c8952a052e6a3a840c10f3cbcc121906739c15a67",
+      "archivePresent": true,
+      "archiveSha256": "ce2db961def397c3460fee7c8952a052e6a3a840c10f3cbcc121906739c15a67"
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-feral-reference-4x3-rest-charge-default.png": {
+      "archivedPath": "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-plasma-caster-feral-reference-4x3-rest-charge-default.png",
+      "expectedSha256": "8090988b1d51aa83fd48da52ac7909d8b8beb7171f8547c595d5542bb58a3f14",
+      "archivePresent": true,
+      "archiveSha256": "8090988b1d51aa83fd48da52ac7909d8b8beb7171f8547c595d5542bb58a3f14"
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-idle-extended.png": {
+      "archivedPath": "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-idle-extended.png",
+      "expectedSha256": "50775214e4839dad1924c1927209e3b96556872515ace9f3429531821a31e402",
+      "archivePresent": true,
+      "archiveSha256": "50775214e4839dad1924c1927209e3b96556872515ace9f3429531821a31e402"
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-heal-extended.png": {
+      "archivedPath": "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-heal-extended.png",
+      "expectedSha256": "94b11ebdde1385b253c3adbf741806b1e19dcd37c56ef213676f90021122a03a",
+      "archivePresent": true,
+      "archiveSha256": "94b11ebdde1385b253c3adbf741806b1e19dcd37c56ef213676f90021122a03a"
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-avp-portrait-tall-rest-idle-default.png": {
+      "archivedPath": "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-rifle-avp-portrait-tall-rest-idle-default.png",
+      "expectedSha256": "f91ce4e3bc1eb60acc663065f71888724ecb80fc7cd89ef7938f5fe0c5a1b69c",
+      "archivePresent": true,
+      "archiveSha256": "f91ce4e3bc1eb60acc663065f71888724ecb80fc7cd89ef7938f5fe0c5a1b69c"
+    },
+    "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-portrait-tall-rest-heal-extended.png": {
+      "archivedPath": "production/fps-reference-20261212/final-attempt-01/gallery-core/reference-weapon-wristblades-feral-portrait-tall-rest-heal-extended.png",
+      "expectedSha256": "cb2ca25600b4bcdb0e20e6e12347ba0af3d844d1a9adcd54030bc8c29283927a",
+      "archivePresent": true,
+      "archiveSha256": "cb2ca25600b4bcdb0e20e6e12347ba0af3d844d1a9adcd54030bc8c29283927a"
+    }
+  },
+  "archiveVerifiedAt": "2026-12-12T08:53:47.819908+00:00",
+  "allTenRawHashesPreserved": true
+}

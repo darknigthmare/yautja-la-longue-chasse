@@ -1,0 +1,854 @@
+{
+  "schema": 1,
+  "source": "public/game/assets/fps/grips-v2/classic-b.png",
+  "sha256": "d2f9ca9c8dea4510f37a8e30b24a8b505444da9be5f16440a4c513b1622dbfe3",
+  "width": 1024,
+  "height": 1536,
+  "format": "2columns-by-4rows",
+  "measurements": "Absolute source-pixel working measurements after direct view_image inspection; source PNG untouched.",
+  "alphaAudit": {
+    "maxAlpha": 254,
+    "totalPixels": 1572864,
+    "alphaZero": 973764,
+    "alphaAtLeast200": 484742
+  },
+  "status": "generated-unvalidated; geometry-measured; not-certified-1to1",
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "side": "left",
+      "role": "shaft-rear",
+      "suggestedPose": "grip",
+      "crop": [
+        0,
+        0,
+        512,
+        384
+      ],
+      "grip": [
+        350,
+        117
+      ],
+      "wrist": [
+        246,
+        186
+      ],
+      "exit": [
+        [
+          37,
+          379
+        ],
+        [
+          233,
+          379
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            225,
+            37
+          ],
+          [
+            315,
+            16
+          ],
+          [
+            377,
+            25
+          ],
+          [
+            421,
+            56
+          ],
+          [
+            412,
+            101
+          ],
+          [
+            365,
+            123
+          ],
+          [
+            277,
+            119
+          ]
+        ],
+        [
+          [
+            279,
+            104
+          ],
+          [
+            369,
+            102
+          ],
+          [
+            393,
+            130
+          ],
+          [
+            367,
+            162
+          ],
+          [
+            317,
+            163
+          ],
+          [
+            276,
+            141
+          ]
+        ]
+      ],
+      "gripAlpha": 253,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        206,
+        215
+      ],
+      "note": "Source directly inspected. Approximate finger-contour working mask and palm contact; no weapon, trigger, physical dimensions or canonical fidelity inferred.",
+      "coordinateUncertaintyPx": {
+        "grip": 9,
+        "wrist": 8,
+        "foreground": 10,
+        "exit": 0
+      }
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "side": "right",
+      "role": "shaft-rear",
+      "suggestedPose": "grip",
+      "crop": [
+        512,
+        0,
+        512,
+        384
+      ],
+      "grip": [
+        674,
+        117
+      ],
+      "wrist": [
+        778,
+        186
+      ],
+      "exit": [
+        [
+          799,
+          379
+        ],
+        [
+          985,
+          379
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            799,
+            37
+          ],
+          [
+            709,
+            16
+          ],
+          [
+            647,
+            25
+          ],
+          [
+            603,
+            56
+          ],
+          [
+            612,
+            101
+          ],
+          [
+            659,
+            123
+          ],
+          [
+            747,
+            119
+          ]
+        ],
+        [
+          [
+            745,
+            104
+          ],
+          [
+            655,
+            102
+          ],
+          [
+            631,
+            130
+          ],
+          [
+            657,
+            162
+          ],
+          [
+            707,
+            163
+          ],
+          [
+            748,
+            141
+          ]
+        ]
+      ],
+      "gripAlpha": 252,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        208,
+        202
+      ],
+      "note": "Source directly inspected. Approximate finger-contour working mask and palm contact; no weapon, trigger, physical dimensions or canonical fidelity inferred.",
+      "coordinateUncertaintyPx": {
+        "grip": 9,
+        "wrist": 8,
+        "foreground": 10,
+        "exit": 0
+      }
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "side": "left",
+      "role": "blade-hilt",
+      "suggestedPose": "grip",
+      "crop": [
+        0,
+        384,
+        512,
+        384
+      ],
+      "grip": [
+        315,
+        528
+      ],
+      "wrist": [
+        248,
+        589
+      ],
+      "exit": [
+        [
+          63,
+          764
+        ],
+        [
+          252,
+          764
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            275,
+            417
+          ],
+          [
+            329,
+            403
+          ],
+          [
+            360,
+            420
+          ],
+          [
+            345,
+            446
+          ],
+          [
+            307,
+            460
+          ],
+          [
+            278,
+            452
+          ]
+        ],
+        [
+          [
+            298,
+            450
+          ],
+          [
+            365,
+            447
+          ],
+          [
+            382,
+            491
+          ],
+          [
+            378,
+            578
+          ],
+          [
+            335,
+            604
+          ],
+          [
+            301,
+            579
+          ]
+        ]
+      ],
+      "gripAlpha": 253,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        202,
+        202
+      ],
+      "note": "Source directly inspected. Approximate finger-contour working mask and palm contact; no weapon, trigger, physical dimensions or canonical fidelity inferred.",
+      "coordinateUncertaintyPx": {
+        "grip": 9,
+        "wrist": 8,
+        "foreground": 10,
+        "exit": 0
+      },
+      "gripChannel": {
+        "axis": [
+          [
+            316,
+            468
+          ],
+          [
+            316,
+            588
+          ]
+        ],
+        "widthPx": 40,
+        "uncertaintyPx": 10
+      }
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "side": "right",
+      "role": "blade-hilt",
+      "suggestedPose": "grip",
+      "crop": [
+        512,
+        384,
+        512,
+        384
+      ],
+      "grip": [
+        709,
+        528
+      ],
+      "wrist": [
+        777,
+        589
+      ],
+      "exit": [
+        [
+          783,
+          764
+        ],
+        [
+          951,
+          764
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            749,
+            417
+          ],
+          [
+            695,
+            403
+          ],
+          [
+            664,
+            420
+          ],
+          [
+            679,
+            446
+          ],
+          [
+            717,
+            460
+          ],
+          [
+            746,
+            452
+          ]
+        ],
+        [
+          [
+            726,
+            450
+          ],
+          [
+            659,
+            447
+          ],
+          [
+            642,
+            491
+          ],
+          [
+            646,
+            578
+          ],
+          [
+            689,
+            604
+          ],
+          [
+            723,
+            579
+          ]
+        ]
+      ],
+      "gripAlpha": 252,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        203,
+        200
+      ],
+      "note": "Source directly inspected. Approximate finger-contour working mask and palm contact; no weapon, trigger, physical dimensions or canonical fidelity inferred.",
+      "coordinateUncertaintyPx": {
+        "grip": 9,
+        "wrist": 8,
+        "foreground": 10,
+        "exit": 0
+      },
+      "gripChannel": {
+        "axis": [
+          [
+            709,
+            468
+          ],
+          [
+            709,
+            588
+          ]
+        ],
+        "widthPx": 40,
+        "uncertaintyPx": 10
+      }
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "side": "left",
+      "role": "disc-rim",
+      "suggestedPose": "pinch",
+      "crop": [
+        0,
+        768,
+        512,
+        384
+      ],
+      "grip": [
+        355,
+        865
+      ],
+      "wrist": [
+        246,
+        971
+      ],
+      "exit": [
+        [
+          36,
+          1147
+        ],
+        [
+          223,
+          1147
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            242,
+            818
+          ],
+          [
+            329,
+            791
+          ],
+          [
+            383,
+            801
+          ],
+          [
+            425,
+            834
+          ],
+          [
+            404,
+            858
+          ],
+          [
+            361,
+            840
+          ],
+          [
+            301,
+            846
+          ]
+        ],
+        [
+          [
+            269,
+            872
+          ],
+          [
+            327,
+            891
+          ],
+          [
+            387,
+            872
+          ],
+          [
+            422,
+            847
+          ],
+          [
+            414,
+            894
+          ],
+          [
+            320,
+            947
+          ],
+          [
+            277,
+            922
+          ]
+        ]
+      ],
+      "gripAlpha": 3,
+      "wristAlpha": 252,
+      "exitAlpha": [
+        200,
+        209
+      ],
+      "note": "Source directly inspected. Approximate finger-contour working mask and palm contact; no weapon, trigger, physical dimensions or canonical fidelity inferred.",
+      "coordinateUncertaintyPx": {
+        "grip": 9,
+        "wrist": 8,
+        "foreground": 10,
+        "exit": 0
+      }
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "side": "right",
+      "role": "disc-rim",
+      "suggestedPose": "pinch",
+      "crop": [
+        512,
+        768,
+        512,
+        384
+      ],
+      "grip": [
+        665,
+        865
+      ],
+      "wrist": [
+        777,
+        971
+      ],
+      "exit": [
+        [
+          808,
+          1147
+        ],
+        [
+          986,
+          1147
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            782,
+            818
+          ],
+          [
+            695,
+            791
+          ],
+          [
+            641,
+            801
+          ],
+          [
+            599,
+            834
+          ],
+          [
+            620,
+            858
+          ],
+          [
+            663,
+            840
+          ],
+          [
+            723,
+            846
+          ]
+        ],
+        [
+          [
+            755,
+            872
+          ],
+          [
+            697,
+            891
+          ],
+          [
+            637,
+            872
+          ],
+          [
+            602,
+            847
+          ],
+          [
+            610,
+            894
+          ],
+          [
+            704,
+            947
+          ],
+          [
+            747,
+            922
+          ]
+        ]
+      ],
+      "gripAlpha": 40,
+      "wristAlpha": 252,
+      "exitAlpha": [
+        201,
+        201
+      ],
+      "note": "Source directly inspected. Approximate finger-contour working mask and palm contact; no weapon, trigger, physical dimensions or canonical fidelity inferred.",
+      "coordinateUncertaintyPx": {
+        "grip": 9,
+        "wrist": 8,
+        "foreground": 10,
+        "exit": 0
+      }
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "side": "left",
+      "role": "bow-grip",
+      "suggestedPose": "grip",
+      "crop": [
+        0,
+        1152,
+        512,
+        384
+      ],
+      "grip": [
+        321,
+        1280
+      ],
+      "wrist": [
+        247,
+        1373
+      ],
+      "exit": [
+        [
+          67,
+          1530
+        ],
+        [
+          244,
+          1530
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            286,
+            1176
+          ],
+          [
+            327,
+            1168
+          ],
+          [
+            352,
+            1184
+          ],
+          [
+            335,
+            1213
+          ],
+          [
+            303,
+            1221
+          ],
+          [
+            286,
+            1201
+          ]
+        ],
+        [
+          [
+            297,
+            1212
+          ],
+          [
+            357,
+            1218
+          ],
+          [
+            379,
+            1266
+          ],
+          [
+            367,
+            1357
+          ],
+          [
+            327,
+            1386
+          ],
+          [
+            300,
+            1357
+          ]
+        ]
+      ],
+      "gripAlpha": 253,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        201,
+        200
+      ],
+      "note": "Source directly inspected. Approximate finger-contour working mask and palm contact; no weapon, trigger, physical dimensions or canonical fidelity inferred.",
+      "coordinateUncertaintyPx": {
+        "grip": 9,
+        "wrist": 8,
+        "foreground": 10,
+        "exit": 0
+      }
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "side": "right",
+      "role": "bow-grip",
+      "suggestedPose": "grip",
+      "crop": [
+        512,
+        1152,
+        512,
+        384
+      ],
+      "grip": [
+        701,
+        1282
+      ],
+      "wrist": [
+        779,
+        1373
+      ],
+      "exit": [
+        [
+          779,
+          1530
+        ],
+        [
+          957,
+          1530
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            738,
+            1176
+          ],
+          [
+            697,
+            1168
+          ],
+          [
+            672,
+            1184
+          ],
+          [
+            689,
+            1213
+          ],
+          [
+            721,
+            1221
+          ],
+          [
+            738,
+            1201
+          ]
+        ],
+        [
+          [
+            727,
+            1212
+          ],
+          [
+            667,
+            1218
+          ],
+          [
+            645,
+            1266
+          ],
+          [
+            657,
+            1357
+          ],
+          [
+            697,
+            1386
+          ],
+          [
+            724,
+            1357
+          ]
+        ]
+      ],
+      "gripAlpha": 253,
+      "wristAlpha": 253,
+      "exitAlpha": [
+        204,
+        202
+      ],
+      "note": "Source directly inspected. Approximate finger-contour working mask and palm contact; no weapon, trigger, physical dimensions or canonical fidelity inferred.",
+      "coordinateUncertaintyPx": {
+        "grip": 9,
+        "wrist": 8,
+        "foreground": 10,
+        "exit": 0
+      }
+    }
+  ]
+}

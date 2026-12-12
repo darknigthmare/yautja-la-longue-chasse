@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "status": "generated-unvalidated",
+  "depiction": "original-viewmodel-study-not-certified-1to1",
+  "src": "/game/assets/fps/reference-v1/avp-medicomp.png",
+  "width": 1024,
+  "height": 1536,
+  "crop": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "bytes": 1645162,
+  "sha256": "cd58272ba33140c11f87c2eb44cdbe57309d8c39d5ea50234fe49a122b865954",
+  "originalGenerationPath": "/workspace/generated_images/exec-2c74190e-efb1-4fee-a205-824084c45599.png",
+  "byteIdenticalToGeneration": true,
+  "alphaAudit": {
+    "thresholdForCompleteVisibleCuts": 16,
+    "transparentPixels": 1184539,
+    "alphaGe200Pixels": 339886,
+    "maxAlpha": 254,
+    "edgeRanges": {
+      "16": {
+        "left": [
+          [
+            1525,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1488,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            246
+          ],
+          [
+            779,
+            1023
+          ]
+        ]
+      },
+      "200": {
+        "left": [
+          [
+            1528,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1493,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            245
+          ],
+          [
+            780,
+            1023
+          ]
+        ]
+      }
+    },
+    "actualBorderPixelsAtThreshold": 549,
+    "unrepresentedBorderPixels": 0
+  },
+  "family": "avp",
+  "mode": "medicomp",
+  "sourceAim": [
+    512,
+    600
+  ],
+  "sourceAimMeaning": "Declared body-relative layout anchor in transparent space. The paired tools depict an adaptation of the existing healing action, not new equipped weapons.",
+  "hands": {
+    "left": {
+      "grip": [
+        373,
+        943
+      ],
+      "wrist": [
+        248,
+        1083
+      ],
+      "cutBoundary": [
+        [
+          0,
+          1525
+        ],
+        [
+          0,
+          1535
+        ],
+        [
+          246,
+          1535
+        ]
+      ],
+      "contactMeaning": "Ribbed medical applicator grip centre within curled fingers; contact is partly hidden by the closed hand.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        51,
+        244,
+        154
+      ]
+    },
+    "right": {
+      "grip": [
+        648,
+        944
+      ],
+      "wrist": [
+        785,
+        1083
+      ],
+      "cutBoundary": [
+        [
+          779,
+          1535
+        ],
+        [
+          1023,
+          1535
+        ],
+        [
+          1023,
+          1488
+        ]
+      ],
+      "contactMeaning": "Opposite ribbed applicator grip within curled fingers; the blue curved tip is a visual medical-tool study.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        82,
+        247,
+        25
+      ]
+    }
+  },
+  "landmarkUncertaintyPx": 18,
+  "limits": [
+    "Landmarks are inspected 2D estimates from the generated study, not certified anatomy or franchise dimensions.",
+    "Both actual L-shaped boundary paths include their opaque corner; two endpoints alone are insufficient after rotation.",
+    "Technical alpha identity does not establish a correct in-game composition; the complete foreground still needs viewport review."
+  ]
+}

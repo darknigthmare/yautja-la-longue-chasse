@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "status": "generated-unvalidated",
+  "depiction": "original-viewmodel-study-not-certified-1to1",
+  "src": "/game/assets/fps/reference-v1/classic-rifle.png",
+  "width": 1024,
+  "height": 1536,
+  "crop": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "bytes": 1761579,
+  "sha256": "42564e9193f08574677f19e51291b727ccc15ba98aa0ae9ccf0544026c274dda",
+  "originalGenerationPath": "/workspace/generated_images/exec-dc689944-6e85-4370-9e76-cd15e930cf73.png",
+  "byteIdenticalToGeneration": true,
+  "alphaAudit": {
+    "thresholdForCompleteVisibleCuts": 16,
+    "transparentPixels": 1121876,
+    "alphaGe200Pixels": 431601,
+    "maxAlpha": 254,
+    "edgeRanges": {
+      "16": {
+        "left": [
+          [
+            1445,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1393,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            321
+          ],
+          [
+            756,
+            1023
+          ]
+        ]
+      },
+      "200": {
+        "left": [
+          [
+            1447,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1396,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            320
+          ],
+          [
+            757,
+            1023
+          ]
+        ]
+      }
+    },
+    "actualBorderPixelsAtThreshold": 822,
+    "unrepresentedBorderPixels": 0
+  },
+  "mode": "rifle",
+  "sourceAim": [
+    366,
+    681
+  ],
+  "sourceAimMeaning": "Declared layout anchor one full apparent axis step beyond the front point. It is not a painted point, a certified internal bore, or proof of the true 3D vanishing distance.",
+  "sourceAimDerivation": {
+    "formula": "muzzle + 1 * (muzzle - rear)",
+    "coefficient": 1
+  },
+  "recommendedAuthoredRotationRadians": 0.3,
+  "sourceBore": {
+    "rear": [
+      542,
+      767
+    ],
+    "muzzle": [
+      454,
+      724
+    ],
+    "uncertaintyPx": 14,
+    "scope": "Inspected apparent axis of the narrow ribbed upper spine in the authored perspective image; does not certify mechanical muzzle depth or franchise dimensions.",
+    "alphaWitnesses": {
+      "rear": 253,
+      "muzzle": 253
+    },
+    "sourceAimCollinearityCross": 0,
+    "sourceAimBeyondMuzzleDot": 9593
+  },
+  "hands": {
+    "left": {
+      "grip": [
+        493,
+        946
+      ],
+      "wrist": [
+        351,
+        1067
+      ],
+      "cutBoundary": [
+        [
+          0,
+          1445
+        ],
+        [
+          0,
+          1535
+        ],
+        [
+          321,
+          1535
+        ]
+      ],
+      "contactMeaning": "Visible forward-handle clasp centre; fingers and thumb surround the green forward grip.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        26,
+        244,
+        24
+      ]
+    },
+    "right": {
+      "grip": [
+        700,
+        1140
+      ],
+      "wrist": [
+        828,
+        1275
+      ],
+      "cutBoundary": [
+        [
+          756,
+          1535
+        ],
+        [
+          1023,
+          1535
+        ],
+        [
+          1023,
+          1393
+        ]
+      ],
+      "contactMeaning": "Rear-handle clasp centre under the curled hand; the contact is partly occluded by fingers.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        24,
+        246,
+        20
+      ]
+    }
+  },
+  "landmarkUncertaintyPx": 18,
+  "limits": [
+    "Landmarks are inspected 2D estimates from the generated study, not certified anatomy or franchise dimensions.",
+    "Both actual L-shaped boundary paths include their opaque corner; two endpoints alone are insufficient after rotation.",
+    "Technical alpha identity does not establish a correct in-game composition; the complete foreground still needs viewport review."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "sourceVisualId": "wolf-plasma-pistol-avpr",
+  "src": "/assets/produced-arsenal/wolf-plasma-pistol-avpr.png",
+  "sourceSha256": "db044473d493e97a9ba8e85becd049ba6dcff5373d12220d5b4c4472daa76199",
+  "width": 1536,
+  "height": 1024,
+  "rear": {
+    "x": 548,
+    "y": 286
+  },
+  "muzzle": {
+    "x": 1324,
+    "y": 269
+  },
+  "uncertaintyPx": 14,
+  "sourcePixels": {
+    "rear": [
+      10,
+      10,
+      7,
+      253
+    ],
+    "muzzle": [
+      22,
+      17,
+      16,
+      253
+    ]
+  },
+  "evidence": "Direct inspection of the untouched native1536x1024 image; approximate visible image-plane centreline only.",
+  "note": "Rear is the visible firing-housing junction immediately forward of the circular receiver, not the lower hand grip or the centre of its trigger guard. Muzzle is the dark front aperture, rather than metadata point1380,280 on the outer forward rim. No internal barrel axis, hidden face or physical/canonical dimensions are reconstructed."
+}

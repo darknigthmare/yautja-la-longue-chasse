@@ -5,12 +5,13 @@ import {
   AnimationMixer, Box3, LoopRepeat, LoadingManager, type AnimationAction, type AnimationClip, type Texture,
   AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DodecahedronGeometry,
   Float32BufferAttribute, Frustum, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
-  Object3D, OrthographicCamera, PCFShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
+  Object3D, OrthographicCamera, PerspectiveCamera, PCFShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
   BackSide, DoubleSide, DataTexture, RGBAFormat, Fog, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
 } from "three";
 import {GLTFLoader, type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
 import {BODY_ABOVE_CHEST_V1, BODY_BELOW_CHEST_V1, type IslesCameraTuningV1} from "./islesCameraV1";
+import {islesFirstPersonBasisV1, islesFirstPersonRayV1, normalizeIslesFirstPersonV1, type IslesFirstPersonViewV1} from "./islesFirstPersonV1";
 import {heightAtV1, isShrubKindV1, isTreeKindV1, kindAtV1, type IslesMapV1, type IslesTileKindV1} from "./islesMapV1";
 import { type VisionMode, type VisionSignature } from "../visionMaterials";
 import { ISLES_VISION_INDEX_V268, islesEntityVisionSignatureV268, islesTileVisionSignatureV268, islesTerrainVisionColorsV268, islesVisionPaletteV268 } from "./islesVisionV268";
@@ -77,6 +78,8 @@ export interface IslesViewStateV1 {
   feet: {x: number; y: number; z: number};
   yaw: number;
   zoomHalfHeight: number;
+  /** Transient view only. Native actors, physics and equipment retain ownership of the world. */
+  firstPerson?: IslesFirstPersonViewV1;
   entities: IslesViewEntityV1[];
   thermal: boolean;
   /** Preferred shared spectral mode; thermal remains a compatibility input for old fixtures. */
@@ -228,6 +231,8 @@ function createCutawayUniforms(): Uniforms {
     // Below or inside: on (x), cut plane (y), self-light of the lava (z), surface hidden north of this z in metres (w, 0: none);
     // colour of the cut tops.
     uIslesUnder: {value: [0, 0, 0, 0]},
+    // Keep underground lighting/materials in first person without flattening ceilings or opening walls.
+    uIslesUnderCut: {value: 1},
     uIslesUnderCap: {value: new Color("#000000")},
     // Accent of the rock below (terrain only): colour × strength (xyz), pattern (w: 0 none, 1 seams, 2 spots); cell size in metres.
     uIslesAccent: {value: [0, 0, 0, 0]},
@@ -259,7 +264,7 @@ float islesAccent(vec3 w, float wall) {
 const CUT_DECLARATIONS = `
 uniform vec3 uIslesFeet; uniform vec3 uIslesToCam; uniform vec3 uIslesRight; uniform vec3 uIslesUp;
 uniform vec4 uIslesCut; uniform vec2 uIslesPitch; uniform float uIslesVision; uniform vec3 uIslesVisionPalette[6]; uniform vec2 uIslesCanopy;
-uniform vec4 uIslesUnder; uniform vec3 uIslesUnderCap;
+uniform vec4 uIslesUnder; uniform float uIslesUnderCut; uniform vec3 uIslesUnderCap;
 varying vec3 vIslesWorld; varying float vIslesCapTop;
 bool islesHidden() {
   if (uIslesCut.w < 0.5 || vIslesWorld.y <= uIslesFeet.y + uIslesCut.z) return false;
@@ -292,7 +297,7 @@ function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = 
   setIslesMaterialSignature(material, signature);
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms, {uIslesVisionPalette: material.userData.islesPalette});
-    shader.vertexShader = "varying vec3 vIslesWorld; varying float vIslesCapTop; uniform vec4 uIslesUnder;\n"
+    shader.vertexShader = "varying vec3 vIslesWorld; varying float vIslesCapTop; uniform vec4 uIslesUnder; uniform float uIslesUnderCut;\n"
       + (terrain ? "attribute float islesGlow; varying float vIslesGlow; attribute vec3 islesThermal; attribute vec3 islesElectro; attribute vec3 islesPredtech; varying vec3 vIslesThermal; varying vec3 vIslesElectro; varying vec3 vIslesPredtech;\n" : "")
       + shader.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>
 #ifdef USE_INSTANCING
@@ -301,7 +306,7 @@ function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = 
   vIslesWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;
 #endif
   vIslesCapTop = 0.0;` + (cut ? `
-  if (uIslesUnder.x > 0.5 && vIslesWorld.y > uIslesUnder.y) {
+  if (uIslesUnder.x > 0.5 && uIslesUnderCut > 0.5 && vIslesWorld.y > uIslesUnder.y) {
     mat3 islesBasis = mat3(modelMatrix);
 #ifdef USE_INSTANCING
     islesBasis = islesBasis * mat3(instanceMatrix);
@@ -313,7 +318,7 @@ function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = 
   }` : "") + (terrain ? "\n  vIslesGlow = islesGlow; vIslesThermal = islesThermal; vIslesElectro = islesElectro; vIslesPredtech = islesPredtech;" : ""));
     shader.fragmentShader = CUT_DECLARATIONS + (terrain ? "varying float vIslesGlow; varying vec3 vIslesThermal; varying vec3 vIslesElectro; varying vec3 vIslesPredtech;\n" + ACCENT_DECLARATIONS : "") + shader.fragmentShader
       .replace("void main() {", cut ? `void main() {
-  if (uIslesUnder.x > 0.5 && vIslesWorld.z < uIslesUnder.w) discard;
+  if (uIslesUnder.x > 0.5 && uIslesUnderCut > 0.5 && vIslesWorld.z < uIslesUnder.w) discard;
   if (islesHidden()) { vec2 cell = mod(floor(gl_FragCoord.xy), 2.0); if (cell.x + cell.y > 0.5) discard; }` + (canopy ? `
   if (uIslesCanopy.x > 0.0 && vIslesWorld.y > uIslesFeet.y + uIslesCanopy.y && distance(vIslesWorld.xz, uIslesFeet.xz) < uIslesCanopy.x) {
     vec2 leaf = mod(floor(gl_FragCoord.xy), 3.0); if (leaf.x + leaf.y > 0.5) discard;
@@ -521,6 +526,8 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const scene = new Scene();
   const uniforms = createCutawayUniforms();
   const view = new OrthographicCamera(-10, 10, 10, -10, 0.1, camera.distance + 340);
+  const firstPersonView = new PerspectiveCamera(75, 1, .06, camera.distance + 340);
+  let activeView: OrthographicCamera | PerspectiveCamera = view;
   const hemi = new HemisphereLight("#dfeee6", "#3b4a32", 1.1);
   const sun = new DirectionalLight("#fff1d6", 1.8);
   sun.castShadow = true;
@@ -977,6 +984,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     const under = state.underground ?? null, settings = ISLES_UNDERGROUND_LOOK_V1;
     const look = under ? islesUndergroundLookV1(under.kind) : null;
     if (look && !undergroundReady) { scene.add(lamp, lavaGlow); scene.fog = fog; undergroundReady = true; }
+    scene.fog = look || state.firstPerson || undergroundReady ? fog : null;
     // No sun below: its shadow map is no longer redrawn once it exists (the samplers need one; the 40 m rock would cast it whole),
     // and the sea is hidden.
     renderer.shadowMap.autoUpdate = !look || !sun.shadow.map;
@@ -989,6 +997,11 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     ambient.intensity = look ? look.ambientIntensity : 0.15 + (NIGHT.ambientNightIntensity - 0.15) * nf;
     if (!under || !look) {
       lamp.intensity = 0; lavaGlow.intensity = 0; fog.near = 1e6; fog.far = 2e6;
+      if (state.firstPerson) {
+        // The native streamed terrain stays opaque; only its distant edge fades into the existing sky.
+        const distance = Math.max(ISLES_ZONE_TILES_V1 * t, streamRadius * ISLES_ZONE_TILES_V1 * t);
+        fog.color.copy(skyColor); fog.near = Math.max(24, distance * .4); fog.far = Math.max(fog.near + 24, distance * .85);
+      }
       uniforms.uIslesUnder.value = [0, 0, 0, 0]; uniforms.uIslesAccent.value = [0, 0, 0, 0];
       wasUnderground = false; glowKey = ""; glowAt = null;
       return;
@@ -996,8 +1009,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     hemi.intensity = look.hemi; sun.intensity = 0;
     renderer.setClearColor(look.sky);
     fog.color.set(look.fog);
-    fog.near = camera.distance + look.fogNear * state.zoomHalfHeight;
-    fog.far = camera.distance + look.fogFar * state.zoomHalfHeight;
+    const fogOffset = state.firstPerson ? 0 : camera.distance, fogScale = state.firstPerson ? 8 : state.zoomHalfHeight;
+    fog.near = fogOffset + look.fogNear * fogScale;
+    fog.far = fogOffset + look.fogFar * fogScale;
     lamp.color.set(look.lamp); lamp.intensity = look.lampIntensity; lamp.distance = look.lampDistance; lamp.decay = look.lampDecay;
     lamp.position.set(state.feet.x, state.feet.y + settings.lampLift, state.feet.z);
     const target = islesUndergroundCapV1(under.floor, state.feet.y, settings);
@@ -1037,11 +1051,11 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     // Keep Three's camera/layer/frustum admission: hidden or off-camera hunters
     // retain their dirty texture until they are actually visible again.
     if (renderer.getContext().isContextLost()) return;
-    view.updateMatrixWorld();
-    nativeUploadFrustum.setFromProjectionMatrix(nativeUploadProjection.multiplyMatrices(view.projectionMatrix, view.matrixWorldInverse), view.coordinateSystem, view.reversedDepth);
+    activeView.updateMatrixWorld();
+    nativeUploadFrustum.setFromProjectionMatrix(nativeUploadProjection.multiplyMatrices(activeView.projectionMatrix, activeView.matrixWorldInverse), activeView.coordinateSystem, activeView.reversedDepth);
     for (const [id, slot] of pool) {
       const mesh = slot.modular, texture = id === "me" ? hunterTexture : slot.texture;
-      if (!slot.object.visible || !mesh?.visible || !texture || !view.layers.test(mesh.layers)) continue;
+      if (!slot.object.visible || !mesh?.visible || !texture || !activeView.layers.test(mesh.layers)) continue;
       slot.object.updateWorldMatrix(true, true);
       if (mesh.frustumCulled && !nativeUploadFrustum.intersectsObject(mesh)) continue;
       renderer.initTexture(texture);
@@ -1052,27 +1066,40 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
 
   function render(state: IslesViewStateV1) {
     if(disposed)return;
-    const pitch = camera.pitchDegrees * Math.PI / 180;
+    const firstPerson = state.firstPerson ? normalizeIslesFirstPersonV1(state.firstPerson) : null;
+    const pitch = firstPerson?.pitch ?? camera.pitchDegrees * Math.PI / 180;
     const sy = Math.sin(state.yaw), cy = Math.cos(state.yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
-    toCam.set(sy * cp, sp, cy * cp); right.set(cy, 0, -sy); screenUp.set(-sy * sp, cp, -cy * sp);
     const aspect = cssWidth / cssHeight, half = state.zoomHalfHeight;
-    Object.assign(view, {left: -half * aspect, right: half * aspect, top: half, bottom: -half});
-    view.updateProjectionMatrix();
-    view.position.set(state.target.x + toCam.x * camera.distance, state.target.y + toCam.y * camera.distance, state.target.z + toCam.z * camera.distance);
-    view.up.set(0, 1, 0);
-    view.lookAt(state.target.x, state.target.y, state.target.z);
+    const billboardYaw = firstPerson ? firstPerson.yaw + Math.PI : state.yaw;
+    if (firstPerson) {
+      const basis = islesFirstPersonBasisV1(firstPerson.yaw, firstPerson.pitch), ray = islesFirstPersonRayV1(state.feet, firstPerson);
+      activeView = firstPersonView;
+      firstPersonView.aspect = aspect; firstPersonView.fov = firstPerson.fovDegrees; firstPersonView.updateProjectionMatrix();
+      firstPersonView.position.set(ray.origin.x, ray.origin.y, ray.origin.z); firstPersonView.up.set(0, 1, 0);
+      firstPersonView.lookAt(ray.origin.x + basis.forward.x, ray.origin.y + basis.forward.y, ray.origin.z + basis.forward.z);
+      toCam.set(-basis.forward.x, -basis.forward.y, -basis.forward.z);
+      right.set(basis.right.x, basis.right.y, basis.right.z); screenUp.set(basis.up.x, basis.up.y, basis.up.z);
+    } else {
+      activeView = view;
+      toCam.set(sy * cp, sp, cy * cp); right.set(cy, 0, -sy); screenUp.set(-sy * sp, cp, -cy * sp);
+      Object.assign(view, {left: -half * aspect, right: half * aspect, top: half, bottom: -half});
+      view.updateProjectionMatrix();
+      view.position.set(state.target.x + toCam.x * camera.distance, state.target.y + toCam.y * camera.distance, state.target.z + toCam.z * camera.distance);
+      view.up.set(0, 1, 0); view.lookAt(state.target.x, state.target.y, state.target.z);
+    }
     sun.position.set(state.target.x - 30, state.target.y + 60, state.target.z + 20);
     sun.target.position.set(state.target.x, state.target.y, state.target.z);
     (uniforms.uIslesFeet.value as Vector3).set(state.feet.x, state.feet.y, state.feet.z);
     (uniforms.uIslesToCam.value as Vector3).copy(toCam);
     (uniforms.uIslesRight.value as Vector3).copy(right);
     (uniforms.uIslesUp.value as Vector3).copy(screenUp);
-    uniforms.uIslesCut.value = [camera.cutawayRadius, camera.cutawayMinDepth, camera.cutawayFeetMargin, cutEnabled ? 1 : 0];
+    uniforms.uIslesCut.value = [camera.cutawayRadius, camera.cutawayMinDepth, camera.cutawayFeetMargin, cutEnabled && !firstPerson ? 1 : 0];
+    uniforms.uIslesUnderCut.value = firstPerson ? 0 : 1;
     uniforms.uIslesPitch.value = [sp, cp];
     const vision = state.vision ?? (state.thermal ? "thermal" : "normal");
     uniforms.uIslesVision.value = ISLES_VISION_INDEX_V268[vision];
     // On the ground the canopy opens in a 14 m circle; on the canopy itself it stays whole.
-    uniforms.uIslesCanopy.value = state.feet.y < 4 ? [14, 3] : [0, 0];
+    uniforms.uIslesCanopy.value = !firstPerson && state.feet.y < 4 ? [14, 3] : [0, 0];
     sea.material.color.set("#2a6f86");
     // Day to night through the twilights: the sun gives way to a pale blue moon, the lights come on past `lightsOn`.
     const nightFactor = state.nightFactor ?? (state.night ? 1 : 0);
@@ -1136,7 +1163,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       if(painter&&slot.modular&&entity.hunterFrame){
         painter.render({...entity.hunterFrame,visionMode:vision,mud:entity.signature?.mud,alive:entity.signature?.alive??entity.alive,deadFor:entity.signature?.deadFor??entity.deadFor});(entity.id==="me"?hunterTexture:slot.texture)!.needsUpdate=true;
         const opticsIntensity=painter.maskOpticsIntensity??0;
-        slot.frame=entity.hunterFrame;slot.object.rotation.set(0,state.yaw,entity.downed?Math.PI/2:0);
+        slot.frame=entity.hunterFrame;slot.object.rotation.set(0,billboardYaw,entity.downed?Math.PI/2:0);
         setIslesMaterialSignature(slot.modular.material as Material,islesEntityVisionSignatureV268(entity));
         const appearance=entity.hunterKit?.appearance??options.hunter?.appearance;
         const preference=normalizeYautjaEffectsPreferences(appearance?.effectsV267);
@@ -1156,7 +1183,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         cloakUniforms.uIslesOptics.value=samplesOptics?slot.opticsTexture!:null;
         cloakUniforms.uIslesOpticsEnabled.value=samplesOptics?1:0;
       }
-      if(slot.houndSprite){slot.object.rotation.set(0,state.yaw,entity.downed?Math.PI/2:0);slot.houndSprite.scale.x=(Math.sin(entity.facing-state.yaw)>=0?1:-1)*(slot.houndNativeFacing??1);}
+      if(slot.houndSprite){slot.object.rotation.set(0,billboardYaw,entity.downed?Math.PI/2:0);slot.houndSprite.scale.x=(Math.sin(entity.facing-billboardYaw)>=0?1:-1)*(slot.houndNativeFacing??1);}
       if (slot.hunter && !slot.modular) {
         const cloaked = Boolean(entity.cloaked);
         for (const mesh of slot.hunter.body) {
@@ -1166,7 +1193,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         }
         slot.hunter.outline.visible = cloaked && entity.kind === "yautja";
       }
-      object.visible = (entity.opacity ?? 1) > 0.02;
+      object.visible = (entity.opacity ?? 1) > 0.02 && !(firstPerson && entity.id === "me");
     }
     for (const [id, slot] of pool) if (!seen.has(id)) { removeSlot(slot); pool.delete(id); }
     lastSeconds = state.seconds;
@@ -1185,7 +1212,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         // The visible, non-cloaked native hunters still share this shader program.
         for(const slot of pool.values())if(slot.cloak)slot.cloak.uIslesBackground.value=null;
         try{
-          renderer.setRenderTarget(cloakScene);renderer.render(scene,view);
+          renderer.setRenderTarget(cloakScene);renderer.render(scene,activeView);
         }finally{
           renderer.setRenderTarget(null);
           for(const slot of pool.values())if(slot.cloak)slot.cloak.uIslesBackground.value=cloakScene.texture;
@@ -1195,7 +1222,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         // update is redundant. Never carry this decision into the next image.
         if(canReuseShadows)renderer.shadowMap.autoUpdate=false;
       }
-      renderer.render(scene, view);
+      renderer.render(scene, activeView);
     }finally{
       renderer.shadowMap.autoUpdate=shadowAutoUpdate;
     }
@@ -1211,8 +1238,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       renderer.getDrawingBufferSize(captureSize);cloakScene.setSize(captureSize.x,captureSize.y);
     },
     project(x, y, z) {
-      const v = new Vector3(x, y, z).project(view);
-      return {x: (v.x + 1) / 2 * cssWidth, y: (1 - v.y) / 2 * cssHeight, visible: Math.abs(v.x) <= 1.1 && Math.abs(v.y) <= 1.1 && v.z < 1};
+      const v = new Vector3(x, y, z).project(activeView);
+      return {x: (v.x + 1) / 2 * cssWidth, y: (1 - v.y) / 2 * cssHeight,
+        visible: Math.abs(v.x) <= 1.1 && Math.abs(v.y) <= 1.1 && v.z < 1 && (activeView !== firstPersonView || v.z >= -1)};
     },
     setCutaway(enabled) { cutEnabled = enabled; },
     setLod(enabled) { lodEnabled = enabled; },

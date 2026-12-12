@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "measurementIntegrityPassed": true,
+  "artisticCertification": false,
+  "inGameQualification": false,
+  "activeSources": 12,
+  "distinctSourceSha256": 12,
+  "handContacts": 24,
+  "completeCutPaths": 24,
+  "cutPathSegments": 46,
+  "apparentExternalBoreStudies": 3,
+  "allNativeBytesPreserved": true,
+  "allVisibleBorderPixelsRepresented": true,
+  "scope": "Read-only source identity, alpha and complete border-cut integrity. Hand landmarks are inspected 2D estimates; no anatomy, gameplay, all-angle perspective or franchise1:1 certification.",
+  "measurements": {
+    "classic-rifle": {
+      "file": "classic-rifle.json",
+      "sourceSha256": "42564e9193f08574677f19e51291b727ccc15ba98aa0ae9ccf0544026c274dda"
+    },
+    "classic-computer": {
+      "file": "classic-computer.json",
+      "sourceSha256": "a34e10663b8e006bfc70ed6e886a240431691f34070e2bf6955fd81b73e2f822"
+    },
+    "classic-wristblades": {
+      "file": "classic-wristblades.json",
+      "sourceSha256": "4c9acd2148165c3f688af63e6d23812c90c5e87a4f8dae2236b6fa6bc4384e49"
+    },
+    "classic-medicomp": {
+      "file": "classic-medicomp.json",
+      "sourceSha256": "88eb5cb42639e2b7e2ef42e3032ead4d6d6167651dd8a2fc8f91b6d019dd10f2"
+    },
+    "avp-rifle": {
+      "file": "avp-rifle.json",
+      "sourceSha256": "ba1906ac8db41a2a8f8de8c80ef608e8501f7b965012dbd8fc955d3dff1f64d7"
+    },
+    "avp-computer": {
+      "file": "avp-computer.json",
+      "sourceSha256": "953d8b160cfe7c73d0ba9c8ada4fd2b435d0c136ed2bd6eff8f88e1a4142c578"
+    },
+    "avp-wristblades": {
+      "file": "avp-wristblades.json",
+      "sourceSha256": "103ad330416c925b417b8f022a8eb6f14034fb010f66c788c1041c239931d34b"
+    },
+    "avp-medicomp": {
+      "file": "avp-medicomp.json",
+      "sourceSha256": "cd58272ba33140c11f87c2eb44cdbe57309d8c39d5ea50234fe49a122b865954"
+    },
+    "feral-rifle": {
+      "file": "feral-rifle.json",
+      "sourceSha256": "0ce49f301b46f45dc396ef645f6b4935f34a8f57fea27f216e6eba5d53902257"
+    },
+    "feral-computer": {
+      "file": "feral-computer.json",
+      "sourceSha256": "21c2891053d2e982bf01288882493057f1f149702fdcf201ce6563e162b3d749"
+    },
+    "feral-wristblades": {
+      "file": "feral-wristblades.json",
+      "sourceSha256": "462fd0a81ed0bca3dbb42436b9e8738af553df568d14f4502a37b690bee5bf3c"
+    },
+    "feral-medicomp": {
+      "file": "feral-medicomp.json",
+      "sourceSha256": "c011145f104eea28afcf0c63ff681188a89b74abd75fdce97bc10d479d909ae4"
+    }
+  },
+  "reproduce": [
+    "python3 production/fps-reference-20261212/measurements/measure-foreground.py",
+    "python3 production/fps-reference-20261212/measurements/study-foreground-layout.py classic",
+    "python3 production/fps-reference-20261212/measurements/study-foreground-layout.py avp",
+    "python3 production/fps-reference-20261212/measurements/study-foreground-layout.py feral"
+  ]
+}

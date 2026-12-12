@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-10T19:01:53.970029+00:00",
+  "baseCommit": "f92ec49e",
+  "scope": "Native shared Samurai katana bleeding, opt-in Isles model selections only. No authored poison exists; no poison added.",
+  "nativeSource": {
+    "module": "app/game/systems/weaponModelGameplay.ts",
+    "modelId": "samurai-katana-phg",
+    "apply": "applyWeaponBleed",
+    "tick": "tickWeaponBleed"
+  },
+  "bossHistoricalSource": {
+    "sourceFile": "BOSS-BASELINE-SOURCE.txt",
+    "gitCommit": "f92ec49e",
+    "gitPath": "app/game/isles/islesBossV1.ts",
+    "gitBlobSha1": "d042d6f5896f2a30ab9263df9a0f1f7199cca984"
+  },
+  "verification": {
+    "targetedTests": {
+      "bleeding": 8,
+      "bossFeedback": 4,
+      "existingModelMechanics": 9,
+      "nativeFreeHunt": 25,
+      "nativeReverseHunt": 13,
+      "nativeBoss": 10,
+      "total": 69,
+      "passed": 69
+    },
+    "eslint": "passed, two edited runtime files and two new test files",
+    "equipmentHistoricalComparison": "legacy-parity-run-01/summary.json",
+    "equipmentFrames": 4800,
+    "bossHistoricalFrames": 720,
+    "noGlobalBuildOrTypecheck": true
+  },
+  "files": {
+    "app/game/isles/islesEquipmentV268.ts": {
+      "bytes": 28794,
+      "sha256": "6db394e336c9e29ad26343bf4bfcd384ad761749fd5930c2b95b064f89b43a61",
+      "gitBlobSha1": "a6a6522b2c1ef54c293ed2855f8500440c8cdf75"
+    },
+    "app/game/isles/islesBossV1.ts": {
+      "bytes": 23324,
+      "sha256": "f719d76b4810f41d25b563992b67cdc396a46fb10058335fee0e367281ac23fc",
+      "gitBlobSha1": "c13f104214ec7f8ef9e75d30ce24269fa1ef44ed"
+    },
+    "app/game/systems/weaponModelGameplay.ts": {
+      "bytes": 50808,
+      "sha256": "8519a6453b2416c070546bb29752fd8912f239bd88781aa4fa104cc79a22de44",
+      "gitBlobSha1": "cec743f27a9c9a1afa539abb1117076c4138e7a7"
+    },
+    "tests/isles-equipment-bleeding-v1.test.mjs": {
+      "bytes": 11305,
+      "sha256": "cb4daa2540ec2969b6fffbfe58dfc269a44ef066338bcc6f4e982f29a6bd0802",
+      "gitBlobSha1": "e530581cacef173502e3cfb6d1949482dcd216b1"
+    },
+    "tests/isles-boss-hit-feedback-v1.test.mjs": {
+      "bytes": 4437,
+      "sha256": "0d8fc6629ab396bfba7cace6de18a0b29a117e5a49df62fafeae50b0d5f605a1",
+      "gitBlobSha1": "9f0d15db7c12c55082baf324235980fab7f9b707"
+    },
+    "tests/isles-equipment-models-v1.test.mjs": {
+      "bytes": 12347,
+      "sha256": "21fb6d064c18145124d2e7ff6494498466bbfcc6229b8aba5d05c5b9349d7d0a",
+      "gitBlobSha1": "03e4d641e18ec98856c05158ff431cf58e1576d1"
+    },
+    "scripts/check-isles-fps-legacy-parity-20261210.mjs": {
+      "bytes": 7753,
+      "sha256": "9d63a4d7ddbb56d394efc988e2193f8ff494d064f07d8b81b83892d7ce3cb960",
+      "gitBlobSha1": "d4ba3f73990014010b5fa8853db4076875b51b0c"
+    },
+    "production/fps-followup-20261210/bleeding/BOSS-BASELINE-SOURCE.txt": {
+      "bytes": 22694,
+      "sha256": "28b91848df58d76874bcb254c510f542c032935e99f618c98fe9f18c453a6e17",
+      "gitBlobSha1": "d042d6f5896f2a30ab9263df9a0f1f7199cca984"
+    }
+  }
+}

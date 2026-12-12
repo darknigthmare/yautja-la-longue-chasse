@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "id": "lint",
+      "command": "node_modules/.bin/eslint app/game/HuntCanvas.tsx app/game/IslesModeV1.tsx app/game/fps/fpsHandsDiagnosticsV1.ts tests/fps-hud-occlusion-v1.test.mjs tests/hunt-medicomp-runtime.test.mjs",
+      "startedAt": "2026-12-12T08:57:55.299Z",
+      "finishedAt": "2026-12-12T08:58:29.265Z",
+      "exitCode": 0,
+      "log": "production/fps-reference-20261212/hosts-occlusion-lint.log"
+    },
+    {
+      "id": "tests",
+      "command": "node --experimental-strip-types --test --test-reporter=tap --test-concurrency=1 tests/fps-hud-occlusion-v1.test.mjs tests/hunt-medicomp-runtime.test.mjs tests/fps-biomask-hud-v1.test.mjs",
+      "startedAt": "2026-12-12T08:57:55.302Z",
+      "finishedAt": "2026-12-12T08:58:01.016Z",
+      "exitCode": 0,
+      "log": "production/fps-reference-20261212/hosts-occlusion-tests.log",
+      "counts": {
+        "tests": 31,
+        "pass": 31,
+        "fail": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "eb324203b4a1a09e4312748c71f77f775077c204ca77e44211024d0447062f3d",
+    "app/game/IslesModeV1.tsx": "c7acd17c470e4cb9fcebcf3b1c818026e280effb9aeff47f2f3ab52e1c4fc0f4",
+    "app/game/fps/fpsHandsDiagnosticsV1.ts": "ef66e36cb944b7d312ff5216f497d39f88b0130dd2853fc01dca7bfdba84df10",
+    "tests/fps-hud-occlusion-v1.test.mjs": "71994db7c53bb353336bbaa72f6985b68bff9370cc79317ba40872b4b69340a5"
+  },
+  "changedInputs": [],
+  "scope": "Targeted DOM-reservation geometry, owner medical frame and charge rail behavior. Browser overlap/readability qualification remains separate."
+}

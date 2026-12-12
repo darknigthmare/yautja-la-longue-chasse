@@ -11,6 +11,7 @@ import type {
   HunterPresetId,
   HunterSkinId,
   Loadout,
+  SaveGame,
   TrophyAdornmentId,
   WeaponId,
 } from "./types";
@@ -51,6 +52,8 @@ export interface HunterPresetDefinition {
   readonly trophyAdornmentId: TrophyAdornmentId;
   readonly recommendedArmorId: ArmorId;
   readonly signatureWeaponIds: readonly WeaponId[];
+  /** A later addition to the armoury. Preserve the earlier kit until the family is owned. */
+  readonly preferredWeaponWhenOwned?: WeaponId;
   readonly signatureGearIds: readonly GearId[];
   readonly description: string;
   readonly fidelityNote: string;
@@ -1392,12 +1395,13 @@ export const HUNTER_PRESETS = [
     armorTintId: "bronze",
     trophyAdornmentId: "skull-spine",
     recommendedArmorId: "hunter",
-    signatureWeaponIds: ["wristblades", "combistick", "plasma-caster"],
+    signatureWeaponIds: ["wristblades", "combistick", "rifle", "plasma-caster"],
+    preferredWeaponWhenOwned: "rifle",
     signatureGearIds: ["motion-sensor"],
     description:
       "Le vétéran du comic AVP original (nommé Dachande dans le roman Aliens vs. Predator: Prey, 1994), masque doré marqué d'un éclair et armure lourde ornée de carapace xénomorphe.",
     fidelityNote:
-      "Le plasmacaster représente son Burner portatif ; l'armure actuelle ne possède pas encore son plastron vert à tête de Xénomorphe.",
+      "Le Burner de Dachande se porte à deux mains. Le jeu l’adapte avec le fusil Broken Tusk inspiré de la figurine NECA. Tant que les fusils restent verrouillés, le canon d’épaule sert de remplacement. Si vous avez choisi un autre fusil, vous le conservez.",
     sourceUrls: [
       "https://digital.darkhorse.com/books/47483ce0aec5466783599e38c9d0ac47/aliens-vs-predator-the-original-comics-series-30th-anniversary-edition",
       "https://necaonline.com/2017/06/predator-7-scale-action-figures-series-18-assortment/",
@@ -1419,12 +1423,13 @@ export const HUNTER_PRESETS = [
     armorTintId: "bronze",
     trophyAdornmentId: "skull-spine",
     recommendedArmorId: "hunter",
-    signatureWeaponIds: ["combistick", "plasma-caster", "smart-disc"],
+    signatureWeaponIds: ["combistick", "plasma-caster", "energy-rifle", "smart-disc"],
+    preferredWeaponWhenOwned: "energy-rifle",
     signatureGearIds: ["motion-sensor", "snare"],
     description:
       "Le vétéran du cycle Fire and Stone qui traque les Engineers, couvert de cicatrices, de plaques disparates et de trophées antiques.",
     fidelityNote:
-      "Son fusil d'Engineer et sa mandible mutilée ne sont pas encore des modules ; le preset conserve son âge et son équipement patchwork.",
+      "Le fusil d’Engineer accompagne Ahab une fois les armes énergétiques portées débloquées. Le jeu conserve le modèle que vous avez choisi dans cette famille. Avant ce déblocage, le disque occupe le second emplacement.",
     sourceUrls: [
       "https://necaonline.com/2017/05/predator-7-scale-action-figure-ultimate-ahab-predator/",
     ],
@@ -1635,6 +1640,7 @@ function uniqueIds<Id extends string>(ids: readonly Id[]): Id[] {
  */
 export function playableKitForPreset(
   presetId: HunterLorePresetId,
+  unlockedWeaponIds: readonly WeaponId[] = [],
 ): HunterPlayableKit {
   const preset = HUNTER_PRESET_BY_ID[presetId];
   const documentedWeapons = uniqueIds(preset.signatureWeaponIds);
@@ -1645,8 +1651,9 @@ export function playableKitForPreset(
   const documentedDistinctive = documentedWeapons.filter(
     (id) => id !== "wristblades" && id !== "combistick",
   );
-  const primarySignatureWeapon =
-    documentedDistinctive.at(-1) ?? documentedWeapons.at(-1);
+  const preferred = preset.preferredWeaponWhenOwned;
+  const primarySignatureWeapon = preferred && unlockedWeaponIds.includes(preferred)
+    ? preferred : documentedDistinctive.at(-1) ?? documentedWeapons.at(-1);
   const selectedWeapons = uniqueIds(
     [documentedMelee, primarySignatureWeapon].filter(
       (id): id is WeaponId => id !== undefined,
@@ -1697,4 +1704,20 @@ export function playableKitForPreset(
 /** Returns the playable two-slot projection for runtime/save consumers. */
 export function loadoutForPreset(presetId: HunterLorePresetId): Loadout {
   return playableKitForPreset(presetId).loadout;
+}
+
+/** Project an explicit outfit selection. Leave the default model implicit, and
+ * keep a player's existing choice for the newly available family. */
+export function hunterPresetSelection(
+  presetId: HunterLorePresetId, appearance: HunterAppearance, save: Pick<SaveGame, "inventory" | "appearance">,
+): { appearance: HunterAppearance; loadout: Loadout } {
+  const { loadout } = playableKitForPreset(presetId, save.inventory.unlockedWeaponIds);
+  const preferred = HUNTER_PRESET_BY_ID[presetId].preferredWeaponWhenOwned;
+  if (!preferred || !loadout.weaponIds.includes(preferred)) return { appearance, loadout };
+  const selected = save.appearance.producedArsenalSelections?.[preferred];
+  if (!selected || appearance.producedArsenalSelections?.[preferred]) return { appearance, loadout };
+  return {
+    appearance: { ...appearance, producedArsenalSelections: { ...appearance.producedArsenalSelections, [preferred]: selected } },
+    loadout,
+  };
 }

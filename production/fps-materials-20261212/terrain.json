@@ -1,0 +1,11 @@
+{
+  "src": "/game/assets/fps/terrain-v1/surface.png",
+  "width": 1254,
+  "height": 1254,
+  "bytes": 3891955,
+  "sha256": "eb91eb63af071be87aeb0d631daec7b840059a58d2425e7b83dd513db366afd0",
+  "originalGenerationPath": "/workspace/generated_images/exec-29d5a999-087a-4be4-b204-cec2e887971d.png",
+  "byteIdenticalToGeneration": true,
+  "depiction": "Original neutral mineral grain for the projected native passage floor",
+  "status": "generated-unvalidated"
+}

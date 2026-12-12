@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-10T17:55:11.544Z",
+  "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "scope": "Exact uncommitted source bytes and real assets used by the three fresh component-host runs. Different entry fixtures legitimately produce different bundles; shared inputs must match.",
+  "inputUnionCount": 1407,
+  "inputRegistrySha256": "798f9792b4a827473c83aacc474ae7da11550965cee257be7a3fd6826a38107d",
+  "servedAssetUnionCount": 221,
+  "assetRegistrySha256": "da6ad8991ed2c555840a8896dfa9fd6d1ed08ed9002cfedd9a7839e0154cace9",
+  "pairwise": [
+    {
+      "a": "isles",
+      "b": "campaign",
+      "sharedInputCount": 877,
+      "mismatches": []
+    },
+    {
+      "a": "isles",
+      "b": "clan",
+      "sharedInputCount": 881,
+      "mismatches": []
+    },
+    {
+      "a": "campaign",
+      "b": "clan",
+      "sharedInputCount": 878,
+      "mismatches": []
+    }
+  ],
+  "currentInputMismatches": [],
+  "currentAssetMismatches": [],
+  "runs": [
+    {
+      "id": "isles",
+      "report": "production/fps-20261210/isles-final/isles-fps.json",
+      "bundles": {
+        "/isles-fps-20261210.fixture.js": "6fea157335e17c39b9c3230b7ea0eb99d314b0aa42e71b010b2387176af48792",
+        "/isles-fps-20261210.fixture.css": "6e231a6df7131ee9c62687e8851f0d5cc8252b10ee22cfbd867a961ca78dd55c"
+      },
+      "sourceInputCount": 988,
+      "servedAssetCount": 95
+    },
+    {
+      "id": "campaign",
+      "report": "production/fps-20261210/native-campaign-final/native-fps.json",
+      "bundles": {
+        "/native-fps.js": "ebe5ae9a3353fb2a660debc476e237948c01557a87d5a2dd0a20c16e21452737",
+        "/native-fps.css": "49a086a8d23acb9e11e0392c886689d1d402d002fbd33935a417737a29f40592"
+      },
+      "sourceInputCount": 1100,
+      "servedAssetCount": 118
+    },
+    {
+      "id": "clan",
+      "report": "production/fps-20261210/native-clan-final/native-fps.json",
+      "bundles": {
+        "/native-fps.js": "0bbf90829c585bc37e1b2ba105c079549ab5030b4c89406886d0a06860c77b6f",
+        "/native-fps.css": "6764a5240d88fa35db508214afb856be39b006b181ced890de76d0d66fe967b4"
+      },
+      "sourceInputCount": 1078,
+      "servedAssetCount": 168
+    }
+  ]
+}

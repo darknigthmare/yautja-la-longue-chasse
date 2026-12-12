@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-10T18:51:50.791Z",
+  "baseCommit": "f92ec49e46e37426de50c5a5904c5fb6d568fc7e",
+  "status": "HISTORICAL_PLAN_COMPLETED_BY_SEPARATE_QUALIFICATION",
+  "previousProofs": "production/fps-20261210/qualification.json",
+  "baseline": [
+    {
+      "file": "production/fps-followup-20261210/baseline/clan-desktop-mobile.png",
+      "source": "production/fps-20261210/native-clan-final/mobile-viewport.png",
+      "sha256": "617d807580a1bd01b9edd33ee254ee7a9ecce4899cb5b71a028f14d816e0c248",
+      "bytes": 1071082,
+      "scope": "Byte-identical historical final PNG, not a new browser run. Original report and its source hashes remain authoritative."
+    },
+    {
+      "file": "production/fps-followup-20261210/baseline/clan-desktop-fixed.png",
+      "source": "production/fps-20261210/native-clan-final/fixed-viewport.png",
+      "sha256": "0cba1577fb72fdbff42b586464ee55adf28edf75b802deb347142ca5cbfcef47",
+      "bytes": 1033932,
+      "scope": "Byte-identical historical final PNG, not a new browser run. Original report and its source hashes remain authoritative."
+    },
+    {
+      "file": "production/fps-followup-20261210/baseline/campaign-portrait-fixed.png",
+      "source": "production/fps-20261210/native-campaign-final/fixed-viewport.png",
+      "sha256": "6d36fd0416adb29e4d133a49ba98e6c5c4359e61bd0f76f330327004c67ea45d",
+      "bytes": 320376,
+      "scope": "Byte-identical historical final PNG, not a new browser run. Original report and its source hashes remain authoritative."
+    },
+    {
+      "file": "production/fps-followup-20261210/baseline/isles-portrait-fixed.png",
+      "source": "production/fps-20261210/isles-final/portrait-fixed-reticle.png",
+      "sha256": "33d57cff2aaefb9b8e2ade7b4cd80c088495f8bd050adbcda3a3dc31eefb60f0",
+      "bytes": 143945,
+      "scope": "Byte-identical historical final PNG, not a new browser run. Original report and its source hashes remain authoritative."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "native-clan-cinder-world",
+      "host": "ClanWarOperationsV115",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "checks": [
+        "Actual UI launches the existing volcano Cinder native mandate.",
+        "Mobile/fixed views preserve native position/stock; compare authored platform faces and marker separation to the named baseline.",
+        "Use actual pointer aim and native zoom control: 1 → 2 → 4 → 1; position/facing/stocks remain unchanged apart from normal elapsed/regen.",
+        "World geometry magnifies through the real camera focal setting while the pointer reticle stays correctly mapped; hand/HUD sizing is reviewed separately in actual captures.",
+        "Real laser/lock/range readouts agree with native state; invalid/occluded target cannot be credited as a lock.",
+        "Real mask-off action disables optical magnification and biomask laser/lock graphics; no forced enemy/position or outcome."
+      ]
+    },
+    {
+      "id": "native-campaign-portrait-optics",
+      "host": "AmengiCampaignV1",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        "Actual first mission UI, not direct HuntCanvas mount.",
+        "Optical controls and off-center pointer/reticle remain readable and within the actual viewport.",
+        "Canvas backing/CSS aspect remains consistent; capture the same real mobile/fixed states as available.",
+        "Use the real optical button and trusted Canvas wheel; no hardcoded N binding is introduced."
+      ]
+    },
+    {
+      "id": "isles-portrait-lock-optics",
+      "host": "IslesModeV1 / actual WebGL2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        "Actual native test-island entry with existing defaultSave fixture.",
+        "Off-center angular fixed aim: optical cycle preserves the physical camera/post and stocks; projected aim and reticle must agree at each zoom.",
+        "Actual accepted laser/aim/weapon controls, HUD fields agree with readonly firstPerson state.",
+        "Request pointer lock only through its real button; report supported/denied result honestly, never inject lock events."
+      ]
+    }
+  ],
+  "separateEvidence": [
+    "Engine unit tests cover model-aware Samurai bleeding and target LOS mechanics. No shared native poison is established or invented. A browser bleed witness will be added only if a legitimate authored target is reachable without a setter.",
+    "Technical/UI checks are separate from human review of selected visible surfaces.",
+    "Existing QA helpers can remain exposed by the QA flag but are never invoked to arrange position, time, resources, damage or victory.",
+    "No performance benchmark, full GameClient, multiplayer service or franchise 1:1 certification."
+  ],
+  "commands": "Runner will be finalized after APIs are published; no new final PASS is claimed by this plan.",
+  "qualification": "production/fps-followup-20261210/qualification.json"
+}

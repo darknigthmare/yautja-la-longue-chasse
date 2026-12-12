@@ -1,0 +1,21 @@
+PASS wristblades: 240 frames, state and events including exact JSON serialization.
+PASS combistick: 240 frames, state and events including exact JSON serialization.
+PASS plasma-caster: 240 frames, state and events including exact JSON serialization.
+PASS yautja-bow: 240 frames, state and events including exact JSON serialization.
+PASS smart-disc: 240 frames, state and events including exact JSON serialization.
+PASS polearm: 240 frames, state and events including exact JSON serialization.
+PASS sword: 240 frames, state and events including exact JSON serialization.
+PASS heavy-melee: 240 frames, state and events including exact JSON serialization.
+PASS rifle: 240 frames, state and events including exact JSON serialization.
+PASS energy-rifle: 240 frames, state and events including exact JSON serialization.
+PASS spear-gun: 240 frames, state and events including exact JSON serialization.
+PASS shuriken: 240 frames, state and events including exact JSON serialization.
+PASS hook: 240 frames, state and events including exact JSON serialization.
+PASS grappling-hook: 240 frames, state and events including exact JSON serialization.
+PASS whip: 240 frames, state and events including exact JSON serialization.
+PASS wrist-cannon: 240 frames, state and events including exact JSON serialization.
+PASS wrist-gauntlet: 240 frames, state and events including exact JSON serialization.
+PASS wrist-shield: 240 frames, state and events including exact JSON serialization.
+PASS articulated-arm: 240 frames, state and events including exact JSON serialization.
+PASS recon-drone: 240 frames, state and events including exact JSON serialization.
+PASS legacy parity: 20 native families, 4800 frames, option absent.

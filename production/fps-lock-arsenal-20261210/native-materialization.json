@@ -1,0 +1,21 @@
+{
+  "commit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "scope": "Exact native Git bytes only; no generated or missing-image substitute.",
+  "files": [
+    {
+      "path": "public/assets/produced-arsenal/city-plasma-caster.png",
+      "gitBlob": "ae29809733c2684fece1e117f19e90c03a78a355",
+      "sha256": "001d3efae407cb918fa20507e8386dc2707c4ddf43d85e67e6aa0c59ed98922c",
+      "bytes": 1983204,
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-plasmacaster-barrel.png",
+      "gitBlob": "7d4388f3299f1afd4af53f90c7095f29ed3b2169",
+      "sha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "bytes": 1650515,
+      "transport": "raw-github-pinned-commit"
+    }
+  ]
+}

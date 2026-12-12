@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-10T19:47:22.272Z",
+  "baseCommit": "fac494d65f2b5cd768976e071ce7d97ee8b5251e",
+  "status": "HISTORICAL_PLAN_RESOLVED_BY_SEPARATE_FINAL_QUALIFICATION",
+  "baseline": [
+    {
+      "file": "production/fps-lock-arsenal-20261210/baseline/native-caster-rest.png",
+      "source": "production/fps-followup-20261210/clan-final/native-entry-canvas.png",
+      "sha256": "321bbbf677a3ab8478907e88c249e20ff1182cfa1ac3e014e05372998a800b60",
+      "bytes": 1205844,
+      "scope": "Byte-identical historical final capture; not a new browser run. Prior raw reports remain authoritative."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/baseline/native-caster-search.png",
+      "source": "production/fps-followup-20261210/campaign-final/actual-aim-laser-canvas.png",
+      "sha256": "1b40c0727c62b4ec506ca2c3e2f3335483a5b9a275a7c4fb085c71077cbfd3f8",
+      "bytes": 402098,
+      "scope": "Byte-identical historical final capture; not a new browser run. Prior raw reports remain authoritative."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/baseline/isles-caster-search-overlay.png",
+      "source": "production/fps-followup-20261210/isles-final/isles-actual-aim-laser-overlay.png",
+      "sha256": "af062e301c8766ead47238974ba6e429efc4018d4a7aba8a096d52cb8bcf5b18",
+      "bytes": 167129,
+      "scope": "Byte-identical historical final capture; not a new browser run. Prior raw reports remain authoritative."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/baseline/isles-caster-search-portrait.png",
+      "source": "production/fps-followup-20261210/isles-final/isles-actual-aim-laser-viewport.png",
+      "sha256": "189db249ce566b76a37748d3c55e048938926310ed89c515b4a394ad1916909c",
+      "bytes": 119352,
+      "scope": "Byte-identical historical final capture; not a new browser run. Prior raw reports remain authoritative."
+    }
+  ],
+  "inventory": {
+    "rawProducedEntries": 235,
+    "rawProducedAssets": 255,
+    "rawCasterEntries": 42,
+    "sourceRequests": "production/fps-lock-arsenal-20261210/source-requests.json",
+    "materialization": "production/fps-lock-arsenal-20261210/asset-materialization.json",
+    "note": "20 playable weapon families plus1 PREPARED laser-mine with no asset (explicit null),6gear families,235 produced models. Counts will be read from the closed resolver, not assumed as completed browser coverage."
+  },
+  "scenarios": [
+    {
+      "id": "native-authored-lock",
+      "kind": "Real native mechanics in an explicitly technical authored fixture, outside campaign hosts",
+      "entry": "tests/browser/fps-lock-native-20261210.fixture.tsx",
+      "checks": [
+        "Validate HuntCustomLevelV1 before mount; one actual native Amengi hostile source, declared stationary initial patrol; no live setter.",
+        "Use real UI to select mobile/fixed, aim with mouse and Shift, observe native progress0<1 then1, and capture real searching/acquiring/locked phases.",
+        "Three points move with the native clock while their common aim centre stays truthful; no closed triangle until progress exactly1.",
+        "Projected actual cannon bore and HUD share the authoritative firing centre; rest points toward the real vanishing point.",
+        "Real target loss, released aim/mask and actual gear actions clear or alter only their native state; no fabricated lock or victory."
+      ]
+    },
+    {
+      "id": "isles-owned-inputs",
+      "kind": "Actual IslesModeV1, true WebGL2 scene and existing default-save fixture",
+      "checks": [
+        "Rest and manual aiming cannon use the actual shared projection/aim centre.",
+        "Use only the equipped owned gear options and actual primary inputs; observe charge/cooldown/world effect receipts.",
+        "No positive plasma lock is invented if this host has no acquisition mechanic."
+      ]
+    },
+    {
+      "id": "closed-arsenal-gallery",
+      "kind": "Technical presentation, never a campaign, inventory grant or proof of actions",
+      "checks": [
+        "Enumerate the closed resolver for weapon/gear defaults,235 produced models and all supported native visual states.",
+        "Load and verify actual master/kit/legacy image bytes, declared dimensions, catalogue hash and Git blob.",
+        "Draw the actual shared FPS renderer, record used image paths/layout visibility, and distinguish unsupported prepared entries from silent omission.",
+        "Present centred/decentred aim and Native/Isles vanishing-point contexts at desktop/portrait sizes; these are illustrative geometry states, not gameplay camera traversals.",
+        "Record bore calibration provenance separately: mathematical projected alignment does not certify every unmeasured tube in42caster source artworks."
+      ]
+    }
+  ],
+  "separation": [
+    "No existing qualified script/report is modified.",
+    "Browser input/state witnesses, pure engine tests, technical catalogue coverage and limited human image review are separate counts.",
+    "Positive lock is accepted only from actual native control updates in the technical encounter, never from a gallery progress slider or direct state assignment.",
+    "No full GameClient, reward, multiplayer, physical device, performance or franchise1:1 certification."
+  ],
+  "resolution": {
+    "recordedAt": "2026-12-10T20:45:00.373Z",
+    "qualification": "production/fps-lock-arsenal-20261210/qualification.json",
+    "scope": "Original plan and baseline references preserved. Actual final counts and limits belong to qualification.json, not inferred from planned scenarios."
+  }
+}

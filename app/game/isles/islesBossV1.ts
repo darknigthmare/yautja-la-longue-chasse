@@ -136,6 +136,10 @@ export interface IslesBossInputV1 {
   sheltered?: boolean;
   /** Blows given to the boss this step; `target` is "body" (default) or the id of a part. */
   hits: {damage: number; weapon: IslesBossWeaponV1; target?: string}[];
+  /** Optional live-host receipt for each actual body-health decrease, using its original hits index.
+   * Part-only/blocked hits and final choices produce no receipt. This changes neither state nor events.
+   */
+  onHitApplied?: (index: number, healthBefore: number, healthAfter: number) => void;
   /** Whether the boss may stand at a point (walls, water); every point when omitted. */
   canStand?: (x: number, z: number) => boolean;
 }
@@ -270,7 +274,7 @@ export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossState
 
   // Blows: a part while it holds, else the body, by the factors of the weapon; the health is held by the phase.
   let phase = def.phases[s.phase];
-  for (const hit of input.hits) {
+  for (const [index, hit] of input.hits.entries()) {
     if (hit.damage <= 0) continue;
     const part = hit.target && hit.target !== "body" ? def.parts.find(item => item.id === hit.target) : undefined;
     if (part) {
@@ -279,8 +283,12 @@ export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossState
       if (s.parts[part.id] <= 0) events.push({type: "partDestroyed", boss: def.id, part: part.id, label: part.label});
       continue;
     }
+    const healthBefore = s.health;
     s.health = Math.max(0, s.health - hit.damage * phase.damageTaken[hit.weapon]);
     if (phase.holdHealth !== undefined) s.health = Math.max(s.health, phase.holdHealth * def.health);
+    // Report the native nonlethal floor as well, without altering the historical damage loop.
+    const healthAfter = s.health <= 0 && !def.defeat ? Math.min(1, def.health) : s.health;
+    if (healthAfter < healthBefore) input.onHitApplied?.(index, healthBefore, healthAfter);
   }
   // A boss without a death (Hale) is never killed by blows: it goes on to its last phase.
   if (s.health <= 0 && !def.defeat) s.health = Math.min(1, def.health);

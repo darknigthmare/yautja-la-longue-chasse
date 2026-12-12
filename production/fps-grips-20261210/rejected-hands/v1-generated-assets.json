@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "src": "/game/assets/fps/grips-v2/classic-a.png",
+      "sha256": "1d0da52246e0328991e0086b214a9428d302f8ffce0ff26ffeb417311d6e8018",
+      "bytes": 2112243,
+      "width": 1024,
+      "height": 1536,
+      "family": "classic",
+      "originalGenerationPath": "/workspace/generated_images/exec-9f1ddb1b-f4f6-43c5-9abc-e7b6b3e442e8.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/hands-v1/classic-arms.png"
+      ],
+      "provenance": "ImageGen hand-only generation, original sources preserved; poses and contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/classic-b.png",
+      "sha256": "d2f9ca9c8dea4510f37a8e30b24a8b505444da9be5f16440a4c513b1622dbfe3",
+      "bytes": 2271943,
+      "width": 1024,
+      "height": 1536,
+      "family": "classic",
+      "originalGenerationPath": "/workspace/generated_images/exec-c6ada921-f345-4422-9e0a-28b4ca8427f0.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/hands-v1/classic-arms.png"
+      ],
+      "provenance": "ImageGen hand-only generation, original sources preserved; poses and contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/classic-c.png",
+      "sha256": "c1d71c87f0f6e71bcf22ff923fb230ebd92e058be6c2c55f03b3ea5468af9507",
+      "bytes": 2262950,
+      "width": 1024,
+      "height": 1536,
+      "family": "classic",
+      "originalGenerationPath": "/workspace/generated_images/exec-ab208edb-87ed-44c3-b8f5-2706cc28dae4.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/hands-v1/classic-arms.png"
+      ],
+      "provenance": "ImageGen hand-only generation, original sources preserved; poses and contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/classic-d.png",
+      "sha256": "8063fc0f45b2c7f3d233a7e33192ac1363ece4ae7904f9b314474517da20435e",
+      "bytes": 2241031,
+      "width": 1024,
+      "height": 1536,
+      "family": "classic",
+      "originalGenerationPath": "/workspace/generated_images/exec-53fd66e1-5df0-42d0-beca-bcbfec350be3.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/hands-v1/classic-arms.png"
+      ],
+      "provenance": "ImageGen hand-only generation, original sources preserved; poses and contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/avp-a.png",
+      "sha256": "05ea7e536a708ad7a31354e09e00e85ef2837ca21e04e72e492c4a47097159a5",
+      "bytes": 2230495,
+      "width": 1024,
+      "height": 1536,
+      "family": "avp",
+      "originalGenerationPath": "/workspace/generated_images/exec-2aa2f9f6-468e-4be9-8069-5c87432bb8e4.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/hands-v1/avp-arms.png",
+        "/game/assets/fps/grips-v2/classic-a.png"
+      ],
+      "provenance": "ImageGen hand-only generation, original sources preserved; poses and contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/avp-b.png",
+      "sha256": "7a5fc5c5ab264372cc945cfd14f2e91936851c7edfffbee377c9d55f7c2dd70f",
+      "bytes": 2333028,
+      "width": 1024,
+      "height": 1536,
+      "family": "avp",
+      "originalGenerationPath": "/workspace/generated_images/exec-7939daf6-7fa3-4353-b8c9-f88a4e42220a.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/hands-v1/avp-arms.png",
+        "/game/assets/fps/grips-v2/classic-b.png"
+      ],
+      "provenance": "ImageGen hand-only generation, original sources preserved; poses and contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/avp-c.png",
+      "sha256": "83536d74a31aaa89ec4bfe62f2bae25b2a9f8cb6fdfff5f00c9f189e5c8f2d2c",
+      "bytes": 2320013,
+      "width": 1024,
+      "height": 1536,
+      "family": "avp",
+      "originalGenerationPath": "/workspace/generated_images/exec-ec055f40-360f-49d3-a31c-ca461dfcfe37.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/hands-v1/avp-arms.png",
+        "/game/assets/fps/grips-v2/classic-c.png"
+      ],
+      "provenance": "ImageGen hand-only generation, original sources preserved; poses and contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/avp-d.png",
+      "sha256": "c59499501120cb2a8df79c2b91be2070a5754d0f1fb7dae2a1bebaafc230f390",
+      "bytes": 2371549,
+      "width": 1024,
+      "height": 1536,
+      "family": "avp",
+      "originalGenerationPath": "/workspace/generated_images/exec-8a57b58e-b157-4e53-a5af-d5e44ac28a58.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/hands-v1/avp-arms.png",
+        "/game/assets/fps/grips-v2/classic-d.png"
+      ],
+      "provenance": "ImageGen hand-only generation, original sources preserved; poses and contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/feral-a.png",
+      "sha256": "ced7f40d3e04bbb57d95c94ea8dc996ab9c82f471c9831b4d1fd44fbe8412342",
+      "bytes": 2192807,
+      "width": 1024,
+      "height": 1536,
+      "family": "feral",
+      "originalGenerationPath": "/workspace/generated_images/exec-7e1b88a4-4892-4f68-89c5-e640456e4dc9.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/hands-v1/feral-arms.png",
+        "/game/assets/fps/grips-v2/classic-a.png"
+      ],
+      "provenance": "ImageGen hand-only generation, original sources preserved; poses and contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/feral-b.png",
+      "sha256": "ff503b8318a764ea7499c01db8e6d5725db8e6204595e8024dd85c74f4de60c2",
+      "bytes": 2293097,
+      "width": 1024,
+      "height": 1536,
+      "family": "feral",
+      "originalGenerationPath": "/workspace/generated_images/exec-b0a9c720-bec0-4cca-87fa-6301c9fb9f38.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/hands-v1/feral-arms.png",
+        "/game/assets/fps/grips-v2/classic-b.png"
+      ],
+      "provenance": "ImageGen hand-only generation, original sources preserved; poses and contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/feral-c.png",
+      "sha256": "30363f0caeb097bc22857925ecd760e072f3fabc2420494e0913eedce302c88f",
+      "bytes": 2274981,
+      "width": 1024,
+      "height": 1536,
+      "family": "feral",
+      "originalGenerationPath": "/workspace/generated_images/exec-2679ac24-a9dd-405b-8fe1-30e3d59b3b37.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/hands-v1/feral-arms.png",
+        "/game/assets/fps/grips-v2/classic-c.png"
+      ],
+      "provenance": "ImageGen hand-only generation, original sources preserved; poses and contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/feral-d.png",
+      "sha256": "746d071c4a15bed797139001f68de17cc81e8fb8841c73138e1af3d0bd609978",
+      "bytes": 2250162,
+      "width": 1024,
+      "height": 1536,
+      "family": "feral",
+      "originalGenerationPath": "/workspace/generated_images/exec-7258ed02-6017-4cc8-a12e-16bdb243e7c4.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/hands-v1/feral-arms.png",
+        "/game/assets/fps/grips-v2/classic-d.png"
+      ],
+      "provenance": "ImageGen hand-only generation, original sources preserved; poses and contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/classic-emissary-support.png",
+      "sha256": "2d6e7ba125129a0e29d6ed4a9bbf1f79b2a518b8489ca299cc2ac2cd7bfdec88",
+      "bytes": 1692841,
+      "width": 1024,
+      "height": 1536,
+      "family": "classic",
+      "originalGenerationPath": "/workspace/generated_images/exec-db6a3345-7568-4cab-87ed-3bb8e6978229.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/grips-v2/classic-a.png"
+      ],
+      "provenance": "ImageGen hand-only generation for exact Emissary support study; original source preserved; contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1",
+      "scope": "single left hand with long continuous forearm; exact Emissary profile only if composition accepted"
+    },
+    {
+      "src": "/game/assets/fps/grips-v2/classic-broken-tusk-support.png",
+      "sha256": "2c0f44d049591287e2f0779f10af102d473cf279657b3ac5bda5535ad855b77f",
+      "bytes": 1689328,
+      "width": 1024,
+      "height": 1536,
+      "family": "classic",
+      "originalGenerationPath": "/workspace/generated_images/exec-2b49d380-a528-4c60-a94e-761b962b1d04.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/grips-v2/classic-a.png"
+      ],
+      "provenance": "ImageGen hand-only generation for exact Broken Tusk support study; original source preserved; contacts measured separately",
+      "status": "generated-unvalidated",
+      "depiction": "original-study-not-certified-1to1",
+      "scope": "single left vertical support hand with long continuous forearm; exact Broken Tusk profile only if composition accepted"
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "status": "generated-unvalidated; source-pixels-measured; not-certified-1to1",
+  "sources": [
+    {
+      "src": "/game/assets/fps/grips-v2/classic-emissary-support.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "b46f0765bb784b9cd136285aff862d51bc20b59b53f6df846988eb952daa129c",
+      "alphaAudit": {
+        "transparent": 1187758,
+        "opaque": 369571,
+        "threshold": 16,
+        "wristAlpha": 253,
+        "gripAlpha": 0,
+        "cutCornerAlpha": [
+          246
+        ],
+        "rightEdge": [
+          1458,
+          1535
+        ],
+        "bottomEdge": [
+          773,
+          1023
+        ],
+        "openColumnWitnesses": [
+          {
+            "x": 300,
+            "transparentRuns": [
+              [
+                231,
+                345
+              ]
+            ]
+          },
+          {
+            "x": 325,
+            "transparentRuns": [
+              [
+                228,
+                341
+              ]
+            ]
+          },
+          {
+            "x": 350,
+            "transparentRuns": [
+              [
+                250,
+                335
+              ]
+            ]
+          },
+          {
+            "x": 375,
+            "transparentRuns": [
+              [
+                246,
+                337
+              ]
+            ]
+          }
+        ]
+      },
+      "cells": [
+        {
+          "sourceCellId": "classic-emissary-support-left",
+          "family": "classic",
+          "side": "left",
+          "profileIds": [
+            "weapon:rifle:emissary-neca-rifle:pistol-rear-and-vertical-forward-grip"
+          ],
+          "roles": [
+            "vertical-foregrip"
+          ],
+          "pose": "grip",
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "grip": [
+            340,
+            287
+          ],
+          "wrist": [
+            220,
+            482
+          ],
+          "exit": [
+            [
+              773,
+              1535
+            ],
+            [
+              1023,
+              1458
+            ]
+          ],
+          "cutCorners": [
+            [
+              1023,
+              1535
+            ]
+          ],
+          "gripChannel": {
+            "axis": [
+              [
+                290,
+                277
+              ],
+              [
+                390,
+                297
+              ]
+            ],
+            "widthPx": 90,
+            "uncertaintyPx": 12
+          },
+          "foreground": [
+            [
+              [
+                186,
+                135
+              ],
+              [
+                218,
+                100
+              ],
+              [
+                257,
+                104
+              ],
+              [
+                292,
+                114
+              ],
+              [
+                326,
+                115
+              ],
+              [
+                376,
+                132
+              ],
+              [
+                424,
+                156
+              ],
+              [
+                473,
+                190
+              ],
+              [
+                502,
+                236
+              ],
+              [
+                506,
+                275
+              ],
+              [
+                502,
+                297
+              ],
+              [
+                489,
+                308
+              ],
+              [
+                481,
+                290
+              ],
+              [
+                470,
+                268
+              ],
+              [
+                453,
+                251
+              ],
+              [
+                432,
+                264
+              ],
+              [
+                429,
+                284
+              ],
+              [
+                416,
+                292
+              ],
+              [
+                407,
+                271
+              ],
+              [
+                392,
+                248
+              ],
+              [
+                365,
+                235
+              ],
+              [
+                356,
+                250
+              ],
+              [
+                344,
+                260
+              ],
+              [
+                332,
+                247
+              ],
+              [
+                321,
+                222
+              ],
+              [
+                301,
+                212
+              ],
+              [
+                279,
+                212
+              ],
+              [
+                259,
+                209
+              ],
+              [
+                236,
+                198
+              ],
+              [
+                211,
+                193
+              ],
+              [
+                192,
+                181
+              ]
+            ],
+            [
+              [
+                230,
+                333
+              ],
+              [
+                276,
+                343
+              ],
+              [
+                305,
+                353
+              ],
+              [
+                330,
+                342
+              ],
+              [
+                357,
+                336
+              ],
+              [
+                385,
+                340
+              ],
+              [
+                414,
+                342
+              ],
+              [
+                428,
+                331
+              ],
+              [
+                427,
+                356
+              ],
+              [
+                410,
+                380
+              ],
+              [
+                379,
+                404
+              ],
+              [
+                345,
+                424
+              ],
+              [
+                298,
+                438
+              ],
+              [
+                257,
+                436
+              ],
+              [
+                226,
+                416
+              ],
+              [
+                203,
+                389
+              ],
+              [
+                200,
+                363
+              ]
+            ]
+          ],
+          "note": "Replacement original generated left dorsal C-wrap study, independently viewed and measured after the previous bottom-left arm failed composed cut review. The extended forearm runs toward bottom-right at about 60 degrees; the actual open finger corridor is much closer to horizontal (about 11 degrees), and these two axes must not be confused. Only the inspected Emissary1 profile requests this source. The gap is transparent, not painted equipment. Channel width is an image-plane working estimate, not a certified anatomical or franchise dimension. Foreground redraw uses the same curled fingers/thumb pixels. Source-edge cut includes both bottom and right edges. Previous rejected source and measurements remain archived unchanged."
+        }
+      ]
+    }
+  ]
+}
