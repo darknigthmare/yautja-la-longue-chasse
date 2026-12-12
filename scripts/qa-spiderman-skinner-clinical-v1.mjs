@@ -91,6 +91,8 @@ try {
   page.on('response', response => { if (response.status() >= 400) report.failedRequests.push({ path: new URL(response.url()).pathname, status: response.status() }); });
   page.on('requestfailed', request => report.failedRequests.push({ path: new URL(request.url()).pathname, error: request.failure()?.errorText }));
   const ready = async () => {
+    // The face surface repaints only while it is on screen: bring it back after an action scrolled to the workshop.
+    await page.evaluate(() => document.querySelector('[data-dom] [data-hunter-face-surface]')?.scrollIntoView({ block: 'center' }));
     await page.waitForFunction(() => {
       const qa = window.__qaClinical, traversal = document.querySelector('[data-traversal]'), hunt = document.querySelector('[data-hunt]');
       const state = JSON.parse(traversal?.dataset.state ?? 'null');
