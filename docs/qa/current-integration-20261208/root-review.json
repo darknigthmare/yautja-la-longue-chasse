@@ -1,25 +1,25 @@
 {
   "schemaVersion": 2,
   "status": "INCREMENTAL_BYTE_REVIEW_PASS",
-  "reviewedAtUtc": "2026-12-12T20:40:00Z",
-  "sourceCommit": "5901a49509bac56e81578660efd84534cc024da3",
-  "sourceTree": "5c9fa8b0aa15a3168a2053dcd7533f29374dd3f7",
-  "workflowRunId": 49019000619,
-  "jobId": 150775950963,
-  "artifactId": 16636772374,
+  "reviewedAtUtc": "2026-12-12T23:30:00Z",
+  "sourceCommit": "0668d36bbf18090078a652e3e6099b0c916fc602",
+  "sourceTree": "11c78f0d22368ad4e64ee24e93eabed5c14ea076",
+  "workflowRunId": 49030522503,
+  "jobId": 150813161416,
+  "artifactId": 16642010238,
   "candidate": {
     "files": 8993,
-    "entryBytes": 3613737736,
+    "entryBytes": 3613738466,
     "bytes": 1739019,
-    "sha256": "6e7724e6cd4ba2f9f9846ec0d8b6b448d62848a1d9315e89bcb1b904c6dfa5e0",
-    "gitBlob": "36173b980ffbaeb34232656aef081747a72f7bf3"
+    "sha256": "078f0977195955ffed154eb1868c9e8dc0d9c71878bfd8a4c82688a4a3174b51",
+    "gitBlob": "e8d44238d1a545fdabcdeb5077560a8c234880c0"
   },
   "officialProducer": {
     "name": "scripts/snapshot-runtime-v113.mjs",
     "exitCode": 0,
     "reproducedByOfficialProgram": true,
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5901a495/generator-receipt.json"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0668d36b/generator-receipt.json"
   },
   "checks": [
     {
@@ -31,19 +31,19 @@
       "result": "PASS"
     },
     {
-      "name": "Every changed path is in git diff b8f7e98f..5901a495 (scripts/qa-isles-phg-v284.mjs, scripts/qa-spiderman-skinner-clinical-v1.mjs)",
+      "name": "Every changed path is in git diff 5901a495..0668d36b (tests/hunt-face-actor-lifecycle-v283.test.mjs, tests/phg-produced-arsenal-v275.test.mjs)",
       "result": "PASS"
     },
     {
-      "name": "Bytes and SHA-256 of the 2 changed files recomputed from a checkout of 5901a495",
+      "name": "Bytes and SHA-256 of the 2 changed files recomputed from a checkout of 0668d36b",
       "result": "PASS"
     }
   ],
   "notCovered": [
     "The 8991 unchanged rows were not re-hashed locally; they rely on the previous reviews and on the official generator run.",
     "No independent reconstruction of the whole inventory outside the official generator.",
-    "Four files of the git diff are outside the inventory scope: scripts/qa-hunter-color-library.mjs, scripts/qa-pit-personal-appearance.mjs, tests/browser/hunter-color-library.fixture.tsx and tests/isles-companion-threats-v268.test.mjs. The QA files of the previous admission are outside it as well.",
+    "The QA files of the previous admission are in the git diff and outside the inventory scope.",
     "The value the committed-inventory gate reports in the other jobs of this head was not read for this review."
   ],
-  "previousReview": "bible-continuation-20261210/previous-current-b8f7e98f/root-review.json"
+  "previousReview": "bible-continuation-20261210/previous-current-5901a495/root-review.json"
 }

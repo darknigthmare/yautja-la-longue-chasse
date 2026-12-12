@@ -1,42 +1,42 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-12T20:40:00Z",
-  "baseCommit": "e762edae55d07b3d49ea5f9b5dbfd6b5fbcd4401",
-  "sourceCommit": "5901a49509bac56e81578660efd84534cc024da3",
-  "sourceTree": "5c9fa8b0aa15a3168a2053dcd7533f29374dd3f7",
+  "admittedAtUtc": "2026-12-12T23:30:00Z",
+  "baseCommit": "537b364b187bcce9c1c2c0d7cb1668fdb375720f",
+  "sourceCommit": "0668d36bbf18090078a652e3e6099b0c916fc602",
+  "sourceTree": "11c78f0d22368ad4e64ee24e93eabed5c14ea076",
   "inventory": {
     "path": "runtime-inputs.json",
     "files": 8993,
-    "entryBytes": 3613737736,
+    "entryBytes": 3613738466,
     "bytes": 1739019,
-    "sha256": "6e7724e6cd4ba2f9f9846ec0d8b6b448d62848a1d9315e89bcb1b904c6dfa5e0",
-    "gitBlob": "36173b980ffbaeb34232656aef081747a72f7bf3"
+    "sha256": "078f0977195955ffed154eb1868c9e8dc0d9c71878bfd8a4c82688a4a3174b51",
+    "gitBlob": "e8d44238d1a545fdabcdeb5077560a8c234880c0"
   },
   "officialProduction": {
-    "workflowRunId": 49019000619,
-    "jobId": 150775950963,
-    "artifactId": 16636772374,
+    "workflowRunId": 49030522503,
+    "jobId": 150813161416,
+    "artifactId": 16642010238,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5901a495/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described b8f7e98f"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0668d36b/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 5901a495"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "b8f7e98f116f0dee6cc7e33402c39a67b24a4ebc",
-    "inventoryGitBlob": "f036b2bb21b644c954493a4e215c5db2774c9813",
+    "admittedSource": "5901a49509bac56e81578660efd84534cc024da3",
+    "inventoryGitBlob": "36173b980ffbaeb34232656aef081747a72f7bf3",
     "changedRows": 2,
     "unchangedRows": 8991,
     "added": 0,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-b8f7e98f/",
-  "sourceChanges": "Four commits on top of b8f7e98f: e762edae (admission of the b8f7e98f inventory, QA files only), c2d6c5d2 (colour-library browser recipe and its fixture: the head is drawn by the modular face surface), fa7d7f04 (pit recipe reference and variant choice, PHG recipe waits for the end of the mask removal) and 5901a495 (Skinner clinical recipe scrolls the face into view). Only QA recipe scripts and one fixture changed; two of them are inventory rows.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-5901a495/",
+  "sourceChanges": "Two commits on top of 5901a495: 537b364b (admission of the 5901a495 inventory, QA files only) and 0668d36b (two test files follow the integrated code: the facial lifecycle test extracts the functions drawHunterLayered now calls, and the isolated PHG V275 catalogue carries the supplemental catalogue and its PNGs). No game code changed; both test files are inventory rows.",
   "targetedGameplayEvidence": {
-    "status": "BROWSER_RECIPES_RERUN_LOCALLY",
-    "note": "No game code changed. Run locally in a sparse checkout: colour library recipe (17 scenarios), pit personal appearance recipe (4 scenarios), PHG V284 crossbolt case (8 checks), Skinner clinical recipe (9 tests, 7 captures). The global CI of the publishing head remains the gate."
+    "status": "NODE_TESTS_RERUN_LOCALLY",
+    "note": "No game code changed. Run locally in a sparse checkout: tests/hunt-face-actor-lifecycle-v283.test.mjs (5 of 5), tests/phg-produced-arsenal-v275.test.mjs (6 of 6), tests/isles-frame-scheduler-v277.test.mjs (15 of 15) and scripts/test-phg-continuation-v276.mjs (529 of 531; the 2 others need files absent from the sparse checkout). The global CI of the publishing head remains the gate."
   },
   "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
   "globalQualification": {

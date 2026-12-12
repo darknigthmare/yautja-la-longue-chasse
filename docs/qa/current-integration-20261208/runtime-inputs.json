@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 8993,
-  "bytes": 3613737736,
+  "bytes": 3613738466,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -43050,8 +43050,8 @@
     },
     {
       "path": "tests/hunt-face-actor-lifecycle-v283.test.mjs",
-      "bytes": 8483,
-      "sha256": "1c2ae8744407fc226433578a7c1df3fd2f1af4fb7fca850d9da80095fa483a9a"
+      "bytes": 8698,
+      "sha256": "07cb98454b6af308e6034a87ccfa82bbfa3217862c5f87b51c0824257e7069e4"
     },
     {
       "path": "tests/hunt-field-audio-context-v275.test.mjs",
@@ -44000,8 +44000,8 @@
     },
     {
       "path": "tests/phg-produced-arsenal-v275.test.mjs",
-      "bytes": 13143,
-      "sha256": "532edd587b5aa11f9cc1cbdc6cd019a71ba0afcfbbe180e979bd5db0984d642d"
+      "bytes": 13658,
+      "sha256": "c001558439870852ad31e6ab7f2a84428c07ef65a40366e67e251910fe3f1450"
     },
     {
       "path": "tests/phg-projectile-boundaries-native-v280.test.mjs",
