@@ -59,6 +59,7 @@ on:
       - 'public/assets/user-variants/series03-bronze-engraved-ref.webp'
       - 'public/assets/user-variants/series03-green-chitin-warrior-ref.webp'
       - 'tests/produced-arsenal-ci-inputs.test.mjs'
+      - 'production/plasmacaster-v2/muzzle-registration.json'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
   push:
@@ -121,6 +122,7 @@ on:
       - 'public/assets/user-variants/series03-bronze-engraved-ref.webp'
       - 'public/assets/user-variants/series03-green-chitin-warrior-ref.webp'
       - 'tests/produced-arsenal-ci-inputs.test.mjs'
+      - 'production/plasmacaster-v2/muzzle-registration.json'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
   workflow_dispatch:
@@ -200,6 +202,7 @@ jobs:
             /public/assets/user-variants/series03-green-chitin-warrior-ref.webp
             /tests/produced-arsenal-ci-inputs.test.mjs
             /.github/workflows/produced-arsenal-assets.yml
+            /production/plasmacaster-v2/muzzle-registration.json
             /scripts/build-produced-arsenal-manifest.py
       - name: Verify that CI includes every standalone equipment input
         run: node --test tests/produced-arsenal-ci-inputs.test.mjs

@@ -15,6 +15,9 @@
     "qa": "npm run lint && npm run typecheck && npm run film-plates:build && npm run franchise-trophies:build-specs && npm run enemy-trophies:build-specs && npm run enemy-trophies:gameplay-build && npm run cutouts:build && npm run biome-decor:v19:manifests && npm run build && npm run film-plates:audit && npm run ships:audit && npm run ship-interior:audit && npm run ship-interior:v22:audit && npm run hunter-kit:audit && npm run trophies:audit && npm run franchise-trophies:audit && npm run enemy-trophies:audit && npm run enemy-trophies:gameplay-audit && npm run biome-decor:v19:audit && node --experimental-strip-types --test --test-concurrency=1 tests/*.test.mjs tests/*.test.ts",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "typecheck": "tsc --noEmit",
+    "test:plasmacaster:v1": "node --experimental-strip-types --test --test-concurrency=1 tests/hunter-rig-v3.test.mjs tests/hunter-caster-kinematics-v1.test.mjs tests/hunter-caster-assembly-v1.test.mjs tests/hunter-caster-pigments-v1.test.mjs tests/hunter-caster-workshop-v1.test.mjs tests/hunter-caster-preview-v1.test.mjs tests/hunt-caster-motion-v1.test.mjs tests/hunter-caster-colors-lot14.test.mjs tests/produced-arsenal-aim.test.mjs tests/hunt-input-runtime.test.mjs",
+    "qa:plasmacaster:v1": "node scripts/qa-plasmacaster-workbench-v1.mjs",
+    "typecheck:plasmacaster:v1": "tsc -p tsconfig.plasmacaster-v1.json --pretty false",
     "film-plates:build": "node scripts/build-film-plate-prompt-pack.mjs",
     "film-plates:audit": "node scripts/audit-film-plates.mjs",
     "film-plates:normalize": "node scripts/normalize-film-plates.mjs",
@@ -87,7 +90,9 @@
     "test:space-map:v4": "node --experimental-strip-types --test --test-concurrency=1 tests/galaxy-operational-radar-v4.test.mjs tests/galaxy-ship-scale-v4.test.mjs tests/space-checkpoint-rebalance-v4.test.mjs tests/galaxy-survey-v1.test.mjs tests/interstellar-atlas-v2.test.mjs tests/space-hunts-v4.test.mjs",
     "test:space-map:v14": "node --experimental-strip-types --test --test-concurrency=1 tests/galaxy-operational-radar-v4.test.mjs tests/galaxy-ship-scale-v4.test.mjs tests/space-checkpoint-rebalance-v4.test.mjs tests/galaxy-survey-v1.test.mjs tests/interstellar-atlas-v2.test.mjs tests/space-hunts-v4.test.mjs tests/space-traffic-patrol-v3.test.mjs tests/space-fleet-interception-v14.test.mjs",
     "predev": "npm run dlc:prepare",
-    "dlc:prepare": "node scripts/prepare-installed-dlc.mjs"
+    "dlc:prepare": "node scripts/prepare-installed-dlc.mjs",
+    "test:plasmacaster:v2": "node --experimental-strip-types --test --test-concurrency=1 tests/hunter-rig-v3.test.mjs tests/hunter-caster-kinematics-v1.test.mjs tests/hunter-caster-assembly-v1.test.mjs tests/hunter-caster-pigments-v1.test.mjs tests/hunter-caster-workshop-v1.test.mjs tests/hunter-caster-preview-v1.test.mjs tests/hunt-caster-motion-v1.test.mjs tests/hunter-caster-colors-lot14.test.mjs tests/produced-arsenal-aim.test.mjs tests/hunt-input-runtime.test.mjs tests/hunt-caster-pair-v2.test.mjs tests/hunter-rig-origin.test.mjs tests/hunt-jump-assist-runtime.test.mjs",
+    "qa:plasmacaster:v2": "node scripts/qa-plasmacaster-pair-v2.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "method": "opaque-pixel-weighted-clusters-v2",
-  "sourceCatalogueSha256": "b469490b5aaf33bc1e6c70921b9f67e6f03128f2c3b966c28035094462551e12",
+  "sourceCatalogueSha256": "975e66e712c822f80f56bcf3f78a94e21bfe4675f85be5c23c32d6c39bcc2940",
   "sourceLabelCatalogueSha256": "31982770d32d6f9d549a87cf4a8e80376a7c0482f1eb0188f1c8610727f19e24",
   "sampler": {
     "path": "scripts/build-yautja-color-library.py",

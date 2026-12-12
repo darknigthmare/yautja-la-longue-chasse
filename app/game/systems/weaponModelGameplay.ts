@@ -389,6 +389,8 @@ export interface WeaponMechanismState {
   magazineRemaining: number;
   reloadRemainingSeconds: number;
   deployment: number;
+  /** Independent recovery for a real Wolf pair; old single-cannon saves omit it. */
+  cooldownRemainingSecondsV2?: number;
 }
 export interface WeaponMechanicsState {
   version: 1;
@@ -404,6 +406,8 @@ export interface WeaponMechanicsState {
   dronePulseRemainingSeconds?: number;
   /** One persistent mission instance per equipped identity; switching never refills it. */
   scoutsV1?: Partial<Record<HuntScoutKindV1, HuntScoutStateV1>>;
+  /** Second physical Wolf cannon. Primary retains its existing models entry. */
+  casterSecondaryV2?: WeaponMechanismState;
 }
 export function createWeaponMechanicsState(): WeaponMechanicsState {
   return { version: 1, activeModelId: null, models: {}, shieldModelId: null, shieldRemainingSeconds: 0,
@@ -425,12 +429,18 @@ export function isWeaponMechanicsSnapshot(raw: unknown): raw is WeaponMechanicsS
     ((raw.droneModelId !== null && !safeId(raw.droneModelId)) ||
       finite(raw.droneRemainingSeconds, -1) < 0 || finite(raw.droneRemainingSeconds, 99) > 6 ||
       finite(raw.dronePulseRemainingSeconds, -1) < 0 || finite(raw.dronePulseRemainingSeconds, 99) > 1.2)) return false;
-  for (const [key, state] of Object.entries(raw.models)) {
+  if (raw.casterSecondaryV2 !== undefined && (!object(raw.casterSecondaryV2) ||
+    raw.casterSecondaryV2.modelId !== "wolf-plasma-caster-avpr" || raw.casterSecondaryV2.weaponId !== "plasma-caster")) return false;
+  const mechanisms = [...Object.entries(raw.models), ...(raw.casterSecondaryV2 === undefined ? []
+    : [["wolf-plasma-caster-avpr", raw.casterSecondaryV2]] as [string, unknown][])];
+  for (const [key, state] of mechanisms) {
     if (!safeId(key) || !object(state) || state.modelId !== key || !WEAPON_IDS.has(state.weaponId as WeaponId) ||
       typeof state.overheated !== "boolean" || finite(state.heat, -1) < 0 || finite(state.heat, 101) > 100 ||
       !Number.isSafeInteger(state.magazineRemaining) || finite(state.magazineRemaining, -1) < 0 ||
       finite(state.magazineRemaining, 100) > 8 || finite(state.reloadRemainingSeconds, -1) < 0 ||
       finite(state.reloadRemainingSeconds, 99) > 3 || finite(state.deployment, -1) < 0 || finite(state.deployment, 2) > 1) return false;
+    if (state.cooldownRemainingSecondsV2 !== undefined &&
+      (finite(state.cooldownRemainingSecondsV2, -1) < 0 || finite(state.cooldownRemainingSecondsV2, 61) > 60)) return false;
     const profile = resolveWeaponModelGameplay(state.weaponId as WeaponId, key);
     if ((MODEL_TUNING[key] && MODEL_TUNING[key].weaponId !== state.weaponId) ||
       (state.magazineRemaining as number) > profile.magazineCapacity ||
@@ -453,6 +463,7 @@ export function normalizeWeaponMechanics(raw: unknown): WeaponMechanicsState {
   if (!isWeaponMechanicsSnapshot(raw)) return createWeaponMechanicsState();
   return { ...raw, droneModelId: raw.droneModelId ?? null, droneRemainingSeconds: raw.droneRemainingSeconds ?? 0,
     dronePulseRemainingSeconds: raw.dronePulseRemainingSeconds ?? 0,
+    ...(raw.casterSecondaryV2 ? { casterSecondaryV2: { ...raw.casterSecondaryV2 } } : {}),
     ...(raw.scoutsV1 ? { scoutsV1: Object.fromEntries(Object.entries(raw.scoutsV1)
       .map(([kind, scout]) => [kind, cloneHuntScoutV1(scout!)])) } : {}),
     models: Object.fromEntries(Object.entries(raw.models).map(([id, value]) => {
@@ -467,6 +478,7 @@ export function normalizeWeaponMechanics(raw: unknown): WeaponMechanicsState {
 export function interruptWeaponMechanics(raw: unknown, endHunt = false): WeaponMechanicsState {
   const state = normalizeWeaponMechanics(raw);
   for (const model of Object.values(state.models)) model.reloadRemainingSeconds = 0;
+  if (state.casterSecondaryV2) state.casterSecondaryV2.reloadRemainingSeconds = 0;
   if (endHunt) {
     state.shieldModelId = null; state.shieldRemainingSeconds = 0;
     state.stabilizerModelId = null; state.stabilizerRemainingSeconds = 0;
@@ -498,9 +510,11 @@ export function selectWeaponMechanism(raw: unknown, profile: WeaponModelGameplay
 export function tickWeaponMechanics(raw: unknown, deltaSeconds: number, totalAmmoByModel: Readonly<Record<string, number>> = {}): WeaponMechanicsState {
   const state = normalizeWeaponMechanics(raw), delta = nonnegative(deltaSeconds);
   if (delta <= 0) return state;
-  for (const model of Object.values(state.models)) {
+  for (const model of [...Object.values(state.models), ...(state.casterSecondaryV2 ? [state.casterSecondaryV2] : [])]) {
     const profile = resolveWeaponModelGameplay(model.weaponId, model.modelId);
     model.heat = stable(Math.max(0, model.heat - profile.coolingPerSecond * delta));
+    if (model.cooldownRemainingSecondsV2 !== undefined)
+      model.cooldownRemainingSecondsV2 = stable(Math.max(0, model.cooldownRemainingSecondsV2 - delta));
     if (model.heat <= 35) model.overheated = false;
     if (model.reloadRemainingSeconds > 0) {
       model.reloadRemainingSeconds = stable(Math.max(0, model.reloadRemainingSeconds - delta));
@@ -569,6 +583,31 @@ export function requestWeaponMechanismFire(raw: unknown, profile: WeaponModelGam
   if (model.heat >= 100) model.overheated = true;
   if (profile.magazineCapacity > 0) model.magazineRemaining -= 1;
   return { state, accepted: true, reason: "ready" };
+}
+
+/** Reuse the real model's acceptance rules with a separately owned mechanism.
+ * No fabricated model identity and no modification of the primary's heat. */
+export function requestCasterSecondaryFireV2(raw: unknown, profile: WeaponModelGameplay, totalAmmo: number,
+  chargeRatio = 0): WeaponMechanismRequest {
+  const base = normalizeWeaponMechanics(raw);
+  if (profile.weaponId !== "plasma-caster" || profile.modelId !== "wolf-plasma-caster-avpr")
+    return { state: base, accepted: false, reason: "empty" };
+  const isolated = normalizeWeaponMechanics(base);
+  isolated.models[profile.modelId] = base.casterSecondaryV2 ? { ...base.casterSecondaryV2 } : initialMechanism(profile, totalAmmo);
+  const result = requestWeaponMechanismFire(isolated, profile, totalAmmo, chargeRatio);
+  return { ...result, state: { ...base, casterSecondaryV2: { ...result.state.models[profile.modelId] } } };
+}
+
+/** Entering the paired weapon must respect recovery left by another weapon.
+ * This is a gate on existing mechanisms, never a heat reset or a new shot. */
+export function deferCasterPairRecoveryV2(raw: unknown, seconds: number): WeaponMechanicsState {
+  const profile = resolveWeaponModelGameplay("plasma-caster", "wolf-plasma-caster-avpr");
+  const state = selectWeaponMechanism(raw, profile, -1);
+  state.casterSecondaryV2 ??= initialMechanism(profile, -1);
+  const remaining = Math.min(60, nonnegative(seconds));
+  for (const model of [state.models[profile.modelId], state.casterSecondaryV2])
+    model.cooldownRemainingSecondsV2 = Math.max(model.cooldownRemainingSecondsV2 ?? 0, remaining);
+  return state;
 }
 
 export function weaponModelImpactControl(weaponId: WeaponId, modelId?: string | null) {

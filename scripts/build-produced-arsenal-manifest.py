@@ -862,11 +862,44 @@ def include_phg_arsenal_v275(result, root=ROOT):
     return retain_installed_arsenal_order(combined, root)
 
 
+def include_caster_muzzle_registration_v2(result, root=ROOT):
+    """Apply inspected source-pixel mouth positions after immutable catalogues.
+
+    The historical catalogue retained by the modular extractor stays byte
+    identical. This additive source owns only the two missing mouth positions;
+    it cannot change an image, pivot, weapon identity or artistic status.
+    """
+    path = root / "production/plasmacaster-v2/muzzle-registration.json"
+    if not path.is_file():
+        return result
+    source = json.loads(path.read_text())
+    if (not isinstance(source, dict) or source.get("schemaVersion") != 1
+            or not isinstance(source.get("muzzles"), list)):
+        raise ValueError("Invalid caster muzzle registration")
+    records = unique_by(source["muzzles"], "assetId", "caster muzzle registration")
+    assets = unique_by(result["assets"], "id", "caster source image")
+    eligible = {visual["assetId"] for entry in result["entries"]
+                if entry["binding"] == {"kind": "weapon", "id": "plasma-caster"}
+                for visual in entry["visuals"] if visual["role"] in ("main", "alternate")}
+    replacements = {}
+    for ident, record in records.items():
+        asset, muzzle = assets.get(ident), record.get("muzzle")
+        if (not asset or ident not in eligible or record.get("sourceSha256") != asset["sha256"]
+                or record.get("sourceDimensions") != [asset["width"], asset["height"]]):
+            raise ValueError("Caster muzzle source identity differs: " + ident)
+        if (not isinstance(muzzle, dict) or any(not finite_number(muzzle.get(key))
+                or not 0 <= muzzle[key] < asset[dimension] for key, dimension in (("x", "width"), ("y", "height")))
+                or asset.get("muzzle") not in (None, muzzle)):
+            raise ValueError("Invalid or conflicting caster muzzle: " + ident)
+        replacements[ident] = {**asset, "muzzle": muzzle}
+    return {**result, "assets": [replacements.get(asset["id"], asset) for asset in result["assets"]]}
+
+
 def build_runtime_catalogue(inventory, assets, root=ROOT):
     variants = include_user_variant_arsenal(build(inventory, assets), root)
     models = include_explicit_view_models_v251(variants, root)
-    return include_phg_arsenal_v275(include_hunt_support_arsenal(
-        include_modular_weapon_arsenal(models, root), root), root)
+    return include_caster_muzzle_registration_v2(include_phg_arsenal_v275(include_hunt_support_arsenal(
+        include_modular_weapon_arsenal(models, root), root), root), root)
 
 
 def hunt_support_receipt(result):

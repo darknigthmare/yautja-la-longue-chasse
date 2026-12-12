@@ -515,7 +515,11 @@
       ],
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 128,
+        "y": 313
+      }
     },
     {
       "id": "broken-tusk-double-bladed-spear-neca",
@@ -1617,7 +1621,11 @@
       ],
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 171,
+        "y": 512
+      }
     },
     {
       "id": "jungle-plasmacaster-blast",

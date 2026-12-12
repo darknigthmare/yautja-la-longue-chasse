@@ -384,12 +384,23 @@ const PARENTS: Readonly<Record<HunterRigBoneId, HunterRigBoneId | null>> = {
 const bindFrames = new Map<string, HunterRigFrame>();
 const retargeted = new WeakMap<HunterRigFrame, string>();
 
+/** Copy presentation metadata without losing the registration identity of a
+ * supplied custom body. Neither the caller's frame nor its bones are mutated. */
+export function withHunterRigCasterPresentationV2(frame: HunterRigFrame,
+  deployment: number, recoil: number): HunterRigFrame {
+  const next = { ...frame, casterDeployment: deployment, casterRecoil: recoil };
+  const variant = retargeted.get(frame);
+  if (variant) retargeted.set(next, variant);
+  return next;
+}
+
 /** Preserve every authored rotation and dynamic offset, replacing only the bind joint spacing. */
 function retargetRig(frame: HunterRigFrame, variant: UserHunterVariant): HunterRigFrame {
   if (!variant.bindPoints) return frame;
   const points = {} as Record<HunterRigBoneId, { x: number; y: number }>;
   const localMatrices = {} as Record<HunterRigBoneId, AffineMatrix>;
   const bones = {} as Record<HunterRigBoneId, AffineMatrix>;
+  let casterBindShift = { x: 0, y: 0 };
   for (const bone of HUNTER_RIG_BONE_ORDER) {
     const parent = PARENTS[bone], source = HUNTER_RIG_BIND_POINTS[bone];
     const parentSource = parent ? HUNTER_RIG_BIND_POINTS[parent] : { x: 0, y: 0 };
@@ -397,6 +408,17 @@ function retargetRig(frame: HunterRigFrame, variant: UserHunterVariant): HunterR
       y: points[parent].y + source.y - parentSource.y } : source;
     points[bone] = variant.bindPoints[bone] ?? inherited;
     const local = { ...frame.localMatrices[bone] };
+    if (frame.casterMountSide && bone === "casterShoulderMount") {
+      const shoulder = frame.casterMountSide === "left" ? "armFrontUpper" : "armBackUpper";
+      casterBindShift = { x: points[shoulder].x - points[bone].x, y: points[shoulder].y - points[bone].y };
+      points[bone] = { ...points[shoulder] };
+      // The native frame already moved to its canonical shoulder. Replace that
+      // displacement with this anatomy's socket; never apply the side twice.
+      local.e -= HUNTER_RIG_BIND_POINTS[shoulder].x - source.x;
+      local.f -= HUNTER_RIG_BIND_POINTS[shoulder].y - source.y;
+    } else if (frame.casterMountSide && bone.startsWith("caster") && variant.bindPoints[bone]) {
+      points[bone] = { x: points[bone].x + casterBindShift.x, y: points[bone].y + casterBindShift.y };
+    }
     if (!parent) {
       const dx = points[bone].x - source.x, dy = points[bone].y - source.y;
       local.e += local.a * dx + local.c * dy;

@@ -17,6 +17,7 @@ import {
 } from "./hunterCustomizationV180";
 import { DECAL_FIELDS_V133, DECAL_ZONES_V133, yautjaDecalV133 } from "./yautjaDecalsV133";
 import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
+import HunterPlasmacasterWorkbenchV1 from "./HunterPlasmacasterWorkbenchV1";
 import BiomaskEditions from "./BiomaskEditions";
 import BiomaskFitEditorV1 from "./BiomaskFitEditorV1";
 import BiomaskArchive from "./BiomaskArchive";
@@ -340,6 +341,7 @@ export default function HunterLookBasics({
           Aucun bonus de combat n&apos;est attribué à une pièce cosmétique non validée.</p></Hint>)}
 
         {panel("assemblies", "Pièces composées", <HunterAssembliesForgeV188 assemblies={appearance.assembliesV188} disabled={disabled} progress={assemblyProgressV188}
+          casterEditor={<HunterPlasmacasterWorkbenchV1 appearance={appearance} loadout={loadout} disabled={disabled} onChange={onChange} />}
           onChange={next => choose("assembliesV188", next)} />)}
       </div>
     </div>
