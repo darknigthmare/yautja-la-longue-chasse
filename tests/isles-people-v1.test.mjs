@@ -586,3 +586,24 @@ test('a death from another hunter of the room: the person is dead here too, with
   assert.equal(F.islesPeopleRemoteDeathV1(dead, 'mp:test'), dead);
   assert.ok('far:1' in F.islesPeopleRemoteDeathV1(state, 'far:1').killed);
 });
+
+test('people on foot keep off the traffic: nobody starts on a carriageway, and a calm minute in Midtown leaves the strollers on the pavements', () => {
+  const midtown = siteOf('4.3'), CALM_SECONDS = 60, STRAY_SHARE = 0.03;
+  const onRoad = at => { const mark = tileOf(at.x, at.z).mark; return mark === 3 || mark === 4; };
+  for (const id of ['4.3', '2.4']) {
+    const members = membersAround(siteOf(id), 200, NOON);
+    assert.ok(members.length > 10, id + ' : ' + members.length + ' personnes');
+    for (const member of members) assert.ok(!onRoad(member), id + ' : ' + member.id + ' démarre sur la chaussée');
+  }
+  // The hunter stays cloaked and still: nobody is alarmed, everybody strolls.
+  let seen = 0, strays = 0, walked = 0;
+  run(F.createIslesPeopleV1(SEED), CALM_SECONDS, () => hidden(midtown.x, midtown.z), NOON, CLEAR, state => {
+    for (const person of state.people) {
+      if (person.aboard || (person.state !== 'idle' && person.state !== 'walk')) continue;
+      seen++; if (onRoad(person)) strays++; if (person.state === 'walk') walked++;
+    }
+  });
+  assert.ok(seen > 1000 && walked > 100, seen + ' relevés, ' + walked + ' en marche');
+  if (process.env.ISLES_DEBUG) console.log('strays', strays, 'seen', seen, 'walked', walked);
+  assert.ok(strays <= seen * STRAY_SHARE, strays + ' relevés sur la chaussée sur ' + seen);
+});

@@ -358,6 +358,21 @@ function stands(map: IslesMapV1, tx: number, tz: number): boolean {
   return kind !== "ford" && kind !== "lava" && isWalkableV1(map, tx, tz);
 }
 
+/** Whether traffic runs on a tile: the asphalt of a street or a road of the network (marks 3 and 4 of the streamed world).
+ * People on foot keep off it; a crossing (mark 2) and a pavement (mark 1) are theirs. */
+function carriageway(map: IslesMapV1, tx: number, tz: number): boolean {
+  const mark = (map.sample?.(tx, tz) as {mark?: number} | undefined)?.mark;
+  return mark === 3 || mark === 4;
+}
+/** How many goals a stroller considers before staying where it is. */
+const STROLL_TRIES = 4;
+/** Whether the straight walk from (x, z) to (gx, gz) stays off the carriageways, sampled every tile. */
+function walkKeepsOffRoad(map: IslesMapV1, x: number, z: number, gx: number, gz: number): boolean {
+  const tile = map.tileMeters, steps = Math.max(1, Math.ceil(Math.hypot(gx - x, gz - z) / tile));
+  for (let i = 1; i <= steps; i++) if (carriageway(map, Math.floor((x + (gx - x) * i / steps) / tile), Math.floor((z + (gz - z) * i / steps) / tile))) return false;
+  return true;
+}
+
 /** Line of sight over the tile columns of a world with relief (the same idea as lineOfSightFreeV1, whose bush cover is an absolute height):
  * the ray must pass above every column between the two ends; bushes, reeds and crops hide `cover` metres above their ground. */
 function clearView(map: IslesMapV1, cover: number, fx: number, fy: number, fz: number, tx: number, ty: number, tz: number): boolean {
@@ -422,8 +437,8 @@ export function islesPeopleCellV1(rules: IslesPeopleRulesV1, world: IslesPeopleW
     while (pick < types.length - 1 && (roll -= table[types[pick]]) >= 0) pick++;
     heads.set(types[pick], (heads.get(types[pick]) ?? 0) + 1);
   }
-  /** A tile to start on: one can stand there and walk to a neighbour. */
-  const suits = (tx: number, tz: number) => stands(map, tx, tz)
+  /** A tile to start on: one can stand there and walk to a neighbour; nobody starts in the middle of the traffic. */
+  const suits = (tx: number, tz: number) => stands(map, tx, tz) && !carriageway(map, tx, tz)
     && RING.some(([dx, dz]) => stands(map, tx + dx, tz + dz) && Math.abs(heightAtV1(map, tx + dx, tz + dz) - heightAtV1(map, tx, tz)) <= t.stepMeters);
   const groups: IslesPeopleGroupV1[] = [];
   for (const [type, size] of heads) {
@@ -535,9 +550,17 @@ function stroll(c: StepContext, p: IslesPersonV1, reach: number, speed: number):
   if (p.state !== "idle") { p.state = "idle"; p.timer = 1 + c.random() * 4; }
   p.timer -= c.dt;
   if (p.timer > 0) return;
-  const angle = c.random() * Math.PI * 2, far = (0.3 + 0.7 * c.random()) * reach;
-  p.goalX = p.homeX + Math.sin(angle) * far; p.goalZ = p.homeZ + Math.cos(angle) * far;
-  p.state = "walk"; p.timer = 6 + reach / Math.max(0.1, speed);
+  // A walk stays on the pavement, the yard or the verge: a goal across the traffic is dropped, unless the stroller
+  // already stands on the carriageway and has to leave it.
+  const tile = c.map.tileMeters, stuck = carriageway(c.map, Math.floor(p.x / tile), Math.floor(p.z / tile));
+  for (let tries = 0; tries < STROLL_TRIES; tries++) {
+    const angle = c.random() * Math.PI * 2, far = (0.3 + 0.7 * c.random()) * reach;
+    const gx = p.homeX + Math.sin(angle) * far, gz = p.homeZ + Math.cos(angle) * far;
+    if (!stuck && !walkKeepsOffRoad(c.map, p.x, p.z, gx, gz)) continue;
+    p.goalX = gx; p.goalZ = gz; p.state = "walk"; p.timer = 6 + reach / Math.max(0.1, speed);
+    return;
+  }
+  p.timer = 1 + c.random() * 3;
 }
 
 /** Whether the person sees the hunter: within the range of the light, the cloak and the weather, inside the vision cone

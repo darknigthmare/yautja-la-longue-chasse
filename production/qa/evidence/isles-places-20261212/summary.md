@@ -195,4 +195,10 @@ L'horaire reste calculé sur l'axe de la route : arrêts, vitesses et accéléra
 avions et câbles restent sur leur ligne.
 
 Vérifié par test (`tests/isles-transport-v1.test.mjs`, 18 tests). Non vu à l'image : aucun bus n'a été capturé.
-Reste à faire pour la circulation : arrêt aux feux et aux passages piétons, piétons sur les trottoirs.
+Piétons : personne ne démarre sur la chaussée, et une promenade ne traverse plus la circulation (un but de l'autre
+côté de la chaussée est écarté ; quatre essais, sinon la personne attend). Mesuré sur une minute calme à Midtown :
+96 relevés sur la chaussée sur 19 162 (0,5 %) ; avant la règle, des gens démarraient au milieu de la rue. Les passages
+piétons restent ouverts aux piétons, mais rien ne les y conduit encore.
+
+Reste à faire pour la circulation : arrêt des véhicules aux feux et aux passages piétons, traversée des piétons aux
+passages. Non vu à l'image.
