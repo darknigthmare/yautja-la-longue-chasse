@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "version": "V288",
+  "date": "2026-12-11",
+  "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+  "status": "PASS_LOCAL_VERIFICATION",
+  "publicationScope": "Same existing PR317 branch, guarded fast-forward. Local validation does not imply remote CI success, merge or deployment.",
+  "art": {
+    "newPublicPngs": 1,
+    "newPngBytes": 709277,
+    "overrides": 3,
+    "sourcePixelClips": 2,
+    "logicalRegistrations": 24,
+    "activeUniquePngs": 22,
+    "historicalV287PngsPreserved": 6,
+    "generatedPixelsModified": false,
+    "parentPngPixelsModified": false,
+    "artStatus": "generated-review-draft",
+    "integrationPath": "art/integration.json",
+    "integrationSha256": "5f5d381bf475669feaf723e3855704998884b2ed8f15c277c3216390c2157b47",
+    "sourceClipBoundaryUncertaintyPixels": 3,
+    "rawBadBloodUpperEdgeDifferencePixels": 3
+  },
+  "node": {
+    "passed": 285,
+    "failed": 0,
+    "skipped": 0,
+    "files": 22,
+    "commandPath": "test-command.json",
+    "commandSha256": "a3dda06b3b0c2002bafcf3196c66c091bbe1777c038b5be39af42be663a56c5b",
+    "tapPath": "tests.tap",
+    "tapSha256": "faf2a147e0044296ab6e56c3b505abbdc21064dcedc5aaf8ec326d10fac27fa0",
+    "changedDuringRun": []
+  },
+  "typescript": {
+    "status": "PASS",
+    "strict": true,
+    "targets": [
+      "app/game/AnatomyTrophyGlyphV282.tsx",
+      "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+      "app/game/systems/huntTrophySpriteArtV284.ts",
+      "app/game/systems/huntTrophySpriteDataV284.ts",
+      "app/game/systems/huntTrophySpriteDataV288.ts"
+    ],
+    "loadedSources": 1128,
+    "diagnostics": 0,
+    "detailsPath": "typecheck/typescript-details.json",
+    "detailsSha256": "903d972014f82fc0dda66207fe5fafab7d19106ce38b51a847fdfa2a3042efee",
+    "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies in sequential workers. Not a full repository tsc or production build."
+  },
+  "eslint": {
+    "files": 19,
+    "errors": 0,
+    "warnings": 0,
+    "resultPath": "eslint-result.json",
+    "resultSha256": "bc35cd61e92f53aa5ccb53462bc0f69c920e45fb8659cc2fd9dc96f899734730",
+    "currentSourceSha256": {
+      "app/game/AnatomyTrophyGlyphV282.tsx": "70cc9a37a9b90b573b8c1d37f399db8e2775c29ec1ad99626876f5c509088aeb",
+      "app/game/systems/huntCorpseSourceWorkPointsV284.ts": "8fbba2bb26af9180c91d2ab7b9201950f833def0fd6db42d348996ef1e4aef0f",
+      "app/game/systems/huntTrophySpriteArtV284.ts": "959a881614752ffc9a377f3f0071547638b479c951816db8e49fd87cfc6f8a4e",
+      "app/game/systems/huntTrophySpriteDataV284.ts": "7b5709518b37123027b20cf9986aa3ed7933b53e79c161875eeea5f6463c6e76",
+      "app/game/systems/huntTrophySpriteDataV288.ts": "a5d16244810688ec00dcb7de045e18ed095d580bd63e92e1d9c93ec120c575b8",
+      "scripts/qa-hunt-trophy-conservation-v288.mjs": "8fca32c9fc110691afd9fc7dd48208c699463d2d14faca45a740f30642b41fe1",
+      "tests/browser/hunt-trophy-clips-native-v288.mjs": "f19f1828ff06ba2ddfb5ba4c022815242b5bc3cd141152958b5f6424b9916ea0",
+      "tests/browser/hunt-trophy-conservation-v288.fixture.jsx": "18c23a0e9ef0c4e8a3a10c6bc399f845195065f14d66c4404e47ba8c08eab163",
+      "tests/browser/hunt-trophy-teeth-native-v288.mjs": "e7cf324d51ade06038dc67e80221cf046b6d4deb4ea6555b51ee22f34060054b",
+      "tests/hunt-anatomy-ui-v282.test.mjs": "0d8e61031a5233d0eb7c088424fdefccc7c656ec60670a5831d61d0c330cf3d6",
+      "tests/hunt-catalogue-contract-v112.test.mjs": "bf5a8486bd7e122ed3df2169b61c1c9d87e7d0657ae219043a56d02b08b12873",
+      "tests/hunt-skinning-worksite-20261109.test.mjs": "662c63c92eec826b4eae2e827787438a9b859ec2de694c6921e5725ce122d593",
+      "tests/hunt-tooth-work-contacts-v288.test.mjs": "954215a230ad65021ae9d3c17bc0824e9f757f52a9cc5793c21fde5120ab7ac9",
+      "tests/hunt-trophy-partial-art-v286.test.mjs": "0f412d49e12f90b4fe5cc1ad5b81e28cd4395ce2d4b0f0d9e44784a6632e45e2",
+      "tests/hunt-trophy-reference-clips-v288.test.mjs": "f5f8b59c6a1ce2b3bd25e57fa8f6f0211a64689c737dfec0f0df991c2b37a57d",
+      "tests/hunt-trophy-sprite-art-v284.test.mjs": "a11549730d36aff5e8be0b5dc1033e64db57330eb2f51f7ad23869970846ad65",
+      "tests/hunt-trophy-teeth-art-v287.test.mjs": "8e924ad167e3c93622d2b5e8303db0896dcd6a851f3f2c39f49c6b25e640a807",
+      "tests/hunt-trophy-teeth-art-v288.test.mjs": "19c78664c1705e80cb366ebe9b17837c9c2c9630022cb9b9b5eb182895a1d71a",
+      "tests/user-hunter-variants.test.mjs": "4608360499df92b240eb6355669a35224b7f92c44b03f537b803c70e2bfe11dc"
+    }
+  },
+  "browser": {
+    "status": "pass",
+    "createdAt": "2026-12-11T18:27:24.946Z",
+    "chromium": "153.0.8010.0",
+    "reportPath": "conservation/attempt02/report.json",
+    "reportSha256": "e63e6c236c0ec7a1023e280a66f8edf8aa3c4f6b3ab9e470987b5972f5db01e5",
+    "externalChecks": 29,
+    "nativeChecks": 48,
+    "nativeEncounters": 6,
+    "nativeSamples": 18,
+    "sourceFingerprints": 890,
+    "registeredPngFingerprints": 22,
+    "servedAssetCount": 77,
+    "workshopSourcesBeforeNativePreload": 12,
+    "reentryMethods": [
+      "page.reload",
+      "close page, open a fresh page in the same browser context"
+    ],
+    "sourcesUnchangedDuringRun": true,
+    "pngsUnchangedDuringRun": true,
+    "errors": [],
+    "captures": [
+      {
+        "file": "01-real-return-raw.png",
+        "bytes": 849923,
+        "sha256": "2d8bba96d6d08d026b2ac3bee933f7239f281e514a219eb377713aae3c531449"
+      },
+      {
+        "file": "02-cleaning-paid-paused.png",
+        "bytes": 63701,
+        "sha256": "13655862238aa0f3381dec59f44ab74b59da2190b5a1c45836274e4228c2c6d4"
+      },
+      {
+        "file": "03-paused-after-browser-reload.png",
+        "bytes": 63662,
+        "sha256": "9f1ca03bd107a7d7484dc207b401d7b00822aa81b024be7a9a672a5a2cdbc2f8"
+      },
+      {
+        "file": "04-real-stage-cleaned.png",
+        "bytes": 865560,
+        "sha256": "8fa41ffa2735a140a934199c3ff81938f65f1d511812828acd1f1c77859d77ac"
+      },
+      {
+        "file": "07-real-stage-mounted.png",
+        "bytes": 902707,
+        "sha256": "eaf13f1e411592d4807b4980e1f4e3241a9922ab69416c2b992884e5da0d30b1"
+      },
+      {
+        "file": "08-teeth-and-jaws-permanent-reserve.png",
+        "bytes": 855524,
+        "sha256": "f02f51d483d688a3d829ffb152ee8e273e669303987ad6771f839c50c8a2d255"
+      },
+      {
+        "file": "09-permanent-reserve-after-reload.png",
+        "bytes": 859656,
+        "sha256": "8a017ead95e6b86fad01b1e44624f6f6932f7d0e74a74a8dda58c5152f64703d"
+      },
+      {
+        "file": "10-native-ground-cut-held-victory.png",
+        "bytes": 394418,
+        "sha256": "3bf79fcd3d6977fe19279cbd6f91ab52b12ad1597253976c286cfa6da4185713"
+      },
+      {
+        "file": "10-native-suspended-cut-held-victory.png",
+        "bytes": 467473,
+        "sha256": "2d99ceb34554d76b07f9d64290986e601832d63f487263f57fed6f2d18e8b0a5"
+      },
+      {
+        "file": "ingame-ground-bad-blood-duelist-cut.png",
+        "bytes": 1689167,
+        "sha256": "edf9b8867ceb3b8cb08ee8ff544dc51d5626ab773a47f49bddfe72a9f07a07cc"
+      },
+      {
+        "file": "ingame-ground-bad-blood-duelist-victory.png",
+        "bytes": 1665670,
+        "sha256": "5d9a57682e84d968f31ab17279786b7d88740e78eea88e25916be4b29468dcab"
+      },
+      {
+        "file": "ingame-ground-xeno-drone-cut.png",
+        "bytes": 1682323,
+        "sha256": "6adba9cdf1feb4e0867792470397533abf415476bd0a19d7e5301fa3cb2fa0bd"
+      },
+      {
+        "file": "ingame-ground-hell-hound-stalker-cut.png",
+        "bytes": 1628245,
+        "sha256": "6d43f857df4c5c4f549f6977cd2c7b280c0e90176fa7faffec4020b5ad0fce73"
+      },
+      {
+        "file": "ingame-suspended-bad-blood-duelist-cut.png",
+        "bytes": 1669548,
+        "sha256": "f11498faf0d741c474485c9e9ad787de5ed1bb1f765561e1c268b81dd651d486"
+      },
+      {
+        "file": "ingame-suspended-bad-blood-duelist-victory.png",
+        "bytes": 1666776,
+        "sha256": "b95983ad54026e996b1338bb5a5dba6c6c79e3e2ab8ae6c6a2dabab67b9f527d"
+      },
+      {
+        "file": "ingame-suspended-xeno-drone-cut.png",
+        "bytes": 1669473,
+        "sha256": "a9749bb864050fbd78478632d14d508e85863351541aa34f31ae5ceb41abc294"
+      },
+      {
+        "file": "ingame-suspended-hell-hound-stalker-cut.png",
+        "bytes": 1670642,
+        "sha256": "19ccd435b8cc0519ee1cfc9aba360243417d399a069bd6c80efa9b38b13aba58"
+      }
+    ]
+  },
+  "sourcePixels": {
+    "scope": "Original PNG draw versus actual trophy renderer at compensated source-pixel resolution. The 2px contour band is measured but excluded from strict RGBA equality because clipping antialiases it. Registered SHA values identify the reference; this HTMLImageElement comparison does not independently hash served bytes. No new sprite or campaign coverage is claimed.",
+    "interiorPixelCount": 23236,
+    "strictRgbaEquality": true,
+    "checks": [
+      {
+        "id": "raw-hell-hound-selected-tooth",
+        "passed": true,
+        "interiorPixels": 11919,
+        "equalInteriorPixels": 11919,
+        "maxInteriorRgbaDelta": 0,
+        "visibleExteriorPixels": 0,
+        "visiblePixelsOutsideRoi": 0,
+        "identityError": 3.470755120815738e-05,
+        "measuredAlphaBounds": {
+          "left": 392,
+          "top": 701,
+          "width": 80,
+          "height": 252
+        },
+        "boundsError": 0
+      },
+      {
+        "id": "cleaned-hell-hound-selected-tooth",
+        "passed": true,
+        "interiorPixels": 11317,
+        "equalInteriorPixels": 11317,
+        "maxInteriorRgbaDelta": 0,
+        "visibleExteriorPixels": 0,
+        "visiblePixelsOutsideRoi": 0,
+        "identityError": 2.391477732999192e-05,
+        "measuredAlphaBounds": {
+          "left": 392,
+          "top": 702,
+          "width": 80,
+          "height": 249
+        },
+        "boundsError": 0
+      }
+    ]
+  },
+  "nativeContactAndScale": [
+    {
+      "mode": "ground",
+      "speciesId": "bad-blood-duelist",
+      "expectedCrownWorldSpan": 3.514499811910691,
+      "contactErrors": [
+        0,
+        0,
+        null
+      ],
+      "visibleHeldPixels": [
+        0,
+        8,
+        9
+      ],
+      "admittedTransport": [],
+      "allChecksPassed": true
+    },
+    {
+      "mode": "ground",
+      "speciesId": "xeno-drone",
+      "expectedCrownWorldSpan": 0.16478696280635155,
+      "contactErrors": [
+        0,
+        0,
+        null
+      ],
+      "visibleHeldPixels": [
+        0,
+        0,
+        0
+      ],
+      "admittedTransport": [],
+      "allChecksPassed": true
+    },
+    {
+      "mode": "ground",
+      "speciesId": "hell-hound-stalker",
+      "expectedCrownWorldSpan": 2.2485992700968667,
+      "contactErrors": [
+        0,
+        0,
+        null
+      ],
+      "visibleHeldPixels": [
+        0,
+        2,
+        5
+      ],
+      "admittedTransport": [],
+      "allChecksPassed": true
+    },
+    {
+      "mode": "suspended",
+      "speciesId": "bad-blood-duelist",
+      "expectedCrownWorldSpan": 3.514499811910691,
+      "contactErrors": [
+        0,
+        0,
+        null
+      ],
+      "visibleHeldPixels": [
+        0,
+        8,
+        9
+      ],
+      "admittedTransport": [
+        {
+          "action": "carry",
+          "accepted": true,
+          "message": "Carcasse saisie. Marche au sol jusqu’au crochet ; dépose-la avant combat ou escalade."
+        },
+        {
+          "action": "hang",
+          "accepted": true,
+          "message": "Le geste prend du temps ; la chasse continue autour de toi."
+        }
+      ],
+      "allChecksPassed": true
+    },
+    {
+      "mode": "suspended",
+      "speciesId": "xeno-drone",
+      "expectedCrownWorldSpan": 0.16478696280635155,
+      "contactErrors": [
+        0,
+        0,
+        null
+      ],
+      "visibleHeldPixels": [
+        0,
+        0,
+        0
+      ],
+      "admittedTransport": [
+        {
+          "action": "carry",
+          "accepted": true,
+          "message": "Carcasse saisie. Marche au sol jusqu’au crochet ; dépose-la avant combat ou escalade."
+        },
+        {
+          "action": "hang",
+          "accepted": true,
+          "message": "Le geste prend du temps ; la chasse continue autour de toi."
+        }
+      ],
+      "allChecksPassed": true
+    },
+    {
+      "mode": "suspended",
+      "speciesId": "hell-hound-stalker",
+      "expectedCrownWorldSpan": 2.2485992700968667,
+      "contactErrors": [
+        0,
+        0,
+        null
+      ],
+      "visibleHeldPixels": [
+        0,
+        3,
+        5
+      ],
+      "admittedTransport": [
+        {
+          "action": "carry",
+          "accepted": true,
+          "message": "Carcasse saisie. Marche au sol jusqu’au crochet ; dépose-la avant combat ou escalade."
+        },
+        {
+          "action": "hang",
+          "accepted": true,
+          "message": "Le geste prend du temps ; la chasse continue autour de toi."
+        }
+      ],
+      "allChecksPassed": true
+    }
+  ],
+  "conservation": {
+    "donors": 3,
+    "specimens": 6,
+    "toolReceipts": 6,
+    "toolWear": 30,
+    "toolCondition": 70,
+    "returnedHonorQuote": 9,
+    "missionHonorCreditedByThisFixture": 0,
+    "jobsCompleted": 24,
+    "acceptedGestures": 90,
+    "paidMarks": 84,
+    "initialMarks": 200,
+    "remainingMarks": 116,
+    "archiveGroups": 6,
+    "archiveItemCount": 6,
+    "remainingSpecimens": 0,
+    "remainingJobs": 0,
+    "identityQualityResourceChecks": true,
+    "duplicateDeliveryAndArchiveIdempotent": true
+  },
+  "referenceAudit": {
+    "path": "references.json",
+    "sha256": "f6495f8c12875f6792e9a95c07db19c8627a8ff4e69508048a2cfb577e6327c2",
+    "workbooksRead": 3,
+    "bibleDocumentsRead": 6,
+    "parentVisualReferences": 12,
+    "trackingCsv": "suivi.csv",
+    "externalCanonicalReverification": false
+  },
+  "review": {
+    "rootVisualReview": [
+      "conservation/attempt02/07-real-stage-mounted.png",
+      "conservation/attempt02/ingame-suspended-hell-hound-stalker-cut.png"
+    ],
+    "independentReview": "Read-only cross-check confirmed all 890 source fingerprints, 22 PNGs, 17 captures, Node/TypeScript/ESLint evidence, conservation counts, 7 native environment textures and the failed-to-final matrix diagnostic; no concrete discrepancy. Suspended comparison sheet and full Bad Blood scene inspected.",
+    "independentReportSha256": "e63e6c236c0ec7a1023e280a66f8edf8aa3c4f6b3ab9e470987b5972f5db01e5"
+  },
+  "limitations": [
+    "Generated project-reference Bad Blood art remains a review draft; upper crown edge differs by about 3 source pixels and texture is not source-identical.",
+    "Hell-Hound uses exact original interior textures under an estimated contour, with about ±3 source pixels at the dark gum/enamel boundary.",
+    "The drone source crown is about 16 pixels long and remains subpixel at field scale, with no visible held pixels in these native samples.",
+    "The flattened death cells lack independently measured tooth-removal masks. Contacts mark visible mouth surfaces; no hidden roots or anatomy are invented.",
+    "Controlled encounters and starting capital; not a full campaign playthrough or complete React HUD/device/audio QA.",
+    "One cleaned illustration serves all four prepared stages.",
+    "Targeted strict TypeScript and local QA, not a local full production build.",
+    "Remote CI and runtime-inventory admission remain separate; the historical V287 candidate does not qualify V288."
+  ],
+  "previousAttempts": "diagnostics/README.md"
+}

@@ -58,3 +58,18 @@ test("each defenceless kill is a separate case, and a hunt without one leaves th
   assert.equal(twoKills.tribunalV147.infractions.length, 2);
   assert.equal(clean.tribunalV147 ?? null, save.tribunalV147 ?? null);
 });
+
+test("Hunt evidence requires the worn mask and deduplicates only the same target in the same report", () => {
+  const save = defaultSave(owner);
+  const violation = id => ({ id: "infraction:kill-defenseless-or-unworthy:" + id, label: "Code rompu", value: -15, kind: "violation" });
+  const [a,b] = [violation("colonist-a"), violation("colonist-b")];
+  const bare = { ...save, appearance: {...save.appearance, biomaskId:null} };
+  assert.equal(applyMissionResult(bare, huntResult([a])).tribunalV147 ?? null, null);
+  const first = applyMissionResult(save, huntResult([a,a,b]));
+  const cases = first.tribunalV147.infractions;
+  assert.equal(cases.length, 2);
+  assert.deepEqual(cases[0].source, {owner:"hunt-v1",missionId:mission.id,target:"colonist-a"});
+  assert.deepEqual(cases[1].source, {owner:"hunt-v1",missionId:mission.id,target:"colonist-b"});
+  const later = applyMissionResult(first, {...huntResult([a]), completedAt:"2026-12-05T11:00:00.000Z"});
+  assert.equal(later.tribunalV147.infractions.length, 3);
+});

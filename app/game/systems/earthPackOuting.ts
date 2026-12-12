@@ -52,6 +52,14 @@ export function earthPackInteraction(site: PackSite, view: EarthFieldView) {
   return null;
 }
 
+/** A signal covers at most one station. One full turn is needed to leave the passage. */
+export function earthPackRecall(view: EarthFieldView): string | null {
+  const pack = view.pack;
+  if (view.stage !== "field" || !pack || pack.safePassage || pack.disobedient === null || pack.warning !== 2 ||
+      pack.members[pack.disobedient]?.station !== 2 || Math.abs(view.x - 2) > 1) return null;
+  return `rappeler-${pack.disobedient + 1}-${view.turn}`;
+}
+
 export function advanceEarthPack(site: PackSite, view: EarthFieldView, command: EarthFieldCommand): EarthFieldView | null {
   const prior = view.pack;
   if (!prior || (view.stage !== "field" && view.stage !== "ready")) return null;
@@ -80,7 +88,15 @@ export function advanceEarthPack(site: PackSite, view: EarthFieldView, command: 
       break;
     case "wait": break;
     case "interact":
-      if (command.choice !== undefined || !earthPackInteraction(site, view)) return null;
+      if (command.choice !== undefined) {
+        if (typeof command.choice !== "string" || command.choice !== earthPackRecall(view) || disobedient === null) return null;
+        // The pack moves a single station towards shelter. The Adjutant must still clear the passage.
+        const recalled = members.map(member => ({ ...member, station: member.station + Math.sign(1 - member.station) }));
+        return { ...view, turn: view.turn + 1,
+          pack: { ...prior, order: "cacher", members: recalled, disobedient: null, warning: 0 },
+          lastEvent: `Unblooded ${disobedient + 1} reçoit ton rappel et rejoint le couvert. À toi de dégager le passage.` };
+      }
+      if (!earthPackInteraction(site, view)) return null;
       if (!safePassage) {
         safePassage = true; disobedient = null; warning = 0;
         completed.push("proteger");
@@ -118,17 +134,18 @@ export function advanceEarthPack(site: PackSite, view: EarthFieldView, command: 
 }
 
 export function earthPackInfraction(
-  visit: { contractId: string; view: EarthFieldView } | null, recordedAt: string,
+  visit: { contractId: string; view: EarthFieldView } | null, recordedAt: string, orderNumber: number, masked: boolean,
 ): RecordInfractionInputV147 | null {
   const pack = visit?.view.pack;
   const site = PACK_SITES.find(entry => entry.id === visit?.contractId);
   if (!visit || !site || visit.view.stage !== "withdrawn" || pack?.disobedient == null || pack.warning !== 0) return null;
   const member = pack.disobedient + 1;
   return { kind: "unblooded-hunts-humans", jurisdiction: "internal", recordedAt,
-    traces: [
-      {id: "prise", kind: "mask-recording", shows: "act", label: site.region + " · Unblooded " + member + " frappe sous la responsabilité de l’Adjutant."},
+    source: { owner: "earth-pack", contractId: site.id, orderNumber, member, turn: visit.view.turn },
+    traces: masked ? [
+      {id: "prise", kind: "mask-recording", shows: "act", label: site.region + " · Unblooded " + member + " frappe de sa propre initiative."},
       {id: "attaque", kind: "mask-recording", shows: "constraint", label: "Une attaque humaine précède la rupture de discipline."},
-    ],
+    ] : [],
     witnesses: [{id: "eleve-" + member, role: "pack", name: "Unblooded " + member, account: "confirms-player"}],
   };
 }

@@ -2,7 +2,10 @@
 import type { SaveGame } from "../types";
 import type { PlanetArrivalState } from "./planetArrival";
 import type { PlanetArrivalRun } from "./planetArrivalRun";
-import { applyTribunalActionV147, type HonorTribunalV147 } from "./honorTribunalV147";
+import {
+  applyTribunalActionV147, normalizeHonorTribunalV147,
+  type HonorTribunalV147, type TribunalActionV147, type TribunalTrialV147,
+} from "./honorTribunalV147";
 import {
   bindTribunalReparationHuntV147, parseTribunalReparationHuntV147,
   tribunalReparationMatchesCampaignV147, type TribunalReparationHuntV147,
@@ -78,10 +81,30 @@ function newlySettledHunt(previous: SaveGame, requested: SaveGame): boolean {
     Date.parse(newHunt.completedAt!) <= Date.parse(requested.updatedAt);
 }
 
+/** Derive one possible button press. The native reducer and canonical reader
+ * below still check the case, all receipts, the stage and the exact result. */
+function hearingAction(before: TribunalTrialV147 | null | undefined, after: TribunalTrialV147): TribunalActionV147 | null {
+  if (!before) return { type: "open-trial", infractionId: after.infractionId };
+  if (before.step === "accusation") return { type: "hear-accusation" };
+  if (before.step === "defense") {
+    const traceId = after.presentedTraceIds.find(id => !before.presentedTraceIds.includes(id));
+    return traceId ? { type: "present-evidence", traceId } : { type: "close-evidence" };
+  }
+  if (before.step === "witnesses") {
+    const witnessId = after.calledWitnessIds.find(id => !before.calledWitnessIds.includes(id));
+    return witnessId ? { type: "call-witness", witnessId } : { type: "close-witnesses" };
+  }
+  return null;
+}
+
 /** A stale ordinary write must not erase a return, lift a sanction, or revive a
  * completed trial. Explicit archive replacement keeps its separate contract. */
 export function isTribunalSaveSuccessorV147(previous: SaveGame, requested: SaveGame, currentRankThreshold: number): boolean {
   const before = previous.tribunalV147, after = requested.tribunalV147;
+  // Earth and reserve emitters append evidence only after the requested save passes
+  // this boundary. A caller cannot prefill a record and suppress their native receipt.
+  if (after?.infractions.some(i => i.source && i.source.owner !== "hunt-v1" &&
+      !before?.infractions.some(previousCase => previousCase.id === i.id))) return false;
   const oldHunt = before?.reparation?.hunt, newHunt = after?.reparation?.hunt;
   const newVerdicts = (after?.verdicts ?? []).filter(verdict =>
     !before?.verdicts.some(old => old.id === verdict.id));
@@ -113,9 +136,14 @@ export function isTribunalSaveSuccessorV147(previous: SaveGame, requested: SaveG
     });
     if (!played.ok || !same(played.tribunal, after) ||
         requested.profile.honor !== played.honor || requested.justice.declaration !== played.declaration) return false;
-  } else if (beforeAdjournedAt !== undefined && !same(before?.trial, after?.trial)) {
-    // An ordinary stale write cannot continue or replace a suspended hearing.
-    return false;
+  } else if (!same(before?.trial, after?.trial)) {
+    if (beforeAdjournedAt !== undefined || !after?.trial) return false;
+    const action = hearingAction(before?.trial, after.trial);
+    if (!action) return false;
+    const played = applyTribunalActionV147(before, action, { ...context, now: after.trial.openedAt });
+    // The reader sorts presented evidence into dossier order, even after a reverse selection.
+    return played.ok && same(normalizeHonorTribunalV147(played.tribunal), after) &&
+      requested.profile.honor === played.honor && requested.justice.declaration === played.declaration;
   }
 
   if (!same(sanctions(before), sanctions(after))) {

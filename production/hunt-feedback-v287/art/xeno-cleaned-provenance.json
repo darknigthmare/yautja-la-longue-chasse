@@ -1,0 +1,359 @@
+{
+  "version": 287,
+  "speciesId": "xeno-drone",
+  "partId": "tooth",
+  "stage": "cleaned",
+  "selectedSlot": "selected-tooth",
+  "artStatus": "generated-review-draft",
+  "source": {
+    "path": "public/game/assets/v284/hunt-trophy-art/cleaned-xeno-drone-inner-jaw.png",
+    "sha256": "34e78f5b198e60d865c7821ea2ae95ffdd406aaae32b1dd21702a2731e3c6470",
+    "bytes": 1233547,
+    "width": 1024,
+    "height": 1536,
+    "mode": "RGBA",
+    "hasAlpha": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "transparentFraction": 0.8876075744628906,
+    "maxBorderAlpha": 0,
+    "alphaBounds": {
+      "threshold": 24,
+      "left": 341,
+      "top": 136,
+      "width": 371,
+      "height": 1217
+    },
+    "contentBoundsByMinimumAlpha": {
+      "1": [
+        65,
+        71,
+        984,
+        1416
+      ],
+      "24": [
+        341,
+        136,
+        712,
+        1353
+      ],
+      "128": [
+        341,
+        136,
+        711,
+        1352
+      ],
+      "240": [
+        342,
+        137,
+        710,
+        1352
+      ]
+    },
+    "boundsConvention": "[left, top, right-exclusive, bottom-exclusive]",
+    "visibleCrownJunction": {
+      "x": 624,
+      "y": 1213,
+      "rgba": [
+        114,
+        98,
+        81,
+        253
+      ]
+    },
+    "crownTip": {
+      "x": 621,
+      "y": 1229,
+      "rgba": [
+        107,
+        101,
+        91,
+        253
+      ]
+    },
+    "crownAxisPixels": 16.278820596099706
+  },
+  "output": {
+    "path": "public/game/assets/v287/hunt-trophy-art/cleaned-xeno-drone-selected-tooth.png",
+    "sha256": "8558feb00592420ef53b3aa30df2ac8a9e70be31dcc0f3d7a1405a9594f5d01f",
+    "bytes": 309652,
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "hasAlpha": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "transparentFraction": 0.8836972088042347,
+    "maxBorderAlpha": 0,
+    "alphaBounds": {
+      "threshold": 24,
+      "left": 452,
+      "top": 279,
+      "width": 362,
+      "height": 664
+    },
+    "contentBoundsByMinimumAlpha": {
+      "1": [
+        33,
+        45,
+        1232,
+        1198
+      ],
+      "24": [
+        452,
+        279,
+        814,
+        943
+      ],
+      "128": [
+        452,
+        279,
+        813,
+        943
+      ],
+      "240": [
+        453,
+        280,
+        812,
+        942
+      ]
+    },
+    "boundsConvention": "[left, top, right-exclusive, bottom-exclusive]",
+    "visibleCrownJunction": {
+      "x": 650,
+      "y": 281,
+      "rgba": [
+        91,
+        71,
+        62,
+        251
+      ]
+    },
+    "crownTip": {
+      "x": 496,
+      "y": 941,
+      "rgba": [
+        106,
+        96,
+        81,
+        255
+      ]
+    },
+    "crownAxisPixels": 677.728559232972,
+    "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-f0ce3c9d-38e8-4eb4-9282-8068b9d9f12d.png",
+    "byteIdenticalToOriginalGeneration": true
+  },
+  "selection": {
+    "catalogueSelection": "anatomyTrophyGeometryV282.teeth(): i === 1",
+    "artConvention": "second visible near upper-row small tooth from rear left; immediately left of the first large pale upper fang",
+    "sourceRoi": {
+      "left": 616,
+      "top": 1205,
+      "width": 13,
+      "height": 27
+    },
+    "sourcePivot": {
+      "x": 624,
+      "y": 1213
+    },
+    "sourceTip": {
+      "x": 621,
+      "y": 1229
+    },
+    "sourcePivotMeaning": "visible crown/neck junction at the gum emergence, not a measured hidden anatomical root",
+    "sourceCrownAxisPixels": 16.278820596099706,
+    "visiblePixelInformation": "approximately 8–9 pixels across the crown and 16–17 pixels along its visible axis",
+    "sourcePointUncertaintyPixels": 1,
+    "hiddenAnatomicalRootVisible": false,
+    "hiddenRootInvented": false,
+    "canonicalToothNumberKnown": false
+  },
+  "registrationCandidate": {
+    "pivot": {
+      "x": 650,
+      "y": 281
+    },
+    "tip": {
+      "x": 496,
+      "y": 941
+    },
+    "imageWidth": 1254,
+    "imageHeight": 1254,
+    "alphaBounds": {
+      "threshold": 24,
+      "left": 452,
+      "top": 279,
+      "width": 362,
+      "height": 664
+    },
+    "sourcePixelsPerOutputPixel": 0.024019676276477813,
+    "rotationFromOutputToSourceRadians": -0.0438839832813005,
+    "parentSpriteId": "cleaned-xeno-drone-inner-jaw",
+    "parentRegistration": {
+      "pivot": {
+        "x": 496,
+        "y": 300
+      },
+      "tip": {
+        "x": 621,
+        "y": 1260
+      },
+      "alphaBounds": {
+        "threshold": 24,
+        "left": 341,
+        "top": 136,
+        "width": 371,
+        "height": 1217
+      },
+      "referenceHeightAtSize62": 12.727825,
+      "uprightHeightPixels": 1254.7156399833857,
+      "worldUnitsPerSourcePixelAtSize62": 0.010143991669832484
+    },
+    "outputUprightHeightPixels": 728.8876841180742,
+    "worldUnitsPerOutputPixelAtSize62": 0.00024365539606066388,
+    "referenceHeightAtSize62": 0.17759741735752943,
+    "crownAxisWorldUnitsAtSize62": 0.1651322205215329,
+    "scaleFormula": "child referenceHeight = child uprightBoundsHeight * (parent referenceHeight / parent uprightBoundsHeight) * sourceCrownAxisPixels / outputCrownAxisPixels",
+    "note": "The enlarged canvas improves sampling only. Do not normalize to a generic tooth height or to a large neighbouring fang. Values are measurement candidates for root integration, not a runtime test.",
+    "runtimeValidated": false
+  },
+  "process": {
+    "tool": "image_gen.imagegen",
+    "mode": "referenced edit",
+    "transparent_background": true,
+    "imageRetouchingAfterGeneration": false,
+    "delivery": "original generated PNG bytes copied unchanged; no cropping, resizing, recolouring or alpha cleanup of delivered asset",
+    "technicalInspectionOnly": "Separate native Canvas crops, grids and axis-aligned comparison documents display source/output pixels and do not modify any delivered PNG.",
+    "alphaNote": "Measurements at alpha≥24 describe occupied bounds. Low-alpha generated fringe pixels remain untouched; renderer must keep the original PNG."
+  },
+  "referenceEvidence": {
+    "primaryStageSource": "public/game/assets/v284/hunt-trophy-art/cleaned-xeno-drone-inner-jaw.png",
+    "sourceGuide": {
+      "path": "production/hunt-feedback-v287/art/xeno-cleaned-source-guide.png",
+      "sha256": "cc555bcaed80f914811d126dfdf4d5ee38a2f9d422664e2c880c39a1cf922197"
+    },
+    "v286PartialUsedToConfirmIdentity": {
+      "path": "public/game/assets/v286/hunt-trophy-art/cleaned-xeno-drone-inner-jaw-without-tooth.png",
+      "sha256": "0810943d03802182695cf56b5ebbe2482e5528ac6e2405e4f17b6197cbfe26ca",
+      "usedAsGenerationReference": false
+    },
+    "v286Provenance": "production/hunt-feedback-v286/art/xeno-cleaned-provenance.json",
+    "sourceMeasurementGuide": "production/hunt-feedback-v287/art/xeno-source-tooth-measurement.png",
+    "finalComparison": "production/hunt-feedback-v287/art/xeno-source-output-comparison.png",
+    "finalComparisonSha256": "f82e9674491bf6ae98ee7cdb36c72b0b637df7ea19457b517f75eefa43d49f63"
+  },
+  "review": {
+    "sourceAndOutputInspected": true,
+    "comparedAtSameMeasuredSourceAxisLength": true,
+    "singleSelectedCrownOnly": true,
+    "largeNeighbouringFangSubstituted": false,
+    "additionalJawOrTeethPresent": false,
+    "anatomicalRootFabricated": false,
+    "stageMaterialRetained": true,
+    "transparentBorderVerified": true,
+    "sourcePixelIdentityClaimed": false,
+    "filmCanonFidelityVerified": false,
+    "limits": [
+      "The authoritative tooth is only about 16–17 source pixels long; its contour and visible junction cannot support subpixel anatomical certainty.",
+      "The isolated high-resolution contour and surface are a generative reconstruction, not an exact pixel extraction. The source endpoints each carry about ±1 source pixel uncertainty.",
+      "The generated crown retains the compact selected-tooth silhouette and its own stage material, but the enlarged smoothness, edge rounding and highlight details differ from the low-resolution source.",
+      "The hidden root and socket cannot be reconstructed from this view and were intentionally not invented."
+    ],
+    "stageSpecificObservation": "Second CLEANED output restores the fuller middle/lower profile; its edge rounding and warm highlight remain a reconstruction of very few source pixels."
+  },
+  "promptRecords": [
+    "production/hunt-feedback-v287/art/xeno-cleaned-prompt.json",
+    "production/hunt-feedback-v287/art/xeno-cleaned-retry-prompt.json"
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "rejected",
+      "reason": "Compared at equal source crown-axis length, the generated middle and lower half were visibly too narrow and spear-like.",
+      "output": {
+        "path": "production/hunt-feedback-v287/art/xeno-cleaned-attempt01-rejected.png",
+        "sha256": "4a6965ec45f6e19bed8da3b1c6236d0f65b8926508bba9435733962a033fabf0",
+        "bytes": 272570,
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA",
+        "hasAlpha": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "transparentFraction": 0.8875966921799205,
+        "maxBorderAlpha": 0,
+        "alphaBounds": {
+          "threshold": 24,
+          "left": 451,
+          "top": 235,
+          "width": 356,
+          "height": 761
+        },
+        "contentBoundsByMinimumAlpha": {
+          "1": [
+            146,
+            81,
+            910,
+            1206
+          ],
+          "24": [
+            451,
+            235,
+            807,
+            996
+          ],
+          "128": [
+            451,
+            235,
+            806,
+            995
+          ],
+          "240": [
+            452,
+            236,
+            805,
+            994
+          ]
+        },
+        "boundsConvention": "[left, top, right-exclusive, bottom-exclusive]",
+        "visibleCrownJunction": {
+          "x": 669,
+          "y": 237,
+          "rgba": [
+            89,
+            70,
+            63,
+            245
+          ]
+        },
+        "crownTip": {
+          "x": 485,
+          "y": 994,
+          "rgba": [
+            85,
+            79,
+            67,
+            218
+          ]
+        },
+        "crownAxisPixels": 779.0410772225043,
+        "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-8a2c5c92-a5fd-4ae9-bf82-5b0f41626deb.png",
+        "byteIdenticalToOriginalGeneration": true
+      },
+      "inspection": "production/hunt-feedback-v287/art/xeno-source-output-comparison-attempt01.png",
+      "sourcePixelsPerOutputPixel": 0.020895972076515116
+    },
+    {
+      "attempt": 2,
+      "status": "selected-after-source-scale-review",
+      "outputSha256": "8558feb00592420ef53b3aa30df2ac8a9e70be31dcc0f3d7a1405a9594f5d01f",
+      "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-f0ce3c9d-38e8-4eb4-9282-8068b9d9f12d.png"
+    }
+  ]
+}

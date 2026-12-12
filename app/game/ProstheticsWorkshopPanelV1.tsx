@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import HunterRigPreview from "./HunterRigPreview";
+import PlayerOcularDiagramV1 from "./PlayerOcularDiagramV1";
 import { playerProstheticsVisualV1 } from "./playerProstheticsVisualV1";
 import type { HunterAppearance } from "./types";
 import {
@@ -48,6 +49,7 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
   const location = playerWorkshopLocationV1(presence);
   const blocked = disabled || pending || !supported || !location;
   const limb = state.limbs[selected];
+  const examiningEye = selected === "left-eye" || selected === "right-eye";
   const needsCare = playerLimbNeedsCareV1(limb);
   const models = PLAYER_PROSTHESIS_MODELS_V1.filter(model => playerProsthesisFitsV1(model, selected));
   const effects = playerProstheticsEffectsV1(state);
@@ -93,7 +95,7 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
       </nav>
 
       <div className={styles.diagnosis}>
-        {appearance && reconstructionVisual && <figure className={styles.reconstruction}>
+        {!examiningEye && appearance && reconstructionVisual && <figure className={styles.reconstruction}>
           <div className={styles.reconstructionStage}>
             <HunterRigPreview appearance={appearance} prostheticsVisualV1={reconstructionVisual}
               armorId="scout" showArmor={false} showNativeArmor={false} showGauntlet={false}
@@ -110,7 +112,8 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
         </figure>}
         <div className={styles.diagnosisTitle}><div><p className={styles.eyebrow}>Diagnostic</p><h3>{PLAYER_BODY_LABELS_V1[selected]}</h3></div>
           <span className={needsCare ? styles.careBadge : styles.readyBadge}>{playerLimbStatusV1(limb)}</span></div>
-        {selected.endsWith("eye") && <p className={styles.notice} data-prosthesis-ocular-appearance="unrepresented">
+        {examiningEye && <PlayerOcularDiagramV1 inspection={inspection} slot={selected} className={styles.ocular} />}
+        {examiningEye && <p className={styles.notice} data-prosthesis-ocular-appearance="unrepresented">
           Le diagnostic et les soins de cet œil sont conservés. Ce modèle ne modifie pas encore l’apparence du visage.
         </p>}
         {limb.prosthesis && <p>{playerProsthesisModelV1(limb.prosthesis.modelId)?.label} · {limb.prosthesis.reason === "elective" ? "choix volontaire" : "reconstruction"}</p>}

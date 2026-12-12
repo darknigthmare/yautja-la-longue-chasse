@@ -77,6 +77,60 @@ test('full source canvas has one uniform scale, unchanged sole origin and no sim
  assert.match(explicit,/data-preserved-body="classic"/);assert.doesNotMatch(explicit,/data-homeworld-regional-watch-v86/);
 });
 
+test('an acknowledged watch uniform never overrides an explicit source or the role and route restrictions',()=>{
+ for(const id of Object.keys(region.HOMEWORLD_REGIONS_V68)){
+  const q={...query(id),reportReceived:true};
+  const [sentinel,watch]=art.regionalWatchVariantsV86(q);
+  assert.equal(art.regionalWatchArtV86(q),watch);
+  assert.equal(art.regionalWatchArtV86({...q,assetId:sentinel.assetId}),sentinel);
+  assert.equal(art.regionalWatchArtV86({...q,assetId:'unavailable'}),null);
+  assert.equal(art.regionalWatchArtV86({...q,moving:true}),null);
+  assert.equal(art.regionalWatchArtV86({...q,resident:{...q.resident,role:'Soigneuse'}}),null);
+  assert.equal(art.regionalWatchArtV86({...q,resident:{...q.resident,route:[...q.resident.route,{x:10,y:15}]}}),null);
+  const p=art.regionalWatchPlacementV86(watch);
+  assert(Math.abs(p.top+watch.soleY*p.scale)<1e-8);
+  assert(Math.abs(p.left+watch.pivotPixels.x*p.scale)<1e-8);
+  assert(Math.abs(p.top+watch.bodyTopY*p.scale+100)<1e-8);
+ }
+});
+
+test('ten native posts keep the sentry until the report receipt and restore the local watch on reload',()=>{
+ const save=qa.load('app/game/save.ts').defaultSave('2026-10-07T18:00:00.000Z');
+ const selected=new Set();
+ for(const [id,definition] of Object.entries(region.HOMEWORLD_REGIONS_V68)){
+  // Start with a prepared investigation. Interact with the real guide, then
+  // separate the pending step from acknowledgement and JSON readback.
+  const base=region.createHomeworldRegionV68(id,'watch-report',true);
+  const guide=definition.residents.find(n=>n.id==='guide'),tracking=region.REGION_TRACK_IDS_V68.includes(id);
+  const ready=region.normalizeHomeworldRegionV68({...base,tick:7200,walked:14000,
+   actor:{...base.actor,x:guide.x,y:guide.y+95},greeted:['guide'],traces:['trail-1','trail-2','trail-3'],
+   observedTicks:tracking?90:0,eventReceipts:[tracking?'track':'survey']});
+  assert(ready,id);
+  const pending=region.stepHomeworldRegionV68(ready,{interact:true});
+  assert.equal(pending.pendingFieldEvent?.action,'report',id);
+  assert.equal(pending.reported,true);
+  assert(region.normalizeHomeworldRegionV68(pending));
+  const render=(checkpoint,guestsV150)=>qa.render('app/game/HomeworldRegionV68.tsx',
+   {save,regionId:id,checkpoint,guestsV150,onCheckpoint:()=>true,onReachCity:()=>true});
+  const [sentinel,watch]=art.regionalWatchVariantsV86(query(id));
+  const waiting=render(pending);
+  assert(waiting.includes(sentinel.src)&&!waiting.includes(watch.src),id+' pending');
+  const ack=region.acknowledgeHomeworldRegionEventV68(pending);
+  const restored=region.normalizeHomeworldRegionV68(JSON.parse(JSON.stringify(ack)));
+  assert(restored?.eventReceipts.includes('report'));
+  const current=render(restored);
+  assert(current.includes(watch.src)&&current.includes(watch.sha256)&&!current.includes(sentinel.src),id+' received');
+  assert.equal((current.match(/data-homeworld-regional-watch-v86="watcher-b"/g)??[]).length,1,id);
+  assert(current.includes('data-source-role-v86="guetteur"'));
+  selected.add(watch.src);
+  const visit=render(restored,()=>[{residentId:'watcher-b',inside:false,x:450,y:2850,moving:false,label:'En visite'}]);
+  assert(visit.includes('data-region-resident="guest-watcher-b"'));
+  assert(!visit.includes('data-homeworld-regional-watch-v86='),id+' guest');
+ }
+ assert.equal(selected.size,10);
+ assert.equal(JSON.stringify(region.HOMEWORLD_REGIONS_V68),before);
+});
+
 test('the genuine regional renderer mounts one native static watcher at the existing ground origin and preserves player/mobile actors',()=>{
  const save=qa.load('app/game/save.ts').defaultSave('2026-10-07T18:00:00.000Z');
  for(const[id,definition]of Object.entries(region.HOMEWORLD_REGIONS_V68)){

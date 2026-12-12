@@ -1,0 +1,10 @@
+BUILD_COMPLETE 887 fingerprinted inputs
+CAPTURE 01-real-return-raw.png 200 marks
+CAPTURE 02-cleaning-paid-paused.png 198 marks
+CAPTURE 03-paused-after-browser-reload.png 198 marks
+CAPTURE 04-real-stage-cleaned.png 190 marks
+CAPTURE 07-real-stage-mounted.png 130 marks
+CAPTURE 08-full-and-partial-permanent-reserve.png 130 marks
+CAPTURE 09-permanent-reserve-after-reload.png 130 marks
+PASS 22 named checks; 75 native manual gestures; 2 browser reloads; 7 new partial PNG bases; 3 native Hell-Hound samples
+REPORT /workspace/scratch/d052a02814c0/yautja-gore/production/hunt-feedback-v286/conservation/attempt02/report.json

@@ -12901,7 +12901,12 @@ function updateHuntContactRadioV1(state:GameState):void {
   for(const message of update.deliveries){
     const ally=state.enemies.find(enemy=>enemy.id===message.recipient);
     if(!ally)continue;
-    const received=receiveAiAlert(state.aiBrains[ally.id]??createAiBrain(ally.id,ally.kind),
+    // A delayed relay keeps its receipt and ACK, but cannot undo newer knowledge.
+    const brain=state.aiBrains[ally.id];
+    if(brain?.lastKnownTarget&&brain.lostContactSeconds+1e-6<state.elapsed-message.observation.observedAt)continue;
+    if(update.state.messages.some(m=>m.recipient===ally.id&&m.receivedAt!==null&&
+      m.observation.observedAt>message.observation.observedAt))continue;
+    const received=receiveAiAlert(brain??createAiBrain(ally.id,ally.kind),
       message.observation.position,[message.origin]);
     state.aiBrains[ally.id]=received.mode==="search"
       ? {...received,lostContactSeconds:Math.max(received.lostContactSeconds,state.elapsed-message.observation.observedAt)}

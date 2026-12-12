@@ -108,7 +108,11 @@ const server=createServer(async(req,res)=>{
   if(await audio.serve(req,res)||await native.serve(req,res))return;
   res.writeHead(404);res.end();
 });
-const relay=attachIslesRealtimeRelayV269(server);
+let interruptedSender=null,droppedPresentations=0;
+const relay=attachIslesRealtimeRelayV269(server,{dropPresentation(id){
+  if(interruptedSender===null||id!==interruptedSender)return false;
+  droppedPresentations++;return true;
+}});
 const report={schema:2,createdAt:new Date().toISOString(),scope:'Two complete production IslesMode scenes at 1100×800, default stream radius, actual native assets and actual local/remote vocal playback. Realtime loopback relay and real local WS server.',checks:[],captures:[],errors:[],warnings:[],sourceSha256:hashes,bundleSha256:sha(js.contents),
   crashes:[],contextEvents:[],processSamples:[],cleanups:[],
   arrangements:['Two explicit distinct equipped campaign fixtures exist before joining; no outcomes or equipment grants are injected during play.',
@@ -118,6 +122,7 @@ const report={schema:2,createdAt:new Date().toISOString(),scope:'Two complete pr
     'The isolated remote roar is checked before any local growl and ends naturally on both clients. Its received stop precedes a separately armed scenario with a second public roar and a public growl issued together; no stop or replay is injected.',
     'Each freshly mounted local WS scene receives an actual public canvas click to activate its audio through the normal gesture path; focus alone does not unlock the new GameAudio.',
     'Pulse observation latches telemetry after a completed production render without PNG encoding; captures are separate and timed. Every public transient after a capture waits for newly completed production renders.',
+    'Local pause keeps broadcasting a frozen pose. After observing the paused biomask and a fresh pose, only presentation packets from the paused player are dropped until the remote animation settles. The relay then resumes live forwarding without replay.',
     'The relay replays an actual earlier clock packet from the current eldest to verify backwards world-time correction; it never mutates simulation state.'],
   limitations:['Native avatars are depth-tested 2D modular CanvasTextures in the existing Three world.',
     'Both clients use the actual audio backend and receipt-driven native faces; this does not certify target speakers or franchise SFX fidelity.',
@@ -256,8 +261,36 @@ try{
   const afterLeap=(await state(a)).actor;assert.ok(Math.hypot(afterLeap.x-beforeLeap.x,afterLeap.z-beforeLeap.z)>5);
   check('charged leap uses the shared native rig through realtime presentation',{from:beforeLeap,to:afterLeap});
   await key(a,'press','Escape');await a.waitForFunction(()=>window.__islesV1.paused());
-  await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.fresh===false);
-  assert.equal((await peerA()).pose,'idle');assert.equal((await peerA()).maskFlashAt,-100);check('stale peer animation settles without lens or cue replay');
+  // syncHunterVisualsV3 deliberately sends frozen frames during pause. First
+  // prove that contract, then exercise expiry through real transport loss.
+  const pausedSender=await state(a);
+  await b.waitForFunction(id=>window.__islesV1.remotePresentation().peers.some(({id:sender,view})=>
+    sender===id&&view?.fresh&&view.biomask?.snapshot.paused),pausedSender.room.id);
+  const initialReceipt=(await state(b)).peers.peers[0].view.receivedAt;
+  await b.waitForFunction(previous=>{
+    const view=window.__islesV1.remotePresentation().peers[0]?.view;
+    return view?.fresh&&view.receivedAt>previous&&view.biomask?.snapshot.paused;
+  },initialReceipt);
+  interruptedSender=pausedSender.room.id;
+  let expired;
+  try{
+    await b.waitForFunction(()=>{
+      const view=window.__islesV1.remotePresentation().peers[0]?.view;
+      const actor=window.__islesV1.hunterVisuals().find(v=>v.id.startsWith('remote:'));
+      return view?.fresh===false&&actor?.pose==='idle'&&actor.maskFlashAt===-100;
+    });
+    expired=(await state(b)).peers.peers[0].view;
+    assert.equal(expired.fresh,false);assert.ok(expired.ageMs>750);
+    assert.equal((await peerA()).pose,'idle');assert.equal((await peerA()).maskFlashAt,-100);
+    assert.ok(droppedPresentations>0,'the relay must observe and drop real paused presentation packets');
+  }finally{interruptedSender=null;}
+  await b.waitForFunction(receipt=>{
+    const view=window.__islesV1.remotePresentation().peers[0]?.view;
+    return view?.fresh&&view.receivedAt>receipt&&view.biomask?.snapshot.paused;
+  },expired.receivedAt);
+  assert.equal((await state(a)).seconds,pausedSender.seconds);
+  assert.equal((await peerA()).maskFlashAt,-100);
+  check('stale peer animation settles without lens or cue replay',{droppedPresentations,ageMs:expired.ageMs});
   const beforePausedVoice=(await state(a)).audio.started;await key(b,'press','Backslash');
   await b.waitForFunction(()=>window.__islesV1.face().cue==='roar'&&window.__islesV1.face().audioAge!==null);
   await focus(a);const resumedAt=await a.evaluate(()=>performance.now());

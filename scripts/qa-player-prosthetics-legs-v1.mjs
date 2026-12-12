@@ -28,7 +28,7 @@ const report = { generatedAt: new Date().toISOString(), source: (await git(["rev
     "The mounted contact solver is inspected without a transport scene; this is not proof of a played ride.",
     "Source art is an original clan adaptation of user reference ref-12, generated-unvalidated; no Bionic/Jotun or 1:1 certification."],
   workingSources: [], tests: [], captures: [], assets: [], unavailableAssets: [], runtimeErrors: [], failedRequests: [], passed: false };
-for (const path of ["app/game/playerProstheticsVisualV1.ts", "app/game/ProstheticsWorkshopPanelV1.tsx", "app/game/HunterRigPreview.tsx", "app/game/HomeworldModularHunter.tsx",
+for (const path of ["app/game/playerProstheticsVisualV1.ts", "app/game/ProstheticsWorkshopPanelV1.tsx", "app/game/PlayerOcularDiagramV1.tsx", "app/game/HunterRigPreview.tsx", "app/game/HomeworldModularHunter.tsx",
   "app/game/homeworldTraversalAvatarV246.ts", "app/game/HuntCanvas.tsx", "app/game/userHunterPartFitV251.ts", "app/game/data/userHunterVariants.json",
   "scripts/qa-player-prosthetics-legs-v1.mjs"])
   report.workingSources.push({ path, sha256: digest(await readFile(resolve(root, path))) });
@@ -277,6 +277,10 @@ try {
   const ocular = page.locator('[data-prosthesis-ocular-appearance="unrepresented"]');
   assert.equal(await ocular.isVisible(), true);
   assert.match(await ocular.textContent(), /ne modifie pas encore l’apparence du visage/);
+  const eyeDiagram = page.locator('[data-ocular-diagram-v1="left-eye"]');
+  assert.equal(await eyeDiagram.locator('svg').isVisible(), true);
+  assert.equal(await eyeDiagram.getAttribute('data-ocular-state'), 'sound');
+  assert.equal(await eyeDiagram.locator('[data-ocular-relay-v1]').count(), 0);
   assert.equal(await page.getByRole('button', { name: 'Poser · 30 marques', exact: true }).isDisabled(), true);
   report.tests.push('The actual eye diagnosis explicitly announces absent facial representation before elective consent; the existing 30-mark offer remains consent-gated.');
   assert.deepEqual(report.runtimeErrors, []); assert.deepEqual(report.unavailableAssets, []); assert.deepEqual(report.failedRequests, []);

@@ -47,7 +47,8 @@ assert.equal(exitEffects.length, 1, 'one real post-render suspension handoff');
 function attachCaptureSession(environment) {
   const names = ['lifePathsOpen', 'captureExpeditionOpenV2', 'captureExpeditionWritePendingV2', 'captureExpeditionMessageV2',
     'captureExpeditionFailureV2', 'captureExpeditionExitRevisionV2', 'captureExpeditionCandidateRefV2',
-    'captureExpeditionFinishRefV2', 'captureExpeditionSuspendRefV2', 'pendingSocialWriteRef', 'mimicryWriteAttemptRefV276', 'nurseryWriteAttemptRef'];
+    'captureExpeditionFinishRefV2', 'captureExpeditionSuspendRefV2', 'pendingSocialWriteRef', 'planetaryWriteStateRefV1', 'planetaryWriterOwnsRefV1',
+    'planetaryClockRefV1', 'mimicryWriteAttemptRefV276', 'nurseryWriteAttemptRef'];
   const values = [], exported = [], statements = [];
   let stateIndex = 0;
   for (const name of names) {

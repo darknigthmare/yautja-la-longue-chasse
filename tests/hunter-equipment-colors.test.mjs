@@ -21,6 +21,8 @@ const common = [
   'export * from "./app/game/hunterRig.ts";',
   'export * from "./app/game/hunterNativeAccessories.ts";',
   'export * from "./app/game/producedArsenal.ts";',
+  'export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";',
+  'export { clanLeaderTentacleSourcesV266 } from "./app/game/hunterClanLeaderTentacleV266.ts";',
   'export * from "./app/game/hunterVisionV269.ts";',
   'export * from "./app/game/visionCanvas.ts";',
   'export * from "./app/game/modularWeapons.ts";',
@@ -70,7 +72,25 @@ const loaded = { exports: {} };
 new Function("require", "module", "exports", dom.outputFiles[0].text)(createRequire(import.meta.url), loaded, loaded.exports);
 const renderer = loaded.exports;
 
-test("the actual DOM sends equipped default models, including modular parts, pairs and gear, to source-sized colour composition while aiming", () => {
+// As in produced-arsenal-render.test.mjs, SSR models a completed image owner
+// for structural checks. The pending Lasershot render below keeps the real hook.
+const readyImageRecovery = {
+  status: "ready", error: null, pending: false, attempt: 0,
+  imageFor: () => undefined, invalidate: () => {}, retry: () => {},
+};
+function renderedMatrix(transform) {
+  const match = /^translate\(([-\d.e+]+)%, ([-\d.e+]+)%\) matrix\(([^)]+)\)$/.exec(transform);
+  assert.ok(match, transform);
+  const values = match[3].split(",").map(Number);
+  assert.equal(values.length, 6);
+  const [a,b,c,d,x,y] = values;
+  assert.ok([...values, Number(match[1]), Number(match[2])].every(Number.isFinite));
+  assert.equal(x, 0); assert.equal(y, 0);
+  return { a,b,c,d, e: Number(match[1]) * renderer.HUNTER_RIG_CANVAS.width / 100,
+    f: Number(match[2]) * renderer.HUNTER_RIG_CANVAS.height / 100 };
+}
+
+test("the actual DOM sends equipped ready models and complete pending masters to source-sized colour composition while aiming", () => {
   for (const entry of renderer.PRODUCED_ARSENAL) {
     const save = renderer.defaultSave("2026-12-07T10:00:00.000Z");
     Object.assign(save, confirmedBadlandsEraFixtureV1(renderer, save.createdAt));
@@ -80,13 +100,40 @@ test("the actual DOM sends equipped default models, including modular parts, pai
     const equipped = renderer.equipProducedArsenal(save, entry.id);
     assert.equal(equipped.ok, true, entry.id);
     const current = equipped.save;
+    const visuals = renderer.producedArsenalVisualsFor(current.appearance, entry.binding.id);
+    const lasershot = visuals.find(visual => renderer.hunterLasershotVisualV258(visual));
+    const rigFrame = lasershot ? renderer.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: -.24 }) : undefined;
+    const props = { appearance: current.appearance, armorId: current.loadout.armorId,
+      weaponIds: current.loadout.weaponIds, gearIds: current.loadout.gearIds,
+      bladesExtended: true, aiming: true, rigFrame,
+      optionalImageRecoveryV259: { equipment: readyImageRecovery, lasershot: readyImageRecovery } };
+    if (lasershot) {
+      const sources = renderer.hunterLasershotAssetsV258(lasershot);
+      assert.equal(sources.length, 10);
+      assert.equal(new Set(sources.map(source => source.src)).size, 10);
+      const decoded = new Map(sources.map(source => [source.src, {
+        complete: true, naturalWidth: source.width, naturalHeight: source.height }]));
+      props.optionalImageRecoveryV259.lasershot = { ...readyImageRecovery, imageFor: src => decoded.get(src) };
+      assert.equal(renderer.hunterLasershotImagesReadyV258(lasershot, src => decoded.get(src)), true);
+      renderer.records.length = 0;
+      const pending = renderToStaticMarkup(createElement(renderer.HunterRigPreview, { ...props, optionalImageRecoveryV259: undefined }));
+      assert.equal(/data-rig-slot="body-hand-back"/.test(pending), true, "pending matches /data-rig-slot=\"body-hand-back\"/");
+      assert.equal(/data-modular-model="lasershot-cyber-claw"/.test(pending), false, "pending excludes /data-modular-model=\"lasershot-cyber-claw\"/");
+      assert.equal(renderer.records.filter(record => sources.some(source => source.src === record.src)).length, 0);
+    }
     renderer.records.length = 0;
-    renderToStaticMarkup(createElement(renderer.HunterRigPreview, { appearance: current.appearance,
-      armorId: current.loadout.armorId, weaponIds: current.loadout.weaponIds, gearIds: current.loadout.gearIds,
-      bladesExtended: true, aiming: true }));
-    for (const visual of renderer.producedArsenalVisualsFor(current.appearance, entry.binding.id)) {
+    const markup = renderToStaticMarkup(createElement(renderer.HunterRigPreview, props));
+    for (const visual of visuals) {
       const kit = renderer.modularWeaponKit(visual.id);
-      const sources = kit ? kit.parts.map(part => ({ src: part.src,
+      // Its separate V266 decoder is still pending in SSR: keep one whole,
+      // source-sized coloured master, never a partly decoded seven-piece chain.
+      const tentacleSources = renderer.clanLeaderTentacleSourcesV266(visual);
+      if (tentacleSources.length) {
+        assert.equal(tentacleSources.length, 7);
+        assert.equal(renderer.records.filter(record => tentacleSources.some(source => source.src === record.src)).length, 0);
+        assert.equal(renderer.records.filter(record => record.src === visual.src).length, 1);
+      }
+      const sources = kit && !tentacleSources.length ? kit.parts.map(part => ({ src: part.src,
         placement: { x: 0, y: 0, width: part.sourceRect.width, height: part.sourceRect.height } }))
         : [{ src: visual.src, placement: renderer.producedArsenalRigPlacement(visual).placement }];
       for (const { src, placement } of sources) {
@@ -99,6 +146,31 @@ test("the actual DOM sends equipped default models, including modular parts, pai
         assert.equal(record.style.transform, record.base.props.style.transform, `${src}: native pivot`);
         assert.equal(record.style.zIndex, record.base.props.style.zIndex, `${src}: depth`);
         assert.equal(record.style.opacity, record.base.props.children.props.style.opacity, `${src}: opacity`);
+      }
+      if (renderer.hunterLasershotVisualV258(visual)) {
+        assert.ok(kit);
+        assert.equal(kit.parts.length, 9);
+        const records = renderer.records.filter(record => kit.parts.some(part => part.src === record.src));
+        assert.equal(records.length, 9, "one articulated claw, never two");
+        assert.equal(new Set(records.map(record => record.src)).size, 9);
+        assert.equal(renderer.records.filter(record => record.src === visual.src).length, 0, "no duplicate master");
+        assert.equal(/data-rig-slot="body-hand-back"/.test(markup), false, "markup excludes /data-rig-slot=\"body-hand-back\"/");
+        const registration = renderer.hunterLasershotRegistrationV258(visual, rigFrame);
+        assert.ok(registration);
+        const base = renderer.multiplyAffine(renderer.relativeBoneMatrix(rigFrame,
+          renderer.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 }), "handBack"),
+          renderer.multiplyAffine(registration, renderer.producedArsenalRigPlacement(visual).sourceToRig));
+        for (const { part, matrix } of renderer.solveModularWeapon(kit)) {
+          const matching = records.filter(record => record.src === part.src);
+          assert.equal(matching.length, 1, part.src);
+          const actual = renderedMatrix(matching[0].style.transform);
+          const expected = renderer.multiplyAffine(base, matrix);
+          for (const key of ["a", "b", "c", "d", "e", "f"])
+            assert.ok(Math.abs(actual[key] - expected[key]) < 1e-8, part.src + ":" + key);
+          assert.ok(Math.abs(Math.hypot(actual.a, actual.b) - 72 / 1189) < 1e-8, part.src + ": native x scale");
+          assert.ok(Math.abs(Math.hypot(actual.c, actual.d) - 72 / 1189) < 1e-8, part.src + ": native y scale");
+          assert.equal(matching[0].style.opacity, 1);
+        }
       }
     }
   }
@@ -125,7 +197,7 @@ test("the actual hunting painter keeps native registration and opacity when repa
       const runtime = runInNewContext(`${compiled}\n({${functions.join(",")}})`, {
         ...api, HUNTER_BIND_FRAME: bind,
         nativeHunterColorCanvasSource(source, options) { paints.push({ source, options }); return coloredImage; },
-      });
+      }, { displayErrors: false });
       const frame = api.solveHunterRig({ pose: "run", phase: .3, facing, aimAngle: -.2 });
       const bone = family === "plasma-caster" ? "casterCannon" : family === "wristblades" ? "armBackLower" : family === "netgun" ? "pelvis" : "handFront";
       const runs = [];

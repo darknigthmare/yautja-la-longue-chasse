@@ -1,6 +1,6 @@
 import { PIT_CAMPAIGN_RIVALS, type PitCampaignRival } from "./pitCampaignRivals";
 import type { PitCombatState, PitInput } from "./pitCombat";
-import { PIT_CAREER_TITLES } from "./pitCampaignCareerSave";
+import { PIT_CAREER_RULES_VERSION, PIT_CAREER_TITLES } from "./pitCampaignCareerSave";
 export type { PitCampaignRival } from "./pitCampaignRivals";
 
 export type PitCareerKind = "duel" | "relay" | "melee" | "champion";
@@ -15,6 +15,40 @@ export const PIT_CAREER_EVENTS: PitCareerEvent[] = PIT_CAREER_TITLES.flatMap((_,
     { index: rank * 3 + 2, tier, kind: "champion", rivals: five.slice(4, 5) },
   ];
 });
+
+export interface PitCareerAttempt {
+  eventIndex: number;
+  rules: typeof PIT_CAREER_RULES_VERSION;
+  leg: number;
+  hp?: number;
+  replay: boolean;
+  phase: "fight" | "between" | "lost" | "earned" | "unsaved" | "leave";
+}
+
+export function startPitCareerAttempt(completed: number, eventIndex: number): PitCareerAttempt | null {
+  if (!Number.isInteger(completed) || completed < 0 || completed > PIT_CAREER_EVENTS.length ||
+      !Number.isInteger(eventIndex) || eventIndex > completed || !PIT_CAREER_EVENTS[eventIndex]) return null;
+  return { eventIndex, rules: PIT_CAREER_RULES_VERSION, leg: 0, replay: eventIndex < completed, phase: "fight" };
+}
+
+/** A relay leg never writes a partial win. Only the last verdict can reach the campaign. */
+export function pitCareerVerdict(attempt: PitCareerAttempt, won: boolean, health: number): PitCareerAttempt {
+  if (attempt.phase !== "fight") return attempt;
+  const event = PIT_CAREER_EVENTS[attempt.eventIndex];
+  if (!won) return { ...attempt, phase: "lost" };
+  if (event.kind === "relay" && attempt.leg + 1 < event.rivals.length) {
+    if (!Number.isFinite(health) || health <= 0) return { ...attempt, phase: "lost" };
+    return { ...attempt, hp: health, leg: attempt.leg + 1, phase: "between" };
+  }
+  return { ...attempt, phase: attempt.replay ? "earned" : "unsaved" };
+}
+
+export function confirmPitCareerVerdict(attempt: PitCareerAttempt, onWin: (index: number, rules: number) => boolean): PitCareerAttempt {
+  if (attempt.phase !== "unsaved" || attempt.replay || attempt.rules !== PIT_CAREER_RULES_VERSION) return attempt;
+  const event = PIT_CAREER_EVENTS[attempt.eventIndex];
+  if (!event || attempt.leg !== (event.kind === "relay" ? event.rivals.length - 1 : 0)) return attempt;
+  return onWin(attempt.eventIndex, attempt.rules) ? { ...attempt, phase: "earned" } : attempt;
+}
 
 export function preparePitCareerDuel(state: PitCombatState, duel: PitCareerDuel): PitCombatState {
   const [player, rival] = state.fighters;

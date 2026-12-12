@@ -2,6 +2,8 @@
 
 Base : I2e `e3d1429aeec95a88b6065b14419d67d808d7ac2e`. Lot séparé du premier gel de qualification. Les deux matières, trois gestes, usure 5 → 4 et tranchant conservé restent des réglages originaux du jeu, sans valeur canonique revendiquée.
 
+Le [dossier du service V1](field-tool-service-v1-20261210.md) conserve les recettes, les gestes et ses garanties historiques. Le présent contrat V2 précise le poste réel des routes UI et la prise en charge située d’une ancienne commande sans poste.
+
 ## Postes réellement raccordés
 
 - Homeworld : `market-armory/market-service` et `deep-forge/forge-service`. Le checkpoint du propriétaire est résolu par le moteur existant : niveau, porte extérieure, sol praticable et proximité du point natif.
@@ -21,6 +23,10 @@ La source `3a246356fb327486d7405e6f87aa2a5726ea2a79` a passé [156 tests, lint c
 L’audit des entrées a relevé un défaut supplémentaire : lors d’une nouvelle visite à un artisan déjà salué, la marche jusqu’au comptoir n’était pas enregistrée avant l’ouverture d’armory ou customization. Le poste V2 lisait alors le checkpoint d’entrée de salle, trop éloigné. Ces deux services exigent désormais la confirmation du checkpoint avant de fermer le dialogue et d’ouvrir leur panneau, comme medbay.
 
 La suite conserve les 156 cas précédents et ajoute une régression sur le vrai bouton extrait par AST, persistAction et recordLocationV77. Elle simule la marche du spawn au poste avec le planner, le moteur et les collisions natifs, puis utilise le writer et le rechargement réels. Un refus d’écriture conserve le dialogue et les données, sans ouverture ni débit ; la réussite conserve l’ordre checkpoint, fermeture, ouverture et le poste durable exact. Cette régression qualifie ce raccordement extrait ; elle ne constitue pas un parcours GameClient monté ou un voyage joué. Le workflow reste propre à la branche isolée, avec lint ciblé et typecheck global.
+
+La source finale isolée `8782a9898e3e9e8f8746c972a44dd0ea3d005c02` a reçu sa [qualification dédiée](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48700772192). Ces résultats appartiennent à cette source ; ils ne qualifient pas automatiquement une composition ultérieure. Les positions et états sont préparés, et le GameClient complet n’est pas monté par cette recette.
+
+Le périmètre R7 et les prérequis ouverts restent consignés dans [SYS08-R6 — armes, modules, usure et récupération](../campagne/approfondissement-systemique-20261207/SYS08-ARMES-MODULES-USURE-RECUPERATION-R6-20261208.md) et [SYS09-R3 — économie, provenance et ateliers](../campagne/approfondissement-systemique-20261207/SYS09-ECONOMIE-PROVENANCE-ATELIERS-R3-20261208.md). Les deux entrées R7 sont partiellement implémentées pour le seul Field Tool et son paiement/devis ; leurs autres prérequis restent ouverts. Ce raccord n’établit pas une chaîne universelle des armes ou de leurs transports.
 
 ## Limites conservées
 

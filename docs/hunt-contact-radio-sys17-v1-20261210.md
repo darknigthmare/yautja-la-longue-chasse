@@ -1,8 +1,25 @@
-# SYS17 — radio locale et mémoire de contact, première tranche
+# SYS17 — radio locale, relais et mémoire de contact
+
+## Relais de terrain du 12 décembre 2026
+
+Dans la chasse de Vey, un garde placé hors de portée du premier témoin peut désormais rejoindre la recherche par l’intermédiaire d’un allié équipé. Chaque garde relaie au moment où il reçoit son premier exemplaire du rapport. La réception peut précéder le retour de l’accusé. Le groupe conserve le point vu et l’heure de cette observation même lorsque le témoin quitte la scène. Si le chasseur a bougé, le garde lointain peut donc fouiller un endroit vide. Un rapport en retard ne remplace pas un souvenir plus récent.
+
+- Chaque trajet demande 0,8 seconde de simulation, puis 0,4 seconde pour son propre accusé. Une coupure interrompt uniquement la préparation du trajet concerné. Le témoin demeure `observation.observerId`, l’émetteur immédiat devient `origin` et la révision reste 1.
+- Le premier trajet porte `relayHops: 0`. Jusqu’à quatre retransmissions supplémentaires sont possibles, chacune limitée aux acteurs vivants, actifs, équipés et de la même faction à 540 unités ou moins. Un rapport ne revient jamais à son témoin. En cas de chemins concurrents, le premier envoi réservé dans l’ordre du registre est conservé. Une route interrompue garde sa réservation.
+- Une réception n’ouvre qu’un seul envoi par couple observation et destinataire. Les 64 places du registre restent partagées entre premiers envois et relais. À saturation, les envois excédentaires sont refusés et les reçus restent conservés. Une ancienne sauvegarde sans `relayHops` garde ses paquets historiques en trajet direct, y compris ceux en vol.
+- Les deux décodeurs natifs vérifient le reçu antérieur de chaque émetteur, l’heure exacte de transmission, le nombre de sauts et le contenu du rapport. Le chargement ne réémet aucun reçu. La découverte des corps V112 garde son propre circuit.
+
+### Exercice vérifiable
+
+La recette `node scripts/qa-hunt-contact-radio-v1.mjs` place quatre gardes ordinaires de Vey sur un terrain plat, sans déplacement des gardes ni dégâts. A émet vers B et C. D est à 830 unités de A, 610 de B et 390 de C. Le test exige que C transmette le même rapport à D et que D y réagisse. Les actions de pause, déplacement du joueur et reprise depuis un vrai point sérialisé utilisent toujours HuntCanvas. Les tests Node couvrent aussi deux routes concurrentes, les quatre sauts, les refus de reprise et une ancienne sauvegarde.
+
+Cette suite avance `SYS17-R2-01`, `02`, `03`, `05` et `10`. Elle reste partielle. Les quatre réseaux de site, le relais fixe destructible, la saturation visible et son attente différée, les réserves finies, la distribution de secteurs et la mémoire entre visites restent ouverts, ainsi qu’AUD-07.
+
+## Première tranche historique
 
 10 décembre 2026. Base : `dac4b49f5c829aacbedc3a52392bedd7a5197aad`, même code applicatif que H. Ce lot reste autonome de la phase 1 et ne clôt pas AUD-07.
 
-## Comportement raccordé
+### Comportement raccordé à l’époque
 
 Le producteur est la vraie décision `stepAiBrain` de `HuntCanvas.tsx`. Seul un contact direct actuel peut émettre un nouveau rapport radio. Les acteurs doivent déjà disposer de l'équipement reconnu par `enemyUsesContactRadio`, appartenir à la même faction et rester dans les 540 unités locales. Cette politique historique d'équipement n'est pas étendue aux acteurs originaux des scènes ni à toute une espèce.
 
@@ -12,7 +29,7 @@ La voix garde son événement sonore réel. En l'absence d'un envoi radio autori
 
 Le propriétaire est `GameState.contactRadioV1`, capturé et restauré avec les mêmes acteurs et cerveaux. Les deux décodeurs natifs vérifient run, scène, temps, contenu et accusés. Une archive ancienne sans cette clé démarre avec un registre vide. Une réception historique peut survivre au départ de ses acteurs sans les recréer ; un envoi encore en attente exige des endpoints connus et équipés.
 
-## Parcours existant à examiner
+### Parcours existant à examiner
 
 1. Entrer dans la chasse de Vey depuis la campagne, puis approcher un groupe humain réellement équipé.
 2. Provoquer une observation locale, rompre le contact et observer la recherche du groupe sur la dernière information reçue.
@@ -20,7 +37,7 @@ Le propriétaire est `GameState.contactRadioV1`, capturé et restauré avec les 
 
 Ces étapes décrivent le raccord de production. La recette automatisée déclare séparément ses acteurs et conditions initiales ; elle ne prétend pas avoir joué tout le parcours de campagne.
 
-## Périmètre Bible et limites
+### Périmètre Bible et limites du 10 décembre
 
 Les lignes `SYS17-R2-01`, `02`, `03`, `05` et `10` du [registre R2](campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-R2-20261208.csv) sont `not-implemented` dans la base. Ce lot en traite seulement la radio locale, sans cellule collective ni graphe général. Leur statut maximal après intégration et preuve reste `partially-implemented`.
 
@@ -28,7 +45,7 @@ Le registre conserve au plus 64 paquets par sortie, sans éviction : à saturati
 
 Restent à produire : les deux postes authored d'AUD-07, le relais destructible, les canaux câblés/caméras/messagers, les quatre graphes R2, les rondes manquées, les réserves finies et leur marche, la mémoire de site entre visites et l'affichage de l'accusé à l'émetteur. `SYS17-R2-06` et `08` restent hors lot. Les découvertes de corps V112 et les exercices V115/V144 gardent leurs propriétaires.
 
-## Preuves
+### Preuves de la première tranche
 
 - `tests/hunt-contact-radio-v1.test.mjs` : paquets, interruptions, accusés exacts, reprise stricte et plafond.
 - `tests/hunt-contact-radio-runtime-v1.test.mjs` : vrais constructeurs/décisions/réception de HuntCanvas, vieillissement, refus de retransmission sans vue, priorité à la perception propre, capture/restauration et deux décodeurs.

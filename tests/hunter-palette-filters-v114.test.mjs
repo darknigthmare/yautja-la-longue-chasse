@@ -21,10 +21,7 @@ const declared = type => {
   return [...definition[1].matchAll(/"([^"]+)"/g)].map(match => match[1]).sort();
 };
 
-// Retained V114 fallback entries remain valid legacy save inputs. V115
-// converts exactly these aliases to explicit chromatic fields; they are not
-// additional selectable members of the original three-value base tint types.
-// Skin tones have subsequently been promoted to a full authored catalogue.
+// These historic aliases are declared again and still migrate to explicit colors.
 const legacyAliases = {
   HunterSkinId: { field: "skinId", target: "skinHex", values: {
     "moss-mottle": "#677b4b", "copper-mottle": "#a35a3e", "sand-mottle": "#b2a17a",
@@ -44,12 +41,9 @@ for (const [type, filters] of [
   ["ArmorTintId", HUNTER_ARMOR_FILTERS_V114],
 ]) test(`every declared ${type} and retained migration alias has a finite visible filter`, () => {
   const current = declared(type), aliases = Object.keys(legacyAliases[type].values);
-  if (type === "HunterSkinId") {
-    assert.ok(aliases.every(id => current.includes(id)), "promoted skin tones remain selectable");
-    assert.equal(new Set(current).size, current.length, "skin catalogue ids must be unique");
-  } else {
-    assert.ok(aliases.every(id => !current.includes(id)), "migrated aliases do not expand the active base tint type");
-  }
+  assert.ok(aliases.every(id => current.includes(id)), "historic aliases must remain declared");
+  assert.equal(new Set(current).size, current.length, "palette ids must be unique");
+  if (type !== "HunterSkinId") assert.equal(current.length, 7);
   // Keep exact equality: an invented or silently missing entry still fails.
   assert.deepEqual(Object.keys(filters).sort(), [...new Set([...current, ...aliases])].sort());
   for (const [id, value] of Object.entries(filters)) {

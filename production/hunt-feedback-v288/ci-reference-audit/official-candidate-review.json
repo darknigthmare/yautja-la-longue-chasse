@@ -1,0 +1,275 @@
+{
+  "sourceCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+  "artifactId": 16552393513,
+  "workflowRunId": 48825876721,
+  "candidateSha256": "8327f0d2bcf0ee73ea9daebccda6106498d0391c308df17201cde69bf567aba5",
+  "changedAndAddedGitReadbacks": [
+    {
+      "path": ".github/workflows/gameplay-cloud-v94.yml",
+      "kind": "changed",
+      "sha256": "a02f03c19d07dac8d33f6acb387aa0a626abf347165e388255ba7256b6da1791",
+      "bytes": 9111
+    },
+    {
+      "path": "app/game/AnatomyTrophyGlyphV282.tsx",
+      "kind": "added",
+      "sha256": "dc0122ecd25cefd10e8acfadad49ef72541040f642390c68c780f7ba333b78da",
+      "bytes": 3039
+    },
+    {
+      "path": "app/game/ConservationPanelV112.tsx",
+      "kind": "changed",
+      "sha256": "649f1a3c9eed2b2b5313ab36e8d60e40bebed1d546f92b11c48e9acd4d86eee8",
+      "bytes": 12080
+    },
+    {
+      "path": "app/game/ConservationSpecimenV271.tsx",
+      "kind": "changed",
+      "sha256": "1b1a66b91bdf4fbfdbff27bf2f421c0a994a13ffdf65d1d2623c9055af424a4a",
+      "bytes": 8934
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "kind": "changed",
+      "sha256": "85e6a68cb2afca396e40eb6facc5651cc0c1070e860fe09d051fda39ee0de006",
+      "bytes": 1056129
+    },
+    {
+      "path": "app/game/HuntRitesMenuV77.tsx",
+      "kind": "changed",
+      "sha256": "3e75f9a29ade14b769269667906858356543486e82540ff945c4a514fdc9b138",
+      "bytes": 16735
+    },
+    {
+      "path": "app/game/HunterPieceForgeV146.tsx",
+      "kind": "changed",
+      "sha256": "4c1218014f9c84b38b5d7d349a966bddaffd8dcfe732860929436976ede9e275",
+      "bytes": 74491
+    },
+    {
+      "path": "app/game/isles/islesFieldcraftV268.ts",
+      "kind": "changed",
+      "sha256": "01097d752adf2e126df78c8e2b3f444eda3c2f0d13b6a5b3e35f384acec0590c",
+      "bytes": 30294
+    },
+    {
+      "path": "app/game/systems/anatomyCatalogueDataV282.ts",
+      "kind": "added",
+      "sha256": "3a152b45451edb02bff65a380e17ce2e031a0639c428eeeb9c088b3218625c32",
+      "bytes": 9703
+    },
+    {
+      "path": "app/game/systems/anatomyHarvestV112.ts",
+      "kind": "changed",
+      "sha256": "b79d9a10c5ddc1d83255b0b650904849d11d82dcc4b78171cc2929b4310e2eb4",
+      "bytes": 7475
+    },
+    {
+      "path": "app/game/systems/anatomyProfilesV282.ts",
+      "kind": "added",
+      "sha256": "24175fd7645b0d88c5077612f80b153b062829d6d8f2606efd952647556a11e4",
+      "bytes": 20996
+    },
+    {
+      "path": "app/game/systems/anatomyTrophyGeometryV282.ts",
+      "kind": "added",
+      "sha256": "977f2b92bbb2595cbabb3cd8a4994ea93dc0cf949896aa76d29cd66509a85b46",
+      "bytes": 22058
+    },
+    {
+      "path": "app/game/systems/harvestInventoryV112.ts",
+      "kind": "changed",
+      "sha256": "304d90c62970fb9c36f2e84f9807c9198531d0f80e77f53f561ca83504d49cb5",
+      "bytes": 25486
+    },
+    {
+      "path": "app/game/systems/huntAnatomyPoseV282.ts",
+      "kind": "added",
+      "sha256": "3ec8a930028706b89b7bf3b26d705b503f465c7b3058d7b19cc310623d611279",
+      "bytes": 11789
+    },
+    {
+      "path": "app/game/systems/huntAnatomyTrophyV282.ts",
+      "kind": "added",
+      "sha256": "ae2f36993e98532957b1ff5f7e172b4288282c13cffa5a84dbe5ae1abf51536f",
+      "bytes": 3380
+    },
+    {
+      "path": "app/game/systems/huntCorpseSourceFallbackV283.ts",
+      "kind": "added",
+      "sha256": "681d2612f01c3b241ff2b6e71e237a5fb9f01532d97dc105d12f41f57673e3df",
+      "bytes": 12780
+    },
+    {
+      "path": "app/game/systems/huntCorpseSourceFragmentsV283.ts",
+      "kind": "added",
+      "sha256": "a2095d0ae873d6e4120ad200a6f5af56bb36af64a39d1429e4a3d824714f9fd1",
+      "bytes": 13794
+    },
+    {
+      "path": "app/game/systems/huntCorpseSourceMasksV282.ts",
+      "kind": "added",
+      "sha256": "08acf1bc4fbefc468c6725a599bc8d937e4802d828688644589c6004c11640df",
+      "bytes": 8604
+    },
+    {
+      "path": "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+      "kind": "added",
+      "sha256": "78a2bd4a1d756a80c53badf12f2111d5263be1e18873723c242a912f16fcd80c",
+      "bytes": 2989
+    },
+    {
+      "path": "app/game/systems/huntFieldPresentationV112.ts",
+      "kind": "changed",
+      "sha256": "d03d39af69384ff5efb8c9a8807c3ba76804e12499ebecadc632629de10479a0",
+      "bytes": 22834
+    },
+    {
+      "path": "app/game/systems/huntFieldworkPresentationV272.ts",
+      "kind": "changed",
+      "sha256": "1a67fd096bac5523207c9634eecb3d6dc7781c2d40701c18f5f35578ba757776",
+      "bytes": 9643
+    },
+    {
+      "path": "app/game/systems/huntFieldworkPresentationV281.ts",
+      "kind": "changed",
+      "sha256": "02596be590cc36d9eedad2f994a3fbe54d34638c2c91e02706993e84c3751c44",
+      "bytes": 20078
+    },
+    {
+      "path": "app/game/systems/huntFieldworkPresentationV282.ts",
+      "kind": "added",
+      "sha256": "6892c5bfaf1d65af16a1eac433d19760389780b211241e65f6bc7328c005e2d5",
+      "bytes": 4888
+    },
+    {
+      "path": "app/game/systems/huntHumanPartMasksV282.ts",
+      "kind": "added",
+      "sha256": "1e3fcb8e2335f05c3389e2f0d3f6407f2edb92e2b219f1bf966351bcd82244b3",
+      "bytes": 1744
+    },
+    {
+      "path": "app/game/systems/huntRiteMethodsV281.ts",
+      "kind": "changed",
+      "sha256": "d43bce4b80868808c1dc4e146a06f376c9d8e8be3f3ef3e5cb27d7f95c7f4200",
+      "bytes": 3703
+    },
+    {
+      "path": "app/game/systems/huntRitesRuntimeV77.ts",
+      "kind": "changed",
+      "sha256": "74307af6d3c5fc2b81390eeacce6a7100be7ad9b258ca4b1e8ee579b61966ac9",
+      "bytes": 24493
+    },
+    {
+      "path": "app/game/systems/huntRitualPresentationV270.ts",
+      "kind": "changed",
+      "sha256": "2546939ce56934f4cf0fd1f5f058f17ff8b2dbda58859fe96417b4e430f1eea1",
+      "bytes": 28247
+    },
+    {
+      "path": "app/game/systems/huntSuspendedSourceV283.ts",
+      "kind": "added",
+      "sha256": "635afdcd97d71948fe1a86a99b36bd55e49757958817a946e4acbb8075866895",
+      "bytes": 11973
+    },
+    {
+      "path": "app/game/systems/huntTrophyPartsV281.ts",
+      "kind": "changed",
+      "sha256": "254d41a25eaa3cdd61f2c2fe1d22e677becd82661d61a0e478f126af0402d243",
+      "bytes": 4534
+    },
+    {
+      "path": "app/game/systems/huntTrophySpriteArtV284.ts",
+      "kind": "added",
+      "sha256": "a76668f2ebb08feafd24776f8e2d1bc624f5752bf712e93e771a75ed10172e90",
+      "bytes": 10943
+    },
+    {
+      "path": "app/game/systems/huntTrophySpriteDataV284.ts",
+      "kind": "added",
+      "sha256": "91f2f0158f87ba64928cf3c25db6102216218498702f6ed5c4e3b260184eb954",
+      "bytes": 5227
+    },
+    {
+      "path": "app/game/systems/huntTrophySpriteDataV285.ts",
+      "kind": "added",
+      "sha256": "aeaa73ab32c786503dc6cef2c7473caaab718a11631eb5c8513d513ec63310db",
+      "bytes": 2061
+    },
+    {
+      "path": "app/game/systems/huntTrophySpriteDataV286.ts",
+      "kind": "added",
+      "sha256": "8e92fc465c1d01133514e29adefda148005cb5ea37c7d143c03c63b55c2ed812",
+      "bytes": 6383
+    },
+    {
+      "path": "app/game/systems/huntTrophySpriteDataV287.ts",
+      "kind": "added",
+      "sha256": "2ffe507dc0a8b3eb90f8562320fcbd94fd3004d8351aad854f065095c0aae4f4",
+      "bytes": 6336
+    },
+    {
+      "path": "app/game/systems/huntTrophyVictoryV282.ts",
+      "kind": "added",
+      "sha256": "608c8c225413afbb37dcdbab13cd306237549cb4de6e4124a49ce14a30a40976",
+      "bytes": 11918
+    },
+    {
+      "path": "app/game/systems/hunterCustomizationPersistenceV146.ts",
+      "kind": "changed",
+      "sha256": "2fe42de73f1003aac2886b8abd3eab048c9150cad9a274ac27d5ba43ab369018",
+      "bytes": 12633
+    },
+    {
+      "path": "app/game/systems/metroidvaniaPilot.ts",
+      "kind": "changed",
+      "sha256": "a6c8d1157217d254e1b8bfeaf4de791d03eb33117605f6ddb9413ba6ab92ee8a",
+      "bytes": 10114
+    },
+    {
+      "path": "app/game/systems/ritesOfHuntV77.ts",
+      "kind": "changed",
+      "sha256": "d5b1da25724c1a7e7dc9bd7c7b670005684699a2987c95425f11df84ebaaa30c",
+      "bytes": 34770
+    },
+    {
+      "path": "app/game/systems/sharedAnatomyStockV282.ts",
+      "kind": "added",
+      "sha256": "bcb9b91bc70acc0dfb2d692e14e81c28b9aae6e3c6d92520c5c9d1b90be7d17e",
+      "bytes": 6958
+    },
+    {
+      "path": "tests/carcass-anatomy-v112.test.mjs",
+      "kind": "changed",
+      "sha256": "37b2a697da7882aa21c87a19a5b79b4bbf167d39f2471db5c1ba9aaba66862d8",
+      "bytes": 15600
+    },
+    {
+      "path": "tests/hunt-exploration-save-runtime.test.mjs",
+      "kind": "changed",
+      "sha256": "c55a104693ce7026b44195d0dcbeb48e4fe16d00bd0fcdfc88115220d9d0eb02",
+      "bytes": 21167
+    },
+    {
+      "path": "tests/hunt-field-stash-runtime-v112.test.mjs",
+      "kind": "changed",
+      "sha256": "279f97912b124943a820bedb3fb0fe5b4411dcf7168472917ebeec7388434e95",
+      "bytes": 12009
+    },
+    {
+      "path": "tests/hunt-harvest-runtime-v111.test.mjs",
+      "kind": "changed",
+      "sha256": "4f0178a385d4b16415f9adeca009287e4f187ceb7ebf2a7052bc5aa19bcbfac0",
+      "bytes": 21104
+    },
+    {
+      "path": "tests/hunt-rite-methods-v281.test.mjs",
+      "kind": "changed",
+      "sha256": "e8917273a61a86bafa7337137dc7bc36ed936c9591dc69765a2fa3618ecd3fa6",
+      "bytes": 26527
+    }
+  ],
+  "unchangedEntries": 6662,
+  "deletedEntries": [],
+  "qualification": "Generated and reproduced by official CI producer; current-source fingerprint and86consolidation tests passed. Native browser workflow still queued at audit. Not admitted, not promoted, does not cover subsequent V288 edits."
+}

@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+  "newPngs": 7,
+  "newRawPngs": 3,
+  "newPreparedBases": 4,
+  "cumulativePngs": 18,
+  "cumulativeRawPngs": 8,
+  "cumulativePreparedBases": 10,
+  "newBytes": 7498142,
+  "registrationRule": "exact species, part, stage and catalogue-closed exclusions",
+  "scaleRule": "original intact-parent source pixels per world unit retained; missing children do not enlarge the parent",
+  "previewRule": "common union frame for each intact/partial pair, drawn inside the intact procedural viewBox",
+  "entries": [
+    {
+      "id": "raw-badblood-left-mandible-without-tooth",
+      "path": "public/game/assets/v286/hunt-trophy-art/raw-badblood-left-mandible-without-tooth.png",
+      "sha256": "3350c6045711886d44e92cffb62ea35c099eefb67ab328dfaf05c7818e794470",
+      "bytes": 1236386,
+      "intactReferenceId": "raw-badblood-left-mandible",
+      "parentSha256": "2e02768c99bccee73dedae66709502837cb17ebc6fcfebb138b690d6c13e5a58",
+      "parentPixelWorldScaleAtSize62": 0.008356022639188939,
+      "partialPixelWorldScaleAtSize62": 0.008356022639188939,
+      "sameCanvas": true,
+      "samePivot": true,
+      "sameVirtualAxis": true,
+      "originalGeneratedBytes": true,
+      "excludedPartIds": [
+        "tooth"
+      ]
+    },
+    {
+      "id": "cleaned-badblood-left-mandible-without-tooth",
+      "path": "public/game/assets/v286/hunt-trophy-art/cleaned-badblood-left-mandible-without-tooth.png",
+      "sha256": "b1073647869f3d8af718fc7926420c7f02c9bc173215d1b676365dbb79a980e7",
+      "bytes": 1298556,
+      "intactReferenceId": "cleaned-badblood-left-mandible",
+      "parentSha256": "d227b652da406e3435099f6b3b3bd092d999048a613e209bcfbb16e2a6cdaeda",
+      "parentPixelWorldScaleAtSize62": 0.008342152640736346,
+      "partialPixelWorldScaleAtSize62": 0.008342152640736346,
+      "sameCanvas": true,
+      "samePivot": true,
+      "sameVirtualAxis": true,
+      "originalGeneratedBytes": true,
+      "excludedPartIds": [
+        "tooth"
+      ]
+    },
+    {
+      "id": "raw-xeno-drone-inner-jaw-without-tooth",
+      "path": "public/game/assets/v286/hunt-trophy-art/raw-xeno-drone-inner-jaw-without-tooth.png",
+      "sha256": "fdfa7613c664048ebc00ca0e4a2920be1c6d0cbbd4668cf7b029dc3aa05992d9",
+      "bytes": 1395966,
+      "intactReferenceId": "raw-xeno-drone-inner-jaw",
+      "parentSha256": "ac70a1cd88586663e4d69d4f782eb993fd605af333f7017dd573d056024c3c2c",
+      "parentPixelWorldScaleAtSize62": 0.01012278265698397,
+      "partialPixelWorldScaleAtSize62": 0.01012278265698397,
+      "sameCanvas": true,
+      "samePivot": true,
+      "sameVirtualAxis": true,
+      "originalGeneratedBytes": true,
+      "excludedPartIds": [
+        "tooth"
+      ]
+    },
+    {
+      "id": "cleaned-xeno-drone-inner-jaw-without-tooth",
+      "path": "public/game/assets/v286/hunt-trophy-art/cleaned-xeno-drone-inner-jaw-without-tooth.png",
+      "sha256": "0810943d03802182695cf56b5ebbe2482e5528ac6e2405e4f17b6197cbfe26ca",
+      "bytes": 1234003,
+      "intactReferenceId": "cleaned-xeno-drone-inner-jaw",
+      "parentSha256": "34e78f5b198e60d865c7821ea2ae95ffdd406aaae32b1dd21702a2731e3c6470",
+      "parentPixelWorldScaleAtSize62": 0.010143991669832484,
+      "partialPixelWorldScaleAtSize62": 0.010143991669832484,
+      "sameCanvas": true,
+      "samePivot": true,
+      "sameVirtualAxis": true,
+      "originalGeneratedBytes": true,
+      "excludedPartIds": [
+        "tooth"
+      ]
+    },
+    {
+      "id": "raw-hell-hound-lower-jaw-without-tooth",
+      "path": "public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png",
+      "sha256": "a255e143bc560ba4e7f2ce8420733ff18888accb766154f7f5405eade28d7c39",
+      "bytes": 862178,
+      "intactReferenceId": "raw-hell-hound-lower-jaw",
+      "parentSha256": "8fb5971eacd713d23b0df630fd0da4841cda2a9f5be40c2b6e8979e2042a5918",
+      "parentPixelWorldScaleAtSize62": 0.009329002551816951,
+      "partialPixelWorldScaleAtSize62": 0.009329002551816951,
+      "sameCanvas": true,
+      "samePivot": true,
+      "sameVirtualAxis": true,
+      "originalGeneratedBytes": true,
+      "excludedPartIds": [
+        "tooth"
+      ]
+    },
+    {
+      "id": "cleaned-hell-hound-lower-jaw-without-tooth",
+      "path": "public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png",
+      "sha256": "702644b3d42d7115675d484cc4fe21d28a1f0d26ccd108cfed026fa29da6aba1",
+      "bytes": 867930,
+      "intactReferenceId": "cleaned-hell-hound-lower-jaw",
+      "parentSha256": "6ff636e06cb2d91f86fa58fab4a89c339a374b14f427ee9a38ea97c358e9cfab",
+      "parentPixelWorldScaleAtSize62": 0.00943837813107546,
+      "partialPixelWorldScaleAtSize62": 0.00943837813107546,
+      "sameCanvas": true,
+      "samePivot": true,
+      "sameVirtualAxis": true,
+      "originalGeneratedBytes": true,
+      "excludedPartIds": [
+        "tooth"
+      ]
+    },
+    {
+      "id": "cleaned-weyland-synth-head-without-eye",
+      "path": "public/game/assets/v286/hunt-trophy-art/cleaned-weyland-synth-head-without-eye.png",
+      "sha256": "4a87bf13994a31905be05f23f5bf865af51badc777d5336bc57af12c9f9c85b5",
+      "bytes": 603123,
+      "intactReferenceId": "cleaned-weyland-synth-head",
+      "parentSha256": "dc6afc4e1e5a92ea28ab893327cac7bbdf92f49fbd3dba724596d45d6c66f8ef",
+      "parentPixelWorldScaleAtSize62": 0.026132440178789806,
+      "partialPixelWorldScaleAtSize62": 0.026132440178789806,
+      "sameCanvas": true,
+      "samePivot": true,
+      "sameVirtualAxis": true,
+      "originalGeneratedBytes": true,
+      "excludedPartIds": [
+        "eye"
+      ]
+    }
+  ],
+  "limitations": [
+    "Generated drafts, not pixel-identical edits or certified canonical anatomy.",
+    "The selected-tooth mapping in Xeno and Hell-Hound artwork is explicitly authored for this project.",
+    "Prepared stages share a cleaned base; four distinct state illustrations are not claimed.",
+    "Flattened source bodies still lack independent masks for some hidden children."
+  ]
+}

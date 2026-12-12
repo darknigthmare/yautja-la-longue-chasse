@@ -2,17 +2,18 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
+import { webcrypto } from 'node:crypto';
 import ts from 'typescript';
 
 // Execute the real recipe functions, without importing its browser/server entry
 // point. The protocol double evaluates the exact source compiled for Chromium.
 const source = readFileSync(new URL('../scripts/qa-planet-arrival-spatial.mjs', import.meta.url), 'utf8');
 const parsed = ts.createSourceFile('spatial.mjs', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
-const names = new Set(['observeMoment', 'cdpObservationError', 'prepareCdpMomentReader', 'readMoment']);
+const names = new Set(['readArrivalSkinPlates', 'observeMoment', 'cdpObservationError', 'prepareCdpMomentReader', 'readMoment']);
 const declarations = parsed.statements.filter(node => ts.isFunctionDeclaration(node) && names.has(node.name?.text));
 assert.equal(declarations.length, names.size);
 const functions = vm.runInNewContext(declarations.map(node => node.getText(parsed)).join('\n') +
-  '\n({ observeMoment, prepareCdpMomentReader, readMoment })');
+  '\n({ readArrivalSkinPlates, observeMoment, prepareCdpMomentReader, readMoment })');
 const clone = value => JSON.parse(JSON.stringify(value));
 
 function fixture() {
@@ -69,7 +70,7 @@ function fixture() {
     disconnect() { if (observer === this.inspect) observer = null; }
   }
   const window = {}; window.top = window;
-  const context = vm.createContext({ document, window, MutationObserver, performance, setTimeout, clearTimeout,
+  const context = vm.createContext({ document, window, MutationObserver, performance, setTimeout, clearTimeout, crypto: webcrypto,
     getComputedStyle: () => ({ opacity: '1', position: 'fixed' }),
     innerWidth: 1440, innerHeight: 1000, devicePixelRatio: 1, scrollX: 0, scrollY: 0,
     screen: { width: 1440, height: 1000, orientation: { angle: 0, type: 'landscape-primary' } },
@@ -194,4 +195,30 @@ test('CDP compilation and connection failures cannot fall back to a second obser
   f.session.send = async () => { reads += 1; throw disconnected; };
   await assert.rejects(() => reader.read({ region: 'formation-detail' }), error => error === disconnected);
   assert.equal(reads, 1);
+});
+
+test('native arrival reads the actual registered pigment pixels and rejects duplicates, blanks and independent surfaces', async () => {
+  const f = fixture();
+  f.document.querySelector = selector => selector === '[data-arrival-run]' ? f.root : null;
+  const pixels = new Uint8ClampedArray(256 * 384 * 4);
+  const plate = { width: 256, height: 384, closest: () => f.members[0],
+    getAttribute: name => name === 'data-rig-slot' ? 'body-lower-arm-front' : null,
+    getContext: type => type === '2d' ? { getImageData: () => ({ data: pixels }) } : null };
+  const plates = [plate];
+  f.root.querySelectorAll = selector => selector === 'canvas' ? plates : [];
+  const read = () => functions.readArrivalSkinPlates(f.target);
+  await assert.rejects(read, /Blank native skin plate/);
+  pixels[3] = 255;
+  const first = await read();
+  assert.equal(first[0].member, 'player');
+  assert.match(first[0].rgbaSha256, /^[0-9a-f]{64}$/);
+  assert.deepEqual(clone(await read()), clone(first));
+  pixels[0] = 1;
+  assert.notEqual((await read())[0].rgbaSha256, first[0].rgbaSha256);
+  plates.push(plate);
+  await assert.rejects(read, /duplicate native skin plate/);
+  plates.pop(); plate.width = 255;
+  await assert.rejects(read, /Invalid or duplicate/);
+  f.root.querySelector = selector => selector.includes('iframe') ? {} : null;
+  await assert.rejects(read, /Unregistered surface/);
 });

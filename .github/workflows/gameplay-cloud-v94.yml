@@ -3,7 +3,20 @@ name: V94 campaign routes and bounded cloud transport
 on:
   pull_request:
     branches: [main]
-    paths: ['app/**', 'tests/**', 'scripts/**', 'public/game/assets/v284/hunt-trophy-art/**', 'public/game/assets/v285/hunt-trophy-art/**', 'package*.json', '.github/workflows/gameplay-cloud-v94.yml']
+    paths:
+      - 'app/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'public/game/assets/v284/hunt-trophy-art/**'
+      - 'public/game/assets/v285/hunt-trophy-art/**'
+      - 'public/game/assets/v286/hunt-trophy-art/**'
+      - 'public/game/assets/v287/hunt-trophy-art/**'
+      - 'public/game/assets/v288/hunt-trophy-art/**'
+      - 'production/hunt-feedback-v288/art/hellhound-source-clips.json'
+      - 'production/hunt-feedback-v288/art/integration.json'
+      - 'production/hunt-feedback-v288/art/badblood-provenance.json'
+      - 'package*.json'
+      - '.github/workflows/gameplay-cloud-v94.yml'
   workflow_dispatch:
 
 permissions:
@@ -43,6 +56,12 @@ jobs:
             /public/game/assets/v112/discovery/
             /public/game/assets/v284/hunt-trophy-art/
             /public/game/assets/v285/hunt-trophy-art/
+            /public/game/assets/v286/hunt-trophy-art/
+            /public/game/assets/v287/hunt-trophy-art/
+            /public/game/assets/v288/hunt-trophy-art/
+            /production/hunt-feedback-v288/art/hellhound-source-clips.json
+            /production/hunt-feedback-v288/art/integration.json
+            /production/hunt-feedback-v288/art/badblood-provenance.json
             /public/**/manifest.json
             /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
             /public/game/sprites/v7/enemies/flora-other/weyland-synth-sheet.png
@@ -148,6 +167,19 @@ jobs:
       - name: Exercise V285 conservation, archive identity and forge debits
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test --test-reporter=spec tests/hunt-trophy-conservation-v285.test.mjs
+      - name: Exercise V286 exact partial trophy art and physical conservation
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test --test-reporter=spec --test-concurrency=1 tests/hunt-trophy-partial-art-v286.test.mjs
+      - name: Exercise V287 reference-calibrated selected teeth and complete conservation
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test --test-reporter=spec --test-concurrency=1 tests/hunt-trophy-teeth-art-v287.test.mjs
+      - name: Exercise V288 measured tooth contacts, reference clips and selected tooth art
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/hunt-tooth-work-contacts-v288.test.mjs
+          tests/hunt-trophy-reference-clips-v288.test.mjs
+          tests/hunt-trophy-teeth-art-v288.test.mjs
       - name: Cloud account, archive, controller and response bounds (offline fixtures)
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test --test-reporter=spec tests/cloud*.test.mjs

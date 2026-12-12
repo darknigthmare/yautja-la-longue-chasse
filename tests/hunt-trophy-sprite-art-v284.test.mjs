@@ -154,8 +154,8 @@ test('unit: interrupted painting restores state for later game renderers',()=>{
   assert.deepEqual(calls.at(-1),['restore']);
 });
 
-test('eleven cumulative PNG bases match exact identities, SHA, dimensions and measured transparent bounds',async()=>{
-  const registrations=api.HUNT_TROPHY_SPRITE_ART_V284;
+test('eleven V284–V285 intact PNG bases match exact identities, SHA, dimensions and measured transparent bounds',async()=>{
+  const registrations=api.HUNT_TROPHY_SPRITE_ART_V284.filter(entry=>!entry.sourceClip&&/^\/game\/assets\/v28[45]\//.test(entry.imageSrc));
   assert.equal(registrations.length,11,'five raw bases and six cleaned bases; prepared stages do not multiply image count');
   const expected=new Map([
     ['bad-blood-duelist/mandible/raw','raw'],['xeno-drone/jaw/raw','raw'],

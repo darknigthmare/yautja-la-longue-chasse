@@ -1,10 +1,13 @@
 /** Regional supplies. The ship case, the carried manifest and each camp own
  * different doses. A confirmed camp reload alone opens a stored dose and adds
  * one charge to the matching native tool; sealed transport stays independent.
+ * V2 also stores Medicomp charges taken from the native player. Their initial
+ * armour allocation still belongs to each departure, not to a finite ship stock.
  * Every returned SaveGame is a draft until the campaign writer confirms it. */
-import type { SaveGame, MissionResult, GearId, UpgradeLevel, DifficultyId } from '../types';
+import type { SaveGame, MissionResult, GearId, ArmorId, UpgradeLevel, DifficultyId } from '../types';
+import { ARMOR_BY_ID } from '../data';
 import { activeHuntSnapshotChecksum, isBoundedJsonValue, type JsonObject } from './activeHuntSave';
-import { effectiveGearStats } from './arsenal';
+import { effectiveArmorStats, effectiveGearStats, resolveDifficultyTuning } from './arsenal';
 import { FIELD_SUPPLY_IDS_V3, isFieldSupplyIdV3, restoreFieldSupplyV3,
   type FieldSupplyAmountsV3, type FieldSupplyIdV3, type FieldSupplyV3 } from './fieldSupplyV3';
 import { buildPlanetaryExpeditionLevelV3, checkpointPlanetaryExpeditionV3, isPlanetaryExpeditionsSuccessorV3,
@@ -32,11 +35,17 @@ export const emptyPlanetaryCampCargoAmountsV1 = (): FieldSupplyAmountsV3 => ({ '
 const total = (a: FieldSupplyAmountsV3) => FIELD_SUPPLY_IDS_V3.reduce((n, k) => n + a[k], 0);
 const absoluteCapacity = (gearId: FieldSupplyIdV3) => effectiveGearStats(gearId, 2, 'hunter').maxCharges;
 
-export interface PlanetaryCampCargoCommandV1 {
-  runId: string; expectedRevision: number; direction: 'deposit' | 'withdraw' | 'reload'; gearId: FieldSupplyIdV3; quantity: number;
+export type PlanetaryCampCargoCommandV1 =
+  | { runId: string; expectedRevision: number; direction: 'deposit' | 'withdraw' | 'reload'; gearId: FieldSupplyIdV3; quantity: number }
+  | { runId: string; expectedRevision: number; direction: 'deposit' | 'reload'; gearId: 'medicomp'; quantity: 1 };
+/** Both medical directions change the native player, unlike sealed Wolf transport. */
+export function planetaryCampCommandChangesNativeV1(command: PlanetaryCampCargoCommandV1): boolean {
+  return command.direction === 'reload' || command.gearId === 'medicomp' && command.direction === 'deposit';
 }
 export interface PlanetaryCampCargoStoreV1 {
   bodyId: string; regionId: string; supplies: FieldSupplyAmountsV3;
+  /** Required in V2, absent in V1. Readers never infer charges during migration. */
+  medicomps?: number;
 }
 export interface PlanetaryCampCargoFlightV1 {
   runId: string; bodyId: string; regionId: string;
@@ -48,7 +57,7 @@ export type PlanetaryCampCargoOperationV1 =
   | { kind: 'return'; revision: number; runId: string; bodyId: string; regionId: string;
       outcome: MissionResult['outcome']; carried: FieldSupplyAmountsV3 };
 export interface PlanetaryCampCargoV1 {
-  version: 1; ownerCreatedAt: string; revision: number;
+  version: 1 | 2; ownerCreatedAt: string; revision: number;
   camps: Record<string, PlanetaryCampCargoStoreV1>;
   active: PlanetaryCampCargoFlightV1 | null;
   lastOperation: PlanetaryCampCargoOperationV1 | null;
@@ -68,6 +77,10 @@ export interface PlanetaryCampReloadAccessV1 {
   charges: FieldSupplyAmountsV3; maxCharges: FieldSupplyAmountsV3; reloadLimits: FieldSupplyAmountsV3;
   reasons: Record<FieldSupplyIdV3, string>; slotIndexes: Record<FieldSupplyIdV3, 0 | 1 | null>;
 }
+export interface PlanetaryCampMedicalAccessV1 {
+  allowed: boolean; reason: string; charges: number; maxCharges: number; stored: number;
+  depositLimit: 0 | 1; reloadLimit: 0 | 1; depositReason: string; reloadReason: string;
+}
 
 function amounts(raw: unknown, carried = false): FieldSupplyAmountsV3 | null {
   if (!record(raw) || !keys(raw, FIELD_SUPPLY_IDS_V3) || FIELD_SUPPLY_IDS_V3.some(k =>
@@ -80,7 +93,10 @@ function flightIdentity(raw: Record<string, unknown>): boolean {
 }
 function readCommand(raw: unknown): PlanetaryCampCargoCommandV1 | null {
   if (!record(raw) || !keys(raw, ['runId', 'expectedRevision', 'direction', 'gearId', 'quantity']) ||
-    !id(raw.runId) || !integer(raw.expectedRevision) || !['deposit', 'withdraw', 'reload'].includes(String(raw.direction)) ||
+    !id(raw.runId) || !integer(raw.expectedRevision)) return null;
+  if (raw.gearId === 'medicomp') return (raw.direction === 'deposit' || raw.direction === 'reload') && raw.quantity === 1
+    ? { runId: raw.runId, expectedRevision: raw.expectedRevision, direction: raw.direction, gearId: 'medicomp', quantity: 1 } : null;
+  if (!['deposit', 'withdraw', 'reload'].includes(String(raw.direction)) ||
     !isFieldSupplyIdV3(raw.gearId) || !integer(raw.quantity, 1, PLANETARY_CAMP_CARGO_CAPACITY_V1) ||
     raw.direction === 'reload' && raw.quantity !== 1) return null;
   return { runId: raw.runId, expectedRevision: raw.expectedRevision, direction: raw.direction as PlanetaryCampCargoCommandV1['direction'],
@@ -90,13 +106,16 @@ export function readPlanetaryCampCargoV1(raw: unknown, ownerCreatedAt: string): 
   if (!id(ownerCreatedAt)) return null;
   if (raw === undefined) return { version: 1, ownerCreatedAt, revision: 0, camps: {}, active: null, lastOperation: null };
   if (!isBoundedJsonValue(raw) || !record(raw) || !keys(raw, ['version', 'ownerCreatedAt', 'revision', 'camps', 'active', 'lastOperation']) ||
-    raw.version !== 1 || raw.ownerCreatedAt !== ownerCreatedAt || !integer(raw.revision) || !record(raw.camps) || Object.keys(raw.camps).length > 120) return null;
+    (raw.version !== 1 && raw.version !== 2) || raw.ownerCreatedAt !== ownerCreatedAt || !integer(raw.revision) ||
+    raw.version === 2 && raw.revision === 0 || !record(raw.camps) || Object.keys(raw.camps).length > 120) return null;
   const camps: PlanetaryCampCargoV1['camps'] = {};
   for (const [regionId, value] of Object.entries(raw.camps)) {
-    if (!record(value) || !keys(value, ['bodyId', 'regionId', 'supplies']) || value.regionId !== regionId ||
+    if (!record(value) || !keys(value, raw.version === 2 ? ['bodyId', 'regionId', 'supplies', 'medicomps'] : ['bodyId', 'regionId', 'supplies']) || value.regionId !== regionId ||
       typeof value.bodyId !== 'string' || !planetaryRegionV2(value.bodyId, regionId)) return null;
     const supplies = amounts(value.supplies); if (!supplies) return null;
-    camps[regionId] = { bodyId: value.bodyId, regionId, supplies };
+    if (raw.version === 2 && (!integer(value.medicomps, 0, PLANETARY_CAMP_CARGO_CAPACITY_V1) ||
+      total(supplies) + value.medicomps > PLANETARY_CAMP_CARGO_CAPACITY_V1)) return null;
+    camps[regionId] = { bodyId: value.bodyId, regionId, supplies, ...(raw.version === 2 ? { medicomps: value.medicomps as number } : {}) };
   }
   let active: PlanetaryCampCargoFlightV1 | null = null;
   if (raw.active !== null) {
@@ -118,7 +137,7 @@ export function readPlanetaryCampCargoV1(raw: unknown, ownerCreatedAt: string): 
       lastOperation = { kind: 'departure', revision: op.revision, runId: active.runId, bodyId: active.bodyId, regionId: active.regionId, selection };
     } else if (op.kind === 'transfer') {
       const command = readCommand(op.command);
-      if (!keys(op, ['kind', 'revision', 'command']) || !command || !active || command.runId !== active.runId ||
+      if (!keys(op, ['kind', 'revision', 'command']) || !command || command.gearId === 'medicomp' && raw.version !== 2 || !active || command.runId !== active.runId ||
         command.expectedRevision !== op.revision - 1) return null;
       lastOperation = { kind: 'transfer', revision: op.revision, command };
     } else if (op.kind === 'return') {
@@ -130,7 +149,7 @@ export function readPlanetaryCampCargoV1(raw: unknown, ownerCreatedAt: string): 
     } else return null;
   }
   if (raw.revision === 0 ? lastOperation !== null || active !== null || Object.keys(camps).length > 0 : lastOperation === null) return null;
-  return { version: 1, ownerCreatedAt, revision: raw.revision, camps, active, lastOperation };
+  return { version: raw.version, ownerCreatedAt, revision: raw.revision, camps, active, lastOperation };
 }
 
 interface SupplyContext { stock: FieldSupplyV3 | null; capacities: FieldSupplyAmountsV3; unlocked: readonly string[] }
@@ -248,13 +267,31 @@ export function planetaryCampCargoAccessV1(save: PlanetaryCampCargoSaveV1): Plan
   const from = { x: Number(p.x) + Number(p.width) / 2, y: Number(p.y) + Number(p.height) * .55 };
   const to = { x: site.x, y: site.y - Number(p.height) * .45 };
   if (!huntInsertionLineOfSight(from, to, level!.world)) return refuse('Un obstacle sépare le chasseur du dépôt.');
-  const context = supplyContext(save)!, free = Math.max(0, PLANETARY_CAMP_CARGO_CAPACITY_V1 - total(base.stored));
+  const context = supplyContext(save)!, free = Math.max(0,
+    PLANETARY_CAMP_CARGO_CAPACITY_V1 - total(base.stored) - (cargo?.camps[active.regionId]?.medicomps ?? 0));
   for (const k of FIELD_SUPPLY_IDS_V3) {
     base.depositLimits[k] = Math.min(base.carried[k], free);
     base.withdrawLimits[k] = context.stock && context.stock.revision < MAX_REVISION && context.unlocked.includes(k)
       ? Math.min(base.stored[k], Math.max(0, context.capacities[k] - context.stock.supplies[k] - base.carried[k])) : 0;
   }
   return { ...base, allowed: true, reason: 'Dépôt local accessible. Les doses restent scellées pendant le transport.' };
+}
+
+/** Shared native hand/weapon exclusions; neither service advances an operation. */
+function campNativeManipulationBusyV1(point: Record<string, unknown>, player: Record<string, unknown>): boolean {
+  const field = record(point.fieldGadgetsV1) ? point.fieldGadgetsV1 : null;
+  const rites = record(point.huntRites) ? point.huntRites : null;
+  const mechanics = record(player.weaponMechanics) ? player.weaponMechanics : null;
+  const models = mechanics && record(mechanics.models) ? Object.values(mechanics.models) : [];
+  return point.fieldSupplyFlightV3 !== undefined || field?.operation != null ||
+    rites?.operation != null || rites?.carryingCorpseId != null || point.trophyExtracting === true ||
+    record(point.trophyVictory) && point.trophyVictory.complete !== true ||
+    player.medicompTreatment != null || player.aiming === true || Number(player.weaponChargeSeconds) > 0 ||
+    Number(player.weaponCooldown) > 0 || Number(player.attackFlash) > 0 || Number(player.meleeCooldown) > 0 ||
+    Number(player.wristCannonFirePoseSeconds ?? 0) > 0 ||
+    record(player.melee) && (player.melee.phase !== 'idle' || player.melee.defensePhase !== 'neutral') ||
+    models.some(model => record(model) && Number(model.reloadRemainingSeconds) > 0) ||
+    record(point.dropShip) && ['boarding', 'departure', 'complete'].includes(String(point.dropShip.phase));
 }
 
 /** The native host opens this service only while genuinely paused. Pause is
@@ -272,19 +309,7 @@ export function planetaryCampReloadAccessV1(save: PlanetaryCampCargoSaveV1): Pla
   const point = journal?.active?.checkpoint?.snapshot.checkpoint;
   if (!record(point) || !record(point.player) || !record(point.arsenal) || !Array.isArray(point.arsenal.slots)) return base;
   const player = point.player, arsenal = point.arsenal, slots = point.arsenal.slots;
-  const field = record(point.fieldGadgetsV1) ? point.fieldGadgetsV1 : null;
-  const rites = record(point.huntRites) ? point.huntRites : null;
-  const mechanics = record(player.weaponMechanics) ? player.weaponMechanics : null;
-  const models = mechanics && record(mechanics.models) ? Object.values(mechanics.models) : [];
-  const busy = point.fieldSupplyFlightV3 !== undefined || field?.operation != null ||
-    rites?.operation != null || rites?.carryingCorpseId != null || point.trophyExtracting === true ||
-    record(point.trophyVictory) && point.trophyVictory.complete !== true ||
-    player.medicompTreatment != null || player.aiming === true || Number(player.weaponChargeSeconds) > 0 ||
-    Number(player.weaponCooldown) > 0 || Number(player.attackFlash) > 0 || Number(player.meleeCooldown) > 0 ||
-    Number(player.wristCannonFirePoseSeconds ?? 0) > 0 ||
-    record(player.melee) && (player.melee.phase !== 'idle' || player.melee.defensePhase !== 'neutral') ||
-    models.some(model => record(model) && Number(model.reloadRemainingSeconds) > 0) ||
-    record(point.dropShip) && ['boarding', 'departure', 'complete'].includes(String(point.dropShip.phase));
+  const busy = campNativeManipulationBusyV1(point, player);
   const reason = busy ? 'Termine la manipulation, le soin ou la récupération de ton arme avant de recharger au camp.'
     : 'Une dose du dépôt recharge une fois l’outil porté, après confirmation de la sauvegarde.';
   base.allowed = !busy; base.reason = reason;
@@ -314,6 +339,49 @@ export function planetaryCampReloadAccessV1(save: PlanetaryCampCargoSaveV1): Pla
   return base;
 }
 
+/** A Medicomp charge stays either in the native player or in one region. The
+ * armour/difficulty allocation at each new departure remains the native rule;
+ * this reserve does not introduce a finite stock aboard the ship. */
+export function planetaryCampMedicalAccessV1(save: PlanetaryCampCargoSaveV1): PlanetaryCampMedicalAccessV1 {
+  const access = planetaryCampCargoAccessV1(save);
+  const cargo = readPlanetaryCampCargoV1(save.planetaryCampCargoV1, save.createdAt);
+  const base: PlanetaryCampMedicalAccessV1 = { allowed: false, reason: access.reason,
+    charges: 0, maxCharges: 0, stored: access.regionId ? cargo?.camps[access.regionId]?.medicomps ?? 0 : 0,
+    depositLimit: 0, reloadLimit: 0, depositReason: access.reason, reloadReason: access.reason };
+  const refuse = (reason: string): PlanetaryCampMedicalAccessV1 => ({ ...base, reason, depositReason: reason, reloadReason: reason });
+  if (!access.allowed) return base;
+  const point = campJournalV1(save.planetaryExpeditionsV1, save.createdAt)?.active?.checkpoint?.snapshot.checkpoint;
+  const armorId = save.loadout?.armorId;
+  const armorLevel = save.inventory?.armorUpgrades?.[armorId];
+  if (!record(point) || !record(point.player) || !record(point.arsenal) || !Object.hasOwn(ARMOR_BY_ID, armorId) ||
+    !Array.isArray(save.inventory?.unlockedArmorIds) || !save.inventory.unlockedArmorIds.includes(armorId) ||
+    !integer(armorLevel, 0, 2) || point.arsenal.difficultyId !== save.settings.difficultyId)
+    return refuse('Le Medicomp ne correspond pas à l’armure et à la difficulté de cette sortie.');
+  const player = point.player, armor = effectiveArmorStats(armorId as ArmorId, armorLevel as UpgradeLevel);
+  const maximum = Math.max(0, armor.medicompCharges + resolveDifficultyTuning(save.settings.difficultyId).medicompModifier);
+  if (!integer(player.medicomps, 0, maximum) || player.maxHealth !== armor.maxHealth ||
+    typeof player.healCooldown !== 'number' || !Number.isFinite(player.healCooldown) || player.healCooldown < 0)
+    return refuse('Les charges du Medicomp ne correspondent pas à sa capacité de départ.');
+  base.charges = player.medicomps; base.maxCharges = maximum;
+  if (campNativeManipulationBusyV1(point, player))
+    return refuse('Termine le soin, la manipulation ou la récupération de ton arme avant de gérer le Medicomp.');
+  if (player.healCooldown > 0) return refuse('Attends la fin de récupération du Medicomp avant de gérer ses charges.');
+  if (!cargo || cargo.revision >= MAX_REVISION - 1)
+    return refuse('Le registre réserve sa dernière écriture au retour de cette sortie.');
+  const free = PLANETARY_CAMP_CARGO_CAPACITY_V1 - total(access.stored) - base.stored;
+  base.allowed = true;
+  base.reason = 'Une charge reste soit dans ton Medicomp, soit dans la réserve de cette région.';
+  base.depositReason = base.charges < 1 ? 'Aucune charge du Medicomp portée à déposer.'
+    : free < 1 ? 'Les six places du dépôt sont occupées par les doses Wolf et les charges de Medicomp.'
+    : 'Déposer une charge du Medicomp porté pour un prochain passage dans cette région.';
+  base.reloadReason = base.charges >= maximum ? 'Le Medicomp possède déjà toutes ses charges.'
+    : base.stored < 1 ? 'Aucune charge de Medicomp dans ce dépôt. Dépose-en une lors d’un passage.'
+    : 'Reprendre une charge du dépôt dans le Medicomp porté.';
+  if (base.charges > 0 && free > 0) base.depositLimit = 1;
+  if (base.charges < maximum && base.stored > 0) base.reloadLimit = 1;
+  return base;
+}
+
 export function transferPlanetaryCampCargoV1(save: PlanetaryCampCargoSaveV1, request: PlanetaryCampCargoCommandV1): PlanetaryCampCargoChangeV1 {
   const refuse = (message: string) => change(save, false, message);
   const cargo = readPlanetaryCampCargoV1(save.planetaryCampCargoV1, save.createdAt), command = readCommand(request);
@@ -324,6 +392,31 @@ export function transferPlanetaryCampCargoV1(save: PlanetaryCampCargoSaveV1, req
   if (command.expectedRevision !== cargo.revision) return refuse('Le stock a changé ; relis le dépôt avant de réessayer.');
   if (cargo.revision >= MAX_REVISION - 1) return refuse('Le registre réserve sa dernière écriture au retour de cette sortie.');
   const access = planetaryCampCargoAccessV1(save); if (!access.allowed) return refuse(access.reason);
+  if (command.gearId === 'medicomp') {
+    const medical = planetaryCampMedicalAccessV1(save), deposit = command.direction === 'deposit';
+    if (!medical.allowed || (deposit ? medical.depositLimit : medical.reloadLimit) !== 1)
+      return refuse(deposit ? medical.depositReason : medical.reloadReason);
+    const journal = campJournalV1(save.planetaryExpeditionsV1, save.createdAt)!;
+    const previous = journal.active!.checkpoint!, snapshot = structuredClone(previous.snapshot);
+    const point = snapshot.checkpoint as JsonObject, player = point.player as JsonObject;
+    player.medicomps = medical.charges + (deposit ? -1 : 1);
+    snapshot.checksum = activeHuntSnapshotChecksum(JSON.stringify(point));
+    const checkpointed = (journal.version === 4 ? checkpointPlanetaryExpeditionV4 : checkpointPlanetaryExpeditionV3)(
+      journal, save.createdAt, command.runId, { ...previous, snapshot });
+    if (!checkpointed.accepted || !checkpointed.state) return refuse('Le transfert médical ne correspond pas au point de reprise de cette sortie.');
+    // The first medical transfer upgrades all existing depots with zero medical
+    // charges. Only this operation's native debit can populate its own region.
+    const camps = Object.fromEntries(Object.entries(cargo.camps).map(([regionId, store]) =>
+      [regionId, { ...store, medicomps: store.medicomps ?? 0 }]));
+    const flight = cargo.active, revision = cargo.revision + 1;
+    camps[flight.regionId] = { bodyId: flight.bodyId, regionId: flight.regionId, supplies: { ...access.stored },
+      medicomps: medical.stored + (deposit ? 1 : -1) };
+    const candidate = withCargo(save, { ...cargo, version: 2, revision, camps,
+      lastOperation: { kind: 'transfer', revision, command } }, checkpointed.state);
+    return validatePlanetaryCampCargoSaveV1(candidate) ? change(candidate, true, deposit
+      ? 'Une charge retirée du Medicomp et conservée dans ce camp.'
+      : 'Une charge retirée du dépôt et rendue au Medicomp porté.') : refuse('Le transfert médical ne respecte pas le registre du camp.');
+  }
   if (command.direction === 'reload') {
     const reload = planetaryCampReloadAccessV1(save), slotIndex = reload.slotIndexes[command.gearId];
     if (!reload.allowed || reload.reloadLimits[command.gearId] !== 1 || slotIndex === null)
@@ -340,7 +433,8 @@ export function transferPlanetaryCampCargoV1(save: PlanetaryCampCargoSaveV1, req
     const flight = cargo.active, stored = { ...access.stored, [command.gearId]: access.stored[command.gearId] - 1 };
     const revision = cargo.revision + 1;
     const candidate = withCargo(save, { ...cargo, revision, camps: { ...cargo.camps, [flight.regionId]: {
-      bodyId: flight.bodyId, regionId: flight.regionId, supplies: stored } },
+      bodyId: flight.bodyId, regionId: flight.regionId, supplies: stored,
+      ...(cargo.version === 2 ? { medicomps: cargo.camps[flight.regionId]?.medicomps ?? 0 } : {}) } },
       lastOperation: { kind: 'transfer', revision, command } }, checkpointed.state);
     return validatePlanetaryCampCargoSaveV1(candidate) ? change(candidate, true,
       'Une dose du dépôt consommée ; une charge ajoutée à l’outil porté.') : refuse('La recharge ne respecte pas le registre du camp.');
@@ -353,7 +447,8 @@ export function transferPlanetaryCampCargoV1(save: PlanetaryCampCargoSaveV1, req
   stored[command.gearId] += delta; carried[command.gearId] -= delta;
   const revision = cargo.revision + 1;
   const candidate = withCargo(save, { ...cargo, revision, camps: { ...cargo.camps, [flight.regionId]: {
-    bodyId: flight.bodyId, regionId: flight.regionId, supplies: stored } }, active: { ...flight, carried },
+    bodyId: flight.bodyId, regionId: flight.regionId, supplies: stored,
+    ...(cargo.version === 2 ? { medicomps: cargo.camps[flight.regionId]?.medicomps ?? 0 } : {}) } }, active: { ...flight, carried },
     lastOperation: { kind: 'transfer', revision, command } });
   return validatePlanetaryCampCargoSaveV1(candidate) ? change(candidate, true,
     command.direction === 'deposit' ? 'Doses scellées déposées dans ce camp.' : 'Doses scellées reprises pour le retour à bord.')
@@ -416,11 +511,24 @@ export function keepsPlanetaryCampCargoV1(previous: PlanetaryCampCargoSaveV1, ne
   if (equal(previous.planetaryCampCargoV1, next.planetaryCampCargoV1)) {
     if (!before.active) return true;
     if (!equal(previous.fieldSupplyV3, next.fieldSupplyV3)) return false;
-    // A native checkpoint may spend charges. Replenishing a Wolf tool requires
-    // the joint depot receipt below; otherwise a later checkpoint could mint a
-    // second recharge without consuming a second stored dose.
+    // A native checkpoint may spend charges. Replenishing a Wolf tool or a
+    // Medicomp requires the joint depot receipt below; otherwise a later
+    // checkpoint could mint a recharge without consuming its stored source.
     const oldPoint = previous.planetaryExpeditionsV1?.active?.checkpoint?.snapshot.checkpoint;
     const newPoint = next.planetaryExpeditionsV1?.active?.checkpoint?.snapshot.checkpoint;
+    if (!oldPoint && record(newPoint)) {
+      // The first checkpoint may already include a spent charge or an active
+      // treatment. Its upper bound still comes from the previous departure,
+      // never from equipment or difficulty supplied by this candidate.
+      const armorId = previous.loadout?.armorId;
+      const armorLevel = previous.inventory?.armorUpgrades?.[armorId] ?? 0;
+      if (!record(newPoint.player) || !Object.hasOwn(ARMOR_BY_ID, armorId) || !integer(armorLevel, 0, 2)) return false;
+      const maximum = Math.max(0, effectiveArmorStats(armorId, armorLevel as UpgradeLevel).medicompCharges +
+        resolveDifficultyTuning(previous.settings.difficultyId).medicompModifier);
+      if (!integer(newPoint.player.medicomps, 0, maximum)) return false;
+    }
+    if (record(oldPoint) && record(newPoint) && record(oldPoint.player) && record(newPoint.player) &&
+      Number(newPoint.player.medicomps) > Number(oldPoint.player.medicomps)) return false;
     if (record(oldPoint) && record(newPoint) && record(oldPoint.arsenal) && record(newPoint.arsenal) &&
       Array.isArray(oldPoint.arsenal.slots) && Array.isArray(newPoint.arsenal.slots)) {
       const oldSlots = oldPoint.arsenal.slots;
@@ -439,7 +547,7 @@ export function keepsPlanetaryCampCargoV1(previous: PlanetaryCampCargoSaveV1, ne
   const op = after.lastOperation;
   if (op.kind === 'departure') return (next.planetaryExpeditionsV1?.version === 3 || next.planetaryExpeditionsV1?.version === 4) &&
     same(preparePlanetaryCampCargoDepartureV1(previous, next.planetaryExpeditionsV1, op.selection));
-  if (op.kind === 'transfer') return (op.command.direction !== 'reload' ||
+  if (op.kind === 'transfer') return (!planetaryCampCommandChangesNativeV1(op.command) ||
     equal(previous.inventory, next.inventory) && equal(previous.loadout, next.loadout) &&
     previous.settings.difficultyId === next.settings.difficultyId) && same(transferPlanetaryCampCargoV1(previous, op.command));
   return (next.planetaryExpeditionsV1?.version === 3 || next.planetaryExpeditionsV1?.version === 4) && next.planetaryExpeditionsV1.lastReturn !== null &&

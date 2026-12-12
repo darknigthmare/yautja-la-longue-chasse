@@ -17,6 +17,7 @@ const core = await build({
     'export * from "./app/game/hunterRig.ts";',
     'export * from "./app/game/hunterNativeAccessories.ts";',
     'export * from "./app/game/producedArsenal.ts";',
+    'export { hunterLasershotVisualV258, hunterLasershotImagesReadyV258, hunterLasershotRegistrationV258 } from "./app/game/hunterOfficialEquipmentArsenalV258.ts";',
     'export * from "./app/game/hunterVisionV269.ts";',
     'export * from "./app/game/visionCanvas.ts";',
     'export * from "./app/game/modularWeapons.ts";',
@@ -150,7 +151,7 @@ function canvasRuntime() {
   const native = runInNewContext(`${nativeCode}\n({${names.join(",")}});`, {
     ...api, HTMLImageElement: NativeImage, HUNTER_BIND_FRAME: bindFrame,
     pieceCanvasSourceV148(image, colors) { colours.push({ src: image.src, colors }); return { painted: image.src }; },
-  });
+  }, { displayErrors: false });
   return { ...native, context, NativeImage, colours, draws, transforms };
 }
 

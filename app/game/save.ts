@@ -6,7 +6,7 @@ import { readPlanetaryCampCargoV1, validatePlanetaryCampCargoSaveV1,
   keepsPlanetaryCampCargoV1 } from './systems/planetaryCampCargoV1';
 import { mimicryCapturedGoalsV276 } from "./systems/mimicryCapturedGoalsV276";
 import { availableMimicryClipsV275 } from "./systems/mimicryTrapsV275";
-import { isPitCareerProgress } from "./systems/pitCampaignCareerSave";
+import { isPitCareerProgress, pitCareerWriteBasis } from "./systems/pitCampaignCareerSave";
 import { normalizeBadlandsNativeProgressV1 } from './systems/badlandsNativeProgressV1';
 import { normalizeAmengiCampaignProgressV1 } from './systems/amengiCampaignV1';
 import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
@@ -1951,7 +1951,8 @@ function inspectPlanetarySaveFieldsV1(value: unknown): SaveImportParseResult | n
   for (const key of ['planetaryClockV1', 'planetaryExpeditionsV1', 'planetaryCampCargoV1'] as const) {
     const raw = value[key];
     if (raw === undefined) continue;
-    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > (key === 'planetaryExpeditionsV1' ? 4 : 1))
+    const supportedVersion = key === 'planetaryExpeditionsV1' ? 4 : key === 'planetaryCampCargoV1' ? 2 : 1;
+    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > supportedVersion)
       return { save: null, failure: 'future-version', protectedPlanetaryV1: true };
     if (typeof value.createdAt !== 'string' || validIsoDate(value.createdAt, '') !== value.createdAt ||
       !(key === 'planetaryClockV1' ? readPlanetaryClockV1(raw, value.createdAt)
@@ -2767,6 +2768,7 @@ function persistCampaign(
   let previousSerialized: string | null;
   let previousPrimarySerialized: string | null;
   let previous: SaveGame | null = null;
+  let honorBasis: SaveGame | null = null;
   try {
     previousSerialized = storage.getItem(key);
     previousPrimarySerialized = previousSerialized;
@@ -2839,7 +2841,9 @@ function persistCampaign(
           previous.prologue?.templeTriadFirstM017 !== requested.prologue?.templeTriadFirstM017) return failed("save-conflict", previous);
       // This receipt ledger belongs to the confirmed campaign write. Refuse a
       // stale copy before it can lose points or convert them into a rank.
-      if (JSON.stringify(previous.honorSourcesV169) !== JSON.stringify(requested.honorSourcesV169)) {
+      // Only a verified step in THE PIT can extend this ledger before settlement.
+      honorBasis = pitCareerWriteBasis(previous, requested);
+      if (!honorBasis || JSON.stringify(honorBasis.honorSourcesV169) !== JSON.stringify(requested.honorSourcesV169)) {
         return failed("save-conflict", previous);
       }
       if (!isWarpSurveySuccessorR2(previous.warpEpochsV165, requested.warpEpochsV165) ||
@@ -3044,12 +3048,16 @@ function persistCampaign(
       const lastDeparture = earth.orders.findLast(order => order.kind === "field-prepare");
       if (lastDeparture?.kind === "field-prepare" && PACK_SITES.some(site => site.id === lastDeparture.contractId)) {
         const journal = inspectEarthOkavangoV171(earth, requested.createdAt).view.field;
-        const evidence = !journal.active && earthPackInfraction(journal.last, requested.updatedAt);
-        const accusation = evidence && recordInfractionV147(snapshot.tribunalV147, evidence);
-        if (accusation) snapshot = { ...snapshot, tribunalV147: accusation.tribunal };
+        const evidence = !journal.active && earthPackInfraction(journal.last, requested.updatedAt,
+          earth.orders.length, !!previous.appearance.biomaskId);
+        if (evidence) {
+          const accusation = recordInfractionV147(snapshot.tribunalV147, evidence);
+          if (!accusation) return failed("save-conflict", previous);
+          snapshot = { ...snapshot, tribunalV147: accusation.tribunal };
+        }
       }
     }
-    snapshot = settleHonorSourcesV169(snapshot, previous);
+    snapshot = settleHonorSourcesV169(snapshot, honorBasis ?? previous);
     if (previous && earth && lastEarthOrder?.kind === "field-gift" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1 &&
         !hasEarthGiftHonorReceipt(snapshot.honorSourcesV169, lastEarthOrder.gift)) return failed("save-conflict", previous);
   }
@@ -3650,12 +3658,12 @@ const DEFENSELESS_INFRACTION_EVENT_PREFIX_V147 = "infraction:kill-defenseless-or
 
 /**
  * Bible, « Les infractions » : tuer une proie sans défense mène au jugement du clan.
- * Each such kill reported by the hunt is entered in the tribunal register, with the
- * mask recording as its trace; the honour penalty itself is already in the result.
+ * Only a worn mask supplies a tribunal recording. The honour penalty itself
+ * is already in the result, regardless of the local evidence.
  */
 function withDefenselessInfractionsV147(next: SaveGame, result: MissionResult): SaveGame {
   const events = result.honorEvents.filter(event => event.id.startsWith(DEFENSELESS_INFRACTION_EVENT_PREFIX_V147));
-  if (!events.length) return next;
+  if (!events.length || !next.appearance.biomaskId) return next;
   let tribunal = next.tribunalV147 ?? null;
   const missionName = MISSION_BY_ID[result.missionId]?.title ?? result.missionId;
   for (const event of events) {
@@ -3663,6 +3671,7 @@ function withDefenselessInfractionsV147(next: SaveGame, result: MissionResult): 
     const recorded = recordInfractionV147(tribunal, {
       kind: "kill-defenseless-or-unworthy",
       jurisdiction: "internal",
+      source: { owner: "hunt-v1", missionId: result.missionId, target },
       witnesses: [],
       traces: [{
         id: `mask-${result.missionId}-${target}`.slice(0, 64),
@@ -3672,8 +3681,8 @@ function withDefenselessInfractionsV147(next: SaveGame, result: MissionResult): 
       }],
       recordedAt: result.completedAt,
     });
-    if (!recorded) break;
-    tribunal = recorded.tribunal;
+    // A replayed report can be followed by a different target from the same hunt.
+    if (recorded) tribunal = recorded.tribunal;
   }
   return tribunal === (next.tribunalV147 ?? null) ? next : { ...next, tribunalV147: tribunal };
 }

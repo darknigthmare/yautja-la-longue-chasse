@@ -1007,11 +1007,48 @@ function x11PaintPattern(viewport) {
   return freezeCaptureData({ nonce, markers });
 }
 
+// V148 renders the hunter's body as tinted, static 2D plates. Their CSS
+// transforms move with the rig. Check every original RGBA byte outside the
+// time-critical X11 interval; unrelated surfaces remain strictly forbidden.
+async function readArrivalSkinPlates(target) {
+  return target.evaluate(async () => {
+    const root = document.querySelector('[data-arrival-run]');
+    if (!root || root.querySelector('iframe,video,object,embed,canvas:not([data-arrival-hunter] [data-hunter-rig] canvas[data-piece-zones-v148="skin"][data-rig-slot^="body-"])')) {
+      throw new Error('Unregistered surface in the arrival document.');
+    }
+    const seen = new Set();
+    return Promise.all([...root.querySelectorAll('canvas')].map(async canvas => {
+      const member = canvas.closest('[data-arrival-hunter]').getAttribute('data-arrival-member');
+      const slot = canvas.getAttribute('data-rig-slot');
+      const key = member + '/' + slot;
+      if (!member || seen.has(key) || !/^body-(?:pelvis|torso|head|(?:thigh|shin|foot|upper-arm|lower-arm|hand)-(?:front|back))$/.test(slot)
+        || canvas.width !== 256 || canvas.height !== 384 || getComputedStyle(canvas).display === 'none') {
+        throw new Error('Invalid or duplicate native skin plate: ' + key);
+      }
+      seen.add(key);
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Expected native 2D skin plate: ' + key);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      let painted = false;
+      for (let i = 3; i < pixels.length; i += 4) if (pixels[i]) { painted = true; break; }
+      if (!painted) throw new Error('Blank native skin plate: ' + key);
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', pixels));
+      return { member, slot, rgbaSha256: [...digest].map(n => n.toString(16).padStart(2, '0')).join('') };
+    }));
+  });
+}
+async function prepareArrivalSkinPlates(target) {
+  // A plate has no data-rig-slot until the native compositor has painted it.
+  await target.waitForFunction(() => !document.querySelector(
+    '[data-arrival-run] canvas[data-piece-zones-v148="skin"]:not([data-rig-slot])'), null, { timeout: 5000 });
+  return readArrivalSkinPlates(target);
+}
+
 async function installX11PaintMarkers(target, pattern) {
   return target.evaluate(({ nonce, markers }) => {
     const root = document.querySelector('[data-arrival-run]');
     if (!root || document.querySelectorAll('[data-arrival-run]').length !== 1) throw new Error('Paint markers require one native arrival root.');
-    if (document.visibilityState !== 'visible' || window.top !== window || root.querySelector('iframe,video,canvas,object,embed')) {
+    if (document.visibilityState !== 'visible' || window.top !== window || root.querySelector('iframe,video,object,embed,canvas:not([data-arrival-hunter] [data-hunter-rig] canvas[data-piece-zones-v148="skin"][data-rig-slot^="body-"])')) {
       throw new Error('X11 proof requires the visible single document arrival without independent surfaces.');
     }
     const bounds = root.getBoundingClientRect();
@@ -1358,7 +1395,7 @@ function observeMoment({ region, schedule, paint }) {
         // layer boxes, not only the nominal 2:3 canvas; transparent padding may
         // enlarge this conservative envelope but cannot crop a visible weapon.
         const layers = region === 'formation-detail'
-          ? [...new Set([member, ...member.children, ...member.querySelectorAll('img, svg, image')])]
+          ? [...new Set([member, ...member.children, ...member.querySelectorAll('img, svg, image'), ...member.querySelectorAll('canvas')])]
             .map(rect).filter(bounds => bounds.right > bounds.x && bounds.bottom > bounds.y) : [];
         return {
           id: member.getAttribute('data-arrival-member'), stage: member.getAttribute('data-arrival-hunter-stage'),
@@ -1405,7 +1442,8 @@ function observeMoment({ region, schedule, paint }) {
             id: document.activeElement?.id, ariaLabel: document.activeElement?.getAttribute('aria-label'),
             text: document.activeElement?.textContent.trim(), withinArrival: root.contains(document.activeElement) },
           paintMarkers: { visibilityState: document.visibilityState, topLevel: window.top === window,
-            independentSurfaces: root.querySelectorAll('iframe,video,canvas,object,embed').length,
+            independentSurfaces: root.querySelectorAll('iframe,video,object,embed,canvas:not([data-arrival-hunter] [data-hunter-rig] canvas[data-piece-zones-v148="skin"][data-rig-slot^="body-"])').length,
+            skinPlateCount: root.querySelectorAll('canvas').length,
             markers: [...document.querySelectorAll('[data-spatial-x11-marker]')].map(element => ({
               id: element.getAttribute('data-spatial-x11-marker'), nonce: element.getAttribute('data-spatial-x11-nonce'),
               ...rect(element), position: getComputedStyle(element).position, opacity: getComputedStyle(element).opacity,
@@ -1418,7 +1456,7 @@ function observeMoment({ region, schedule, paint }) {
       // helper must find this exact fresh pattern in its one full private copy.
       if (paint) {
         if (!nativeCapture || document.visibilityState !== 'visible' || window.top !== window ||
-            root.querySelector('iframe,video,canvas,object,embed')) throw new Error('Fresh native paint requires the visible single arrival document.');
+            moment.paintMarkers.independentSurfaces !== 0) throw new Error('Fresh native paint requires the visible single arrival document.');
         for (const marker of paint.markers) {
           const element = document.querySelector(`[data-spatial-x11-marker="${marker.id}"]`);
           if (!element || element.children.length !== 32 || element.getAttribute('data-spatial-x11-nonce') === paint.nonce) {
@@ -1803,6 +1841,10 @@ async function capturePreparedMoment(label, prepared, target = page, attempt = 1
     if (nativeCapture && !lateCompletion) {
       assertCaptureLayout(after, prepared.layout, target.viewportSize(), label);
       assertX11Markers(after, prepared.capturePaintPattern, target.viewportSize(), label);
+      assert.equal(before.paintMarkers.skinPlateCount, prepared.skinPlates.length);
+      assert.equal(after.paintMarkers.skinPlateCount, prepared.skinPlates.length);
+      acquisition.skinPlates = await readArrivalSkinPlates(target);
+      assert.deepEqual(acquisition.skinPlates, prepared.skinPlates, label + ': registered skin pixels must remain unchanged across native capture');
     }
     if (opticalFullViewport) assertCaptureProfile(after, prepared.captureProfile, target.viewportSize(), label);
     if (prepared.region === 'formation-detail') {
@@ -1987,6 +2029,7 @@ async function prepareMoment(target = page, region = 'scene', captureAtMs, captu
     contextPurpose: 'Full native X11 viewport, no source override; every full pixel and original target pixel must match native CDP under Pause.',
     cssViewport: viewport, layout: prepared.layout };
   const startedAtMs = performance.now();
+  prepared.skinPlates = await prepareArrivalSkinPlates(target);
   await installX11PaintMarkers(target, captureProfile.calibrationPattern);
   prepared.capturePaintPattern = captureProfile.kind === 'validated' ? x11PaintPattern(viewport) : captureProfile.calibrationPattern;
   prepared.momentReader = await prepareCdpMomentReader(sessions.captureSession);
@@ -2078,6 +2121,7 @@ async function preflightMomentRoi(viewport, variant, target = page) {
       document.activeElement.closest('[data-arrival-status="paused"]') &&
       document.activeElement.textContent.trim() === 'Reprendre l’arrivée', null, { polling: 'raf' });
     const sessions = await momentSessions(target);
+    calibration.skinPlates = await prepareArrivalSkinPlates(target);
     const unmarkedBefore = await observe('unmarked-before');
     assert.equal(unmarkedBefore.status, 'paused');
     assert.equal(unmarkedBefore.paintMarkers.markers.length, 0, 'The unmarked reference must precede all QA paint markers.');
@@ -2145,6 +2189,7 @@ async function preflightMomentRoi(viewport, variant, target = page) {
       'Restoring the complete viewport must preserve the same paused native observation.');
       const restored = await source('restored', sessions.captureSession, target.viewportSize());
       assert.deepEqual(pausedState(await observe('restored-after')), expected);
+      assert.deepEqual(await readArrivalSkinPlates(target), calibration.skinPlates, 'Paused native skin plate pixels must be stable.');
       const expectedRoi = await losslessNativeDetailCrop(normal, prepared.targetRoi, target.viewportSize());
       const targetSourceClip = Object.freeze({ ...prepared.targetRoi,
         x: prepared.targetRoi.x - prepared.sourceRoi.x, y: prepared.targetRoi.y - prepared.sourceRoi.y });

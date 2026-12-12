@@ -19,6 +19,7 @@ const bundle = await build({
     export { WEAPONS, GEAR } from "./app/game/data.ts";
     export * from "./app/game/producedArsenal.ts";
     export { modularWeaponKit } from "./app/game/modularWeapons.ts";
+    export { CLAN_LEADER_TENTACLE_V264, clanLeaderTentacleSourcesV266 } from "./app/game/hunterClanLeaderTentacleV266.ts";
   `, resolveDir: root, loader: "ts" },
   bundle: true, packages: "external", format: "cjs", platform: "node", target: "es2022",
   external: ["/game/*", "/assets/*"],
@@ -61,6 +62,16 @@ function assertNativeVisuals(markup, visuals, label) {
   const expected = visuals.flatMap(visual => {
     const instances = visual.id === "exalted-dual-swords-phg" ? 2 : 1;
     const kit = m.modularWeaponKit(visual.id);
+    // V266 has an independent decoder. The ready equipment fixture above
+    // must not stand in for its seven real image decodes in a browser.
+    if (visual.id === m.CLAN_LEADER_TENTACLE_V264.visualId) {
+      const parts = m.clanLeaderTentacleSourcesV266(visual);
+      assert.equal(parts.length, 7, label);
+      assert.equal(actual.filter(src => src === visual.src).length, 1, label + ": one pending master");
+      assert.ok(!markup.includes(`data-modular-model="${kit.modelId}"`), label + ": pending");
+      for (const part of parts) assert.ok(!actual.includes(part.src), label + ": no partial assembly");
+      return [visual.src];
+    }
     if (!kit) return Array(instances).fill(visual.src);
     assert.ok(kit.parts.length > 0, `${label}:${visual.id}: nonempty modular assembly`);
     assert.ok(markup.includes(`data-modular-model="${kit.modelId}"`), `${label}:${visual.id}: model wrapper`);
@@ -155,7 +166,7 @@ test("Lasershot retains the native hand while decoding and replaces it only with
   assert.doesNotMatch(ready, /data-rig-slot="body-hand-back"/);
 });
 
-test("each equipped model is present in the real hunter DOM, including every modular piece, paired blades and gear", t => {
+test("each equipped model is present in the real hunter DOM, including decoded assemblies, the pending master, paired blades and gear", t => {
   let modularVisuals = 0, modularParts = 0;
   for (const entry of m.PRODUCED_ARSENAL) {
     const save = select(entry.id);
@@ -169,7 +180,9 @@ test("each equipped model is present in the real hunter DOM, including every mod
       m.producedArsenalVisualsFor(save.appearance, entry.binding.id, "folded"), `${entry.id}: folded at rest`);
     for (const visual of visuals) {
       const kit = m.modularWeaponKit(visual.id);
-      if (kit) { modularVisuals++; modularParts += kit.parts.length; }
+      if (kit && visual.id !== m.CLAN_LEADER_TENTACLE_V264.visualId) {
+        modularVisuals++; modularParts += kit.parts.length;
+      }
     }
     assert.doesNotMatch(markup, /(?:matrix|left|top|width|height)[^"<]*(?:NaN|Infinity)/, entry.id);
     const section = renderToStaticMarkup(createElement(m.ProducedArsenalSection, { save, onEquip: () => true }));
@@ -177,7 +190,7 @@ test("each equipped model is present in the real hunter DOM, including every mod
     if (m.PRODUCED_ARSENAL.indexOf(entry) < 12) assert.match(card(section, entry.id), /disabled="">Équipé<\/button>/, entry.id);
     else assert.ok(!section.includes(`data-produced-arsenal="${entry.id}"`), "equipped models do not mount a hidden extra card");
   }
-  t.diagnostic(`${m.PRODUCED_ARSENAL.length} equipped models; ${modularVisuals} modular visuals and all ${modularParts} component images checked`);
+  t.diagnostic(`${m.PRODUCED_ARSENAL.length} equipped models; ${modularVisuals} SSR modular visuals and ${modularParts} component images checked`);
 });
 
 test("stored models follow the real climbing/extraction pose state without adding inventory items", () => {

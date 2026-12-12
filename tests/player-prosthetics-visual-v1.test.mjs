@@ -20,6 +20,7 @@ export * from './app/game/userHunterVariants';
 export * from './app/game/homeworldTraversalAvatarV246';
 export * from './app/game/hunterMountedPose';
 export { HunterRigPreview } from './app/game/HunterRigPreview';
+export { default as PlayerOcularDiagramV1 } from './app/game/PlayerOcularDiagramV1';
 export { defaultSave, normalizeSave } from './app/game/save';
 ` }, bundle: true, packages: "external", platform: "node", format: "cjs", jsx: "automatic", write: false, logLevel: "silent" });
 const loaded = { exports: {} };
@@ -44,6 +45,65 @@ function medicalArm(slot) {
   assert.equal(repaired.ok, true);
   return { injured: trauma.state, repaired };
 }
+
+const diagram = (raw, slot, claimant = owner) => renderToStaticMarkup(createElement(m.PlayerOcularDiagramV1, {
+  inspection: m.inspectPlayerProstheticsV1(raw, claimant), slot,
+}));
+
+test("the clinical eye diagram only describes a known owner and the selected anatomical side", () => {
+  const clean = m.emptyPlayerProstheticsV1(owner);
+  for (const raw of [null, { ...clean, version: 2 }, { version: 1 }]) assert.equal(diagram(raw, "right-eye"), "");
+  assert.equal(diagram(clean, "left-eye", "2026-12-10T07:00:00.000Z"), "");
+  assert.equal(diagram(clean, "torso"), "");
+  const reduced = m.recordPlayerSevereInjuryV1(clean, owner, {
+    id: "ocular-impact", sessionId: "visual-encounter", missionId: "ruins-ancient-guardian",
+    slot: "right-eye", source: "severe-hazard", severity: "serious", at,
+  }, { confirmedSevere: true, protectedEncounter: false });
+  assert.equal(reduced.ok, true);
+  assert.match(diagram(reduced.state, "right-eye"), /data-ocular-state="disabled"/);
+  const natural = command(reduced.state, { action: "restore", slot: "right-eye" }, { clanMarks: 0 });
+  assert.equal(natural.ok, true);
+  assert.equal(diagram(natural.state, "right-eye"), diagram(clean, "right-eye"));
+  const result = command(clean, { action: "install", slot: "left-eye", modelId: "clan-eye", acknowledgeElective: true });
+  assert.equal(result.ok, true);
+  assert.equal(result.clanMarks, 50);
+  const old = JSON.stringify(result);
+  assert.match(diagram(result.state, "left-eye"), /data-ocular-state="fitted"/);
+  assert.match(diagram(result.state, "left-eye"), /data-ocular-relay-v1="clan-eye"/);
+  assert.match(diagram(result.state, "right-eye"), /data-ocular-state="sound"/);
+  assert.doesNotMatch(diagram(result.state, "right-eye"), /data-ocular-relay-v1/);
+  assert.equal(m.playerProstheticsVisualV1(result.state, owner), null, "no invented facial placement");
+  assert.equal(JSON.stringify(result), old);
+});
+
+test("clinical diagrams follow confirmed eye loss, free reconstruction, damage, stabilization and repair", () => {
+  for (const slot of ["left-eye", "right-eye"]) {
+    const severe = command(null, { action: "set-mode", mode: "severe" });
+    const trauma = (state, id) => m.recordPlayerSevereInjuryV1(state, owner, {
+      id, sessionId: id + "-session", missionId: "ruins-ancient-guardian", slot, at,
+      source: "boss-finisher", severity: "severed",
+    }, { confirmedSevere: true, protectedEncounter: false });
+    const lost = trauma(severe.state, "ocular-loss");
+    assert.equal(lost.ok, true);
+    assert.match(diagram(lost.state, slot), /data-ocular-state="missing"/);
+    assert.doesNotMatch(diagram(lost.state, slot), /data-ocular-relay-v1/);
+    const fitted = command(lost.state, { action: "restore", slot }, { clanMarks: 0 });
+    assert.equal(fitted.ok, true);
+    const intact = diagram(fitted.state, slot);
+    assert.ok(intact.includes(`data-ocular-diagram-v1="${slot}"`));
+    assert.match(intact, /Relais oculaire fonctionnel/);
+    const broken = trauma(fitted.state, "ocular-damage");
+    assert.match(diagram(broken.state, slot), /data-ocular-state="damaged"/);
+    const stable = command(broken.state, { action: "stabilize", slot }, { clanMarks: 0 });
+    assert.match(diagram(stable.state, slot), /État stabilisé/);
+    assert.match(diagram(stable.state, slot), /Relais oculaire à réparer/);
+    const repaired = command(stable.state, { action: "restore", slot }, { clanMarks: 0 });
+    assert.equal(repaired.ok, true);
+    assert.equal(repaired.clanMarks, 0);
+    assert.equal(repaired.state.limbs[slot].condition, "missing");
+    assert.equal(diagram(JSON.parse(JSON.stringify(repaired.state)), slot), intact);
+  }
+});
 
 test("only this owner's inspected absent or fitted arm produces a clinical visual projection", () => {
   const { injured, repaired } = medicalArm("right-arm");

@@ -514,3 +514,66 @@ test("damaged v2 proof is refused without silently clearing its historical penal
     assert.deepEqual(damaged.verdicts, returned.verdicts);
   }
 });
+
+test("V147 one contrary original removes its copies without clearing the second observation", async () => {
+  const m = await bundle;
+  const [first] = traces();
+  const copy = { ...first, id: "mask-print", copyOf: first.id };
+  const second = { ...first, id: "mask-2", label: "Autre angle" };
+  const rebuttal = { ...contrary, refutes: first.id };
+  const recorded = m.recordInfractionV147(null, { kind: "steal-merit-or-trophy", jurisdiction: "internal",
+    recordedAt: NOW, witnesses: [], traces: [copy, first, second, rebuttal] });
+  const t = m.normalizeHonorTribunalV147(structuredClone(recorded.tribunal));
+  assert.deepEqual(t, recorded.tribunal);
+  assert.equal(playTrial(m, t, recorded.infractionId).verdict.honorLost, 1000, "the print does not add another 500");
+  const judged = playTrial(m, t, recorded.infractionId, { present: [rebuttal.id] });
+  assert.equal(judged.verdict.outcome, "judgment");
+  assert.equal(judged.verdict.honorLost, 500);
+  assert.equal(judged.tribunal.verdicts.length, 1);
+  assert.equal(m.applyTribunalActionV147(judged.tribunal, {type:"hear-verdict"}, ctx()).ok, false);
+  const only = m.recordInfractionV147(null, { kind: "steal-merit-or-trophy", jurisdiction: "internal",
+    recordedAt: NOW, witnesses: [], traces: [first, copy, rebuttal] });
+  assert.equal(playTrial(m, only.tribunal, only.infractionId, { present: [rebuttal.id] }).verdict.outcome, "acquitted");
+});
+
+test("V147 a targeted rebuttal does not erase an independent witness or another case", async () => {
+  const m = await bundle;
+  const first = record(m, null, "steal-merit-or-trophy", [{...contrary, refutes:"mask-1"}]);
+  const second = record(m, first.tribunal, "leave-tech-or-fallen");
+  const judged = playTrial(m, second.tribunal, first.infractionId, { present: [contrary.id] });
+  assert.equal(judged.verdict.honorLost, 500, "only the accuser remains");
+  assert.equal(judged.tribunal.infractions[1].verdictId, null);
+  assert.equal(playTrial(m, judged.tribunal, second.infractionId).verdict.outcome, "blame");
+});
+
+test("V147 copies, targets and origins cannot dangle, cycle, switch roles or change on reload", async () => {
+  const m = await bundle;
+  const [first] = traces(), copy = { ...first, id: "copy", copyOf: first.id };
+  const input = {kind: "kill-defenseless-or-unworthy", jurisdiction: "internal", recordedAt: NOW,
+    witnesses: [], traces: [first, copy] };
+  const record = m.recordInfractionV147(null, input);
+  for (const change of [{copyOf:"missing"}, {copyOf:"copy"}, {shows:"contrary"}, {refutes:first.id},
+    {kind:"trace"}, {copyOf:null}, {copyOf:""}, {copyOf:"x".repeat(65)}]) {
+    const bad = structuredClone(record.tribunal);
+    Object.assign(bad.infractions[0].traces[1], change);
+    assert.equal(m.normalizeHonorTribunalV147(bad), null);
+    assert.equal(m.recordInfractionV147(null, {...input,traces:bad.infractions[0].traces}), null);
+  }
+  for (const refutes of ["copy", "foreign", contrary.id])
+    assert.equal(m.recordInfractionV147(null, {...input,traces:[first,copy,{...contrary,refutes}]}), null);
+  for (const source of [null, {owner:"unknown"}, {owner:"reserve-v213"}, {owner:"earth-pack"}]) {
+    const bad = structuredClone(record.tribunal);
+    bad.infractions[0].source = source;
+    assert.equal(m.normalizeHonorTribunalV147(bad), null);
+    assert.equal(m.recordInfractionV147(null, {...input,source}), null);
+  }
+});
+
+test("V147 v3 imports preserve verdicts and unresolved legacy cases without guessing an emitter", async () => {
+  const m = await bundle, first = record(m, null, "leave-tech-or-fallen");
+  const old = record(m, playTrial(m, first.tribunal, first.infractionId).tribunal, "steal-merit-or-trophy").tribunal;
+  const restored = m.normalizeHonorTribunalV147({ ...old, version: 3 });
+  assert.deepEqual(restored, old);
+  assert.ok(restored.infractions.every(i => i.source === undefined));
+  assert.equal(m.tribunalVersionStatusV147({...old, version: m.HONOR_TRIBUNAL_VERSION_V147 + 1}), "future-version");
+});

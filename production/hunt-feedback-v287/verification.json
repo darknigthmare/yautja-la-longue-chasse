@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "version": "V287",
+  "date": "2026-12-11",
+  "baseCommit": "23c9fd6984a389f34b1eec67e8bc7f662b3c418f",
+  "status": "PASS_LOCAL_VERIFICATION",
+  "publicationScope": "Same existing PR317 branch; publication does not imply merge or deployment. Remote checks must be read on the published commit.",
+  "art": {
+    "newPngs": [
+      {
+        "path": "public/game/assets/v287/hunt-trophy-art/raw-badblood-selected-tooth.png",
+        "id": "raw-badblood-selected-tooth",
+        "bytes": 811025,
+        "sha256": "19ed686f5bc6ef6a40869c8caa0b9084c686033063427e63759e87acdcad7882"
+      },
+      {
+        "path": "public/game/assets/v287/hunt-trophy-art/cleaned-badblood-selected-tooth.png",
+        "id": "cleaned-badblood-selected-tooth",
+        "bytes": 994494,
+        "sha256": "86b9ea8328df9d61b933ff422dea44feddf1b2a32b14267b83a9057db73a6e2f"
+      },
+      {
+        "path": "public/game/assets/v287/hunt-trophy-art/raw-xeno-drone-selected-tooth.png",
+        "id": "raw-xeno-drone-selected-tooth",
+        "bytes": 277913,
+        "sha256": "244c79442596099be78b059a473421e97979b33adcc39f0c945bcfbc4627c317"
+      },
+      {
+        "path": "public/game/assets/v287/hunt-trophy-art/cleaned-xeno-drone-selected-tooth.png",
+        "id": "cleaned-xeno-drone-selected-tooth",
+        "bytes": 309652,
+        "sha256": "8558feb00592420ef53b3aa30df2ac8a9e70be31dcc0f3d7a1405a9594f5d01f"
+      },
+      {
+        "path": "public/game/assets/v287/hunt-trophy-art/raw-hell-hound-selected-tooth.png",
+        "id": "raw-hell-hound-selected-tooth",
+        "bytes": 97684,
+        "sha256": "701dec172be64a6b51bb41ad71482d30ed92c081bf96f2e603056faf322cff94"
+      },
+      {
+        "path": "public/game/assets/v287/hunt-trophy-art/cleaned-hell-hound-selected-tooth.png",
+        "id": "cleaned-hell-hound-selected-tooth",
+        "bytes": 97189,
+        "sha256": "04cdea22fa0416b49c7e581a16c639fd1f42eeb3972dfde7f98e3fb1c1194ec0"
+      }
+    ],
+    "newCount": 6,
+    "newBytes": 2587957,
+    "registryCount": 24,
+    "rawRegistryCount": 11,
+    "preparedBaseRegistryCount": 13,
+    "generatedPixelsModified": false,
+    "status": "generated-review-draft",
+    "integrationPath": "art/integration.json",
+    "integrationSha256": "66c2339a2124d86bc7803b4c812bba307867975480966d2253424fa2b220b6f9"
+  },
+  "node": {
+    "passed": 189,
+    "failed": 0,
+    "files": 16,
+    "tapPath": "tests.tap",
+    "tapSha256": "16b96ef1b8c8ca4d3f515781a506239e04666adfdccc7d5d36b710ad0e7469bf",
+    "commandPath": "test-command.json",
+    "commandSha256": "d2c1b2e4b726e61fd125c399ea42fe22968dbc8e9df8fdd8c98ca459e4c0b4fb"
+  },
+  "typescript": {
+    "status": "PASS",
+    "strict": true,
+    "targets": [
+      "app/game/ConservationPanelV112.tsx",
+      "app/game/systems/huntTrophySpriteDataV284.ts",
+      "app/game/systems/huntTrophySpriteDataV287.ts"
+    ],
+    "loadedSources": 1130,
+    "diagnostics": 0,
+    "detailsPath": "typecheck/typescript-details.json",
+    "detailsSha256": "adfcbcc7b60808281498286bd64025e7d7e05d55aca5d2ef088921f2ce81cab3",
+    "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies in sequential workers. Not a full repository tsc or production build."
+  },
+  "eslint": {
+    "files": 11,
+    "errors": 0,
+    "warnings": 0,
+    "resultPath": "eslint-result.json",
+    "resultSha256": "2ba9487ad69f83bb646beec776db1b72ab4a5cde778988725cab8dd16eabc112",
+    "currentSourceSha256": {
+      "app/game/ConservationPanelV112.tsx": "649f1a3c9eed2b2b5313ab36e8d60e40bebed1d546f92b11c48e9acd4d86eee8",
+      "app/game/systems/huntTrophySpriteDataV284.ts": "91f2f0158f87ba64928cf3c25db6102216218498702f6ed5c4e3b260184eb954",
+      "app/game/systems/huntTrophySpriteDataV287.ts": "2ffe507dc0a8b3eb90f8562320fcbd94fd3004d8351aad854f065095c0aae4f4",
+      "scripts/qa-hunt-trophy-conservation-v287.mjs": "9f34ff28a0253c5e3fa04ed7400c104579cf95d71138ec68f3a99f2f1d4e12bc",
+      "tests/browser/hunt-trophy-conservation-v287.fixture.jsx": "bdd986e1650343b0bd846b5bd76871c70d595290f168605f709fd5dc59f9212d",
+      "tests/browser/hunt-trophy-teeth-native-v287.mjs": "beedce72e36163533439c122e64768a1af27a76853690231d9502333762e0060",
+      "tests/helpers/huntTrophyTeethV287.mjs": "f2a165f8185288943d476a68623c9703fa3677cbb9391c4fc7a700087d1e95e8",
+      "tests/hunt-anatomy-ui-v282.test.mjs": "bfbb091f56fd7cd51ae36e58f78667aab5988d2b9f7f0f635d91528601d7fe8d",
+      "tests/hunt-trophy-partial-art-v286.test.mjs": "73d87dbaa2a66085954d52e9cab705eebb0c22c0a6d3a6c84f3cd95808161d03",
+      "tests/hunt-trophy-sprite-art-v284.test.mjs": "df1505a36cea1e6066ee62035988429d97dc982812bd79ecd977fd7d5bdbb403",
+      "tests/hunt-trophy-teeth-art-v287.test.mjs": "205ffcf9d291b0d40d17068e5d0e0ee43790fe5fc8fd1d24f1d54b3682f2556d"
+    }
+  },
+  "browser": {
+    "status": "pass",
+    "reportPath": "conservation/attempt02/report.json",
+    "reportSha256": "b36a04816c5af4fb26b536784d44fdf8e314c1d81a32430271ecb81273482bc5",
+    "createdAt": "2026-12-11T16:22:41.481Z",
+    "chromium": "158.0.8127.0",
+    "externalChecks": 23,
+    "nativeChecks": 18,
+    "nativeEncounters": [
+      {
+        "speciesId": "bad-blood-duelist",
+        "checks": 6,
+        "samples": 3,
+        "expectedCrownWorldSpan": 3.514499811910691,
+        "visibleHeldPixels": [
+          0,
+          7,
+          8
+        ],
+        "measuredCrownWorldSpans": [
+          [],
+          [
+            3.5144998158324636
+          ],
+          [
+            3.5144998158324796
+          ]
+        ]
+      },
+      {
+        "speciesId": "xeno-drone",
+        "checks": 6,
+        "samples": 3,
+        "expectedCrownWorldSpan": 0.16478696280635155,
+        "visibleHeldPixels": [
+          0,
+          0,
+          0
+        ],
+        "measuredCrownWorldSpans": [
+          [],
+          [
+            0.1647869648441524
+          ],
+          [
+            0.16478696484415423
+          ]
+        ]
+      },
+      {
+        "speciesId": "hell-hound-stalker",
+        "checks": 6,
+        "samples": 3,
+        "expectedCrownWorldSpan": 2.2485992700968667,
+        "visibleHeldPixels": [
+          0,
+          5,
+          7
+        ],
+        "measuredCrownWorldSpans": [
+          [],
+          [
+            2.248599231279857
+          ],
+          [
+            2.24859923127984
+          ]
+        ]
+      }
+    ],
+    "sourceFingerprints": 888,
+    "registeredPngFingerprints": 24,
+    "servedAssetCount": 70,
+    "generatedWorkshopAssetsBeforeNativePreload": 12,
+    "newWorkshopAssetsBeforeNativePreload": 6,
+    "errors": [],
+    "reentryMethods": [
+      "page.reload",
+      "close page, open a fresh page in the same browser context"
+    ],
+    "sourcesUnchangedDuringRun": true,
+    "generatedAssetsUnchangedDuringRun": true,
+    "captures": [
+      {
+        "file": "01-real-return-raw.png",
+        "bytes": 850254,
+        "sha256": "d5295d9925f028ab4b975946728fd541cb93f84653f45edd86e01d8626b3df95"
+      },
+      {
+        "file": "02-cleaning-paid-paused.png",
+        "bytes": 63968,
+        "sha256": "ce46a49ff6b21e22f4bb8658d54d0e8f9b11e22390197784b2e7f49fb0c5b8e6"
+      },
+      {
+        "file": "03-paused-after-browser-reload.png",
+        "bytes": 63944,
+        "sha256": "572833f0864b4eede8e0891e54e02025f91ed365e48ad53d8f56f5b355b79758"
+      },
+      {
+        "file": "04-real-stage-cleaned.png",
+        "bytes": 865616,
+        "sha256": "84171aa1c811345806aa386bf57786c662fba0449e0af0ccb392dd1f3862725d"
+      },
+      {
+        "file": "07-real-stage-mounted.png",
+        "bytes": 902689,
+        "sha256": "a112c9abed5d1b961822aaa34d69db97ccfc0b7ce31dfe3d045684f9ed893670"
+      },
+      {
+        "file": "08-teeth-and-jaws-permanent-reserve.png",
+        "bytes": 855414,
+        "sha256": "a13eb207cca78457a526481174ef26f85c668530d8620c99400e73bfff5df31e"
+      },
+      {
+        "file": "09-permanent-reserve-after-reload.png",
+        "bytes": 859514,
+        "sha256": "b7e9c14471d2d0d1f23636f7735beb3a147ff36b4c0b89b85add237849872eb6"
+      },
+      {
+        "file": "10-three-teeth-native-cut-held-victory.png",
+        "bytes": 385536,
+        "sha256": "9c7b07c65dc6e75bee3d684f3927604c4559b1adc76111c7c476a77a48985004"
+      }
+    ],
+    "scopeWordingCorrection": "The original report scope says two browser reloads; actual actions are one page.reload followed by page close/open in the same context. reentryMethods and checks record the exact actions."
+  },
+  "conservation": {
+    "donors": 3,
+    "specimens": 6,
+    "toolReceipts": 6,
+    "toolWear": 30,
+    "toolCondition": 70,
+    "returnedHonorQuote": 9,
+    "missionHonorCreditedByThisFixture": 0,
+    "jobsCompleted": 24,
+    "acceptedGestures": 90,
+    "paidMarks": 84,
+    "initialMarks": 200,
+    "remainingMarks": 116,
+    "archiveGroups": 6,
+    "archiveItemCount": 6,
+    "remainingSpecimens": 0,
+    "remainingJobs": 0,
+    "identityQualityResourceChecks": true,
+    "duplicateDeliveryAndArchiveIdempotent": true
+  },
+  "review": {
+    "independentReadOnlyReview": "Source hashes, registered PNGs, captures, accounting, reentry mechanics and assertions cross-checked. No blocking discrepancy found. The scope wording correction is recorded above.",
+    "rootVisualReview": [
+      "conservation/attempt02/07-real-stage-mounted.png",
+      "conservation/attempt02/09-permanent-reserve-after-reload.png",
+      "conservation/attempt02/10-three-teeth-native-cut-held-victory.png"
+    ]
+  },
+  "limitations": [
+    "Generated project-reference isolations, not pixel-identical film-canon certification or human art approval.",
+    "Bad Blood raw upper visible edge remains about 17 source pixels shorter; some texture interpretation remains.",
+    "Hell-Hound basal contour and crack details retain local differences.",
+    "Drone reference crown spans about 16 pixels; native field drawing is subpixel and has zero visible alpha pixels in the recorded held/victory samples.",
+    "Flattened corpse cells have no independently measured tooth-removal mask.",
+    "Controlled actors, starting capital and encounter seeds; not a full played campaign.",
+    "Prepared stages share one cleaned base per tooth.",
+    "Targeted strict TypeScript and local QA, not a local full production build."
+  ],
+  "previousAttempts": "diagnostics/README.md"
+}

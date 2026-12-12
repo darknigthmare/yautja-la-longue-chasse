@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "strict": true,
+  "baseRef": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+  "base": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+  "targets": [
+    "app/game/AnatomyTrophyGlyphV282.tsx",
+    "app/game/systems/huntTrophySpriteArtV284.ts",
+    "app/game/systems/huntTrophySpriteDataV284.ts",
+    "app/game/systems/huntTrophySpriteDataV286.ts"
+  ],
+  "sourceSha256": {
+    "app/game/AnatomyTrophyGlyphV282.tsx": "dc0122ecd25cefd10e8acfadad49ef72541040f642390c68c780f7ba333b78da",
+    "app/game/systems/huntTrophySpriteArtV284.ts": "a76668f2ebb08feafd24776f8e2d1bc624f5752bf712e93e771a75ed10172e90",
+    "app/game/systems/huntTrophySpriteDataV284.ts": "3f81acc99ca2366aa3c05d46ccc97e73b02ac2d967716be2ac9100fc83d84b5b",
+    "app/game/systems/huntTrophySpriteDataV286.ts": "8e92fc465c1d01133514e29adefda148005cb5ea37c7d143c03c63b55c2ed812"
+  },
+  "changedDuringCheck": [],
+  "checkedTargets": [
+    "app/game/AnatomyTrophyGlyphV282.tsx",
+    "app/game/systems/huntTrophySpriteArtV284.ts",
+    "app/game/systems/huntTrophySpriteDataV284.ts",
+    "app/game/systems/huntTrophySpriteDataV286.ts"
+  ],
+  "uncheckedTargets": [],
+  "sourceFiles": 1126,
+  "diagnostics": [],
+  "workers": [
+    {
+      "status": "PASS",
+      "id": "remaining",
+      "base": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+      "targets": [
+        "app/game/AnatomyTrophyGlyphV282.tsx",
+        "app/game/systems/huntTrophySpriteArtV284.ts",
+        "app/game/systems/huntTrophySpriteDataV284.ts",
+        "app/game/systems/huntTrophySpriteDataV286.ts"
+      ],
+      "sourceSha256": {
+        "app/game/AnatomyTrophyGlyphV282.tsx": "dc0122ecd25cefd10e8acfadad49ef72541040f642390c68c780f7ba333b78da",
+        "app/game/systems/huntTrophySpriteArtV284.ts": "a76668f2ebb08feafd24776f8e2d1bc624f5752bf712e93e771a75ed10172e90",
+        "app/game/systems/huntTrophySpriteDataV284.ts": "3f81acc99ca2366aa3c05d46ccc97e73b02ac2d967716be2ac9100fc83d84b5b",
+        "app/game/systems/huntTrophySpriteDataV286.ts": "8e92fc465c1d01133514e29adefda148005cb5ea37c7d143c03c63b55c2ed812"
+      },
+      "checkedTargets": [
+        "app/game/AnatomyTrophyGlyphV282.tsx",
+        "app/game/systems/huntTrophySpriteArtV284.ts",
+        "app/game/systems/huntTrophySpriteDataV284.ts",
+        "app/game/systems/huntTrophySpriteDataV286.ts"
+      ],
+      "changedDuringCheck": [],
+      "diagnostics": [],
+      "sourceFiles": 1126,
+      "memory": [
+        {
+          "stage": "beforeCreateProgram",
+          "seconds": 0.549435453,
+          "rss": 97239040,
+          "heapTotal": 25468928,
+          "heapUsed": 15485824,
+          "external": 31559626,
+          "arrayBuffers": 146867
+        },
+        {
+          "stage": "afterCreateProgram",
+          "seconds": 4.544597184,
+          "rss": 918274048,
+          "heapTotal": 802697216,
+          "heapUsed": 679943408,
+          "external": 37641164,
+          "arrayBuffers": 343475
+        },
+        {
+          "stage": "afterDiagnostics",
+          "seconds": 6.828576828,
+          "rss": 1180811264,
+          "heapTotal": 1063792640,
+          "heapUsed": 970127776,
+          "external": 37706700,
+          "arrayBuffers": 409011
+        }
+      ],
+      "typescript": "5.9.3",
+      "strict": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies in sequential workers. Not a full repository tsc or production build.",
+  "typescript": "5.9.3",
+  "sourceFilesComplete": true
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "version": "V286",
+  "createdAt": "2026-12-11 15:23:26 UTC",
+  "originCommit": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+  "speciesId": "weyland-synth",
+  "partId": "head",
+  "excludedPartIds": [
+    "eye"
+  ],
+  "artStatus": "generated-review-draft",
+  "decision": {
+    "resourceRemoved": "left-optic-module",
+    "catalogueContract": "The synthetic head contains head-chassis and left-optic-module. The already-admitted child-first claim excludes exactly ['eye']. The secondary torso coupler is independent and is not removed.",
+    "graphicCorrespondence": "The source head faces image-right in three-quarter view. Its anatomical left optic is the smaller far eye on the right edge of the face beside the nasal bridge, around x822/y407. The larger near closed eye around x692/y400 is retained.",
+    "correspondenceStatus": "Anatomical-side mapping inspected in the exact source reference and confirmed by the integrating parent agent.",
+    "result": "The far optical unit and eyelid-like cover are absent, exposing a dark dry mechanical housing and connector recess. The near eye, hair, face seams, neck clamp and all root cables remain."
+  },
+  "method": {
+    "tool": "image_gen.imagegen",
+    "referencedEdit": true,
+    "programmaticImageEdits": false,
+    "delivery": "Original generated PNG bytes copied with shutil.copyfile; originals retained.",
+    "measurement": "Pillow/NumPy read-only inspection; no raster save, crop, resizing, recolour or alpha cleanup."
+  },
+  "assets": [
+    {
+      "id": "cleaned-weyland-synth-head-without-eye",
+      "path": "public/game/assets/v286/hunt-trophy-art/cleaned-weyland-synth-head-without-eye.png",
+      "stage": "cleaned",
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-7cc39d5d-af7f-4774-8d61-9b54b67a3afa.png",
+      "sha256": "4a87bf13994a31905be05f23f5bf865af51badc777d5336bc57af12c9f9c85b5",
+      "gitBlobSha": "fe894d8e6332c7fabca21102e9c8d41cfae293d0",
+      "bytes": 603123,
+      "copiedByteForByte": true,
+      "reference": {
+        "path": "public/game/assets/v284/hunt-trophy-art/cleaned-weyland-synth-head.png",
+        "originCommit": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+        "sha256": "dc6afc4e1e5a92ea28ab893327cac7bbdf92f49fbd3dba724596d45d6c66f8ef",
+        "gitBlobSha": "3b4e77511f429fc5d545106b9e8209750af47a53"
+      },
+      "visualReview": {
+        "missingChildConfirmed": true,
+        "otherAnatomicalElementsRetained": true,
+        "wholeObjectAndOriginalPoseRetained": true,
+        "noAdditionalGore": true,
+        "noTextOrExtraObject": true,
+        "trueTransparency": true,
+        "unchangedCanvasDimensions": true,
+        "limits": "Image generation slightly redraws texture, lighting and antialiasing outside the edited area; this is not pixel-identical to the intact parent. Occupied bounds move by a few pixels. No artistic human validation or native runtime QA is claimed here."
+      }
+    }
+  ],
+  "integrationBoundary": {
+    "runtimeFilesChanged": false,
+    "registryChanged": false,
+    "anatomyCatalogueChanged": false,
+    "newHarvestRights": false,
+    "testsOrChromiumRun": false,
+    "scaleInstruction": "Keep the parent's pixel-to-world scale and the parent pivot/tip. Measured candidate referenceHeightAtSize62 compensates only for the new occupied projected height; it does not enlarge the partial part to fill a new box."
+  }
+}

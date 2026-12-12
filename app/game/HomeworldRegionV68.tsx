@@ -227,7 +227,11 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
       const source = clan ?? homeworldNpcVariantV115(npc.id, npc.role);
       return source ? [source] : [];
     });
-    const urls = [...new Set([definition.panorama, ...(youthWelcome ? cityAtlasSrc ? [cityAtlasSrc] : Object.values(HOMEWORLD_YOUTH_MOTION_ART_V74.sources).map(source => source.src) : []), HOMEWORLD_GROUND_ART_V64.src, HOMEWORLD_INTERIOR_ART_V64.north.src, HOMEWORLD_PASSAGE_BRIDGE_V67.src, ...Object.values(HOMEWORLD_BUILDING_ART_V64).map(a => a.src), ...Object.values(HOMEWORLD_PROP_ART_V64).map(a => a.src), REGION_FAUNA_ART_V68[regionId]?.src, ...homeworldFaunaSourceUrlsV77(regionId), ...supplementalArt.map(art => art.src), ...Array.from(scene.current?.querySelectorAll('img') ?? [], img => img.src)].filter((s): s is string => !!s))];
+    // The alternate watch uniform can appear during a live report or on a reload.
+    // Its owner verifies dimensions and restores the ordinary actor on failure.
+    const sceneImages = Array.from(scene.current?.querySelectorAll('img') ?? [])
+      .filter(img => !img.matches('[data-homeworld-regional-watch-v86][data-source-role-v86="guetteur"]'));
+    const urls = [...new Set([definition.panorama, ...(youthWelcome ? cityAtlasSrc ? [cityAtlasSrc] : Object.values(HOMEWORLD_YOUTH_MOTION_ART_V74.sources).map(source => source.src) : []), HOMEWORLD_GROUND_ART_V64.src, HOMEWORLD_INTERIOR_ART_V64.north.src, HOMEWORLD_PASSAGE_BRIDGE_V67.src, ...Object.values(HOMEWORLD_BUILDING_ART_V64).map(a => a.src), ...Object.values(HOMEWORLD_PROP_ART_V64).map(a => a.src), REGION_FAUNA_ART_V68[regionId]?.src, ...homeworldFaunaSourceUrlsV77(regionId), ...supplementalArt.map(art => art.src), ...sceneImages.map(img => img.src)].filter((s): s is string => !!s))];
     const preload = preloadSceneImagesV94({ urls, reload: artAttempt > 0,
       validateDimensions: (src, width, height) => {
         const pathname = new URL(src, 'https://local.invalid').pathname;
@@ -398,8 +402,12 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     if (state.zone === 'village' && villagePaintOccludedV70(definition.buildings, { x, y }, state.actor, { actorHeight: youthWelcome ? 82 : 100 })) return null;
     const p = project({ x, y }), placement = homeworldModularPlacementV64(morph, 'reference', 100);
     const modular=<HomeworldModularHunter reducedMotion={reducedMotion} animated worldMorphology morphId={morph} dreadStyleId={dread} style={placement ?? { width: 100, height: 100, top: -100 }} motionPhase={state.tick / 60} speed={moving ? 38 : 0} />;
-    const original=<HomeworldNpcSpriteV84 reducedMotion={reducedMotion} npcId={id} seconds={state.tick / 60} regionId={regionId} height={morph === 'young' ? 82 : 100} moving={moving} preserveNativeMotion={moving||morph!=='classic'}>{modular}</HomeworldNpcSpriteV84>;
-    return <span key={id} className={styles.actor} data-region-resident={id} style={{ left: p.x, top: p.y, zIndex: Math.round(y) }}><i className={styles.shadow} />{resident?<HomeworldRegionalWatchV86 seconds={state.tick / 60} reducedMotion={reducedMotion} query={{regionId,clanName:definition.clan,resident,moving}}>{original}</HomeworldRegionalWatchV86>:original}</span>;
+    // A guest on a route or seated at home no longer occupies the watch post.
+    const atPost = resident !== undefined && id === resident.id && state.zone === 'village';
+    const original=<HomeworldNpcSpriteV84 reducedMotion={reducedMotion} npcId={id} seconds={state.tick / 60} regionId={regionId} height={morph === 'young' ? 82 : 100} moving={moving} preserveNativeMotion={moving||morph!=='classic'||!atPost}>{modular}</HomeworldNpcSpriteV84>;
+    return <span key={id} className={styles.actor} data-region-resident={id} style={{ left: p.x, top: p.y, zIndex: Math.round(y) }}><i className={styles.shadow} />{atPost?<HomeworldRegionalWatchV86 seconds={state.tick / 60} reducedMotion={reducedMotion}
+        query={{regionId,clanName:definition.clan,resident,moving,
+          reportReceived:state.reported && state.eventReceipts.includes('report')}}>{original}</HomeworldRegionalWatchV86>:original}</span>;
   };
   const drawSupplementalNpc = (npc: VillageServiceNpcV115 | VillageSpecialistV115) => {
     const { point } = npc;

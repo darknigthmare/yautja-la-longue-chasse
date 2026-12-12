@@ -1,5 +1,7 @@
 # V265 — sept raccords de références à des équipements existants
 
+> Ce dossier complète [Anubis et Ahab V264](official-arsenal-reference-links-v264.md). La suite [Clan Leader au poignet droit V266](clan-leader-right-wrist-v266.md) conserve ces pins bruts avant une adaptation droite distincte ; elle ne réécrit pas le master ou le montage gauche V265.
+
 Depuis le gel `4be0d9fb080930dfab280b6789c18eec050d6f49`, ce lot reprend uniquement les sept raccords supplémentaires du manifeste de [PR318, pointe 8653b2c](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/318). Il emploie de nouveaux fichiers V265 pour éviter d’écraser les V263 et V264 homonymes développés séparément. Aucun nouveau PNG, modèle, pièce, objet d’inventaire ou déblocage n’est créé.
 
 Les trois références déjà raccordées par les couches précédentes — Anubis Eye of Ra, fouet Dek et gantelet Feral Camo — ne sont pas dupliquées. Ahab trois lames reste en V264. Les choix de la Forge passent toujours par la sélection cosmétique V251 et par la confirmation existante.
@@ -22,7 +24,7 @@ Les URL du catalogue, du master et de la preuve primaire restent distinctes dans
 
 Les deux gantelets Viper Series 12 possèdent chacun leur master et leur côté de montage. Ils restent deux choix alternatifs de la famille `wristblades` : sélectionner le droit remplace le gauche dans cette famille, sans équiper automatiquement les deux. Les deux références restent visibles dans le catalogue.
 
-Le tentacule Clan Leader ne couvre que l’adaptateur de poignet gauche existant. Les autres poignets/épaules autorisés par la documentation NECA nécessitent leurs propres adaptations ; ce lot ne les déclare pas faits. Le drone Witch conserve ses six appendices et son rôle de reconnaissance ; la reprojection de face n’établit pas une vue de profil canonique.
+Le contrat V265 du tentacule Clan Leader couvre seulement l’adaptateur de poignet gauche existant. Le [contrat V266](clan-leader-right-wrist-v266.md) ajoute le choix exclusif du poignet droit avec le même master et les mêmes sept pièces. Les deux fixations d’épaule autorisées par la documentation NECA restent sans adaptateur. Le drone Witch conserve ses six appendices et son rôle de reconnaissance ; la reprojection de face n’établit pas une vue de profil canonique.
 
 Le résolveur réutilise les contrôles exacts V260 et le refus V264 de l’ensemble Exalted incomplet, puis exige les pins de placement. Des bornes de silhouette changées, un pivot déplacé, un autre côté, un ancrage modifié, une empreinte périmée, une édition différente, un doublon ou un contrat incomplet ne donnent pas de raccord. Les bornes sont contrôlées car leur plus grand côté détermine l’échelle effective du master dans le renderer. Renommer le modèle Exalted à lame unique dans une référence ne peut pas contourner la garde.
 
@@ -45,7 +47,7 @@ node scripts/qa-official-arsenal-v265.mjs
 
 ## Travail encore ouvert
 
-Le total attendu après ces sept raccords est de 407 références, dont 68 couvertes par l’arsenal et 228 références sans raccord d’équipement. Ces 228 se répartissent en **4 études non raccordées et 224 illustrations manquantes**. Ce ne sont pas 68 nouveaux modèles. Les six enregistrements d’études d’origine restent inchangés et non validés.
+À la source isolée V265, ces sept raccords portent le total à 407 références, dont 68 couvertes par l’arsenal et 228 références sans raccord d’équipement. Ces 228 se répartissent en **4 études non raccordées et 224 illustrations manquantes**. Ce ne sont pas 68 nouveaux modèles. Les six enregistrements d’études d’origine restent inchangés et non validés. Avec le raccord droit V266, la partition devient 69 références reliées, 227 références seules dont quatre études et 223 manquantes ; ce choix de côté ne crée pas un modèle physique supplémentaire.
 
 Les quatre études restantes, toutes `rigReady:false`, `humanArtValidated:false` et sans certification canonique :
 

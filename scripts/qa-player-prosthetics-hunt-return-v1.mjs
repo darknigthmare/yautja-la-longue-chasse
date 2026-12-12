@@ -123,23 +123,39 @@ try {
   const observeMissingArm = async (container, ownerCreatedAt) => {
     const rig = container.locator('[data-hunter-rig][data-prosthesis-missing-arms="right-arm"]').first();
     await rig.waitFor();
-    await page.waitForFunction(element => {
-      const parts = [...element.querySelectorAll('img[data-rig-slot]')].filter(image =>
-        /^(?:body|user-variant)-(?:upper-arm|lower-arm|forearm|hand)-front$/.test(image.getAttribute('data-rig-slot')));
-      return parts.length >= 3 && parts.every(image => image.complete && image.naturalWidth > 0);
-    }, await rig.elementHandle());
-    return rig.evaluate((element, owner) => ({
-      ownerMatches: element.getAttribute('data-prosthesis-owner') === owner,
-      missingArms: element.getAttribute('data-prosthesis-missing-arms'),
-      remainingBackArm: [...element.querySelectorAll('[data-rig-slot]')].map(part => part.getAttribute('data-rig-slot'))
-        .filter(slot => /^(?:body|net|user-variant)-(?:upper-arm|lower-arm|forearm|hand|upper-arm-net|gauntlet)-back$/.test(slot)
-          || slot === 'blade-housing' || slot === 'wristblades'),
-      fittedParts: element.querySelectorAll('[data-prosthesis-arm]').length,
-      intactArm: [...element.querySelectorAll('img[data-rig-slot]')].filter(image =>
-        /^(?:body|user-variant)-(?:upper-arm|lower-arm|forearm|hand)-front$/.test(image.getAttribute('data-rig-slot')))
-        .map(image => { const box = image.getBoundingClientRect(); return { slot: image.getAttribute('data-rig-slot'),
-          loaded: image.complete && image.naturalWidth > 0, visibleArea: box.width * box.height }; }),
-    }), ownerCreatedAt);
+    // Read the three live segments atomically. V148 replaces the initially
+    // decoded image with a tinted skin canvas carrying the same registration.
+    const observation = await page.waitForFunction(({ element, owner }) => {
+      const segments = new Set();
+      const intactArm = [];
+      for (const part of element.querySelectorAll('[data-rig-slot]')) {
+        const slot = part.getAttribute('data-rig-slot');
+        const match = /^(?:body|user-variant)-(upper-arm|lower-arm|forearm|hand)-front$/.exec(slot);
+        if (!match) continue;
+        const segment = match[1] === 'forearm' ? 'lower-arm' : match[1];
+        if (segments.has(segment)) throw new Error('Duplicate intact arm segment: ' + segment);
+        segments.add(segment);
+        const box = part.getBoundingClientRect();
+        const loaded = part.matches('canvas[data-piece-zones-v148="skin"]')
+          ? part.width === 256 && part.height === 384 &&
+            part.getContext('2d')?.getImageData(0, 0, part.width, part.height).data.some((v, i) => i % 4 === 3 && v > 0)
+          : part.matches('img') && part.complete && part.naturalWidth > 0 && part.naturalHeight > 0;
+        if (!loaded || !box.width || !box.height) return false;
+        intactArm.push({ slot, surface: part.tagName, loaded, visibleArea: box.width * box.height });
+      }
+      if (segments.size !== 3) return false;
+      return {
+        ownerMatches: element.getAttribute('data-prosthesis-owner') === owner,
+        missingArms: element.getAttribute('data-prosthesis-missing-arms'),
+        remainingBackArm: [...element.querySelectorAll('[data-rig-slot]')].map(part => part.getAttribute('data-rig-slot'))
+          .filter(slot => /^(?:body|net|user-variant)-(?:upper-arm|lower-arm|forearm|hand|upper-arm-net|gauntlet)-back$/.test(slot)
+            || slot === 'blade-housing' || slot === 'wristblades'),
+        fittedParts: element.querySelectorAll('[data-prosthesis-arm]').length,
+        intactArm,
+      };
+    }, { element: await rig.elementHandle(), owner: ownerCreatedAt });
+    try { return await observation.jsonValue(); }
+    finally { await observation.dispose(); }
   };
   const missingArmIsVisible = observation => observation.ownerMatches && observation.missingArms === 'right-arm'
     && observation.remainingBackArm.length === 0 && observation.fittedParts === 0 && observation.intactArm.length >= 3

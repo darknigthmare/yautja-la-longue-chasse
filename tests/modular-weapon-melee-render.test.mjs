@@ -171,6 +171,29 @@ function assertNativeAgreement(f, frame, overrides = {}) {
   assert.equal(JSON.stringify(f.state), before, "painting must not advance or rewrite combat/checkpoint state");
   assert.deepEqual(draws.map(draw => draw.src).sort(), f.kit.parts.map(part => part.src).sort(),
     `${f.modelId}: all native pieces once, without the full master`);
+  if (f.visual.id === m.CLAN_LEADER_TENTACLE_V264.visualId) {
+    // The V266 decoder does not run in SSR. Compare the actual master
+    // transform to the Canvas fallback and all seven decoded chain poses.
+    assert.equal(m.clanLeaderTentacleSourcesV266(f.visual).length, 7);
+    assert.equal(html.split(`src="${f.visual.src}"`).length - 1, 1, "one pending master");
+    assert.ok(!html.includes(`data-modular-model="${f.kit.modelId}"`), "no pending assembly");
+    const master = domMatrix(html, f.slot, { sourceRect: f.visual });
+    const pending = paint({ ...f, assets: { ...f.assets, hunterProducedArsenal: {
+      [f.visual.id]: f.assets.hunterProducedArsenal[f.visual.id],
+    } } }, frame);
+    assert.deepEqual(pending.map(draw => draw.src), [f.visual.id]);
+    matrixClose(master, pending[0].matrix, `${f.modelId}: complete fallback`);
+    const melee = f.state.player.melee, owner = melee.profile;
+    const active = frame.pose !== "climb" && frame.pose !== "extract" && owner?.weaponId === f.weaponId
+      && (!owner.modelId || owner.modelId === f.modelId);
+    for (const { part, matrix } of m.solveModularWeapon(f.kit, m.modularWeaponMeleePose(active ? melee : null))) {
+      assert.ok(!html.includes(`src="${part.src}"`), `${part.id}: no partial kit`);
+      matrixClose(m.multiplyAffine(master, matrix), draws.find(draw => draw.src === part.src).matrix,
+        `${f.modelId}:${f.facing}:${melee.phase}:${part.id}`);
+    }
+    assert.equal(JSON.stringify(f.state), before, "the fallback also leaves the checkpoint intact");
+    return draws;
+  }
   assert.ok(!html.includes(`src="${f.visual.src}"`), `${f.modelId}: DOM does not also draw the master`);
   for (const part of f.kit.parts) {
     assert.equal(html.split(`src="${part.src}"`).length - 1, 1, `${f.modelId}:${part.id}: one DOM image`);
@@ -180,7 +203,7 @@ function assertNativeAgreement(f, frame, overrides = {}) {
   return draws;
 }
 
-test("the actual DOM and Canvas agree on every articulated piece throughout real melee phases on both sides", t => {
+test("DOM pieces or the pending master anchor each Canvas crop through real melee phases on both sides", t => {
   let cases = 0, parts = 0;
   for (const modelId of CHAIN_MODELS) for (const facing of [-1, 1]) {
     const f = fixture(modelId, facing), frame = frameFor(f);
@@ -196,7 +219,7 @@ test("the actual DOM and Canvas agree on every articulated piece throughout real
     assert.notDeepEqual(rendered[5], rendered[3], `${modelId}: recovery changes the native chain`);
     assert.deepEqual(rendered.at(-1), rendered[0], `${modelId}: a completed strike returns exactly to its rest pose`);
   }
-  t.diagnostic(`${cases} real action/facing cases and ${parts} native DOM/Canvas part transforms compared`);
+  t.diagnostic(`${cases} real action/facing cases and ${parts} Canvas part transforms checked against DOM placements`);
 });
 
 test("walking speed and the global clock cannot initiate or retime a weapon strike", () => {

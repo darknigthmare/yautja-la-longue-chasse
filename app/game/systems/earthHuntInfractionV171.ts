@@ -35,6 +35,7 @@ export function earthHuntInfractionV171(
     tribunal?.infractions.some(infraction => infraction.traces.some(trace => trace.id === traceId)))) return null;
   return {
     kind: "kill-defenseless-or-unworthy", jurisdiction: "internal", recordedAt: requested.updatedAt,
+    source: { owner: "earth-duel-v171" },
     witnesses: [], traces: [{
       id: traceId, kind: "mask-recording", shows: "act",
       label: `${hunt.target} : arme lâchée avant le coup mortel. Relevé de ton masque.`,

@@ -17,6 +17,8 @@ const { outputFiles } = await build({
     'export { defaultSave } from "./app/game/save.ts";',
     'export * from "./app/game/playerProstheticsVisualV1.ts";',
     'export * from "./app/game/producedArsenal.ts";',
+    'export { hunterLasershotVisualV258, hunterLasershotImagesReadyV258, hunterLasershotRegistrationV258 } from "./app/game/hunterOfficialEquipmentArsenalV258.ts";',
+    'export { CLAN_LEADER_TENTACLE_V264, producedArsenalWristOwnerV264 } from "./app/game/hunterClanLeaderTentacleV266.ts";',
     'export * from "./app/game/hunterEquipmentColors.ts";',
     'export * from "./app/game/hunterNativeColorCanvas.ts";',
     'export * from "./app/game/hunterRig.ts";',

@@ -80,6 +80,7 @@ const api = runtime(names, environment);
 const plain = value => JSON.parse(JSON.stringify(value));
 const missionId = "jungle-vey";
 const rooms = world.worldScreensFor(missionId).screens;
+assert.equal(typeof nativeHelpers.restoreFieldTrophyVictoryV282,"function","Bind the actual HuntCanvas restoration helper");
 function fixture(fixtureMissionId = missionId) {
   const campaign = nativeHelpers.defaultSave("2026-10-28T00:00:00.000Z");
   const runId = fixtureMissionId + ":0";

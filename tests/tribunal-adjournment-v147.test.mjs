@@ -206,3 +206,24 @@ test("failed storage preserves the durable step; retry, reload and resume use th
   assert.equal(m.writeSaveWithStatus(stripped, storage).persisted, false);
   assert.deepEqual(m.loadSave(storage).tribunalV147.trial, resumed.tribunalV147.trial);
 });
+
+test("An active hearing accepts one native step, never a skipped stage, rewound testimony or erased hearing", async () => {
+  const m = await bundle, base = fixture(m, "accusation");
+  const allowed = (before,after) => m.isTribunalSaveSuccessorV147(before,after,m.RANK_THRESHOLDS[before.profile.rankId]);
+  const defense = play(m,base,{type:"hear-accusation"});
+  const evidence = play(m,defense,{type:"present-evidence",traceId:"terrain"});
+  const witnesses = play(m,evidence,{type:"close-evidence"});
+  const heard = play(m,witnesses,{type:"call-witness",witnessId:"pack"});
+  const deliberation = play(m,heard,{type:"close-witnesses"});
+  for(const [a,b] of [[base,defense],[defense,evidence],[evidence,witnesses],[witnesses,heard],[heard,deliberation]]) {
+    assert.equal(allowed(a,b),true);
+    assert.equal(allowed(b,a),false);
+  }
+  assert.equal(allowed(base,deliberation),false);
+  assert.equal(allowed(defense,heard),false);
+  const erased = structuredClone(heard);
+  erased.tribunalV147.trial = null;
+  assert.equal(allowed(heard,erased),false);
+  assert.equal(allowed(erased,base),true);
+  assert.equal(allowed(erased,heard),false);
+});

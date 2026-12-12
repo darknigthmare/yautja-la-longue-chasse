@@ -34,7 +34,7 @@ import { prepareCampaignBiomaskV2, readCampaignBiomaskFlightV2, recordCampaignBi
   settleCampaignBiomaskV2, abandonCampaignBiomaskV2, forfeitCampaignBiomaskV2 } from "./biomaskCampaignBridgeV2";
 import { huntCargoWasExtractedV1 } from "./systems/huntRetreatV1";
 import { preySectorLabelR4 } from "./systems/huntPreyIntersectorR4";
-import { settlePitCareerWin } from "./systems/pitCampaignCareerSave";
+import { PIT_CAREER_RULES_VERSION, settlePitCareerWin } from "./systems/pitCampaignCareerSave";
 import ProducedArsenalSection from "./ProducedArsenalSection";
 import { badlandsNativeReportSavePatchV1 } from "./systems/badlandsNativeProgressV1";
 import { amengiMemoryUnlockedV1, amengiNextRunIdV1, beginAmengiMissionV1 } from "./systems/amengiCampaignV1";
@@ -11281,8 +11281,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             lastReplay={lastPitReplay}
             personalFighterV147={pitPersonalV147}
             campaignCareer={{ completed: save.pitCareer?.completedEvents ?? 0,
-              onWin: (index: number) => {
-                if (!sessionAliveRef.current || !reconcileNurseryAttempt()) return false;
+              onWin: (index: number, rules: number) => {
+                if (rules !== PIT_CAREER_RULES_VERSION || !sessionAliveRef.current || screen !== "pit" ||
+                  archiveRecoveryIssue || archiveTransferBusy || campaignSaveBusy || !reconcileNurseryAttempt()) return false;
                 const next = settlePitCareerWin(saveRef.current, entry.ownerCreatedAt, index);
                 return next !== null && persistNursery(next);
               } }}
@@ -11293,7 +11294,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             savedDescentRuns={pitDescentRuns}
             onMatchComplete={recordPitMatch}
             onRunTransition={recordPitRunTransition}
-            exitLabel={entry.menuMode ? "Retour au menu principal" : pitReturnScreen === "homeworld" ? "Retour à la cité" : "Retour au vaisseau"}
+            exitLabel={entry.menuMode ? "Retour au menu principal" : pitReturnScreen === "homeworld" ? "Retour à la cité" : pitReturnScreen === "clan-ship" ? "Retour au vaisseau du clan" : "Retour au vaisseau"}
             onExit={() => { if (entry.menuMode) void returnToMainMenu(); else go(pitReturnScreen); }}
           />
         </Suspense>

@@ -139,3 +139,66 @@ test("both native codecs and real checkpoint restore preserve received content o
   assert(radio.restoreHuntContactRadioV1(state.contactRadioV1,state.huntRites.runId,mission.id,[],state.elapsed),
     "historical received evidence survives endpoint removal without actor creation");
 });
+
+function startRelay(){
+  const state=scene();
+  const post=runtime.makeEnemy("D","rifle-soldier",mission.id,1230,state.world.width,100,8,70,1,1);
+  state.enemies.push(post);
+  state.aiBrains.D=ai.createAiBrain("D",post.kind);
+  const observation=originate(state);
+  state.player.x=7000;
+  state.elapsed=.8;runtime.updateHuntContactRadioV1(state);
+  assert.equal(state.aiBrains.D.lastKnownTarget,null);
+  assert.equal(state.contactRadioV1.messages.length,3);
+  const relay=state.contactRadioV1.messages[2];
+  assert.equal(relay.origin,"C");
+  assert.equal(relay.recipient,"D");
+  assert.equal(relay.relayHops,1);
+  assert.deepEqual(relay.observation,observation);
+  return {state,observation};
+}
+
+test("a real distant receiver searches the old point only after its own hop and native resume",()=>{
+  const {state,observation}=startRelay();
+  const snapshot=runtime.serializeActiveHuntCheckpoint(runtime.captureCheckpoint(state,"resume"),0);
+  assert(snapshot);
+  assert(codec.decodeHuntCaptureNativeCheckpointV2(snapshot));
+  const decoded=runtime.deserializeActiveHuntCheckpoint(snapshot);
+  assert(decoded);
+  const resumed=runtime.restoreCheckpoint(state,decoded.checkpoint,"resume");
+  assert.deepEqual(resumed.contactRadioV1,state.contactRadioV1);
+  resumed.elapsed=1.599;runtime.updateHuntContactRadioV1(resumed);
+  assert.equal(resumed.aiBrains.D.lastKnownTarget,null);
+  resumed.elapsed=1.6;runtime.updateHuntContactRadioV1(resumed);
+  assert.equal(resumed.aiBrains.D.mode,"search");
+  assert.deepEqual(resumed.aiBrains.D.lastKnownTarget,observation.position);
+  assert.equal(resumed.aiBrains.D.lostContactSeconds,1.6);
+  assert.deepEqual(resumed.aiBrains.D.alertedAllyIds,["C"]);
+  assert.equal(resumed.contactRadioV1.messages.length,3);
+  const before=structuredClone(resumed.aiBrains.D);
+  resumed.elapsed=2;runtime.updateHuntContactRadioV1(resumed);
+  assert.equal(resumed.contactRadioV1.messages[2].acknowledgedAt,2);
+  assert.deepEqual(resumed.aiBrains.D,before);
+  for(const edit of [
+    m=>{m.relayHops=2;},m=>{m.observation.position.x++;},m=>{m.observation.observedAt=.1;},
+  ]){
+    const bad=structuredClone(snapshot);
+    edit(bad.checkpoint.contactRadioV1.messages[2]);
+    bad.checksum=checksum(JSON.stringify(bad.checkpoint));
+    assert.equal(codec.decodeHuntCaptureNativeCheckpointV2(bad),null);
+    assert.equal(runtime.deserializeActiveHuntCheckpoint(bad),null);
+  }
+});
+
+test("older relayed coordinates never overwrite a more recent search memory or reset its clock",()=>{
+  const {state}=startRelay();
+  state.aiBrains.D={...state.aiBrains.D,mode:"search",lastKnownTarget:{x:50,y:60},
+    lostContactSeconds:.3,timeInMode:.2};
+  const before=structuredClone(state.aiBrains.D);
+  state.elapsed=1.6;runtime.updateHuntContactRadioV1(state);
+  assert.equal(state.contactRadioV1.messages[2].receivedAt,1.6);
+  assert.deepEqual(state.aiBrains.D,before);
+  state.elapsed=2;runtime.updateHuntContactRadioV1(state);
+  assert.equal(state.contactRadioV1.messages[2].acknowledgedAt,2);
+  assert.deepEqual(state.aiBrains.D,before);
+});

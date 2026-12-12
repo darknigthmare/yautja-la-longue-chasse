@@ -1,5 +1,7 @@
 # V264 — Anubis et Ahab retrouvés ; Exalted reste ouvert
 
+> Suites de ce contrat : [sept références V265](official-arsenal-reference-links-v265.md), puis [Clan Leader au poignet droit V266](clan-leader-right-wrist-v266.md). Les commandes, comptes et tentatives ci-dessous appartiennent à la source isolée V264 ; les suites gardent leurs propres raccords et preuves. Le refus de la paire Exalted incomplète reste appliqué.
+
 Deux fiches auparavant limitées à une référence proposent maintenant leur
 modèle déjà produit. Les boutons utilisent l’action V251 existante : brouillon
 de Forge, confirmation puis normalisation de la sauvegarde. Ce choix reste

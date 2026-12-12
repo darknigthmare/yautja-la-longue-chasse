@@ -20,7 +20,12 @@ const bundle = await build({
     export * from "./app/game/modularWeapons.ts";
     export * from "./app/game/systems/modularWeaponMeleePose.ts";
     export * from "./app/game/systems/phgCrossboltV282.ts";
-    export { hunterAppearanceHasMask } from "./app/game/userHunterVariants.ts";
+    export { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame } from "./app/game/userHunterVariants.ts";
+    export { sweepBiomaskGroundV4 } from "./app/game/biomaskGroundContactV4.ts";
+    export { clanLeaderShoulderMountV265 } from "./app/game/hunterClanLeaderTentacleV265.ts";
+    export { CLAN_LEADER_TENTACLE_V264, producedArsenalWristOwnerV264 } from "./app/game/hunterClanLeaderTentacleV266.ts";
+    export { HUNTER_DREAD_ADORNMENT_ART_V264 } from "./app/game/hunterDreadAdornmentsV264.ts";
+    export { userHunterSourceBitmapV1 } from "./app/game/userHunterSourceRectV1.ts";
     export { heavyHitPieceV146 } from "./app/game/systems/hunterCustomizationV146.ts";
     export { armorWearPieceIsWornV172 } from "./app/game/hunterArmorWearV172.ts";
     export { isTrophyExtractionProtected } from "./app/game/systems/trophyRitual.ts";
@@ -65,7 +70,9 @@ const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = [
   "GRAVITY",
-  "externalCrossboltLoadedV282",
+  "externalCrossboltLoadedV282", "hunterBackWristTentacleV266",
+  "nativeFpsGearReceiptsV1", "activateGearSlotResolvedV1",
+  "huntGroundBiomaskColliderV4", "settleSmartDiscReturnV277",
   "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "equippedWeapon", "selectedHandWeapon",
   "producedArsenalRuntimeVisuals", "queueProducedArsenalRuntime", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
@@ -257,6 +264,8 @@ test("both produced net launchers use the real gear charges, cooldown and prey r
     runtime.activateGearSlot(state, slot);
     assert.equal(state.arsenal.slots[slot].charges, initialCharges - 1, id);
     assert.equal(state.arsenal.slots[slot].cooldownRemainingSeconds, stats.cooldownSeconds, id);
+    const activation = runtime.nativeFpsGearReceiptsV1.get(state);
+    assert.deepEqual(plain(activation), { id: "netgun", slot, at: state.elapsed });
     assert.equal(state.arsenal.activeEffects.length, 0, id);
     assert.equal(state.projectiles.length, 1, id);
     assert.equal(state.projectiles[0].netCaptureV275.durationSeconds, stats.durationSeconds, id);
@@ -265,6 +274,7 @@ test("both produced net launchers use the real gear charges, cooldown and prey r
     runtime.activateGearSlot(state, slot);
     assert.equal(state.arsenal.slots[slot].charges, initialCharges - 1, "cooldown prevents a second charge");
     assert.equal(state.projectiles.length, 1, "cooldown prevents a second net");
+    assert.strictEqual(runtime.nativeFpsGearReceiptsV1.get(state), activation, "no new receipt during cooldown");
     runtime.updateProjectiles(state, f.mission, 0.4);
     assert.ok(target.restrainedUntil > state.elapsed, id);
     assert.equal(target.velocityX, 0, id);

@@ -1,5 +1,7 @@
 # Flaying Tool — dépôt, travail et remise du renfort
 
+> Suite située : [postes physiques V2](field-tool-post-v2.md). Le présent dossier conserve le contrat et les preuves du lot V1 ; le parcours actuel lie dépôt, travail et remise au poste réel, avec prise en charge sur place des anciennes commandes sans poste.
+
 Tranche adjacente à AUD-08, commencée sur `dac4b49f5c829aacbedc3a52392bedd7a5197aad`, puis raccordée à la composition documentaire H par `690a85721cd8f1b761b7e46e7c554efe3d0c18e1`. Elle avance la forge existante. L'identité universelle des exemplaires d'armes, leur perte et leur récupération physique restent ouvertes ; ce lot ne clôt pas AUD-08.
 
 ## Parcours de campagne

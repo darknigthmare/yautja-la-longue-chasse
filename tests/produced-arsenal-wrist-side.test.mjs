@@ -30,6 +30,12 @@ const bundle = await build({
     export { carriedFieldSpecimensV112 } from "./app/game/systems/fieldStashV112.ts";
     export * from "./app/game/producedArsenal.ts";
     export * from "./app/game/hunterClanLeaderTentacleV265.ts";
+    export { CLAN_LEADER_TENTACLE_V264, producedArsenalWristOwnerV264 } from "./app/game/hunterClanLeaderTentacleV266.ts";
+    export { hunterDreadAdornmentLayersV264, drawHunterDreadAdornmentV264 } from "./app/game/hunterDreadAdornmentsV264.ts";
+    export { userHunterSourceBitmapV1 } from "./app/game/userHunterSourceRectV1.ts";
+    export { drawUserHunterFaceV264 } from "./app/game/userHunterFaceCanvasV264.ts";
+    export { modularWeaponMeleePose } from "./app/game/systems/modularWeaponMeleePose.ts";
+    export * from "./app/game/systems/phgCrossboltV282.ts";
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export * from "./app/game/modularWeapons.ts";
     export * from "./app/game/hunterRig.ts";
@@ -62,7 +68,7 @@ const bundle = await build({
     export { riteOperationSecondsV77 } from "./app/game/systems/ritesOfHuntV77.ts";
     export { createHuntMeleeState } from "./app/game/systems/huntMeleeCombat.ts";
     export * from "./app/game/systems/gauntletRigSpritesV139.ts";
-    export { hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, hunterWeaponChargeRatio } from "./app/game/systems/huntSystems.ts";
+    export { hunterWeaponIsCarried, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, hunterWeaponChargeRatio } from "./app/game/systems/huntSystems.ts";
   `, resolveDir: root, loader: "ts" },
   bundle: true, packages: "external", format: "cjs", platform: "node", target: "es2022",
   jsx: "automatic", outfile: "wrist-side-test.cjs", write: false, logLevel: "silent",
@@ -75,6 +81,8 @@ const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS", "clamp",
   "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258",
+  "externalCrossboltLoadedV282", "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
+  "selectedHandWeapon", "hunterBackWristTentacleV266", "drawHunterHandWeapon",
   "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "drawPlayerProstheticArmV1", "currentFieldTrophyVictoryV282",
@@ -95,9 +103,8 @@ const runtime = runInNewContext(`${ts.transpileModule(code, {
   solvePlayerRigFrame: () => renderInput.frame,
   drawAtomicBodyPart(context, assets, frame, appearance, partId) { context.body(partId); },
   drawPaintedUserHunterLayerV251(context, image, layer) { context.body(layer.part.slot); },
-  drawHunterHandWeapon(context, state, loadout) { if (loadout.weaponIds.includes("whip")) context.body("tentacle-v265"); }, drawHunterBeltLoadout() {}, drawHunterWristCannon() {}, drawHunterWeaponMechanisms() {},
+  drawHunterBeltLoadout() {}, drawHunterWristCannon() {}, drawHunterWeaponMechanisms() {},
   drawWrappedLayerV145() {}, drawMarksV146() {},
-  selectedHandWeapon: (loadout, active) => loadout.weaponIds[active] === "whip" ? "whip" : null,
   missionWearV146: () => 0, armorFilter: () => "none", wearFilterV146: () => "none",
   hunterNativeArmorAsset: () => ({}),
   pieceZoneColorsV148: () => null, casterZoneColorsV188: () => null,
@@ -377,9 +384,18 @@ test("V265 native collar tentacles draw once over the torso and below the head/f
     f.appearance = { ...f.appearance, producedArsenalSelections: { whip: c.modelId }, clanLeaderTentacleMountV265: side,
       officialSelectionsV181: { [side === "shoulder-left" ? "epaule-gauche" : "epaule-droite"]:
         side === "shoulder-left" ? c.leftShoulderReference : c.rightShoulderReference } };
-    f.loadout.weaponIds = ["whip"]; const canvas = recorder(); renderInput.frame = f.frame;
+    f.loadout.weaponIds = ["whip"];
+    // The rear and front painters are both invoked. Count the draw of the
+    // real visual with its kit still pending, not calls to the hand helper.
+    const visual = m.producedArsenalVisualFor(f.appearance, "whip");
+    assert.equal(visual.id, c.visualId);
+    f.assets.hunterProducedArsenal[visual.id] = { src: visual.src, naturalWidth: visual.width, naturalHeight: visual.height };
+    f.state.projectiles = [];
+    Object.assign(f.state.player, { weaponAmmo: [-1], weaponCooldown: 0 });
+    const canvas = recorder(); renderInput.frame = f.frame;
     runtime.drawHunterLayered(canvas.context, f.state, f.loadout, f.appearance, f.assets, 1, false);
-    const events = canvas.events.filter(event => event.kind === "body").map(event => event.slot);
+    const events = canvas.events.filter(event => event.kind === "body" || event.src === visual.src)
+      .map(event => event.kind === "body" ? event.slot : "tentacle-v265");
     assert.equal(events.filter(slot => slot === "tentacle-v265").length, 1, "one full attachment, no later hand pass");
     const index = events.indexOf("tentacle-v265");
     assert.ok(index > events.indexOf("torso")); assert.ok(index < events.indexOf("head"));

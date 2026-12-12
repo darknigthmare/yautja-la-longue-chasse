@@ -1,0 +1,79 @@
+{
+  "classification": "LOCAL_ATTEMPT_NOT_QUALIFYING_PROCESS_KILLED",
+  "observedOn": "2026-12-11",
+  "attempt": "local-01",
+  "command": "GOMAXPROCS=2 PLANETARY_CAMP_MEDICAL_QA_OUT=/tmp/planetary-camp-medical-v1-20261211/local-01 timeout 600s node --max-old-space-size=768 scripts/qa-planetary-camp-medical-browser-v1.mjs",
+  "profile": {
+    "exitCode": -9,
+    "wallSeconds": 6.336843651999516,
+    "childUserSeconds": 4.396857,
+    "childSystemSeconds": 3.332388,
+    "maxChildRssKiB": 457308
+  },
+  "observed": [
+    "Native V4 precondition was generated and parsed through production save import.",
+    "The process exited by signal 9 after 6.336843651999516 seconds.",
+    "The recipe log is empty. No first browser assertion, final report, screenshot or launch receipt was produced."
+  ],
+  "attribution": "SIGKILL is observed. Memory pressure is plausible in this environment, but no kernel OOM evidence or specific browser-crash diagnostic was available; attribution remains bounded.",
+  "browserExecutionEstablished": false,
+  "browserAssertionsEstablished": 0,
+  "browserPassEstablished": false,
+  "runtimeFailureEstablished": false,
+  "precondition": {
+    "path": "declared-precondition.local-01.json.gz",
+    "uncompressedBytes": 20664,
+    "uncompressedSha256": "a74435410443c11b6fdb44f6e20b2dcf8fa64795deddec9915910bd6add0e12b",
+    "gzipBytes": 6257,
+    "gzipSha256": "a333377bee35d6a73fc5132fa2347d014e30ff188293ef4b739a1ec04864f25f",
+    "version": 4,
+    "bodyId": "planet-oseris-vi",
+    "regionId": "planet-oseris-vi-region-1",
+    "health": 56,
+    "maxHealth": 160,
+    "medicomps": 3,
+    "position": {
+      "x": 160,
+      "y": 508
+    },
+    "disclosure": "Earlier injury and historic camp/cache are fixture preconditions. Three Medicomp charges came from the native initial allocation, not an added medical ship stock. Wolf3/2 cargo and debit came from production reducers."
+  },
+  "staticReview": {
+    "scriptSyntax": "PASS node --max-old-space-size=256 --check",
+    "fixtureTsxSyntax": "PASS isolated esbuild.transform (no imports bundled and no global typecheck)",
+    "routeTransitionCorrection": "After the killed attempt, openField was corrected to choose Reprendre sur le terrain versus Commencer la descente from actual checkpoint presence, matching the existing cargo recipe. Each physical walk begins from a real pause so its camp opener exists.",
+    "phaseObservationCorrection": "Treatment completion waits for the read-only phase observer as well as native health, avoiding a reader scheduling race. No native time, health, charge or objective is written after browser entry.",
+    "diagnosticAddition": "Small immutable stage receipts now record startup, precondition completion, browser bundle and successful Chromium launch. Added after the killed attempt; they do not retroactively document that attempt.",
+    "historicalWolfButtonCount": "Read-only search found no generic assertion requiring exactly six transfer buttons in the existing cargo/reload recipes. Neither historical recipe was edited.",
+    "emptyManifestCorrection": "The later high-route dossier has zero central stock and disabled loading inputs. The recipe observes their existing zero values instead of attempting to fill disabled controls."
+  },
+  "finalSourcesAfterStaticReview": [
+    {
+      "path": "tests/browser/planetary-camp-medical-v1.fixture.tsx",
+      "bytes": 11776,
+      "sha256": "eadb236e468bf36c29dddf126cdaa302d34b05ef42dcb828b68ea7e5cc8dcdb2"
+    },
+    {
+      "path": "scripts/qa-planetary-camp-medical-browser-v1.mjs",
+      "bytes": 44489,
+      "sha256": "22a1baff9cd992bffd704677245eb539494270b7a5dd8bfa57961b04e50e8acc"
+    },
+    {
+      "path": ".github/workflows/planetary-regressions-v2.yml",
+      "bytes": 17960,
+      "sha256": "2d4473c7a4380ceb0f5391b004b41459697a5499b5123f71628b4b52e87a9fd6"
+    }
+  ],
+  "nextGate": {
+    "workflow": ".github/workflows/planetary-regressions-v2.yml",
+    "step": "Store regional Medicomp charges and use the native treatment",
+    "command": "node --max-old-space-size=768 scripts/qa-planetary-camp-medical-browser-v1.mjs",
+    "environment": {
+      "GOMAXPROCS": "2",
+      "PLANETARY_CAMP_MEDICAL_QA_OUT": "outputs/planetary-camp-medical-v1/browser",
+      "PLANETARY_UI_QA_CHROMIUM": "${{ env.PLANETARY_QA_CHROMIUM_PATH }}"
+    },
+    "artifact": "planetary-camp-medical-v1-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}"
+  },
+  "publicationBoundary": "Files were modified only in the working tree. No Git mutation, push, PR update, workflow dispatch or rerun was performed by this agent. Final source has static corrections after the unsuccessful attempt and has not been browser-qualified locally."
+}

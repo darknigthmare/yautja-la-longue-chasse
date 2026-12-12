@@ -14,7 +14,7 @@ const kinds = ["chronicle", "solo", "contract", "npc-mission", "side-story"] as 
 type HonorSourceKindV169 = typeof kinds[number];
 interface HonorSourceEventV169 { id: string; source: HonorSourceKindV169; label: string; delta: number }
 interface HonorSourceReceiptV169 extends Omit<HonorSourceEventV169, "source" | "label"> {
-  source: HonorSourceKindV169 | "justice" | "bad-blood" | "campaign-coop";
+  source: HonorSourceKindV169 | "justice" | "bad-blood" | "campaign-coop" | "pit-career";
   label?: string;
 }
 interface HonorSourceLedgerV169 {
@@ -100,9 +100,11 @@ function readHonorSources(raw: unknown): HonorSourceLedgerV169 | null {
   for (const entry of raw.entries) {
     if (!isRecord(entry) || typeof entry.id !== "string" || !entry.id || entry.id.length > 128 ||
         seen.has(entry.id) ||
-        (!kinds.includes(entry.source as HonorSourceKindV169) && entry.source !== "justice" && entry.source !== "bad-blood" && entry.source !== "campaign-coop") ||
+        (!kinds.includes(entry.source as HonorSourceKindV169) && entry.source !== "justice" && entry.source !== "bad-blood" && entry.source !== "campaign-coop" && entry.source !== "pit-career") ||
         (entry.label !== undefined && (typeof entry.label !== "string" || entry.label.length > 180)) ||
         typeof entry.delta !== "number" || !Number.isSafeInteger(entry.delta) || Math.abs(entry.delta) > 1_000_000) return null;
+    if (entry.source === "pit-career" &&
+        (!/^pit-career:v1:champion-[1-6]$/.test(entry.id) || entry.delta !== Number(entry.id.slice(-1)) * 10)) return null;
     seen.add(entry.id);
   }
   const ledger = raw as unknown as HonorSourceLedgerV169;
@@ -224,9 +226,18 @@ export function settleHonorSourcesV169(save: SaveGame, previous: SaveGame | null
 /** Appends a verified guest settlement to the existing non-ranking honour
  * balance. Zero-value entries still consume the physical reward receipt. */
 export function creditCampaignCoopHonorV169(save: SaveGame, id: string, delta: number): SaveGame | null {
+  return creditOutsideHonorV169(save, "campaign-coop", id, delta);
+}
+
+/** The career writer verifies the next title against the stored event cursor. */
+export function creditPitCareerTitleV169(save: SaveGame, tier: number, delta: number): SaveGame | null {
+  return creditOutsideHonorV169(save, "pit-career", `pit-career:v1:champion-${tier}`, delta);
+}
+
+function creditOutsideHonorV169(save: SaveGame, source: "campaign-coop" | "pit-career", id: string, delta: number): SaveGame | null {
   const raw = save.honorSourcesV169;
   const ledger = readHonorSources(raw);
-  if ((raw != null && !ledger) || !id.startsWith("campaign-coop:") || id.length > 128 ||
+  if ((raw != null && !ledger) || !id.startsWith(source + ":") || id.length > 128 ||
       !Number.isSafeInteger(delta) || delta < 0 || delta > 100 ||
       !Number.isSafeInteger(save.profile.honor) || save.profile.honor > Number.MAX_SAFE_INTEGER - delta) return null;
   const entries = ledger?.entries ?? [];
@@ -237,7 +248,7 @@ export function creditCampaignCoopHonorV169(save: SaveGame, id: string, delta: n
     profile: { ...save.profile, honor: save.profile.honor + delta },
     honorSourcesV169: {
       version: VERSION,
-      entries: [...entries, { id, source: "campaign-coop", delta }],
+      entries: [...entries, { id, source, delta }],
       outsideBalance: priorBalance + delta,
     } satisfies HonorSourceLedgerV169,
   };

@@ -309,3 +309,150 @@ test("the 64-report limit refuses excess reports without evicting facts or reset
     observation: observation({ id: "overflow" }) });
   assert.equal(restore(tooMany, "run-one", "scene-one", actors(), 0.8), null);
 });
+
+const chain = (size = 7) => Array.from({ length: size }, (_, i) => ({
+  ...actors()[0], id: i === 0 ? "lookout" : i === 1 ? "post" : "post-" + i, x: i * 480,
+}));
+
+test("the first real receipt forwards once per reachable node for at most four additional hops", () => {
+  const people = chain();
+  let state = pending(people);
+  assert.equal(tuning.maxRelayHops, 4);
+  for (let hop = 0; hop <= 4; hop++) {
+    const now = (hop + 1) * 0.8;
+    const early = step(state, now - 0.001, people);
+    assert.deepEqual(early.deliveries, []);
+    const received = step(early.state, now, people);
+    assert.equal(received.deliveries.length, 1);
+    const [message] = received.deliveries;
+    assert.equal(message.origin, people[hop].id);
+    assert.equal(message.recipient, people[hop + 1].id);
+    assert.equal(message.relayHops, hop);
+    assert.equal(message.sentAt, hop * 0.8);
+    assert.deepEqual(message.observation, observation());
+    message.observation.position.x = 999;
+    state = restore(saved(received.state), "run-one", "scene-one", people, now);
+    assert.ok(state);
+    const replay = step(state, now, people);
+    assert.deepEqual(replay.state, state);
+    assert.deepEqual(replay.deliveries, []);
+  }
+  const done = step(state, 5, people);
+  assert.equal(done.state.messages.length, 5);
+  assert.ok(done.state.messages.every(m => m.acknowledgedAt !== null));
+  assert.deepEqual(done.deliveries, []);
+  assert.ok(!done.state.messages.some(m => m.recipient === "lookout" || m.recipient === "post-6"));
+});
+
+test("parallel receivers competing for a shared neighbour cannot duplicate or refine the report", () => {
+  const people = chain(3);
+  people.push({ ...people[1], id: "other-post" });
+  const queued = queue(pending(people), observation(), ["other-post"], people);
+  assert.equal(queued.messages.length, 2);
+  const a = step(queued, 0.8, people);
+  assert.equal(a.deliveries.length, 2);
+  assert.equal(a.state.messages.length, 3);
+  const b = step(a.state, 1.6, people);
+  assert.equal(b.deliveries.length, 1);
+  assert.equal(b.deliveries[0].recipient, "post-2");
+  assert.deepEqual(b.deliveries[0].observation, observation());
+  assert.equal(b.state.messages.length, 3);
+  const conflicting = queue(pending(people), observation({ uncertainty: 0 }), ["other-post"], people);
+  assert.equal(conflicting.messages.length, 1);
+});
+
+test("the relay and its ACK survive the original witness leaving but still need their own link", () => {
+  const people = chain(3);
+  const first = step(pending(people), 0.8, people);
+  const remaining = people.slice(1);
+  const broken = remaining.map(a => ({ ...a, active: false }));
+  const cut = step(first.state, 1.6, broken);
+  assert.deepEqual(cut.deliveries, []);
+  const resumed = restore(saved(cut.state), "run-one", "scene-one", remaining, 1.6);
+  assert.ok(resumed, "only the pending endpoints still need to exist");
+  assert.deepEqual(step(resumed, 2.399, remaining).deliveries, []);
+  const second = step(resumed, 2.4, remaining);
+  assert.deepEqual(second.deliveries[0].observation, observation());
+  const confirmed = step(second.state, 2.8, remaining).state;
+  assert.equal(confirmed.messages[0].acknowledgedAt, null);
+  assert.equal(confirmed.messages[1].acknowledgedAt, 2.8);
+  assert.deepEqual(restore(saved(confirmed), "run-one", "scene-one", [], 2.8), confirmed);
+});
+
+test("relay discovery excludes unequipped, unavailable, foreign and distant actors", () => {
+  for (const edit of [
+    { radio: false }, { active: false }, { alive: false }, { factionId: "other" }, { x: 1020.01 },
+  ]) {
+    const people = chain(3);
+    Object.assign(people[2], edit);
+    assert.equal(step(pending(people), 0.8, people).state.messages.length, 1);
+  }
+  const people = chain(3);
+  people[2].x = 1020;
+  assert.equal(step(pending(people), 0.8, people).state.messages.length, 2);
+});
+
+test("restoration rejects forged relay hops, changed facts and missing or impossible receipts", () => {
+  const people = chain(3);
+  const forwarded = step(pending(people), 0.8, people).state;
+  for (const corrupt of [
+    m => { m[1].relayHops = 5; },
+    m => { m[1].relayHops = 1.5; },
+    m => { m[1].relayHops = 0; },
+    m => { delete m[1].relayHops; },
+    m => { delete m[0].relayHops; },
+    m => { m[1].origin = "lookout"; },
+    m => { m[1].observation.position.y++; },
+    m => { m[1].observation.uncertainty = 0; },
+    m => { m[1].observation.observedAt = 0.1; },
+    m => { m[1].sentAt = 0.79; },
+    m => { m[0].receivedAt = null; m[0].ackDueAt = null; },
+    m => { m[1].recipient = "lookout"; m[1].id = "contact-1:lookout"; },
+    m => m.shift(),
+    m => m.reverse(),
+  ]) {
+    const candidate = saved(forwarded);
+    corrupt(candidate.messages);
+    assert.equal(restore(candidate, "run-one", "scene-one", people, 0.8), null);
+  }
+});
+
+test("pre-relay checkpoints keep direct-only behavior, even for an in-flight packet", () => {
+  const people = chain(3);
+  const legacy = saved(pending(people));
+  delete legacy.messages[0].relayHops;
+  const restored = restore(legacy, "run-one", "scene-one", people, 0);
+  assert.deepEqual(restored, legacy);
+  const received = step(restored, 0.8, people);
+  assert.equal(received.deliveries.length, 1);
+  assert.equal(received.state.messages.length, 1);
+});
+
+test("saturation never evicts an in-flight original to make space for additional hops", () => {
+  const people = chain(3);
+  let state = create("run-one", "scene-one");
+  for (let i = 0; i < 63; i++) {
+    state = queue(state, observation({ id: "event-" + i }), ["post"], people);
+  }
+  const first = step(state, 0.8, people);
+  assert.equal(first.deliveries.length, 63);
+  assert.equal(first.state.messages.length, 64);
+  assert.equal(first.state.messages[63].recipient, "post-2");
+  assert.deepEqual(first.state.messages.slice(0, 63).map(m => m.id), state.messages.map(m => m.id));
+  const resumed = restore(saved(first.state), "run-one", "scene-one", people, 0.8);
+  assert.ok(resumed);
+  assert.equal(step(resumed, 1.6, people).deliveries.length, 1);
+});
+
+test("one ACK cannot overwrite the interrupted return delay of another recipient in the same tick", () => {
+  const people = actors();
+  people.push({ ...people[1], id: "other-post" });
+  const queued = queue(pending(people), observation(), ["other-post"], people);
+  const receipts = step(queued, 0.8, people).state;
+  const cut = step(receipts, 1.2, people.slice(0, 2)).state;
+  assert.equal(cut.messages[0].acknowledgedAt, 1.2);
+  assert.equal(cut.messages[1].acknowledgedAt, null);
+  assert.equal(cut.messages[1].ackDueAt, 1.6);
+  assert.equal(step(cut, 1.599, people).state.messages[1].acknowledgedAt, null);
+  assert.equal(step(cut, 1.6, people).state.messages[1].acknowledgedAt, 1.6);
+});

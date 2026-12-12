@@ -16,6 +16,7 @@ const nativeBundle = await build({
     export { effectiveWeaponStats, removeGearEffect } from "./app/game/systems/arsenal";
     export { selectedProducedArsenal } from "./app/game/producedArsenal";
     export { WEAPON_BY_ID } from "./app/game/data";
+    export { sweepBiomaskGroundV4 } from "./app/game/biomaskGroundContactV4";
   `, resolveDir: process.cwd(), loader: "ts" },
   bundle: true, write: false, format: "cjs", platform: "node", logLevel: "silent",
 });
@@ -48,7 +49,9 @@ function fixture(overrides = {}) {
     recordPlasmaRestraintViolation() {},
     settleRecoverableProjectile: runtimeFunction("settleRecoverableProjectile", { clamp: (n, low, high) => Math.max(low, Math.min(high, n)) }),
   };
-  for (const name of ["huntContactDevicesV279", "huntDeviceContactBodyV279", "neutralizeHuntDeviceV279", "hitHuntDeviceV275"])
+  // No dropped mask or image bank in these scenes. The real collider takes
+  // its no-mask path and the projectile still runs the native sweep.
+  for (const name of ["huntGroundBiomaskColliderV4", "huntContactDevicesV279", "huntDeviceContactBodyV279", "neutralizeHuntDeviceV279", "hitHuntDeviceV275"])
     dependencies[name] = runtimeFunction(name, dependencies);
   const update = runtimeFunction("updateProjectiles", dependencies);
   return { projectile, state, hits, playerHits, recovered, step: (mission = {}) => update(state, mission, 1 / 60) };

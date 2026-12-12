@@ -12,7 +12,7 @@ function summary(g){
  return {elapsed:g.elapsed,paused:g.paused,phase:g.phase,
   player:{x:g.player.x,y:g.player.y},
   network:JSON.parse(JSON.stringify(g.contactRadioV1)),
-  brains:Object.fromEntries(["radio-A","radio-B","radio-C"].map(id=>[id,g.aiBrains[id]?{
+  brains:Object.fromEntries(["radio-A","radio-B","radio-C","radio-D"].map(id=>[id,g.aiBrains[id]?{
     mode:g.aiBrains[id].mode,lostContactSeconds:g.aiBrains[id].lostContactSeconds,
     lastKnownTarget:g.aiBrains[id].lastKnownTarget}:null]))};
 }
@@ -24,10 +24,10 @@ function Fixture(){
    audit.runtime=handle;audit.mounts++;
    if(resume.current)return;
    const g=handle.game;
-   // Declared three-post fixture: ordinary native human actors, flat local
+   // Declared four-post fixture: ordinary native human actors, flat local
    // terrain and zero damage. This does not represent a played campaign.
    g.world={...g.world,platforms:[],hazards:[],covers:[],climbables:[]};
-   g.enemies=[1230,1450,1670].map((x,i)=>native.makeEnemy("radio-"+["A","B","C"][i],
+   g.enemies=[1230,1450,1670,2060].map((x,i)=>native.makeEnemy("radio-"+["A","B","C","D"][i],
      "rifle-soldier",mission.id,x,g.world.width,100,0,0,1,1));
    g.enemies.forEach((enemy,i)=>{enemy.facing=i===0?-1:1;});
    g.spawnedWaves=new Set(mission.enemyWaves.map(w=>w.id));
@@ -54,7 +54,7 @@ function Fixture(){
   resume.current=stored;audit.previous=audit.runtime;setSnapshot(stored);setGeneration(n=>n+1);
  }
  return <main><h1>Radio locale · hôte HuntCanvas réel</h1>
-  <p>Recette déclarée : trois gardes humains natifs, terrain plat et dégâts nuls. Les décisions, transmissions, horloges et reprises sont celles du jeu. Aucune campagne entière ni fidélité artistique qualifiée.</p>
+  <p>Recette déclarée : quatre gardes humains natifs dont un au-delà du premier contact, terrain plat et dégâts nuls. Les décisions, transmissions, horloges et reprises sont celles du jeu. Aucune campagne entière ni fidélité artistique qualifiée.</p>
   <button type="button" onClick={remount}>Recharger le point natif</button>
   <HuntCanvas key={generation} mission={mission} encounterRun={101}
    loadout={save.loadout} inventory={save.inventory} appearance={save.appearance}

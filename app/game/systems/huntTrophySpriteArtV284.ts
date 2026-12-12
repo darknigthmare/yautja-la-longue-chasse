@@ -1,4 +1,4 @@
-import { anatomyPartDescriptorV282 } from './anatomyProfilesV282.ts';
+import { anatomyFootprintV282, anatomyPartDescriptorV282 } from './anatomyProfilesV282.ts';
 import type { AnatomyTrophyDrawV282 } from './huntAnatomyTrophyV282.ts';
 import type { AnatomyTrophyGeometryOptionsV282 } from './anatomyTrophyGeometryV282.ts';
 import type { SpecimenStageV112 } from './harvestInventoryV112.ts';
@@ -9,6 +9,13 @@ export interface HuntTrophySpriteRegistrationV284 {
   readonly id:string;
   readonly speciesId:string;
   readonly partId:string;
+  /** Exact absent descendants depicted by this PNG. Omission means intact;
+   * it must never match a parent whose child was already taken. */
+  readonly excludedPartIds?:readonly string[];
+  /** Partial edits retain this intact sprite's canvas, attachment and virtual
+   * axis. It also supplies a common preview frame, so removing a tooth never
+   * zooms the remaining jaw to fill the former tooth's space. */
+  readonly intactReferenceId?:string;
   /** One cleaned base may serve several explicitly listed preparation stages.
    * This never claims a distinct generated image for each listed stage. */
   readonly stages:readonly SpecimenStageV112[];
@@ -17,7 +24,12 @@ export interface HuntTrophySpriteRegistrationV284 {
   readonly sha256:string;
   readonly imageWidth:number;
   readonly imageHeight:number;
-  /** Occupied bounds measured with alpha >= 24, in original PNG coordinates. */
+  /** Optional visible child contour inside an exact registered parent PNG.
+   * V288 keeps the parent's original pixels rather than inventing hidden
+   * roots or repainting a crown. It is not a new image or a harvest right. */
+  readonly sourceClip?:Readonly<{referenceId:string;polygon:readonly (readonly [number,number])[]}>;
+  /** Occupied bounds measured with alpha >= 24, in original PNG coordinates,
+   * restricted to sourceClip when one is explicitly registered. */
   readonly alphaBounds:Readonly<{left:number;top:number;width:number;height:number}>;
   /** Attachment at the cut/socket and an authored point along the held axis. */
   readonly pivot:TrophySpritePointV284;
@@ -31,7 +43,20 @@ export interface HuntTrophySpriteRegistrationV284 {
 export const HUNT_TROPHY_SPRITE_ART_V284 = HUNT_TROPHY_SPRITE_DATA_V284;
 const stages:readonly string[]=['raw','cleaned','treated','dried','mounted'];
 
-function validRegistration(registration:HuntTrophySpriteRegistrationV284):boolean {
+/** Use the existing physical catalogue to close the footprint. A duplicated,
+ * unknown, independent or incompletely described descendant is not an alias
+ * for a registered image. The lookup does not mutate or grant a harvest. */
+function exclusionKey(speciesId:string,partId:string,value:unknown):string|null {
+  if(value===undefined)return '[]';
+  if(!Array.isArray(value)||value.length>32||value.some(id=>typeof id!=='string')
+    ||new Set(value).size!==value.length)return null;
+  const expected=anatomyFootprintV282(speciesId,partId,value.map(id=>({speciesId,partId:id})));
+  if(!expected)return null;
+  const key=JSON.stringify([...value].sort());
+  return key===JSON.stringify(expected.excludedPartIds)?key:null;
+}
+
+function validMetadata(registration:HuntTrophySpriteRegistrationV284):boolean {
   const {alphaBounds:bounds,pivot,tip,imageWidth:width,imageHeight:height}=registration;
   return !!bounds&&!!pivot&&!!tip&&typeof registration.id==='string'&&registration.id.length>0
     &&/^\/game\/[A-Za-z0-9_/-]+\.png$/.test(registration.imageSrc)
@@ -49,16 +74,62 @@ function validRegistration(registration:HuntTrophySpriteRegistrationV284):boolea
     &&registration.artStatus==='generated-review-draft';
 }
 
-/** Exact species, part and stage only. Missing children disable a complete
- * texture; no generated image restores an already harvested tooth or finger.
- * Admission continues to belong to the existing anatomy catalogue. */
+function intactReference(registration:HuntTrophySpriteRegistrationV284):HuntTrophySpriteRegistrationV284|null {
+  if(typeof registration.intactReferenceId!=='string')return null;
+  const matches=HUNT_TROPHY_SPRITE_ART_V284.filter(entry=>entry.id===registration.intactReferenceId);
+  if(matches.length!==1)return null;
+  const reference=matches[0];
+  return reference!==registration&&reference.intactReferenceId===undefined&&validMetadata(reference)
+    &&exclusionKey(reference.speciesId,reference.partId,reference.excludedPartIds)==='[]'
+    &&reference.speciesId===registration.speciesId&&reference.partId===registration.partId
+    &&reference.imageWidth===registration.imageWidth&&reference.imageHeight===registration.imageHeight
+    &&reference.pivot.x===registration.pivot.x&&reference.pivot.y===registration.pivot.y
+    &&reference.tip.x===registration.tip.x&&reference.tip.y===registration.tip.y?reference:null;
+}
+
+function validRegistration(registration:HuntTrophySpriteRegistrationV284):boolean {
+  if(!validMetadata(registration))return false;
+  if(registration.sourceClip!==undefined){
+    // Only an intact child may use a measured parent contour. Partial parents
+    // retain their separate, exact-footprint images and their original API.
+    if(registration.intactReferenceId!==undefined||(registration.excludedPartIds?.length??0)>0)return false;
+    const clip=registration.sourceClip;
+    if(!clip||typeof clip.referenceId!=='string'||!Array.isArray(clip.polygon)
+      ||clip.polygon.length<3||clip.polygon.length>64)return false;
+    if(clip.polygon.some(point=>!Array.isArray(point)||point.length!==2
+      ||!point.every(Number.isFinite)||point[0]<0||point[1]<0
+      ||point[0]>registration.imageWidth||point[1]>registration.imageHeight))return false;
+    const area=clip.polygon.reduce((sum,point,index)=>{
+      const next=clip.polygon[(index+1)%clip.polygon.length];return sum+point[0]*next[1]-next[0]*point[1];
+    },0);
+    if(Math.abs(area)<1)return false;
+    const references=HUNT_TROPHY_SPRITE_ART_V284.filter(entry=>entry.id===clip.referenceId);
+    if(references.length!==1)return false;
+    const reference=references[0],parent=anatomyPartDescriptorV282(reference.speciesId,reference.partId);
+    const child=anatomyPartDescriptorV282(registration.speciesId,registration.partId);
+    return reference!==registration&&reference.sourceClip===undefined&&reference.intactReferenceId===undefined
+      &&validMetadata(reference)&&exclusionKey(reference.speciesId,reference.partId,reference.excludedPartIds)==='[]'
+      &&reference.speciesId===registration.speciesId&&reference.partId!==registration.partId
+      &&reference.imageSrc===registration.imageSrc&&reference.sha256===registration.sha256
+      &&reference.imageWidth===registration.imageWidth&&reference.imageHeight===registration.imageHeight
+      &&registration.stages.every(stage=>reference.stages.includes(stage))
+      &&!!parent&&!!child&&child.resourceIds.every(id=>parent.resourceIds.includes(id));
+  }
+  return registration.excludedPartIds?.length?!!intactReference(registration):registration.intactReferenceId===undefined;
+}
+
+/** Exact species, part, stage and closed anatomical footprint only. Partial
+ * art is explicitly registered; an intact texture never restores a harvested
+ * child. Admission continues to belong to the existing anatomy catalogue. */
 export function huntTrophySpriteArtV284(speciesId:string,partId:string,
   options:AnatomyTrophyGeometryOptionsV282={}):HuntTrophySpriteRegistrationV284|null {
   if(options.reducedGore||typeof options.stage!=='string'||!stages.includes(options.stage)
-    ||options.excludedPartIds!==undefined&&(!Array.isArray(options.excludedPartIds)||options.excludedPartIds.length>0)
     ||!anatomyPartDescriptorV282(speciesId,partId))return null;
+  const footprint=exclusionKey(speciesId,partId,options.excludedPartIds);
+  if(footprint===null)return null;
   const matches=HUNT_TROPHY_SPRITE_ART_V284.filter(entry=>entry.speciesId===speciesId&&entry.partId===partId
-    &&Array.isArray(entry.stages)&&entry.stages.includes(options.stage as SpecimenStageV112));
+    &&Array.isArray(entry.stages)&&entry.stages.includes(options.stage as SpecimenStageV112)
+    &&exclusionKey(speciesId,partId,entry.excludedPartIds)===footprint);
   // An ambiguous registration must not depend on order in the data file.
   return matches.length===1&&validRegistration(matches[0])?matches[0]:null;
 }
@@ -69,17 +140,28 @@ export interface HuntTrophySpritePreviewV284 {
   readonly width:number;
   readonly height:number;
   readonly artStatus:'generated-review-draft';
+  readonly preserveParentFrame?:true;
+  readonly clipPolygon?:readonly (readonly [number,number])[];
 }
 
-/** SVG previews use the original occupied bounds, not a crop that repaints or
- * rescales each piece independently. The caller retains its onError fallback. */
+/** Paired whole/partial previews share the union of their occupied bounds.
+ * Empty space left by a child stays empty instead of enlarging the parent.
+ * No source pixels are edited; the caller retains its onError fallback. */
 export function huntTrophySpritePreviewV284(speciesId:string,partId:string,
   options:AnatomyTrophyGeometryOptionsV282={}):HuntTrophySpritePreviewV284|null {
   const registration=huntTrophySpriteArtV284(speciesId,partId,options);
   if(!registration)return null;
-  const {left,top,width,height}=registration.alphaBounds;
-  return {href:registration.imageSrc,viewBox:`${left} ${top} ${width} ${height}`,
-    width:registration.imageWidth,height:registration.imageHeight,artStatus:registration.artStatus};
+  const reference=intactReference(registration)??registration;
+  const family=[reference,...HUNT_TROPHY_SPRITE_ART_V284.filter(entry=>entry.intactReferenceId===reference.id
+    &&validRegistration(entry)&&exclusionKey(speciesId,partId,entry.excludedPartIds)!==null)];
+  const left=Math.min(...family.map(entry=>entry.alphaBounds.left));
+  const top=Math.min(...family.map(entry=>entry.alphaBounds.top));
+  const right=Math.max(...family.map(entry=>entry.alphaBounds.left+entry.alphaBounds.width));
+  const bottom=Math.max(...family.map(entry=>entry.alphaBounds.top+entry.alphaBounds.height));
+  return {href:registration.imageSrc,viewBox:`${left} ${top} ${right-left} ${bottom-top}`,
+    width:registration.imageWidth,height:registration.imageHeight,artStatus:registration.artStatus,
+    ...(registration.sourceClip?{clipPolygon:registration.sourceClip.polygon.map(([x,y])=>[x,y] as const)}:{}),
+    ...(registration.excludedPartIds?.length?{preserveParentFrame:true as const}:{})};
 }
 
 function loadedSourcePath(src:string):string|null {
@@ -102,7 +184,8 @@ export function queueHuntTrophySpriteArtV284(bank:Record<string,HTMLImageElement
   queue:(url:string,assign:(image:HTMLImageElement|null)=>void)=>void,reducedGore:boolean):void {
   if(reducedGore)return;
   for(const entry of HUNT_TROPHY_SPRITE_ART_V284){
-    if(huntTrophySpriteArtV284(entry.speciesId,entry.partId,{stage:'raw'})!==entry)continue;
+    if(huntTrophySpriteArtV284(entry.speciesId,entry.partId,
+      {stage:'raw',excludedPartIds:entry.excludedPartIds})!==entry)continue;
     queue(entry.imageSrc,image=>{bank[entry.id]=matchesLoadedImage(image,entry)?image:null;});
   }
 }
@@ -129,8 +212,16 @@ export function drawHuntTrophySpriteArtV284(context:CanvasRenderingContext2D,ima
     context.scale(input.facing*scale,scale);
     context.rotate(uprightRotation);
     context.translate(-pivot.x,-pivot.y);
+    if(registration.sourceClip){
+      context.beginPath();
+      registration.sourceClip.polygon.forEach(([x,y],index)=>{
+        if(index===0)context.moveTo(x,y);else context.lineTo(x,y);
+      });
+      context.closePath();context.clip();
+    }
     // Draw the complete transparent PNG: alpha-bounds measurement is placement
-    // metadata, not permission to discard translucent edge pixels.
+    // metadata, not permission to discard translucent edge pixels. An explicit
+    // sourceClip is the only additional contour; the source bytes stay intact.
     context.drawImage(image,0,0,registration.imageWidth,registration.imageHeight);
   }finally{context.restore();}
   return true;

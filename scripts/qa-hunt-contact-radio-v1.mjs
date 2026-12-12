@@ -59,7 +59,22 @@ const results=[],errors=[],captures=[];
 const epsilon=1e-6,receiptChecks=[];
 function packetIdentity(message){
  return {id:message.id,origin:message.origin,recipient:message.recipient,revision:message.revision,
-  sentAt:message.sentAt,observation:message.observation};
+  sentAt:message.sentAt,relayHops:message.relayHops,observation:message.observation};
+}
+function checkProvenance(message,messages){
+ assert(Number.isInteger(message.relayHops)&&message.relayHops>=0&&message.relayHops<=4);
+ assert.notEqual(message.recipient,message.observation.observerId,"no return to initial witness");
+ if(message.relayHops===0){
+  assert.equal(message.origin,message.observation.observerId);
+  assert.equal(message.observation.observedAt,message.sentAt);
+  return;
+ }
+ const parent=messages.find(m=>m.id===message.observation.id+":"+message.origin);
+ assert(parent,"sender must have received this observation");
+ assert.equal(parent.recipient,message.origin);
+ assert.equal(parent.relayHops+1,message.relayHops);
+ assert.equal(parent.receivedAt,message.sentAt);
+ assert.deepEqual(message.observation,parent.observation);
 }
 function availableLink(actors,origin,recipient){
  const from=actors.find(actor=>actor.id===origin),to=actors.find(actor=>actor.id===recipient);
@@ -122,9 +137,8 @@ function checkPacketProgress(before,after,evidence,label){
  }
  const originalIds=new Set(before.network.messages.map(message=>message.id));
  for(const message of after.network.messages.filter(message=>!originalIds.has(message.id))){
-  assert(message.sentAt+epsilon>=before.elapsed,"a new packet comes from a later live observation");
-  assert.equal(message.observation.observedAt,message.sentAt);
-  assert.equal(message.origin,message.observation.observerId);
+  assert(message.sentAt+epsilon>=before.elapsed,"a new packet comes from a later observation or receipt");
+  checkProvenance(message,after.network.messages);
  }
  receiptChecks.push({label,from:before.elapsed,to:after.elapsed,originalPackets:originalIds.size,
   additionalLivePackets:messages.size-originalIds.size,pendingAtPoint:before.network.messages.filter(message=>message.receivedAt===null).length});
@@ -147,7 +161,7 @@ try{
   window.__contactRadioEvidenceV1=evidence;
   const copy=value=>JSON.parse(JSON.stringify(value));
   const packet=message=>({id:message.id,origin:message.origin,recipient:message.recipient,
-   revision:message.revision,sentAt:message.sentAt,dueAt:message.dueAt,ackDueAt:message.ackDueAt,
+   revision:message.revision,relayHops:message.relayHops,sentAt:message.sentAt,dueAt:message.dueAt,ackDueAt:message.ackDueAt,
    receivedAt:message.receivedAt,acknowledgedAt:message.acknowledgedAt,observation:copy(message.observation)});
   window.__onContactRadioTransportV1=(before,state,actors,delivered)=>{
    const previous=new Map(before.messages.map(message=>[message.id,message]));
@@ -199,7 +213,8 @@ try{
    const state=window.__contactRadioQaV1?.read?.();
    return state&&state.elapsed>0&&!state.paused;
   });
-  await page.waitForFunction(()=>window.__contactRadioQaV1?.read?.()?.network.messages.some(m=>m.acknowledgedAt!==null));
+  await page.waitForFunction(()=>window.__contactRadioQaV1?.read?.()?.network.messages.some(m=>
+   m.observation.observerId==="radio-A"&&m.recipient==="radio-D"&&m.acknowledgedAt!==null));
   const events=await page.evaluate(()=>window.__contactRadioQaV1.events);
   const queued=events.find(s=>s.network.messages.some(m=>m.receivedAt===null));
   const delivered=events.find(s=>s.network.messages.some(m=>m.receivedAt!==null));
@@ -211,7 +226,7 @@ try{
   const state=await read();
   assert.equal(first.origin,"radio-A","the fixture's original observer really emitted its packet");
   for(const message of state.network.messages){
-   assert.equal(message.origin,message.observation.observerId,"the packet retains its actual observer");
+   checkProvenance(message,state.network.messages);
    if(message.receivedAt!==null)assert(message.receivedAt+epsilon>=message.sentAt+.8);
    if(message.acknowledgedAt!==null){
     assert.notEqual(message.receivedAt,null);
@@ -219,6 +234,16 @@ try{
    }
   }
   assert(state.brains["radio-B"]?.lastKnownTarget,"the real receiver uses the report");
+  const remote=state.network.messages.filter(m=>m.observation.id===first.observation.id&&m.recipient==="radio-D");
+  assert.equal(remote.length,1,"only one branch reaches the remote receiver");
+  assert.equal(remote[0].origin,"radio-C");
+  assert.equal(remote[0].relayHops,1);
+  assert.deepEqual(remote[0].observation,first.observation);
+  const proof=await evidence();
+  const handoff=proof.ticks.find(t=>t.deliveries.some(m=>m.id===remote[0].id));
+  assert(handoff&&!availableLink(handoff.actors,"radio-A","radio-D"),"out of reach of the original witness");
+  assert(availableLink(handoff.actors,"radio-C","radio-D"));
+  assert(state.brains["radio-D"]?.lastKnownTarget,"remote receiver reacts after the relay");
   await page.getByRole("button",{name:"Mettre en pause, consulter la carte et le sac",exact:true}).click();
   const paused=await read();assert(paused.paused);
   await capture("radio-received-native-host");
@@ -276,7 +301,7 @@ try{
  const resources=native.evidence();
  const status=results.length===3&&results.every(result=>result.status==="PASS")&&errors.length===0&&
   resources.assets.length>0&&resources.serverErrors.length===0&&resources.httpErrors.length===0?"PASS":"FAIL";
- const report={status,scope:"Mounted real HuntCanvas with declared three stationary human posts, flat fixture terrain and zero damage. Keyboard movement, simulation clock, decision/reception and native checkpoint codecs are production. No full campaign, artwork, real devices or frame-time performance qualification.",
+ const report={status,scope:"Mounted real HuntCanvas with declared four stationary human posts and an actual relay, flat fixture terrain and zero damage. Keyboard movement, simulation clock, decision/reception and native checkpoint codecs are production. No full campaign, artwork, real devices or frame-time performance qualification.",
   sourceHead,runtimeSourceSha256:runtimeHash,results,errors,captures,resources,receiptChecks};
  await fs.writeFile(path.join(out,"report.json"),JSON.stringify(report,null,2)+"\n");
  await browser?.close();await new Promise(resolve=>server.close(resolve));await stop();

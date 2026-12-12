@@ -23,7 +23,7 @@ const bundle = await build({
     export { defaultSave, normalizeSave } from "./app/game/save.ts";
     export * from "./app/game/hunterOfficialArsenalReferencesV263.ts";
     export * from "./app/game/hunterOfficialArsenalReferencesV264.ts";
-    export * from "./app/game/hunterClanLeaderTentacleV264.ts";
+    export * from "./app/game/hunterClanLeaderTentacleV266.ts";
     export { applyHunterMorphologyProfileV185 } from "./app/game/hunterMorphologyProfilesV185.ts";
     export { applyHunterOfficialVariantV181 } from "./app/game/hunterOfficialVariantsV181.ts";
     export { WEAPONS, WEAPON_BY_ID, HUNT_HONOR_CODE } from "./app/game/data.ts";
@@ -87,7 +87,9 @@ const bundle = await build({
     export * from "./app/game/huntScoutRenderingV1.ts";
     export * from "./app/game/huntSupportArtV1.ts";
     export { cloakDisturbanceSecondsV1 } from "./app/game/systems/huntCodeV1.ts";
-    export { bindHunterMask, pulseHunterMask } from "./app/game/huntFacePerformance.ts";
+    export { bindHunterMask, pulseHunterMask, sampleHuntFace } from "./app/game/huntFacePerformance.ts";
+    export * from "./app/game/hunterDreadAdornmentsV264.ts";
+    export { userHunterSourceBitmapV1 } from "./app/game/userHunterSourceRectV1.ts";
     export { normalizeYautjaEffectsPreferences } from "./app/game/biomaskStealthEffectsV267.ts";
     export { hunterWeaponIsCarried, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, hunterWeaponChargeRatio, resolveHunterWeaponAttack } from "./app/game/systems/huntSystems.ts";
     export { PILOT_MISSION_ID, OSERIS_VERTICAL_BOUNDS } from "./app/game/systems/metroidvaniaPilot.ts";
@@ -114,8 +116,7 @@ const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "externalHunterF
   "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "drawPlayerProstheticArmV1", "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258", "currentFieldTrophyVictoryV282",
-  "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterWeaponMechanisms",
-  "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258",
+  "hunterBackWristTentacleV266", "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterWeaponMechanisms", "distance",
   "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "currentHuntFieldGadgetWorkV1", "huntCloakDisturbance", "disturbCloak",
   "hunterBiomaskWornV1", "hunterBiomaskAttachmentV1", "drawUserHunterInHunt", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
 const declarations = names.map(name => {
@@ -130,7 +131,10 @@ function collectScoutLoop(node) {
   if (ts.isForOfStatement(node) && node.statement.getText(ast).includes("drawHuntScoutV1(")) scoutLoops.push(node);
   ts.forEachChild(node, collectScoutLoop);
 }
-collectScoutLoop(ast);
+// The FPS projects its own scouts and observations in a different pass.
+const worldPass = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === "renderGame");
+assert.ok(worldPass?.body, "production renderGame body");
+collectScoutLoop(worldPass.body);
 assert.equal(scoutLoops.length, 1, "one production world scout dispatch");
 const scoutDispatch = `function drawNativeHuntScouts(context, state, assets) { ${scoutLoops[0].getText(ast)} }`;
 const code = ts.transpileModule([...declarations, scoutDispatch].join("\n"), {
@@ -140,7 +144,10 @@ const runtime = runInNewContext(`${code}\n({${names.join(",")},drawNativeHuntSco
   ...m,
   // Body raster and belt drawing are observation boundaries in this weapon
   // suite. Vision, colour descriptors, field work and pose helpers stay native.
-  drawPaintedUserHunterLayerV251(context, image) { context.drawUserVariant?.(image); }, drawHunterBeltLoadout() {},
+  drawPaintedUserHunterLayerV251(context, image) { context.drawUserVariant?.(image); },
+  // The head now has its own rasterizer. Preserve its place in the same body trace.
+  drawUserHunterFaceV264(context, image) { context.drawUserVariant?.(image); },
+  drawHunterBeltLoadout() {},
   isHeld: (input, action) => input.held.has(action),
   forceDecloak() {}, announce() {}, queueSound() {}, emitNoise() {},
   ACHERON_VACUUM_MISSION: "other-mission",
@@ -1153,6 +1160,26 @@ test("V263 Anubis catalogue choice fires from its visible native aperture after 
   t.diagnostic(`${cases} actual catalogue/reload/DOM/Canvas/projectile cases across three anatomies, two poses and both facings`);
 });
 
+// The independent V266 decoder never runs under SSR. Check its complete
+// master and reconstruct every rest crop from that measured DOM transform.
+// The ready Canvas still has to draw the seven real parts exactly once.
+function compareTentacleToPendingDom(markup, f, kit, draws, depth, label) {
+  const sources = m.clanLeaderTentacleSourcesV266(f.visual);
+  assert.equal(sources.length, 7);
+  assert.equal(markup.split(`src="${f.visual.src}"`).length - 1, 1, label + ": one whole master");
+  assert.ok(!markup.includes(`data-modular-model="${kit.modelId}"`), label + ": pending");
+  const placement = markup.match(/data-rig-placement="produced-weapon-whip"[^>]*z-index:(\d+)/);
+  assert.ok(placement, label + ": registered master");
+  assert.equal(Number(placement[1]), depth, label);
+  const master = domSourceMatrix(markup, "produced-weapon-whip", { ...f.visual, id: f.visual.src });
+  assert.deepEqual(draws.map(draw => draw.image.id).sort(), sources.map(source => source.src).sort(), label);
+  for (const { part, matrix } of m.solveModularWeapon(kit)) {
+    assert.ok(!markup.includes(`src="${part.src}"`), label + ": no partial kit");
+    matrixClose(m.multiplyAffine(master, matrix), draws.find(draw => draw.image.id === part.src).matrix,
+      .0005, label + ":" + part.id);
+  }
+}
+
 test("V263 selected Viper sides and Clan Leader wrist retain their actual modular Hunt attachment", t => {
   let cases = 0;
   for (const modelId of ["viper-wrist-gauntlet-left-neca", "viper-wrist-gauntlet-right-neca", "clan-leader-tentacle-neca"])
@@ -1179,7 +1206,9 @@ test("V263 selected Viper sides and Clan Leader wrist retain their actual modula
       const markup = previewMarkup(f, { rigFrame: m.retargetUserHunterRigFrame(f.appearance, frame),
         pose, phase: .37, facing, bladesExtended: true, gauntletOpen: true });
       const slot = spec.weaponId === "wristblades" ? `produced-wristblades-${modelId}` : "produced-weapon-whip";
-      for (const part of kit.parts) {
+      if (modelId === m.CLAN_LEADER_TENTACLE_V264.modelId) {
+        compareTentacleToPendingDom(markup, f, kit, draws, 49, `${modelId}:${pose}:${facing}`);
+      } else for (const part of kit.parts) {
         const draw = draws.find(item => item.image.id === part.src);
         const dom = domSourceMatrix(markup, `${slot}-${part.id}`, {
           id: part.src, width: part.sourceRect.width, height: part.sourceRect.height,
@@ -1198,7 +1227,7 @@ test("V263 selected Viper sides and Clan Leader wrist retain their actual modula
       pointClose(point(sourceMatrix, f.visual.pivot), point(ownerMatrix, socket), 1e-8, `${modelId}: anatomical owner socket`);
       cases++;
     }
-  t.diagnostic(`${cases} real modular Hunt/DOM assemblies with a source-specific forearm owner`);
+  t.diagnostic(`${cases} decoded Hunt kits with their DOM part or complete master placement`);
 });
 
 test("V264 Clan Leader right wrist stays anatomical on eight bodies in idle, walk and climb in both facings", t => {
@@ -1220,16 +1249,15 @@ test("V264 Clan Leader right wrist stays anatomical on eight bodies in idle, wal
       if (f.appearance.userVariant) {
         f.assets.hunterUserVariants = Object.fromEntries(m.userHunterVariantParts(f.appearance).map(part => [part.id, { id: part.id }]));
         assert.equal(runtime.drawUserHunterInHunt(canvas.context, f.state, f.loadout, f.appearance, f.assets, frame, 1, false), true);
-      } else runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, target, f.appearance);
+      } else {
+        runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, target, f.appearance, "back");
+        runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, target, f.appearance, "front");
+      }
       const draws = canvas.draws.filter(draw => kit.parts.some(part => part.src === draw.image.id));
       assert.equal(draws.length, 7, `${body}:${pose}:${facing}: all seven parts and no duplicate`);
       assert.equal(canvas.draws.some(draw => draw.image.id === f.visual.id), false);
       const markup = previewMarkup(f, { rigFrame: target, pose, phase, facing, gauntletOpen: true });
-      for (const part of kit.parts) {
-        const dom = domSourceMatrix(markup, `produced-weapon-whip-${part.id}`, { id: part.src,
-          width: part.sourceRect.width, height: part.sourceRect.height });
-        matrixClose(dom, draws.find(draw => draw.image.id === part.src).matrix, .0005, `${body}:${pose}:${facing}:${part.id}`);
-      }
+      compareTentacleToPendingDom(markup, f, kit, draws, 24, `${body}:${pose}:${facing}`);
       const root = kit.parts.find(part => part.parentId === null);
       const matrix = m.multiplyAffine(draws.find(draw => draw.image.id === root.src).matrix,
         { a: 1, b: 0, c: 0, d: 1, e: -root.sourceRect.x, f: -root.sourceRect.y });
@@ -1239,7 +1267,7 @@ test("V264 Clan Leader right wrist stays anatomical on eight bodies in idle, wal
       assert.ok(Math.hypot(point(matrix, f.visual.pivot).x - wrong.x, point(matrix, f.visual.pivot).y - wrong.y) > 10);
       cases++;
     }
-  t.diagnostic(`${cases} actual DOM/Canvas assemblies; every source pivot follows the right anatomical forearm`);
+  t.diagnostic(`${cases} pending DOM masters and decoded Canvas kits; every source pivot follows the right anatomical forearm`);
 });
 
 test("V264 Clan Leader socket choice preserves melee controls and cannot create a front-arm projectile", () => {
@@ -1259,7 +1287,7 @@ test("V264 Clan Leader socket choice preserves melee controls and cannot create 
   }
 });
 
-test("V265 both upper-chest tentacles share exact DOM and Hunt matrices on eight bare anatomies", t => {
+test("V265 both upper-chest tentacles share the DOM master transform and Hunt kit pose on eight bare anatomies", t => {
   let cases = 0;
   const c = m.CLAN_LEADER_TENTACLE_V265;
   for (const body of ["classic", "elder", "super", "feral", "huntress", "young", "hornhead-life-and-death", "spiked-tail-kenner"])
@@ -1281,12 +1309,7 @@ test("V265 both upper-chest tentacles share exact DOM and Hunt matrices on eight
         assert.equal(draws.length, 7); assert.equal(canvas.draws.some(draw => draw.image.id === f.visual.id), false);
         const markup = previewMarkup(f, { rigFrame: target, pose, phase, facing, showArmor: false,
           showNativeArmor: false, showGauntlet: false, maskWorn: false, mountedCarry: pose === "climb" });
-        assert.match(markup, /data-modular-model="clan-leader-tentacle-neca"[^>]*z-index:35/);
-        for (const part of kit.parts) {
-          const dom = domSourceMatrix(markup, `produced-weapon-whip-${part.id}`, { id: part.src,
-            width: part.sourceRect.width, height: part.sourceRect.height });
-          matrixClose(dom, draws.find(draw => draw.image.id === part.src).matrix, .0005, `${body}:${reference}:${pose}:${facing}:${part.id}`);
-        }
+        compareTentacleToPendingDom(markup, f, kit, draws, 35, `${body}:${reference}:${pose}:${facing}`);
         const root = kit.parts.find(part => part.parentId === null);
         const matrix = m.multiplyAffine(draws.find(draw => draw.image.id === root.src).matrix,
           { a: 1, b: 0, c: 0, d: 1, e: -root.sourceRect.x, f: -root.sourceRect.y });
@@ -1295,7 +1318,7 @@ test("V265 both upper-chest tentacles share exact DOM and Hunt matrices on eight
         assert.equal(runtime.hunterWeaponProjectileOrigin(target, "whip", .2, f.appearance), null);
         cases++;
       }
-  t.diagnostic(`${cases} exact Hunt/DOM assemblies, seven part matrices per case, both explicit shoulders, no armor required by the DOM attachment`);
+  t.diagnostic(`${cases} decoded Hunt kits against pending DOM masters, seven part matrices per case, both explicit shoulders, no armor required by the DOM attachment`);
 });
 
 test("V265 Hunt keeps a complete source fallback and never borrows cannon or wrist aiming", () => {

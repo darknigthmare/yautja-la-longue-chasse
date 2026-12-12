@@ -37,6 +37,8 @@ const LEGACY_PREY_LABELS_V112:Readonly<Record<string,string>>=Object.freeze({
   "razor-hound":"Limier rasoir","bad-blood-initiate":"Initié Bad Blood",
 });
 const speciesLabelV112=(id:string)=>ecologyV8EnemyForId(id)?.name??enemyV7ForId(id)?.name??LEGACY_PREY_LABELS_V112[id]??"Proie de terrain";
+// Keep fractional specimen quantities visible without changing inventory values.
+const specimenQuantityV287=new Intl.NumberFormat("fr-FR",{maximumSignificantDigits:3});
 export default function ConservationPanelV112({inventory,clanMarks,disabled=false,atForge=false,fieldToolPost,reducedGore=true,reducedMotion=false,onAction,gamepadButtons=DEFAULT_HUNT_GAMEPAD_V112,onClose}:ConservationPanelV112Props) {
   const [feedback,setFeedback]=useState("");
   const [gesture,setGesture]=useState<(ConservationGestureV271&{specimenId:string})|null>(null);
@@ -111,7 +113,8 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
           <ConservationSpecimenV271 item={item} reducedGore={reducedGore} reducedMotion={reducedMotion}
             gesture={!disabled&&gesture?.specimenId===item.id?gesture:undefined}/>
           <div className={styles.specimenIdentity}><h3>{item.label}</h3><p>{speciesLabelV112(item.speciesId)} · qualité {item.quality}/100</p>
-            <p>{item.massKg.toFixed(1)} kg · {item.volumeUnits.toFixed(1)} volumes · <strong>{SPECIMEN_STAGE_LABELS_V112[item.stage]}</strong></p>
+            <p data-specimen-quantity-v287>{specimenQuantityV287.format(item.massKg<1?item.massKg*1000:item.massKg)} {item.massKg<1?"g":"kg"}
+              {" · "}{specimenQuantityV287.format(item.volumeUnits)} volumes · <strong>{SPECIMEN_STAGE_LABELS_V112[item.stage]}</strong></p>
             {item.methodV281&&<p data-specimen-method-v281={item.methodV281}>Prélèvement {item.methodV281==='quick'?'rapide':'soigné'}.
               {' '}Le nettoyage prépare cette même pièce ; il ne répare pas les dégâts de la prise.</p>}
             </div>

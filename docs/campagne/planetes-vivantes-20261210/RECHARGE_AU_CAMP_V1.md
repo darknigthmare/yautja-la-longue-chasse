@@ -93,7 +93,10 @@ sépare les gestes attestés des propositions du jeu.
 
 Le lot utilise le panneau, l’abri et les ressources déjà existants. Il n’ajoute
 aucun PNG et ne revendique aucune nouvelle animation ni validation artistique 1:1.
-Les réparations, les soins situés, les objets libres, les trophées et la
+La [réserve médicale régionale](RESERVE_MEDICALE_V1.md) prolonge désormais le
+dépôt avec des charges Medicomp prises dans l’équipement du chasseur. Elle
+partage les six places sans modifier la mallette Wolf ni le soin natif. Les
+réparations, un personnel soignant, les objets libres, les trophées et la
 récupération du cargo perdu restent des développements distincts.
 
 La diversité de la faune demande également son prochain contrat : l’individu V3,

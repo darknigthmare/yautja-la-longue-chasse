@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: a carried weapon link requires removable equipment and an exact weapon owned by its source character
+ok 1 - a carried weapon link requires removable equipment and an exact weapon owned by its source character
+  ---
+  duration_ms: 3.094609
+  type: 'test'
+  ...
+# Subtest: incomplete anatomy, duplicate identities and wrong bone attachments cannot become selectable presets
+ok 2 - incomplete anatomy, duplicate identities and wrong bone attachments cannot become selectable presets
+  ---
+  duration_ms: 2.58358
+  type: 'test'
+  ...
+# Subtest: an accessory collection adds equipment without becoming a selectable body or admitting anatomy
+ok 3 - an accessory collection adds equipment without becoming a selectable body or admitting anatomy
+  ---
+  duration_ms: 3.345286
+  type: 'test'
+  ...
+# Subtest: an equipped accessory study and its arsenal links never become anatomy and reject invalid references
+ok 4 - an equipped accessory study and its arsenal links never become anatomy and reject invalid references
+  ---
+  duration_ms: 1.828452
+  type: 'test'
+  ...
+# Subtest: an independent mask survives the real campaign writer and removes only its equipment layer
+ok 5 - an independent mask survives the real campaign writer and removes only its equipment layer
+  ---
+  duration_ms: 59.326499
+  type: 'test'
+  ...
+# Subtest: mount study metadata is available to inspect without entering the biped layers
+ok 6 - mount study metadata is available to inspect without entering the biped layers
+  ---
+  duration_ms: 13.549159
+  type: 'test'
+  ...
+# Subtest: extra torso pieces and upper-arm armour detach and persist without replacing the other equipment
+ok 7 - extra torso pieces and upper-arm armour detach and persist without replacing the other equipment
+  ---
+  duration_ms: 10.015479
+  type: 'test'
+  ...
+# Subtest: a head crown follows the head and detaches independently from the mask, dreads and anatomy
+ok 8 - a head crown follows the head and detaches independently from the mask, dreads and anatomy
+  ---
+  duration_ms: 23.436736
+  type: 'test'
+  ...
+# Subtest: a tail follows the pelvis, survives saves and detaches without reducing the fifteen base anatomy segments
+ok 9 - a tail follows the pelvis, survives saves and detaches without reducing the fifteen base anatomy segments
+  ---
+  duration_ms: 24.639546
+  type: 'test'
+  ...
+# Subtest: facial tendrils follow the head and save independently from the mask, crown, dreads and torso
+ok 10 - facial tendrils follow the head and save independently from the mask, crown, dreads and torso
+  ---
+  duration_ms: 17.387818
+  type: 'test'
+  ...
+# Subtest: a visible shield and hand-held trophy follow their respective hands without changing the combat loadout
+ok 11 - a visible shield and hand-held trophy follow their respective hands without changing the combat loadout
+  ---
+  duration_ms: 40.749391
+  type: 'test'
+  ...
+# Subtest: whole-character selection preserves existing identity controls and weapon choices
+ok 12 - whole-character selection preserves existing identity controls and weapon choices
+  ---
+  duration_ms: 2.088024
+  type: 'test'
+  ...
+# Subtest: a replacement changes only its own slot; body removal and cross-slot injection are rejected
+ok 13 - a replacement changes only its own slot; body removal and cross-slot injection are rejected
+  ---
+  duration_ms: 0.761237
+  type: 'test'
+  ...
+# Subtest: real campaign normalizer and durable writer preserve complete selection and removed equipment
+ok 14 - real campaign normalizer and durable writer preserve complete selection and removed equipment
+  ---
+  duration_ms: 1.772398
+  type: 'test'
+  ...
+# Subtest: slot pigments and explicit original colours survive campaign save, wardrobe and outfit share code
+ok 15 - slot pigments and explicit original colours survive campaign save, wardrobe and outfit share code
+  ---
+  duration_ms: 3.678849
+  type: 'test'
+  ...
+# Subtest: actual appearance normalizer rejects injected slot colours and material finishes without erasing valid pigments
+ok 16 - actual appearance normalizer rejects injected slot colours and material finishes without erasing valid pigments
+  ---
+  duration_ms: 0.281383
+  type: 'test'
+  ...
+# Subtest: kneepads, gloves, dorsal support and loincloth remain independent removable equipment on their own joints
+ok 17 - kneepads, gloves, dorsal support and loincloth remain independent removable equipment on their own joints
+  ---
+  duration_ms: 4.603852
+  type: 'test'
+  ...
+# Subtest: source bind pose reconstructs exactly; retargeted weapon grip moves with the new hand
+ok 18 - source bind pose reconstructs exactly; retargeted weapon grip moves with the new hand
+  ---
+  duration_ms: 0.633014
+  type: 'test'
+  ...
+# Subtest: DOM and Canvas use identical parts, order, affine matrices and native placements through six poses
+ok 19 - DOM and Canvas use identical parts, order, affine matrices and native placements through six poses
+  ---
+  duration_ms: 52.329094
+  type: 'test'
+  ...
+# Subtest: the real Homeworld actor keeps the selected parts, removable mask and equipped native weapons
+ok 20 - the real Homeworld actor keeps the selected parts, removable mask and equipped native weapons
+  ---
+  duration_ms: 8.635281
+  type: 'test'
+  ...
+# Subtest: Homeworld ground placement uses the selected anatomy with one scale instead of the hidden legacy morph
+ok 21 - Homeworld ground placement uses the selected anatomy with one scale instead of the hidden legacy morph
+  ---
+  duration_ms: 0.713724
+  type: 'test'
+  ...
+# Subtest: the actual DOM retains a produced rifle and paired wristblades on a modular character
+ok 22 - the actual DOM retains a produced rifle and paired wristblades on a modular character
+  ---
+  duration_ms: 4.664663
+  type: 'test'
+  ...
+# Subtest: mask inspection removes only the independent mask, and the original source is available for comparison
+ok 23 - mask inspection removes only the independent mask, and the original source is available for comparison
+  ---
+  duration_ms: 10.391225
+  type: 'test'
+  ...
+# Subtest: the actual GameClient previews, mask controls and restored inspection state use the selected native mask
+ok 24 - the actual GameClient previews, mask controls and restored inspection state use the selected native mask
+  ---
+  duration_ms: 196.291208
+  type: 'test'
+  ...
+# Subtest: the actual GameClient confirmation wears a new native mask and removes it only after a successful appearance write
+ok 25 - the actual GameClient confirmation wears a new native mask and removes it only after a successful appearance write
+  ---
+  duration_ms: 13.672985
+  type: 'test'
+  ...
+# Subtest: a new hunt follows the selected mask even when the underlying historical hunter was unmasked
+ok 26 - a new hunt follows the selected mask even when the underlying historical hunter was unmasked
+  ---
+  duration_ms: 0.985885
+  type: 'test'
+  ...
+# Subtest: mission loads the equipped components only, rejects empty images and falls back without drawing partial anatomy
+ok 27 - mission loads the equipped components only, rejects empty images and falls back without drawing partial anatomy
+  ---
+  duration_ms: 2.781958
+  type: 'test'
+  ...
+# Subtest: the native trophy guard releases custom rendering after a deposit or a foreign source
+ok 28 - the native trophy guard releases custom rendering after a deposit or a foreign source
+  ---
+  duration_ms: 2.371391
+  type: 'test'
+  ...
+# Subtest: a failed component restores the legacy body and shot anchors together without rewriting the saved selection
+ok 29 - a failed component restores the legacy body and shot anchors together without rewriting the saved selection
+  ---
+  duration_ms: 1.025354
+  type: 'test'
+  ...
+# Subtest: produced firearm launch point uses the very same retargeted hand as the model
+ok 30 - produced firearm launch point uses the very same retargeted hand as the model
+  ---
+  duration_ms: 0.342816
+  type: 'test'
+  ...
+# Subtest: an underlying legacy body morph cannot shift the custom character's wrist weapons or muzzle
+ok 31 - an underlying legacy body morph cannot shift the custom character's wrist weapons or muzzle
+  ---
+  duration_ms: 15.490041
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4581.453176

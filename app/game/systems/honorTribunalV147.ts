@@ -33,7 +33,12 @@ import type { ClanShipDockingStatus } from "./clanShipDocking";
 import { CHRONICLE_RANK_IDS, type ChronicleRankId } from "./clanChronicle";
 import { parseTribunalReparationHuntV147, reparationReturnReadyV147, type TribunalReparationHuntV147 } from "./tribunalReparationHuntV147";
 
-export const HONOR_TRIBUNAL_VERSION_V147 = 3 as const;
+import {
+  readTribunalSourceV147, sameTribunalEventV147, tribunalEvidenceBalanceV147,
+  validTribunalLinksV147, type TribunalSourceV147,
+} from "./tribunalEvidenceV147";
+
+export const HONOR_TRIBUNAL_VERSION_V147 = 4 as const;
 
 // ---------------------------------------------------------------------------
 // Infractions du clan jouable — tableau de la bible, sans loi universelle
@@ -121,6 +126,10 @@ export const TRACE_KIND_LABELS_V147: Readonly<Record<TribunalTraceKindV147, stri
 export type TribunalTraceShowsV147 = "act" | "constraint" | "contrary";
 export interface TribunalTraceV147 {
   id: string; kind: TribunalTraceKindV147; label: string; shows: TribunalTraceShowsV147;
+  /** A duplicate is not an independent observation. The link stays within this case. */
+  copyOf?: string;
+  /** A targeted contradiction concerns a single original act, never another affair. */
+  refutes?: string;
 }
 /** Témoins appelables par le joueur : compagnons et membres du pack. L'accusateur est le témoin de l'accusation. */
 export type TribunalWitnessRoleV147 = "companion" | "pack" | "accuser";
@@ -130,6 +139,7 @@ export interface TribunalWitnessV147 {
 }
 
 export interface InfractionRecordV147 {
+  source?: TribunalSourceV147;
   id: string; kind: InfractionKindV147; jurisdiction: TribunalJurisdictionV147;
   recordedAt: string; witnesses: TribunalWitnessV147[]; traces: TribunalTraceV147[];
   /** Id du verdict rendu, ou null tant que l'affaire attend son procès. */
@@ -214,7 +224,10 @@ function normalizeWitness(v: unknown): TribunalWitnessV147 | null {
 function normalizeTrace(v: unknown): TribunalTraceV147 | null {
   if (!record(v) || !idOk(v.id) || !textOk(v.label) || !oneOf(v.kind, ["trophy-provenance", "trace", "mask-recording"] as const) ||
       !oneOf(v.shows, ["act", "constraint", "contrary"] as const)) return null;
-  return { id: v.id, kind: v.kind, label: v.label.trim(), shows: v.shows };
+  if ((v.copyOf !== undefined && !idOk(v.copyOf)) || (v.refutes !== undefined && !idOk(v.refutes))) return null;
+  return { id: v.id, kind: v.kind, label: v.label.trim(), shows: v.shows,
+    ...(v.copyOf === undefined ? {} : { copyOf: v.copyOf }),
+    ...(v.refutes === undefined ? {} : { refutes: v.refutes }) };
 }
 function uniqueById<T extends { id: string }>(items: (T | null)[], max: number): T[] {
   const out: T[] = [];
@@ -224,7 +237,7 @@ function uniqueById<T extends { id: string }>(items: (T | null)[], max: number):
 
 /** Lecture tolérante : les éléments invalides sont écartés, une version inconnue donne null. */
 export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | null {
-  if (!record(value) || (value.version !== 1 && value.version !== 2 && value.version !== HONOR_TRIBUNAL_VERSION_V147)) return null;
+  if (!record(value) || (value.version !== 1 && value.version !== 2 && value.version !== 3 && value.version !== HONOR_TRIBUNAL_VERSION_V147)) return null;
   // v1 stores only a count. Keep old verdicts, including completed repairs, but
   // never infer an unrecorded hunt's conduct for a still-pending sentence.
   if (value.version !== 1 && value.reparation != null && (!record(value.reparation) ||
@@ -232,15 +245,31 @@ export function normalizeHonorTribunalV147(value: unknown): HonorTribunalV147 | 
         !parseTribunalReparationHuntV147(value.reparation.hunt)))) return null;
   const t = emptyHonorTribunalV147();
   const rawVerdicts = Array.isArray(value.verdicts) ? value.verdicts.slice(0, MAX_VERDICTS) : [];
+  const strict = value.version === HONOR_TRIBUNAL_VERSION_V147;
+  if (strict && (!Array.isArray(value.infractions) || value.infractions.length > MAX_INFRACTIONS)) return null;
   if (Array.isArray(value.infractions)) for (const raw of value.infractions.slice(0, MAX_INFRACTIONS)) {
     if (!record(raw) || !idOk(raw.id) || !oneOf(raw.kind, INFRACTION_KINDS_V147) || !oneOf(raw.jurisdiction, ["internal", "inter-clan"] as const) ||
-        !isoOk(raw.recordedAt) || t.infractions.some(i => i.id === raw.id)) continue;
-    t.infractions.push({
+        !isoOk(raw.recordedAt) || t.infractions.some(i => i.id === raw.id)) {
+      if (strict) return null;
+      continue;
+    }
+    const infraction: InfractionRecordV147 = {
       id: raw.id, kind: raw.kind, jurisdiction: raw.jurisdiction, recordedAt: raw.recordedAt,
       witnesses: uniqueById(Array.isArray(raw.witnesses) ? raw.witnesses.map(normalizeWitness) : [], MAX_WITNESSES),
       traces: uniqueById(Array.isArray(raw.traces) ? raw.traces.map(normalizeTrace) : [], MAX_TRACES),
       verdictId: null,
-    });
+    };
+    if (strict && (!Array.isArray(raw.traces) || infraction.traces.length !== raw.traces.length ||
+        !Array.isArray(raw.witnesses) || infraction.witnesses.length !== raw.witnesses.length)) return null;
+    if (!validTribunalLinksV147(infraction.traces)) return null;
+    if (!strict && infraction.traces.some(tr => tr.copyOf || tr.refutes)) return null;
+    if (raw.source !== undefined) {
+      const source = readTribunalSourceV147(raw.source, infraction);
+      if (!strict || !source) return null;
+      infraction.source = source;
+      if (t.infractions.some(other => sameTribunalEventV147(other, infraction))) return null;
+    }
+    t.infractions.push(infraction);
   }
   for (const raw of rawVerdicts) {
     if (!record(raw) || !idOk(raw.id) || t.verdicts.some(v => v.id === raw.id)) continue;
@@ -377,6 +406,8 @@ export interface TribunalDeliberationV147 {
   contraryShown: boolean; constraintShown: boolean; witnessConfirms: boolean;
   wellConducted: boolean; outcome: TribunalOutcomeV147; reduced: boolean; definitive: boolean;
   accusationItems: number;
+  dismissed: number;
+  autonomous: boolean;
 }
 
 /** Ce que le juge retient de ce qui a été montré. Pur : ne modifie rien. */
@@ -386,7 +417,9 @@ export function deliberateV147(t: HonorTribunalV147, trial: TribunalTrialV147): 
   const presented = i.traces.filter(tr => trial.presentedTraceIds.includes(tr.id));
   const called = i.witnesses.filter(w => trial.calledWitnessIds.includes(w.id));
   const baseGravity = baseGravityV147(t, i);
-  const contraryShown = presented.some(tr => tr.shows === "contrary");
+  const balance = tribunalEvidenceBalanceV147(i, presented);
+  const contraryShown = balance.whole || balance.dismissed > 0;
+  const autonomous = i.source?.owner === "earth-pack";
   const constraintShown = presented.some(tr => tr.shows === "constraint");
   const witnessConfirms = called.some(w => w.account === "confirms-player");
   // Interprétation : « Un procès bien mené (preuve d'une contrainte, témoin qui
@@ -394,13 +427,12 @@ export function deliberateV147(t: HonorTribunalV147, trial: TribunalTrialV147): 
   const wellConducted = constraintShown && witnessConfirms;
   const accusation = accusationCaseV147(i);
   // A companion's adverse account counts only after that witness actually spoke.
-  const accusationItems = accusation.traces.length + accusation.witnesses.length +
+  // A young hunter's autonomous act does not establish an order from the Adjutant.
+  // A focused denial removes only that observation and its copies.
+  const accusationItems = autonomous || balance.whole ? 0 : balance.remaining.length + accusation.witnesses.length +
     called.filter(w => w.role !== "accuser" && w.account === "confirms-accusation").length;
   let outcome: TribunalOutcomeV147; let reduced = false;
-  if (contraryShown || accusationItems === 0) {
-    // « exil, sauf preuve contraire présentée au procès ». Interprétation : la
-    // preuve contraire établit que l'acte n'a pas eu lieu (JUST-19 : pas d'acte
-    // établi, pas de statut), pour toutes les gravités.
+  if (accusationItems === 0) {
     outcome = "acquitted";
   } else {
     let index = GRAVITY_ORDER.indexOf(baseGravity);
@@ -412,7 +444,7 @@ export function deliberateV147(t: HonorTribunalV147, trial: TribunalTrialV147): 
   // Interprétation : une faute jugée au-delà du blâme.
   let definitive = false;
   if (t.secondChanceUsed && (outcome === "judgment" || outcome === "exile")) { outcome = "exile"; definitive = true; }
-  return { baseGravity, contraryShown, constraintShown, witnessConfirms, wellConducted, outcome, reduced, definitive, accusationItems };
+  return { baseGravity, contraryShown, constraintShown, witnessConfirms, wellConducted, outcome, reduced, definitive, accusationItems, dismissed: balance.dismissed, autonomous };
 }
 
 // ---------------------------------------------------------------------------
@@ -482,6 +514,7 @@ export function tribunalStatusV147(t: HonorTribunalV147 | null | undefined): Tri
 // ---------------------------------------------------------------------------
 
 export interface RecordInfractionInputV147 {
+  source?: TribunalSourceV147;
   kind: InfractionKindV147; jurisdiction: TribunalJurisdictionV147;
   witnesses: readonly TribunalWitnessV147[]; traces: readonly TribunalTraceV147[];
   recordedAt: string;
@@ -514,8 +547,18 @@ export function recordInfractionV147(value: HonorTribunalV147 | null | undefined
   if (w.length !== input.witnesses.length || tr.length !== input.traces.length) return null;
   // « Chaque infraction est enregistrée avec ses témoins et ses traces. »
   if (!w.length && !tr.length) return null;
+  if (!validTribunalLinksV147(tr)) return null;
   const id = "inf-" + t.nextId++;
-  t.infractions.push({ id, kind: input.kind, jurisdiction: input.jurisdiction, recordedAt: input.recordedAt, witnesses: w, traces: tr, verdictId: null });
+  const infraction: InfractionRecordV147 = {
+    id, kind: input.kind, jurisdiction: input.jurisdiction, recordedAt: input.recordedAt, witnesses: w, traces: tr, verdictId: null,
+  };
+  if (input.source !== undefined) {
+    const source = readTribunalSourceV147(input.source, infraction);
+    if (!source) return null;
+    infraction.source = source;
+    if (t.infractions.some(other => sameTribunalEventV147(other, infraction))) return null;
+  }
+  t.infractions.push(infraction);
   return { tribunal: t, infractionId: id };
 }
 
@@ -627,6 +670,10 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
       if (!trace) return reply(false, "Cette pièce n'est pas au dossier de la défense.");
       if (trial.presentedTraceIds.includes(trace.id)) return reply(false, "Cette pièce a déjà été présentée.");
       trial.presentedTraceIds.push(trace.id);
+      if (trace.refutes) {
+        const target = infraction.traces.find(item => item.id === trace.refutes)!;
+        return reply(true, `« ${trace.label} » réfute « ${target.label} ». Les autres éléments restent à examiner.`);
+      }
       return reply(true, trace.shows === "contrary" ? `« ${trace.label} » contredit l'accusation.`
         : `« ${trace.label} » montre une contrainte au moment des faits.`);
     }
@@ -656,6 +703,7 @@ export function applyTribunalActionV147(value: HonorTribunalV147 | null | undefi
       verdict = { id: "ver-" + t.nextId++, infractionId: infraction.id, judge: trial.judge, baseGravity: d.baseGravity,
         outcome: d.outcome, reduced: d.reduced, definitive: d.definitive, honorLost: lost, deliveredAt: context.now };
       t.verdicts.push(verdict); infraction.verdictId = verdict.id; t.trial = null;
+      if (d.autonomous) return reply(true, "L’Unblooded a agi de sa propre initiative. Aucun ordre de frapper n’est établi contre toi. Le clan conserve le récit de cette sortie sans te sanctionner.");
       if (d.outcome === "acquitted") return reply(true, d.contraryShown
         ? "Preuve contraire présentée : l'acte n'est pas établi. Aucune peine."
         : "Aucune pièce ni aucun témoignage entendu ne soutient l'accusation. L'acte n'est pas établi : aucune peine.");

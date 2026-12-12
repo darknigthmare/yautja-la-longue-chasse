@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "version": "V288",
+  "alphaThreshold": 24,
+  "noAssetPixelsModified": true,
+  "coordinateComparison": "Direct original 1024x1536 coordinates; no fit, alignment, scale, warp or crop before metrics.",
+  "manualOcclusionBoundary": [
+    [
+      528,
+      941
+    ],
+    [
+      544,
+      914
+    ],
+    [
+      568,
+      897
+    ],
+    [
+      600,
+      880
+    ],
+    [
+      623,
+      880
+    ],
+    [
+      641,
+      894
+    ],
+    [
+      652,
+      920
+    ],
+    [
+      660,
+      946
+    ],
+    [
+      680,
+      1285
+    ],
+    [
+      375,
+      1285
+    ]
+  ],
+  "manualBoundaryLimitation": "Upper boundary is an interpretation of the visible ivory below the collar; its IoU is an art-review aid, not a certified anatomical mask.",
+  "shaftRegion": {
+    "left": 360,
+    "top": 980,
+    "width": 340,
+    "height": 305
+  },
+  "metricDefinitions": {
+    "fullCrownIoU": "Original alpha>=24 intersected with the recorded manual boundary polygon, compared against full output alpha>=24.",
+    "shaftIoU": "Source and output alpha>=24 within the unoccluded shaft region.",
+    "edgeDelta": "Absolute left and right row-edge differences for occupied rows y980..1284.",
+    "rgbDifference": "Mean absolute RGB-channel difference over common crown alpha>=24 pixels; no gamma or color correction.",
+    "upperCrest": "First row occupied at alpha>=24; target manual source crest y880."
+  },
+  "records": [
+    {
+      "attempt": 0,
+      "path": "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v287/hunt-trophy-art/raw-badblood-selected-tooth.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "19ed686f5bc6ef6a40869c8caa0b9084c686033063427e63759e87acdcad7882",
+      "gitBlob": "2037e92e61e88be40f6c6f423f78fffc7beb5247",
+      "bytes": 811025,
+      "bounds24": {
+        "left": 386,
+        "top": 897,
+        "width": 273,
+        "height": 379
+      },
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "visiblePixels24": 35521,
+      "fullyTransparentPixels": 1534506,
+      "fullCrownIoU": 0.9357645861782741,
+      "meanAbsoluteRGBDifferenceCommonCrown": 14.948246919232384,
+      "unoccludedShaftIoU": 0.9637201919806507,
+      "edgeDeltaMedian": 1.0,
+      "edgeDeltaP95": 5.0,
+      "pivotAlpha": 249,
+      "tipAlpha": 245,
+      "rowExtents": {
+        "880": null,
+        "885": null,
+        "890": null,
+        "897": [
+          599,
+          616
+        ],
+        "902": [
+          573,
+          637
+        ],
+        "920": [
+          535,
+          656
+        ],
+        "941": [
+          525,
+          657
+        ],
+        "980": [
+          529,
+          649
+        ],
+        "1000": [
+          528,
+          644
+        ],
+        "1050": [
+          522,
+          626
+        ],
+        "1100": [
+          506,
+          601
+        ],
+        "1150": [
+          483,
+          568
+        ],
+        "1200": [
+          452,
+          525
+        ],
+        "1250": [
+          407,
+          458
+        ],
+        "1272": [
+          386,
+          412
+        ]
+      },
+      "medianRGBCommonCrown": [
+        162.0,
+        130.0,
+        87.0
+      ],
+      "referenceMedianRGBCommonCrown": [
+        154.0,
+        123.0,
+        84.0
+      ]
+    },
+    {
+      "attempt": 1,
+      "path": "/workspace/scratch/d052a02814c0/generated_images/exec-12a7eb2c-4a09-4d3c-a468-43a75fe3e158.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "f867f962ead926ba870ed70b4987d6c7c233dd6c9fcdf9f833dc8269c2bca1e8",
+      "gitBlob": "eb48cd5c91c11fe0d088c6bf20a9087ae6bf4b95",
+      "bytes": 725737,
+      "bounds24": {
+        "left": 385,
+        "top": 887,
+        "width": 276,
+        "height": 390
+      },
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "visiblePixels24": 37251,
+      "fullyTransparentPixels": 1533079,
+      "fullCrownIoU": 0.9443422988022694,
+      "meanAbsoluteRGBDifferenceCommonCrown": 24.191963582084018,
+      "unoccludedShaftIoU": 0.9678343828952827,
+      "edgeDeltaMedian": 1.0,
+      "edgeDeltaP95": 4.0,
+      "pivotAlpha": 252,
+      "tipAlpha": 249,
+      "rowExtents": {
+        "880": null,
+        "885": null,
+        "890": [
+          575,
+          627
+        ],
+        "897": [
+          555,
+          645
+        ],
+        "902": [
+          546,
+          652
+        ],
+        "920": [
+          528,
+          660
+        ],
+        "941": [
+          524,
+          659
+        ],
+        "980": [
+          528,
+          651
+        ],
+        "1000": [
+          528,
+          645
+        ],
+        "1050": [
+          522,
+          627
+        ],
+        "1100": [
+          507,
+          602
+        ],
+        "1150": [
+          483,
+          569
+        ],
+        "1200": [
+          451,
+          525
+        ],
+        "1250": [
+          406,
+          458
+        ],
+        "1272": [
+          385,
+          412
+        ]
+      },
+      "medianRGBCommonCrown": [
+        173.0,
+        139.0,
+        93.0
+      ],
+      "referenceMedianRGBCommonCrown": [
+        150.0,
+        120.0,
+        82.0
+      ],
+      "reviewCopy": "production/hunt-feedback-v288/art/badblood-rejected-attempt01.png"
+    },
+    {
+      "attempt": 2,
+      "path": "/workspace/scratch/d052a02814c0/generated_images/exec-eaa19d6a-a053-4a27-b135-2f1ab1096e3a.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "8f2c506f9752f8292f5fc8765fb1b01ac665f4253e42ccdb3e0a7970edf10802",
+      "gitBlob": "2c38b1fd89b0fef917976e75451dc7781322ad56",
+      "bytes": 695112,
+      "bounds24": {
+        "left": 385,
+        "top": 894,
+        "width": 274,
+        "height": 384
+      },
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "visiblePixels24": 36073,
+      "fullyTransparentPixels": 1534538,
+      "fullCrownIoU": 0.9505971188346811,
+      "meanAbsoluteRGBDifferenceCommonCrown": 15.750814531046073,
+      "unoccludedShaftIoU": 0.9753328555802814,
+      "edgeDeltaMedian": 1.0,
+      "edgeDeltaP95": 3.0,
+      "pivotAlpha": 252,
+      "tipAlpha": 249,
+      "rowExtents": {
+        "880": null,
+        "885": null,
+        "890": null,
+        "897": [
+          581,
+          626
+        ],
+        "902": [
+          567,
+          636
+        ],
+        "920": [
+          537,
+          654
+        ],
+        "941": [
+          524,
+          657
+        ],
+        "980": [
+          527,
+          650
+        ],
+        "1000": [
+          527,
+          645
+        ],
+        "1050": [
+          521,
+          627
+        ],
+        "1100": [
+          506,
+          602
+        ],
+        "1150": [
+          483,
+          570
+        ],
+        "1200": [
+          452,
+          526
+        ],
+        "1250": [
+          407,
+          460
+        ],
+        "1272": [
+          385,
+          414
+        ]
+      },
+      "medianRGBCommonCrown": [
+        158.0,
+        125.0,
+        85.0
+      ],
+      "referenceMedianRGBCommonCrown": [
+        152.0,
+        121.0,
+        83.0
+      ],
+      "reviewCopy": "production/hunt-feedback-v288/art/badblood-rejected-attempt02.png"
+    },
+    {
+      "attempt": 3,
+      "path": "/workspace/scratch/d052a02814c0/generated_images/exec-0eb43f36-3a27-4dc4-923d-79ebe7bf84b2.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "b8f394b8b95f8003bcce3761bc98718959fbb6cd1c3a65adbf0b6ba8536d325e",
+      "gitBlob": "ff8393fd322b8bd56a779f4d41df1a210222ab41",
+      "bytes": 709277,
+      "bounds24": {
+        "left": 385,
+        "top": 883,
+        "width": 278,
+        "height": 395
+      },
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "visiblePixels24": 37306,
+      "fullyTransparentPixels": 1532921,
+      "fullCrownIoU": 0.958337739240774,
+      "meanAbsoluteRGBDifferenceCommonCrown": 13.395518408179779,
+      "unoccludedShaftIoU": 0.9798576404664546,
+      "edgeDeltaMedian": 1.0,
+      "edgeDeltaP95": 2.0,
+      "pivotAlpha": 252,
+      "tipAlpha": 250,
+      "rowExtents": {
+        "880": null,
+        "885": [
+          599,
+          634
+        ],
+        "890": [
+          587,
+          645
+        ],
+        "897": [
+          576,
+          652
+        ],
+        "902": [
+          566,
+          655
+        ],
+        "920": [
+          535,
+          662
+        ],
+        "941": [
+          520,
+          660
+        ],
+        "980": [
+          528,
+          651
+        ],
+        "1000": [
+          528,
+          646
+        ],
+        "1050": [
+          522,
+          627
+        ],
+        "1100": [
+          507,
+          602
+        ],
+        "1150": [
+          484,
+          569
+        ],
+        "1200": [
+          452,
+          525
+        ],
+        "1250": [
+          407,
+          461
+        ],
+        "1272": [
+          385,
+          415
+        ]
+      },
+      "medianRGBCommonCrown": [
+        151.0,
+        121.0,
+        86.0
+      ],
+      "referenceMedianRGBCommonCrown": [
+        149.0,
+        119.0,
+        81.0
+      ],
+      "reviewCopy": "public/game/assets/v288/hunt-trophy-art/raw-badblood-selected-tooth.png"
+    }
+  ]
+}

@@ -20,6 +20,19 @@
 .bodyList .selected { border-color: #e0c888; background: #344031; box-shadow: inset 3px 0 #e0c888; }
 .diagnosis { background: #162020; border-radius: 9px; padding: 20px; }
 .diagnosis > p { margin-top: 14px; color: #c9cdbd; }
+.ocular {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  padding: clamp(10px, 2vw, 18px);
+  border-block: 1px solid #425953;
+  background: #10191a;
+}
+.ocular svg { display: block; width: min(100%, 230px); height: auto; margin: auto; }
+.ocular figcaption { display: grid; gap: 4px; color: #c9cdbd; font-size: 14px; overflow-wrap: anywhere; }
+.ocular strong { color: #f0dfb8; font-size: 17px; line-height: 1.3; }
 .reconstruction { margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid #415042; text-align: center; }
 .reconstructionStage { height: 300px; width: 100%; max-width: 320px; margin: auto; position: relative; }
 .reconstruction figcaption { margin: 8px 0 12px; color: #c9cdbd; font-size: 13px; }

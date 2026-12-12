@@ -20,8 +20,8 @@ const writeJson=async(file,value)=>{await mkdir(join(file,'..'),{recursive:true}
 async function fixture(t) {
   const directory=await mkdtemp(join(tmpdir(),'yautja-existing-catalogue-'));
   t.after(()=>rm(directory,{recursive:true,force:true}));
-  await mkdir(join(directory,'scripts'),{recursive:true});
-  for(const name of ['build-modular-weapons.mjs','build-produced-arsenal-manifest.py'])
+  await mkdir(join(directory,'scripts','lib'),{recursive:true});
+  for(const name of ['lib/modular-city-support-v261.mjs','build-modular-weapons.mjs','build-produced-arsenal-manifest.py'])
     await copyFile(join(root,'scripts',name),join(directory,'scripts',name));
   const assets=[], originalBytes=new Map();
   for(const [index,id] of ['historic-sheath','historic-sword-open','historic-sword-folded'].entries()) {
