@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "admittedAtUtc": "2026-12-12T17:05:00Z",
+  "baseCommit": "5562b97442989a6b7ab2c2581f5bad9ce01ed0cb",
+  "sourceCommit": "9e602917eec579bfcd5256eb066df1818a7f723f",
+  "sourceTree": "a4a016c4b76f047387a60d6bdd945ddc92dc7ab6",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "files": 8993,
+    "entryBytes": 3613737045,
+    "bytes": 1739019,
+    "sha256": "44e4e635cf5cfdabbe7bfb1d45762d02bd077724a2f5e6bba11a2d15596a49cc",
+    "gitBlob": "c85043453b3c72619b75c929f2fde0e8a980de1a"
+  },
+  "officialProduction": {
+    "workflowRunId": 48999017818,
+    "jobId": 150710989194,
+    "artifactId": 16627890348,
+    "exitCode": 0,
+    "reproduction": "PASS",
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-9e602917/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 1e6de52f"
+  },
+  "independentReview": "root-review.json",
+  "incrementalBase": {
+    "admittedSource": "1e6de52f55bd09998e2cdf5aeca743918fe9a369",
+    "inventoryGitBlob": "1218b5b525b4c0368abeac4a9c0ad1560864f2ae",
+    "changedRows": 16,
+    "unchangedRows": 8975,
+    "added": 2,
+    "removed": 0
+  },
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-1e6de52f/",
+  "sourceChanges": "Two commits on top of 5562b974: 237a1025 (React compiler lint, biomask test stub, PHG reload trace wait) and 9e602917 (Skinner content reserved to Bad Bloods, regenerated pigment coverage).",
+  "targetedGameplayEvidence": {
+    "status": "NOT_RERUN_FOR_THIS_SOURCE",
+    "note": "The targeted evidence of 1e6de52f is kept in the previous archive and is not transferred. Node tests for the changed modules were run locally in a sparse checkout; no browser recipe was run for the Bad Blood rule."
+  },
+  "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "fullCampaignQualified": false,
+    "artworkCertified": false
+  }
+}
