@@ -1,69 +1,348 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-11T03:58:13Z",
-  "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
-  "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
-  "sourceTree": "c4c8f2d6410715f42eb193e3ead2fcf3187bc4f5",
+  "admittedAtUtc": "2026-12-12T11:28:11Z",
+  "baseCommit": "b4d823e22afa80134b1e4e5758f94f4acac0135e",
+  "sourceCommit": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
+  "sourceTree": "57dbe742693f4d09346680d8b2b3b462187197bc",
   "inventory": {
     "path": "runtime-inputs.json",
-    "gitBlob": "3dd468525e4afd3b415d8373d5467af4cc1a133e",
-    "sha256": "9e6a91c1493763ab75f0a5ba60ae0ab2176e4f0a381d7475137dc9eaa9d0a98a",
-    "bytes": 1454379,
-    "files": 7507,
-    "entryBytes": 2976932636
+    "files": 8826,
+    "entryBytes": 3447136544,
+    "bytes": 1705072,
+    "sha256": "ac853d4fe192dd4bd031aa5ed7dfffdc8b0a85c057383aeb4fa0f1d8ac0a780c",
+    "gitBlob": "812dbc51a2cb33c4379c35217123ed51beac3ea8"
   },
   "officialProduction": {
-    "workflowRunId": 48708418362,
-    "jobId": 149725335122,
-    "artifactId": 16484993063,
+    "workflowRunId": 48967479298,
+    "jobId": 150610469699,
+    "artifactId": 16613569634,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/generator-receipt-from-log.json",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0132e151/generator-receipt-from-log.json",
     "currentCommittedInventoryAdmissionStep": "skipped in candidate-only source run"
   },
   "independentReview": "root-review.json",
   "independentReviewEvidence": {
-    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/independent-review.json",
-    "gitBlob": "a0dd106e5767913380c3454f16790604cc87924a",
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0132e151/independent-review.json",
+    "gitBlob": "3d90ca22c46e72a918e605ed4ae633b4ea7bad3a",
     "status": "PASS_INDEPENDENT_INCREMENTAL_RUNTIME_INVENTORY_REVIEW_NOT_ADMISSION"
   },
   "incrementalBase": {
-    "admittedSource": "5a4032f98a243af54e027cfc46b95e7204f9c915",
-    "publishingCommit": "971e17995462d5c00d217c2c9fe6d5da7486521a",
-    "inventoryGitBlob": "28036550379f787000772121f18248e99c2481fc",
-    "changedRows": 2,
-    "unchangedRows": 7505,
-    "added": 0,
+    "admittedSource": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "inventoryGitBlob": "3dd468525e4afd3b415d8373d5467af4cc1a133e",
+    "changedRows": 374,
+    "unchangedRows": 7133,
+    "added": 1319,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-5a4032f9/",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-4cd0a926/",
   "targetedGameplayEvidence": {
-    "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
-    "workflowRunId": 48707573335,
-    "jobId": 149722570045,
-    "conclusion": "success",
-    "tests": 372,
-    "browserRecipes": 8,
-    "packetDiscoveryCheckpointGroup": {
-      "total": 53,
-      "radio": 19,
-      "discovery": 22,
-      "checkpoints": 12
-    },
-    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/targeted-evidence.json",
-    "qualificationTransferToPublishingHead": false
+    "sourceCommit": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
+    "workflowRunId": 48967313794,
+    "jobId": 150611397489,
+    "conclusion": null,
+    "status": "in_progress",
+    "observedUtc": "2026-12-12 11:35:37 UTC",
+    "runAttempt": 1,
+    "checkUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48967313794",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Checkout exact source and bounded resources",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Node 24",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check declared-input hydration safeguards",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Materialize exact declared runtime sources before qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Record the exact checked out source for every new recipe",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install unchanged lock without lifecycle scripts",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Typecheck complete source",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Gameplay and catalogue regressions",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Packets, real decisions and both native checkpoint decoders",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Native gameplay and storage regressions",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Continue exact-edition V264 references with the incomplete pair refused",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Seven additional exact-edition V265 references without previous-lot duplicates",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Clan Leader V266 wrist traces, atomic loading and native anatomy",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Legacy renderer harnesses with native equipment modules",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Regional watchers, pack responsibility, career, camp and clinic",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Rendering, recovery, native catalogue and trophy regressions",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "FPS mobile et fixe, sélection des poses et des familles",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check deferred loading and exact modular ownership in the native renderers",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Scoped lint",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Lint phase-two sources, fixtures, exporters and qualification recipes",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check the standalone radio state types",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Reproduce Excel bytes",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Isolated tribunal panel",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Residence presentation and transfer",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Developer catalogue and return navigation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Forge reference choices and persistent appearance",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Mounted production HuntCanvas radio and native checkpoint",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Real browser and localStorage service journey",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Actual Forge choices, confirmation, reload and decoded source-bound rendering",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "V265 Forge choices, confirmation, reload and exact-source rendering",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Actual V266 exclusive wrists, eight anatomies and delayed seventh image",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "First PIT title, declined save and return to the city",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Build the actual native portable package",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Verify current calibration, refusal cases, archived metadata and every native PNG",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Reject tracked source changes after qualification",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Preserve targeted receipts and screenshots",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Node 24",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Checkout exact source and bounded resources",
+        "status": "pending",
+        "conclusion": null
+      }
+    ],
+    "configuredTestPaths": [
+      "tests/biomask-capture-checkpoint-v1.test.mjs",
+      "tests/biomask-hunt-integration-v1.test.mjs",
+      "tests/campaign-coop-rewards.test.mjs",
+      "tests/conservation-persistence-ui-v112.test.mjs",
+      "tests/corpse-discovery-v112.test.mjs",
+      "tests/dev-travel-recent-additions-20261210.test.mjs",
+      "tests/earth-hunt-tribunal.test.mjs",
+      "tests/earth-pack-outing.test.mjs",
+      "tests/field-tool-forge-v1.test.mjs",
+      "tests/field-tool-post-v2.test.mjs",
+      "tests/field-tool-purchase-ui-v111.test.mjs",
+      "tests/field-tool-service-v1.test.mjs",
+      "tests/field-tools-rites-v111.test.mjs",
+      "tests/fps-biomask-hud-v1.test.mjs",
+      "tests/fps-cannon-rigid-source-v1.test.mjs",
+      "tests/fps-fallback-framing-v2.test.mjs",
+      "tests/fps-grip-art-v1.test.mjs",
+      "tests/fps-grip-profiles-v1.test.mjs",
+      "tests/fps-hands-v1.test.mjs",
+      "tests/fps-hud-occlusion-v1.test.mjs",
+      "tests/fps-hunt-ground-v1.test.mjs",
+      "tests/fps-isles-gear-pose-v1.test.mjs",
+      "tests/fps-materials-v2.test.mjs",
+      "tests/fps-preset-selection-v1.test.mjs",
+      "tests/fps-reference-art-v1.test.mjs",
+      "tests/fps-reference-framing-v2.test.mjs",
+      "tests/fps-reference-viewmodels-v1.test.mjs",
+      "tests/game-client-code-splitting.test.mjs",
+      "tests/game-client-reserve-capture-v2.test.mjs",
+      "tests/harvest-inventory-v112.test.mjs",
+      "tests/homeworld-build5-origin-residence-integration.test.mjs",
+      "tests/homeworld-regional-watch-v86.test.mjs",
+      "tests/honor-sources-v169.test.mjs",
+      "tests/honor-tribunal-v147.test.mjs",
+      "tests/hunt-anatomy-native-v282.test.mjs",
+      "tests/hunt-catalogue-contract-v112.test.mjs",
+      "tests/hunt-code-tribunal-v1.test.mjs",
+      "tests/hunt-code-v1.test.mjs",
+      "tests/hunt-contact-radio-runtime-v1.test.mjs",
+      "tests/hunt-contact-radio-v1.test.mjs",
+      "tests/hunt-exploration-save-runtime.test.mjs",
+      "tests/hunt-harvest-runtime-v111.test.mjs",
+      "tests/hunt-medicomp-runtime.test.mjs",
+      "tests/hunt-projectile-runtime.test.mjs",
+      "tests/hunt-skinning-worksite-20261109.test.mjs",
+      "tests/hunt-support-recovery-v2.test.mjs",
+      "tests/hunt-tooth-work-contacts-v288.test.mjs",
+      "tests/hunt-trophy-reference-clips-v288.test.mjs",
+      "tests/hunt-trophy-teeth-art-v288.test.mjs",
+      "tests/hunter-caster-colors-lot14.test.mjs",
+      "tests/hunter-clan-leader-right-v266.test.mjs",
+      "tests/hunter-customization-v146.test.mjs",
+      "tests/hunter-equipment-colors.test.mjs",
+      "tests/hunter-official-arsenal-references-v260.test.mjs",
+      "tests/hunter-official-arsenal-v251.test.mjs",
+      "tests/hunter-official-references-v263.test.mjs",
+      "tests/hunter-official-references-v264.test.mjs",
+      "tests/hunter-official-references-v265.test.mjs",
+      "tests/hunter-palette-filters-v114.test.mjs",
+      "tests/materialize-declared-runtime-inputs-v113.test.mjs",
+      "tests/modular-export-calibration-v258.test.mjs",
+      "tests/modular-weapon-catalogue-reuse.test.mjs",
+      "tests/modular-weapon-melee-render.test.mjs",
+      "tests/modular-weapons.test.mjs",
+      "tests/open-travel-settlement-v229.test.mjs",
+      "tests/phg-exalted-paired-render-native-v280.test.mjs",
+      "tests/pit-campaign-career.test.mjs",
+      "tests/planet-arrival-observation.test.mjs",
+      "tests/planetary-camp-cargo-v1.test.mjs",
+      "tests/planetary-camp-medical-v1.test.mjs",
+      "tests/player-prosthetics-native-combat-v1.test.mjs",
+      "tests/player-prosthetics-visual-v1.test.mjs",
+      "tests/produced-arsenal-aim.test.mjs",
+      "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "tests/produced-arsenal-render.test.mjs",
+      "tests/produced-arsenal-wrist-side.test.mjs",
+      "tests/produced-bow-nocking-lot16.test.mjs",
+      "tests/reserve-tribunal-culture-v19.test.mjs",
+      "tests/residence-forge-presentation-v1.test.mjs",
+      "tests/residence-forge-v1.test.mjs",
+      "tests/ship-boarding-campaign-owner-v15.test.mjs",
+      "tests/tribunal-adjournment-v147.test.mjs",
+      "tests/tribunal-reparation-hunt-v147.test.mjs",
+      "tests/tribunal-reparation-save.test.mjs",
+      "tests/trophy-harvest-v111.test.mjs",
+      "tests/user-hunter-variants.test.mjs"
+    ],
+    "scope": "Point-in-time API observation during the source run, before the separate publication. Open the linked run for the final outcome. Pending steps do not count as passes. Isolated browser exercises are separate from global CI and campaign play.",
+    "qualificationTransferToPublishingHead": false,
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0132e151/targeted-evidence.json"
   },
-  "publicationChanges": "Documentation, QA evidence and deterministic workbook only. All 7507 official runtime rows, 3758 declared sources, current-source entries, app/scripts/tests/public/lock and the complete capture-jaw module remain unchanged from sourceCommit. The publishing commit must run its own CI.",
-  "publicationBoundary": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/publication-boundary.json",
+  "publicationChanges": "QA documents only. No changes to the runtime or source inputs.",
+  "publicationBoundary": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0132e151/publication-boundary.json",
   "globalQualification": {
     "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
-    "freshPublishingWorkbookNodeCheck": "PENDING_EXACT_PUBLISHING_HEAD_CI",
     "allOpenPullRequestsIntegrated": false,
     "allBiblePointsClosed": false,
     "fullCampaignQualified": false,
     "artworkCertified": false
-  },
-  "note": "Separate admission after official reproduction, strict two-row reconstruction and independent native Git blob readback. Original producer receipt remains NOT_ADMITTED. Prior committed inventories, receipts and all four previous-current aliases are preserved by exact Git identity. API artifact digests do not claim independent ZIP/CRC inspection."
+  }
 }

@@ -1,0 +1,151 @@
+{
+  "sourceCommit": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
+  "againstBase": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+  "observedOn": "2026-12-12",
+  "pullRequests": [
+    {
+      "pull": 312,
+      "source": "d3555d1ccb81f62170ff89967845527291d1f248",
+      "title": "PHG V278–V285 : clics synchronisés, Crossbolt et pigments",
+      "common": "d3555d1ccb81f62170ff89967845527291d1f248",
+      "behind": 0,
+      "ahead": 191
+    },
+    {
+      "pull": 314,
+      "source": "3727c5731766a7e4d6f0da9663222e33427b782d",
+      "title": "Réserve V9 — faune native des Isles, capture continue et largage cohérent",
+      "common": "3727c5731766a7e4d6f0da9663222e33427b782d",
+      "behind": 0,
+      "ahead": 192
+    },
+    {
+      "pull": 315,
+      "source": "6ca7b965a291f98d40f6da19bf171826146d69cb",
+      "title": "Parcours de vie V10 : recherche spatiale de Saal, mémoire et succession",
+      "common": "6ca7b965a291f98d40f6da19bf171826146d69cb",
+      "behind": 0,
+      "ahead": 193
+    },
+    {
+      "pull": 316,
+      "source": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd",
+      "title": "Biomasks : essais sans équipement, reprises d’images et audit de couverture",
+      "common": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd",
+      "behind": 0,
+      "ahead": 204
+    },
+    {
+      "pull": 317,
+      "source": "4c31caa92b05a2168562d6d2577de329d94585b1",
+      "title": "V282–V288 — Anatomies, trophées de référence et conservation",
+      "common": "4c31caa92b05a2168562d6d2577de329d94585b1",
+      "behind": 0,
+      "ahead": 199
+    },
+    {
+      "pull": 318,
+      "source": "f69c3aee22d9f8ff9bc044614dd1a27c61b278ff",
+      "title": "Personnages modulaires V258–V266 : Young, guidage Canopy et entretien Forge",
+      "common": "f69c3aee22d9f8ff9bc044614dd1a27c61b278ff",
+      "behind": 0,
+      "ahead": 194
+    },
+    {
+      "pull": 319,
+      "source": "8614c588ea7833916acb2eb244baea0817f4e8e7",
+      "title": "Biomask : cycle physique, dégâts, réseau et persistance campagne",
+      "common": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+      "behind": 2,
+      "ahead": 200
+    },
+    {
+      "pull": 320,
+      "source": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+      "title": "Dev : 27 accès, huit chantiers suivis et retour aux filtres",
+      "common": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+      "behind": 0,
+      "ahead": 202
+    },
+    {
+      "pull": 321,
+      "source": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "title": "Bible : huit lots natifs, catalogue /dev et inventaire admis",
+      "common": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "behind": 0,
+      "ahead": 96
+    },
+    {
+      "pull": 322,
+      "source": "996d823b2fe581a4d63eeafd552324fe46b87220",
+      "title": "Planètes : orbites, régions, rencontres et réserves persistantes",
+      "common": "996d823b2fe581a4d63eeafd552324fe46b87220",
+      "behind": 0,
+      "ahead": 185
+    },
+    {
+      "pull": 323,
+      "source": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
+      "title": "FPS fixe et mobile · Burner patiné, 39 vues, prises en main et sol en perspective",
+      "common": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
+      "behind": 0,
+      "ahead": 199
+    },
+    {
+      "pull": 324,
+      "source": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
+      "title": "Réserve : grands secteurs et largage 2D ; anatomie et établi corrigés",
+      "common": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
+      "behind": 0,
+      "ahead": 148
+    },
+    {
+      "pull": 326,
+      "source": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02",
+      "title": "Forge : dépôt et remise du Flaying Tool au poste physique",
+      "common": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02",
+      "behind": 0,
+      "ahead": 103
+    },
+    {
+      "pull": 327,
+      "source": "67a26f2a5497ce3f5a810d02876358d5f003a810",
+      "title": "Clan Leader : poignet droit exclusif, chargement complet et occlusion arrière (V266)",
+      "common": "67a26f2a5497ce3f5a810d02876358d5f003a810",
+      "behind": 0,
+      "ahead": 95
+    },
+    {
+      "pull": 328,
+      "source": "b4d823e22afa80134b1e4e5758f94f4acac0135e",
+      "title": "Trois chantiers: intégration, audit et clinique",
+      "common": "b4d823e22afa80134b1e4e5758f94f4acac0135e",
+      "behind": 0,
+      "ahead": 23
+    },
+    {
+      "pull": 329,
+      "source": "c893a24a729e3b0fe0020b0af147af84bd232dea",
+      "title": "Predator vs. Spider-Man : Skinner modulaire et réseau électrique de New York",
+      "common": "c893a24a729e3b0fe0020b0af147af84bd232dea",
+      "behind": 0,
+      "ahead": 200
+    },
+    {
+      "pull": 330,
+      "source": "6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f",
+      "title": "Plasmacasters V2 : double Wolf, articulations et atelier",
+      "common": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "behind": 2,
+      "ahead": 203
+    },
+    {
+      "pull": 331,
+      "source": "3f132911b587346c148174a20d2a79a1cf47dc45",
+      "title": "Jungle Hunter V6 : apparence partagée, skins d’armes et raccords morphologiques",
+      "common": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "behind": 3,
+      "ahead": 203
+    }
+  ]
+}

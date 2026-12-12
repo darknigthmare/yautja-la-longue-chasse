@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "scope": "Relecture statique des interfaces, ressources et catalogues. Les objets Git sont comparés à leur ancêtre commun. Aucun essai commun, aucune fusion ni validation artistique.",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "candidate": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
+  "mergeBase": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+  "branch": "6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f",
+  "pullRequest": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/330",
+  "compare": "https://github.com/darknigthmare/yautja-la-longue-chasse/compare/0132e151a0504aed1d8224c4ea128ea1e3f80797...6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f",
+  "diff": {
+    "changed": 84,
+    "candidateEqualsBase": 61,
+    "candidateEqualsBranch": 0,
+    "bothChanged": 23,
+    "appBothChanged": [
+      "app/game/HuntCanvas.tsx",
+      "app/game/HunterLookBasics.tsx",
+      "app/game/HunterRigPreview.tsx",
+      "app/game/data/modularWeaponKits.json",
+      "app/game/data/producedArsenal.json",
+      "app/game/hunterLookAppearance.ts",
+      "app/game/producedArsenal.ts",
+      "app/game/systems/weaponModelGameplay.ts",
+      "app/game/userHunterVariants.ts"
+    ],
+    "devFilesInPR": 0,
+    "publicImageChanges": 0,
+    "screenshots": 11
+  },
+  "ui": {
+    "trace": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f/app/game/HunterLookBasics.tsx#L344",
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f/app/game/HunterAssembliesForgeV188.tsx#L120",
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f/app/game/HunterPlasmacasterWorkbenchV1.tsx#L72-L133"
+    ],
+    "dev": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/0132e151a0504aed1d8224c4ea128ea1e3f80797/app/dev/development-workstreams.ts#L526-L539",
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/0132e151a0504aed1d8224c4ea128ea1e3f80797/app/dev/appearance-exercise.tsx#L107-L119"
+    ],
+    "finding": "Le candidat répertorie #330 comme branche ouverte. Le panneau Pièces composées de la PR reçoit un nouvel éditeur via HunterLookBasics. L’essai dev-hunter-appearance ne transmet pas loadout à HunterLookBasics. Sans ce paramètre, la nouvelle prévisualisation prend l’armure hunter par défaut et n’affiche pas l’avertissement lié à l’équipement porté.",
+    "rendering": "Le candidat comporte déjà la reprise des images V266 et les couches de genoux et prothèses. Ne pas remplacer les rendus complets du candidat par ceux de la branche.",
+    "renderSource": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/0132e151a0504aed1d8224c4ea128ea1e3f80797/app/game/HunterRigPreview.tsx#L563-L723",
+    "contextMethod": "Fragments du diff dont le contexte original complet figure à l’identique dans le candidat. Une différence de contexte ne prouve pas un conflit Git.",
+    "matchingHunks": {
+      "app/game/HunterLookBasics.tsx": [
+        2,
+        2
+      ],
+      "app/game/HunterRigPreview.tsx": [
+        4,
+        12
+      ],
+      "app/game/hunterLookAppearance.ts": [
+        1,
+        1
+      ],
+      "app/game/producedArsenal.ts": [
+        1,
+        2
+      ],
+      "app/game/userHunterVariants.ts": [
+        1,
+        1
+      ],
+      "app/game/HuntCanvas.tsx": [
+        27,
+        50
+      ]
+    }
+  },
+  "catalogue": {
+    "order": [
+      "ancestor",
+      "candidate",
+      "branch"
+    ],
+    "rawEntries": [
+      235,
+      236,
+      235
+    ],
+    "imageRecords": [
+      255,
+      259,
+      255
+    ],
+    "kits": [
+      63,
+      64,
+      63
+    ],
+    "editorFilter": [
+      42,
+      43,
+      42
+    ],
+    "editorSource": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f/app/game/hunterPlasmacasterWorkshopV1.ts#L4",
+    "catalogues": [
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/0132e151a0504aed1d8224c4ea128ea1e3f80797/app/game/data/producedArsenal.json",
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f/app/game/data/producedArsenal.json",
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/0132e151a0504aed1d8224c4ea128ea1e3f80797/app/game/data/modularWeaponKits.json",
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f/app/game/data/modularWeaponKits.json"
+    ],
+    "imageChecks": "Les 255 empreintes communes consignées dans les manifestes concordent. Les fichiers PNG eux-mêmes n’ont pas été décodés dans cette comparaison.",
+    "candidateExtraAssets": [
+      "elder-sword-phg-v280",
+      "war-club-phg-v280",
+      "feral-crossbolt-gun-phg-v280",
+      "city-neca-short-mount-study-v261"
+    ],
+    "candidateExtraEntryAndKit": [
+      "city-neca-short-mount-study-v261"
+    ],
+    "branchModifiedAssets": [
+      "boar-removable-shoulder-cannon-neca",
+      "jungle-plasmacaster-barrel"
+    ],
+    "branchModifiedKit": [
+      "wolf-plasma-caster-avpr"
+    ],
+    "concurrentRecord": [
+      "jungle-plasmacaster-barrel"
+    ],
+    "decision": "Les deux versions ont des métadonnées graphiques différentes pour Jungle sur une image de même empreinte. Préserver les calibrations déjà relues, l’étude City et les ajouts PHG. Recompter les entrées après composition. Les 43 entrées du filtre ne garantissent pas 43 modèles débloqués."
+  },
+  "workbook": {
+    "path": "docs/production/Yautja_PHG_Personnalisation_Audit_Production_V138.xlsx",
+    "baseAndCandidateBlob": "41f84131ab2afe54edce63ed9e37c4a43b88a7b4",
+    "branchBlob": "e0f7a88978549cc3d4efb415b3a83c0421e4b3d4",
+    "declaredProof": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f/production/plasmacaster-v2/catalogue-preservation.json",
+    "scope": "Le classeur de la PR comporte une feuille supplémentaire d’après son reçu. Aucune divergence binaire entre le candidat et la base. Le contenu Excel n’a pas été recalculé dans cette relecture."
+  },
+  "evidence": {
+    "branchOnly": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f/production/plasmacaster-v2/verification.json",
+    "artLimits": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6c5ff29b0ddbf84eef9c9a21b146aa768eaed58f/production/plasmacaster-v2/visual-review.md",
+    "scope": "Les images et résultats enregistrés portent sur les essais isolés de la PR. Le profil de l’autre côté est réemployé. Aucun statut de fidélité 1:1 n’est attribué."
+  }
+}
