@@ -82,7 +82,10 @@ for(const mode of ["free","reverse"]){
       if(variant==="farther")f.member.z=15;
       if(variant==="downed"){f.member.health=0;f.member.status="downed";}
       if(variant==="no-callback")delete f.state.damageSupportV268;
-      f.step();assert.equal(f.hits.length,0,variant);assert.ok(f.health()<before,variant);
+      // The shot at the hunter is a dispersed ray (islesShotContactV3): one volley may miss the body.
+      const cadence=mode==="free"?freeRules.humans.braconnier.fireSeconds:reverseRules.roles.marksman.fireSeconds;
+      f.step();for(let volley=0;volley<24&&f.health()>=before;volley++)f.step(cadence);
+      assert.equal(f.hits.length,0,variant);assert.ok(f.health()<before,variant);
     }
   });
   test(`${mode}: obstruction and native 11.5 m escort reach refuse a fabricated remote target`,()=>{
