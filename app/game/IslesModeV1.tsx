@@ -1079,6 +1079,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
 
     const health=()=>match?match.yautja.health:free?free.player.health:living?living.health:armor.maxHealth;
     const setHealth=(value:number)=>{if(match)match.yautja.health=value;else if(free)free.player.health=value;else if(living)living.health=value;};
+    const subjectMass={beast:new Map<string,Map<string,number>>(),other:new Map<string,Map<string,number>>()};
     const subjects=()=>{
       const entries=collectIslesSubjectsV268({map,match,reverseRules:rules,free,freeRules,people:living?.people,peopleRules,fauna:living?.fauna,faunaModels:livingJson.speciesModels.models,boss:living?.boss,bossRules});
       // Calder and Dustwater keep their authored police/civilian simulation in a reverse hunt.
@@ -1089,12 +1090,22 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         s={...s,y:map.bases?groundAtV1(map,...tileAtV1(map,s.x,s.z)):0};
         if(match.wildlife.some(beast=>beast.id===s.id))s={...s,modelId:reverseDef.view.beast.model??s.modelId,speciesId:reverseDef.view.beast.model??s.speciesId,label:reverseLabelsV1(rules).beast};
       }
-      const shape=s.modelId?scene.modelDimensions(s.modelId):null;
-      // A gameplay emport estimate from the rendered body, never a claim of biological mass.
-      const span=shape?Math.max(shape.width,shape.length):0;
-      const oversized=s.kind==="beast"&&(span>2.5||/^(rhinoceros|ours-brun|ours-polaire|buffle|morse)$/.test(s.speciesId));
-      const massKg=oversized?300:shape?anatomyBodyMassV112(s.speciesId,span*40,shape.height*40):s.kind==="beast"?300:70;
-      return {...s,massKg,y:s.y+(reactionHeights.get(s.id)??0)};});};
+      // The list is rebuilt several times per simulated step: the mass of a body depends only on its model and
+      // species, so it is kept once the model's dimensions are known.
+      const massKind=s.kind==="beast"?subjectMass.beast:subjectMass.other,massModel=s.modelId??"";
+      let massSpecies=massKind.get(massModel);
+      if(!massSpecies)massKind.set(massModel,massSpecies=new Map());
+      let massKg=massSpecies.get(s.speciesId);
+      if(massKg===undefined){
+        const shape=s.modelId?scene.modelDimensions(s.modelId):null;
+        // A gameplay emport estimate from the rendered body, never a claim of biological mass.
+        const span=shape?Math.max(shape.width,shape.length):0;
+        const oversized=s.kind==="beast"&&(span>2.5||/^(rhinoceros|ours-brun|ours-polaire|buffle|morse)$/.test(s.speciesId));
+        massKg=oversized?300:shape?anatomyBodyMassV112(s.speciesId,span*40,shape.height*40):s.kind==="beast"?300:70;
+        if(shape||!s.modelId)massSpecies.set(s.speciesId,massKg);
+      }
+      // `s` is already a copy made for this list: completing it in place avoids a second copy of every body.
+      return Object.assign(s,{massKg,y:s.y+(reactionHeights.get(s.id)??0)});});};
     const arsenalTargets=()=>subjects().filter(subject=>!subject.dead).map(subject=>subject.id==="boss"
       ? {...subject,active:living?.boss?.status==="fighting"}:subject);
     const weaponTargets=():IslesArsenalTargetV268[]=>{
@@ -1342,7 +1353,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(arsenal.acceptedGear?.length){fpsGearReceipt={id:arsenal.acceptedGear[arsenal.acceptedGear.length-1],startedAt:seconds};fpsPlasmaLock=null;fpsFirePoint=fpsAim?.point??null;}
       if(arsenal.fired.length)fpsFiredReceipt={id:arsenal.fired[arsenal.fired.length-1],startedAt:seconds};
       const previousSupport=support.companions.map(member=>({id:member.id,x:member.x,z:member.z}));
+      const supportFrom = nowMs();
       const supported=stepIslesHunterSupportV268(support,supportInput(dt));
+      spent("support", supportFrom);
       for(const member of support.companions){const before=previousSupport.find(previous=>previous.id===member.id);
         supportSpeeds.set(member.id,before&&dt>0?Math.hypot(member.x-before.x,member.z-before.z)/dt:0);}
       for(const hit of supported.hits)arsenal.hits.push({targetId:hit.targetId,amount:hit.amount,weapon:"wristblades",melee:true,restrain:0,pull:0,source:hit.source});
@@ -1388,8 +1401,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         }
         if (match.yautja.jammedFor > 0) {thermal = false;vision="normal";}
       } else if (free && world) {
+        const huntFrom = nowMs();
         stepFreeHuntV1(free, {...input, useReadyWeapon: false, strike: false, plasma: false, trophyHeld: held("KeyT")&&!fieldBusy&&free.carried.length<armor.carryingCapacity, interact: first && once("KeyG")},
           world, freeRules, {movement:stepMovement, cloak}, dt);
+        spent("hunt", huntFrom);
         actor = free.player.actor;
         for(const hit of arsenal.hits){
           const before=nativeTarget(hit.targetId)?.health??0;

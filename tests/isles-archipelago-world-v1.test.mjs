@@ -442,3 +442,19 @@ test('the observatory of the Ember stands on the flank of the cone, its dome who
   // The summit of 3.1 stays free.
   assert.equal(world.sites.find(s => s.id === '3.1').stamp, 'none');
 });
+
+test('the allocation-free readers answer exactly like the tile sampler, across zones and outside the map', () => {
+  const {map} = world;
+  assert.equal(typeof map.sampleKind, 'function');
+  assert.equal(typeof map.sampleHeight, 'function');
+  // A stride coprime with the zone size jumps between many zones, the way a crowd of a city is read in turn.
+  for (let i = 0, tx = 3, tz = 5; i < 6000; i++, tx = (tx + 977) % map.width, tz = (tz + 613) % map.depth) {
+    const tile = map.sample(tx, tz);
+    assert.equal(map.sampleKind(tx, tz), tile.kind);
+    assert.equal(map.sampleHeight(tx, tz), tile.height);
+  }
+  for (const [tx, tz] of [[-1, 0], [0, -1], [map.width, 0], [0, map.depth]]) {
+    assert.equal(map.sampleKind(tx, tz), map.sample(tx, tz).kind);
+    assert.equal(map.sampleHeight(tx, tz), map.sample(tx, tz).height);
+  }
+});

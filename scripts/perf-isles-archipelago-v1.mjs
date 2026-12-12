@@ -74,14 +74,34 @@ async function measure(id, label, setup) {
   const count = gaps.length || 1;
   const perFrame = part => Math.round((live[part] ?? 0) / count * 100) / 100;
   // One simulated minute without rendering: the cost of the game logic alone.
+  // --profile <place id>: V8 sampling profile of the simulated minute, heaviest functions by self time.
+  const profiled = option('--profile', '') === id ? await page.context().newCDPSession(page) : null;
+  if (profiled) { await profiled.send('Profiler.enable'); await profiled.send('Profiler.setSamplingInterval', {interval: 200}); await profiled.send('Profiler.start'); }
   const wall = await hook(isles => { const t0 = performance.now(); isles.advance(60); return performance.now() - t0; });
+  if (profiled) {
+    const {profile} = await profiled.send('Profiler.stop'), self = new Map(), byId = new Map(profile.nodes.map(node => [node.id, node]));
+    profile.samples.forEach((nodeId, i) => { const f = byId.get(nodeId).callFrame, key = (f.functionName || '(anonymous)') + ':' + f.lineNumber;
+      self.set(key, (self.get(key) ?? 0) + (profile.timeDeltas[i] ?? 0)); });
+    // Who asks for the heaviest functions: self time split by the nearest caller with another name.
+    const parent = new Map(profile.nodes.flatMap(node => (node.children ?? []).map(child => [child, node.id]))), callers = new Map();
+    const frameName = node => (node.callFrame.functionName || '(anonymous)') + ':' + node.callFrame.lineNumber;
+    profile.samples.forEach((nodeId, i) => { const own = frameName(byId.get(nodeId)); let up = parent.get(nodeId);
+      while (up !== undefined && frameName(byId.get(up)) === own) up = parent.get(up);
+      const key = own + ' ← ' + (up === undefined ? '(root)' : frameName(byId.get(up)));
+      callers.set(key, (callers.get(key) ?? 0) + (profile.timeDeltas[i] ?? 0)); });
+    const total = [...self.values()].reduce((sum, value) => sum + value, 0);
+    const top = [...self].sort((x, y) => y[1] - x[1]).slice(0, 25).map(([name, micros]) => ({name, ms: Math.round(micros / 100) / 10, share: Math.round(micros / total * 1000) / 10 + ' %'}));
+    const edges = [...callers].sort((x, y) => y[1] - x[1]).slice(0, 25).map(([edge, micros]) => ({edge, ms: Math.round(micros / 100) / 10}));
+    await writeFile(path.join(out, 'profile-' + id.replace(/[^\w.]/g, '_') + '.json'), JSON.stringify({place: label, simulatedSeconds: 60, top, edges}, null, 2) + '\n');
+    console.log(JSON.stringify(edges));
+  }
   const sim = await hook(isles => isles.timing(true));
   const stats = await hook(isles => isles.stats());
   const living = await hook(isles => ({people: isles.people().length, animals: isles.fauna().length, vehicles: isles.living().vehicles.length}));
   const memory = await page.evaluate(() => performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : null);
   await shot(id.replace(/[^\w.]/g, '_') + '-' + label.toLowerCase().replace(/[^a-z]+/g, '-'));
   const place = {id, label, fps: Math.round(count / 10 * 10) / 10, frameMs: {median: Math.round(gaps[Math.floor(count / 2)] ?? 0), p95: Math.round(gaps[Math.floor(count * 0.95)] ?? 0)},
-    perFrameMs: {render: perFrame('render'), simulate: perFrame('simulate'), people: perFrame('people'), fauna: perFrame('fauna'), vehicles: perFrame('vehicles')},
+    perFrameMs: {render: perFrame('render'), simulate: perFrame('simulate'), people: perFrame('people'), fauna: perFrame('fauna'), vehicles: perFrame('vehicles'), hunt: perFrame('hunt'), support: perFrame('support')},
     simulatedMinute: {wallMs: Math.round(wall), perStepMs: Math.round(wall / (sim.steps || 1) * 1000) / 1000,
       shares: Object.fromEntries(['people', 'fauna', 'vehicles'].map(part => [part, Math.round((sim[part] ?? 0) / (sim.simulate || 1) * 100) + ' %']))},
     scene: stats, living, heapMb: memory};

@@ -605,10 +605,15 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   interface Chunk { kinds: Uint8Array; grounds: Uint8Array; heights: Float32Array; bases: Float32Array; props: Uint8Array }
   const cache = new Map<number, Chunk>();
   let lastKey = -1, lastChunk: Chunk | null = null;
+  const recentKeys = new Int32Array(16).fill(-1), recentChunks: (Chunk | null)[] = Array(16).fill(null);
   const zonesX = Math.ceil(width / ZONE);
   const chunkAt = (tx: number, tz: number): Chunk => {
     const key = Math.floor(tz / ZONE) * zonesX + Math.floor(tx / ZONE);
     if (key === lastKey && lastChunk) return lastChunk;
+    // People and animals of a city sit in a few zones and are read in turn: a small direct-mapped table answers
+    // them without reordering the bounded cache. A zone is deterministic, so a kept copy is always the right one.
+    const slot = key & 15;
+    if (recentKeys[slot] === key) { lastKey = key; lastChunk = recentChunks[slot]; return lastChunk!; }
     let chunk = cache.get(key);
     if (chunk) { cache.delete(key); cache.set(key, chunk); } else {
       chunk = {kinds: new Uint8Array(ZONE * ZONE), grounds: new Uint8Array(ZONE * ZONE), heights: new Float32Array(ZONE * ZONE), bases: new Float32Array(ZONE * ZONE),
@@ -622,7 +627,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       cache.set(key, chunk);
       if (cache.size > cacheZones) cache.delete(cache.keys().next().value as number);
     }
-    lastKey = key; lastChunk = chunk;
+    lastKey = key; lastChunk = chunk; recentKeys[slot] = key; recentChunks[slot] = chunk;
     return chunk;
   };
   const sample = (tx: number, tz: number): IslesWorldTileV1 => {
@@ -633,6 +638,11 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     return tileOut;
   };
 
+  const sampleKind = (tx: number, tz: number): IslesTileKindV1 =>
+    tx < 0 || tz < 0 || tx >= width || tz >= depth ? water.kind : KIND_LIST[chunkAt(tx, tz).kinds[(tz % ZONE) * ZONE + (tx % ZONE)]];
+  const sampleHeight = (tx: number, tz: number): number =>
+    tx < 0 || tz < 0 || tx >= width || tz >= depth ? water.height : chunkAt(tx, tz).heights[(tz % ZONE) * ZONE + (tx % ZONE)];
+
   const markers: Record<string, [number, number][]> = {};
   const sites: IslesArchipelagoWorldV1["sites"] = [];
   for (const shape of shapes) for (const anchor of shape.anchors) {
@@ -641,7 +651,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     sites.push({id: anchor.zone.id, label: anchor.zone.name, x: (tx + 0.5) * tile, z: (tz + 0.5) * tile, island: shape.name, stamp: anchor.zone.stamp});
   }
   markers.spawn = markers["site:9.1"] ?? [[Math.round(width / 2), Math.round(depth / 2)]];
-  const map: IslesMapV1 = {id: "isles-archipelago-v1", name: "Archipel des Îles", width, depth, tileMeters: tile, kinds: [], heights: new Float32Array(0), markers, sample};
+  const map: IslesMapV1 = {id: "isles-archipelago-v1", name: "Archipel des Îles", width, depth, tileMeters: tile, kinds: [], heights: new Float32Array(0), markers, sample, sampleKind, sampleHeight};
 
   const siteAnchors = new Map(shapes.flatMap(shape => shape.anchors.map(anchor => [anchor.zone.id, anchor] as const)));
   return {
