@@ -4,15 +4,15 @@
   "sourceCatalogueSha256": "aaf7c4756dfc21827b4f2c43cc0bb25f6949a005e5d4d87b13152d8cb6e5620e",
   "inputSha256": {
     "app/game/data/userHunterVariants.json": "aaf7c4756dfc21827b4f2c43cc0bb25f6949a005e5d4d87b13152d8cb6e5620e",
-    "app/game/data/spidermanSkinnerVariantsV1.json": "37a1245a21aaf5c71876a4d4006932cc1fa30dff89fc92c0f6f5b152c8160c21",
-    "public/assets/comics/spiderman-skinner/manifest.json": "f95f1f6590f9f050be24592363cdc850d29a9c398cb54ea20408b6435a0ea429"
+    "app/game/data/spidermanSkinnerVariantsV1.json": "de363eb95c956245e628a078d824cd10e317a509b8662bde426ee975db9a408d",
+    "public/assets/comics/spiderman-skinner/manifest.json": "5080e7f9b0ec1149a7abee736621b8a3e04b05a94b3b605ecea3be808be8611a"
   },
   "palettes": 329,
   "byOrigin": {
     "user-reference": 96,
     "phg": 233
   },
-  "sampleCount": 781,
+  "sampleCount": 780,
   "archives": [
     {
       "name": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
@@ -3554,23 +3554,6 @@
         "imageHeight": 1199
       },
       "partId": "spiderman-skinner-rat-outfit-cape",
-      "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
-    },
-    {
-      "paletteId": "user-spiderman-skinner-rat-outfit",
-      "sampleId": "chest-accent",
-      "path": "/assets/comics/spiderman-skinner/skinner-face-pelt-torso.png",
-      "sha256": "5e5e67adba86d4746f4d40979c4eabee7bff7bafb9ad2ff65dc4343893f9dcfe",
-      "sourceRect": {
-        "x": 100,
-        "y": 66,
-        "width": 807,
-        "height": 1417,
-        "imageWidth": 1024,
-        "imageHeight": 1536
-      },
-      "partId": "spiderman-skinner-rat-outfit-chest-accent",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
     },

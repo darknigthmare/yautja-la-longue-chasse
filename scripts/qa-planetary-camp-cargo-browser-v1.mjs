@@ -418,6 +418,7 @@ try {
   report.traces.push({ session: 'after-reload', trace: await page.evaluate(() => window.__planetaryCampCargoQaV1.trace) });
   report.finalDurableSha256 = hash(await durable());
   check('All real interactions complete without a JavaScript page error', report.errors.length === 0);
+  if (report.missingAssets.length) console.error('Camp cargo missing assets', JSON.stringify(report.missingAssets));
   check('Every requested source asset is available without a substitute', report.missingAssets.length === 0);
   report.status = 'passed';
 } catch (error) {

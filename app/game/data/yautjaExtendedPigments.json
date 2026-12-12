@@ -29043,13 +29043,13 @@
       "paletteId": "user-spiderman-skinner",
       "sample": {
         "id": "part-spiderman-skinner-neck-wrap",
-        "label": "Écharpe sombre autour du bas du visage",
+        "label": "Couvre-bouche en peaux de rats cousues",
         "channel": "outfit",
         "partId": "spiderman-skinner-neck-wrap",
         "colors": {
-          "primary": "#1f1d21",
-          "secondary": "#39343a",
-          "accent": "#8c8287"
+          "primary": "#291f21",
+          "secondary": "#080606",
+          "accent": "#ba9b9c"
         }
       }
     },
@@ -29434,14 +29434,28 @@
     {
       "paletteId": "user-spiderman-skinner-rat-outfit",
       "sample": {
+        "id": "part-spiderman-skinner-rat-outfit-chest-accent",
+        "label": "Vêtement en peaux de visages",
+        "channel": "armor",
+        "partId": "spiderman-skinner-rat-outfit-chest-accent",
+        "colors": {
+          "primary": "#7e5353",
+          "secondary": "#221614",
+          "accent": "#d9aea7"
+        }
+      }
+    },
+    {
+      "paletteId": "user-spiderman-skinner-rat-outfit",
+      "sample": {
         "id": "part-spiderman-skinner-rat-outfit-neck-wrap",
-        "label": "Écharpe sombre autour du bas du visage",
+        "label": "Couvre-bouche en peaux de rats cousues",
         "channel": "outfit",
         "partId": "spiderman-skinner-rat-outfit-neck-wrap",
         "colors": {
-          "primary": "#1f1d21",
-          "secondary": "#39343a",
-          "accent": "#8c8287"
+          "primary": "#291f21",
+          "secondary": "#080606",
+          "accent": "#ba9b9c"
         }
       }
     },
@@ -45027,48 +45041,6 @@
         {
           "hex": "#7a6f73",
           "sampledShare": 0.001175
-        }
-      ]
-    },
-    {
-      "paletteId": "user-spiderman-skinner-rat-outfit",
-      "sampleId": "chest-accent",
-      "pigments": [
-        {
-          "hex": "#b0807f",
-          "sampledShare": 0.07694
-        },
-        {
-          "hex": "#46302c",
-          "sampledShare": 0.060352
-        },
-        {
-          "hex": "#cf9787",
-          "sampledShare": 0.034799
-        },
-        {
-          "hex": "#9c695e",
-          "sampledShare": 0.033206
-        },
-        {
-          "hex": "#a5666d",
-          "sampledShare": 0.013807
-        },
-        {
-          "hex": "#ebcfc8",
-          "sampledShare": 0.008247
-        },
-        {
-          "hex": "#bf7a70",
-          "sampledShare": 0.006248
-        },
-        {
-          "hex": "#8b7069",
-          "sampledShare": 0.00403
-        },
-        {
-          "hex": "#93514a",
-          "sampledShare": 0.002155
         }
       ]
     },
@@ -134602,12 +134574,20 @@
       "sampleId": "part-spiderman-skinner-neck-wrap",
       "pigments": [
         {
-          "hex": "#645c63",
-          "sampledShare": 0.080388
+          "hex": "#76575c",
+          "sampledShare": 0.055086
         },
         {
-          "hex": "#aca19e",
-          "sampledShare": 0.005977
+          "hex": "#594446",
+          "sampledShare": 0.07211
+        },
+        {
+          "hex": "#e8d0c8",
+          "sampledShare": 0.002024
+        },
+        {
+          "hex": "#a2818b",
+          "sampledShare": 0.006296
         }
       ]
     },
@@ -135663,15 +135643,65 @@
     },
     {
       "paletteId": "user-spiderman-skinner-rat-outfit",
+      "sampleId": "part-spiderman-skinner-rat-outfit-chest-accent",
+      "pigments": [
+        {
+          "hex": "#b0807f",
+          "sampledShare": 0.07694
+        },
+        {
+          "hex": "#46302c",
+          "sampledShare": 0.060352
+        },
+        {
+          "hex": "#cf9787",
+          "sampledShare": 0.034799
+        },
+        {
+          "hex": "#9c695e",
+          "sampledShare": 0.033206
+        },
+        {
+          "hex": "#a5666d",
+          "sampledShare": 0.013807
+        },
+        {
+          "hex": "#ebcfc8",
+          "sampledShare": 0.008247
+        },
+        {
+          "hex": "#bf7a70",
+          "sampledShare": 0.006248
+        },
+        {
+          "hex": "#8b7069",
+          "sampledShare": 0.00403
+        },
+        {
+          "hex": "#93514a",
+          "sampledShare": 0.002155
+        }
+      ]
+    },
+    {
+      "paletteId": "user-spiderman-skinner-rat-outfit",
       "sampleId": "part-spiderman-skinner-rat-outfit-neck-wrap",
       "pigments": [
         {
-          "hex": "#645c63",
-          "sampledShare": 0.080388
+          "hex": "#76575c",
+          "sampledShare": 0.055086
         },
         {
-          "hex": "#aca19e",
-          "sampledShare": 0.005977
+          "hex": "#594446",
+          "sampledShare": 0.07211
+        },
+        {
+          "hex": "#e8d0c8",
+          "sampledShare": 0.002024
+        },
+        {
+          "hex": "#a2818b",
+          "sampledShare": 0.006296
         }
       ]
     },

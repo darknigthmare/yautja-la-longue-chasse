@@ -622,7 +622,20 @@ jobs:
               assert context['recipeInputSha256'], 'Source input hashes must be present'
               for name, digest in context['recipeInputSha256'].items():
                   assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == digest, 'Changed input: ' + name
-              assert len(report['workingSources']) == 9, 'All renderer and recipe hashes must be bound'
+              required_sources = {
+                  'app/game/playerProstheticsVisualV1.ts',
+                  'app/game/ProstheticsWorkshopPanelV1.tsx',
+                  'app/game/PlayerOcularDiagramV1.tsx',
+                  'app/game/HunterRigPreview.tsx',
+                  'app/game/HomeworldModularHunter.tsx',
+                  'app/game/homeworldTraversalAvatarV246.ts',
+                  'app/game/HuntCanvas.tsx',
+                  'app/game/userHunterPartFitV251.ts',
+                  'app/game/data/userHunterVariants.json',
+                  'scripts/qa-player-prosthetics-legs-v1.mjs',
+              }
+              observed = [source['path'] for source in report['workingSources']]
+              assert len(observed) == len(required_sources) and set(observed) == required_sources, 'All renderer and recipe hashes must be bound exactly once'
               for source in report['workingSources']:
                   assert source['sha256'] == context['recipeInputSha256'][source['path']], source['path']
               checks = [

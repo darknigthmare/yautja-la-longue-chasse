@@ -8378,16 +8378,6 @@
           }
         },
         {
-          "id": "chest-accent",
-          "label": "Vêtement en peaux de visages",
-          "channel": "armor",
-          "colors": {
-            "primary": "#7e5353",
-            "secondary": "#221614",
-            "accent": "#d9aea7"
-          }
-        },
-        {
           "id": "head-crown",
           "label": "Coiffe assemblée en plusieurs peaux de rats",
           "channel": "armor",

@@ -6,8 +6,8 @@
     "numpy": "2.3.5"
   },
   "inputSha256": {
-    "app/game/data/yautjaColorLibrary.json": "293030e96f97028805ed2f8b80cf492273eaae956f3759dc1c52aa6416954cc1",
-    "production/yautja-colors-20261207/sampling-receipt.json": "f0880383bf371c3d1a1db5e2b3036ce121e21ca72a88175fde9df38f1761080a",
+    "app/game/data/yautjaColorLibrary.json": "047a079c4f083a7abc183387c914419a98daae03c01708edfef9a462c2d86a30",
+    "production/yautja-colors-20261207/sampling-receipt.json": "78a1c0b027168d3c68ecfa2cf10200ca33abd8a8822c400f13b4d3adb70a7266",
     "app/game/data/yautjaArchiveColorPalettes.json": "90a9ac8b2db9f16b1c385013ffc92d853009d6b91d00d8d4c178dcd959c11365",
     "production/yautja-colors-20261207/archive-sampling-receipt.json": "b72d6ee0b787b003f70ab038d66a132b92c885d3fd336c4407bd24c361df88fd",
     "app/game/data/yautjaArsenalColorPalettes.json": "03e6b543507e50f33d5441321a65a9519d7f8bedded68d67f6423f726fdc7d6d",
@@ -15,17 +15,17 @@
     "app/game/data/yautjaArsenalColorPalettesV285.json": "833fd864b58bb76ce07595ef686c6dcb6439e47538e5f4b9aca3f8b59f9b07f0",
     "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json": "79505ee7b7ec14aa3b8c91bd1299d4d9d9bd2bddf2cafa6d7c36f947586af9f6",
     "app/game/data/userHunterVariants.json": "aaf7c4756dfc21827b4f2c43cc0bb25f6949a005e5d4d87b13152d8cb6e5620e",
-    "app/game/data/spidermanSkinnerVariantsV1.json": "37a1245a21aaf5c71876a4d4006932cc1fa30dff89fc92c0f6f5b152c8160c21",
-    "public/assets/comics/spiderman-skinner/manifest.json": "f95f1f6590f9f050be24592363cdc850d29a9c398cb54ea20408b6435a0ea429"
+    "app/game/data/spidermanSkinnerVariantsV1.json": "de363eb95c956245e628a078d824cd10e317a509b8662bde426ee975db9a408d",
+    "public/assets/comics/spiderman-skinner/manifest.json": "5080e7f9b0ec1149a7abee736621b8a3e04b05a94b3b605ecea3be808be8611a"
   },
   "retainedHistoricalSamplerSources": {
     "production/yautja-colors-20261211/source-rect-v1/legacy-extended-sampler.py": "55c9d41df0772e9f8f065bfcc4b458b8eb1903ba8422db14e76c4cd9315459d8"
   },
   "originalTripletSamplerSha256": "f91a330020e40553935be9949745da0904b7a4ba67d0e00ca9ceee6d360237aa",
   "sampleCount": 3569,
-  "additionalModularSamples": 2108,
+  "additionalModularSamples": 2109,
   "modularParts": 2646,
-  "extraPigments": 21244,
+  "extraPigments": 21248,
   "bySource": {
     "public": 3413,
     "archive": 156
@@ -7190,30 +7190,6 @@
       "eligibleOpaquePixels": 692459,
       "sampledOpaquePixels": 31476,
       "extraPigmentCount": 4
-    },
-    {
-      "paletteId": "user-spiderman-skinner-rat-outfit",
-      "sampleId": "chest-accent",
-      "path": "/assets/comics/spiderman-skinner/skinner-face-pelt-torso.png",
-      "sourceRect": {
-        "x": 100,
-        "y": 66,
-        "width": 807,
-        "height": 1417,
-        "imageWidth": 1024,
-        "imageHeight": 1536
-      },
-      "partId": "spiderman-skinner-rat-outfit-chest-accent",
-      "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1",
-      "sha256": "5e5e67adba86d4746f4d40979c4eabee7bff7bafb9ad2ff65dc4343893f9dcfe",
-      "samplerSha256": "8e971fa49902398c1b728313eb9419f09e118671186a6bd67b77fbec5519a807",
-      "width": 807,
-      "height": 1417,
-      "alphaThreshold": 224,
-      "eligibleOpaquePixels": 672233,
-      "sampledOpaquePixels": 32012,
-      "extraPigmentCount": 9
     },
     {
       "paletteId": "user-spiderman-skinner-rat-outfit",
@@ -50438,26 +50414,26 @@
     {
       "paletteId": "user-spiderman-skinner",
       "sampleId": "part-spiderman-skinner-neck-wrap",
-      "path": "/assets/comics/spiderman-skinner/skinner-rat-hood.png",
+      "path": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
       "sourceRect": {
-        "x": 565,
-        "y": 735,
-        "width": 405,
-        "height": 265,
-        "imageWidth": 1536,
-        "imageHeight": 1024
+        "x": 75,
+        "y": 134,
+        "width": 1097,
+        "height": 959,
+        "imageWidth": 1254,
+        "imageHeight": 1254
       },
       "partId": "spiderman-skinner-neck-wrap",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
-      "sha256": "7824c1566586bcca874a6861d7838c6d09e56fe252a248afe6f5e32ce538aaea",
+      "sha256": "265f4218d7d3d8a6e904ec7054e5beab2240a239b8b372270b27b40e184222f0",
       "samplerSha256": "8e971fa49902398c1b728313eb9419f09e118671186a6bd67b77fbec5519a807",
-      "width": 405,
-      "height": 265,
+      "width": 1097,
+      "height": 959,
       "alphaThreshold": 224,
-      "eligibleOpaquePixels": 80309,
-      "sampledOpaquePixels": 26770,
-      "extraPigmentCount": 2
+      "eligibleOpaquePixels": 591527,
+      "sampledOpaquePixels": 31133,
+      "extraPigmentCount": 4
     },
     {
       "paletteId": "user-spiderman-skinner",
@@ -51109,27 +51085,51 @@
     },
     {
       "paletteId": "user-spiderman-skinner-rat-outfit",
-      "sampleId": "part-spiderman-skinner-rat-outfit-neck-wrap",
-      "path": "/assets/comics/spiderman-skinner/skinner-rat-hood.png",
+      "sampleId": "part-spiderman-skinner-rat-outfit-chest-accent",
+      "path": "/assets/comics/spiderman-skinner/skinner-face-pelt-torso.png",
       "sourceRect": {
-        "x": 565,
-        "y": 735,
-        "width": 405,
-        "height": 265,
-        "imageWidth": 1536,
-        "imageHeight": 1024
+        "x": 100,
+        "y": 66,
+        "width": 807,
+        "height": 1417,
+        "imageWidth": 1024,
+        "imageHeight": 1536
+      },
+      "partId": "spiderman-skinner-rat-outfit-chest-accent",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sha256": "5e5e67adba86d4746f4d40979c4eabee7bff7bafb9ad2ff65dc4343893f9dcfe",
+      "samplerSha256": "8e971fa49902398c1b728313eb9419f09e118671186a6bd67b77fbec5519a807",
+      "width": 807,
+      "height": 1417,
+      "alphaThreshold": 224,
+      "eligibleOpaquePixels": 672233,
+      "sampledOpaquePixels": 32012,
+      "extraPigmentCount": 9
+    },
+    {
+      "paletteId": "user-spiderman-skinner-rat-outfit",
+      "sampleId": "part-spiderman-skinner-rat-outfit-neck-wrap",
+      "path": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+      "sourceRect": {
+        "x": 75,
+        "y": 134,
+        "width": 1097,
+        "height": 959,
+        "imageWidth": 1254,
+        "imageHeight": 1254
       },
       "partId": "spiderman-skinner-rat-outfit-neck-wrap",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
-      "sha256": "7824c1566586bcca874a6861d7838c6d09e56fe252a248afe6f5e32ce538aaea",
+      "sha256": "265f4218d7d3d8a6e904ec7054e5beab2240a239b8b372270b27b40e184222f0",
       "samplerSha256": "8e971fa49902398c1b728313eb9419f09e118671186a6bd67b77fbec5519a807",
-      "width": 405,
-      "height": 265,
+      "width": 1097,
+      "height": 959,
       "alphaThreshold": 224,
-      "eligibleOpaquePixels": 80309,
-      "sampledOpaquePixels": 26770,
-      "extraPigmentCount": 2
+      "eligibleOpaquePixels": 591527,
+      "sampledOpaquePixels": 31133,
+      "extraPigmentCount": 4
     },
     {
       "paletteId": "user-spiderman-skinner",

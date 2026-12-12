@@ -86,6 +86,17 @@ jobs:
             /public/**/manifest.json
             /public/assets/comics/spiderman-skinner/human-face-mask.png
             /public/game/assets/fps/hands-v1/classic-arms.png
+            /public/game/assets/fps/field-v3/classic-rest.png
+            /public/game/assets/fps/grips-v2/classic-a.png
+            /public/game/assets/fps/grips-v2/classic-b.png
+            /public/game/assets/fps/grips-v2/classic-broken-tusk-support.png
+            /public/game/assets/fps/grips-v2/classic-c.png
+            /public/game/assets/fps/grips-v2/classic-d.png
+            /public/game/assets/fps/grips-v2/classic-emissary-support.png
+            /public/game/assets/fps/materials-v2/classic-combi.png
+            /public/game/assets/fps/reference-v1/classic-computer.png
+            /public/game/assets/fps/reference-v1/classic-medicomp.png
+            /public/game/assets/fps/reference-v1/classic-wristblades.png
             /public/game/assets/v2/actors/yautja/hunter/equipment/plasma-caster.webp
             /public/game/assets/v2/actors/yautja/hunter/equipment/wristblades-extended.webp
             /public/game/assets/v2/actors/yautja/hunter/equipment/wristblades-retracted.webp
@@ -94,6 +105,11 @@ jobs:
             /public/game/assets/v284/hunt-trophy-art/raw-weyland-synth-secondary-coupler.png
             /public/game/assets/v284/hunt-trophy-art/raw-xeno-drone-inner-jaw.png
             /public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png
+            /public/game/assets/v286/hunt-trophy-art/raw-badblood-left-mandible-without-tooth.png
+            /public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png
+            /public/game/assets/v286/hunt-trophy-art/raw-xeno-drone-inner-jaw-without-tooth.png
+            /public/game/assets/v287/hunt-trophy-art/raw-xeno-drone-selected-tooth.png
+            /public/game/assets/v288/hunt-trophy-art/raw-badblood-selected-tooth.png
             /public/game/planetary-*/
             /public/assets/produced-arsenal/wolf-trace-syringe.png
             /public/assets/produced-arsenal/wolf-cleaner.png
