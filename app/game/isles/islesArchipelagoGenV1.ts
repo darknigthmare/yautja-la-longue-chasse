@@ -399,14 +399,16 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       const cell = kind === "industrial" ? 30 : kind === "town" ? 18 : kind === "camp" ? 12 : 16;
       const lx = ((Math.round(dx) % cell) + cell) % cell, lz = ((Math.round(dz) % cell) + cell) % cell;
       const street: IslesTileKindV1 = kind === "camp" || kind === "ruins" ? "mud" : "road";
+      // Yards and verges are the ground of the place: sand on a caye or a dune, grass elsewhere.
+      const yard: IslesTileKindV1 = land === "sand" ? "sand" : "grass";
       if (lx < 2 || lz < 2) return up(ground(street));
       const cx = Math.floor(Math.round(dx) / cell), cz = Math.floor(Math.round(dz) / cell);
       const pick = hash2(cx * 7 + 3, cz * 11 + 5, seed + anchor.zone.id.length * 97 + Math.round(anchor.x));
       const density = kind === "camp" ? 0.3 : kind === "ruins" ? 0.6 : kind === "village" ? 0.62 : 0.8;
       const edge = dist > anchor.r * 0.82;
-      if (pick > density || edge) return up(ground(kind === "village" || kind === "camp" ? "grass" : street));
+      if (pick > density || edge) return up(ground(kind === "village" || kind === "camp" ? yard : street));
       const inset = kind === "industrial" ? 4 : 3, far = cell - (kind === "industrial" ? 3 : 2);
-      if (lx < inset || lz < inset || lx >= far || lz >= far) return up(ground(kind === "village" ? "grass" : street));
+      if (lx < inset || lz < inset || lx >= far || lz >= far) return up(ground(kind === "village" ? yard : street));
       if (kind === "camp") return up(pick < 0.08 ? ground("crate", 1) : ground("roof", 3.5));
       if (kind === "village") return up(ground("roof", 3.5));
       if (kind === "ruins") return up(hash2(x, z, seed + 41) < 0.25 ? ground("mud") : ground("ruin", pick < 0.2 ? 6.5 : pick < 0.4 ? 4 : 2));
@@ -540,11 +542,20 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
         break;
       }
       case "tropical": case "jungle": land = "jungle"; trees = 0.17 * (0.6 + detail); bushes = 0.1; giants = biome === "jungle" ? 0.06 : 0; break;
-      case "mangroves":
-        if (rr < 0.38 + (detail - 0.5) * 0.3) return shallow(0);
-        if (dM < 46) return r < 0.2 ? tree("tree", "ford", -0.35, 5) : shallow(0);
+      case "mangroves": {
+        // A caye carries its place: the lagoon opens around a village, a camp or a lighthouse, never over it.
+        const caye = shape.anchors.some(a => a.zone.stamp !== "none" && Math.hypot(tx - a.x, tz - a.z) < a.r + 18 + (detail - 0.5) * 22);
+        if (!caye) {
+          // The lagoon is not an empty sheet: mangrove clumps and reed beds stand in it, with open passes between them.
+          // The water around an inhabited caye stays open for the boats (and for the sonar buoys of the cordon).
+          const open = shape.anchors.some(a => a.zone.stamp !== "none" && Math.hypot(tx - a.x, tz - a.z) < a.r + 260);
+          if (rr < 0.38 + (detail - 0.5) * 0.3) return open ? shallow(0) : ridge > 0.6 && r < 0.16 ? tree("tree", "ford", -0.35, 5)
+            : ridge > 0.52 && r < 0.3 ? {kind: "reed", height: -0.35, base: -0.35, ground: "ford"} : shallow(0);
+          if (dM < 46) return r < 0.2 ? tree("tree", "ford", -0.35, 5) : shallow(0);
+        }
         land = "sand"; treeKind = "palm"; trees = 0.06; bushes = 0.05;
         break;
+      }
       case "métropole": trees = 0.1; bushes = 0.04; if (relief > 300) treeKind = "pine"; break;
       case "commercial": {
         const cell = 84, lx = ((tx % cell) + cell) % cell, lz = ((tz % cell) + cell) % cell, pick = hash2(Math.floor(tx / cell), Math.floor(tz / cell), seed + 83);

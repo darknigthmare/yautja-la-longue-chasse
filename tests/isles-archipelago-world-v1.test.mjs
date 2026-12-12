@@ -458,3 +458,26 @@ test('the allocation-free readers answer exactly like the tile sampler, across z
     assert.equal(map.sampleHeight(tx, tz), map.sample(tx, tz).height);
   }
 });
+
+test('the places of The Shallows stand on dry cayes, with open water around them and mangrove in the empty lagoons', () => {
+  const WET = new Set(['water', 'ford', 'reed']);
+  for (const zone of source.chain.zones) {
+    const [cx, cz] = [Math.round(zone.at[0] * perKm), Math.round(zone.at[1] * perKm)];
+    const share = census(cx, cz, 40, 4), wet = (share.water ?? 0) + (share.ford ?? 0) + (share.reed ?? 0);
+    if (zone.stamp === 'none') {
+      assert.ok(wet > 0.5 && (share.tree ?? 0) > 0.08, zone.id + ' : un lagon de palétuviers (' + JSON.stringify(share) + ')');
+      continue;
+    }
+    assert.ok(wet < 0.2, zone.id + ' : au sec (' + JSON.stringify(share) + ')');
+    assert.ok(!WET.has(world.tileAt(cx, cz).kind), zone.id + ' : son centre est hors de l’eau');
+  }
+  for (const id of ['10.5', '7.4']) {
+    const zone = [...source.chain.zones, ...source.islands.flatMap(item => item.zones)].find(item => item.id === id);
+    assert.equal(zone.stamp, 'lighthouse', id);
+    // The track that serves the lighthouse may reach its door: the tower is read on the tiles around the anchor.
+    const [cx, cz] = [Math.round(zone.at[0] * perKm), Math.round(zone.at[1] * perKm)], around = [];
+    for (let z = cz - 3; z <= cz + 3; z++) for (let x = cx - 3; x <= cx + 3; x++) around.push(world.tileAt(x, z));
+    const base = Math.min(...around.map(tile => tile.base ?? 0));
+    assert.ok(around.some(tile => tile.kind === 'pillar' && tile.height - base >= 30), id + ' : une tour de phare');
+  }
+});

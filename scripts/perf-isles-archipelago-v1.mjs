@@ -119,6 +119,24 @@ try {
   await page.locator('[data-isles-place]').waitFor({timeout: 60000});
   await page.waitForTimeout(2500);
   size = await hook(isles => isles.archipelago());
+  if (argv.includes('--review')) {
+    // --review [--sites 9.1,4.3]: one daylight capture per site, hunter calm, interface hidden. No timing is taken.
+    const wanted = option('--sites', '').split(',').filter(Boolean), seen = [];
+    for (const site of size.sites.filter(item => !wanted.length || wanted.includes(item.id))) {
+      await hook((isles, at) => { isles.travel(at.x, at.z); isles.calm(); }, {x: site.x, z: site.z});
+      await page.waitForTimeout(5000);
+      // Six in-game hours after the 6 h start: noon, whatever the minutes already played.
+      await hook(isles => { isles.clock(360); isles.calm(); });
+      await page.waitForTimeout(1500);
+      const hud = await page.addStyleTag({content: 'body *:not(canvas):not(:has(canvas)){visibility:hidden!important}'});
+      await shot('review-' + site.id.replace(/[^\w.]/g, '_'));
+      await hud.evaluate(node => node.remove());
+      const living = await hook(isles => ({people: isles.people().length, animals: isles.fauna().length, vehicles: isles.living().vehicles.length, weather: isles.living().weather}));
+      seen.push({id: site.id, label: site.label, island: site.island, ...living});
+      process.stdout.write(JSON.stringify(seen[seen.length - 1]) + '\n');
+    }
+    await writeFile(path.join(out, 'review.json'), JSON.stringify({schema: 1, renderer: report.renderer, sites: seen, captures: report.captures, errors}, null, 2) + '\n');
+  } else {
   await hook(isles => isles.clock(60 * 12));
   await measure('9.1', 'Verdant');
   await measure('4.3', 'Calder Midtown');
@@ -133,6 +151,7 @@ try {
       p.simulatedMinute.perStepMs, p.scene.terrainTriangles, p.scene.drawCalls, p.scene.instances, p.heapMb].join(' | ') + ' |')];
   await writeFile(path.join(out, 'summary.md'), lines.join('\n') + '\n');
   process.stdout.write(lines.join('\n') + '\n');
+  }
 } finally {
   await browser.close();
   server.close();

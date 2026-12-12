@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "sites": [
+    {
+      "id": "2.4",
+      "label": "Petite ville de Maple Hollow",
+      "island": "Hollowpine",
+      "people": 30,
+      "animals": 4,
+      "vehicles": 1,
+      "weather": {
+        "type": "clair",
+        "label": "temps clair",
+        "cloakDrain": 1.5304999999999973,
+        "humanSight": 0.8231666666666677,
+        "thermalContrast": 1.132624999999999,
+        "noiseCover": 0.26524999999999854,
+        "moveFactor": 1,
+        "fog": 0.22104166666666547,
+        "cloakFlicker": false,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.11583333333333812,
+        "nextChangeHours": 15
+      }
+    },
+    {
+      "id": "4.3",
+      "label": "Midtown",
+      "island": "Calder",
+      "people": 33,
+      "animals": 40,
+      "vehicles": 1,
+      "weather": {
+        "type": "pluie",
+        "label": "pluie",
+        "cloakDrain": 1.0779999999999994,
+        "humanSight": 0.49549999999999966,
+        "thermalContrast": 1.1065,
+        "noiseCover": 0.1259999999999998,
+        "moveFactor": 1,
+        "fog": 0.7285000000000006,
+        "cloakFlicker": true,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.129999999999999,
+        "nextChangeHours": 15
+      }
+    },
+    {
+      "id": "4.6",
+      "label": "The Heights",
+      "island": "Calder",
+      "people": 26,
+      "animals": 8,
+      "vehicles": 0,
+      "weather": {
+        "type": "pluie",
+        "label": "pluie",
+        "cloakDrain": 1.0764999999999976,
+        "humanSight": 0.4946249999999986,
+        "thermalContrast": 1.1063749999999999,
+        "noiseCover": 0.1254999999999992,
+        "moveFactor": 1,
+        "fog": 0.7298750000000023,
+        "cloakFlicker": true,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.12749999999999595,
+        "nextChangeHours": 15
+      }
+    },
+    {
+      "id": "5.1",
+      "label": "Zone des entrepôts",
+      "island": "Steelwater",
+      "people": 16,
+      "animals": 2,
+      "vehicles": 1,
+      "weather": {
+        "type": "orage",
+        "label": "orage",
+        "cloakDrain": 1.6669999999999945,
+        "humanSight": 0.7832500000000014,
+        "thermalContrast": 1.1555833333333327,
+        "noiseCover": 0.34466666666666296,
+        "moveFactor": 0.9944166666666672,
+        "fog": 0.2667499999999986,
+        "cloakFlicker": true,
+        "lightning": true,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.11166666666665748,
+        "nextChangeHours": 15
+      }
+    },
+    {
+      "id": "7.4",
+      "label": "Le phare",
+      "island": "Highland Isle",
+      "people": 14,
+      "animals": 6,
+      "vehicles": 0,
+      "weather": {
+        "type": "pluie",
+        "label": "pluie",
+        "cloakDrain": 1.0854999999999957,
+        "humanSight": 0.9715000000000014,
+        "thermalContrast": 1.021374999999999,
+        "noiseCover": 0.04274999999999789,
+        "moveFactor": 1,
+        "fog": 0.03562499999999824,
+        "cloakFlicker": true,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.14249999999999297,
+        "nextChangeHours": 15
+      }
+    },
+    {
+      "id": "11.1",
+      "label": "Porto Solana",
+      "island": "Solana",
+      "people": 18,
+      "animals": 21,
+      "vehicles": 0,
+      "weather": {
+        "type": "clair",
+        "label": "temps clair",
+        "cloakDrain": 1,
+        "humanSight": 1,
+        "thermalContrast": 1,
+        "noiseCover": 0,
+        "moveFactor": 1,
+        "fog": 0,
+        "cloakFlicker": false,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.1249999999999929,
+        "nextChangeHours": 15
+      }
+    },
+    {
+      "id": "10.1",
+      "label": "Coral Key",
+      "island": "The Shallows",
+      "people": 18,
+      "animals": 31,
+      "vehicles": 0,
+      "weather": {
+        "type": "clair",
+        "label": "temps clair",
+        "cloakDrain": 1.5295000000000067,
+        "humanSight": 0.8234999999999979,
+        "thermalContrast": 1.1323750000000015,
+        "noiseCover": 0.26475000000000326,
+        "moveFactor": 1,
+        "fog": 0.22062500000000274,
+        "cloakFlicker": false,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.11749999999998906,
+        "nextChangeHours": 15
+      }
+    },
+    {
+      "id": "10.2",
+      "label": "Les mangroves et les passes",
+      "island": "The Shallows",
+      "people": 0,
+      "animals": 40,
+      "vehicles": 0,
+      "weather": {
+        "type": "clair",
+        "label": "temps clair",
+        "cloakDrain": 1.5030000000000072,
+        "humanSight": 0.8323333333333309,
+        "thermalContrast": 1.1257500000000018,
+        "noiseCover": 0.2515000000000036,
+        "moveFactor": 1,
+        "fog": 0.20958333333333634,
+        "cloakFlicker": false,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.16166666666665463,
+        "nextChangeHours": 15
+      }
+    },
+    {
+      "id": "10.4",
+      "label": "Le ponton des trafiquants",
+      "island": "The Shallows",
+      "people": 4,
+      "animals": 15,
+      "vehicles": 0,
+      "weather": {
+        "type": "clair",
+        "label": "temps clair",
+        "cloakDrain": 1.5295000000000067,
+        "humanSight": 0.8234999999999979,
+        "thermalContrast": 1.1323750000000015,
+        "noiseCover": 0.26475000000000326,
+        "moveFactor": 1,
+        "fog": 0.22062500000000274,
+        "cloakFlicker": false,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.11749999999998906,
+        "nextChangeHours": 15
+      }
+    },
+    {
+      "id": "10.5",
+      "label": "Le phare des Shallows",
+      "island": "The Shallows",
+      "people": 5,
+      "animals": 7,
+      "vehicles": 0,
+      "weather": {
+        "type": "clair",
+        "label": "temps clair",
+        "cloakDrain": 1.505500000000006,
+        "humanSight": 0.831499999999998,
+        "thermalContrast": 1.1263750000000015,
+        "noiseCover": 0.252750000000003,
+        "moveFactor": 1,
+        "fog": 0.2106250000000025,
+        "cloakFlicker": false,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.15749999999998998,
+        "nextChangeHours": 15
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "review-2.4.png",
+      "sha256": "1a9133a2f35df4f135920566c84b316f4df0aef3040a36c138f5e852e6e52d85"
+    },
+    {
+      "file": "review-4.3.png",
+      "sha256": "4bb646785a037a0f10f96f5e336046e4727837401173028285b3613469d5e73b"
+    },
+    {
+      "file": "review-4.6.png",
+      "sha256": "46f4a3710200a8504a5135897de4af6db9aff8b75eb97055892702b2448c5fff"
+    },
+    {
+      "file": "review-5.1.png",
+      "sha256": "fb441ef0e99781bd05f2556ba7adf95a5eb9d95a21be06c5cf97dad8a07bdce9"
+    },
+    {
+      "file": "review-7.4.png",
+      "sha256": "625d3870e06bdc351e7afa4b9f2395d7cb7d40c5f55c2d63904307dc5ac3b1b1"
+    },
+    {
+      "file": "review-11.1.png",
+      "sha256": "fc7b4d3156e3ded44438bab8e63d1d8975bd02336a5c8caba64730bf04ea1f43"
+    },
+    {
+      "file": "review-10.1.png",
+      "sha256": "0f82c938d725a07d1208d292c9f73ca5b94904c6f16338caf035520fa2ab0711"
+    },
+    {
+      "file": "review-10.2.png",
+      "sha256": "7987e7b6540b3ceee1c0a875b2673b512a23b0624e3f1a19fd2953a2ac015b89"
+    },
+    {
+      "file": "review-10.4.png",
+      "sha256": "69ef6b9bc9a6209dc32e05c4a52e0f96fe65990584de37e5952efd466539ed34"
+    },
+    {
+      "file": "review-10.5.png",
+      "sha256": "93416bc949956f0cbc7230c082f3dbaf2d00383e37479794c3751b1d7fa6142b"
+    }
+  ],
+  "errors": []
+}

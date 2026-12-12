@@ -443,6 +443,8 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step: number
       if (nx < 0 || nz < 0 || nx >= map.width || nz >= map.depth) continue;
       const other = surface.cell(nx, nz);
       if (other.top > cell.top + 0.35 && !surface.joined(ix, iz, nx, nz)) marks |= 1 << side;
+      // The edge of a roof above a drop: its parapet (the verge bits are otherwise used by grass and roads only).
+      else if (kindFinish === 4 && other.top < cell.top - 0.35) marks |= 16 << side;
       else if (Math.abs(other.top - cell.top) < 0.1 || surface.joined(ix, iz, nx, nz)) {
         const there = ISLES_FINISH_V1[other.kind];
         if ((kindFinish === 1 && there === 2) || (kindFinish === 2 && there === 1)) marks |= 16 << side;
@@ -1403,7 +1405,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       for (const slot of pool.values()) if (slot.lights) slot.lights.visible = lightsOn;
     }
     if (lightsOn) for (const zone of loaded.values()) for (const beam of zone.beams) beam.rotation.y = state.seconds / NIGHT.beamTurnSeconds * Math.PI * 2;
-    const horizon = surfaces.enable(!!firstPerson && vision === "normal" && !state.underground, nightFactor);
+    const plainSight = vision === "normal" && !state.underground;
+    const horizon = surfaces.enable(!!firstPerson && plainSight, nightFactor, plainSight);
     applyUnderground(state, horizon);
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
     streamedOnce = true;
