@@ -250,3 +250,14 @@ test('lamp posts of a road: one line on one side, on the first tile off the carr
   }
   assert.ok(lamps > 0);
 });
+
+test('off the streets: a bench turns its back to the wall behind it, a skip runs along it', () => {
+  // A lone wall east of the tile, no carriageway anywhere.
+  const yard = (x, z) => ({kind: x === 12 && z === 12 ? 'building' : 'grass'});
+  const bench = A.islesPropFacingV1(FACING, yard, 11, 12, 'bench', 0.37, true);
+  assert.deepEqual(front(bench), [-1, 0], 'le banc regarde à l’opposé du mur');
+  const skip = A.islesPropFacingV1(FACING, yard, 10, 12, 'dumpster', 0.37, true);
+  assert.deepEqual(right(skip), [1, 0], 'la benne longe le mur, le mur à sa droite');
+  // Too far from any wall: the own draw of the tile.
+  assert.equal(A.islesPropFacingV1(FACING, yard, 5, 5, 'bench', 0.25, true), Math.PI / 2);
+});

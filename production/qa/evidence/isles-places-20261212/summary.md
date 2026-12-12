@@ -81,6 +81,8 @@ Chaque objet est tourné d'après ce qui l'entoure (`islesPropFacingV1`, donnée
 | Transats, barques, canoës | face à l'eau la plus proche |
 | Tombes, panneaux solaires | tous dans le même sens |
 | Clôtures, haies, barrières, sacs de sable | le long de la route |
+| Loin d'une rue : bancs, étals, kiosques | dos au mur voisin (à deux tuiles au plus) |
+| Loin d'une rue : bennes, conteneurs, clôtures | le long du mur voisin |
 
 Les avenues de Calder ont maintenant trottoirs, passages piétons et coins à leur propre bord.
 
@@ -90,6 +92,7 @@ Les avenues de Calder ont maintenant trottoirs, passages piétons et coins à le
 | `maple-hollow-2.4-rules.png` | Maple Hollow (2.4) : feux aux coins, lampadaires et borne au bord du trottoir, banc sur le trottoir |
 | `beach-4.13-rules.png` | plage (4.13) après les règles |
 
-Tests : `tests/isles-places-v1.test.mjs`, six tests de pose (14 au total, tous verts).
+Tests : `tests/isles-places-v1.test.mjs`, sept tests de pose (15 au total, tous verts).
 Non vérifié à l'image : le sens exact de l'ouverture des abribus et des feux (trop petits sur ces cadrages), les
 passages piétons, les rues de Calder (cachées par les tours). Sur une route oblique, un lampadaire sur deux peut manquer.
+La règle du mur n'a pas été vue à l'image (test seulement).

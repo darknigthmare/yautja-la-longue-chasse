@@ -198,6 +198,9 @@ const frontTo = (dx: number, dz: number): number => Math.atan2(dx, dz);
 /** Turn in radians that brings the right-hand side of a prop to the direction (dx, dz). */
 const rightTo = (dx: number, dz: number): number => Math.atan2(-dz, dx);
 const SIDES: readonly [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+/** What counts as a wall for the props that line up on buildings, and how far they look for one. */
+const WALL_KINDS: ReadonlySet<string> = new Set(["building", "wall", "roof"]);
+const WALL_REACH = 2;
 const AROUND: readonly [number, number][] = [...SIDES, [1, 1], [1, -1], [-1, 1], [-1, -1]];
 
 /** Turn of a prop on its tile, in radians, from what stands around it. Rules of the street, as in life:
@@ -218,6 +221,11 @@ export function islesPropFacingV1(rules: IslesPropFacingRulesV1 | undefined, sam
     for (const [dx, dz] of SIDES) { const k = reachOf(dx, dz); if (k && k < least) { least = k; best = [dx, dz]; } }
     return best;
   };
+  /** Side of the nearest wall within two tiles, or null: off the streets, things line up on the buildings. */
+  const wall = (): [number, number] | null => {
+    for (let k = 1; k <= WALL_REACH; k++) for (const [dx, dz] of SIDES) if (WALL_KINDS.has(sample(tx + dx * k, tz + dz * k).kind)) return [dx, dz];
+    return null;
+  };
   if (rules.toWater.includes(prop)) {
     for (let k = 1; k <= rules.waterReach; k++) for (const [dx, dz] of AROUND) { const kind = sample(tx + dx * k, tz + dz * k).kind; if (kind === "water" || kind === "ford") return frontTo(dx, dz); }
     return own;
@@ -231,7 +239,10 @@ export function islesPropFacingV1(rules: IslesPropFacingRulesV1 | undefined, sam
     }
     // Beside the road: parallel to it, the road on the left, as a car pulled over on its own side.
     const side = nearest();
-    return side ? rightTo(-side[0], -side[1]) : own;
+    if (side) return rightTo(-side[0], -side[1]);
+    // Off the streets: a skip, a container or a fence runs along the wall it stands against.
+    const built = wall();
+    return built ? rightTo(built[0], built[1]) : own;
   }
   if (rules.oncoming.includes(prop)) {
     const east = reachOf(1, 0), west = reachOf(-1, 0), south = reachOf(0, 1), north = reachOf(0, -1);
@@ -244,7 +255,10 @@ export function islesPropFacingV1(rules: IslesPropFacingRulesV1 | undefined, sam
   }
   if (rules.toRoad.includes(prop)) {
     const side = nearest();
-    return side ? frontTo(side[0], side[1]) : own;
+    if (side) return frontTo(side[0], side[1]);
+    // Off the streets: a bench or a stall turns its back to the wall behind it.
+    const built = wall();
+    return built ? frontTo(-built[0], -built[1]) : own;
   }
   return own;
 }
