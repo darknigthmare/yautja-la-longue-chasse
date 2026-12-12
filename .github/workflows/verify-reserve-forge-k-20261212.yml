@@ -1,0 +1,103 @@
+{
+  "name": "Verify 239eca84 campaign and presentation",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/verify-reserve-forge-k-20261212"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "verify": {
+      "name": "Check original Forge scenarios and Reserve regressions on 239eca84",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 45,
+      "env": {
+        "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "CHROMIUM_EXECUTABLE": "/usr/bin/google-chrome",
+        "CHROMIUM_PATH": "/usr/bin/google-chrome",
+        "TRIBUNAL_QA_OUTPUT": "outputs/qa-bible-continuation-20261210/tribunal-browser",
+        "QA_OUTPUT_DIR": "outputs/qa-bible-continuation-20261210/residence-browser",
+        "NODE_OPTIONS": "--max-old-space-size=4096",
+        "CHROMIUM_EXECUTABLE_PATH": "/usr/bin/google-chrome",
+        "DEV_CATALOGUE_SOURCE_COMMIT": "239eca8428fc3b03833cd74580ed5c7be3990bc8",
+        "YAUTJA_FIELD_TOOL_SOURCE_COMMIT": "239eca8428fc3b03833cd74580ed5c7be3990bc8",
+        "YAUTJA_CONTACT_RADIO_SOURCE_COMMIT": "239eca8428fc3b03833cd74580ed5c7be3990bc8",
+        "YAUTJA_CONTACT_RADIO_OUTPUT": "outputs/phase2-alerts/browser",
+        "MODULAR_EXPORT_PACKAGE_DIR": "/tmp/yautja-modular-export-calibration-v258-${{ github.run_id }}-${{ github.run_attempt }}",
+        "MODULAR_EXPORT_REQUIRE_PACKAGE": "1",
+        "MODULAR_EXPORT_SOURCE_COMMIT": "239eca8428fc3b03833cd74580ed5c7be3990bc8",
+        "MODULAR_EXPORT_RECEIPT_PATH": "outputs/qa-modular-export-calibration-v258/receipt.json",
+        "CLAN_LEADER_QA_SOURCE_COMMIT": "239eca8428fc3b03833cd74580ed5c7be3990bc8"
+      },
+      "steps": [
+        {
+          "name": "Checkout exact source and bounded resources",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "239eca8428fc3b03833cd74580ed5c7be3990bc8",
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/*\n!/*/\n/app/\n/tests/\n/scripts/\n/docs/\n/build/\n/worker/\n/.openai/\n/production/BIBLE_CONTINUATION_20261210.json\n/production/BIBLE_CONTINUATION_20261210.xlsx\n/content/the-pit/les-masques-brises/art-index.v1.json\n/content/the-pit/les-masques-brises/extension.v1.json\n/content/the-pit/les-masques-brises/poses.v209.json\n/public/**/manifest.json\n/public/assets/produced-arsenal/feral-gauntlet-neca.png\n/public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png\n/public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png\n/public/assets/produced-customisation/city-hand-open-lot08-r2.png\n/public/game/customisation/parts/v215/ahab-equipment-study-native.png\n/public/assets/produced-arsenal/anubis-eye-of-ra-phg.png\n/public/assets/produced-arsenal/ahab-wrist-blades-three-neca.png\n/production/modular-weapons-20261207/specs/exalted-dual-swords-phg.json\n/production/fps-field-20261212/generated-assets.json\n/production/fps-lock-arsenal-20261210/source-requests.json\n/production/hunt-feedback-v288/art/*.json\n/public/game/assets/v28*/hunt-trophy-art/\n/public/game/assets/fps/\n"
+          },
+          "id": "source_checkout"
+        },
+        {
+          "name": "Node 24",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24"
+          },
+          "id": "node_setup"
+        },
+        {
+          "name": "Check declared-input hydration safeguards",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/qa-bible-continuation-20261210\nnode --test tests/materialize-declared-runtime-inputs-v113.test.mjs 2>&1 | tee outputs/qa-bible-continuation-20261210/declared-inputs-tests.log",
+          "id": "hydration_contract"
+        },
+        {
+          "name": "Materialize exact declared runtime sources before qualification",
+          "shell": "bash",
+          "run": "set -o pipefail\nnode scripts/materialize-declared-runtime-inputs-v113.mjs 2>&1 | tee outputs/qa-bible-continuation-20261210/declared-inputs-materialization.log",
+          "id": "declared_inputs"
+        },
+        {
+          "name": "Record the exact checked out source for every new recipe",
+          "run": "node --input-type=module <<'NODE'\nimport assert from \"node:assert/strict\";\nimport {execFileSync} from \"node:child_process\";\nimport {writeFile} from \"node:fs/promises\";\nconst sourceCommit=execFileSync(\"git\",[\"rev-parse\",\"HEAD\"],{encoding:\"utf8\"}).trim();\nassert.match(sourceCommit,/^[a-f0-9]{40}$/);\nconst roles=[\"DEV_CATALOGUE_SOURCE_COMMIT\",\"YAUTJA_FIELD_TOOL_SOURCE_COMMIT\",\"YAUTJA_CONTACT_RADIO_SOURCE_COMMIT\",\"MODULAR_EXPORT_SOURCE_COMMIT\",\"CLAN_LEADER_QA_SOURCE_COMMIT\"];\nfor(const key of roles)assert.equal(process.env[key],sourceCommit,key+\" must name the checked out head\");\nconst receipt={sourceCommit,roles:Object.fromEntries(roles.map(key=>[key,process.env[key]])),scope:\"Git source identity only; no gameplay qualification.\"};\nawait writeFile(\"outputs/qa-bible-continuation-20261210/source-head.json\",JSON.stringify(receipt,null,2)+\"\\n\");\nconsole.log(JSON.stringify(receipt));\nNODE",
+          "id": "source_identity"
+        },
+        {
+          "name": "Install unchanged lock without lifecycle scripts",
+          "run": "npm ci --ignore-scripts --no-audit --no-fund",
+          "id": "locked_install"
+        },
+        {
+          "name": "Typecheck complete source",
+          "run": "node node_modules/next/dist/bin/next typegen\nnpm run typecheck",
+          "id": "source_typecheck"
+        },
+        {
+          "name": "Actual Forge choices, confirmation, reload and decoded source-bound rendering",
+          "run": "node scripts/qa-official-arsenal-v264.mjs",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Deployment name placement and native atlas proportions",
+          "run": "node --experimental-strip-types --test --test-concurrency=1 tests/reserve-hunt-deployment-composition-v2.test.mjs tests/reserve-hunt-deployment-renderer-v1.test.mjs tests/reserve-hunt-renderer-v2.test.mjs",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Reject tracked source changes after qualification",
+          "run": "git diff --exit-code",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        }
+      ]
+    }
+  }
+}
