@@ -1,48 +1,49 @@
 {
   "schemaVersion": 2,
   "status": "INCREMENTAL_BYTE_REVIEW_PASS",
-  "reviewedAtUtc": "2026-12-12T19:30:00Z",
-  "sourceCommit": "b8f7e98f116f0dee6cc7e33402c39a67b24a4ebc",
-  "sourceTree": "e4a3e27dfdbe071404a12d6c29c4428e1224460d",
-  "workflowRunId": 49005404521,
-  "jobId": 150731687034,
-  "artifactId": 16631195025,
+  "reviewedAtUtc": "2026-12-12T20:40:00Z",
+  "sourceCommit": "5901a49509bac56e81578660efd84534cc024da3",
+  "sourceTree": "5c9fa8b0aa15a3168a2053dcd7533f29374dd3f7",
+  "workflowRunId": 49019000619,
+  "jobId": 150775950963,
+  "artifactId": 16636772374,
   "candidate": {
     "files": 8993,
-    "entryBytes": 3613737302,
+    "entryBytes": 3613737736,
     "bytes": 1739019,
-    "sha256": "33564e82eb2179401988993c22c9fb4afa2243b2384af619b0da0451e1cac032",
-    "gitBlob": "f036b2bb21b644c954493a4e215c5db2774c9813"
+    "sha256": "6e7724e6cd4ba2f9f9846ec0d8b6b448d62848a1d9315e89bcb1b904c6dfa5e0",
+    "gitBlob": "36173b980ffbaeb34232656aef081747a72f7bf3"
   },
   "officialProducer": {
     "name": "scripts/snapshot-runtime-v113.mjs",
     "exitCode": 0,
     "reproducedByOfficialProgram": true,
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-b8f7e98f/generator-receipt.json"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5901a495/generator-receipt.json"
   },
   "checks": [
     {
-      "name": "Candidate bytes and SHA-256 equal the values the committed-inventory gate reported as current in another job of the same head (150731734415)",
+      "name": "Candidate bytes, SHA-256 and git blob recomputed from the downloaded artifact equal the values of the generator receipt and of its reproduction log",
       "result": "PASS"
     },
     {
-      "name": "Row comparison against the previously admitted inventory: 4 changed, 0 added, 0 removed, 8989 identical",
+      "name": "Row comparison against the previously admitted inventory: 2 changed, 0 added, 0 removed, 8991 identical",
       "result": "PASS"
     },
     {
-      "name": "Every changed path is in git diff 9e602917..b8f7e98f",
+      "name": "Every changed path is in git diff b8f7e98f..5901a495 (scripts/qa-isles-phg-v284.mjs, scripts/qa-spiderman-skinner-clinical-v1.mjs)",
       "result": "PASS"
     },
     {
-      "name": "Bytes and SHA-256 of the 4 changed files recomputed from a checkout of b8f7e98f",
+      "name": "Bytes and SHA-256 of the 2 changed files recomputed from a checkout of 5901a495",
       "result": "PASS"
     }
   ],
   "notCovered": [
-    "The 8989 unchanged rows were not re-hashed locally; they rely on the previous reviews and on the official generator run.",
+    "The 8991 unchanged rows were not re-hashed locally; they rely on the previous reviews and on the official generator run.",
     "No independent reconstruction of the whole inventory outside the official generator.",
-    "Two files of the git diff are outside the inventory scope: production/yautja-colors-20261207/archive-sampling-receipt.json and tests/pit-personal-appearance.test.mjs. The QA files of the previous admission are outside it as well."
+    "Four files of the git diff are outside the inventory scope: scripts/qa-hunter-color-library.mjs, scripts/qa-pit-personal-appearance.mjs, tests/browser/hunter-color-library.fixture.tsx and tests/isles-companion-threats-v268.test.mjs. The QA files of the previous admission are outside it as well.",
+    "The value the committed-inventory gate reports in the other jobs of this head was not read for this review."
   ],
-  "previousReview": "bible-continuation-20261210/previous-current-9e602917/root-review.json"
+  "previousReview": "bible-continuation-20261210/previous-current-b8f7e98f/root-review.json"
 }
