@@ -19,6 +19,7 @@ import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from
 import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
+import {islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
 import type {IslesAnimalLookV1, IslesPersonLookV1} from "./islesLivingLookV1";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
 import {createIslesWeaponEffectMeshV284} from "./islesWeaponEffectMeshV284";
@@ -221,12 +222,14 @@ const PROP_SHAPES: Record<string, PropShapeV1> = {
   barrel: {parts: [C([0.6, 0.9, 0.6], ["#2f5f8a", "#7a2f22", "#5f6b2f", "#3a3a3a"]), C([0.64, 0.06, 0.64], STEEL, [0, 0.6, 0])]},
   lamp: {align: true, parts: [C([0.18, 6, 0.18], STEEL), B([0.1, 0.1, 1.3], STEEL, [0, 5.9, 0.55]), C([0.36, 0.3, 0.36], STEEL)]},
   post: {align: true, parts: [C([0.2, 8, 0.2], ["#6b5a48"]), B([1.7, 0.12, 0.12], ["#6b5a48"], [0, 7.2, 0]), B([1.1, 0.1, 0.1], ["#6b5a48"], [0, 6.6, 0])]},
-  "traffic-light": {align: true, parts: [C([0.16, 3.4, 0.16], ["#2e3033"]), B([0.38, 1, 0.38], TYRE, [0, 3.3, 0]), B([0.22, 0.22, 0.42], ["#d8342c"], [0, 3.98, 0]),
-    B([0.22, 0.22, 0.42], ["#e0a52a"], [0, 3.69, 0]), B([0.22, 0.22, 0.42], ["#3ac25a"], [0, 3.4, 0])]},
+  // The three lights are on the front (+z) only: the scene turns them to the drivers they stop.
+  "traffic-light": {align: true, parts: [C([0.16, 3.4, 0.16], ["#2e3033"]), B([0.38, 1, 0.38], TYRE, [0, 3.3, 0]), B([0.22, 0.22, 0.12], ["#d8342c"], [0, 3.98, 0.2]),
+    B([0.22, 0.22, 0.12], ["#e0a52a"], [0, 3.69, 0.2]), B([0.22, 0.22, 0.12], ["#3ac25a"], [0, 3.4, 0.2])]},
   hydrant: {parts: [C([0.3, 0.7, 0.3], ["#c8302a", "#d8b020"]), C([0.42, 0.12, 0.42], ["#c8302a", "#d8b020"], [0, 0.7, 0]), B([0.6, 0.14, 0.14], ["#8a8a8a"], [0, 0.4, 0])]},
   "street-tree": {parts: [C([0.26, 2.8, 0.26], ["#5a4632", "#4a3a2a"]), B([1.5, 0.06, 1.5], ["#55524c"]), R([2.8, 2.5, 2.8], LEAF, [0, 2.5, 0]), R([1.8, 1.6, 1.8], LEAF, [0.5, 3.8, -0.3])]},
-  "bus-stop": {align: true, parts: [B([1.4, 0.1, 3.2], ["#3d4a55"], [0, 2.4, 0]), B([0.08, 1.7, 3.2], ["#7fa3b3"], [-0.65, 0.6, 0]), B([0.4, 0.45, 2.2], WOOD, [-0.3, 0, 0]),
-    C([0.1, 2.4, 0.1], STEEL, [0.6, 0, 1.5]), C([0.1, 2.4, 0.1], STEEL, [0.6, 0, -1.5]), B([0.06, 0.5, 0.5], ["#2f6b9a"], [0.6, 2.5, 1.5])]},
+  // Glass at the back, bench under the roof, open front (+z) on the road where the bus stops.
+  "bus-stop": {align: true, parts: [B([3.2, 0.1, 1.4], ["#3d4a55"], [0, 2.4, 0]), B([3.2, 1.7, 0.08], ["#7fa3b3"], [0, 0.6, -0.65]), B([2.2, 0.45, 0.4], WOOD, [0, 0, -0.3]),
+    C([0.1, 2.4, 0.1], STEEL, [1.5, 0, 0.6]), C([0.1, 2.4, 0.1], STEEL, [-1.5, 0, 0.6]), B([0.5, 0.5, 0.06], ["#2f6b9a"], [1.5, 2.5, 0.6])]},
   mailbox: {parts: [B([0.5, 0.9, 0.5], ["#2f4f9a", "#c8302a", "#d8b020"], [0, 0.35, 0]), B([0.12, 0.35, 0.12], STEEL), B([0.54, 0.08, 0.54], STEEL, [0, 1.25, 0])]},
   bike: {align: true, parts: [B([0.08, 0.5, 1.5], ["#c8302a", "#2f6b9a", "#3a3a3a", "#e0b02a"], [0, 0.4, 0]), B([0.08, 0.66, 0.66], TYRE, [0, 0, 0.6]), B([0.08, 0.66, 0.66], TYRE, [0, 0, -0.6]), B([0.5, 0.06, 0.06], STEEL, [0, 1, 0.5])]},
   planter: {parts: [B([1.2, 0.5, 1.2], CONCRETE), R([1.1, 0.8, 1.1], LEAF, [0, 0.45, 0])]},
@@ -239,8 +242,9 @@ const PROP_SHAPES: Record<string, PropShapeV1> = {
   kiosk: {align: true, parts: [B([2, 2.4, 2], ["#3a6b5a", "#7a2f22", "#2f4f7c"]), B([2.7, 0.15, 2.7], CLOTH, [0, 2.4, 0]), B([1.6, 0.9, 0.1], GLASS, [0, 1.1, 1])]},
   fountain: {parts: [C([3.4, 0.6, 3.4], STONE), C([3, 0.1, 3], ["#5a94b0"], [0, 0.55, 0]), C([0.5, 1.6, 0.5], STONE, [0, 0.6, 0]), C([1.2, 0.15, 1.2], STONE, [0, 2.2, 0])]},
   statue: {parts: [B([1.2, 1.2, 1.2], STONE), C([0.5, 1.8, 0.5], ["#5d6b55", "#6b5a48"], [0, 1.2, 0]), R([0.45, 0.45, 0.45], ["#5d6b55", "#6b5a48"], [0, 3, 0])]},
-  bench: {align: true, parts: [B([0.5, 0.08, 1.8], ["#6b4a2f", "#3d4a3a"], [0, 0.42, 0]), B([0.08, 0.5, 1.8], ["#6b4a2f", "#3d4a3a"], [-0.25, 0.5, 0]), B([0.45, 0.42, 0.1], STEEL, [0, 0, 0.7]), B([0.45, 0.42, 0.1], STEEL, [0, 0, -0.7])]},
-  sign: {align: true, parts: [C([0.08, 2.3, 0.08], STEEL), B([0.06, 0.7, 1], ["#d8c04a", "#2f6b3a", "#c9c9c9", "#2f4f9a"], [0, 1.7, 0])]},
+  // Backrest behind (-z): whoever sits looks to the front.
+  bench: {align: true, parts: [B([1.8, 0.08, 0.5], ["#6b4a2f", "#3d4a3a"], [0, 0.42, 0]), B([1.8, 0.5, 0.08], ["#6b4a2f", "#3d4a3a"], [0, 0.5, -0.25]), B([0.1, 0.42, 0.45], STEEL, [0.7, 0, 0]), B([0.1, 0.42, 0.45], STEEL, [-0.7, 0, 0])]},
+  sign: {align: true, parts: [C([0.08, 2.3, 0.08], STEEL), B([1, 0.7, 0.06], ["#d8c04a", "#2f6b3a", "#c9c9c9", "#2f4f9a"], [0, 1.7, 0.06])]},
   bin: {parts: [C([0.6, 1, 0.6], ["#3a4a3a", "#4a4a52"]), C([0.66, 0.08, 0.66], ["#26282b"], [0, 1, 0])]},
   tent: {parts: [K([3, 2.2, 3], ["#7a6b4a", "#4f5f3a", "#c9b48a", "#2f4f5f"]), B([0.9, 1, 0.1], ["#2a2a26"], [0, 0, 1.2])]},
   campfire: {parts: [C([1.2, 0.2, 1.2], ["#5a554c"]), K([0.7, 0.5, 0.7], ["#3a2a1c"], [0, 0.15, 0]), K([0.3, 0.45, 0.3], ["#e0702a"], [0, 0.3, 0])]},
@@ -284,8 +288,9 @@ const PROP_SHAPES: Record<string, PropShapeV1> = {
   amphora: {parts: [C([0.5, 0.7, 0.5], ["#b0683a", "#a05a32"]), C([0.25, 0.3, 0.25], ["#b0683a", "#a05a32"], [0, 0.7, 0]), C([0.34, 0.06, 0.34], ["#b0683a"], [0, 1, 0])]},
   column: {parts: [C([0.7, 3.2, 0.7], ["#d8d2c4", "#c8c0ae"], [0, 0.2, 0]), B([0.95, 0.2, 0.95], ["#c8c0ae"]), B([0.95, 0.25, 0.95], ["#d8d2c4"], [0, 3.4, 0])]},
   trellis: {align: true, parts: [C([0.08, 2.1, 0.08], WOOD, [0, 0, 1.2]), C([0.08, 2.1, 0.08], WOOD, [0, 0, -1.2]), B([0.9, 0.08, 2.6], WOOD, [0, 2.1, 0]), B([0.7, 0.5, 2.4], ["#4f7a3a", "#5f8a42"], [0, 1.6, 0])]},
-  "market-stall": {align: true, parts: [B([1.2, 0.8, 2.2], WOOD), B([1.8, 0.1, 2.8], CLOTH, [0, 2.2, 0]), B([1, 0.2, 2], ["#c8302a", "#e0b02a", "#4f8a42", "#e8702a"], [0, 0.8, 0]),
-    C([0.08, 2.2, 0.08], WOOD, [0.8, 0, 1.3]), C([0.08, 2.2, 0.08], WOOD, [0.8, 0, -1.3]), C([0.08, 2.2, 0.08], WOOD, [-0.8, 0, 1.3]), C([0.08, 2.2, 0.08], WOOD, [-0.8, 0, -1.3])]},
+  // The counter runs across: buyers stand in front (+z).
+  "market-stall": {align: true, parts: [B([2.2, 0.8, 1.2], WOOD), B([2.8, 0.1, 1.8], CLOTH, [0, 2.2, 0]), B([2, 0.2, 1], ["#c8302a", "#e0b02a", "#4f8a42", "#e8702a"], [0, 0.8, 0]),
+    C([0.08, 2.2, 0.08], WOOD, [1.3, 0, 0.8]), C([0.08, 2.2, 0.08], WOOD, [-1.3, 0, 0.8]), C([0.08, 2.2, 0.08], WOOD, [1.3, 0, -0.8]), C([0.08, 2.2, 0.08], WOOD, [-1.3, 0, -0.8])]},
   "cable-reel": {parts: [C([1.6, 0.15, 1.6], WOOD), C([0.8, 0.9, 0.8], ["#2a2a2e", "#e8702a"], [0, 0.15, 0]), C([1.6, 0.15, 1.6], WOOD, [0, 1.05, 0])]},
   "pipe-stack": {align: true, parts: [B([1.8, 0.5, 6], ["#8a8f94", "#6b7078"]), B([1.2, 0.5, 6], ["#8a8f94", "#6b7078"], [0, 0.5, 0])]},
 };
@@ -738,6 +743,8 @@ export interface IslesModelSpecV1 { url: string; height?: number; length?: numbe
  * not drawn while `underground` is set (a place near the top of its slot would show the sea through the dark). */
 export interface IslesSceneOptionsV1 {
   streamRadius?: number;
+  /** How the props of the streamed world are turned from their surroundings (`props.facing` of the living-world data). */
+  propFacing?: IslesPropFacingRulesV1;
   models?: Record<string, IslesModelSpecV1>;
   undergroundStartTz?: number;
   hunter?: IslesHunterLoadoutV268;
@@ -988,6 +995,14 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       }
       for (const [prop, list] of props) {
         const shape = PROP_SHAPES[prop], material = propMaterialFor(prop);
+        // Turned by the rules of the street when one applies (a parked car along its kerb, a bus shelter open on the road);
+        // otherwise cars, benches and containers line up by quarter turns, and barrels, rocks and tents turn freely.
+        const turns = new Map<number, number>();
+        const turnOf = (tx: number, tz: number): number => {
+          const key = tz * map.width + tx; let angle = turns.get(key);
+          if (angle === undefined) { angle = islesPropFacingV1(options.propFacing, (x, z) => map.sample!(x, z), tx, tz, prop as IslesPropKindV1, hash(tx, tz), !!shape.align); turns.set(key, angle); }
+          return angle;
+        };
         // One instanced mesh per geometry of the prop: its parts of that geometry, for every tile that carries the prop.
         for (const [kind, geometry] of [["box", unitBox], ["cylinder", unitCylinder], ["cone", unitCone], ["rock", unitRock]] as const) {
           const parts = shape.parts.filter(part => part.shape === kind);
@@ -996,8 +1011,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
           let placed = 0, tinted = 0;
           instance(geometry, material, entries, (tx, tz) => {
             const part = parts[placed++ % parts.length], [sx, sy, sz] = part.size, [ox, oy, oz] = part.at ?? [0, 0, 0];
-            // Cars, benches, containers line up with the streets; barrels, rocks and tents turn freely.
-            const angle = shape.align ? Math.round(hash(tx, tz) * 2) * Math.PI / 2 : hash(tx, tz) * Math.PI * 2, cos = Math.cos(angle), sin = Math.sin(angle);
+            const angle = turnOf(tx, tz), cos = Math.cos(angle), sin = Math.sin(angle);
             return [(tx + .5) * t + ox * cos + oz * sin, base(tx, tz) + oy + sy / 2, (tz + .5) * t - ox * sin + oz * cos, sx, sy, sz, angle];
           }, (tx, tz) => { const colors = tints[tinted++ % parts.length]; return colors[Math.floor(hash(tz, tx) * colors.length) % colors.length]; });
         }

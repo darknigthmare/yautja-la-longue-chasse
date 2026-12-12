@@ -79,6 +79,7 @@ import {altarFragments, nearbyAltarFragments, recordAltarFragment, recoveredAlta
 import archipelagoJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingJson from "./data/islesLivingWorldV1.json";
+import type {IslesPropFacingRulesV1} from "./isles/islesPropsV1";
 import livingLookJson from "./data/islesLivingLookV1.json";
 import {createIslesLookCacheV1, type IslesLivingLookRulesV1} from "./isles/islesLivingLookV1";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
@@ -438,6 +439,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let scene: IslesSceneV1;
     try { scene = createIslesSceneV1(canvas, map, archipelago ? {...cameraTuning, distance: cameraTuning.distance * 3} : cameraTuning, {
       models, streamRadius: 3, undergroundStartTz: archipelago?.surfaceDepth, hunter,reducedMotion,
+      propFacing: (livingJson as unknown as {props: {facing?: IslesPropFacingRulesV1}}).props.facing,
       loadHunterRenderer:kit=>import("./HuntCanvas").then(module=>module.createModularHunterCanvasRenderer(kit?{...kit,reducedMotion}:{...hunter,reducedMotion})),
     }); } catch {
       queueMicrotask(() => setFailure("WebGL indisponible : le mode The Isles demande WebGL2."));

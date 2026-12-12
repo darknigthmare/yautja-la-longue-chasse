@@ -66,3 +66,30 @@ des tuiles voisines, rien à moins de deux tuiles d'un objet long (car, camion, 
 Test : `tests/isles-places-v1.test.mjs`, « two drawn props never stand on neighbouring tiles » (cinq lieux).
 Les captures des passes précédentes datent d'avant cette règle : les lieux y sont un peu plus chargés qu'ils ne le sont maintenant.
 Lampadaires et feux gardent leur pas fixe et peuvent encore toucher un objet voisin (non corrigé).
+
+## Cinquième passe : règles de pose tirées de la vie réelle
+
+Chaque objet est tourné d'après ce qui l'entoure (`islesPropFacingV1`, données `props.facing` de `islesLivingWorldV1.json`) :
+
+| Objet | Règle |
+|---|---|
+| Voitures, fourgons, cars, motos, vélos | garés contre un trottoir seulement, parallèles à la rue, trottoir à leur droite ; jamais dans un carrefour, une voie du milieu ou sur une route qui traverse |
+| Abribus, bancs, boîtes aux lettres, kiosques, étals, bornes | face à la chaussée (l'abribus s'ouvre sur la rue, le banc la regarde) |
+| Lampadaires, abribus, bornes incendie, arbres de rue, panneaux, potelets, poubelles | sur la tuile de trottoir côté chaussée, pas contre les murs |
+| Feux et panneaux | un par coin de carrefour, tourné vers les conducteurs qui arrivent sur la voie voisine |
+| Lampadaires d'une route hors grille | une seule ligne, d'un seul côté, sur la première tuile hors chaussée, à pas régulier |
+| Transats, barques, canoës | face à l'eau la plus proche |
+| Tombes, panneaux solaires | tous dans le même sens |
+| Clôtures, haies, barrières, sacs de sable | le long de la route |
+
+Les avenues de Calder ont maintenant trottoirs, passages piétons et coins à leur propre bord.
+
+| Fichier | Ce qu'on y voit |
+|---|---|
+| `school-2.5-rules.png` | lycée (2.5) : plus de lampadaires en double le long des chemins ; car et voiture le long de la route |
+| `maple-hollow-2.4-rules.png` | Maple Hollow (2.4) : feux aux coins, lampadaires et borne au bord du trottoir, banc sur le trottoir |
+| `beach-4.13-rules.png` | plage (4.13) après les règles |
+
+Tests : `tests/isles-places-v1.test.mjs`, six tests de pose (14 au total, tous verts).
+Non vérifié à l'image : le sens exact de l'ouverture des abribus et des feux (trop petits sur ces cadrages), les
+passages piétons, les rues de Calder (cachées par les tours). Sur une route oblique, un lampadaire sur deux peut manquer.

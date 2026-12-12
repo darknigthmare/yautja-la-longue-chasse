@@ -136,3 +136,117 @@ test('two drawn props never stand on neighbouring tiles, and a long one keeps tw
     assert.ok(drawn > 20, id + ' reste meublé : ' + drawn);
   }
 });
+
+// Rules of the street (islesPropFacingV1): directions are read back from the turn, front = (sin, cos), right = (cos, -sin).
+const FACING = RULES.facing, sampleAt = (x, z) => map.sample(x, z);
+const lane = (x, z) => { const t = map.sample(x, z); return t.kind === 'road' && (t.mark ?? 0) >= 2; };
+// Where a road of the network or the square of a named place cuts the grid, the street is still a street: any road tile but a pavement.
+const street = (x, z) => { const t = map.sample(x, z); return t.kind === 'road' && t.mark !== 1; };
+const turnOf = t => A.islesPropFacingV1(FACING, sampleAt, t.x, t.z, t.prop, 0.37, true);
+const front = angle => [Math.round(Math.sin(angle)), Math.round(Math.cos(angle))];
+const right = angle => [Math.round(Math.cos(angle)), Math.round(-Math.sin(angle))];
+const VEHICLES = new Set(['car', 'taxi', 'van', 'truck', 'bus', 'school-bus', 'motorbike']);
+
+test('the data of the facing rules: known props, each in one rule only', () => {
+  const known = new Set(KINDS), lists = [FACING.along, FACING.toRoad, FACING.oncoming, FACING.toWater, Object.keys(FACING.fixed)], all = lists.flat();
+  for (const prop of all) assert.ok(known.has(prop), prop);
+  assert.equal(new Set(all).size, all.length, 'un objet suit une seule règle');
+  for (const prop of VEHICLES) assert.ok(FACING.along.includes(prop), prop + ' se gare le long de la chaussée');
+  for (const prop of RULES.walk.kerbOnly) assert.ok(known.has(prop), prop);
+});
+
+test('parked vehicles: against a kerb, parallel to the street, the kerb on their right, never in a middle lane', () => {
+  for (const id of ['4.3', '2.4']) {
+    const parked = around(id).filter(t => VEHICLES.has(t.prop) && t.mark === 3);
+    assert.ok(parked.length > 8, id + ' : ' + parked.length + ' véhicules garés');
+    for (const t of parked) {
+      const [rx, rz] = right(turnOf(t)), [fx, fz] = front(turnOf(t)), where = t.prop + ' en ' + t.x + ',' + t.z;
+      // The pavement (or the block) is at most one tile to the right in a town street, right beside in a city street.
+      const kerb = [1, 2].find(k => !lane(t.x + rx * k, t.z + rz * k));
+      assert.ok(kerb, where + ' : pas de bordure à droite');
+      // Parallel to the street: the carriageway goes on ahead and behind.
+      assert.ok(lane(t.x + fx, t.z + fz) && lane(t.x - fx, t.z - fz), where + ' : en travers de la rue');
+    }
+  }
+  // In the city the middle lanes stay clear: every parked vehicle touches a pavement.
+  for (const t of around('4.3').filter(item => VEHICLES.has(item.prop) && item.mark === 3))
+    assert.ok([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => map.sample(t.x + dx, t.z + dz).mark === 1), t.prop + ' au milieu de la chaussée en ' + t.x + ',' + t.z);
+});
+
+test('bus shelters, benches and lamp posts of a pavement face the carriageway; shelters, hydrants and lamps stand at the kerb', () => {
+  for (const id of ['4.3', '2.4']) {
+    const tiles = around(id).filter(t => t.mark === 1 && t.prop);
+    const facing = tiles.filter(t => ['bus-stop', 'bench', 'lamp', 'mailbox'].includes(t.prop));
+    assert.ok(facing.length > 10, id);
+    let lost = 0;
+    for (const t of facing) {
+      const [fx, fz] = front(turnOf(t)), where = t.prop + ' en ' + t.x + ',' + t.z;
+      // A pond or a cliff may cut the street away from a pavement: with no carriageway on any side, the rule has nothing to turn to.
+      const reach = Array.from({length: FACING.roadReach}, (_, k) => k + 1);
+      if (![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => reach.some(k => lane(t.x + dx * k, t.z + dz * k)))) { lost++; continue; }
+      // Within the reach of the rule: the hall of a station may stand on the nearest tiles of the street.
+      assert.ok(Array.from({length: FACING.roadReach}, (_, k) => k + 1).some(k => street(t.x + fx * k, t.z + fz * k)), where + ' tourne le dos à la chaussée');
+    }
+    for (const t of tiles.filter(item => ['bus-stop', 'hydrant', 'lamp', 'street-tree'].includes(item.prop)))
+      // At the kerb: the next tile is the street (or the pond that took its place at the edge of the town).
+      assert.ok([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => street(t.x + dx, t.z + dz) || map.sample(t.x + dx, t.z + dz).kind === 'water'), t.prop + ' loin de la bordure en ' + t.x + ',' + t.z);
+    assert.ok(tiles.some(t => t.prop === 'bus-stop'), id + ' a des abribus');
+    assert.ok(lost < facing.length / 10, id + ' : ' + lost + ' objets sans chaussée autour');
+  }
+});
+
+test('traffic lights: one per corner, each facing the drivers who reach the junction with it on their right', () => {
+  const lights = around('4.3').filter(t => t.prop === 'traffic-light');
+  assert.ok(lights.length > 10);
+  const seen = new Set();
+  let odd = 0;
+  for (const t of lights) {
+    const [fx, fz] = front(turnOf(t)), where = 'feu en ' + t.x + ',' + t.z;
+    // The light looks along a street: the driver it faces comes towards it on the carriageway beside the light.
+    const [bx, bz] = [-fx, -fz], sides = [[bz, -bx], [-bz, bx]].filter(([sx, sz]) => lane(t.x + sx, t.z + sz)), side = sides[0];
+    assert.ok(side, where + ' : pas de chaussée à côté');
+    // A road of the network that runs against the corner puts carriageway on both sides: no single lane to check.
+    if (sides.length > 1) { odd++; continue; }
+    // That driver moves along (bx, bz); the light must be on his right: right of a heading (hx, hz) is (hz, -hx)... in the scene's
+    // frame the right of the front (sin, cos) is (cos, -sin), so the right of heading (bx, bz) is (bz, -bx).
+    assert.deepEqual([-side[0], -side[1]], [bz, -bx], where + ' : du mauvais côté de sa voie');
+    seen.add(fx + ':' + fz);
+  }
+  assert.equal(seen.size, 4, 'les quatre approches d’un carrefour ont leur feu');
+  assert.ok(odd < lights.length / 5, 'feux contre une route du réseau : ' + odd + ' / ' + lights.length);
+  // Same street, same side: lights look the same way and stand in one line.
+  const row = lights.filter(t => t.z === lights[0].z && front(turnOf(t))[1] === 0);
+  if (row.length > 1) assert.equal(new Set(row.map(t => front(turnOf(t)).join(':'))).size, 1, 'feux alignés d’une même rue : même sens');
+});
+
+test('deckchairs face the sea, graves and solar panels all look the same way', () => {
+  const chairs = around('4.13', 80).filter(t => t.prop === 'deckchair');
+  assert.ok(chairs.length > 2, 'des transats sur la plage : ' + chairs.length);
+  for (const t of chairs) {
+    const angle = turnOf(t), fx = Math.sin(angle), fz = Math.cos(angle);
+    let wet = false;
+    for (let k = 1; k <= FACING.waterReach && !wet; k++) { const kind = map.sample(Math.round(t.x + fx * k), Math.round(t.z + fz * k)).kind; wet = kind === 'water' || kind === 'ford'; }
+    assert.ok(wet, 'transat dos à la mer en ' + t.x + ',' + t.z);
+  }
+  assert.equal(A.islesPropFacingV1(FACING, sampleAt, 10, 10, 'grave', 0.1, true), A.islesPropFacingV1(FACING, sampleAt, 500, 77, 'grave', 0.9, true));
+  // Without rules, or for a prop in no rule, the own turn of the tile is kept: quarter turns when it lines up.
+  assert.equal(A.islesPropFacingV1(undefined, sampleAt, 10, 10, 'car', 0.5, true), Math.PI);
+  assert.equal(A.islesPropFacingV1(FACING, sampleAt, 10, 10, 'barrel', 0.25, false), Math.PI / 2);
+});
+
+test('lamp posts of a road: one line on one side, on the first tile off the carriageway, at a steady step', () => {
+  const lit = RULES.litStamps[0], step = RULES.lampEvery;
+  const at = more => A.islesPropAtV1(RULES, ctx({stamp: lit, roadEdge: 0.5, roadAlong: step * 3 + 0.4, roadSide: 1, ...more}));
+  assert.equal(at({}), 'lamp');
+  assert.notEqual(at({roadSide: -1}), 'lamp', 'un lampadaire de l’autre côté de la route');
+  assert.notEqual(at({roadEdge: 1.5}), 'lamp', 'un second rang de lampadaires');
+  for (let i = 1; i < step; i++) assert.notEqual(at({roadAlong: step * 3 + i + 0.4}), 'lamp', `un lampadaire hors du pas (${i})`);
+  // In the world: along the roads outside the town grids, no two lamp posts within two tiles of each other.
+  let lamps = 0;
+  for (const id of ['2.5', '4.13', '2.4']) {
+    const tiles = around(id).filter(t => t.prop === 'lamp' && map.sample(t.x, t.z).kind !== 'road');
+    lamps += tiles.length;
+    for (const a of tiles) for (const b of tiles) if (a !== b) assert.ok(Math.max(Math.abs(a.x - b.x), Math.abs(a.z - b.z)) > 1, `deux lampadaires collés en ${a.x},${a.z} et ${b.x},${b.z}`);
+  }
+  assert.ok(lamps > 0);
+});
