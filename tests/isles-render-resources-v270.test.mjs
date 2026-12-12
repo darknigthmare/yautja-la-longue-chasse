@@ -137,6 +137,9 @@ class RendererStub {
   setSize(width, height) { this.width = width; this.height = height; }
   getDrawingBufferSize(value) { return value.set(this.width * this.ratio, this.height * this.ratio); }
   setRenderTarget() {}
+  // The scene skips native texture uploads on a lost context (V276); the stub's context is never lost.
+  getContext() { return {isContextLost: () => false}; }
+  initTexture() {}
   render(scene, camera) { this.scene = scene; this.camera = camera; this.info.render.calls++; }
   dispose() { this.disposals++; }
 }
@@ -167,12 +170,13 @@ function fixture(options = {}, load) {
 
 test("production zone streaming preserves the four unit prop buffers through repeated unload and reload", () => {
   const {scene, renderer} = fixture(), first = renderer.scene.children.filter(node => node.isInstancedMesh);
-  assert.equal(first.length, 8, "trees, bushes, crates and each of the four prop shapes are represented");
+  assert.equal(first.length, 9, "trunks, crowns, second crowns of some broadleaf trees, bushes, crates and each of the four prop shapes are represented");
   const shapeCounts = new Map(first.map(mesh => [mesh.geometry, disposals(mesh.geometry)])), instanceCounts = first.map(disposals);
   const terrain = renderer.scene.children.find(node => node.name.startsWith("zone-")), terrainCount = disposals(terrain.geometry);
   const baseline = scene.stats().resources.resources;
   for (let i = 0; i < 12; i++) { scene.render(state([], i % 2 ? 16 : 144)); assert.equal(scene.stats().zones, 1); assert.equal(scene.stats().resources.resources, baseline); }
-  assert.equal(terrainCount(), 1); assert.deepEqual(instanceCounts.map(count => count()), Array(8).fill(1));
+  assert.equal(terrainCount(), 1); assert.deepEqual(instanceCounts.map(count => count()), Array(9).fill(1));
+  // The two crown meshes share one shape: eight distinct shapes for nine instanced meshes.
   assert.deepEqual([...shapeCounts.values()].map(count => count()), Array(8).fill(0));
   assert.ok(renderer.scene.children.filter(node => node.isInstancedMesh).every(mesh => shapeCounts.has(mesh.geometry)));
   scene.dispose(); scene.dispose(); assert.deepEqual([...shapeCounts.values()].map(count => count()), Array(8).fill(1));

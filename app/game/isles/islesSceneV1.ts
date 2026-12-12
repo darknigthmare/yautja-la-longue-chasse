@@ -27,6 +27,8 @@ import type {AnimalAppearance} from "../systems/animalAppearance";
 import undergroundLook from "../data/islesUndergroundLookV1.json";
 import ambientJson from "../data/islesAmbientV1.json";
 import {islesZoneLodV1, type IslesLodRulesV1} from "./islesAmbientV1";
+import terrainLook from "../data/islesTerrainLookV1.json";
+import {createIslesSurfaceV1, isOpenGroundV1, islesBareShareV1, islesCellHashV1, islesCoverCountV1, islesPatchNoiseV1, islesSteepnessV1, type IslesSurfaceV1, type IslesTerrainLookV1} from "./islesTerrainSurfaceV1";
 
 /** Night lights and level of detail (app/game/data/islesAmbientV1.json, decisions of 6 December 2026). */
 const NIGHT = ambientJson.night;
@@ -353,57 +355,125 @@ function groundOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKi
   return {kind, top: heightAtV1(map, tx, tz)};
 }
 
-/** Merged columns of one zone, with faces only where the neighbour is lower. */
-function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): BufferGeometry | null {
-  // step > 1 (a far zone): step × step tiles merge into one column, the top of the highest and its kind.
-  const t = map.tileMeters * step;
-  const positions: number[] = [], normals: number[] = [], colors: number[] = [], glows: number[] = [];
-  const thermal: number[] = [], electro: number[] = [], predtech: number[] = [];
-  let spectral = islesTerrainVisionColorsV268("grass");
-  const color = new Color();
-  const quad = (a: number[], b: number[], c: number[], d: number[], n: number[], shade: number, glow = 0) => {
-    for (const p of [a, b, c, a, c, d]) { positions.push(p[0], p[1], p[2]); normals.push(n[0], n[1], n[2]); colors.push(color.r * shade, color.g * shade, color.b * shade); glows.push(glow); thermal.push(...spectral[0]); electro.push(...spectral[1]); predtech.push(...spectral[2]); }
-  };
-  const groundOf = (tx: number, tz: number) => {
-    if (step === 1) return groundOfV1(map, tx, tz);
+const SEA_BED_V1 = -1.2;
+const LOOK = terrainLook as IslesTerrainLookV1;
+const rgbOf = (hex: string): [number, number, number] => { const c = new Color(hex); return [c.r, c.g, c.b]; };
+const KIND_RGB = Object.fromEntries(Object.entries(KIND_COLORS).map(([kind, hex]) => [kind, rgbOf(hex)])) as Record<IslesTileKindV1, [number, number, number]>;
+const BARE_RGB = Object.fromEntries(Object.entries(LOOK.bare).map(([kind, hex]) => [kind, rgbOf(hex)])) as Record<string, [number, number, number]>;
+/** Grounds that dry out in patches (the warm tint of islesTerrainLookV1 `dryTint`). */
+const DRYING = new Set<IslesTileKindV1>(["grass", "jungle", "savanna", "mud", "sand"]);
+
+/** Drawn ground of a map (islesTerrainSurfaceV1): one cell per `step` × `step` tiles, the highest of them for a far zone.
+ * Open ground slopes on the surface only; the band of places below and inside (from `undergroundStartTz`) keeps its blocks. */
+function createMapSurfaceV1(map: IslesMapV1, step: number, undergroundStartTz?: number): IslesSurfaceV1 {
+  const columns = Math.ceil(map.width / step), rows = Math.ceil(map.depth / step);
+  return createIslesSurfaceV1((ix, iz) => {
+    if (ix < 0 || iz < 0 || ix >= columns || iz >= rows) return {kind: "water", top: SEA_BED_V1, soft: false};
+    const tx = ix * step, tz = iz * step;
     let best = groundOfV1(map, tx, tz);
     for (let dz = 0; dz < step; dz++) for (let dx = 0; dx < step; dx++) {
       if (!dx && !dz) continue;
       const other = groundOfV1(map, Math.min(map.width - 1, tx + dx), Math.min(map.depth - 1, tz + dz));
       if (other.top > best.top) best = other;
     }
-    return best;
+    return {kind: best.kind, top: best.top, soft: isOpenGroundV1(best.kind, Boolean(map.sample)) && (undergroundStartTz === undefined || tz < undergroundStartTz)};
+  }, LOOK.cliffMeters);
+}
+
+/** Ground of one zone. Open ground is a sloping surface with blended colours; built tiles and cliffs keep sheer faces,
+ * drawn only where the neighbour is lower. `surface` must have been made with the same `step`. */
+function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step: number, surface: IslesSurfaceV1): BufferGeometry | null {
+  const t = map.tileMeters * step;
+  const positions: number[] = [], normals: number[] = [], colors: number[] = [], glows: number[] = [];
+  const thermal: number[] = [], electro: number[] = [], predtech: number[] = [];
+  let spectral = islesTerrainVisionColorsV268("grass");
+  type Vertex = [number, number, number, number, number, number, number, number, number];
+  const push = (v: Vertex, glow: number) => {
+    positions.push(v[0], v[1], v[2]); normals.push(v[3], v[4], v[5]); colors.push(v[6], v[7], v[8]); glows.push(glow);
+    thermal.push(...spectral[0]); electro.push(...spectral[1]); predtech.push(...spectral[2]);
   };
-  const columnTop = (tx: number, tz: number) => groundOf(tx, tz).top;
-  for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz += step) {
-    for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx += step) {
-      const {kind: groundKind, top} = groundOf(tx, tz);
-      color.set(KIND_COLORS[groundKind]);
-      spectral = islesTerrainVisionColorsV268(groundKind);
-      const jitter = 0.92 + hash(tx, tz) * 0.12;
-      const x = tx * map.tileMeters, z = tz * map.tileMeters;
-      quad([x, top, z], [x, top, z + t], [x + t, top, z + t], [x + t, top, z], [0, 1, 0], jitter, groundKind === "lava" ? 1 : 0);
-      if (top > 0.6 && step === 1) {
-        // Ground inside a tall column, seen only through the cut-away.
-        const inner = color.clone();
-        const innerSpectral=spectral;
-        const innerKind=map.sample ? "road" : map.id.includes("verdant") ? "jungle" : "grass";
-        color.set(KIND_COLORS[innerKind]);spectral=islesTerrainVisionColorsV268(innerKind);
-        quad([x, 0.01, z], [x, 0.01, z + t], [x + t, 0.01, z + t], [x + t, 0.01, z], [0, 1, 0], jitter * 0.7);
-        color.copy(inner);spectral=innerSpectral;
+  /** A triangle, wound so that it faces `facing` (up for the ground, outward for a face). */
+  const triangle = (a: Vertex, b: Vertex, c: Vertex, facing: [number, number, number], glow = 0) => {
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    const d = (uy * vz - uz * vy) * facing[0] + (uz * vx - ux * vz) * facing[1] + (ux * vy - uy * vx) * facing[2];
+    push(a, glow); if (d >= 0) { push(b, glow); push(c, glow); } else { push(c, glow); push(b, glow); }
+  };
+  const UP: [number, number, number] = [0, 1, 0];
+  /** Cells sharing a lattice point with the cell (same sets as the heights of islesTerrainSurfaceV1). */
+  const sharers = (i: number, j: number): [number, number][] => {
+    const dx = i - 1, dz = j - 1;
+    return dx && dz ? [[dx, 0], [0, dz], [dx, dz]] : dx || dz ? [[dx, dz]] : [];
+  };
+  const ix0 = x0 / step, iz0 = z0 / step, ix1 = Math.min(map.width, x0 + ISLES_ZONE_TILES_V1) / step, iz1 = Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1) / step;
+  for (let iz = iz0; iz < iz1; iz++) for (let ix = ix0; ix < ix1; ix++) {
+    const cell = surface.cell(ix, iz), lattice = surface.lattice(ix, iz), own = KIND_RGB[cell.kind];
+    spectral = islesTerrainVisionColorsV268(cell.kind);
+    // Built tiles: wide, soft variation (weathering) instead of one shade per tile, which read as a checkerboard.
+    const glow = cell.kind === "lava" ? 1 : 0, jitter = 0.93 + islesPatchNoiseV1(ix * t, iz * t, 14, 5) * 0.1 + hash(ix * step, iz * step) * 0.02;
+    /** Drawn height near a point, read on this cell or on the cells joined to it only (a wall next door is not a slope). */
+    const heightNear = (u: number, v: number, fallback: number) => {
+      const cx = Math.floor(u), cz = Math.floor(v);
+      return (cx === ix && cz === iz) || surface.joined(ix, iz, cx, cz) ? surface.heightAt(u, v) : fallback;
+    };
+    const vertex = (i: number, j: number): Vertex => {
+      const u = ix + i / 2, v = iz + j / 2, h = lattice[j * 3 + i], x = u * t, z = v * t;
+      if (!cell.soft) return [x, h, z, 0, 1, 0, own[0] * jitter, own[1] * jitter, own[2] * jitter];
+      // Smooth normal from the slope of the drawn ground around the point.
+      const e = 0.499, gx = (heightNear(u + e, v, h) - heightNear(u - e, v, h)) / (2 * e * t), gz = (heightNear(u, v + e, h) - heightNear(u, v - e, h)) / (2 * e * t);
+      const inv = 1 / Math.hypot(gx, 1, gz), ny = inv;
+      // Colour: mean of the grounds meeting at the point, patches of lighter, darker and drier ground, bare earth on slopes.
+      let r = own[0], g = own[1], b = own[2], n = 1;
+      for (const [dx, dz] of sharers(i, j)) if (surface.joined(ix, iz, ix + dx, iz + dz)) { const o = KIND_RGB[surface.cell(ix + dx, iz + dz).kind]; r += o[0]; g += o[1]; b += o[2]; n++; }
+      r /= n; g /= n; b /= n;
+      let shade = 1, wide = 0.5;
+      LOOK.patches.forEach((patch, index) => { const value = islesPatchNoiseV1(x, z, patch.meters, index); if (!index) wide = value; shade += (value - 0.5) * 2 * patch.strength; });
+      if (DRYING.has(cell.kind)) { const dry = Math.max(0, wide - 0.55) / 0.45; r *= 1 + (LOOK.dryTint[0] - 1) * dry; g *= 1 + (LOOK.dryTint[1] - 1) * dry; b *= 1 + (LOOK.dryTint[2] - 1) * dry; }
+      const bare = islesBareShareV1(islesSteepnessV1(ny), LOOK), rock = BARE_RGB[cell.kind] ?? BARE_RGB.default;
+      r += (rock[0] - r) * bare; g += (rock[1] - g) * bare; b += (rock[2] - b) * bare;
+      return [x, h, z, -gx * inv, ny, -gz * inv, r * shade, g * shade, b * shade];
+    };
+    // Level ground needs two triangles only; where grounds of two kinds meet, their colours still blend through the corners.
+    const level = !cell.soft || lattice.every(h => Math.abs(h - lattice[4]) < 1e-4);
+    if (level) {
+      const a = vertex(0, 0), b = vertex(0, 2), c = vertex(2, 2), d = vertex(2, 0);
+      triangle(a, b, c, UP, glow); triangle(a, c, d, UP, glow);
+    } else {
+      const points: Vertex[] = [];
+      for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) points.push(vertex(i, j));
+      for (const qj of [0, 2]) for (const qi of [0, 2]) {
+        const centre = points[4], edgeX = points[3 + qi], edgeZ = points[qj * 3 + 1], corner = points[qj * 3 + qi];
+        triangle(centre, edgeX, corner, UP, glow); triangle(centre, corner, edgeZ, UP, glow);
       }
-      const sides: [number, number, number[], (bottom: number) => number[][]][] = [
-        [1, 0, [1, 0, 0], b => [[x + t, top, z + t], [x + t, b, z + t], [x + t, b, z], [x + t, top, z]]],
-        [-1, 0, [-1, 0, 0], b => [[x, top, z], [x, b, z], [x, b, z + t], [x, top, z + t]]],
-        [0, 1, [0, 0, 1], b => [[x, top, z + t], [x, b, z + t], [x + t, b, z + t], [x + t, top, z + t]]],
-        [0, -1, [0, 0, -1], b => [[x + t, top, z], [x + t, b, z], [x, b, z], [x, top, z]]],
-      ];
-      for (const [dx, dz, n, corners] of sides) {
-        const nx = tx + dx * step, nz = tz + dz * step;
-        const neighbour = nx < 0 || nz < 0 || nx >= map.width || nz >= map.depth ? -1.2 : columnTop(nx, nz);
-        if (neighbour >= top) continue;
-        const [a, b, c, d] = corners(neighbour);
-        quad(a, b, c, d, n, jitter * (dx !== 0 ? 0.78 : 0.88));
+    }
+    if (!cell.soft && cell.top > 0.6 && step === 1) {
+      // Ground inside a tall column, seen only through the cut-away.
+      const outer = spectral, inner = KIND_RGB[map.sample ? "road" : map.id.includes("verdant") ? "jungle" : "grass"], k = jitter * 0.7;
+      spectral = islesTerrainVisionColorsV268(map.sample ? "road" : map.id.includes("verdant") ? "jungle" : "grass");
+      const floor = (i: number, j: number): Vertex => [(ix + i) * t, 0.01, (iz + j) * t, 0, 1, 0, inner[0] * k, inner[1] * k, inner[2] * k];
+      triangle(floor(0, 0), floor(0, 1), floor(1, 1), UP); triangle(floor(0, 0), floor(1, 1), floor(1, 0), UP);
+      spectral = outer;
+    }
+    // Sheer faces: wherever the edge of this cell stands above the edge of its neighbour (a wall, a cliff, a quay).
+    const face = cell.soft ? BARE_RGB[cell.kind] ?? BARE_RGB.default : own;
+    const sides: [number, number, [number, number][]][] = [
+      [1, 0, [[2, 0], [2, 1], [2, 2]]], [-1, 0, [[0, 0], [0, 1], [0, 2]]], [0, 1, [[0, 2], [1, 2], [2, 2]]], [0, -1, [[0, 0], [1, 0], [2, 0]]],
+    ];
+    for (const [dx, dz, edge] of sides) {
+      const other = surface.lattice(ix + dx, iz + dz), shade = (cell.soft ? 1 : jitter) * (dx !== 0 ? 0.78 : 0.88);
+      // A zone drawn at another level of detail does not share these heights: its border also gets a short apron.
+      const border = map.sample !== undefined && (dx ? ix + dx < ix0 || ix + dx >= ix1 : iz + dz < iz0 || iz + dz >= iz1) && !(cell.kind === "water" && cell.top <= SEA_BED_V1);
+      for (let k = 0; k < 2; k++) {
+        const [i0, j0] = edge[k], [i1, j1] = edge[k + 1];
+        const a0 = lattice[j0 * 3 + i0], a1 = lattice[j1 * 3 + i1];
+        // The same two points seen from the neighbour: mirrored across the shared edge.
+        const b0 = other[j0 * 3 + i0 - dx * 2 - dz * 6], b1 = other[j1 * 3 + i1 - dx * 2 - dz * 6];
+        if (!border && a0 <= b0 + 1e-3 && a1 <= b1 + 1e-3) continue;
+        const drop = border ? step : 0, low0 = Math.min(a0, b0) - drop, low1 = Math.min(a1, b1) - drop;
+        const x0m = (ix + i0 / 2) * t, z0m = (iz + j0 / 2) * t, x1m = (ix + i1 / 2) * t, z1m = (iz + j1 / 2) * t;
+        const tint = (y: number): Vertex => [0, y, 0, dx, 0, dz, face[0] * shade, face[1] * shade, face[2] * shade];
+        const p0 = tint(a0), p1 = tint(a1), q1 = tint(low1), q0 = tint(low0);
+        p0[0] = q0[0] = x0m; p0[2] = q0[2] = z0m; p1[0] = q1[0] = x1m; p1[2] = q1[2] = z1m;
+        triangle(p0, q0, q1, [dx, 0, dz]); triangle(p0, q1, p1, [dx, 0, dz]);
       }
     }
   }
@@ -552,9 +622,6 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   // Crowns open around a hunter on the ground (§4.1: the camera follows the three levels of Verdant).
   const crownMaterial = withCutaway(new MeshLambertMaterial({color: "#ffffff"}), uniforms, false, true, true, false, {material: "vegetation"});
   const matrix = new Matrix4(), q = new Quaternion(), s = new Vector3(), p = new Vector3(), up = new Vector3(0, 1, 0);
-  const pineColors = [new Color("#1f4a3a"), new Color("#28584a")], palmColor = new Color("#5f9a52");
-  const cactusColor = new Color("#4f7f4a"), burntColor = new Color("#2a2420"), reedColor = new Color("#9aa35a"), cropColor = new Color("#c2b04e");
-  const crownColors = [new Color("#2f5d2a"), new Color("#3b6e30"), new Color("#28502a")], bushColors = [new Color("#4c7a37"), new Color("#3e6a30")];
   const unitBox = new BoxGeometry(1, 1, 1), unitCylinder = new CylinderGeometry(0.5, 0.5, 1, 8), unitCone = new ConeGeometry(0.5, 1, 6), unitRock = new DodecahedronGeometry(0.5, 0);
   for (const geometry of [trunkGeometry, crownGeometry, bushGeometry, crateGeometry, unitBox, unitCylinder, unitCone, unitRock]) sharedResources.own(geometry, "geometry");
   for (const material of [terrain, trunkMaterial, leafMaterial, crateMaterial, crownMaterial]) sharedResources.material(material);
@@ -582,13 +649,36 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   for (const geometry of [windowGeometry, lampGeometry, poolGeometry, beamGeometry, farCrownGeometry]) sharedResources.own(geometry, "geometry");
   for (const material of [windowMaterial, lampMaterial, poolMaterial, beamMaterial]) sharedResources.material(material);
   const loaded = new Map<string, ZoneV1>();
+  // Drawn ground (islesTerrainSurfaceV1): one surface per level of detail, forgotten when it has grown past a few zones.
+  const nearSurface = createMapSurfaceV1(map, 1, options.undergroundStartTz), farSurface = createMapSurfaceV1(map, LOD.terrainStep, options.undergroundStartTz);
+  /** Drawn height of the ground at a point in metres. */
+  const drawnGround = (x: number, z: number) => nearSurface.heightAt(x / t, z / t);
+  /** How far the drawn ground stands above (or below) the rule height of the tile under a point. */
+  const drawnLift = (x: number, z: number) => {
+    const tx = Math.floor(x / t), tz = Math.floor(z / t);
+    if (tx < 0 || tz < 0 || tx >= map.width || tz >= map.depth) return 0;
+    const cell = nearSurface.cell(tx, tz);
+    return cell.soft ? drawnGround(x, z) - cell.top : 0;
+  };
+  // Ground cover and tree variety (islesTerrainLookV1.json).
+  const coverGeometries: Record<string, BufferGeometry> = {
+    tuft: new ConeGeometry(0.5, 0.62, 4), fern: new DodecahedronGeometry(0.5, 0), stone: unitRock, flower: new OctahedronGeometry(0.5, 0), shrub: bushGeometry,
+  };
+  coverGeometries.tuft.translate(0, 0.31, 0); coverGeometries.fern.scale(1, 0.45, 1); coverGeometries.fern.translate(0, 0.2, 0); coverGeometries.flower.translate(0, 1.2, 0);
+  for (const name of ["tuft", "fern", "flower"]) sharedResources.own(coverGeometries[name], "geometry");
+  const stoneMaterial = sharedResources.material(lambert("#ffffff", uniforms, false, {material: "mineral"}));
+  const coverColors = new Map<string, Color[]>();
+  const paletteOf = (key: string, hexes: string[]) => { if (!coverColors.has(key)) coverColors.set(key, hexes.map(hex => new Color(hex))); return coverColors.get(key)!; };
+  const crownPalette = (kind: string) => paletteOf("crown:" + kind, LOOK.trees.crowns[kind] ?? LOOK.trees.crowns.tree);
   const zoneCountX = Math.ceil(map.width / ISLES_ZONE_TILES_V1), zoneCountZ = Math.ceil(map.depth / ISLES_ZONE_TILES_V1);
   const streamRadius = options.streamRadius ?? 3;
 
   function buildZone(zx: number, zz: number, lod: 0 | 1 = 0): ZoneV1 {
     const x0 = zx * ISLES_ZONE_TILES_V1, z0 = zz * ISLES_ZONE_TILES_V1, far = lod === 1;
     const zone: ZoneV1 = {objects: [], triangles: 0, instances: 0, lod, loadedTriangles: 0, lights: [], beams: [], resources: renderResources.scope()};
-    const geometry = buildZoneGeometry(map, x0, z0, far ? LOD.terrainStep : 1);
+    if (nearSurface.size > 400000) nearSurface.clear();
+    if (farSurface.size > 200000) farSurface.clear();
+    const geometry = buildZoneGeometry(map, x0, z0, far ? LOD.terrainStep : 1, far ? farSurface : nearSurface);
     if (geometry) {
       const mesh = new Mesh(geometry, terrain); mesh.castShadow = !far; mesh.receiveShadow = true; mesh.name = "zone-" + x0 + "-" + z0;
       zone.objects.push(mesh); zone.triangles = geometry.getAttribute("position").count / 3;
@@ -611,21 +701,63 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       zone.loadedTriangles += list.length * triangleCount(shape);
     };
     const triangleCount = (shape: BufferGeometry) => (shape.index ? shape.index.count : shape.getAttribute("position").count) / 3;
-    const base = (tx: number, tz: number) => groundOfV1(map, tx, tz).top;
-    const tall = (tx: number, tz: number) => heightAtV1(map, tx, tz) - base(tx, tz);
-    if (!far) instance(trunkGeometry, trunkMaterial, cells.tree, (tx, tz) => [(tx + .5) * t, base(tx, tz) + tall(tx, tz) * 0.3, (tz + .5) * t, 1, tall(tx, tz) * 0.6, 1, 0]);
-    instance(far ? farCrownGeometry : crownGeometry, crownMaterial, cells.tree, (tx, tz) => {
-      const kind = kindAtV1(map, tx, tz), h = tall(tx, tz);
+    // `base`: the ground something stands on, as drawn. `tall`: the rule height of a tree or a shrub over its rule ground.
+    const base = (tx: number, tz: number) => nearSurface.centre(tx, tz);
+    const tall = (tx: number, tz: number) => heightAtV1(map, tx, tz) - groundOfV1(map, tx, tz).top;
+    // No two trees alike: height, width and place on the tile vary with the tile (islesTerrainLookV1 `trees`).
+    const TREES = LOOK.trees;
+    const high = (tx: number, tz: number) => tall(tx, tz) * (1 + (islesCellHashV1(tx, tz, 3) - 0.5) * 2 * TREES.heightJitter);
+    const wide = (tx: number, tz: number) => 1 + (islesCellHashV1(tx, tz, 4) - 0.5) * 2 * TREES.widthJitter;
+    const offX = (tx: number, tz: number) => (tx + .5) * t + (islesCellHashV1(tx, tz, 5) - 0.5) * 2 * TREES.offsetMeters;
+    const offZ = (tx: number, tz: number) => (tz + .5) * t + (islesCellHashV1(tx, tz, 6) - 0.5) * 2 * TREES.offsetMeters;
+    const foot = (tx: number, tz: number) => nearSurface.cell(tx, tz).soft ? drawnGround(offX(tx, tz), offZ(tx, tz)) : base(tx, tz);
+    const pick = (colors: Color[], tx: number, tz: number, channel = 7) => colors[Math.floor(islesCellHashV1(tx, tz, channel) * colors.length) % colors.length];
+    if (!far) instance(trunkGeometry, trunkMaterial, cells.tree, (tx, tz) => [offX(tx, tz), foot(tx, tz) + high(tx, tz) * 0.3, offZ(tx, tz), wide(tx, tz), high(tx, tz) * 0.6, wide(tx, tz), 0]);
+    const crown = (tx: number, tz: number): [number, number, number, number, number, number, number] => {
+      const kind = kindAtV1(map, tx, tz), h = high(tx, tz), w = wide(tx, tz), x = offX(tx, tz), z = offZ(tx, tz), y = foot(tx, tz), turn = hash(tx, tz) * 6;
       // Pines are narrow and tall, palms a small tuft, broadleaves a wide crown.
       // A cactus is a green column, a burnt tree keeps only a stump of crown.
-      if (kind === "cactus") return [(tx + .5) * t, base(tx, tz) + h * 0.55, (tz + .5) * t, 0.3, h * 0.5, 0.3, hash(tx, tz) * 6];
-      if (kind === "deadtree") return [(tx + .5) * t, base(tx, tz) + h - 0.4, (tz + .5) * t, 0.22, 0.4, 0.22, hash(tx, tz) * 6];
-      return kind === "pine" ? [(tx + .5) * t, base(tx, tz) + h - 3, (tz + .5) * t, 0.85, 3, 0.85, hash(tx, tz) * 6]
-        : kind === "palm" ? [(tx + .5) * t, base(tx, tz) + h - 0.8, (tz + .5) * t, 1.25, 0.8, 1.25, hash(tx, tz) * 6]
-        : [(tx + .5) * t, base(tx, tz) + h - 1.7, (tz + .5) * t, 1.15, 1.7, 1.15, hash(tx, tz) * 6];
-    }, (tx, tz) => { const kind = kindAtV1(map, tx, tz); return kind === "cactus" ? cactusColor : kind === "deadtree" ? burntColor : kind === "pine" ? pineColors[Math.floor(hash(tz, tx) * 2)] : kind === "palm" ? palmColor : crownColors[Math.floor(hash(tz, tx) * 3)]; });
-    if (!far) instance(bushGeometry, leafMaterial, cells.bush, (tx, tz) => [(tx + .5) * t, base(tx, tz) + 0.35, (tz + .5) * t, 1.3, 0.8, 1.3, hash(tx, tz) * 6],
-      (tx, tz) => { const kind = kindAtV1(map, tx, tz); return kind === "reed" ? reedColor : kind === "crop" ? cropColor : bushColors[Math.floor(hash(tz, tx) * 2)]; });
+      if (kind === "cactus") return [x, y + h * 0.55, z, 0.3 * w, h * 0.5, 0.3 * w, turn];
+      if (kind === "deadtree") return [x, y + h - 0.4, z, 0.22, 0.4, 0.22, turn];
+      if (kind === "pine") { const cone = Math.min(h * 0.42, 3 + h * 0.12); return [x, y + h - cone, z, 0.85 * w, cone, 0.85 * w, turn]; }
+      if (kind === "palm") return [x, y + h - 0.8, z, 1.25 * w, 0.8, 1.25 * w, turn];
+      const ball = Math.min(h * 0.4, 1.7 * (0.8 + w * 0.3));
+      return [x, y + h - ball, z, 1.15 * w, ball, 1.15 * w, turn];
+    };
+    const crownTint = (tx: number, tz: number) => { const kind = kindAtV1(map, tx, tz); return pick(crownPalette(kind === "pine" || kind === "palm" || kind === "cactus" || kind === "deadtree" ? kind : "tree"), tx, tz); };
+    instance(far ? farCrownGeometry : crownGeometry, crownMaterial, cells.tree, crown, crownTint);
+    // Broadleaf trees: some carry a second, lower crown to one side, so that a wood is not a row of identical balls.
+    if (!far) instance(crownGeometry, crownMaterial, cells.tree.filter(([tx, tz]) => kindAtV1(map, tx, tz) === "tree" && islesCellHashV1(tx, tz, 8) < TREES.secondCrownShare), (tx, tz) => {
+      const [x, y, z, sx, sy] = crown(tx, tz), turn = islesCellHashV1(tx, tz, 9) * Math.PI * 2;
+      return [x + Math.cos(turn) * sx * 0.75, y - sy * 0.55, z + Math.sin(turn) * sx * 0.75, sx * 0.7, sy * 0.7, sx * 0.7, turn];
+    }, (tx, tz) => pick(crownPalette("tree"), tx, tz, 10));
+    if (!far) instance(bushGeometry, leafMaterial, cells.bush, (tx, tz) => { const w = wide(tx, tz); return [offX(tx, tz), foot(tx, tz) + 0.35, offZ(tx, tz), 1.3 * w, 0.8 * (2 - w), 1.3 * w, hash(tx, tz) * 6]; },
+      (tx, tz) => { const kind = kindAtV1(map, tx, tz); return pick(crownPalette(kind === "reed" || kind === "crop" ? kind : "bush"), tx, tz); });
+    // Ground cover: tufts, ferns, flowers, stones and low shrubs scattered in drifts on open ground, never on a prop.
+    if (!far) {
+      const scattered = new Map<string, {cells: [number, number][]; place: [number, number, number, number, number, number, number][]; tint: Color[]}>();
+      for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
+        const cell = nearSurface.cell(tx, tz), covers = cell.soft ? LOOK.cover[cell.kind] : undefined;
+        if (!covers || kindAtV1(map, tx, tz) !== cell.kind || (map.sample && (map.sample(tx, tz) as {prop?: string}).prop)) continue;
+        covers.forEach((cover, index) => {
+          const count = islesCoverCountV1(cover, tx, tz, t, 20 + index * 7);
+          if (!count || !coverGeometries[cover.shape]) return;
+          const list = scattered.get(cover.shape) ?? {cells: [], place: [], tint: []}, colors = paletteOf("cover:" + cell.kind + ":" + index, cover.colors);
+          for (let n = 0; n < count; n++) {
+            const channel = 40 + index * 16 + n * 4, x = (tx + 0.1 + islesCellHashV1(tx, tz, channel) * 0.8) * t, z = (tz + 0.1 + islesCellHashV1(tx, tz, channel + 1) * 0.8) * t;
+            const size = cover.size[0] + (cover.size[1] - cover.size[0]) * islesCellHashV1(tx, tz, channel + 2), squat = cover.shape === "stone" ? 0.6 : 1;
+            list.cells.push([tx, tz]); list.place.push([x, drawnGround(x, z) + (cover.shape === "stone" ? size * 0.15 : 0), z, size, size * squat, size, islesCellHashV1(tx, tz, channel + 3) * 6]);
+            list.tint.push(colors[Math.floor(islesCellHashV1(tx, tz, channel + 2) * 97) % colors.length]);
+          }
+          scattered.set(cover.shape, list);
+        });
+      }
+      for (const [shape, list] of scattered) {
+        let next = 0, tinted = 0;
+        instance(coverGeometries[shape], shape === "stone" ? stoneMaterial : leafMaterial, list.cells, () => list.place[next++], () => list.tint[tinted++]);
+        const mesh = zone.objects[zone.objects.length - 1]; mesh.castShadow = false;
+      }
+    }
     if (!far) instance(crateGeometry, crateMaterial, cells.crate, (tx, tz) => [(tx + .5) * t, base(tx, tz) + 0.5, (tz + .5) * t, 1, 1, 1, hash(tx, tz) * 0.6]);
     // Small props of the streamed world (islesPropsV1.ts): one instanced volume per kind and per zone.
     // Night lights of the zone: lamp posts, windows on the faces of tall buildings, the lantern of a lighthouse.
@@ -808,6 +940,12 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     hunterTexture=sharedResources.texture(nativeTexture(painter.canvas));
     if(painter.maskOpticsCanvas)hunterOpticsTexture=sharedResources.texture(nativeTexture(painter.maskOpticsCanvas));
   }).catch(()=>{hunterMissing=-1;});
+  // 2D bodies stand upright in a world seen from above: stretched back to their drawn height (islesTerrainLookV1
+  // `spriteFacing`), they read as painted instead of squashed, and a soft disc ties their feet to the ground.
+  const spriteStretch = 1 + (1 / Math.cos(camera.pitchDegrees * Math.PI / 180) - 1) * LOOK.spriteFacing;
+  const groundShadowGeometry = new PlaneGeometry(2, 2); groundShadowGeometry.rotateX(-Math.PI / 2); sharedResources.own(groundShadowGeometry, "geometry");
+  const groundShadowMaterial = sharedResources.material(new MeshBasicMaterial({color: "#000000", map: poolTexture, transparent: true, opacity: LOOK.spriteShadow.opacity, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}));
+  const groundShadow = (radius: number) => { const disc = new Mesh(groundShadowGeometry, groundShadowMaterial); disc.scale.set(radius, 1, radius * 0.8); disc.position.y = 0.05; disc.name = "ground-shadow"; return disc; };
   const attachNative = (slot:Slot,painter:ModularPainter,texture:CanvasTexture,opticsTexture?:CanvasTexture|null) => {
     const cloakUniforms=slot.cloak=createCloakUniforms();
     cloakUniforms.uIslesOptics.value=opticsTexture??null;slot.opticsTexture=opticsTexture??undefined;
@@ -837,15 +975,17 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     };
     material.customProgramCacheKey=()=>"isles-native-hunter-spectral-cloak-optics-v271";
     const height=3.2,mesh=new Mesh(new PlaneGeometry(height*384/512,height),material);
-    mesh.position.y=(painter.footAnchor.y-.5)*height;mesh.castShadow=false;mesh.name="native-modular-hunter";
+    mesh.scale.y=spriteStretch;mesh.position.y=(painter.footAnchor.y-.5)*height*spriteStretch;mesh.castShadow=false;mesh.name="native-modular-hunter";
     for(const child of slot.object.children)child.visible=false;
-    slot.attachmentResources = renderResources.scope(); slot.attachmentResources.tree(mesh);
+    const shadow=groundShadow(LOOK.spriteShadow.radius);
+    slot.attachmentResources = renderResources.scope(); slot.attachmentResources.tree(mesh); slot.attachmentResources.tree(shadow);
+    slot.object.add(shadow);slot.groundShadow=shadow;
     if(opticsTexture)slot.attachmentResources.texture(opticsTexture);
     slot.object.add(mesh);slot.modular=mesh;
   };
 
   // Entity pool.
-  interface Slot { resources:IslesResourceScopeV270; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
+  interface Slot { resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
   let disposed = false, lastSeconds = 0;
   const pool = new Map<string, Slot>();
   const ownSlot = (slot: Omit<Slot, "resources">): Slot => {
@@ -881,6 +1021,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   const nativePool=createIslesNativePoolV269<ModularPainter>(9);
   const detachNative=(slot:Slot)=>{
     if(slot.modular)slot.object.remove(slot.modular);
+    if(slot.groundShadow){slot.object.remove(slot.groundShadow);slot.groundShadow=undefined;}
     slot.attachmentResources?.dispose();slot.attachmentResources=undefined;
     slot.texture=undefined;slot.opticsTexture=undefined;slot.modular=undefined;slot.painter=undefined;slot.cloak=undefined;
     for(const child of slot.object.children)child.visible=child!==slot.hunter?.outline;
@@ -905,8 +1046,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         canvas.width=Math.max(1,right-left);canvas.height=Math.max(1,bottom-top);canvas.getContext("2d")?.drawImage(img,left,top,right-left,bottom-top,0,0,canvas.width,canvas.height);}
       slot.texture=new CanvasTexture(canvas);slot.texture.colorSpace=SRGBColorSpace;slot.texture.minFilter=LinearFilter;slot.texture.generateMipmaps=false;
       const material=withCutaway(new MeshBasicMaterial({map:slot.texture,transparent:true,alphaTest:.02,side:DoubleSide}),uniforms,true,false,false,false,{material:"fauna"});
-      const height=1.35,mesh=new Mesh(new PlaneGeometry(height*canvas.width/canvas.height,height),material);mesh.position.y=height/2;
-      slot.attachmentResources=renderResources.scope();slot.attachmentResources.tree(mesh);
+      const height=1.35,mesh=new Mesh(new PlaneGeometry(height*canvas.width/canvas.height,height),material);mesh.scale.y=spriteStretch;mesh.position.y=height/2*spriteStretch;const shadow=groundShadow(LOOK.spriteShadow.radius*0.6);
+      slot.attachmentResources=renderResources.scope();slot.attachmentResources.tree(mesh);slot.attachmentResources.tree(shadow);slot.object.add(shadow);slot.groundShadow=shadow;
       for(const child of slot.object.children)child.visible=false;slot.object.add(mesh);slot.houndSprite=mesh;slot.houndNativeFacing=entry?.facing==="left"?-1:1;
     }).catch(()=>{/* Keep the animal fallback while the native image is unavailable. */});
   };
@@ -968,7 +1109,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     if(slot.id)nativePool.remove(slot.id);
     if(slot.mixer){slot.mixer.stopAllAction();slot.mixer.uncacheRoot(slot.mixer.getRoot());}
     slot.attachmentResources?.dispose();slot.resources.dispose();slot.object.clear();
-    slot.attachmentResources=undefined;slot.texture=undefined;slot.opticsTexture=undefined;slot.houndSprite=undefined;slot.modular=undefined;
+    slot.attachmentResources=undefined;slot.texture=undefined;slot.opticsTexture=undefined;slot.houndSprite=undefined;slot.modular=undefined;slot.groundShadow=undefined;
     slot.painter=undefined;slot.cloak=undefined;slot.mixer=undefined;slot.walk=undefined;slot.run=undefined;
   };
 
@@ -1107,7 +1248,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
         for (const material of materials) if (material.userData.islesPalette) setIslesMaterialSignature(material, islesEntityVisionSignatureV268(entity));
       });
-      object.position.set(entity.x, entity.y, entity.z);
+      // Bodies stand on the drawn ground: its lift over the rule height of the tile fades out with the height above it.
+      const lift = drawnLift(entity.x, entity.z), above = lift ? entity.y - nearSurface.cell(Math.floor(entity.x / t), Math.floor(entity.z / t)).top : 0;
+      object.position.set(entity.x, entity.y + (lift && above > -0.5 ? lift * Math.max(0, 1 - Math.max(0, above - 0.6) / 3) : 0), entity.z);
       object.rotation.set(0, entity.facing, 0);
       object.scale.setScalar(entity.scale ?? 1);
       if (slot.mixer) {
@@ -1166,6 +1309,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         }
         slot.hunter.outline.visible = cloaked && entity.kind === "yautja";
       }
+      if (slot.groundShadow) slot.groundShadow.visible = !entity.cloaked && !entity.downed;
       object.visible = (entity.opacity ?? 1) > 0.02;
     }
     for (const [id, slot] of pool) if (!seen.has(id)) { removeSlot(slot); pool.delete(id); }

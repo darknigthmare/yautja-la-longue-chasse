@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "source": "Demande du propriétaire du 12 décembre 2026 : terrain moins cubique et plus naturel, flore plus variée, perspective du personnage 2D. Réglages de rendu seulement : aucune règle de déplacement, de couvert ou de ligne de vue ne lit ce fichier.",
+ "cliffMeters": 7,
+ "bareFrom": 0.1,
+ "bareTo": 0.42,
+ "bare": {"default": "#7d6a52", "grass": "#77684c", "jungle": "#5b4a36", "savanna": "#a5814f", "sand": "#b89a66", "snow": "#8b9198", "rock": "#6d6a63", "mud": "#5c4a36", "road": "#6f665b", "lava": "#3a2a25", "water": "#31504a", "ford": "#4f6a55"},
+ "patches": [{"meters": 46, "strength": 0.16}, {"meters": 9, "strength": 0.07}],
+ "dryTint": [1.1, 1.0, 0.8],
+ "cover": {
+  "grass": [
+   {"shape": "tuft", "share": 0.3, "clump": 0.7, "size": [0.35, 0.7], "colors": ["#7fae52", "#6a9a45", "#8fb85c"], "count": 2},
+   {"shape": "flower", "share": 0.06, "clump": 0.9, "size": [0.18, 0.3], "colors": ["#f2e6a0", "#e8a0b8", "#f5f5f0", "#b9a0e8"], "count": 3},
+   {"shape": "stone", "share": 0.03, "clump": 0.3, "size": [0.3, 0.8], "colors": ["#8c8a80", "#77756c"]},
+   {"shape": "shrub", "share": 0.035, "clump": 0.6, "size": [0.5, 0.95], "colors": ["#4c7a37", "#3e6a30", "#5a8440"]}
+  ],
+  "jungle": [
+   {"shape": "fern", "share": 0.34, "clump": 0.6, "size": [0.5, 1.1], "colors": ["#3f7a3a", "#2f6a34", "#4c8a40"], "count": 2},
+   {"shape": "tuft", "share": 0.16, "clump": 0.5, "size": [0.4, 0.9], "colors": ["#4f8a3f", "#3f7434"]},
+   {"shape": "flower", "share": 0.04, "clump": 0.9, "size": [0.2, 0.35], "colors": ["#e8503a", "#f2b030", "#d640a0"], "count": 2},
+   {"shape": "stone", "share": 0.025, "clump": 0.3, "size": [0.35, 0.9], "colors": ["#6f7366", "#5c6055"]},
+   {"shape": "shrub", "share": 0.07, "clump": 0.5, "size": [0.6, 1.2], "colors": ["#2f5d2a", "#3b6e30"]}
+  ],
+  "savanna": [
+   {"shape": "tuft", "share": 0.24, "clump": 0.85, "size": [0.5, 1.1], "colors": ["#c9b56a", "#bba45a", "#d6c47a"], "count": 2},
+   {"shape": "stone", "share": 0.035, "clump": 0.4, "size": [0.3, 1.0], "colors": ["#a08a66", "#8c7858"]},
+   {"shape": "shrub", "share": 0.03, "clump": 0.7, "size": [0.5, 1.0], "colors": ["#8a8a4a", "#6f7a3f"]}
+  ],
+  "sand": [
+   {"shape": "stone", "share": 0.035, "clump": 0.5, "size": [0.25, 0.7], "colors": ["#b8a680", "#9a8c6c", "#cfc0a0"]},
+   {"shape": "tuft", "share": 0.05, "clump": 0.9, "size": [0.3, 0.6], "colors": ["#a8a860", "#8f9a55"]}
+  ],
+  "mud": [
+   {"shape": "tuft", "share": 0.14, "clump": 0.7, "size": [0.4, 0.9], "colors": ["#7a8a4a", "#6a7a40"]},
+   {"shape": "stone", "share": 0.03, "clump": 0.3, "size": [0.3, 0.7], "colors": ["#5f554a"]}
+  ],
+  "snow": [
+   {"shape": "stone", "share": 0.04, "clump": 0.6, "size": [0.4, 1.3], "colors": ["#7d848c", "#6a7078", "#929aa2"]},
+   {"shape": "tuft", "share": 0.025, "clump": 0.9, "size": [0.25, 0.5], "colors": ["#9aa08a"]}
+  ],
+  "rock": [
+   {"shape": "stone", "share": 0.12, "clump": 0.5, "size": [0.4, 1.4], "colors": ["#8c8a80", "#77756c", "#9a988e"]},
+   {"shape": "tuft", "share": 0.03, "clump": 0.9, "size": [0.25, 0.5], "colors": ["#7a8a55"]}
+  ],
+  "ford": [
+   {"shape": "stone", "share": 0.06, "clump": 0.4, "size": [0.3, 0.8], "colors": ["#6f7a70", "#5c665e"]}
+  ]
+ },
+ "trees": {
+  "heightJitter": 0.22,
+  "widthJitter": 0.3,
+  "offsetMeters": 0.45,
+  "secondCrownShare": 0.45,
+  "crowns": {
+   "tree": ["#2f5d2a", "#3b6e30", "#28502a", "#467a34", "#35622c"],
+   "pine": ["#245442", "#2d6050", "#28593c", "#346a54"],
+   "palm": ["#5f9a52", "#6aa658", "#548c4a"],
+   "cactus": ["#4f7f4a", "#5a8a50"],
+   "deadtree": ["#2a2420", "#3a322a"],
+   "bush": ["#4c7a37", "#3e6a30", "#58863c", "#466f33"],
+   "reed": ["#9aa35a", "#8a9650", "#a8ae66"],
+   "crop": ["#c2b04e", "#b3a244", "#cdbb5a"]
+  }
+ },
+ "spriteFacing": 1,
+ "spriteShadow": {"radius": 0.95, "opacity": 0.38}
+}
