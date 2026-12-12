@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
-const bundle=await build({stdin:{contents:`export * from './app/game/fps/fpsHandsV1.ts'; export * from './app/game/fps/fpsHandAssetsV1.ts'; export * from './app/game/fps/fpsTargetingPresentationV1.ts'; export * from './app/game/fps/fpsBoreCalibrationV1.ts'; export {PRODUCED_ARSENAL,PRODUCED_ARSENAL_ASSETS} from './app/game/producedArsenal.ts'; export {MODULAR_WEAPON_KITS,modularWeaponKit} from './app/game/modularWeapons.ts';`,resolveDir:root,loader:"ts"},bundle:true,format:"esm",platform:"node",target:"es2022",write:false,logLevel:"silent"});
+const bundle=await build({stdin:{contents:`export * from './app/game/fps/fpsHandsV1.ts'; export * from './app/game/fps/fpsHandAssetsV1.ts'; export * from './app/game/fps/fpsGripProfilesV1.ts'; export {FPS_GRIP_HAND_ART_V1} from './app/game/fps/fpsGripHandArtRegistrationsV1.ts'; export * from './app/game/fps/fpsTargetingPresentationV1.ts'; export * from './app/game/fps/fpsBoreCalibrationV1.ts'; export {PRODUCED_ARSENAL,PRODUCED_ARSENAL_ASSETS} from './app/game/producedArsenal.ts'; export {MODULAR_WEAPON_KITS,modularWeaponKit} from './app/game/modularWeapons.ts';`,resolveDir:root,loader:"ts"},bundle:true,format:"esm",platform:"node",target:"es2022",write:false,logLevel:"silent"});
 const m=await import("data:text/javascript;base64,"+Buffer.from(bundle.outputFiles[0].text).toString("base64"));
 const appearance={bodyMorphId:"classic",armorStyleId:"classic",presetId:"jungle-hunter"};
 const frame=(weaponId="wristblades",modelId=null)=>({appearance,weaponId,modelId,seconds:0,attack:0,charge:0,bladeExtension:1});
@@ -16,6 +16,8 @@ function recorder(w=1280,h=720){
   const sizes=new Map(m.PRODUCED_ARSENAL_ASSETS.map(a=>[a.src,[a.width,a.height]]));
   for(const kit of m.MODULAR_WEAPON_KITS)for(const p of kit.parts)sizes.set(p.src,[p.sourceRect.width,p.sourceRect.height]);
   for(const family of ["classic","avp","feral"])for(const side of ["left","right"])for(const pose of ["grip","open","fist","pinch"]){const a=m.fpsHandArtV1(family,side,pose);if(a)sizes.set(a.src,[a.width,a.height]);}
+  for(const family of ["classic","avp","feral"])for(const side of ["left","right"])for(const role of m.FPS_GRIP_ROLES_V1){const a=m.fpsGripHandArtV1(family,side,role);if(a)sizes.set(a.src,[a.width,a.height]);}
+  for(const a of m.FPS_GRIP_HAND_ART_V1)sizes.set(a.src,[a.width,a.height]);
   const imageFor=src=>{requests.push(src);const [width,height]=sizes.get(src)??[256,384];return {src,complete:true,naturalWidth:width,naturalHeight:height};};
   return {ctx,draws,requests,transforms,imageFor};
 }
@@ -36,22 +38,21 @@ test("closed model IDs cannot import a different weapon family, URL or ability",
   for(const bad of ["https://example.org/private.png","../../secret","nonexistent"]){const paths=m.fpsHandsAssetPathsV1({...f,modelId:bad});assert.ok(paths.every(p=>p.startsWith("/game/")||p.startsWith("/assets/")));assert.ok(!paths.some(p=>p.includes(bad)));}
   assert.equal(JSON.stringify(f),before);
 });
-test("inspected shoulder tubes retain visible native opaque surface and an inset mouth in native and Isles viewports",async()=>{
-  for(const [modelId,region] of [[null,[15,5,235,160]],["jungle-plasmacaster",[118,300,850,340]],["city-plasma-caster",[200,280,1298,350]]]){
-    const source=m.resolveFpsHandsLayoutV1(frame("plasma-caster",modelId),1280,720).items[0].visual;
-    const {data,info}=await sharp(root+"public"+source.src).ensureAlpha().raw().toBuffer({resolveWithObject:true});
-    for(const [w,h] of [[1280,720],[390,650],[390,844]])for(const aim of [{x:.5,y:.44},{x:.5,y:.5},{x:.72,y:.39}]){
-      const rig=m.resolveFpsHandsLayoutV1({...frame("plasma-caster",modelId),aim},w,h),model=rig.items[0],mouth=m.projectFpsHandsPointV1(model.muzzle,rig.camera),pivot=m.projectFpsHandsPointV1(model.origin,rig.camera);
-      assert.ok(mouth&&mouth.x>w*.075&&mouth.x<w*.45&&mouth.y>h*.15&&mouth.y<h*.62,`${source.id}/${w}×${h}: mouth must be visible above the hands, not a cut-off sliver`);
-      assert.ok(pivot.x<0||pivot.x>w||pivot.y>h,"the mounting pivot must meet the offscreen shoulder");
-      let area=0;
-      for(let y=region[1];y<region[1]+region[3];y+=3)for(let x=region[0];x<region[0]+region[2];x+=3){
-        if(data[(y*info.width+x)*4+3]<128)continue;
-        const [p,q,s]=[[x,y],[x+3,y],[x,y+3]].map(([u,v])=>m.projectFpsHandsPointV1(model.sourcePoint(u,v),rig.camera));
-        if([p,q,s].every(p=>p&&p.x>=0&&p.x<w&&p.y>=0&&p.y<h))area+=Math.abs((q.x-p.x)*(s.y-p.y)-(q.y-p.y)*(s.x-p.x));
-      }
-      assert.ok(area>w*h*.002,`${source.id}/${w}×${h}: the real opaque tube must occupy readable area (${area.toFixed(1)}px²), not merely request an image`);
+test("shoulder cannon source identities remain native while their bodies stay offscreen by the supplied FPS reference",()=>{
+  for(const modelId of [null,"jungle-plasmacaster","city-plasma-caster"])for(const [w,h] of [[1280,720],[390,608],[390,844]]){
+    const f={...frame("plasma-caster",modelId),aim:{x:.72,y:.39}},before=JSON.stringify(f),rig=m.resolveFpsHandsLayoutV1(f,w,h),record=recorder(w,h);
+    assert.ok(rig.items.length);
+    for(const model of rig.items){
+      assert.equal(model.mount,"shoulder-cannon");assert.equal(model.presentation,"offscreen-native-mount");
+      assert.equal(model.offscreenByReference,true);assert.equal(model.sourceStudyDrawable,false);
+      assert.equal(model.povArtId,null);assert.equal(model.requiresNewPovArt,undefined,"the current reference does not require a fictitious visible rear cannon art");
+      assert.ok(model.visual.id&&model.sourceVisualId===model.visual.id,"offscreen presentation may not borrow another cannon identity");
     }
+    m.drawFpsHandsV1(record.ctx,f,record.imageFor);
+    const equipmentPaths=new Set(rig.items.flatMap(model=>[model.visual.src,...(m.modularWeaponKit(model.visual.id)?.parts.map(part=>part.src)??[])]));
+    assert.ok(!record.draws.some(draw=>equipmentPaths.has(draw.src)),"a side-facing barrel cannot reappear in front of the player");
+    assert.ok(!m.fpsHandsAssetPathsV1(f).some(path=>equipmentPaths.has(path)),"hidden shoulder masters do not need foreground preloading");
+    assert.equal(JSON.stringify(f),before,"the presentation must not grant equipment or alter the native owner");
   }
 });
 test("measured tube lines reach the exact shared aim or native vanishing point without moving/scaling hands",()=>{
@@ -102,11 +103,123 @@ test("acquisition animation never becomes an independent cannon target and a dis
   assert.deepEqual(m.resolveFpsHandsLayoutV1({...frame("plasma-caster"),targetingPose:off,vanishingPoint:{x:.5,y:.44}},w,h).aimScreenNormalized,{x:.5,y:.44},"without an actual aim the cannon returns to the native vanishing point");
 });
 test("active native gear uses its own hand-held source and every available state is requested from the closed resolver",()=>{
+  const roles={netgun:"launcher-grip","motion-sensor":"palm-device","audio-decoy":"palm-device",snare:"palm-device","wolf-trace-syringe":"syringe-pinch","wolf-cleaner":"canister-grip"};
   for(const id of ["netgun","motion-sensor","audio-decoy","snare","wolf-trace-syringe","wolf-cleaner"]){
     const f={...frame("plasma-caster"),activeItem:{kind:"gear",id}},r=m.resolveFpsHandsLayoutV1(f,1280,720),record=recorder();
-    assert.ok(r.items.length,id);assert.equal(r.right.pose,"grip");
-    for(const i of r.items){assert.equal(i.mount,"hand-grip");assert.ok(dist(i.origin,r.right.grip)<1e-10,"actively held gear cannot float on the passive hip mount");}
+    assert.ok(r.items.length,id);assert.equal(r.right.requestedRole,roles[id]);
+    const contact=r.gripProfile.sourceContacts.primary;
+    for(const i of r.items){assert.equal(i.mount,"hand-grip");if(contact&&i.sourceVisualId===contact.visualId)assert.ok(dist(i.sourcePoint(contact.x,contact.y),r.right.grip)<1e-10,"actively held gear must meet its actual handle contact, not the passive hip mount");}
     m.drawFpsHandsV1(record.ctx,f,record.imageFor);const paths=new Set(m.fpsHandsAssetPathsV1(f));assert.ok(r.items.every(i=>paths.has(i.visual.src)));assert.ok(!paths.has("/game/assets/v2/actors/yautja/hunter/equipment/plasma-caster.webp"),"active gear does not silently retain the carried weapon picture");
+  }
+});
+test("different physical gun handles do not inherit one family-wide two-hand fist pose",()=>{
+  for(const id of ["wolf-plasma-pistol-avpr","anubis-eye-of-ra-phg","handheld-plasma-caster-phg"]){
+    const entry=m.PRODUCED_ARSENAL.find(model=>model.id===id);assert.ok(entry);
+    const f={...frame(entry.binding.id,id)},r=m.resolveFpsHandsLayoutV1(f,1280,720);
+    assert.equal(r.right.requestedRole,"pistol-trigger");assert.equal(r.left.requestedRole,"free-open");
+    assert.equal(r.gripProfile.hands.left.contact,"none");
+    assert.ok(Math.abs(r.left.grip.z-.65)<1e-10,"a pistol cannot retain a fabricated forward-rifle support");
+  }
+  const longGun=m.resolveFpsHandsLayoutV1(frame("rifle","broken-tusk-rifle-neca"),1280,720);
+  assert.equal(longGun.left.requestedRole,"vertical-foregrip");assert.equal(longGun.right.requestedRole,"vertical-foregrip");
+});
+test("inspected primary and support contacts meet the matching hands without changing source identity or input",()=>{
+  let supports=0,primaries=0;
+  for(const entry of m.PRODUCED_ARSENAL){
+    const f={...frame(entry.binding.kind==="weapon"?entry.binding.id:"wristblades",entry.id),activeItem:{...entry.binding,modelId:entry.id}},before=JSON.stringify(f);
+    const r=m.resolveFpsHandsLayoutV1(f,1280,720),profile=r.gripProfile;if(!profile)continue;
+    for(const side of ["left","right"]){const request=profile.hands[side];if(request.contact==="none")continue;
+      const contact=profile.sourceContacts[request.contact];if(!contact||profile.itemId==="yautja-bow")continue;
+      const model=r.items.find(item=>item.sourceVisualId===contact.visualId);assert.ok(model);
+      assert.ok(dist(model.sourcePoint(contact.x,contact.y),r[side].grip)<1e-9,`${entry.id}/${side}: source contact must actually meet the hand`);
+      assert.equal(r[side].contactBasis,contact.evidence);
+      if(request.contact==="support")supports++;else primaries++;
+    }
+    assert.equal(JSON.stringify(f),before);
+    assert.ok(r.items.every(item=>["source-plane","bounded-native-source-study","rigid-native-source-study","offscreen-native-mount"].includes(item.presentation)&&item.povArtId===null),"a lateral source is not silently renamed into missing POV art");
+  }
+  assert.ok(primaries>10&&supports>=5,"exercise the real inspected contacts, not an empty registry");
+});
+test("specialized role art is strict and never labels a legacy fallback as newly authored pixels",()=>{
+  for(const id of ["wristblades","combistick","rifle","sword","smart-disc","yautja-bow"]){
+    const f=frame(id),r=m.resolveFpsHandsLayoutV1(f,1280,720),paths=new Set(m.fpsHandsAssetPathsV1(f));
+    for(const side of ["left","right"]){const hand=r[side],specialized=m.fpsGripHandArtV1(r.family,side,hand.requestedRole,r.gripProfile?.id);
+      if(specialized){assert.equal(hand.artSource,"specialized");assert.equal(hand.art,specialized);assert.ok(paths.has(specialized.src));
+        assert.ok(!m.fpsHandArtPathsV1(r.family).includes(specialized.src),"legacy atlas aliases cannot establish a new weapon grip");
+      }else{assert.notEqual(hand.artSource,"specialized");assert.ok(hand.artSource==="legacy-fallback"||hand.artSource==="missing");}
+    }
+  }
+  assert.equal(m.fpsGripHandArtV1("classic","right","does-not-exist"),null);
+});
+test("the inspected Wolf prototype keeps its handle rigid inside the finger channel instead of sending the handle into depth",()=>{
+  const entry=m.PRODUCED_ARSENAL.find(model=>model.id==="wolf-plasma-pistol-avpr"),nativeBefore=JSON.stringify(entry);
+  assert.ok(entry);const f=frame(entry.binding.id,entry.id);
+  for(const [width,height]of [[1280,720],[390,844]]){
+    const r=m.resolveFpsHandsLayoutV1(f,width,height),i=r.items[0],contact=r.gripProfile.sourceContacts.primary,alignment=i.handleAlignment;
+    assert.equal(r.right.artSource,"specialized");assert.ok(r.right.art.gripChannel);
+    assert.equal(i.presentation,"rigid-native-source-study");assert.equal(i.requiresNewPovArt,true);assert.equal(i.povArtId,null);
+    assert.equal(i.sourceMirrored,true,"the review-only source reflection must remain explicit; the anatomical hand is not mirrored");
+    assert.ok(alignment&&contact.axis&&contact.widthPx>0);
+    const [a,b]=contact.axis.map(p=>m.projectFpsHandsPointV1(i.sourcePoint(p.x,p.y),r.camera)),[c,d]=alignment.channelPixels;
+    const handle={x:b.x-a.x,y:b.y-a.y},channel={x:d.x-c.x,y:d.y-c.y};
+    assert.ok(Math.abs(handle.x*channel.y-handle.y*channel.x)/Math.hypot(handle.x,handle.y)<1e-6,"the real source handle axis must lie parallel to the actual hand channel");
+    assert.ok(dist(i.sourcePoint(contact.x,contact.y),r.right.grip)<1e-9);
+    const axis={x:contact.axis[1].x-contact.axis[0].x,y:contact.axis[1].y-contact.axis[0].y},n=Math.hypot(axis.x,axis.y);
+    const u={x:-axis.y/n*contact.widthPx/2,y:axis.x/n*contact.widthPx/2};
+    const p=m.projectFpsHandsPointV1(i.sourcePoint(contact.x+u.x,contact.y+u.y),r.camera),q=m.projectFpsHandsPointV1(i.sourcePoint(contact.x-u.x,contact.y-u.y),r.camera);
+    assert.ok(Math.abs(Math.hypot(q.x-p.x,q.y-p.y)-alignment.channelWidthPixels)<1e-6,"native handle thickness and hand opening must use the same measured screen width");
+    assert.ok(i.quad.every(p=>Math.abs(p.z-r.right.grip.z)<1e-10),"a flat old-school source keeps its handle out of fake perspective depth");
+    const x=dist(i.quad[0],i.quad[1]),y=dist(i.quad[1],i.quad[2]);
+    assert.ok(Math.abs(x/y-i.visual.bounds.width/i.visual.bounds.height)<1e-10,"uniform scale/rotation/reflection preserve the source's proportions");
+    assert.ok(i.coupledPose?.armExitOutside&&i.coupledPose.targetBeyondMuzzle,"the coupled stance must keep the complete arm cut outside and the target beyond the real mouth");
+    const rear=m.projectFpsHandsPointV1(i.boreRear,r.camera),mouth=m.projectFpsHandsPointV1(i.muzzle,r.camera),target={x:r.aimScreenNormalized.x*width,y:r.aimScreenNormalized.y*height};
+    assert.ok(Math.abs((target.x-mouth.x)*(mouth.y-rear.y)-(target.y-mouth.y)*(mouth.x-rear.x))/Math.hypot(mouth.x-rear.x,mouth.y-rear.y)<1e-7);
+    const other=m.resolveFpsHandsLayoutV1({...f,aim:{x:.2,y:.2}},width,height);
+    assert.equal(other.right.art,r.right.art);assert.equal(other.right.fitScale,r.right.fitScale);
+    assert.ok(Math.abs(dist(other.right.quad[0],other.right.quad[1])-dist(r.right.quad[0],r.right.quad[1]))<1e-10,"rolling the entire psprite cannot deform or enlarge the hand");
+  }
+  assert.equal(JSON.stringify(entry),nativeBefore);
+});
+test("coupled Wolf psprite retains the native action delta instead of pinning the hand to an absolute screen anchor",()=>{
+  for(const [width,height] of [[1280,720],[390,608],[390,844]])for(const vpY of [.44,.5])for(const aim of [undefined,{x:.72,y:.39}]){
+    const idle={...frame("energy-rifle","wolf-plasma-pistol-avpr"),vanishingPoint:{x:.5,y:vpY},...(aim?{aim}:{})},rest=m.resolveFpsHandsLayoutV1(idle,width,height),action=m.resolveFpsHandsLayoutV1({...idle,attack:.5},width,height);
+    const a=m.projectFpsHandsPointV1(rest.right.grip,rest.camera),b=m.projectFpsHandsPointV1(action.right.grip,action.camera);
+    assert.ok(Math.hypot(b.x-a.x,b.y-a.y)>8,"a real attack must retain visible native arm motion after source coupling");
+    assert.ok(action.right.grip.z>rest.right.grip.z,"native action depth must survive the screen-space source fit");
+    assert.ok(Math.abs(dist(action.right.quad[0],action.right.quad[1])-dist(rest.right.quad[0],rest.right.quad[1]))<1e-9,"anatomical source size stays physical across a real action; it is not magnified to fit a frame");
+    for(const layout of [rest,action]){const i=layout.items[0],contact=layout.gripProfile.sourceContacts.primary;
+      assert.ok(dist(i.sourcePoint(contact.x,contact.y),layout.right.grip)<1e-9,"source and hand must move as one unit during an action");
+      assert.equal(i.coupledPose.scale,1);assert.equal(i.presentation,"rigid-native-source-study");
+      assert.ok(i.coupledPose.targetBeyondMuzzle&&i.coupledPose.armExitOutside);assert.notEqual(i.coupledPose.framingStatus,"unresolved");
+    }
+    assert.equal(rest.right.art,action.right.art,"one real action does not invent new source frames");
+    const charge=m.resolveFpsHandsLayoutV1({...idle,charge:1},width,height);
+    assert.deepEqual(charge.right,rest.right,"a weapon without a native charge gesture must not acquire an invented animation");
+  }
+});
+test("the two exact rifle studies use measured long support sources without importing their stance into unreviewed families",()=>{
+  for(const [modelId,source] of [["broken-tusk-rifle-neca","classic-broken-tusk-support.png"],["emissary-neca-rifle","classic-emissary-support.png"]])for(const [width,height]of[[1280,720],[390,608],[390,844]])for(const attack of [0,.5])for(const vpY of [.44,.5]){
+    const f={...frame("rifle",modelId),attack,vanishingPoint:{x:.5,y:vpY}},r=m.resolveFpsHandsLayoutV1(f,width,height),i=r.items[0],support=r.gripProfile.sourceContacts.support,art=r.left.art;
+    assert.equal(i.presentation,"rigid-native-source-study");assert.ok(art?.src.endsWith(source)&&art.profileIds?.includes(r.gripProfile.id),"a long arm must be a real exact-profile source");
+    assert.ok(r.left.gripFit&&i.handleAlignment&&support.axis&&support.widthPx>0);
+    assert.notEqual(i.coupledPose.framingStatus,"unresolved");
+    if(source.includes("emissary"))assert.equal(r.left.cutBoundary.length,3,"the actual opaque corner of the L-shaped source cut must be checked too");
+    assert.ok(dist(i.sourcePoint(support.x,support.y),r.left.grip)<1e-9);
+    const [a,b]=support.axis.map(p=>m.projectFpsHandsPointV1(i.sourcePoint(p.x,p.y),r.camera)),[c,d]=r.left.gripFit.channelPixels;
+    assert.ok(Math.abs((b.x-a.x)*(d.y-c.y)-(b.y-a.y)*(d.x-c.x))/Math.hypot(b.x-a.x,b.y-a.y)<1e-6,"the inspected support shaft must follow its own measured hand corridor");
+    assert.equal(r.left.gripFit.method,"opposite-hand-span-estimate");
+    const palmSpan=hand=>{const a=m.projectFpsHandsPointV1(hand.grip,r.camera),b=m.projectFpsHandsPointV1(hand.wrist,r.camera);return Math.hypot(b.x-a.x,b.y-a.y);};
+    assert.ok(Math.abs(palmSpan(r.left)-palmSpan(r.right))<1e-8,"the rendered long hand keeps the opposite hand's estimated wrist span instead of enlarging its fist to fit a slit");
+    const aWidth=dist(r.left.quad[0],r.left.quad[1]),aHeight=dist(r.left.quad[1],r.left.quad[2]);
+    assert.ok(Math.abs(aWidth/aHeight-art.crop[2]/art.crop[3])<1e-10,"the whole long arm retains its source proportions");
+    assert.ok(i.coupledPose.targetBeyondMuzzle,"rest and native central action must keep the real tube pointing forward to the shared target");
+    for(const hand of [r.left,r.right]){const exits=(hand.cutBoundary??hand.exit).map(p=>m.projectFpsHandsPointV1(p,r.camera)),margin=8*Math.min(width/390,height/520);
+      assert.ok(exits.every(p=>p.y>height+margin)||exits.every(p=>p.x< -margin)||exits.every(p=>p.x>width+margin),"the actual full forearm cut must leave the viewport in rest and native action");
+      const palm=m.projectFpsHandsPointV1(hand.grip,r.camera);assert.ok(palm.x>margin&&palm.x<width-margin&&palm.y>margin&&palm.y<height-margin,"each true palm contact must remain visible");
+    }
+    for(const family of ["avp","feral"]){const other=m.resolveFpsHandsLayoutV1({...f,appearance:{...appearance,...(family==="feral"?{bodyMorphId:"feral"}:{armorStyleId:"avp"})}},width,height);
+      assert.equal(other.items[0].presentation,"source-plane","an unreviewed anatomy must not inherit the classic source study");assert.equal(other.left.gripFit,undefined);
+    }
   }
 });
 test("palm tools, held discs and melee silhouettes preserve a readable native surface instead of becoming an aimed edge",async()=>{
@@ -140,7 +253,7 @@ test("a partly unloaded articulated kit uses one complete native master fallback
   assert.ok(r.draws.some(d=>d.src===kit.masterSrc));assert.ok(!r.draws.some(d=>kit.parts.some(p=>p.src===d.src)),"fallback is exclusive, not duplicated behind partially loaded parts");
 });
 test("host-owned held=false hides only a thrown hand object, leaves empty hands open and preserves worn hardware",()=>{
-  for(const weapon of ["combistick","smart-disc","shuriken"]){const f={...frame(weapon),held:false},rig=m.resolveFpsHandsLayoutV1(f,1280,720),r=recorder();assert.ok(!rig.items.some(i=>i.mount==="hand-grip"));assert.equal(rig.right.pose,"open");m.drawFpsHandsV1(r.ctx,f,r.imageFor);assert.ok(r.draws.some(d=>d.src.includes("/hands-v1/")),"the continuous arms remain drawn");}
+  for(const weapon of ["combistick","smart-disc","shuriken"]){const f={...frame(weapon),held:false},rig=m.resolveFpsHandsLayoutV1(f,1280,720),r=recorder();assert.ok(!rig.items.some(i=>i.mount==="hand-grip"));assert.equal(rig.right.pose,"open");m.drawFpsHandsV1(r.ctx,f,r.imageFor);assert.ok(r.draws.some(d=>d.src===rig.left.art?.src||d.src===rig.right.art?.src),"the continuous registered arms remain drawn after releasing the object");}
   for(const weapon of ["wristblades","plasma-caster"]){const rig=m.resolveFpsHandsLayoutV1({...frame(weapon),held:false},1280,720);assert.ok(rig.items.length,"worn equipment is independent of thrown-item possession");}
 });
 test("native V145 cannon, controller and shield use the anatomical left forearm while blade overrides retain their source wrist",()=>{
@@ -186,8 +299,11 @@ test("every native produced weapon resolves its own source and articulated kits 
     assert.equal(layout.items[0].visual.id,entry.defaultAssetId,entry.id);
     m.drawFpsHandsV1(r.ctx,f,r.imageFor);
     const equipmentPaths=new Set(layout.items.flatMap(model=>m.modularWeaponKit(model.visual.id)?.parts.map(p=>p.src)??[model.visual.src]));
-    assert.ok(r.draws.some(d=>equipmentPaths.has(d.src)),entry.id+": actual native equipment image draw, not merely the arm atlas");
-    for(const model of layout.items){const kit=m.modularWeaponKit(model.visual.id);if(!kit)continue;kits++;
+    if(layout.items.every(model=>model.offscreenByReference)){
+      assert.ok(!r.draws.some(d=>equipmentPaths.has(d.src)),entry.id+": an offscreen shoulder body remains absent from the foreground");
+      assert.ok(layout.items.every(model=>model.presentation==="offscreen-native-mount"));
+    }else assert.ok(r.draws.some(d=>equipmentPaths.has(d.src)),entry.id+": actual native equipment image draw, not merely the arm atlas");
+    for(const model of layout.items){const kit=m.modularWeaponKit(model.visual.id);if(!kit||model.offscreenByReference)continue;kits++;
       assert.ok(!r.draws.some(d=>d.src===kit.masterSrc),entry.id+": the master may not be duplicated behind native components");
       for(const part of kit.parts)assert.ok(r.requests.includes(part.src),entry.id+":"+part.id+": uses its authored component");
     }
@@ -206,6 +322,15 @@ test("the blade deployment flag does not fold unrelated gun assemblies and never
   const a=render(0),b=render(1);assert.deepEqual(a.draws,b.draws);assert.deepEqual(a.transforms,b.transforms);
   const blades=m.PRODUCED_ARSENAL.find(e=>e.binding.id==="wristblades"&&!m.modularWeaponKit(e.defaultAssetId)&&!e.visuals.some(v=>v.state==="folded"));assert.ok(blades);
   const r=recorder();m.drawFpsHandsV1(r.ctx,{...frame("wristblades",blades.id),bladeExtension:0},r.imageFor);assert.ok(!r.draws.some(d=>d.src===blades.visuals.find(v=>v.id===blades.defaultAssetId).src));
+});
+test("the native blade-extension flag excludes a complete extended psprite even when an explicit active state still says default or extended",()=>{
+  for(const state of [undefined,"default","extended"]){
+    const activeItem={kind:"weapon",id:"wristblades",...(state?{state}:{})};
+    const input={...frame("wristblades"),activeItem,bladeExtension:0},before=JSON.stringify(input);
+    const rig=m.resolveFpsHandsLayoutV1(input,1280,720);
+    assert.equal(rig.foreground,null,"retracted hardware must not borrow a pre-painted extended pair of blades");
+    assert.equal(JSON.stringify(input),before);
+  }
 });
 test("a real action moves the anatomical port while the legacy bow shares its nock, string and arrow origin",()=>{
   const idle=m.resolveFpsHandsLayoutV1(frame(),1280,720),hit=m.resolveFpsHandsLayoutV1({...frame(),attack:.5},1280,720);assert.ok(dist(idle.right.wrist,hit.right.wrist)>.05);

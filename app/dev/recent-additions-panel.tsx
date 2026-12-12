@@ -52,6 +52,11 @@ export default function RecentAdditionsPanel({ onSelect, disabled, filters, onFi
         {"destinationId" in item.action ? <button className={styles.action} type="button" disabled={disabled}
           data-dev-recent-launch={item.action.destinationId} onClick={() => "destinationId" in item.action && onSelect(item.action.destinationId, item.id)}>{item.action.label}<span aria-hidden="true">↗</span></button>
           : <Link className={styles.action} href={item.action.href} prefetch={false}>{item.action.label}<span aria-hidden="true">↗</span></Link>}
+        {item.access === "session" && item.alternateSession && <button className={styles.action} type="button" disabled={disabled}
+          data-dev-recent-launch={item.alternateSession.destinationId}
+          onClick={() => item.alternateSession && onSelect(item.alternateSession.destinationId, item.id)}>
+          {item.alternateSession.label}<span aria-hidden="true">↗</span>
+        </button>}
       </article>)}
     </div>
     {!!workstreams.length && <section className={styles.workstreams} aria-labelledby={`${id}-workstreams`} data-dev-workstreams>

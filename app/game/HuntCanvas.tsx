@@ -241,6 +241,9 @@ import { canUseHuntFixedPostV1, drawHuntFirstPersonV1, HUNT_FIXED_POST_ACTIONS_V
   projectHuntFirstPersonV1, type HuntFpsFrameV1, type HuntFpsPointV1 } from "./fps/huntFirstPersonV1";
 import { drawFpsHandsV1, fpsHandsAssetPathsV1, resolveFpsHandsLayoutV1, projectFpsHandsPointV1, type FpsHandsFrameV1 } from "./fps/fpsHandsV1";
 import { resolveFpsTargetingPresentationV1 } from "./fps/fpsTargetingPresentationV1";
+import { clearFpsHudBottomOcclusionV1, fpsHandsDiagnosticsV1, fpsHudBottomOcclusionV1,
+  measureFpsHudBottomOcclusionV1 } from "./fps/fpsHandsDiagnosticsV1";
+import { fpsBiomaskHudChargeBarV1 } from "./fps/fpsBiomaskHudV1";
 import type { FpsActiveItemV1 } from "./fps/fpsArsenalV1";
 import { createHuntAnnouncementQueueV78, enqueueHuntAnnouncementV78, advanceHuntAnnouncementQueueV78,
   type HuntAnnouncementQueueV78, type HuntAnnouncementPriorityV78 } from "./huntAnnouncementQueueV78";
@@ -10175,8 +10178,12 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
           : ["combistick", "sword"].includes(id) && mechanism ? mechanism.deployment < .5 ? "folded" : "extended" : undefined;
   const activeItem: FpsActiveItemV1 = gearId && !swing ? { kind: "gear", id: gearId }
     : { kind: "weapon", id: handsWeapon.id, modelId: handsModelId, state: stateForWeapon(handsWeapon.id) };
+  const treatment = p.medicompTreatment;
   const hands: FpsHandsFrameV1 = { appearance, weaponId: handsWeapon.id, modelId: handsModelId, seconds: state.elapsed,
     activeItem, targetingPose, vanishingPoint: { x: .5, y: camera.horizon / camera.height },
+    medicalAction: treatment && sampleMedicompV270(treatment) ? { kind: "medicomp",
+      phase: treatment.phase === "preparation" ? "prepare" : "apply",
+      progress: clamp(1 - treatment.remainingSeconds / MEDICOMP_PHASE_SECONDS[treatment.phase], 0, 1) } : null,
     aim: { ...(targetingPose.aimNormalized ?? (fireProjection ? { x: fireProjection.x / camera.width, y: fireProjection.y / camera.height } : { x: .5, y: camera.horizon / camera.height })),
       depth: fireProjection ? fireProjection.depth / NATIVE_FPS_PIXELS_PER_METRE_V1 : 80, locked: targetingPose.phase === "locked" },
     attack: swing && swingDuration > 0 ? clamp(elapsedSwing / swingDuration, 0, 1) : gearId ? gearAttack : p.attackFlash > 0 ? .4 : 0,
@@ -10202,12 +10209,15 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
         state.purgeConsoleNodes.filter(node => node.recovered).length + "/3 CONSOLES COUPÉES"]
         : state.boss.active && state.boss.alive ? [activeBossPhase(mission, state.boss)?.label ?? ""] : []),
     ].filter(Boolean) : undefined,
-    hud: { width: camera.width, height: camera.height, maskId: appearance.biomaskId,
+    hud: { width: camera.width, height: camera.height,
+      insetBottom: fpsHudBottomOcclusionV1(context.canvas, camera.width, camera.height).insetBottom,
+      maskId: appearance.biomaskId,
       worn: p.maskOn && !!appearance.biomaskId, vision: huntBiomaskVisionV1(state),
       zoom, fixed: presentation.mode === "fixed", reticle: fireProjection ?? aim, health: p.health, maxHealth: p.maxHealth,
       energy: p.energy, maxEnergy: p.maxEnergy, stamina: p.stamina, maxStamina: p.maxStamina,
       weaponName: heldName, ammo: heldAmmo,
       charge: !gearId && profile.canCharge ? equippedCharge : null,
+      chargeWeapon: !gearId && weapon.id === "plasma-caster" ? "plasma-caster" : undefined,
       heat: !gearId && profile.heatPerUse > 0 && mechanism ? clamp(mechanism.heat / 100, 0, 1) : null, cloaked: p.cloaked,
       laser: { active: laserActive, colors: [laserColor, laserColor, laserColor] },
       plasmaLock, targetingPose,
@@ -20532,6 +20542,8 @@ export default function HuntCanvas({
   const pauseForHostRef=useRef<()=>void>(()=>undefined);
   const huntRootRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const fpsAnnouncementRef = useRef<HTMLDivElement | null>(null);
+  const fpsCaptionRef = useRef<HTMLDivElement | null>(null);
   const huntDialogRef = useRef<HTMLDivElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const finishRef = useRef(onFinish);
@@ -20612,6 +20624,20 @@ export default function HuntCanvas({
   const firstPersonChoiceRefV1 = useRef<(mode: HuntFirstPersonModeV1) => void>(() => undefined);
   const firstPersonOpticsRefV1 = useRef<(direction: -1 | 0 | 1) => void>(() => undefined);
   const [ui, setUi] = useState<UiSnapshot>(EMPTY_UI);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const measure = () => measureFpsHudBottomOcclusionV1(canvas, [
+      { name: "announcement", element: fpsAnnouncementRef.current },
+      { name: "mimicry-caption", element: fpsCaptionRef.current },
+    ]);
+    const observer = new ResizeObserver(measure);
+    observer.observe(canvas);
+    if (fpsAnnouncementRef.current) observer.observe(fpsAnnouncementRef.current);
+    if (fpsCaptionRef.current) observer.observe(fpsCaptionRef.current);
+    measure();
+    return () => { observer.disconnect(); clearFpsHudBottomOcclusionV1(canvas); };
+  }, [ui.message, ui.mimicryCaptionV275, ui.paused, firstPersonModeV1]);
   const [assetsReady, setAssetsReady] = useState(false);
   const [authoredAssetErrorsV1, setAuthoredAssetErrorsV1] = useState<readonly string[]>([]);
   const [surfaceShipReady, setSurfaceShipReady] = useState(false);
@@ -22379,6 +22405,14 @@ export default function HuntCanvas({
             plasmaLock: view.hud?.plasmaLock ? { ...view.hud.plasmaLock, point: { ...view.hud.plasmaLock.point } } : null,
             aimDistance: view.hud?.aimDistance ?? null, targetingPose: view.hud?.targetingPose ?? null,
             activeItem: view.hands?.activeItem ?? null, handsAim: view.hands?.aim ?? null,
+            hudFrame: view.hud ? structuredClone(view.hud) : null,
+            hudChargeBar: view.hud ? fpsBiomaskHudChargeBarV1(view.hud) : null,
+            hudOcclusion: fpsHudBottomOcclusionV1(canvas, view.camera.width, view.camera.height),
+            health: game.player.health, maxHealth: game.player.maxHealth, medicomps: game.player.medicomps,
+            weaponChargeSeconds: game.player.weaponChargeSeconds,
+            medicompTreatment: game.player.medicompTreatment ? { ...game.player.medicompTreatment } : null,
+            medicalAction: view.hands?.medicalAction ? { ...view.hands.medicalAction } : null,
+            grips: view.hands ? fpsHandsDiagnosticsV1(view.hands, view.camera.width, view.camera.height) : null,
             bore: (() => { if (!view.hands) return []; const layout = resolveFpsHandsLayoutV1(view.hands, view.camera.width, view.camera.height);
               return layout.items.filter(item => item.boreRear && item.muzzle).map(item => ({ id: item.visual.id,
                 rear: projectFpsHandsPointV1(item.boreRear!, layout.camera), muzzle: projectFpsHandsPointV1(item.muzzle!, layout.camera) })); })() };
@@ -23325,13 +23359,13 @@ export default function HuntCanvas({
           </div>
         ) : null}
 
-        {ui.mimicryCaptionV275 && !ui.paused && <div role="status" aria-live="polite" data-mimicry-caption-v275
+        {ui.mimicryCaptionV275 && !ui.paused && <div ref={fpsCaptionRef} role="status" aria-live="polite" data-mimicry-caption-v275
           style={{position:"absolute",left:"50%",bottom:86,transform:"translateX(-50%)",padding:"7px 14px",borderRadius:6,
             background:"#071311df",color:"#c2efdf",fontSize:13,pointerEvents:"none",maxWidth:"85%",textAlign:"center"}}>
           {ui.mimicryCaptionV275}
         </div>}
         {ui.message ? (
-          <div style={styles.message} aria-live="polite">
+          <div ref={fpsAnnouncementRef} style={styles.message} aria-live="polite" data-hunt-fps-announcement>
             {missionActionTextV78(ui.message, {
               scan: `${controlActionShortcut("hunt.scan", activeBindings)} / LB`,
               interact: `${controlActionShortcut("hunt.interact", activeBindings)} / B`,

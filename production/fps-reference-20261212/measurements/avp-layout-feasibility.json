@@ -1,0 +1,1037 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "source": "/game/assets/fps/reference-v1/avp-rifle.png",
+      "sourceSha256": "ba1906ac8db41a2a8f8de8c80ef608e8501f7b965012dbd8fc955d3dff1f64d7",
+      "width": 640,
+      "height": 480,
+      "sourceAim": [
+        364,
+        681
+      ],
+      "rotationRadians": 0.3,
+      "aimPixels": [
+        320.0,
+        211.2
+      ],
+      "margin": 7.384615384615385,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.434,
+        0.488
+      ],
+      "segmentScaleInterval": [
+        0.434,
+        0.488
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.488,
+        "hands": {
+          "left": {
+            "grip": [
+              340.99126112460414,
+              353.0592751017665
+            ],
+            "wrist": [
+              259.0274269529987,
+              388.49184904001675
+            ],
+            "cutBoundary": [
+              [
+                37.81485730006807,
+                522.3454358711035
+              ],
+              [
+                27.143031597113804,
+                556.8445471664074
+              ],
+              [
+                169.335314638569,
+                600.8297747258813
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              410.8830929010128,
+              472.24497549798934
+            ],
+            "wrist": [
+              449.97817524452716,
+              552.2768675945395
+            ],
+            "cutBoundary": [
+              [
+                382.39063709740515,
+                666.7355091346665
+              ],
+              [
+                504.06993504435525,
+                704.375326816708
+              ],
+              [
+                521.6640260681448,
+                647.498413600126
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/avp-rifle.png",
+      "sourceSha256": "ba1906ac8db41a2a8f8de8c80ef608e8501f7b965012dbd8fc955d3dff1f64d7",
+      "width": 1280,
+      "height": 720,
+      "sourceAim": [
+        364,
+        681
+      ],
+      "rotationRadians": 0.3,
+      "aimPixels": [
+        640.0,
+        316.8
+      ],
+      "margin": 11.076923076923077,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.65,
+        0.733
+      ],
+      "segmentScaleInterval": [
+        0.65,
+        0.733
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.733,
+        "hands": {
+          "left": {
+            "grip": [
+              671.5299065662599,
+              529.8796078885141
+            ],
+            "wrist": [
+              548.4161966322706,
+              583.1010765293695
+            ],
+            "cutBoundary": [
+              [
+                216.14403770686454,
+                784.1557469129486
+              ],
+              [
+                200.1144306571402,
+                835.9751087560999
+              ],
+              [
+                413.6942328485063,
+                902.0430837583422
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              776.5108751976278,
+              708.9023914754634
+            ],
+            "wrist": [
+              835.2336115865542,
+              829.114229399175
+            ],
+            "cutBoundary": [
+              [
+                733.7138053122909,
+                1001.0367381059643
+              ],
+              [
+                916.4820950563778,
+                1057.573595402965
+              ],
+              [
+                942.9092850572749,
+                972.1416745264187
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/avp-rifle.png",
+      "sourceSha256": "ba1906ac8db41a2a8f8de8c80ef608e8501f7b965012dbd8fc955d3dff1f64d7",
+      "width": 390,
+      "height": 844,
+      "sourceAim": [
+        364,
+        681
+      ],
+      "rotationRadians": 0.3,
+      "aimPixels": [
+        195.0,
+        371.36
+      ],
+      "margin": 8.0,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.658,
+        0.868
+      ],
+      "segmentScaleInterval": [
+        0.608,
+        0.868
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.658,
+        "hands": {
+          "left": {
+            "grip": [
+              223.3037906147326,
+              562.6374651986935
+            ],
+            "wrist": [
+              112.78698142433022,
+              610.4133538285472
+            ],
+            "cutBoundary": [
+              [
+                -185.4873440503181,
+                790.8962639409554
+              ],
+              [
+                -199.87681395307203,
+                837.4135082694593
+              ],
+              [
+                -8.150333950454126,
+                896.7214585443236
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              317.54318673948035,
+              723.3427743395021
+            ],
+            "wrist": [
+              370.25745760430095,
+              831.2546288467356
+            ],
+            "cutBoundary": [
+              [
+                279.12508034855034,
+                985.5861578086283
+              ],
+              [
+                443.1926583180036,
+                1036.3382070602333
+              ],
+              [
+                466.9158384279493,
+                959.6476150591863
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/avp-computer.png",
+      "sourceSha256": "953d8b160cfe7c73d0ba9c8ada4fd2b435d0c136ed2bd6eff8f88e1a4142c578",
+      "width": 640,
+      "height": 480,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        320.0,
+        211.2
+      ],
+      "margin": 7.384615384615385,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.356,
+        0.391
+      ],
+      "segmentScaleInterval": [
+        0.356,
+        0.391
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.391,
+        "hands": {
+          "left": {
+            "grip": [
+              285.201,
+              280.407
+            ],
+            "wrist": [
+              235.54399999999998,
+              319.507
+            ],
+            "cutBoundary": [
+              [
+                119.80799999999999,
+                514.616
+              ],
+              [
+                119.80799999999999,
+                576.7850000000001
+              ],
+              [
+                217.558,
+                576.7850000000001
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              341.505,
+              471.997
+            ],
+            "wrist": [
+              417.75,
+              504.45
+            ],
+            "cutBoundary": [
+              [
+                389.598,
+                576.7850000000001
+              ],
+              [
+                519.801,
+                576.7850000000001
+              ],
+              [
+                519.801,
+                573.2660000000001
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/avp-computer.png",
+      "sourceSha256": "953d8b160cfe7c73d0ba9c8ada4fd2b435d0c136ed2bd6eff8f88e1a4142c578",
+      "width": 1280,
+      "height": 720,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        640.0,
+        316.8
+      ],
+      "margin": 11.076923076923077,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.534,
+        0.587
+      ],
+      "segmentScaleInterval": [
+        0.534,
+        0.587
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.587,
+        "hands": {
+          "left": {
+            "grip": [
+              587.7570000000001,
+              420.699
+            ],
+            "wrist": [
+              513.208,
+              479.399
+            ],
+            "cutBoundary": [
+              [
+                339.456,
+                772.312
+              ],
+              [
+                339.456,
+                865.645
+              ],
+              [
+                486.206,
+                865.645
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              672.285,
+              708.329
+            ],
+            "wrist": [
+              786.75,
+              757.05
+            ],
+            "cutBoundary": [
+              [
+                744.486,
+                865.645
+              ],
+              [
+                939.957,
+                865.645
+              ],
+              [
+                939.957,
+                860.3620000000001
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/avp-computer.png",
+      "sourceSha256": "953d8b160cfe7c73d0ba9c8ada4fd2b435d0c136ed2bd6eff8f88e1a4142c578",
+      "width": 390,
+      "height": 844,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        195.0,
+        371.36
+      ],
+      "margin": 8.0,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.62,
+        0.696
+      ],
+      "segmentScaleInterval": [
+        0.515,
+        0.696
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.62,
+        "hands": {
+          "left": {
+            "grip": [
+              139.82,
+              481.1
+            ],
+            "wrist": [
+              61.08000000000001,
+              543.1
+            ],
+            "cutBoundary": [
+              [
+                -122.44,
+                852.48
+              ],
+              [
+                -122.44,
+                951.0600000000001
+              ],
+              [
+                32.56,
+                951.0600000000001
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              229.1,
+              784.9000000000001
+            ],
+            "wrist": [
+              350.0,
+              836.36
+            ],
+            "cutBoundary": [
+              [
+                305.36,
+                951.0600000000001
+              ],
+              [
+                511.82,
+                951.0600000000001
+              ],
+              [
+                511.82,
+                945.48
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/avp-wristblades.png",
+      "sourceSha256": "103ad330416c925b417b8f022a8eb6f14034fb010f66c788c1041c239931d34b",
+      "width": 640,
+      "height": 480,
+      "sourceAim": [
+        450,
+        720
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        320.0,
+        211.2
+      ],
+      "margin": 7.384615384615385,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.359,
+        0.757
+      ],
+      "segmentScaleInterval": [
+        0.359,
+        0.757
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.625,
+        "hands": {
+          "left": {
+            "grip": [
+              217.5,
+              426.825
+            ],
+            "wrist": [
+              162.5,
+              506.2
+            ],
+            "cutBoundary": [
+              [
+                38.75,
+                692.45
+              ],
+              [
+                38.75,
+                720.575
+              ],
+              [
+                188.125,
+                720.575
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              379.375,
+              391.825
+            ],
+            "wrist": [
+              443.125,
+              467.45
+            ],
+            "cutBoundary": [
+              [
+                478.125,
+                720.575
+              ],
+              [
+                678.125,
+                720.575
+              ],
+              [
+                678.125,
+                698.075
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/avp-wristblades.png",
+      "sourceSha256": "103ad330416c925b417b8f022a8eb6f14034fb010f66c788c1041c239931d34b",
+      "width": 1280,
+      "height": 720,
+      "sourceAim": [
+        450,
+        720
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        640.0,
+        316.8
+      ],
+      "margin": 11.076923076923077,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.539,
+        1.136
+      ],
+      "segmentScaleInterval": [
+        0.539,
+        1.136
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 1.136,
+        "hands": {
+          "left": {
+            "grip": [
+              453.696,
+              708.72
+            ],
+            "wrist": [
+              353.728,
+              852.992
+            ],
+            "cutBoundary": [
+              [
+                128.80000000000007,
+                1191.52
+              ],
+              [
+                128.80000000000007,
+                1242.6399999999999
+              ],
+              [
+                400.30400000000003,
+                1242.6399999999999
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              747.92,
+              645.104
+            ],
+            "wrist": [
+              863.7919999999999,
+              782.56
+            ],
+            "cutBoundary": [
+              [
+                927.4079999999999,
+                1242.6399999999999
+              ],
+              [
+                1290.9279999999999,
+                1242.6399999999999
+              ],
+              [
+                1290.9279999999999,
+                1201.744
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/avp-wristblades.png",
+      "sourceSha256": "103ad330416c925b417b8f022a8eb6f14034fb010f66c788c1041c239931d34b",
+      "width": 390,
+      "height": 844,
+      "sourceAim": [
+        450,
+        720
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        195.0,
+        371.36
+      ],
+      "margin": 8.0,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.625,
+        0.952
+      ],
+      "segmentScaleInterval": [
+        0.59,
+        0.952
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.625,
+        "hands": {
+          "left": {
+            "grip": [
+              92.5,
+              586.985
+            ],
+            "wrist": [
+              37.5,
+              666.36
+            ],
+            "cutBoundary": [
+              [
+                -86.25,
+                852.61
+              ],
+              [
+                -86.25,
+                880.735
+              ],
+              [
+                63.125,
+                880.735
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              254.375,
+              551.985
+            ],
+            "wrist": [
+              318.125,
+              627.61
+            ],
+            "cutBoundary": [
+              [
+                353.125,
+                880.735
+              ],
+              [
+                553.125,
+                880.735
+              ],
+              [
+                553.125,
+                858.235
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/avp-medicomp.png",
+      "sourceSha256": "cd58272ba33140c11f87c2eb44cdbe57309d8c39d5ea50234fe49a122b865954",
+      "width": 640,
+      "height": 480,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        320.0,
+        211.2
+      ],
+      "margin": 7.384615384615385,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.312,
+        0.759
+      ],
+      "segmentScaleInterval": [
+        0.312,
+        0.759
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.625,
+        "hands": {
+          "left": {
+            "grip": [
+              233.125,
+              425.575
+            ],
+            "wrist": [
+              155.0,
+              513.075
+            ],
+            "cutBoundary": [
+              [
+                0.0,
+                789.325
+              ],
+              [
+                0.0,
+                795.575
+              ],
+              [
+                153.75,
+                795.575
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              405.0,
+              426.2
+            ],
+            "wrist": [
+              490.625,
+              513.075
+            ],
+            "cutBoundary": [
+              [
+                486.875,
+                795.575
+              ],
+              [
+                639.375,
+                795.575
+              ],
+              [
+                639.375,
+                766.2
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/avp-medicomp.png",
+      "sourceSha256": "cd58272ba33140c11f87c2eb44cdbe57309d8c39d5ea50234fe49a122b865954",
+      "width": 1280,
+      "height": 720,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        640.0,
+        316.8
+      ],
+      "margin": 11.076923076923077,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.467,
+        1.139
+      ],
+      "segmentScaleInterval": [
+        0.467,
+        1.139
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 1.139,
+        "hands": {
+          "left": {
+            "grip": [
+              481.679,
+              707.4770000000001
+            ],
+            "wrist": [
+              339.304,
+              866.9370000000001
+            ],
+            "cutBoundary": [
+              [
+                56.831999999999994,
+                1370.375
+              ],
+              [
+                56.831999999999994,
+                1381.7649999999999
+              ],
+              [
+                337.026,
+                1381.7649999999999
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              794.904,
+              708.616
+            ],
+            "wrist": [
+              950.947,
+              866.9370000000001
+            ],
+            "cutBoundary": [
+              [
+                944.113,
+                1381.7649999999999
+              ],
+              [
+                1222.029,
+                1381.7649999999999
+              ],
+              [
+                1222.029,
+                1328.232
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    },
+    {
+      "source": "/game/assets/fps/reference-v1/avp-medicomp.png",
+      "sourceSha256": "cd58272ba33140c11f87c2eb44cdbe57309d8c39d5ea50234fe49a122b865954",
+      "width": 390,
+      "height": 844,
+      "sourceAim": [
+        512,
+        600
+      ],
+      "rotationRadians": 0,
+      "aimPixels": [
+        195.0,
+        371.36
+      ],
+      "margin": 8.0,
+      "scope": "Grid1e-3 feasibility only. In-game scale solver and visual composition are not qualified by this mathematical study.",
+      "conservativeScaleInterval": [
+        0.542,
+        0.952
+      ],
+      "segmentScaleInterval": [
+        0.515,
+        0.952
+      ],
+      "chosenClosestToWidthBase": {
+        "scale": 0.542,
+        "hands": {
+          "left": {
+            "grip": [
+              119.66199999999999,
+              557.2660000000001
+            ],
+            "wrist": [
+              51.91199999999998,
+              633.146
+            ],
+            "cutBoundary": [
+              [
+                -82.50400000000002,
+                872.71
+              ],
+              [
+                -82.50400000000002,
+                878.1300000000001
+              ],
+              [
+                50.828,
+                878.1300000000001
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          },
+          "right": {
+            "grip": [
+              268.712,
+              557.808
+            ],
+            "wrist": [
+              342.966,
+              633.146
+            ],
+            "cutBoundary": [
+              [
+                339.714,
+                878.1300000000001
+              ],
+              [
+                471.96200000000005,
+                878.1300000000001
+              ],
+              [
+                471.96200000000005,
+                852.6560000000001
+              ]
+            ],
+            "gripVisible": true,
+            "allCutVerticesOutsideOneEdge": true,
+            "completeCutSegmentsOutside": true
+          }
+        },
+        "conservativePass": true,
+        "segmentPass": true
+      }
+    }
+  ]
+}

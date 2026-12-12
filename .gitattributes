@@ -31,3 +31,9 @@ production/modular-weapons-20261207/qa/continuation-20261208/tests-before-modula
 
 # Illustrated production document: preserve PDF bytes and use binary diffs.
 docs/campagne/amengi/BIBLE_AMENGI.pdf binary
+
+# Preserve the exact vinext logs and their recorded digests, including final spaces.
+production/fps-grips-20261210/checks-attempt-01/source-build.log -text -whitespace
+production/fps-grips-20261210/checks-attempt-02/source-build.log -text -whitespace
+production/fps-reference-20261212/checks-attempt-01/source-build.log -text -whitespace
+production/fps-reference-20261212/source-build.log -text -whitespace

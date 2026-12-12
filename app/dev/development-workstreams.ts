@@ -485,17 +485,29 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
   },
   {
     "id": "fps-followup",
-    "title": "FPS · Apparence des mains et ordinateur de poignet",
-    "summary": "Consulter le travail de cadrage sur les prises en main et le poignet.",
+    "title": "FPS · Mains Classic, AvP et Feral",
+    "summary": "Comparer les trois familles de mains, la posture au poignet et les soins. Douze illustrations couvrent quatre poses par famille.",
     "keywords": [
+      "Classic",
+      "AvP",
+      "Feral",
+      "familles",
       "mains",
+      "prises",
+      "avant-bras",
       "ordinateur",
-      "poignet"
+      "poignet",
+      "Wristcomp",
+      "Médicomp",
+      "lames",
+      "Broken Tusk",
+      "charge",
+      "portrait"
     ],
     "commit": "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8",
     "pullRequest": 323,
-    "status": "draft",
-    "scope": "Le parcours Vey correspond au premier jalon. Les variantes plus récentes restent rattachées à cette révision."
+    "status": "composed",
+    "scope": "Le corps Feral est prioritaire. Sur les autres corps, l’armure AvP sélectionne les mains AvP. Les autres associations utilisent Classic. Les vues complètes sont limitées aux modèles et aux actions compatibles. Les 98 cellules de prise se répartissent sur 14 images. Le cadrage en portrait et la fidélité artistique restent à revoir."
   },
   {
     "id": "wolf-articulation",

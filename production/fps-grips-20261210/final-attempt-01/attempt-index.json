@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "REJECTED_FINAL_ATTEMPT_PORTRAIT_TALL_RIFLE_CUT",
+  "goalSatisfied": false,
+  "reason": "Broken Tusk at390x844, idle, real VP(0.5,0.44), exposes the source cut at y813.08 in an844px viewport; bounded pose reports unresolved. Existing8px criterion preserved.",
+  "reports": [
+    {
+      "report": "production/fps-grips-20261210/final-attempt-01/gallery-anatomies/browser-report.json",
+      "status": "PASS_TECHNICAL_PRESENTATIONS_NOT_GAME_ACTIONS",
+      "checks": 6,
+      "changedInputs": [],
+      "changedAssets": [],
+      "goalSatisfied": false
+    },
+    {
+      "report": "production/fps-grips-20261210/final-attempt-01/native-mobile/browser-report.json",
+      "status": "PASS_NATIVE_TECHNICAL_INPUT_WITNESSES_VISUAL_REVIEW_SEPARATE",
+      "checks": 7,
+      "changedInputs": [],
+      "changedAssets": [],
+      "goalSatisfied": false
+    },
+    {
+      "report": "production/fps-grips-20261210/final-attempt-01/gallery-classic/browser-report.json",
+      "status": "PASS_TECHNICAL_PRESENTATIONS_NOT_GAME_ACTIONS",
+      "checks": 17,
+      "changedInputs": [],
+      "changedAssets": [],
+      "goalSatisfied": false
+    },
+    {
+      "report": "production/fps-grips-20261210/final-attempt-01/native-fixed-portrait/browser-report.json",
+      "status": "PASS_NATIVE_TECHNICAL_INPUT_WITNESSES_VISUAL_REVIEW_SEPARATE",
+      "checks": 7,
+      "changedInputs": [],
+      "changedAssets": [],
+      "goalSatisfied": false
+    },
+    {
+      "report": "production/fps-grips-20261210/final-attempt-01/gallery-portrait/browser-report.json",
+      "status": "FAIL",
+      "checks": 5,
+      "changedInputs": [],
+      "changedAssets": [],
+      "goalSatisfied": false
+    },
+    {
+      "report": "production/fps-grips-20261210/final-attempt-01/isles/browser-report.json",
+      "status": "PASS_SCOPED_UI_WITNESSES_VISUAL_REVIEW_SEPARATE",
+      "checks": 6,
+      "changedInputs": [],
+      "changedAssets": [],
+      "goalSatisfied": false
+    }
+  ],
+  "qualification": "These reports are preserved evidence of the pre-fix source. A new final source needs a fresh final run, including host bundles."
+}

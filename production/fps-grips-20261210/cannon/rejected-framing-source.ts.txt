@@ -1,0 +1,33 @@
+import type { FpsArsenalVisualV1 } from "./fpsArsenalV1";
+
+export interface FpsCannonFramingV1 {
+  readonly origin: Readonly<{ x: number; y: number; z: number }>;
+  readonly length: number;
+  readonly roll: number;
+  /** A bounded rendering of the existing source, never a newly authored POV. */
+  readonly presentation: "bounded-native-source-study";
+  readonly requiresNewPovArt: true;
+}
+interface SourcePort { readonly length: number; readonly x: number; readonly y: number; readonly roll: number }
+const sources: Readonly<Record<string, SourcePort>> = Object.freeze({
+  "legacy-caster": Object.freeze({ length: .22, x: .36, y: -.06, roll: -1.10 }),
+  "jungle-plasmacaster-barrel": Object.freeze({ length: .20, x: .325, y: -.06, roll: -.50 }),
+  "city-plasma-caster": Object.freeze({ length: .40, x: .325, y: -.04, roll: -1.10 }),
+});
+
+/** Relative eye-camera framing, not a physical dimension or source-image repair.
+ * Keep each inspected source identity and its measured bore. Reduce the former
+ * huge mount footprint; do not present a side image as a reconstructed rear view.
+ * Unknown source proportions retain their old path until individually inspected.
+ */
+export function fpsCannonFramingV1(visual: Pick<FpsArsenalVisualV1, "id" | "registration">,
+  viewport: Readonly<{ width: number; height: number }>): FpsCannonFramingV1 | null {
+  if (!visual || visual.registration?.anchor !== "shoulder-cannon" || !Object.hasOwn(sources, visual.id) ||
+    !Number.isFinite(viewport.width) || !Number.isFinite(viewport.height) || viewport.width <= 0 || viewport.height <= 0) return null;
+  const port = sources[visual.id], side = visual.registration.shoulderBone === "armBackUpper" ? 1 : -1;
+  // Keep the rear attachment left/right of the viewport as the vertical field
+  // grows. This ratio is DPR-invariant; optics cannot enlarge the viewmodel.
+  const portrait = Math.min(1, Math.max(0, (viewport.height / viewport.width - .75) / 1.1));
+  return { origin: { x: side * (port.x - .08 * portrait), y: port.y, z: .35 }, length: port.length,
+    roll: port.roll * -side, presentation: "bounded-native-source-study", requiresNewPovArt: true };
+}

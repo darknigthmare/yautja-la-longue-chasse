@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "derived-technical-contact-sheet",
+  "file": "production/fps-grips-20261210/previews/classic-composition-02/grips.png",
+  "sha256": "3266ff7ab7aac9582322058c7ef9a51e576d3f8092529e686881dc9c75e70595",
+  "sourceReport": "production/fps-grips-20261210/classic-composition-02/browser-report.json",
+  "sourceReportSha256": "1847fa44e80bccc5482042cf144185fae0b53b1bcf57888e7be3cb42978bc77b",
+  "generator": "scripts/qa-fps-grips-contact-sheet-20261210.mjs",
+  "generatorSha256": "d36c65219ca1c28d5bf950dd0f9514d0a8bd5f6a019079cb229771c7d4160cda",
+  "sources": [
+    {
+      "file": "production/fps-grips-20261210/classic-composition-02/grip-weapon-combistick-classic-desktop-rest-idle-default.png",
+      "sha256": "6455204f07036f3d4f84077ebded5ce49a36f53574813d2d49adaa0b1abc622d",
+      "selected": "weapon:combistick",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/classic-composition-02/grip-weapon-sword-classic-desktop-rest-idle-default.png",
+      "sha256": "241a26b7005b3bb3fe937bae58d62337c2a5a86f2aecbfe1d8bb360e228effdd",
+      "selected": "weapon:sword",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/classic-composition-02/grip-weapon-smart-disc-classic-desktop-rest-idle-default.png",
+      "sha256": "8abc6dfef71bb71a122850690bb4d7c7c5595e94213530eacceee37cb868c81e",
+      "selected": "weapon:smart-disc",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/classic-composition-02/grip-weapon-yautja-bow-classic-desktop-rest-idle-default.png",
+      "sha256": "b99cb41d2cd00e2bdc037e6fa714e489edaf871d48d356571d371b191a1b3137",
+      "selected": "weapon:yautja-bow",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    }
+  ],
+  "scope": "Unmodified raw captures resized without aspect-ratio distortion in a labelled comparison sheet. Not new game art, played attacks, ownership, or artistic certification."
+}

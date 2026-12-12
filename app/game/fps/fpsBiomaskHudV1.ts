@@ -22,6 +22,8 @@ export interface FpsBiomaskHudFrameV1 {
   height: number;
   /** Screen area reserved above the HUD, in backing-store pixels. Does not move the aim point. */
   insetTop?: number;
+  /** Bottom UI reservation in backing-store pixels, applied only to the lower charge rail. */
+  insetBottom?: number;
   maskId?: string | null;
   worn: boolean;
   jammed?: boolean;
@@ -42,6 +44,8 @@ export interface FpsBiomaskHudFrameV1 {
   ammo: number | null;
   /** Actual action charge and heat, normalized 0..1; null omits an unmeasured channel. */
   charge: number | null;
+  /** Explicit host identity of the selected charge channel. A name or lock never grants it. */
+  chargeWeapon?: "plasma-caster";
   heat: number | null;
   cloaked: boolean;
   laser?: Readonly<FpsBiomaskLaserV1>;
@@ -102,6 +106,24 @@ export function fpsBiomaskHudReadoutBottomV1(frame: Readonly<FpsBiomaskHudFrameV
   const layout = readoutLayoutV1(frame);
   if (!layout || layout.verticalScale <= 0) return null;
   return layout.insetTop + (frame.jammed ? 26 : layout.readoutUnits) * layout.verticalScale;
+}
+
+/** Small charge rail in the open lower centre, separate from the upper readout band.
+ * Its fill is the native weapon charge, including a known empty rail at zero.
+ * No charge, release, cancellation, pause or acquisition clock is owned here.
+ */
+export function fpsBiomaskHudChargeBarV1(frame: Readonly<FpsBiomaskHudFrameV1>) {
+  const layout = readoutLayoutV1(frame);
+  if (!layout || frame.jammed || frame.chargeWeapon !== "plasma-caster" || !finite(frame.charge)) return null;
+  const { scale, margin } = layout;
+  const width = Math.min(188 * scale, frame.width * .46), height = 3 * scale;
+  const insetBottom = finite(frame.insetBottom) ? Math.min(frame.height, Math.max(0, frame.insetBottom)) : 0;
+  const y = frame.height - margin - 8 * scale - insetBottom;
+  // An excessive host reservation cannot push the rail and its glow into the
+  // upper readouts. Omit only this rail when its lower-half space is exhausted.
+  if (y - 6 * scale < frame.height * .5) return null;
+  return { x: (frame.width - width) / 2, y,
+    width, height, scale, ratio: unit(frame.charge), ticks: 8 };
 }
 
 /** Deterministic, read-only Canvas overlay. Numeric gauges are game telemetry, not film glyph translations. */
@@ -224,6 +246,32 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
     if (laserKnown) {
       text(laserActive ? "LASER ACTIF" : "LASER ÉTEINT", margin, status + 18 * verticalScale, column, palette.dim, 9 * verticalScale);
       if (hasLock && targeting.progress !== null) text(targeting.phase === "locked" && targeting.progress === 1 ? "VERROUILLÉ" : `ACQUISITION ${Math.floor(targeting.progress * 100)} %`, right, status + 18 * verticalScale, column);
+    }
+    // The wrist-commanded cannon keeps a compact charge rail below its hands.
+    // Purple is a game UI accent adapted from the supplied FPS reference; the
+    // marks carry no invented glyph translation or ready/lock assertion.
+    const chargeBar = fpsBiomaskHudChargeBarV1(frame);
+    if (chargeBar) {
+      ctx.save();
+      try {
+        const { x, y, width: barWidth, height: barHeight, scale: barScale, ratio, ticks } = chargeBar;
+        const ink = "#b3a0ff";
+        ctx.shadowColor = "rgba(0,0,0,.95)";
+        ctx.shadowBlur = 3 * barScale;
+        ctx.shadowOffsetY = barScale;
+        ctx.fillStyle = ink;
+        ctx.globalAlpha = .24;
+        ctx.fillRect(x, y, barWidth, barHeight);
+        ctx.globalAlpha = 1;
+        if (ratio > 0) ctx.fillRect(x, y, barWidth * ratio, barHeight);
+        ctx.lineWidth = Math.max(.5, barScale);
+        for (let i = 0; i <= ticks; i++) {
+          const tickX = x + barWidth * i / ticks;
+          line([[tickX, y - 2 * barScale], [tickX, y + barHeight + 2 * barScale]], ink, 0);
+        }
+      } finally {
+        ctx.restore();
+      }
     }
     // The reticle keeps its physical size and position independently of reserved UI space.
     ctx.lineWidth = Math.max(.5, scale);

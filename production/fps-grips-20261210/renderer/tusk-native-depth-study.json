@@ -1,0 +1,137 @@
+{
+  "scope": "Counterfactual constant physical stance per same weapon, anatomical source size .52 unchanged and native attack +.18depth unchanged. Not production capture.",
+  "results": [
+    {
+      "depth": 0.54,
+      "w": 1280,
+      "h": 720,
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 33.230769230769226,
+        "y": 11.076923076923077
+      }
+    },
+    {
+      "depth": 0.54,
+      "w": 390,
+      "h": 844,
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": -32,
+        "y": 72
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 1280,
+      "h": 720,
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.6,
+      "w": 390,
+      "h": 844,
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": -64,
+        "y": 80
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 1280,
+      "h": 720,
+      "status": "authored",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.65,
+      "w": 390,
+      "h": 844,
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 79.36171629502087,
+        "y": 112
+      }
+    },
+    {
+      "depth": 0.7,
+      "w": 1280,
+      "h": 720,
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": -11.076923076923077,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.7,
+      "w": 390,
+      "h": 844,
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 75.94906196007645,
+        "y": 109.24714046244708
+      }
+    },
+    {
+      "depth": 0.75,
+      "w": 1280,
+      "h": 720,
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 11.076923076923077
+      }
+    },
+    {
+      "depth": 0.75,
+      "w": 390,
+      "h": 844,
+      "status": "unresolved",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "depth": 0.8,
+      "w": 1280,
+      "h": 720,
+      "status": "viewport-adjusted",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 11.076923076923077
+      }
+    },
+    {
+      "depth": 0.8,
+      "w": 390,
+      "h": 844,
+      "status": "unresolved",
+      "forward": true,
+      "adjustment": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ]
+}

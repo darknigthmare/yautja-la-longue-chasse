@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "status": "generated-unvalidated",
+  "depiction": "original-viewmodel-study-not-certified-1to1",
+  "src": "/game/assets/fps/reference-v1/feral-computer.png",
+  "width": 1024,
+  "height": 1536,
+  "crop": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "bytes": 1724071,
+  "sha256": "21c2891053d2e982bf01288882493057f1f149702fdcf201ce6563e162b3d749",
+  "originalGenerationPath": "/workspace/generated_images/exec-9d1f4713-233e-455c-909c-0200e441c4ea.png",
+  "byteIdenticalToGeneration": true,
+  "alphaAudit": {
+    "thresholdForCompleteVisibleCuts": 16,
+    "transparentPixels": 1156241,
+    "alphaGe200Pixels": 398950,
+    "maxAlpha": 254,
+    "edgeRanges": {
+      "16": {
+        "left": [
+          [
+            1429,
+            1535
+          ]
+        ],
+        "right": [],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            264
+          ],
+          [
+            701,
+            1011
+          ]
+        ]
+      },
+      "200": {
+        "left": [
+          [
+            1433,
+            1535
+          ]
+        ],
+        "right": [],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            263
+          ],
+          [
+            702,
+            1010
+          ]
+        ]
+      }
+    },
+    "actualBorderPixelsAtThreshold": 682,
+    "unrepresentedBorderPixels": 0
+  },
+  "family": "feral",
+  "mode": "wrist-computer",
+  "sourceAim": [
+    512,
+    600
+  ],
+  "sourceAimMeaning": "Authored body-relative layout anchor in transparent space; it is not a weapon bore or measured target.",
+  "hands": {
+    "left": {
+      "grip": [
+        423,
+        777
+      ],
+      "wrist": [
+        296,
+        877
+      ],
+      "cutBoundary": [
+        [
+          0,
+          1429
+        ],
+        [
+          0,
+          1535
+        ],
+        [
+          264,
+          1535
+        ]
+      ],
+      "contactMeaning": "Curled left palm and wrist in this independently inspected source; terminal is mounted to the forearm.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        33,
+        232,
+        34
+      ]
+    },
+    "right": {
+      "grip": [
+        568,
+        1269
+      ],
+      "wrist": [
+        764,
+        1354
+      ],
+      "interactionTip": [
+        319,
+        1155
+      ],
+      "cutBoundary": [
+        [
+          701,
+          1535
+        ],
+        [
+          1011,
+          1535
+        ]
+      ],
+      "contactMeaning": "Right palm anchor is distinct from the index tip touching the left computer button. This forearm leaves only through the bottom; no right-edge cut or opaque corner is invented.",
+      "alphaWitnesses": {
+        "grip": 252,
+        "wrist": 253,
+        "interactionTip": 253
+      },
+      "cutBoundaryAlpha": [
+        118,
+        66
+      ]
+    }
+  },
+  "landmarkUncertaintyPx": 18,
+  "limits": [
+    "Landmarks are inspected 2D estimates from the generated study, not certified anatomy or franchise dimensions.",
+    "Both actual L-shaped boundary paths include their opaque corner; two endpoints alone are insufficient after rotation.",
+    "Technical alpha identity does not establish a correct in-game composition; the complete foreground still needs viewport review."
+  ]
+}

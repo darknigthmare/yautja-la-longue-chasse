@@ -279,6 +279,27 @@ try {
     assert.equal(await page.locator("[data-dev-recent-access]").inputValue(), "session");
     assert.equal(new URL(page.url()).searchParams.has("lieu"), false);
     report.checks.push("Returning during a scene load focuses the exact initiating card among duplicate destinations");
+
+    // Keep the real lazy scene pending while testing both controls of one card.
+    // These checks exercise navigation, not a loaded FPS simulation.
+    const fps = page.locator('[data-dev-recent-card="fps-native"]');
+    for (const family of ["Classic", "AvP", "Feral"]) {
+      await page.locator("[data-dev-recent-search]").fill("FPS mains " + family);
+      assert.equal(await page.locator("[data-dev-recent-card]").count(), 1);
+      assert.equal(await fps.locator("[data-dev-recent-launch]").count(), 2);
+    }
+    for (const id of ["mission-jungle-vey", "dev-hunter-appearance"]) {
+      const button = fps.locator('[data-dev-recent-launch="' + id + '"]');
+      await button.click();
+      await page.locator("[data-dev-back]").waitFor();
+      assert.equal(new URL(page.url()).searchParams.get("lieu"), id);
+      await page.locator("[data-dev-back]").click();
+      await page.waitForFunction(value => document.activeElement?.getAttribute("data-dev-recent-launch") === value, id);
+      assert.equal(await button.evaluate(element => element === document.activeElement), true);
+      assert.equal(await page.locator("[data-dev-recent-search]").inputValue(), "FPS mains Feral");
+      assert.equal(new URL(page.url()).searchParams.has("lieu"), false);
+    }
+    report.checks.push("FPS family filters and both session launches return to the exact originating button");
   } finally { release(); }
 
   await page.locator("[data-dev-recent-search]").fill("Ahab photographies");

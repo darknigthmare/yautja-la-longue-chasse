@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "derived-technical-contact-sheet",
+  "file": "production/fps-reference-20261212/final/previews/classic-4x3/reference-compositions.png",
+  "sha256": "da893806423168e8a327373f7d7843a14bd8ac6622d6beb2fd5ddb54a3e41a2e",
+  "sourceReport": "production/fps-reference-20261212/final/preview-selections/classic-4x3/browser-report.json",
+  "sourceReportSha256": "b44836075a148b207de91d741a75328827562fa6abcebf2bcb501c8a76dbb3fe",
+  "generator": "scripts/qa-fps-reference-contact-sheet-20261212.mjs",
+  "generatorSha256": "cb10796244502c76b8f429c4ef3d4982464f00d317a4ad86920db128a5b8185d",
+  "sources": [
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-classic-reference-4x3-rest-idle-default.png",
+      "sha256": "bb0efaf3d58cd48f84db0c0af35095a641cf14e06f263370a22bb3b67b62c2e5",
+      "selected": "weapon:rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-classic-reference-4x3-rest-idle-default.png",
+      "sha256": "8062acce0bb0b299f04be7811ec37185ce0d3885c6ecb9fb4a9085b464288e9b",
+      "selected": "weapon:plasma-caster",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-classic-reference-4x3-rest-charge-default.png",
+      "sha256": "9ddd67c83f7aa4fd5dba5785ec0db773b6e739ae6105a2df66fe8e55a79399ed",
+      "selected": "weapon:plasma-caster",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-classic-reference-4x3-rest-idle-extended.png",
+      "sha256": "e2c825dd7b0fb841bedfb314362a2a32590688b385f549c2caeb6aa93b57c293",
+      "selected": "weapon:wristblades",
+      "family": "classic",
+      "requestedState": "extended",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-classic-reference-4x3-rest-heal-extended.png",
+      "sha256": "0ed04c64860e0241c80c882277138c435ee3ce52958f4a239390408635b04e24",
+      "selected": "weapon:wristblades",
+      "family": "classic",
+      "requestedState": "extended",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    }
+  ],
+  "scope": "Unmodified raw captures resized without aspect-ratio distortion in a labelled comparison sheet. Not new game art, played attacks, ownership, or artistic certification."
+}

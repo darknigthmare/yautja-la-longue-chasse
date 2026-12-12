@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "frozenAt": "2026-12-12T08:44:21.916283+00:00",
+  "status": "QA_SOURCE_FROZEN_FOR_FINAL52_PRESENTATIONS_AND15_INPUT_CHECKS",
+  "sourceSha256": {
+    "scripts/qa-fps-reference-20261212.mjs": "2a82a2aa1664a41b4517dcb85d9f4df1a2b5cd7b3002931ec7aeeb41a05641e1",
+    "scripts/qa-fps-reference-harness-20261212.mjs": "1778b02b86d3a76487c2bbb30be81579d4a994fa787a403526faebabdae4e160",
+    "scripts/qa-fps-reference-materialize-20261212.mjs": "1b053083d12eaad92b8724c55b2004000f827ab9527ba19b8261c752868ee8d9",
+    "scripts/qa-fps-reference-contact-sheet-20261212.mjs": "cb10796244502c76b8f429c4ef3d4982464f00d317a4ad86920db128a5b8185d",
+    "scripts/qa-fps-reference-run-final-20261212.mjs": "ce7c18cc0931b65ec0207d83490605b1387d28ba658803ea29154f5b953e3f39",
+    "tests/browser/fps-reference-20261212.fixture.tsx": "a12779a43a72e47f0aaacafa253b90e4c77fc9b9c3f91f8921365e2faa6236f8"
+  },
+  "lint": {
+    "exitCode": 0,
+    "log": "production/fps-reference-20261212/qa-lint.log",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "No final browser result is inferred from this source freeze. Native preflight03 passed7 genuine input checks at its own hashes; new final hosts will be rerun."
+}

@@ -1,0 +1,40 @@
+✔ native ports share the exact grip mapping and shoulder/wrist mounts stay independent of held-hand poses (12.886752ms)
+✔ closed model IDs cannot import a different weapon family, URL or ability (1.146059ms)
+✔ shoulder cannon source identities remain native while their bodies stay offscreen by the supplied FPS reference (34.703078ms)
+✔ measured tube lines reach the exact shared aim or native vanishing point without moving/scaling hands (100.782852ms)
+✔ the inspected low-resolution caster uses its actual right opening without rewriting native metadata (0.673817ms)
+✔ acquisition animation never becomes an independent cannon target and a disabled laser preserves actual manual aim (2.365913ms)
+✔ active native gear uses its own hand-held source and every available state is requested from the closed resolver (9.039774ms)
+✔ different physical gun handles do not inherit one family-wide two-hand fist pose (2.519887ms)
+✔ inspected primary and support contacts meet the matching hands without changing source identity or input (22.779986ms)
+✔ specialized role art is strict and never labels a legacy fallback as newly authored pixels (1.780053ms)
+✔ the inspected Wolf prototype keeps its handle rigid inside the finger channel instead of sending the handle into depth (1.992999ms)
+✔ coupled Wolf psprite retains the native action delta instead of pinning the hand to an absolute screen anchor (18.905291ms)
+✔ the two exact rifle studies use measured long support sources without importing their stance into unreviewed families (37.230296ms)
+✔ palm tools, held discs and melee silhouettes preserve a readable native surface instead of becoming an aimed edge (378.07729ms)
+✔ a partly unloaded articulated kit uses one complete native master fallback instead of a partial assembly plus duplicate (2.28016ms)
+✔ host-owned held=false hides only a thrown hand object, leaves empty hands open and preserves worn hardware (4.487108ms)
+✔ native V145 cannon, controller and shield use the anatomical left forearm while blade overrides retain their source wrist (0.487693ms)
+✔ portrait places open hands below the reticle without multiplying the authored image scale by viewport aspect (0.454166ms)
+✔ worn equipment keeps its native pixel proportions relative to the final fitted arm across action phases and viewports (8.260183ms)
+✔ every native produced weapon resolves its own source and articulated kits draw parts without a duplicate master (274.216656ms)
+✔ preload includes both physical deployment states and is independent of animation seconds (0.668615ms)
+✔ the blade deployment flag does not fold unrelated gun assemblies and never shows an unsegmented extended blade while stowed (4.360384ms)
+✔ the native blade-extension flag excludes a complete extended psprite even when an explicit active state still says default or extended (1.072777ms)
+✔ a real action moves the anatomical port while the legacy bow shares its nock, string and arrow origin (3.318851ms)
+✔ published complete native forearm cut segments lie beyond the actual canvas in every pose (1.361072ms)
+✔ complete foregrounds match closed native identity, family, possession and deployment without changing their owner (1.335339ms)
+✔ the wrist computer requires an actual shoulder cannon but remains independent from thrown-hand possession (0.208338ms)
+✔ medical foregrounds require the host-owned accepted medical action and do not invent an equipped healing weapon (0.265293ms)
+✔ the complete authored perspective keeps its measured bore and two continuous arms together in landscape and portrait (1.547954ms)
+✔ controllers and medical tools stay body-relative when the cannon reticle moves (1.397806ms)
+✔ a complete image with no honest fit is explicitly unresolved instead of stretching or hiding a hand (0.384981ms)
+✔ a loaded complete foreground paints once and excludes separate hand/native layers; a missing bitmap falls back to the same native item (14.900437ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2037.10412

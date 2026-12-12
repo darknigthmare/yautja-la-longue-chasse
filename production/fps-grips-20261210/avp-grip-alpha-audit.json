@@ -1,0 +1,1023 @@
+{
+  "schema": 1,
+  "sourceSha256": {
+    "/game/assets/fps/grips-v2/avp-a.png": "05ea7e536a708ad7a31354e09e00e85ef2837ca21e04e72e492c4a47097159a5",
+    "/game/assets/fps/grips-v2/avp-b.png": "7a5fc5c5ab264372cc945cfd14f2e91936851c7edfffbee377c9d55f7c2dd70f",
+    "/game/assets/fps/grips-v2/avp-c.png": "83536d74a31aaa89ec4bfe62f2bae25b2a9f8cb6fdfff5f00c9f189e5c8f2d2c",
+    "/game/assets/fps/grips-v2/avp-d.png": "c59499501120cb2a8df79c2b91be2070a5754d0f1fb7dae2a1bebaafc230f390"
+  },
+  "cells": [
+    {
+      "id": "avp-a-r0-left",
+      "wristAlpha": 253,
+      "gripAlpha": 249,
+      "exitY": 383,
+      "exitSpans": {
+        "1": {
+          "min": 65,
+          "max": 255,
+          "pixels": 189
+        },
+        "8": {
+          "min": 68,
+          "max": 249,
+          "pixels": 182
+        },
+        "16": {
+          "min": 68,
+          "max": 249,
+          "pixels": 182
+        },
+        "200": {
+          "min": 78,
+          "max": 247,
+          "pixels": 129
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-a-r0-right",
+      "wristAlpha": 253,
+      "gripAlpha": 252,
+      "exitY": 383,
+      "exitSpans": {
+        "1": {
+          "min": 735,
+          "max": 958,
+          "pixels": 190
+        },
+        "8": {
+          "min": 776,
+          "max": 956,
+          "pixels": 181
+        },
+        "16": {
+          "min": 776,
+          "max": 956,
+          "pixels": 181
+        },
+        "200": {
+          "min": 781,
+          "max": 943,
+          "pixels": 156
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-a-r1-left",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 767,
+      "exitSpans": {
+        "1": {
+          "min": 65,
+          "max": 497,
+          "pixels": 231
+        },
+        "8": {
+          "min": 67,
+          "max": 250,
+          "pixels": 184
+        },
+        "16": {
+          "min": 67,
+          "max": 250,
+          "pixels": 184
+        },
+        "200": {
+          "min": 71,
+          "max": 249,
+          "pixels": 140
+        }
+      },
+      "gripChannel": {
+        "axis": [
+          [
+            320,
+            499
+          ],
+          [
+            287,
+            580
+          ]
+        ],
+        "widthPx": 30,
+        "uncertaintyPx": 6
+      },
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-a-r1-right",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 767,
+      "exitSpans": {
+        "1": {
+          "min": 625,
+          "max": 959,
+          "pixels": 191
+        },
+        "8": {
+          "min": 776,
+          "max": 956,
+          "pixels": 181
+        },
+        "16": {
+          "min": 776,
+          "max": 956,
+          "pixels": 181
+        },
+        "200": {
+          "min": 778,
+          "max": 955,
+          "pixels": 88
+        }
+      },
+      "gripChannel": {
+        "axis": [
+          [
+            702,
+            499
+          ],
+          [
+            735,
+            580
+          ]
+        ],
+        "widthPx": 30,
+        "uncertaintyPx": 6
+      },
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-a-r2-left",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 1151,
+      "exitSpans": {
+        "1": {
+          "min": 65,
+          "max": 427,
+          "pixels": 205
+        },
+        "8": {
+          "min": 67,
+          "max": 254,
+          "pixels": 188
+        },
+        "16": {
+          "min": 67,
+          "max": 254,
+          "pixels": 188
+        },
+        "200": {
+          "min": 82,
+          "max": 253,
+          "pixels": 102
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 4
+    },
+    {
+      "id": "avp-a-r2-right",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 1151,
+      "exitSpans": {
+        "1": {
+          "min": 553,
+          "max": 958,
+          "pixels": 191
+        },
+        "8": {
+          "min": 771,
+          "max": 956,
+          "pixels": 186
+        },
+        "16": {
+          "min": 772,
+          "max": 956,
+          "pixels": 185
+        },
+        "200": {
+          "min": 774,
+          "max": 870,
+          "pixels": 74
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 4
+    },
+    {
+      "id": "avp-a-r3-left",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 1535,
+      "exitSpans": {
+        "1": {
+          "min": 66,
+          "max": 454,
+          "pixels": 199
+        },
+        "8": {
+          "min": 67,
+          "max": 255,
+          "pixels": 189
+        },
+        "16": {
+          "min": 68,
+          "max": 255,
+          "pixels": 188
+        },
+        "200": {
+          "min": 69,
+          "max": 254,
+          "pixels": 186
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-a-r3-right",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 1535,
+      "exitSpans": {
+        "1": {
+          "min": 763,
+          "max": 957,
+          "pixels": 195
+        },
+        "8": {
+          "min": 772,
+          "max": 956,
+          "pixels": 185
+        },
+        "16": {
+          "min": 772,
+          "max": 955,
+          "pixels": 184
+        },
+        "200": {
+          "min": 774,
+          "max": 954,
+          "pixels": 181
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-b-r0-left",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 382,
+      "exitSpans": {
+        "1": {
+          "min": 26,
+          "max": 289,
+          "pixels": 210
+        },
+        "8": {
+          "min": 31,
+          "max": 234,
+          "pixels": 204
+        },
+        "16": {
+          "min": 31,
+          "max": 234,
+          "pixels": 204
+        },
+        "200": {
+          "min": 116,
+          "max": 127,
+          "pixels": 12
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-b-r0-right",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 382,
+      "exitSpans": {
+        "1": {
+          "min": 779,
+          "max": 996,
+          "pixels": 216
+        },
+        "8": {
+          "min": 788,
+          "max": 992,
+          "pixels": 205
+        },
+        "16": {
+          "min": 788,
+          "max": 992,
+          "pixels": 205
+        },
+        "200": {
+          "min": 818,
+          "max": 966,
+          "pixels": 18
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-b-r1-left",
+      "wristAlpha": 253,
+      "gripAlpha": 252,
+      "exitY": 766,
+      "exitSpans": {
+        "1": {
+          "min": 42,
+          "max": 255,
+          "pixels": 214
+        },
+        "8": {
+          "min": 44,
+          "max": 253,
+          "pixels": 210
+        },
+        "16": {
+          "min": 45,
+          "max": 252,
+          "pixels": 208
+        },
+        "200": {
+          "min": 46,
+          "max": 251,
+          "pixels": 206
+        }
+      },
+      "gripChannel": {
+        "axis": [
+          [
+            321,
+            455
+          ],
+          [
+            280,
+            605
+          ]
+        ],
+        "widthPx": 26,
+        "uncertaintyPx": 6
+      },
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-b-r1-right",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 766,
+      "exitSpans": {
+        "1": {
+          "min": 767,
+          "max": 981,
+          "pixels": 214
+        },
+        "8": {
+          "min": 771,
+          "max": 979,
+          "pixels": 209
+        },
+        "16": {
+          "min": 772,
+          "max": 979,
+          "pixels": 208
+        },
+        "200": {
+          "min": 774,
+          "max": 975,
+          "pixels": 202
+        }
+      },
+      "gripChannel": {
+        "axis": [
+          [
+            701,
+            455
+          ],
+          [
+            743,
+            605
+          ]
+        ],
+        "widthPx": 26,
+        "uncertaintyPx": 6
+      },
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-b-r2-left",
+      "wristAlpha": 253,
+      "gripAlpha": 251,
+      "exitY": 1150,
+      "exitSpans": {
+        "1": {
+          "min": 24,
+          "max": 236,
+          "pixels": 208
+        },
+        "8": {
+          "min": 27,
+          "max": 227,
+          "pixels": 201
+        },
+        "16": {
+          "min": 27,
+          "max": 227,
+          "pixels": 201
+        },
+        "200": {
+          "min": 28,
+          "max": 226,
+          "pixels": 199
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-b-r2-right",
+      "wristAlpha": 253,
+      "gripAlpha": 246,
+      "exitY": 1150,
+      "exitSpans": {
+        "1": {
+          "min": 786,
+          "max": 1007,
+          "pixels": 221
+        },
+        "8": {
+          "min": 800,
+          "max": 1000,
+          "pixels": 201
+        },
+        "16": {
+          "min": 800,
+          "max": 1000,
+          "pixels": 201
+        },
+        "200": {
+          "min": 801,
+          "max": 998,
+          "pixels": 198
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-b-r3-left",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 1535,
+      "exitSpans": {
+        "1": {
+          "min": 31,
+          "max": 259,
+          "pixels": 228
+        },
+        "8": {
+          "min": 42,
+          "max": 253,
+          "pixels": 212
+        },
+        "16": {
+          "min": 42,
+          "max": 253,
+          "pixels": 212
+        },
+        "200": {
+          "min": 44,
+          "max": 252,
+          "pixels": 209
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-b-r3-right",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 1535,
+      "exitSpans": {
+        "1": {
+          "min": 519,
+          "max": 992,
+          "pixels": 259
+        },
+        "8": {
+          "min": 770,
+          "max": 982,
+          "pixels": 213
+        },
+        "16": {
+          "min": 771,
+          "max": 982,
+          "pixels": 212
+        },
+        "200": {
+          "min": 772,
+          "max": 980,
+          "pixels": 209
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-c-r0-left",
+      "wristAlpha": 253,
+      "gripAlpha": 1,
+      "exitY": 380,
+      "exitSpans": {
+        "1": {
+          "min": 62,
+          "max": 465,
+          "pixels": 192
+        },
+        "8": {
+          "min": 64,
+          "max": 249,
+          "pixels": 186
+        },
+        "16": {
+          "min": 64,
+          "max": 248,
+          "pixels": 185
+        },
+        "200": {
+          "min": 67,
+          "max": 247,
+          "pixels": 181
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-c-r0-right",
+      "wristAlpha": 253,
+      "gripAlpha": 2,
+      "exitY": 380,
+      "exitSpans": {
+        "1": {
+          "min": 768,
+          "max": 961,
+          "pixels": 193
+        },
+        "8": {
+          "min": 777,
+          "max": 959,
+          "pixels": 183
+        },
+        "16": {
+          "min": 777,
+          "max": 959,
+          "pixels": 183
+        },
+        "200": {
+          "min": 778,
+          "max": 958,
+          "pixels": 181
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-c-r1-left",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 734,
+      "exitSpans": {
+        "1": {
+          "min": 41,
+          "max": 240,
+          "pixels": 199
+        },
+        "8": {
+          "min": 43,
+          "max": 231,
+          "pixels": 189
+        },
+        "16": {
+          "min": 43,
+          "max": 231,
+          "pixels": 189
+        },
+        "200": {
+          "min": 44,
+          "max": 229,
+          "pixels": 186
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-c-r1-right",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 734,
+      "exitSpans": {
+        "1": {
+          "min": 791,
+          "max": 982,
+          "pixels": 191
+        },
+        "8": {
+          "min": 795,
+          "max": 980,
+          "pixels": 186
+        },
+        "16": {
+          "min": 795,
+          "max": 980,
+          "pixels": 186
+        },
+        "200": {
+          "min": 796,
+          "max": 979,
+          "pixels": 184
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-c-r2-left",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 1143,
+      "exitSpans": {
+        "1": {
+          "min": 50,
+          "max": 395,
+          "pixels": 206
+        },
+        "8": {
+          "min": 52,
+          "max": 246,
+          "pixels": 195
+        },
+        "16": {
+          "min": 52,
+          "max": 246,
+          "pixels": 195
+        },
+        "200": {
+          "min": 53,
+          "max": 245,
+          "pixels": 193
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-c-r2-right",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 1143,
+      "exitSpans": {
+        "1": {
+          "min": 617,
+          "max": 975,
+          "pixels": 210
+        },
+        "8": {
+          "min": 783,
+          "max": 973,
+          "pixels": 191
+        },
+        "16": {
+          "min": 783,
+          "max": 973,
+          "pixels": 191
+        },
+        "200": {
+          "min": 784,
+          "max": 972,
+          "pixels": 189
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-c-r3-left",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 1528,
+      "exitSpans": {
+        "1": {
+          "min": 49,
+          "max": 253,
+          "pixels": 204
+        },
+        "8": {
+          "min": 51,
+          "max": 247,
+          "pixels": 197
+        },
+        "16": {
+          "min": 51,
+          "max": 246,
+          "pixels": 196
+        },
+        "200": {
+          "min": 53,
+          "max": 245,
+          "pixels": 193
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 4
+    },
+    {
+      "id": "avp-c-r3-right",
+      "wristAlpha": 254,
+      "gripAlpha": 253,
+      "exitY": 1528,
+      "exitSpans": {
+        "1": {
+          "min": 778,
+          "max": 973,
+          "pixels": 196
+        },
+        "8": {
+          "min": 781,
+          "max": 970,
+          "pixels": 190
+        },
+        "16": {
+          "min": 781,
+          "max": 970,
+          "pixels": 190
+        },
+        "200": {
+          "min": 783,
+          "max": 969,
+          "pixels": 187
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 4
+    },
+    {
+      "id": "avp-d-r0-left",
+      "wristAlpha": 253,
+      "gripAlpha": 0,
+      "exitY": 381,
+      "exitSpans": {
+        "1": {
+          "min": 62,
+          "max": 254,
+          "pixels": 192
+        },
+        "8": {
+          "min": 64,
+          "max": 247,
+          "pixels": 184
+        },
+        "16": {
+          "min": 64,
+          "max": 247,
+          "pixels": 184
+        },
+        "200": {
+          "min": 68,
+          "max": 245,
+          "pixels": 178
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-d-r0-right",
+      "wristAlpha": 253,
+      "gripAlpha": 0,
+      "exitY": 381,
+      "exitSpans": {
+        "1": {
+          "min": 767,
+          "max": 959,
+          "pixels": 193
+        },
+        "8": {
+          "min": 776,
+          "max": 959,
+          "pixels": 184
+        },
+        "16": {
+          "min": 776,
+          "max": 959,
+          "pixels": 184
+        },
+        "200": {
+          "min": 777,
+          "max": 956,
+          "pixels": 180
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-d-r1-left",
+      "wristAlpha": 253,
+      "gripAlpha": 252,
+      "exitY": 765,
+      "exitSpans": {
+        "1": {
+          "min": 61,
+          "max": 253,
+          "pixels": 191
+        },
+        "8": {
+          "min": 64,
+          "max": 246,
+          "pixels": 183
+        },
+        "16": {
+          "min": 64,
+          "max": 245,
+          "pixels": 182
+        },
+        "200": {
+          "min": 70,
+          "max": 244,
+          "pixels": 175
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-d-r1-right",
+      "wristAlpha": 253,
+      "gripAlpha": 252,
+      "exitY": 765,
+      "exitSpans": {
+        "1": {
+          "min": 665,
+          "max": 963,
+          "pixels": 198
+        },
+        "8": {
+          "min": 776,
+          "max": 961,
+          "pixels": 186
+        },
+        "16": {
+          "min": 777,
+          "max": 960,
+          "pixels": 184
+        },
+        "200": {
+          "min": 778,
+          "max": 958,
+          "pixels": 181
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-d-r2-left",
+      "wristAlpha": 253,
+      "gripAlpha": 252,
+      "exitY": 1148,
+      "exitSpans": {
+        "1": {
+          "min": 61,
+          "max": 272,
+          "pixels": 210
+        },
+        "8": {
+          "min": 63,
+          "max": 262,
+          "pixels": 200
+        },
+        "16": {
+          "min": 63,
+          "max": 261,
+          "pixels": 199
+        },
+        "200": {
+          "min": 64,
+          "max": 260,
+          "pixels": 197
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-d-r2-right",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 1148,
+      "exitSpans": {
+        "1": {
+          "min": 852,
+          "max": 1005,
+          "pixels": 151
+        },
+        "8": {
+          "min": 857,
+          "max": 1003,
+          "pixels": 147
+        },
+        "16": {
+          "min": 857,
+          "max": 1003,
+          "pixels": 147
+        },
+        "200": {
+          "min": 858,
+          "max": 1002,
+          "pixels": 145
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-d-r3-left",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 1526,
+      "exitSpans": {
+        "1": {
+          "min": 49,
+          "max": 254,
+          "pixels": 204
+        },
+        "8": {
+          "min": 51,
+          "max": 252,
+          "pixels": 202
+        },
+        "16": {
+          "min": 51,
+          "max": 252,
+          "pixels": 202
+        },
+        "200": {
+          "min": 56,
+          "max": 251,
+          "pixels": 196
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    },
+    {
+      "id": "avp-d-r3-right",
+      "wristAlpha": 253,
+      "gripAlpha": 253,
+      "exitY": 1526,
+      "exitSpans": {
+        "1": {
+          "min": 772,
+          "max": 973,
+          "pixels": 200
+        },
+        "8": {
+          "min": 774,
+          "max": 971,
+          "pixels": 198
+        },
+        "16": {
+          "min": 774,
+          "max": 971,
+          "pixels": 198
+        },
+        "200": {
+          "min": 776,
+          "max": 969,
+          "pixels": 194
+        }
+      },
+      "gripChannel": null,
+      "foregroundPolygons": 2
+    }
+  ]
+}

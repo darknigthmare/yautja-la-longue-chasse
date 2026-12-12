@@ -21,6 +21,7 @@ export interface DevRecentAddition {
   scope: string;
   source: string;
   sourceCommit?: string;
+  alternateSession?: { destinationId: string; label: string };
   trial?: {
     destinationId: string;
     label: string;
@@ -39,7 +40,7 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     "id": "fps-native",
     "title": "Vey · FPS mobile et poste d’affût",
     "access": "session",
-    "summary": "Comparer trois vues pendant la même rencontre de chasse, sans relancer la mission.",
+    "summary": "Comparer trois vues au cours de la même chasse. Pour changer de famille de mains, commence par la personnalisation.",
     "keywords": [
       "FPS",
       "première personne",
@@ -48,17 +49,39 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "affût",
       "visée",
       "mobile",
-      "2,5D"
+      "2,5D",
+      "Classic",
+      "AvP",
+      "Feral",
+      "familles",
+      "mains",
+      "prises",
+      "avant-bras",
+      "ordinateur",
+      "poignet",
+      "Wristcomp",
+      "Médicomp",
+      "lames",
+      "Broken Tusk",
+      "charge",
+      "portrait"
     ],
     "steps": [
       "Ouvre la pause sur Vey et passe de la vue habituelle au FPS mobile. Déplace-toi, puis rouvre la pause.",
-      "Choisis le poste d’affût au sol. Vérifie que le poste bloque la marche, puis reviens au mode mobile et à la vue initiale."
+      "Choisis le poste d’affût au sol. Vérifie que le poste bloque la marche, puis reviens au mode mobile et à la vue initiale.",
+      "Pour comparer les mains, ouvre la personnalisation. Essaie un corps classique sans armure AvP, puis avec la famille d’armure AvP, et enfin le corps Feral. Feral reste prioritaire sur l’armure.",
+      "Pour chaque parure confirmée, choisis « Chasser avec la parure confirmée » et passe en vue FPS. Compare les avant-bras à équipement identique. Un soin accepté affiche la pose du Médicomp pendant le traitement."
     ],
-    "scope": "La vue en perspective garde les deux axes de la chasse native. Les Îles disposent de leur propre scène. Cette sortie temporaire ne fait pas progresser la campagne.",
-    "source": "docs/gameplay/fps-native-20261210.md",
+    "scope": "Ces deux accès ouvrent des essais séparés, sans transfert vers ta campagne. Les quatre poses concernent Broken Tusk, la commande au poignet, certaines lames et le Médicomp. Les autres modèles gardent leurs propres prises. En portrait, le bord peut couper des doigts ou une partie de l’objet. La revue artistique reste ouverte.",
+    "source": "docs/gameplay/fps-reference-20261212.md",
     "action": {
       "destinationId": "mission-jungle-vey",
       "label": "Comparer les vues sur Vey"
+    },
+    "sourceCommit": "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8",
+    "alternateSession": {
+      "destinationId": "dev-hunter-appearance",
+      "label": "Choisir la parure avant la chasse"
     }
   },
   {

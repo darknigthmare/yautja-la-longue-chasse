@@ -134,8 +134,28 @@ test("composed additions keep an exact launch target and never cross session and
   assert.deepEqual(development.filterDevDevelopmentWorkstreams("PR #319").map(item => [item.id, item.status]),
     [["biomask-lifecycle", "composed"], ["biomask-followup", "open"]]);
   assert.deepEqual(development.filterDevDevelopmentWorkstreams("PR #323").map(item => [item.id, item.status]),
-    [["fps-native-v1", "composed"], ["fps-followup", "draft"]]);
+    [["fps-native-v1", "composed"], ["fps-followup", "composed"]]);
   assert.deepEqual(recent.filterDevRecentAdditions("#331"), []);
+});
+
+test("FPS family comparisons retain both temporary destinations and the separate follow-up source", () => {
+  for (const query of ["FPS mains Classic", "FPS prises AvP", "Feral FPS", "FPS Medicomp", "FPS Wristcomp", "FPS Broken Tusk"]) {
+    const matches = recent.filterDevRecentAdditions(query, "session");
+    assert.deepEqual(matches.map(item => item.id), ["fps-native"], query);
+    assert.deepEqual(recent.filterDevRecentAdditions(query, "campaign"), []);
+    assert.deepEqual(development.filterDevDevelopmentWorkstreams(query).map(item => item.id), ["fps-followup"]);
+  }
+  const [fps] = recent.filterDevRecentAdditions("FPS prises AvP");
+  assert.equal(fps.source, "docs/gameplay/fps-reference-20261212.md");
+  assert.equal(fps.sourceCommit, "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8");
+  assert.equal(destinations.resolveDevDestination(fps.action.destinationId).missionId, "jungle-vey");
+  assert.equal(destinations.resolveDevDestination(fps.alternateSession.destinationId).exercise, "appearance");
+  const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true, onSelect: assert.fail,
+    filters: { query: "FPS mains Classic", access: "session" }, onFiltersChange: assert.fail });
+  assert.equal((html.match(/data-dev-recent-card=/g) ?? []).length, 1);
+  assert.deepEqual([...html.matchAll(/data-dev-recent-launch="([^"]+)"/g)].map(hit => hit[1]),
+    ["mission-jungle-vey", "dev-hunter-appearance"]);
+  assert.ok(html.includes(fps.sourceCommit + "/" + fps.source));
 });
 
 test("one watch card preserves the real campaign guide and a separate temporary route", () => {
@@ -222,6 +242,7 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
     "reserve-continuation-v6": 314,
     "planetary-v1": 322,
     "fps-native-v1": 323,
+    "fps-followup": 323,
     "integration-resume": 321,
     "reserve-sectors": 324,
     "clinical-integration": 328,
@@ -271,6 +292,7 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
     "reserve-continuation-v6": "3727c5731766a7e4d6f0da9663222e33427b782d",
     "planetary-v1": "996d823b2fe581a4d63eeafd552324fe46b87220",
     "fps-native-v1": "304340431fb143bdad4a5c0a8c1d98c317162744",
+    "fps-followup": "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8",
     "integration-resume": "821a91f9801583955348a1dfeef1d238adf35dc6",
     "reserve-sectors": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
     "clinical-integration": "b4d823e22afa80134b1e4e5758f94f4acac0135e",
@@ -282,7 +304,7 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
     assert.equal(item.status, "composed");
   }
   assert.deepEqual(development.DEV_DEVELOPMENT_WORKSTREAMS.filter(item => item.status !== "composed")
-    .map(item => [item.pullRequest, item.status]), [[319, "open"], [323, "draft"], [330, "open"], [331, "draft"]]);
+    .map(item => [item.pullRequest, item.status]), [[319, "open"], [330, "open"], [331, "draft"]]);
 
   const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true,
     filters: { query: "Trophées V282", access: "development" }, onFiltersChange: () => assert.fail("render must not change filters"),

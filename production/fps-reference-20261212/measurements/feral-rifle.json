@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "status": "generated-unvalidated",
+  "depiction": "original-viewmodel-study-not-certified-1to1",
+  "src": "/game/assets/fps/reference-v1/feral-rifle.png",
+  "width": 1024,
+  "height": 1536,
+  "crop": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "bytes": 2003724,
+  "sha256": "0ce49f301b46f45dc396ef645f6b4935f34a8f57fea27f216e6eba5d53902257",
+  "originalGenerationPath": "/workspace/generated_images/exec-3b245a68-f0a5-4463-aede-83eb0f20e2c0.png",
+  "byteIdenticalToGeneration": true,
+  "alphaAudit": {
+    "thresholdForCompleteVisibleCuts": 16,
+    "transparentPixels": 1042869,
+    "alphaGe200Pixels": 509544,
+    "maxAlpha": 254,
+    "edgeRanges": {
+      "16": {
+        "left": [
+          [
+            1329,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1274,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            268
+          ],
+          [
+            749,
+            1023
+          ]
+        ]
+      },
+      "200": {
+        "left": [
+          [
+            1331,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1277,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            267
+          ],
+          [
+            750,
+            1023
+          ]
+        ]
+      }
+    },
+    "actualBorderPixelsAtThreshold": 1011,
+    "unrepresentedBorderPixels": 0
+  },
+  "family": "feral",
+  "mode": "rifle",
+  "sourceAim": [
+    364,
+    524
+  ],
+  "sourceAimMeaning": "Declared layout anchor one full apparent axis step beyond the front point. It is not a painted point, a certified internal bore, or proof of the true 3D vanishing distance.",
+  "sourceAimDerivation": {
+    "formula": "muzzle + 1 * (muzzle - rear)",
+    "coefficient": 1
+  },
+  "recommendedAuthoredRotationRadians": 0.3,
+  "sourceBore": {
+    "rear": [
+      544,
+      608
+    ],
+    "muzzle": [
+      454,
+      566
+    ],
+    "uncertaintyPx": 14,
+    "scope": "Independently inspected apparent axis of the narrow ribbed upper spine in the Feral-family authored perspective image. Weapon and hands sit about160px higher than Classic; no inherited Y coordinates or certified mechanical bore.",
+    "alphaWitnesses": {
+      "rear": 253,
+      "muzzle": 253
+    },
+    "sourceAimCollinearityCross": 0,
+    "sourceAimBeyondMuzzleDot": 9864
+  },
+  "hands": {
+    "left": {
+      "grip": [
+        493,
+        789
+      ],
+      "wrist": [
+        352,
+        909
+      ],
+      "cutBoundary": [
+        [
+          0,
+          1329
+        ],
+        [
+          0,
+          1535
+        ],
+        [
+          268,
+          1535
+        ]
+      ],
+      "contactMeaning": "Visible forward-handle clasp centre in this source; fingers and thumb surround the green forward grip.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        31,
+        244,
+        171
+      ]
+    },
+    "right": {
+      "grip": [
+        700,
+        980
+      ],
+      "wrist": [
+        825,
+        1110
+      ],
+      "cutBoundary": [
+        [
+          749,
+          1535
+        ],
+        [
+          1023,
+          1535
+        ],
+        [
+          1023,
+          1274
+        ]
+      ],
+      "contactMeaning": "Rear-handle clasp centre under the curled hand; the contact is partly occluded by fingers.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        66,
+        242,
+        19
+      ]
+    }
+  },
+  "landmarkUncertaintyPx": 18,
+  "limits": [
+    "Landmarks are inspected 2D estimates from the generated study, not certified anatomy or franchise dimensions.",
+    "Both actual L-shaped boundary paths include their opaque corner; two endpoints alone are insufficient after rotation.",
+    "Technical alpha identity does not establish a correct in-game composition; the complete foreground still needs viewport review."
+  ]
+}

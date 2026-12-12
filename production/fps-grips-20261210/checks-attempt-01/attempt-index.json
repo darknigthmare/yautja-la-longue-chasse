@@ -1,0 +1,17 @@
+{
+  "archivedAt": "2026-12-11T00:00:10.593819+00:00",
+  "qualification": "NOT_FINAL",
+  "reason": "390x844 Tusk cut exposed by actual browser guard; two TS tuple typing errors also require correction. Source build/typegen and356 regressions passed at their recorded hashes; typecheck failed2. New source will be requalified.",
+  "files": [
+    "source-build.log",
+    "source-build-result.json",
+    "typegen.log",
+    "typegen-result.json",
+    "typecheck.log",
+    "typecheck-result.json",
+    "regressions.log",
+    "regressions-result.json",
+    "regressions-command.txt",
+    "regressions-parser-initial.json"
+  ]
+}

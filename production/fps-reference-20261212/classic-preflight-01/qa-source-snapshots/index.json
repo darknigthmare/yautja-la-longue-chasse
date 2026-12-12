@@ -1,0 +1,25 @@
+{
+  "scope": "QA source files identical to the exploratory report at capture time. App source snapshots are not manufactured after later edits.",
+  "files": [
+    {
+      "source": "scripts/qa-fps-reference-20261212.mjs",
+      "snapshot": "production/fps-reference-20261212/classic-preflight-01/qa-source-snapshots/qa-fps-reference-20261212.mjs.txt",
+      "sha256": "fcd142c39328f0d667c74db1b92a2598b35ce939afb93823a42f9eb96350ae80"
+    },
+    {
+      "source": "scripts/qa-fps-reference-harness-20261212.mjs",
+      "snapshot": "production/fps-reference-20261212/classic-preflight-01/qa-source-snapshots/qa-fps-reference-harness-20261212.mjs.txt",
+      "sha256": "c2f51fcf27af1df9173f152375796fe33f61ebf8268eec09d85bebe9868af500"
+    },
+    {
+      "source": "scripts/qa-fps-reference-materialize-20261212.mjs",
+      "snapshot": "production/fps-reference-20261212/classic-preflight-01/qa-source-snapshots/qa-fps-reference-materialize-20261212.mjs.txt",
+      "sha256": "1b053083d12eaad92b8724c55b2004000f827ab9527ba19b8261c752868ee8d9"
+    },
+    {
+      "source": "tests/browser/fps-reference-20261212.fixture.tsx",
+      "snapshot": "production/fps-reference-20261212/classic-preflight-01/qa-source-snapshots/fps-reference-20261212.fixture.tsx.txt",
+      "sha256": "9c60b13b2606116c52ac49a61bb71a6d5e3d530c89ac1fa6ea1ed92f1b586b90"
+    }
+  ]
+}

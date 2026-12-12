@@ -89,7 +89,8 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
       const origin = lastLaunch.current;
       const button = origin?.cardId
         ? Array.from(document.querySelectorAll<HTMLButtonElement>("[data-dev-recent-launch]"))
-          .find(element => element.closest<HTMLElement>("[data-dev-recent-card]")?.dataset.devRecentCard === origin.cardId)
+          .find(element => element.dataset.devRecentLaunch === origin.id &&
+            element.closest<HTMLElement>("[data-dev-recent-card]")?.dataset.devRecentCard === origin.cardId)
         : Array.from(document.querySelectorAll<HTMLButtonElement>("[data-dev-launch]"))
           .find(element => element.dataset.devLaunch === origin?.id);
       (button ?? catalogueHeading.current)?.focus({ preventScroll: false });
