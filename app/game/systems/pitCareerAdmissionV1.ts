@@ -81,7 +81,7 @@ async function claim(owner: string): Promise<Release | null> {
         releasing.set(owner, finished);
         unlock();
       }));
-    }).catch(() => resolve(null));
+    }).then(() => undefined, () => resolve(null));
     void finished.then(() => {
       if (releasing.get(owner) === finished) releasing.delete(owner);
     });
