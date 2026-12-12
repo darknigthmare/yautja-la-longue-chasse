@@ -80,14 +80,14 @@ const wait=ms=>new Promise(done=>setTimeout(done,ms));
 const bounded=async(promise,ms)=>{let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('QA observation timeout')),ms);})]);}finally{clearTimeout(timer);}};
 const check=(name,evidence={})=>{report.checks.push({name,status:'PASS',evidence});console.log('PASS '+name);};
 const shot=async(page,name,id)=>{
-  const data=await page.evaluate(id=>id?window.__islesV1.nativeCapture(id):document.querySelector('[data-isles-play-v1] > canvas').toDataURL('image/png'),id);
+  const data=await page.evaluate(id=>id?window.__islesV1.nativeCapture(id):document.querySelector('[data-isles-play-v1] > canvas[tabindex="0"]').toDataURL('image/png'),id);
   assert.ok(data,`${name} canvas is available`);const bytes=Buffer.from(data.split(',')[1],'base64');
   const {data:raw,info}=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});let opaque=0;
   for(let i=3;i<raw.length;i+=4)if(raw[i]>16)opaque++;
   assert(opaque>50,`${name} has visible original pixels`);
   await writeFile(resolve(out,name+'.png'),bytes);report.captures.push({file:name+'.png',sha256:sha(bytes),opaque,width:info.width,height:info.height});return{hash:sha(bytes),opaque};
 };
-const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas').focus();};
+const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();};
 const start=async page=>{console.log('Opening actual test island');await page.locator('[data-isles-start="view"]').click({timeout:180000});
   await page.waitForFunction(()=>window.__islesV1?.stats().hunterReady&&window.__islesV1.localRoom()?.status==='open',null,{timeout:180000});await focus(page);};
 const peers=async page=>{await page.waitForFunction(()=>window.__islesV1?.stats().nativeRemoteReady===1&&window.__islesV1.remotePresentation().peers[0]?.view?.biomask,null,{timeout:180000});};
@@ -114,7 +114,7 @@ async function nodeOwnerScenario(page){
   assert.equal((await remote()).profile.appearance.biomaskId,'jungle');
   if(audioV4){
     const visiblePoint=await page.evaluate(()=>{
-      const canvas=document.querySelector('[data-isles-play-v1] > canvas'),rect=canvas.getBoundingClientRect();
+      const canvas=document.querySelector('[data-isles-play-v1] > canvas[tabindex="0"]'),rect=canvas.getBoundingClientRect();
       for(let y=Math.max(0,rect.top)+60;y<Math.min(innerHeight,rect.bottom)-10;y+=24)
         for(let x=Math.max(0,rect.left)+12;x<Math.min(innerWidth,rect.right)-10;x+=24)
           if(document.elementFromPoint(x,y)===canvas)return{x,y};

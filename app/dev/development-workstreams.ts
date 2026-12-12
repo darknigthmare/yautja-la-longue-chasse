@@ -26,10 +26,12 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
   {
     "id": "contact-radio-v1",
     "title": "Chasse · Radio locale SYS17",
-    "summary": "Observer une transmission différée entre les membres équipés d’un même groupe, puis reprendre leur recherche depuis le point reçu.",
+    "summary": "Observer comment les destinataires du même groupe se répartissent la recherche autour du dernier contact et signalent les zones vérifiées.",
     "keywords": [
       "radio",
       "SYS17",
+      "relais",
+      "acquittement",
       "AUD-07",
       "Vey",
       "contact",
@@ -37,11 +39,17 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "réception",
       "accusé",
       "voix",
-      "reprise"
+      "reprise",
+      "secteurs",
+      "fouille",
+      "liaison",
+      "compte rendu",
+      "point connu",
+      "répartition"
     ],
-    "commit": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
+    "commit": "38b2e13e6138b776a868da8ac096cc787ea41d33",
     "status": "composed",
-    "scope": "Le rapport peut être relayé quatre fois dans le groupe. Chaque envoi occupe 0,8 seconde de simulation. La pause et la reprise conservent les acquittements. Les cinq points SYS17 et AUD-07 restent en cours."
+    "scope": "Chaque envoi occupe 0,8 seconde de simulation. Une recherche locale peut circuler via quatre relais. L’arrivée et le retour de liaison distinguent un point attribué d’un secteur signalé. Les acquittements survivent à la pause, sans renforts ni mémoire entre visites."
   },
   {
     "id": "field-tool-service-v1",

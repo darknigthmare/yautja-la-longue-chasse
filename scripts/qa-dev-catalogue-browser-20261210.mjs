@@ -66,8 +66,8 @@ try {
   // Each added access retains the exact commit where its own document exists.
   // Fetch only missing commit/tree metadata; never materialize document bodies.
   const documents = [...new Set(expectedEntries.map(item => item.source))].sort();
-  assert.equal(expectedEntries.length, 48);
-  assert.equal(documents.length, 48, "Every access keeps its distinct production document");
+  assert.equal(expectedEntries.length, 50);
+  assert.equal(documents.length, 50, "Every access keeps its distinct production document");
   const byCommit = new Map();
   for (const item of expectedEntries) {
     const commit = item.sourceCommit ?? review.catalogueCommit;
@@ -157,11 +157,11 @@ try {
   await page.evaluate(() => { localStorage.setItem("catalogue-proof", "campaign-kept"); sessionStorage.setItem("catalogue-proof", "session-kept"); });
   await page.goto(baseUrl + "/dev");
   await page.locator('[data-dev-travel][data-dev-interactive="true"]').waitFor();
-  assert.equal(await page.locator("[data-dev-recent-card]").count(), 48);
+  assert.equal(await page.locator("[data-dev-recent-card]").count(), 50);
   assert.equal(await page.locator("[data-dev-workstream]").count(), 23);
-  report.checks.push("48 available entries and 23 dated source or composed checkpoints");
+  report.checks.push("50 available entries and 23 dated source or composed checkpoints");
   for (const id of ["amengi-campaigns", "arsenal-articulated", "hunt-support-facilities", "companion-departure", "predator-1987", "planetary-reconnaissance", "planetary-encounters-v4",
-    "planetary-medicomp", "pack-justice", "pit-career", "life-saal", "trophy-conservation", "canopy-guidance", "ocular-relay", "prosthetics"]) {
+    "planetary-medicomp", "pack-justice", "pit-career", "village-duties-v87", "life-saal", "trophy-conservation", "canopy-guidance", "ocular-relay", "prosthetics"]) {
     const card = page.locator(`[data-dev-recent-card="${id}"]`);
     assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
     assert.equal(await card.locator('a[href="/"]').count(), 1);
@@ -171,7 +171,7 @@ try {
   const compare = post.locator('[data-dev-recent-launch="dev-regional-watch"]');
   assert.equal(await post.locator('a[href="/"]').count(), 1);
   assert.equal(await compare.count(), 1);
-  report.checks.push("Fifteen campaign guides and one dual-access guide keep a distinct campaign menu link");
+  report.checks.push("Sixteen campaign guides and one dual-access guide keep a distinct campaign menu link");
 
   const cycleLab = page.locator('[data-dev-recent-card="biomask-cycle-lab"]');
   assert.equal(await cycleLab.locator('[data-access="lab"]').count(), 1);
@@ -196,7 +196,7 @@ try {
     .evaluateAll(elements => elements.map(element => element.getAttribute("href")).sort());
   assert.deepEqual(sourceLinks, expectedEntries.map(item =>
     `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${item.sourceCommit ?? review.catalogueCommit}/${item.source}`).sort());
-  report.checks.push("All 48 rendered source links resolve at their exact source commit");
+  report.checks.push("All 50 rendered source links resolve at their exact source commit");
   for (const id of ["contact-radio-v1", "field-tool-service-v1"]) {
     const card = page.locator('[data-dev-recent-card="' + id + '"]');
     assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
@@ -257,7 +257,28 @@ try {
   await page.screenshot({ path: path.join(output, "catalogue-overview-desktop.png") });
   report.captures.push("catalogue-overview-desktop.png");
 
-  // Three cards target the same scene. Hold its actual lazy bundle during the
+  for (const [query, id, instruction] of [
+    ["carriere inscription disponibilite", "pit-career", "confirmation"],
+    ["V87 escorte tri", "village-duties-v87", "coffret scellé"],
+    ["SYS06-R1-03 accuse", "pack-justice", "Comparaître sur accusé"],
+    ["SYS17 secteurs liaison", "contact-radio-v1", "retour de liaison"],
+  ]) {
+    await page.locator("[data-dev-recent-access]").selectOption("campaign");
+    await page.locator("[data-dev-recent-search]").fill(query);
+    const card = page.locator('[data-dev-recent-card="' + id + '"]');
+    assert.equal(await page.locator("[data-dev-recent-card]").count(), 1);
+    await card.locator("summary").click();
+    assert.ok((await card.locator("details").innerText()).includes(instruction), query);
+    assert.equal(await card.locator('a[href="/"]').count(), 1);
+    assert.equal(await card.locator("[data-dev-recent-launch]").count(), 0);
+    await page.locator("[data-dev-recent-access]").selectOption("session");
+    assert.equal(await page.locator("[data-dev-recent-card]").count(), 0);
+  }
+  await page.locator("[data-dev-recent-access]").selectOption("all");
+  await page.locator("[data-dev-recent-search]").fill("");
+  report.checks.push("The Pit registration, village duties, hearing receipts and radio sectors expose distinct campaign instructions");
+
+  // Three Vey cards target the same scene. Hold its actual lazy bundle during the
   // first launch to test an immediate return without preparing a hunt fixture.
   const sceneBundle = Object.entries(compilation.metafile.outputs).find(([, info]) => info.entryPoint === "app/dev/session.tsx");
   assert.ok(sceneBundle);
@@ -268,7 +289,9 @@ try {
   try {
     await page.locator("[data-dev-recent-search]").fill("Vey");
     await page.locator("[data-dev-recent-access]").selectOption("session");
-    assert.equal(await page.locator('[data-dev-recent-launch="mission-jungle-vey"]').count(), 2);
+    assert.deepEqual(await page.locator('[data-dev-recent-launch="mission-jungle-vey"]').evaluateAll(buttons =>
+      buttons.map(button => button.closest("[data-dev-recent-card]").dataset.devRecentCard)),
+      ["fps-native", "wristcomp-sector-survey", "biomask-ground"]);
     const origin = page.locator('[data-dev-recent-card="biomask-ground"] button[data-dev-recent-launch]');
     await Promise.all([page.waitForRequest(sceneUrl), origin.click()]);
     assert.equal(new URL(page.url()).searchParams.get("lieu"), "mission-jungle-vey");
@@ -280,10 +303,25 @@ try {
     assert.equal(new URL(page.url()).searchParams.has("lieu"), false);
     report.checks.push("Returning during a scene load focuses the exact initiating card among duplicate destinations");
 
+    await page.locator("[data-dev-recent-search]").fill("Wristcomp epingle secteur");
+    const survey = page.locator('[data-dev-recent-card="wristcomp-sector-survey"]');
+    assert.equal(await page.locator("[data-dev-recent-card]").count(), 1);
+    await survey.locator("summary").click();
+    assert.match(await survey.locator("details").innerText(), /aucun transfert/);
+    const surveyLaunch = survey.locator('[data-dev-recent-launch="mission-jungle-vey"]');
+    await surveyLaunch.click();
+    await page.locator("[data-dev-back]").waitFor();
+    assert.equal(new URL(page.url()).searchParams.get("lieu"), "mission-jungle-vey");
+    await page.keyboard.press("F8");
+    await page.waitForFunction(() => document.activeElement?.closest("[data-dev-recent-card]")?.dataset.devRecentCard === "wristcomp-sector-survey");
+    assert.equal(await surveyLaunch.evaluate(button => button === document.activeElement), true);
+    assert.equal(await page.locator("[data-dev-recent-search]").inputValue(), "Wristcomp epingle secteur");
+    report.checks.push("The Wristcomp guide keeps its own focus and filters when returning from the shared Vey launch");
+
     // Keep the real lazy scene pending while testing both controls of one card.
     // These checks exercise navigation, not a loaded FPS simulation.
     const fps = page.locator('[data-dev-recent-card="fps-native"]');
-    for (const query of ["FPS sol zoom", "FPS 39 poses", "FPS 72 poses", "FPS Burner", "FPS portrait repos",
+    for (const query of ["FPS relief sprites", "FPS sol zoom", "FPS 39 poses", "FPS 72 poses", "FPS Burner", "FPS portrait repos",
       "FPS gantelet Jungle", "FPS bouclier Feral", "FPS mains Classic", "FPS mains AvP", "FPS mains Feral"]) {
       await page.locator("[data-dev-recent-search]").fill(query);
       assert.equal(await page.locator("[data-dev-recent-card]").count(), 1);
@@ -294,8 +332,9 @@ try {
     const fpsGuide = await fpsDetails.innerText();
     assert.match(fpsGuide, /72 poses, soit 24 par famille/);
     assert.match(fpsGuide, /rendu par couches/);
+    assert.match(fpsGuide, /81 cases/);
     assert.equal(await fpsDetails.locator("a").getAttribute("href"),
-      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f5e3425effbe0f694855f8eafced65f6c170a749/docs/MODE_FPS_YAUTJA.md");
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/38b2e13e6138b776a868da8ac096cc787ea41d33/docs/MODE_FPS_YAUTJA.md");
     await fpsDetails.locator("summary").click();
     for (const id of ["mission-jungle-vey", "dev-hunter-appearance"]) {
       const button = fps.locator('[data-dev-recent-launch="' + id + '"]');
@@ -345,6 +384,25 @@ try {
   const source = JSON.parse(await fs.readFile(path.join(root, "app/game/data/homeworldRegionalWatchArtV86.json"), "utf8"));
   assert.equal(source.bindings.length, 10);
   assert.equal(await selector.locator("option").count(), 10);
+  const posts = scene.locator("[data-watch-post]");
+  const mark = scene.locator("[data-watch-mark]");
+  const count = scene.locator("[data-watch-count]");
+  assert.equal(await posts.count(), source.bindings.length);
+  assert.equal(await count.getAttribute("data-watch-count"), "0");
+  assert.equal(await scene.locator('[data-watch-post][tabindex="0"]').count(), 1);
+  await scene.locator("[data-watch-next]").focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await posts.first().evaluate(button => document.activeElement === button), true);
+  for (const [key, index] of [["ArrowLeft", 9], ["ArrowRight", 0], ["ArrowDown", 1], ["ArrowUp", 0], ["End", 9], ["Home", 0]]) {
+    await page.keyboard.press(key);
+    const selected = posts.nth(index);
+    assert.equal(await selected.evaluate(button => document.activeElement === button), true);
+    assert.equal(await selected.getAttribute("aria-checked"), "true");
+    assert.equal(await selector.inputValue(), source.bindings[index].regionId);
+  }
+  assert.equal(await count.getAttribute("data-watch-count"), "0", "Navigation alone never marks a post");
+  await page.keyboard.press("Tab");
+  assert.equal(await scene.locator("[data-watch-toggle]").evaluate(button => document.activeElement === button), true);
   report.regionalWatch = [];
   for (const [index, binding] of source.bindings.entries()) {
     await selector.selectOption(binding.regionId);
@@ -377,18 +435,37 @@ try {
       report.captures.push("watch-desktop.png");
       await scene.locator("[data-watch-toggle]").click();
       assert.equal(await scene.locator('[data-watch-phase="pending"] img[data-source-role-v86="sentinelle"]').count(), 2);
+      assert.equal(await mark.isDisabled(), true);
       await scene.locator("[data-watch-toggle]").click();
       await scene.locator('[data-watch-phase="received"] img[data-source-role-v86="guetteur"]').waitFor();
     }
+    await scene.locator('[data-watch-readiness="ready"]').waitFor();
+    assert.equal(await mark.getAttribute("aria-pressed"), "false");
+    assert.equal(await count.getAttribute("data-watch-count"), String(index));
+    await mark.press("Space");
+    assert.equal(await mark.getAttribute("aria-pressed"), "true");
+    assert.equal(await posts.nth(index).getAttribute("data-watch-marked"), "true");
+    assert.equal(await count.getAttribute("data-watch-count"), String(index + 1));
   }
+  assert.equal(await scene.locator('[data-watch-marked="true"]').count(), 10);
+  assert.match(await count.innerText(), /Tous les postes comparés/);
+  await mark.click();
+  assert.equal(await count.getAttribute("data-watch-count"), "9");
+  await mark.click();
+  assert.equal(await count.getAttribute("data-watch-count"), "10");
   assert.equal(new Set(report.regionalWatch.map(image => image.src)).size, 20);
   await scene.locator("[data-watch-next]").click();
+  assert.equal(await mark.getAttribute("aria-pressed"), "true");
   assert.equal(await selector.inputValue(), source.bindings[0].regionId);
   await scene.locator("[data-watch-prev]").click();
   assert.equal(await selector.inputValue(), source.bindings.at(-1).regionId);
   await page.setViewportSize({ width: 390, height: 844 });
   await scene.locator("img").evaluateAll(images => Promise.all(images.map(image => image.decode())));
   assert.ok(await scene.evaluate(element => element.scrollWidth <= element.clientWidth + 1));
+  await posts.nth(4).click();
+  assert.equal(await selector.inputValue(), source.bindings[4].regionId);
+  assert.equal(await count.getAttribute("data-watch-count"), "10");
+  await scene.locator('[data-watch-readiness="ready"]').waitFor();
   await scene.screenshot({ path: path.join(output, "watch-mobile.png") });
   report.captures.push("watch-mobile.png");
   await scene.locator("[data-watch-close]").click();
@@ -396,8 +473,14 @@ try {
   assert.equal(await accessFilter.inputValue(), "session");
   assert.equal(await searchFilter.inputValue(), "guetteur pisteur");
   assert.equal(new URL(page.url()).searchParams.has("lieu"), false);
+  await compare.click();
+  await selector.waitFor();
+  assert.equal(await count.getAttribute("data-watch-count"), "0");
+  await posts.first().focus();
+  await page.keyboard.press("F8");
+  await page.waitForFunction(() => document.activeElement?.getAttribute("data-dev-recent-launch") === "dev-regional-watch");
   await page.setViewportSize({ width: 1440, height: 1000 });
-  report.checks.push("Ten clans, twenty decoded original images, sole alignment, pending/acknowledged switch, navigation, focus and campaign separation");
+  report.checks.push("Ten clans, twenty decoded images, sole alignment, pending/acknowledged switch, keyboard navigation and manual marks cleared on exit");
 
   await page.locator("[data-dev-recent-access]").selectOption("development");
   await page.locator("[data-dev-recent-search]").fill("Trophées V282");
@@ -434,7 +517,7 @@ try {
   await page.locator("[data-dev-recent-search]").fill("");
   await page.locator("[data-dev-recent-access]").selectOption("all");
   await page.locator("[data-dev-search]").fill("");
-  assert.equal(await page.locator("[data-dev-recent-card]").count(), 48);
+  assert.equal(await page.locator("[data-dev-recent-card]").count(), 50);
   assert.equal(await page.locator("[data-dev-workstream]").count(), 23);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("[data-dev-recent-additions] h2").scrollIntoViewIfNeeded();
@@ -443,7 +526,7 @@ try {
   await page.locator('[data-dev-recent-card="contact-radio-v1"]').evaluate(element => element.scrollIntoView({ block: "start" }));
   await page.screenshot({ path: path.join(output, "catalogue-mobile.png") });
   report.captures.push("catalogue-mobile.png");
-  report.checks.push("390px full catalogue (48 entries and 23 checkpoints) has no horizontal overflow");
+  report.checks.push("390px full catalogue (50 entries and 23 checkpoints) has no horizontal overflow");
 
   const storage = await page.evaluate(() => ({ local: localStorage.getItem("catalogue-proof"), session: sessionStorage.getItem("catalogue-proof") }));
   assert.deepEqual(storage, { local: "campaign-kept", session: "session-kept" });

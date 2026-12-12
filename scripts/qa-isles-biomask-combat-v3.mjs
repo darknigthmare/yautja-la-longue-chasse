@@ -86,7 +86,7 @@ try{
     if(message.type()==="error")report.errors.push(message.text());else if(message.type()==="warning")report.warnings.push(message.text());});
   await page.goto(origin);console.log("Free hub loaded");await page.locator('[data-isles-start="free"]').click({noWaitAfter:true});
   await page.waitForFunction(()=>window.__islesV1?.stats().hunterReady,null,{timeout:120000});console.log("Free native hunter ready");
-  await page.locator("canvas").first().click();
+  await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').click();
   report.fixture=await page.evaluate(()=>{
     const q=window.__islesV1,f=q.free(),s=f.npcs.find(n=>n.role==="human"&&n.armed&&n.unique==="bounty");
     if(!s)throw Error("The authored human bounty is absent");
@@ -147,7 +147,7 @@ try{
     await capture("02-real-broken-mask-ground");return{second,critical,ground};
   });
   await check("G recovers the broken object without repair, duplication or restored optics",async()=>{
-    await page.locator("canvas").first().click();await page.keyboard.press("g");
+    await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').click();await page.keyboard.press("g");
     await page.waitForFunction(()=>window.__islesV1.biomask()?.mask.location==="stowed"&&!window.__islesV1.biomask()?.mask.operation);
     await page.keyboard.press("o");
     const state=await snapshot();assert.equal(state.item.mask.maskId,"jungle");assert.equal(state.item.mask.condition,0);

@@ -170,7 +170,7 @@ try{
   await game.waitForFunction(()=>window.__islesV1?.stats().hunterReady&&window.__islesV1.room()?.status==='open',null,{timeout:240000});
   await game.bringToFront();report.setup={initialPaused:(await state()).paused};
   if(report.setup.initialPaused)await game.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();
-  await game.locator('[data-isles-play-v1] > canvas').focus();
+  await game.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();
   const base=(await state()).actor;await peer.evaluate(value=>window.islesVocalPeerQA.place({x:value.x+5,y:value.y,z:value.z}),base);
   await game.waitForFunction(()=>window.__islesV1.stats().nativeRemoteReady===1,null,{timeout:240000});
   await game.keyboard.press('KeyL');await game.waitForTimeout(1000);

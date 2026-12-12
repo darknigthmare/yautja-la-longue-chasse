@@ -26,7 +26,7 @@ export async function captureIslesPNGWithCostV272(page,nativeId) {
   const result=await page.evaluate(id=>{
     const before=performance.now(),game=window.__islesV1;
     const sampledAt={nowMs:before,simulationSeconds:game.seconds(),lastUpdateMs:game.remoteAudio().lastUpdateMs,renderToken:game.timing().render??0};
-    const image=id?game.nativeCapture(id):document.querySelector('[data-isles-play-v1] > canvas').toDataURL('image/png');
+    const image=id?game.nativeCapture(id):document.querySelector('[data-isles-play-v1] > canvas[tabindex="0"]').toDataURL('image/png');
     return{image,pngMs:performance.now()-before,sampledAt,finishedAtMs:performance.now()};
   },nativeId??null);
   return{...result,wallStartedAt,wallFinishedAt:Date.now(),wallCostMs:Date.now()-wallStartedAt};

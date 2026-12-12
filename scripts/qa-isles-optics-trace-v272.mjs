@@ -52,7 +52,7 @@ const sampleProcesses=async()=>{if(diagnosticBusy||!browserCDP)return;diagnostic
 }catch(error){report.diagnosticFailure=String(error);}finally{diagnosticBusy=false;}};
 const snapshot=page=>page.evaluate(()=>window.__islesOpticsTraceV272.snapshot());
 const mark=async(name)=>{await Promise.all(pages.map(page=>page.evaluate(name=>window.__islesOpticsTraceV272.mark(name),name)));report.stages.push({name,wallMs:Date.now()});console.log('STAGE '+name);};
-const shot=async(page,name,nativeId)=>{const data=nativeId?await page.evaluate(id=>window.__islesV1.nativeCapture(id),nativeId):await page.locator('[data-isles-play-v1] > canvas').evaluate(canvas=>canvas.toDataURL('image/png'));assert.ok(data);const bytes=Buffer.from(data.split(',')[1],'base64');assert.ok(bytes.length>1000);await writeFile(resolve(out,name+'.png'),bytes);report.captures.push({file:name+'.png',sha256:sha(bytes)});};
+const shot=async(page,name,nativeId)=>{const data=nativeId?await page.evaluate(id=>window.__islesV1.nativeCapture(id),nativeId):await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').evaluate(canvas=>canvas.toDataURL('image/png'));assert.ok(data);const bytes=Buffer.from(data.split(',')[1],'base64');assert.ok(bytes.length>1000);await writeFile(resolve(out,name+'.png'),bytes);report.captures.push({file:name+'.png',sha256:sha(bytes)});};
 const observe=async(name,run)=>{try{await run();report.stages.push({name,observed:true,wallMs:Date.now()});console.log('OBSERVED '+name);return true;}catch(error){report.stages.push({name,observed:false,error:String(error),wallMs:Date.now()});console.log('NOT OBSERVED '+name+': '+String(error));return false;}};
 try{
   await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});const origin='http://127.0.0.1:'+server.address().port;
@@ -64,7 +64,7 @@ try{
     page.on('request',request=>{const url=new URL(request.url());if(url.origin===origin&&/^\/(audio|game)\//.test(url.pathname)){pending.set(request,url.pathname);lastNative=Date.now();}});const finish=request=>{if(pending.delete(request))lastNative=Date.now();};page.on('requestfinished',finish);page.on('requestfailed',finish);
     await page.goto(origin+'/?hunter='+label,{timeout:240000});}
   const[a,b]=pages;
-  const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas').focus();};
+  const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();};
   const join=async(page,name)=>{await page.locator('[data-isles-room-name]').fill(name);await page.locator('[data-isles-room-code]').fill('K7M2QX');await page.locator('[data-isles-room-join]').click();await page.waitForFunction(()=>window.__islesV1?.stats().hunterReady&&window.__islesV1.room()?.status==='open',null,{timeout:240000});await focus(page);};
   await join(a,'Classique cuivre');await join(b,'Feral turquoise');await focus(a);await focus(b);
   for(const page of pages)await page.waitForFunction(()=>window.__islesV1.stats().nativeRemoteReady===1,null,{timeout:240000});

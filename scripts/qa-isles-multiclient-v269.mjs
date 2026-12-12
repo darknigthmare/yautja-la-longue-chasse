@@ -72,9 +72,9 @@ try{
   const [a,b]=pages;
   const settle=async()=>{const deadline=Date.now()+240000;while((pending.size||Date.now()-lastNative<800)&&Date.now()<deadline)await new Promise(ok=>setTimeout(ok,100));assert.deepEqual([...pending.values()],[]);};
   const state=page=>page.evaluate(()=>{const q=window.__islesV1;return{actor:q.actor(),vision:q.vision(),paused:q.paused(),seconds:q.seconds(),face:q.face(),mask:q.mask(),leap:q.leap(),stats:q.stats(),visuals:q.hunterVisuals(),peers:q.remotePresentation(),room:q.room(),localRoom:q.localRoom(),clock:q.roomClock(),field:q.fieldView(),equipment:q.equipment()};});
-  const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas').focus();};
+  const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();};
   const shot=async(page,name,nativeId)=>{
-    const data=nativeId?await page.evaluate(id=>window.__islesV1.nativeCapture(id),nativeId):await page.locator('[data-isles-play-v1] > canvas').evaluate(canvas=>canvas.toDataURL('image/png'));
+    const data=nativeId?await page.evaluate(id=>window.__islesV1.nativeCapture(id),nativeId):await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').evaluate(canvas=>canvas.toDataURL('image/png'));
     assert.ok(data);const bytes=Buffer.from(data.split(',')[1],'base64');assert.ok(bytes.length>1000);
     await writeFile(resolve(out,name+'.png'),bytes);report.captures.push({file:name+'.png',sha256:sha(bytes)});return bytes;
   };

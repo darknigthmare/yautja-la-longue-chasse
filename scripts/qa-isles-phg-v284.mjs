@@ -245,7 +245,11 @@ async function runBrowser(caseName){
     if(fixture.reverseMap)await page.locator(`[data-isles-reverse-choice="${fixture.reverseMap}"]`).click();
     await page.locator(`[data-isles-start="${fixture.mode}"]`).click({timeout:45000});
     await wait(()=>window.__islesV1?.hunterVisuals().some(v=>v.id==="me"&&v.native&&v.missing===0));
-    await page.locator("[data-isles-play-v1] > canvas").click({position:{x:550,y:400}});await observe("native-scene-ready");
+    const playCanvas=page.locator('[data-isles-play-v1] > canvas[tabindex="0"]');
+    assert.equal(await playCanvas.count(),1,"One interactive Isles canvas must be present");
+    await playCanvas.click({position:{x:550,y:400}});
+    assert.equal(await playCanvas.evaluate(node=>document.activeElement===node),true,"The Isles canvas must have keyboard focus");
+    await observe("native-scene-ready");
     if(caseName==="crossbolt")await crossbolt({page,wait,key,snapshot,capture,check,observe,report});
     else if(caseName==="burn")await burn({page,wait,key,snapshot,capture,check,observe,fixture,report});
     else await activation({page,wait,key,snapshot,capture,check,observe,fixture});

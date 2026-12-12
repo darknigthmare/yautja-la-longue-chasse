@@ -263,8 +263,9 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
   {
     id: "dev-regional-watch", category: "exercises", kind: "exercise", exercise: "regional-watch",
     label: "Villages · Relève de la veilleuse",
-    description: "Compare la sentinelle et la tenue de guet des dix clans au même poste, avant et après le rapport au pisteur.",
-    walkthrough: ["Choisis un clan et compare les deux tenues et leur repère au sol. Les relevés ont déjà été préparés.",
-      "Revois l’attente, puis confirme le rapport. Le changement de tenue suit l’acquittement du pisteur. F8 revient aux lieux."],
+    description: "Compare les deux tenues de la veilleuse dans dix clans et marque les postes déjà examinés. La tournée se fait aussi au clavier.",
+    walkthrough: ["Choisis un clan par son nom ou son numéro. Sur les numéros, les flèches changent de poste, Début et Fin rejoignent le premier et le dernier.",
+      "Revois l’attente, puis confirme le rapport du pisteur. Compare les vêtements et les deux repères de semelle.",
+      "Marque les postes comparés. Les coches de cet essai disparaissent en quittant avec F8 ou en recommençant. Aucun rapport de campagne ne change."],
   },
 ];

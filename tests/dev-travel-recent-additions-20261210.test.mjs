@@ -16,14 +16,14 @@ test("recent entries resolve existing destinations and source documents, with di
   // CI may omit documentation blobs. Check the current tree without fetching
   // their content; the browser recipe separately verifies the pinned common-source tree.
   const documents = [...new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.source))];
-  assert.equal(documents.length, 48);
+  assert.equal(documents.length, 50);
   const rows = execFileSync("git", ["ls-tree", "--full-tree", "-r", "-z", "HEAD", "--", ...documents],
     { encoding: "utf8" }).split("\0").filter(Boolean);
   const sourcePaths = new Map(rows.map(row => {
     const tab = row.indexOf("\t"), [mode, type] = row.slice(0, tab).split(" ");
     return [row.slice(tab + 1), { mode, type }];
   }));
-  assert.equal(new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.id)).size, 48);
+  assert.equal(new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.id)).size, 50);
   const regional = recent.DEV_RECENT_ADDITIONS.find(item => item.id === "planetary-encounters-v4");
   assert.equal(regional.sourceCommit, "d0029e98450a982659b99e319528736cbfd984e3");
   assert.equal(regional.source, "docs/campagne/planetes-vivantes-20261210/RENCONTRES_REGIONALES_V4.md");
@@ -138,6 +138,28 @@ test("composed additions keep an exact launch target and never cross session and
   assert.deepEqual(recent.filterDevRecentAdditions("#331"), []);
 });
 
+test("current campaign follow-ups and the Wristcomp map keep different routes and source files", () => {
+  for (const [query, access, id, guide] of [
+    ["inscription arene disponibilite", "campaign", "pit-career", "carriere-premier-titre-20261212.md"],
+    ["SYS06-R1-03 accuse", "campaign", "pack-justice", "SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md"],
+    ["SYS17 liaison secteurs", "campaign", "contact-radio-v1", "hunt-contact-radio-sys17-v1-20261210.md"],
+    ["V87 escorte tri", "campaign", "village-duties-v87", "POSTES_VILLAGEOIS_20261212.md"],
+    ["V87 patrouilleur preparation", "campaign", "village-duties-v87", "POSTES_VILLAGEOIS_20261212.md"],
+    ["Wristcomp epingle secteur", "session", "wristcomp-sector-survey", "RELEVES_DE_SECTEUR_20261212.md"],
+    ["FPS relief sprites", "session", "fps-native", "MODE_FPS_YAUTJA.md"],
+  ]) {
+    const matches = recent.filterDevRecentAdditions(query, access);
+    assert.deepEqual(matches.map(item => item.id), [id], query);
+    assert.equal(matches[0].source.endsWith("/" + guide), true);
+    assert.equal(matches[0].sourceCommit, "38b2e13e6138b776a868da8ac096cc787ea41d33");
+    assert.equal(matches[0].action.destinationId ?? matches[0].action.href, access === "session" ? "mission-jungle-vey" : "/");
+    assert.deepEqual(recent.filterDevRecentAdditions(query, access === "session" ? "campaign" : "session"), []);
+  }
+  assert.deepEqual(recent.filterDevRecentAdditions("Vey", "session").map(item => item.id),
+    ["fps-native", "wristcomp-sector-survey", "biomask-ground"]);
+  assert.deepEqual(development.filterDevDevelopmentWorkstreams("SYS17 liaison secteurs").map(item => item.id), ["contact-radio-v1"]);
+});
+
 test("FPS family comparisons retain both temporary destinations and the separate follow-up source", () => {
   for (const query of ["FPS mains Classic", "FPS prises AvP", "Feral FPS", "FPS Medicomp", "FPS Wristcomp", "FPS Broken Tusk",
     "FPS Burner", "FPS Dachande", "FPS Ahab", "FPS sol zoom", "FPS Golden Angel", "FPS 39 poses",
@@ -149,7 +171,7 @@ test("FPS family comparisons retain both temporary destinations and the separate
   }
   const [fps] = recent.filterDevRecentAdditions("FPS prises AvP");
   assert.equal(fps.source, "docs/MODE_FPS_YAUTJA.md");
-  assert.equal(fps.sourceCommit, "f5e3425effbe0f694855f8eafced65f6c170a749");
+  assert.equal(fps.sourceCommit, "38b2e13e6138b776a868da8ac096cc787ea41d33");
   assert.equal(destinations.resolveDevDestination(fps.action.destinationId).missionId, "jungle-vey");
   assert.equal(destinations.resolveDevDestination(fps.alternateSession.destinationId).exercise, "appearance");
   const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true, onSelect: assert.fail,
@@ -206,6 +228,20 @@ test("one watch card preserves the real campaign guide and a separate temporary 
   }
 });
 
+test("watch post navigation wraps in both directions and leaves unrelated keys to the browser", () => {
+  const { watchPostForKey } = qa.load("app/dev/regional-watch-exercise.tsx");
+  const { HOMEWORLD_REGION_IDS_V68: ids } = qa.load("app/game/systems/homeworldRegionsV68.ts");
+  for (const [index, id] of ids.entries()) {
+    for (const key of ["ArrowRight", "ArrowDown"]) assert.equal(watchPostForKey(id, key), ids[(index + 1) % ids.length]);
+    for (const key of ["ArrowLeft", "ArrowUp"]) assert.equal(watchPostForKey(id, key), ids[(index + ids.length - 1) % ids.length]);
+    assert.equal(watchPostForKey(id, "Home"), ids[0]);
+    assert.equal(watchPostForKey(id, "End"), ids.at(-1));
+    for (const key of ["Tab", "Enter", " ", "F8", "Escape"]) assert.equal(watchPostForKey(id, key), undefined);
+  }
+  assert.deepEqual(recent.filterDevRecentAdditions("coches clavier", "session").map(item => item.id), ["regional-watch"]);
+  assert.deepEqual(recent.filterDevRecentAdditions("coches clavier", "campaign"), []);
+});
+
 test("a real report and a pending guide interaction produce twenty exact native watch images without touching a save", () => {
   const scene = "app/dev/regional-watch-exercise.tsx";
   const { prepareWatchComparison } = qa.load(scene);
@@ -222,6 +258,14 @@ test("a real report and a pending guide interaction produce twenty exact native 
     assert.equal(comparison.after.reportReceived, true);
     const html = qa.render(scene, { initialRegion: id, suspended: true, onClose: assert.fail });
     assert.equal((html.match(/data-homeworld-regional-watch-v86="watcher-b"/g) ?? []).length, 2);
+    const posts = [...html.matchAll(/<button\b[^>]*data-watch-post="([^"]+)"[^>]*>/g)];
+    assert.deepEqual(posts.map(post => post[1]), ids);
+    assert.deepEqual(posts.filter(post => post[0].includes('aria-checked="true"')).map(post => post[1]), [id]);
+    assert.deepEqual(posts.filter(post => /tabindex="0"/i.test(post[0])).map(post => post[1]), [id]);
+    assert.ok(posts.every(post => post[0].includes('disabled=""') && post[0].includes('data-watch-marked="false"')));
+    assert.match(html, /data-watch-count="0"/);
+    assert.match(html, /data-watch-mark[^>]*aria-pressed="false"[^>]*disabled=""/);
+    assert.match(html, /Quitter ou recommencer efface les coches/);
     for (const [phase, role] of [["before", "sentinelle"], ["after", "guetteur"]]) {
       const art = regionalWatchArtV86(comparison[phase]);
       assert.equal(art.clanName, regions[id].clan);
@@ -239,7 +283,7 @@ test("recent catalogue server render exposes real links and disables pre-hydrati
   const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true,
     filters: { query: "", access: "all" }, onFiltersChange: () => assert.fail("render must not change filters"),
     onSelect: () => assert.fail("render must not travel") });
-  assert.equal((html.match(/data-dev-recent-card=/g) ?? []).length, 48);
+  assert.equal((html.match(/data-dev-recent-card=/g) ?? []).length, 50);
   assert.ok(html.includes('href="https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2678629878aa8983c9c9f3e447a47a278a08c7bf/docs/campagne/planetes-vivantes-20261210/README.md"'));
   const actions = html.match(/<button\b[^>]*data-dev-recent-launch=[^>]*>/g) ?? [];
   assert.ok(actions.length >= 5);
@@ -302,7 +346,7 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
   }
   assert.equal(development.DEV_WORKSTREAM_REVIEW.catalogueCommit, "b4d823e22afa80134b1e4e5758f94f4acac0135e");
   const composedHeads = {
-    "contact-radio-v1": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
+    "contact-radio-v1": "38b2e13e6138b776a868da8ac096cc787ea41d33",
     "field-tool-service-v1": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02",
     "arsenal-reference-links-v264": "67a26f2a5497ce3f5a810d02876358d5f003a810",
     "residence-forge-visible": "a5f44068a4dae3b0b67fb1707c5a3c7238d07260",

@@ -64,7 +64,7 @@ try{
   await page.goto(origin);await page.locator('[data-isles-start="view"]').click();
   console.log("Initial runtime",await page.evaluate(()=>({webdriver:navigator.webdriver,qa:!!window.__islesV1,stats:window.__islesV1?.stats()})));
   await page.waitForFunction(()=>window.__islesV1?.stats().hunterReady,null,{timeout:30000});
-  await page.locator("canvas").first().click();
+  await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').click();
   await check("real O input runs a removal gesture and enters native vision",async()=>{
     await page.keyboard.press("x");await page.waitForFunction(()=>window.__islesV1.vision()==="thermal");
     await page.keyboard.press("o");
@@ -86,7 +86,7 @@ try{
     await page.waitForFunction(()=>window.__islesV1.biomask()?.mask.location==="ground"&&!window.__islesV1.biomask()?.mask.operation);
     await page.waitForFunction(()=>window.__islesV1.nativeCapture("local-biomask")!==null,null,{timeout:30000});
     const dropped=await snapshot();await capture("02-native-mask-ground");
-    await page.locator("canvas").first().click();await page.keyboard.press("g");
+    await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').click();await page.keyboard.press("g");
     await page.waitForFunction(()=>window.__islesV1.biomask()?.mask.location==="stowed"&&!window.__islesV1.biomask()?.mask.operation);
     const recovered=await snapshot();assert.equal(recovered.item.mask.maskId,dropped.item.mask.maskId);assert.equal(recovered.item.mask.condition,dropped.item.mask.condition);
     assert.equal(recovered.item.mask.ground,null);assert.equal(recovered.online,false);return{dropped,recovered};

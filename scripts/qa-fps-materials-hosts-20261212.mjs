@@ -141,7 +141,7 @@ async function run(browser,host,preset){
   const files=await bundle(entry);
   const context=await browser.newContext({viewport:isles&&!preset?{width:390,height:844}:{width:1280,height:900},hasTouch:isles&&!preset,deviceScaleFactor:1});
   const page=await context.newPage();page.setDefaultTimeout(20000);
-  const canvas=page.locator(isles?'[data-isles-play-v1] canvas':'canvas.hunt-canvas').first();
+  const canvas=isles?page.locator('[data-isles-play-v1] > canvas[tabindex="0"]'):page.locator('canvas.hunt-canvas').first();
   const view=()=>page.evaluate(()=>window.__fpsView());
   const dialog=page.getByRole('dialog',{name:isles?'Chasse en pause':'Chasse en pause · Carte et sac',exact:true});
   async function changeMode(mode){

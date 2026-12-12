@@ -76,7 +76,10 @@ try{
   console.log("Native Isles hub mounted");
   await page.locator('[data-isles-start="view"]').click({timeout:45000});
   await wait(()=>window.__islesV1?.hunterVisuals().some(v=>v.id==="me"&&v.native&&v.missing===0));
-  await page.locator("[data-isles-play-v1] > canvas").click({position:{x:550,y:400}});
+  const playCanvas=page.locator('[data-isles-play-v1] > canvas[tabindex="0"]');
+  assert.equal(await playCanvas.count(),1,"One interactive Isles canvas must be present");
+  await playCanvas.click({position:{x:550,y:400}});
+  assert.equal(await playCanvas.evaluate(node=>document.activeElement===node),true,"The Isles canvas must have keyboard focus");
   await key("u");
   await wait(()=>document.querySelector("[data-isles-weapon]")?.textContent.includes("Crossbolt"));
   const initial=await snapshot(),reserve=initial.equipment.ammo["spear-gun"];

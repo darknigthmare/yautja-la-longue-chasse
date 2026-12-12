@@ -87,26 +87,71 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "Alpha",
       "shuriken",
       "replié",
-      "déployé"
+      "déployé",
+      "relief",
+      "roche",
+      "passages",
+      "masque",
+      "lisibilité",
+      "face",
+      "trois-quarts",
+      "dos",
+      "9 sprites",
+      "81 cases"
     ],
     "steps": [
       "Sur Vey, ouvre la pause et passe en FPS mobile. Repère un motif du sol, avance, reviens au même endroit et compare le motif. Observe les proportions du décor au zoom.",
+      "Face à un passage rocheux, tourne lentement le regard. Compare le relief du sol et le contour du masque. Lorsqu’un personnage couvert par les nouvelles vues se tourne, observe le passage de face à trois-quarts puis de dos.",
       "Choisis le poste d’affût au sol. Vérifie que le sol reste stable et que la marche est bloquée, puis reviens au mode mobile et à la vue initiale.",
       "Pour comparer les mains, ouvre la personnalisation. Essaie un corps classique sans armure AvP, puis avec la famille d’armure AvP, et enfin le corps Feral. Feral reste prioritaire sur l’armure.",
       "Pour chaque parure confirmée, choisis « Chasser avec la parure confirmée » et passe en vue FPS. Compare les avant-bras à équipement identique, au repos puis en mouvement.",
       "Si le gantelet Jungle est équipé, observe le volet qui découvre le clavier pendant un relevé. Un soin accepté affiche le Médicomp. À la fin du soin, vérifie que la pose correspond à l’équipement actuel.",
       "En portrait, tourne lentement le regard de gauche à droite. Observe les doigts et les bords de l’écran au passage d’un coin à l’autre."
     ],
-    "scope": "Le chapitre 23 recense 72 poses, soit 24 par famille (39 conservées et 33 nouvelles au total). Ces essais sur Vey ne débloquent rien en campagne et ne donnent pas accès à tous les modèles. Le rendu par couches reste possible pour les variantes sans illustration complète ou aux angles extrêmes en portrait. La revue artistique reste ouverte.",
+    "scope": "Le chapitre 23 recense 72 poses, soit 24 par famille (39 conservées et 33 nouvelles au total). Ces essais sur Vey ne débloquent rien en campagne et ne donnent pas accès à tous les modèles. Le rendu par couches reste possible pour les variantes sans illustration complète ou aux angles extrêmes en portrait. La revue artistique reste ouverte. Le chapitre 24 présente les neuf sprites directionnels et leurs 81 cases. Les éclairages du ciel et des surfaces des Îles se vérifient dans les Îles.",
     "source": "docs/MODE_FPS_YAUTJA.md",
     "action": {
       "destinationId": "mission-jungle-vey",
       "label": "Comparer les vues sur Vey"
     },
-    "sourceCommit": "f5e3425effbe0f694855f8eafced65f6c170a749",
+    "sourceCommit": "38b2e13e6138b776a868da8ac096cc787ea41d33",
     "alternateSession": {
       "destinationId": "dev-hunter-appearance",
       "label": "Choisir la parure avant la chasse"
+    }
+  },
+  {
+    "id": "wristcomp-sector-survey",
+    "title": "Vey · Carte et relevés du Wristcomp",
+    "access": "session",
+    "summary": "Épingle une trace ou un contact près d’une frontière. Sur la carte de chasse, distingue le dernier relevé d’un secteur réellement visité.",
+    "keywords": [
+      "Wristcomp",
+      "Vey",
+      "carte de chasse",
+      "frontière",
+      "épingle",
+      "indice",
+      "secteur",
+      "relevés",
+      "fraîcheur",
+      "PNJ",
+      "exploration",
+      "journal",
+      "trace",
+      "contact"
+    ],
+    "steps": [
+      "Dans la jungle de Vey, cherche une trace ou un contact près de la limite d’un secteur encore inexploré. Lis le relevé dans le Wristcomp.",
+      "Épingle le relevé et ouvre la carte de chasse. Avant de franchir la frontière, vérifie que l’indice ne révèle aucun nom de lieu inconnu et ne valide aucune visite.",
+      "Éloigne-toi puis reviens au journal. Compare la fraîcheur de l’information. L’épingle reste au point relevé, même si le contact se déplace."
+    ],
+    "scope": "L’essai dépend des indices rencontrés pendant la sortie. L’épingle concerne le journal courant. La carte ne permet aucun transfert entre secteurs et cet essai n’ouvre aucun lieu dans ta campagne.",
+    "source": "docs/campagne/RELEVES_DE_SECTEUR_20261212.md",
+    "sourceCommit": "38b2e13e6138b776a868da8ac096cc787ea41d33",
+    "action": {
+      "destinationId": "mission-jungle-vey",
+      "label": "Suivre un relevé sur Vey"
     }
   },
   {
@@ -213,9 +258,9 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   },
   {
     "id": "pit-career",
-    "title": "The Pit · Premier titre de carrière",
+    "title": "The Pit · Inscription et premier titre",
     "access": "campaign",
-    "summary": "Enchaîner le duel, le relais et le champion depuis la cité ou le vaisseau.",
+    "summary": "Vérifier la disponibilité des participants et des arènes avant le Duel, puis suivre les étapes du Relais jusqu’au Champion.",
     "keywords": [
       "The Pit",
       "arène",
@@ -223,15 +268,23 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "carrière",
       "relais",
       "Gardien du seuil",
-      "champion"
+      "champion",
+      "inscription",
+      "disponibilité",
+      "participants",
+      "réservation",
+      "sortie volontaire",
+      "abandon"
     ],
     "steps": [
-      "Depuis le vaisseau ou la cité, ouvre The Pit, puis Carrière d’arène et Entrer dans l’arène. Remporte le duel.",
-      "Joue le relais contre trois adversaires avec les points de vie restants. Affronte le champion et relis le palmarès au retour."
+      "Depuis le vaisseau ou la cité, ouvre The Pit puis Carrière d’arène. Consulte les participants et leurs arènes. Choisis « Inscrire les participants » puis « Entrer dans l’arène ».",
+      "Si la sauvegarde a changé ou reste inaccessible, si une sortie est en cours, si une blessure reste à stabiliser ou si J1 a déjà une place, lis le refus. Réessaie après résolution. Le jeu vérifie ces conditions à chaque duel.",
+      "Après le Duel, enchaîne les trois adversaires du Relais avec « Affronter le suivant ». Les points de vie restants sont reportés. Entre les duels, appuie sur Échap puis choisis « Garder les places » pour continuer.",
+      "Pour tester la sortie volontaire, vérifie la demande de confirmation et choisis « Confirmer le retrait ». Retrouve les épreuves déjà gagnées. Après une victoire contre le Champion, vérifie le titre Gardien du seuil et les dix points d’honneur accordés une seule fois."
     ],
-    "scope": "La première victoire contre le champion donne le titre Gardien du seuil et dix points d’honneur une seule fois. La carrière utilise ta partie. L’atelier d’animation reste séparé.",
+    "scope": "La carrière suit ta partie. Les réservations durent le temps de la séance. Les concurrents du cercle incarnent les combattants du catalogue. L’inscription ne déplace aucun PNJ et ne déclenche ni paiement, ni dépôt, ni soin de campagne. L’atelier d’animation reste séparé.",
     "source": "docs/pit/carriere-premier-titre-20261212.md",
-    "sourceCommit": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
+    "sourceCommit": "38b2e13e6138b776a868da8ac096cc787ea41d33",
     "action": {
       "href": "/",
       "label": "Ouvrir la campagne pour entrer dans la fosse"
@@ -258,12 +311,13 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     "trial": {
       "destinationId": "dev-regional-watch",
       "label": "Comparer les dix clans en essai",
-      "summary": "Comparer la sentinelle et la tenue de guet au même poste avant et après le rapport au pisteur.",
+      "summary": "Compare les deux tenues de chaque veilleuse et suis ta progression dans les dix clans, à la souris ou au clavier.",
       "steps": [
-        "Choisis un clan. Compare les dessins et les repères de semelle de la même veilleuse.",
-        "Choisis Revoir l’attente, puis Confirmer le rapport. Observe la tenue à droite avant de passer au clan suivant."
+        "Choisis un clan par son nom ou par son numéro. Sur la rangée des postes, les flèches changent de clan. Début et Fin rejoignent le premier et le dernier.",
+        "Choisis « Revoir l’attente », puis « Confirmer le rapport ». Compare la tenue de gauche et celle de droite ainsi que les deux repères de semelle.",
+        "Quand les deux dessins sont visibles, choisis « Marquer comme comparé ». Utilise les coches pour retrouver les postes à examiner. F8 revient aux lieux."
       ],
-      "scope": "Les relevés sont préparés en mémoire. Ce comparateur ne modifie ni la campagne ni les rapports de tes villages."
+      "scope": "Les relevés sont préparés en mémoire. Les coches expriment ton propre constat. Quitter ou recommencer les efface, sans modifier la campagne ni les rapports de tes villages."
     },
     "source": "docs/campagne/VEILLE_REGIONALE_20261212.md",
     "sourceCommit": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
@@ -273,10 +327,45 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     }
   },
   {
-    "id": "pack-justice",
-    "title": "Pantanal · Rappel et responsabilité",
+    "id": "village-duties-v87",
+    "title": "Villages · Quatre ateliers par clan",
     "access": "campaign",
-    "summary": "Vérifier comment le tribunal distingue un ordre de l’Adjutant et la rupture de discipline d’un jeune.",
+    "summary": "Retrouve les fonctions de l’escorte, des deux gardes et du patrouilleur aux quatre ateliers de chacun des dix villages.",
+    "keywords": [
+      "Homeworld",
+      "V87",
+      "V4",
+      "postes villageois",
+      "40 portraits",
+      "Chemins du village",
+      "atelier",
+      "escorte",
+      "tri",
+      "réglage",
+      "patrouilleur",
+      "observation",
+      "réserve",
+      "préparation",
+      "PNJ"
+    ],
+    "steps": [
+      "Dans un village, ouvre « Chemins du village ». Choisis un atelier, rejoins le repère au sol et sélectionne « Participer ». Lis la fonction locale et la consigne avant chaque geste.",
+      "Chez les Maisons des Braises, essaie « Tri des charges cendrées » avec l’Escorte des Porte-Cendres. Suis les trois consignes pour la charge fragile, la charge intacte et le coffret scellé, puis choisis « Voir le chemin » vers la maison commune.",
+      "Compare les trois autres postes du village. Le garde des ateliers suit le réglage, le patrouilleur l’observation et le garde des réserves la préparation."
+    ],
+    "scope": "Les 40 portraits illustrent les fonctions locales dans le panneau d’activité. Ils ne remplacent ni les spécialistes, ni les résidents mobiles, ni la veilleuse du poste ouest. L’avancement des trois gestes vaut pour la visite en cours.",
+    "source": "docs/campagne/POSTES_VILLAGEOIS_20261212.md",
+    "sourceCommit": "38b2e13e6138b776a868da8ac096cc787ea41d33",
+    "action": {
+      "href": "/",
+      "label": "Rejoindre un atelier en campagne"
+    }
+  },
+  {
+    "id": "pack-justice",
+    "title": "Tribunal · Responsabilité et accusés de réception",
+    "access": "campaign",
+    "summary": "Au Pantanal, compare la conduite du jeune et l’ordre reçu. Au tribunal, vérifie qui conserve une pièce après la perte du relais local.",
     "keywords": [
       "T-CT-P3",
       "rappel",
@@ -286,16 +375,27 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "responsabilité",
       "tribunal",
       "preuves",
-      "SYS06"
+      "SYS06",
+      "SYS06-R1-03",
+      "pièce locale",
+      "accusé",
+      "Elder",
+      "Adjudicator",
+      "transmission",
+      "relais",
+      "provenance",
+      "juge compétent"
     ],
     "steps": [
       "Sur Terre, choisis la sortie de pack T-CT-P3 au Pantanal. Avance deux fois puis attends la rupture de discipline.",
       "Au premier tour, choisis « Rappeler Unblooded » pour remettre le jeune à couvert. Dégage ensuite le passage.",
-      "Dans un autre essai, laisse passer deux tours sans intervenir. Ouvre Justice, puis Tribunal et Comparaître. Compare le geste du jeune et l’ordre donné dans les preuves."
+      "Dans une autre sortie d’essai, porte le biomasque et laisse passer deux tours sans intervenir. Ouvre Justice puis Tribunal. Compare le geste du jeune et l’ordre donné. La déposition sur place reste possible sans masque.",
+      "Avant de comparaître, ouvre « Relais du dossier ». Choisis le relevé de l’acte, puis « Un Elder du clan » et « Transmettre ». Lis l’accusé de réception. La seconde pièce documente la contrainte.",
+      "Sur cette partie d’essai, choisis « Détruire le relais » et « Confirmer la destruction », puis recharge. Compare l’Elder et l’Adjudicator. Vérifie la provenance et la portée de l’accusé puis utilise « Comparaître sur accusé » auprès du juge compétent."
     ],
-    "scope": "Ces essais suivent les conséquences de ta campagne. Le dossier distingue les responsabilités et ne prononce pas automatiquement une condamnation contre l’Adjutant.",
+    "scope": "Ces actions ont de vraies conséquences en campagne. Le relais appartient au dossier. L’autre destinataire ne reçoit aucune copie. Les archives sans source ne permettent aucun transfert. Le dossier distingue les responsabilités et ne condamne pas automatiquement l’Adjutant.",
     "source": "docs/campagne/approfondissement-systemique-20261207/SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md",
-    "sourceCommit": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
+    "sourceCommit": "38b2e13e6138b776a868da8ac096cc787ea41d33",
     "action": {
       "href": "/",
       "label": "Ouvrir la campagne terrestre"
@@ -440,9 +540,9 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   },
   {
     "id": "contact-radio-v1",
-    "title": "Chasse · Radio locale et mémoire du contact",
+    "title": "Vey · Radio locale et secteurs fouillés",
     "access": "campaign",
-    "summary": "Observer une transmission différée entre les membres équipés d’un même groupe, puis reprendre leur recherche depuis le point reçu.",
+    "summary": "Observer comment les destinataires du même groupe se répartissent la recherche autour du dernier contact et signalent les zones vérifiées.",
     "keywords": [
       "radio",
       "SYS17",
@@ -455,16 +555,22 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "réception",
       "accusé",
       "voix",
-      "reprise"
+      "reprise",
+      "secteurs",
+      "fouille",
+      "liaison",
+      "compte rendu",
+      "point connu",
+      "répartition"
     ],
     "steps": [
-      "Depuis ta campagne, entre dans une chasse de Vey et approche un groupe humain réellement équipé.",
-      "Provoque une observation et romps le contact. Si les relais sont à portée, observe les alliés éloignés rejoindre le dernier point connu.",
-      "Suspends puis reprends cette même sortie pour vérifier qu’une réception déjà appliquée ne recommence pas la recherche."
+      "Depuis ta campagne, entre dans une chasse de Vey et approche un groupe humain équipé. Laisse un garde constater ta présence puis sors de sa vue.",
+      "Si les relais sont à portée, observe les destinataires rejoindre des points distincts autour du dernier contact. Attends leur arrivée puis le retour de liaison avant de considérer une zone comme signalée.",
+      "Suspends puis reprends la même sortie. Vérifie que le groupe tient compte des zones déjà signalées sans reprendre leur fouille depuis le début."
     ],
-    "scope": "Chaque envoi demande 0,8 seconde de simulation. Le groupe peut relayer quatre fois le rapport. La pause conserve les acquittements. Le test automatique à quatre postes du guide utilise une disposition préparée qui peut différer de ta chasse.",
+    "scope": "Chaque envoi demande 0,8 seconde de simulation, avec quatre retransmissions au maximum. La fouille concerne les secteurs praticables du même niveau et les rapports de la chasse en cours. Aucun renfort ni mémoire entre visites. Le guide utilise des gardes placés pour reproduire le scénario.",
     "source": "docs/hunt-contact-radio-sys17-v1-20261210.md",
-    "sourceCommit": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
+    "sourceCommit": "38b2e13e6138b776a868da8ac096cc787ea41d33",
     "action": {
       "href": "/",
       "label": "Observer les contacts radio en campagne"

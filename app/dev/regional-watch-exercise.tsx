@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import HomeworldRegionalWatchV86 from "../game/HomeworldRegionalWatchV86";
 import { regionalWatchArtV86, type RegionalWatchQueryV86 } from "../game/systems/homeworldRegionalWatchArtV86";
 import {
@@ -38,11 +38,22 @@ export function prepareWatchComparison(regionId: HomeworldRegionIdV68) {
   };
 }
 
-function Uniform({ query, title }: { query: RegionalWatchQueryV86; title: string }) {
+type ImageState = "loading" | "ready" | "missing";
+
+function Uniform({ query, title, onImage }: {
+  query: RegionalWatchQueryV86;
+  title: string;
+  onImage: (state: ImageState) => void;
+}) {
   const art = regionalWatchArtV86(query);
   return <figure className={styles.uniform} data-watch-phase={query.reportReceived ? "received" : "pending"}>
     <h3>{title}</h3>
-    <div className={styles.stage}>
+    <div className={styles.stage} onErrorCapture={() => onImage("missing")} onLoadCapture={event => {
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement)) return;
+      onImage(art && image.getAttribute("src") === art.src && image.naturalWidth === art.width &&
+        image.naturalHeight === art.height && image.dataset.sourceRoleV86 === art.sourceRole ? "ready" : "missing");
+    }}>
       <div className={styles.origin} data-watch-origin>
         <HomeworldRegionalWatchV86 query={query}>
           <span className={styles.missing} role="status">Visuel indisponible</span>
@@ -55,17 +66,72 @@ function Uniform({ query, title }: { query: RegionalWatchQueryV86; title: string
   </figure>;
 }
 
+type Comparison = NonNullable<ReturnType<typeof prepareWatchComparison>>;
+
+function WatchPair({ comparison, suspended, marked, onMark }: {
+  comparison: Comparison;
+  suspended: boolean;
+  marked: boolean;
+  onMark: () => void;
+}) {
+  const [showReceipt, setShowReceipt] = useState(true);
+  const [left, setLeft] = useState<ImageState>("loading");
+  const [right, setRight] = useState<ImageState>("loading");
+  const rightQuery = showReceipt ? comparison.after : comparison.before;
+  const missing = left === "missing" || right === "missing" ||
+    !regionalWatchArtV86(comparison.before) || !regionalWatchArtV86(rightQuery);
+  const ready = showReceipt && !missing && left === "ready" && right === "ready";
+  return <>
+    <p className={styles.post} aria-live="polite">
+      {comparison.definition.village} · {comparison.resident.name}, {comparison.resident.role} · {comparison.resident.x}, {comparison.resident.y}
+    </p>
+    <div className={styles.pair}>
+      <Uniform query={comparison.before} title="Avant confirmation" onImage={setLeft} />
+      <Uniform key={showReceipt ? "after" : "before"} query={rightQuery}
+        title={showReceipt ? "Rapport reçu" : "En attente"} onImage={setRight} />
+    </div>
+    <div className={styles.bottom}>
+      <button type="button" data-watch-toggle disabled={suspended} onClick={() => {
+        setRight("loading");
+        setShowReceipt(value => !value);
+      }}>{showReceipt ? "Revoir l’attente" : "Confirmer le rapport"}</button>
+      <button type="button" data-watch-mark aria-pressed={marked} disabled={suspended || (!ready && !marked)}
+        onClick={onMark}>{marked ? "Retirer la marque" : "Marquer comme comparé"}</button>
+      <p role="status" data-watch-readiness={missing ? "missing" : ready ? "ready" : "waiting"}>
+        {missing ? "Une tenue manque. Reviens sur ce poste pour réessayer." :
+          !showReceipt ? "Sans confirmation du pisteur, la tenue de sentinelle reste en place." :
+          !ready ? "Chargement des deux tenues…" :
+          "Rapport reçu. Compare la tenue de guet à droite et la position des pieds sur les deux repères."}
+      </p>
+    </div>
+  </>;
+}
+
+export function watchPostForKey(current: HomeworldRegionIdV68, key: string) {
+  const index = regions.indexOf(current);
+  switch (key) {
+    case "ArrowLeft":
+    case "ArrowUp": return regions[(index + regions.length - 1) % regions.length];
+    case "ArrowRight":
+    case "ArrowDown": return regions[(index + 1) % regions.length];
+    case "Home": return regions[0];
+    case "End": return regions[regions.length - 1];
+    default: return undefined;
+  }
+}
+
 export default function RegionalWatchExercise({ suspended, onClose, initialRegion = regions[0] }: {
   suspended: boolean;
   onClose: () => void;
   initialRegion?: HomeworldRegionIdV68;
 }) {
   const [regionId, setRegion] = useState(initialRegion);
-  const [showReceipt, setShowReceipt] = useState(true);
+  const [marked, setMarked] = useState<readonly HomeworldRegionIdV68[]>([]);
+  const helpId = useId();
   const comparison = useMemo(() => prepareWatchComparison(regionId), [regionId]);
   const index = regions.indexOf(regionId);
   function selectRegion(id: HomeworldRegionIdV68) {
-    if (!suspended) { setRegion(id); setShowReceipt(true); }
+    if (!suspended) setRegion(id);
   }
   return <section className={styles.watch} data-dev-watch={regionId} aria-label="Relève du poste ouest">
     <div className={styles.heading}>
@@ -85,22 +151,36 @@ export default function RegionalWatchExercise({ suspended, onClose, initialRegio
       <button type="button" aria-label="Clan suivant" disabled={suspended} data-watch-next
         onClick={() => selectRegion(regions[(index + 1) % regions.length])}>›</button>
     </div>
-    {comparison ? <>
-      <p className={styles.post} aria-live="polite">
-        {comparison.definition.village} · {comparison.resident.name}, {comparison.resident.role} · {comparison.resident.x}, {comparison.resident.y}
-      </p>
-      <div className={styles.pair}>
-        <Uniform query={comparison.before} title="Avant confirmation" />
-        <Uniform query={showReceipt ? comparison.after : comparison.before} title={showReceipt ? "Rapport reçu" : "En attente"} />
+    <div className={styles.tour}>
+      <div className={styles.count} role="status" data-watch-count={marked.length}>
+        <strong>{marked.length} / {regions.length}</strong>
+        {marked.length === regions.length ? "Tous les postes comparés pour cette séance" : "Postes comparés pendant cette séance"}
       </div>
-      <div className={styles.bottom}>
-        <button type="button" data-watch-toggle disabled={suspended} onClick={() => setShowReceipt(value => !value)}>
-          {showReceipt ? "Revoir l’attente" : "Confirmer le rapport"}
-        </button>
-        <p role="status">{showReceipt ? "Le pisteur a reçu le rapport. La même veilleuse passe en tenue de guet." :
-          "Sans confirmation du pisteur, la tenue de sentinelle reste en place."}</p>
+      <div className={styles.posts} role="radiogroup" aria-label="Postes des clans" aria-describedby={helpId}
+        onKeyDown={event => {
+          if (suspended || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.nativeEvent.isComposing) return;
+          const next = watchPostForKey(regionId, event.key);
+          if (!next) return;
+          event.preventDefault();
+          selectRegion(next);
+          event.currentTarget.querySelector<HTMLButtonElement>('[data-watch-post="' + next + '"]')?.focus();
+        }}>
+        {regions.map((id, position) => {
+          const checked = marked.includes(id);
+          return <button key={id} type="button" role="radio" data-watch-post={id}
+            aria-label={`Poste ${position + 1} · ${HOMEWORLD_REGIONS_V68[id].clan} · ${checked ? "comparé" : "à comparer"}`}
+            aria-checked={id === regionId} tabIndex={id === regionId ? 0 : -1} disabled={suspended}
+            data-watch-marked={checked} onClick={() => selectRegion(id)}>
+            <span aria-hidden="true">{position + 1}{checked && <b>✓</b>}</span>
+          </button>;
+        })}
       </div>
-      <p className={styles.note}>Essai temporaire avec relevés préparés. Le repère indique la semelle estimée sur le dessin d’origine. Les deux tenues gardent la même hauteur de corps.</p>
-    </> : <p role="alert">Ce poste ne peut pas être reconstitué. Choisis un autre clan.</p>}
+      <p id={helpId}>Sur les numéros, utilise les flèches pour changer de clan, Début et Fin pour aller aux extrémités. Chaque coche indique une comparaison que tu as marquée.</p>
+    </div>
+    {comparison ? <WatchPair key={regionId} comparison={comparison} suspended={suspended} marked={marked.includes(regionId)}
+      onMark={() => setMarked(previous => previous.includes(regionId)
+        ? previous.filter(id => id !== regionId) : [...previous, regionId])} />
+      : <p role="alert">Ce poste ne peut pas être reconstitué. Choisis un autre clan.</p>}
+    <p className={styles.note}>Essai sans sauvegarde avec relevés préparés. Quitter ou recommencer efface les coches. Le point doré situe la semelle estimée sur le dessin d’origine. Les deux tenues gardent la même hauteur de corps.</p>
   </section>;
 }

@@ -96,7 +96,7 @@ try{
     try{
       await page.goto(origin);await page.locator('[data-isles-start=view]').click();
       await page.waitForFunction(()=>window.__islesV1?.stats().hunterReady&&window.__islesV1.stats().drawCalls>0&&typeof window.__islesV1.firstPerson==='function',null,{timeout:240000});
-      const gl=await page.locator('[data-isles-play-v1] canvas').first().evaluate(canvas=>{const context=canvas.getContext('webgl2');return context?{version:context.getParameter(context.VERSION),renderer:context.getParameter(context.RENDERER)}:null;});assert.ok(gl&&/WebGL 2/.test(gl.version));
+      const gl=await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').evaluate(canvas=>{const context=canvas.getContext('webgl2');return context?{version:context.getParameter(context.VERSION),renderer:context.getParameter(context.RENDERER)}:null;});assert.ok(gl&&/WebGL 2/.test(gl.version));
       check(name+' actual WebGL2 native scene',{gl,stats:(await state(page)).stats});await shot(page,name+'-isometric');
       await mode(page,'FPS mobile','fps-mobile');const mobile=await state(page);await shot(page,name+'-mobile');
       if(handsOnly){await page.keyboard.press('KeyU');await settleCaster(page);await shot(page,name+'-caster-calibration');check(name+' native caster rest presentation',{limit:'Presentation only, after the actual weapon label and requested images have settled; no shot, terrain, fixed-post or complete flow claim.'});continue;}
@@ -105,7 +105,7 @@ try{
       }
       const rightButton=page.locator('[data-isles-look=ArrowRight]'),nextButton=page.locator('[data-isles-look=ArrowUp]');await rightButton.focus();await page.keyboard.down('Space');
       try{await simulationWait(page,.15);await page.keyboard.press('Tab');assert.equal(await nextButton.evaluate(node=>document.activeElement===node),true);const released=(await state(page)).firstPerson.yaw;await simulationWait(page,.2);assert.equal((await state(page)).firstPerson.yaw,released);}finally{await page.keyboard.up('Space');}
-      assert.equal(await nextButton.evaluate(node=>document.activeElement===node),true);await page.locator('[data-isles-play-v1] canvas').first().focus();check(name+' keyboard look buttons and Tab release preserve focus');
+      assert.equal(await nextButton.evaluate(node=>document.activeElement===node),true);await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();check(name+' keyboard look buttons and Tab release preserve focus');
       await pressFor(page,'ArrowDown',.25);const aimed=await state(page);assert.ok(aimed.firstPerson.pitch<mobile.firstPerson.pitch);assert.ok(aimed.firstPerson.aimPoint);assert.equal(aimed.firstPerson.targetId,null);
       const projection=await page.evaluate(()=>{const q=window.__islesV1,p=q.firstPerson().aimPoint;return q.project(p.x,p.y,p.z);});
       assert.ok(Math.abs(aimed.firstPerson.aimPoint.y-aimed.actor.y)<.15,'The downward ray must stop on the native level road, not below the terrain');
