@@ -13,6 +13,11 @@ La revue complète a porté sur les 102 lieux nommés ; ce dossier garde dix lie
 | 10.5 et 7.4 « Le phare » | Un camp ordinaire, sans tour. | Une tour de phare de 33 m, sa maison de gardien, son rocher. |
 | 2.4, 4.3, 4.6, 5.1, 11.1 (villes et villages) | Volumes unis gris ou rouges, sans façade ni toiture lisibles. | Étages, travées de fenêtres et couronnement sur les façades ; acrotère, joints et édicules sur les toits plats ; rangs de tuiles sur les toits rouges. |
 
+## Ajouts de contenu vérifiés à l'écran
+
+- `after/le-banni-solana-11.2.png` : Le Banni, chasseur Bad Blood ennemi (prime du clan), debout sur les terrasses de Solana à cinq mètres du joueur. Il est dessiné avec le volume simple d'un chasseur, en armure rouge sombre, plus grand que le fermier visible en bas à droite. Son combat n'a pas été joué dans cette recette.
+- La prime « La Veuve » est rétablie sur le ponton 10.4, maintenant au sec (non capturée).
+
 ## Restant, non corrigé ici
 
 - Les emprises de bâtiments en diagonale gardent un bord en escalier (grille de tuiles).

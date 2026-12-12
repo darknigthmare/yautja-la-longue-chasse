@@ -120,8 +120,9 @@ try {
   await page.waitForTimeout(2500);
   size = await hook(isles => isles.archipelago());
   if (argv.includes('--review')) {
-    // --review [--sites 9.1,4.3]: one daylight capture per site, hunter calm, interface hidden. No timing is taken.
-    const wanted = option('--sites', '').split(',').filter(Boolean), seen = [];
+    // --review [--sites 9.1,4.3] [--person prime-le-banni]: one daylight capture per site, hunter calm, interface hidden.
+    // With --person, the hunter also walks up to the first person of that type standing at the site. No timing is taken.
+    const wanted = option('--sites', '').split(',').filter(Boolean), seen = [], personType = option('--person', '');
     for (const site of size.sites.filter(item => !wanted.length || wanted.includes(item.id))) {
       await hook((isles, at) => { isles.travel(at.x, at.z); isles.calm(); }, {x: site.x, z: site.z});
       await page.waitForTimeout(5000);
@@ -132,6 +133,22 @@ try {
       await shot('review-' + site.id.replace(/[^\w.]/g, '_'));
       await hud.evaluate(node => node.remove());
       const living = await hook(isles => ({people: isles.people().length, animals: isles.fauna().length, vehicles: isles.living().vehicles.length, weather: isles.living().weather}));
+      if (personType) {
+        const found = await hook((isles, type) => { const p = isles.people().find(item => item.type === type && !item.dead); return p ? {x: p.x, z: p.z, state: p.state, health: p.health} : null; }, personType);
+        living.person = found;
+        if (found) {
+          await hook((isles, at) => { isles.travel(at.x - 3, at.z + 4); isles.calm(); }, found);
+          await page.waitForTimeout(2500);
+          // The landing may be set down some way off: step to the person where it stands now.
+          await hook((isles, type) => { const p = isles.people().find(item => item.type === type && !item.dead); if (p) { isles.place(p.x - 3, p.z + 4); isles.calm(); } }, personType);
+          await page.waitForTimeout(800);
+          living.personNear = await hook((isles, type) => { const p = isles.people().find(item => item.type === type && !item.dead), me = isles.actor();
+            return p ? {metres: Math.round(Math.hypot(p.x - me.x, p.z - me.z) * 10) / 10, state: p.state} : null; }, personType);
+          const veil = await page.addStyleTag({content: 'body *:not(canvas):not(:has(canvas)){visibility:hidden!important}'});
+          await shot('review-' + site.id.replace(/[^\w.]/g, '_') + '-' + personType.replace(/[^\w.-]/g, '_'));
+          await veil.evaluate(node => node.remove());
+        }
+      }
       seen.push({id: site.id, label: site.label, island: site.island, ...living});
       process.stdout.write(JSON.stringify(seen[seen.length - 1]) + '\n');
     }

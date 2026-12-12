@@ -14,7 +14,9 @@ export interface IslesAnimalLookSpecV1 {
 }
 
 /** One type of person in the look data. Missing lists fall back to the shared ones. */
-export interface IslesPersonLookSpecV1 { coats?: string[]; hat?: string; legs?: string[]; height?: number[] }
+export interface IslesPersonLookSpecV1 { coats?: string[]; hat?: string; legs?: string[]; height?: number[];
+  /** Drawn with the volume of a Yautja hunter (a Bad Blood), its armour in the coat colour. */
+  hunter?: boolean }
 
 /** The whole look data (app/game/data/islesLivingLookV1.json). */
 export interface IslesLivingLookRulesV1 {
@@ -29,7 +31,7 @@ export interface IslesLivingLookRulesV1 {
 export interface IslesAnimalLookV1 { scale: number; tint?: string; shape?: {kind: IslesAnimalShapeV1; length: number; color: string} }
 
 /** Look of one person: clothes, skin, hair, optional hat, height (uniform scale) and build (width only). */
-export interface IslesPersonLookV1 { coat: string; legs: string; skin: string; hair: string; hat?: string; scale: number; build: number }
+export interface IslesPersonLookV1 { coat: string; legs: string; skin: string; hair: string; hat?: string; scale: number; build: number; hunter?: true }
 
 const SHAPES: readonly string[] = ["bird", "serpent", "seal", "flat", "small"];
 
@@ -71,6 +73,7 @@ export function islesPersonLookV1(type: string, id: string, armed: boolean, rule
   };
   const hat = spec.hat ?? shared.hat;
   if (hat) look.hat = hat;
+  if (spec.hunter) look.hunter = true;
   return look;
 }
 

@@ -2041,7 +2041,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         facing: v.yaw, moving: !v.stopped && v.speed > 0, size: [v.length, v.width, v.height], color: VEHICLE_COLORS[v.cls] ?? "#8d949c"});
       if (living) for (const person of islesPeopleViewV1(living.people)) {
         if (Math.hypot(person.x - actor.x, person.z - actor.z) > 140) continue;
-        const worn = livingLooks.person(person.type, person.id, person.armed);
+        // A bounty wears the clothes of the type it is made from (a hunter of big game, a smuggler, a Bad Blood).
+        const worn = livingLooks.person(islesHuntKillTargetV1(huntRules, person.type), person.id, person.armed);
         list.push({id: person.id, kind: "npc", model: person.model ?? undefined, x: person.x, y: person.y, z: person.z, facing: person.yaw,
           person: worn, scale: worn.scale, color: worn.coat, downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
           running: person.state === "flee" || person.state === "combat"});

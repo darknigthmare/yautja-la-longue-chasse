@@ -35,6 +35,8 @@ export interface IslesHuntBountyRuleV1 {
   reward: number;
   /** What it says on the radio when the hunter is near; none when absent. */
   radio?: string[];
+  /** Not one of the island's own armed factions (a Bad Blood the clan has hunted): no daily contract designates its type. */
+  outsider?: boolean;
 }
 
 /** Shape of islesArchipelagoHuntV1.json. */

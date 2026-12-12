@@ -1212,7 +1212,10 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       const group = new Group(); group.add(beam); return ownSlot({object: group, kind: entity.kind});
     }
     if (entity.kind === "npc") {
-      const body = buildHuman(uniforms, entity.color ?? "#6b6b52", entity.person), slot = withModel(entity, body);
+      // A Bad Blood is a Yautja among the humans of the island: the hunter volume, in its own armour colour.
+      const outcast = entity.person?.hunter ? buildHunter(uniforms, entity.person.coat).group : null;
+      if (outcast) outcast.scale.setScalar(entity.person!.scale);
+      const body = outcast ?? buildHuman(uniforms, entity.color ?? "#6b6b52", entity.person), slot = withModel(entity, body);
       // A GLB has an authored facing and animation. Reserve it even while loading.
       if (entity.model && !options.models?.[entity.model] && islesPatrolTypeV1(entity)) slot.patrol = islesPatrolStateV1(entity, body);
       return slot;

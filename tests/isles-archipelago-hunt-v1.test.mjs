@@ -34,14 +34,16 @@ const memory = (initial = {}) => { const map = new Map(Object.entries(initial));
 
 test('the data: bounties are the named primes of the mission sheets, armed, on zones of their island, within the reward range of the economy', () => {
   const list = RULES.bounties.list;
-  assert.deepEqual(list.map(item => item.id), ['predicateur', 'freres-kade', 'lourd', 'torres', 'nadia-brandt', 'le-banquier']);
+  assert.deepEqual(list.map(item => item.id), ['predicateur', 'freres-kade', 'la-veuve', 'le-banni', 'lourd', 'torres', 'nadia-brandt', 'le-banquier']);
   assert.equal(new Set(list.map(item => item.name)).size, list.length);
   for (const bounty of list) {
     const base = LIVING.people.types[bounty.type];
     assert.ok(base?.armed && base.honor > 0, bounty.id + ' : une prime est une proie digne, donc armée');
     assert.ok(!base.provoked && !base.dog, bounty.id + ' : ni gardien d’arme ni chien');
     assert.ok(LIVING.people.islands[bounty.island], bounty.id + ' : île connue des humains');
-    assert.ok(LIVING.people.islands[bounty.island].factions.includes(bounty.type), bounty.id + ' : ' + bounty.type + ' est une faction de ' + bounty.island);
+    // An outsider (the Bad Blood) is no faction of its island: the daily contracts never designate its type.
+    assert.equal(!!bounty.outsider, !LIVING.people.islands[bounty.island].factions.includes(bounty.type), bounty.id + ' : ' + bounty.type + ' et les factions de ' + bounty.island);
+    if (bounty.outsider) assert.ok(Object.values(LIVING.people.islands).every(entry => !(entry.factions ?? []).includes(bounty.type)), bounty.id + ' : dans aucune faction');
     assert.ok(bounty.zones.length >= 1);
     for (const zone of bounty.zones) {
       assert.ok(zonesOf(bounty.island).includes(zone), bounty.id + ' : zone ' + zone + ' de ' + bounty.island);

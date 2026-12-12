@@ -104,6 +104,7 @@
       "garde-forestier": {"coats": ["#4a6a3a"], "hat": "#8a7a52", "legs": ["#5a4a3a"]},
       "chasseur": {"coats": ["#e0602a", "#5a5a3a"], "hat": "#e0602a"},
       "contrebandier": {"coats": ["#3a4a4a", "#5a4a3a", "#2e3440"]},
+      "bad-blood": {"coats": ["#5c1f1a"], "hunter": true, "height": [1.18, 1.18]},
       "charognard": {"coats": ["#5a4a3a", "#4a3a34", "#6a6258"], "hat": "#3a3a36"},
       "gardien-prison": {"coats": ["#5a6a7a"], "hat": "#2a3442", "legs": ["#2a3442"]},
       "douanier": {"coats": ["#3a5a8a"], "hat": "#24385a", "legs": ["#24385a"]},
