@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "captures": [
+    "crowd-1.png",
+    "crowd-2.png",
+    "trades-1.png",
+    "trades-2.png",
+    "borrowed-1.png",
+    "borrowed-2.png",
+    "cats-1.png",
+    "cats-2.png",
+    "shapes-1.png",
+    "shapes-2.png",
+    "shapes-3.png"
+  ],
+  "errors": [],
+  "missing": [
+    "/favicon.ico"
+  ],
+  "stats": {
+    "zones": 4,
+    "terrainTriangles": 9368,
+    "instances": 1008,
+    "drawCalls": 586,
+    "modelsReady": 24,
+    "lodZones": 0,
+    "loadedTriangles": 22804,
+    "renderTriangles": 377778,
+    "nightLights": 5,
+    "hunterReady": false,
+    "hunterMissing": 0,
+    "nativeSupportReady": 0,
+    "nativeSupportMissing": 0,
+    "houndReady": false,
+    "nativeRemoteReady": 0,
+    "nativeRemoteMissing": 0,
+    "nativePool": {
+      "slots": 0,
+      "ready": 0,
+      "running": 0,
+      "failed": 0,
+      "maximum": 9,
+      "completedCount": 0,
+      "disposedCount": 0
+    },
+    "resources": {
+      "closed": false,
+      "scopes": 83,
+      "resources": 1596,
+      "liveByKind": {
+        "object": 799,
+        "geometry": 445,
+        "material": 328,
+        "texture": 10,
+        "target": 1,
+        "skeleton": 4,
+        "image": 9
+      },
+      "disposedByKind": {}
+    }
+  },
+  "status": "CAPTURED_VISUAL_REVIEW_SEPARATE"
+}

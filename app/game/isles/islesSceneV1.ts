@@ -19,6 +19,7 @@ import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from
 import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
+import type {IslesAnimalLookV1, IslesPersonLookV1} from "./islesLivingLookV1";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
 import {createIslesWeaponEffectMeshV284} from "./islesWeaponEffectMeshV284";
 import type {IslesWeaponEffectV284} from "./islesWeaponFeedbackV284";
@@ -59,6 +60,12 @@ export interface IslesViewEntityV1 {
   cloaked?: boolean;
   /** Body colour for a human role. */
   color?: string;
+  /** Coat of an animal: recolours the model it borrows, or its simple volume (islesLivingLookV1). */
+  tint?: string;
+  /** Simple silhouette of an animal that has no model: bird, serpent, seal, flat or small body. */
+  shape?: IslesAnimalLookV1["shape"];
+  /** Clothes, skin, hair, hat and build of a person drawn as simple volumes. */
+  person?: IslesPersonLookV1;
   downed?: boolean;
   alive?: boolean;
   deadFor?: number;
@@ -570,9 +577,9 @@ function buildHunter(uniforms: Uniforms, tint: string): {group: Group; body: Mes
   return {group, body, outline};
 }
 
-function buildHuman(uniforms: Uniforms, vest: string): Group {
+function buildHuman(uniforms: Uniforms, vest: string, look?: IslesPersonLookV1): Group {
   const group = new Group();
-  const skin = lambert("#c79a74", uniforms, true), cloth = lambert("#4d5640", uniforms, true), coat = lambert(vest, uniforms, true);
+  const skin = lambert(look?.skin ?? "#c79a74", uniforms, true), cloth = lambert(look?.legs ?? "#4d5640", uniforms, true), coat = lambert(vest, uniforms, true);
   const gun = lambert("#22221f", uniforms, true);
   const add = (geometry: BufferGeometry, material: MeshLambertMaterial, x: number, y: number, z: number, name?: string) => {
     const mesh = new Mesh(geometry, material); mesh.position.set(x, y, z); mesh.castShadow = true; if (name) mesh.name = name; group.add(mesh);
@@ -580,6 +587,12 @@ function buildHuman(uniforms: Uniforms, vest: string): Group {
   add(new BoxGeometry(0.2, 0.8, 0.22), cloth, -0.12, 0.4, 0); add(new BoxGeometry(0.2, 0.8, 0.22), cloth, 0.12, 0.4, 0);
   add(new BoxGeometry(0.5, 0.62, 0.3), coat, 0, 1.12, 0); add(new BoxGeometry(0.26, 0.26, 0.26), skin, 0, 1.58, 0);
   add(new BoxGeometry(0.08, 0.08, 0.8), gun, 0.2, 1.15, 0.35, "gun");
+  if (look) {
+    // Hair, then the hat of a trade over it (cap, helmet, hard hat): what tells a person from the next one at a distance.
+    add(new BoxGeometry(0.28, 0.07, 0.28), lambert(look.hair, uniforms, true), 0, 1.74, -0.01);
+    if (look.hat) { const hat = lambert(look.hat, uniforms, true); add(new BoxGeometry(0.3, 0.1, 0.3), hat, 0, 1.79, 0); add(new BoxGeometry(0.34, 0.03, 0.16), hat, 0, 1.75, 0.2); }
+    group.scale.x = look.build;
+  }
   return group;
 }
 
@@ -595,12 +608,40 @@ function buildPlane(uniforms: Uniforms): Group {
   return group;
 }
 
-function buildPrey(uniforms: Uniforms): Group {
+function buildPrey(uniforms: Uniforms, coat = "#5a4334"): Group {
   const group = new Group();
-  const hide = lambert("#5a4334", uniforms, true), tusk = lambert("#e8dfc8", uniforms, true);
+  const hide = lambert(coat, uniforms, true), tusk = lambert("#e8dfc8", uniforms, true);
   const body = new Mesh(new BoxGeometry(0.7, 0.6, 1.3), hide); body.position.y = 0.55; body.castShadow = true; group.add(body);
   const head = new Mesh(new BoxGeometry(0.45, 0.42, 0.5), hide); head.position.set(0, 0.6, 0.85); group.add(head);
   const tusks = new Mesh(new BoxGeometry(0.5, 0.06, 0.08), tusk); tusks.position.set(0, 0.48, 1.08); group.add(tusks);
+  return group;
+}
+
+/** Simple silhouette of an animal without a model, `length` metres long (a bird: its wingspan), facing +z. */
+function buildCreature(uniforms: Uniforms, shape: NonNullable<IslesAnimalLookV1["shape"]>): Group {
+  const group = new Group(), L = shape.length, hide = lambert(shape.color, uniforms, true);
+  const add = (w: number, h: number, l: number, x: number, y: number, z: number, roll = 0) => {
+    const mesh = new Mesh(new BoxGeometry(w, h, l), hide); mesh.position.set(x, y, z); mesh.rotation.z = roll; mesh.castShadow = true; group.add(mesh);
+  };
+  if (shape.kind === "bird") {
+    const body = L * 0.3;
+    add(L * 0.09, L * 0.08, body, 0, L * 0.08, 0); add(L * 0.06, L * 0.06, L * 0.08, 0, L * 0.11, body * 0.6);
+    add(L * 0.46, L * 0.015, L * 0.16, -L * 0.26, L * 0.12, 0, -0.22); add(L * 0.46, L * 0.015, L * 0.16, L * 0.26, L * 0.12, 0, 0.22);
+    add(L * 0.12, L * 0.012, L * 0.12, 0, L * 0.08, -body * 0.6);
+  } else if (shape.kind === "serpent") {
+    // A body of short links along a gentle S: thin tail, wider head.
+    const thick = Math.min(0.26, Math.max(0.05, L * 0.045)), parts = Math.max(7, Math.round(L / 0.42)), step = L / parts;
+    for (let i = 0; i < parts; i++) {
+      const along = i / (parts - 1), girth = thick * (i === parts - 1 ? 1.3 : 0.45 + 0.55 * Math.sin(Math.min(1, along * 1.6) * Math.PI / 2));
+      add(girth, girth * 0.75, step * 1.08, Math.sin(along * Math.PI * 2.2) * thick * 1.6, girth * 0.38, (i - (parts - 1) / 2) * step);
+    }
+  } else if (shape.kind === "seal") {
+    add(L * 0.3, L * 0.24, L * 0.6, 0, L * 0.12, 0); add(L * 0.18, L * 0.18, L * 0.2, 0, L * 0.2, L * 0.38); add(L * 0.34, L * 0.05, L * 0.2, 0, L * 0.04, -L * 0.38);
+  } else if (shape.kind === "flat") {
+    add(L * 0.75, L * 0.16, L * 0.8, 0, L * 0.09, 0); add(L * 0.16, L * 0.1, L * 0.2, 0, L * 0.08, L * 0.48);
+  } else {
+    add(L * 0.3, L * 0.32, L * 0.62, 0, L * 0.3, 0); add(L * 0.22, L * 0.22, L * 0.24, 0, L * 0.42, L * 0.4); add(L * 0.07, L * 0.07, L * 0.4, 0, L * 0.36, -L * 0.5);
+  }
   return group;
 }
 
@@ -962,7 +1003,9 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
           const signature = islesEntityVisionSignatureV268(entity);
           const living = ["npc", "animal", "human", "prey", "yautja"].includes(entity.kind);
           const spectral = slot.resources.material(withCutaway(material.clone(), uniforms, living, !living, false, false, signature));
-          return spec.tint ? tinted(spectral, spec.tint) : spectral;
+          // A helicopter variant is tinted by its model; an animal that borrows a model wears the coat of its own species.
+          const tint = spec.tint ?? (entity.kind === "animal" ? entity.tint : undefined);
+          return tint ? tinted(spectral, tint) : spectral;
         };
         mesh.material = Array.isArray(mesh.material) ? mesh.material.map(swap) : swap(mesh.material);
       });
@@ -1167,12 +1210,15 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       const group = new Group(); group.add(beam); return ownSlot({object: group, kind: entity.kind});
     }
     if (entity.kind === "npc") {
-      const body = buildHuman(uniforms, entity.color ?? "#6b6b52"), slot = withModel(entity, body);
+      const body = buildHuman(uniforms, entity.color ?? "#6b6b52", entity.person), slot = withModel(entity, body);
       // A GLB has an authored facing and animation. Reserve it even while loading.
       if (entity.model && !options.models?.[entity.model] && islesPatrolTypeV1(entity)) slot.patrol = islesPatrolStateV1(entity, body);
       return slot;
     }
-    if (entity.kind === "animal"){const slot=withModel(entity,buildPrey(uniforms));if(entity.houndKit)attachHound(slot,entity);return slot;}
+    if (entity.kind === "animal") {
+      if (entity.shape) return ownSlot({object: new Group().add(buildCreature(uniforms, entity.shape)), kind: entity.kind});
+      const slot=withModel(entity,buildPrey(uniforms,entity.tint));if(entity.houndKit)attachHound(slot,entity);return slot;
+    }
     if (entity.kind === "decor") {
       // A simple volume: `size` (length along the facing, width, height) and `color` when given (the props of the cordon).
       const [length, width, height] = entity.size ?? [1.2, 2, 1];
@@ -1402,9 +1448,10 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         object.rotation.z = entity.downed ? Math.PI / 2 : 0;
         if (entity.downed) object.position.y += 0.3;
       }
-      if (entity.kind === "human" || slot.patrol) {
+      if (entity.kind === "human" || entity.kind === "npc" || slot.patrol) {
+        // An unarmed person of the archipelago (`surrendered`) carries nothing; a patrol keeps its weapon in the outside view.
         const gun = object.getObjectByName("gun");
-        if (gun) gun.visible = (entity.kind === "npc" && !firstPerson) || !entity.surrendered;
+        if (gun) gun.visible = (Boolean(slot.patrol) && entity.kind === "npc" && !firstPerson) || !entity.surrendered;
       }
       if (slot.patrol) updatePatrol(slot.patrol, entity, object, slot.resources, state.seconds,
         firstPerson ? firstPersonView.position : null, billboardYaw);

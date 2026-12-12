@@ -79,6 +79,8 @@ import {altarFragments, nearbyAltarFragments, recordAltarFragment, recoveredAlta
 import archipelagoJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingJson from "./data/islesLivingWorldV1.json";
+import livingLookJson from "./data/islesLivingLookV1.json";
+import {createIslesLookCacheV1, type IslesLivingLookRulesV1} from "./isles/islesLivingLookV1";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
 import {clearDeliveredIslesBossSpoilsV1, openExpiredIslesBossSpoilsV1, registerIslesBossSpoilKillsV1, rememberIslesBossSpoilV1, restoreIslesBossSpoilsV1, visibleIslesBossSpoilsV1} from "./isles/islesBossSpoilsV1";
 import {createIslesTrophyStateV1, deliverIslesTrophiesV1, dropIslesTrophiesV1, islesTrophyTargetV1, recordIslesKillV1, stepIslesTrophyV1} from "./isles/islesTrophyV1";
@@ -153,6 +155,8 @@ const REVERSE_MAP_SOURCES: Record<string, unknown> = {islesMapVerdantV1: verdant
   islesMapSaltmarshV1: saltmarshMapJson, islesMapHollowpineV1: hollowpineMapJson, islesMapCalderDocksV1: calderDocksMapJson, islesMapDustwaterV1: dustwaterMapJson};
 // The city maps (rules.city) run the people and the alert of the archipelago inside the match.
 const reversePeople = livingJson.people as unknown as IslesPeopleRulesV1;
+/** Coat, size and clothes by id (islesLivingLookV1): the same body looks the same on every client. */
+const livingLooks = createIslesLookCacheV1(livingLookJson as IslesLivingLookRulesV1);
 const freeRules = freeRulesJson as unknown as FreeHuntRulesV1;
 const defaultFreeRulesV1 = freeRules;
 // Helicopter variants, traffic by hour, night and the mode's sounds (app/game/data/islesAmbientV1.json, decisions of 6 December 2026).
@@ -2010,8 +2014,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         }
         // People of a city map (rules.city): civilians, gangs, and the reinforcements of the alert.
         if (match.city) for (const person of islesPeopleViewV1(match.city.people)) {
+          const worn = livingLooks.person(person.type, person.id, person.armed);
           list.push({id: "city:" + person.id, kind: "npc", model: person.model ?? undefined, x: person.x, y: person.y, z: person.z, facing: person.yaw,
-            color: person.armed ? "#5a3a34" : "#9fb0bd", downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
+            person: worn, scale: worn.scale, color: worn.coat, downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
             running: person.state === "flee" || person.state === "combat"});
         }
       }
@@ -2021,15 +2026,16 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         facing: v.yaw, moving: !v.stopped && v.speed > 0, size: [v.length, v.width, v.height], color: VEHICLE_COLORS[v.cls] ?? "#8d949c"});
       if (living) for (const person of islesPeopleViewV1(living.people)) {
         if (Math.hypot(person.x - actor.x, person.z - actor.z) > 140) continue;
+        const worn = livingLooks.person(person.type, person.id, person.armed);
         list.push({id: person.id, kind: "npc", model: person.model ?? undefined, x: person.x, y: person.y, z: person.z, facing: person.yaw,
-          color: person.armed ? "#5a3a34" : "#9fb0bd", downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
+          person: worn, scale: worn.scale, color: worn.coat, downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
           running: person.state === "flee" || person.state === "combat"});
       }
       if (living) for (const animal of islesFaunaViewV1(living.fauna)) {
         if (Math.hypot(animal.x - actor.x, animal.z - actor.z) > 140) continue;
-        const models = livingJson.speciesModels;
-        list.push({id: animal.id, kind: "animal", model: models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
-          color: models.tints[animal.species as keyof typeof models.tints], downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
+        const models = livingJson.speciesModels, coat = livingLooks.animal(animal.species, animal.id);
+        list.push({id: animal.id, kind: "animal", model: coat.shape ? undefined : models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
+          tint: coat.tint, shape: coat.shape, scale: coat.scale, downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
           running: animal.state === "flee" || animal.state === "hunt" || animal.state === "charge"});
       }
       if (free) {

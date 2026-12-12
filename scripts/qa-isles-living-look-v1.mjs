@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+/** The Isles · looks of the people and the animals (islesLivingLookV1) in the real Three scene, in Chromium.
+ * A fixed line-up on the test island: no simulation. Captures go to production/qa/evidence/isles-diversite-20261212/.
+ * WebGL runs on SwiftShader (software). Usage: node scripts/qa-isles-living-look-v1.mjs [--output dir] [--chromium path] */
+import assert from 'node:assert/strict';
+import {once} from 'node:events';
+import {createServer} from 'node:http';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+import {chromium} from 'playwright-core';
+
+const root = fileURLToPath(new URL('../', import.meta.url)), argv = process.argv.slice(2);
+const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
+const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-diversite-20261212'));
+await mkdir(out, {recursive: true});
+const bundle = await build({absWorkingDir: root, entryPoints: ['tests/browser/isles-living-look-v1.fixture.tsx'], bundle: true, write: false, format: 'esm',
+  platform: 'browser', jsx: 'automatic', outfile: 'look.js', logLevel: 'silent', external: ['/game/*'], define: {'process.env.NODE_ENV': '"production"'}});
+const js = bundle.outputFiles[0].contents, publicRoot = path.join(root, 'public');
+const missing = [];
+const server = createServer(async (request, response) => {
+  const url = new URL(request.url, 'http://x');
+  if (url.pathname === '/') { response.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'}); response.end('<!doctype html><html lang="fr"><meta charset="utf-8"><title>The Isles · looks</title><body><script type="module" src="/look.js"></script>'); return; }
+  if (url.pathname === '/look.js') { response.writeHead(200, {'Content-Type': 'text/javascript'}); response.end(js); return; }
+  const file = path.join(publicRoot, path.normalize(decodeURIComponent(url.pathname)));
+  if (file.startsWith(publicRoot)) try { const bytes = await readFile(file); response.writeHead(200); response.end(bytes); return; } catch { missing.push(url.pathname); }
+  response.writeHead(404); response.end();
+});
+server.listen(0, '127.0.0.1'); await once(server, 'listening');
+const browser = await chromium.launch({executablePath: option('--chromium', '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'),
+  args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+const report = {schema: 1, renderer: 'Chromium headless, WebGL2 via SwiftShader (software)', captures: [], errors: [], missing};
+try {
+  const page = await (await browser.newContext({viewport: {width: 1280, height: 720}, deviceScaleFactor: 2})).newPage();
+  page.on('pageerror', error => report.errors.push(String(error)));
+  await page.goto('http://127.0.0.1:' + server.address().port + '/');
+  await page.waitForFunction(() => window.__islesLook?.entities() > 0, null, {timeout: 60000});
+  // Models load from public/game/isles/models; a sparse checkout without them keeps the simple volumes, and says so.
+  await page.waitForFunction(() => window.__islesLook.stats().modelsReady >= 20, null, {timeout: 45000}).catch(() => {});
+  report.stats = await page.evaluate(() => window.__islesLook.stats());
+  const rows = await page.evaluate(() => window.__islesLook.rows);
+  for (const [name, row] of Object.entries(rows)) {
+    const length = (row.ids.length - 1) * row.step, parts = Math.max(1, Math.ceil(length / 16));
+    for (let part = 0; part < parts; part++) {
+      const x = row.from + (parts === 1 ? length / 2 : 8 + part * (length - 16) / (parts - 1));
+      await page.evaluate(([cx, cz]) => window.__islesLook.look(cx, cz, 4.2), [x, row.z]);
+      await page.waitForTimeout(900);
+      const file = name + (parts > 1 ? '-' + (part + 1) : '') + '.png';
+      await writeFile(path.join(out, file), await page.screenshot()); report.captures.push(file);
+    }
+  }
+  assert.deepEqual(report.errors, []);
+  report.status = 'CAPTURED_VISUAL_REVIEW_SEPARATE';
+} finally {
+  await writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+  await browser.close(); server.close();
+}
+console.log(JSON.stringify({status: report.status, captures: report.captures, modelsReady: report.stats?.modelsReady, missing: missing.length}));
