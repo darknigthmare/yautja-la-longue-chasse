@@ -45,6 +45,9 @@ Les tuiles bâties (bâtiment, mur, toit, pilier, caisse, ruine), les lieux sout
 - Navigateur : la recette passe 26 étapes puis s'arrête sur la prise de trophée (délai de 60 s dépassé). Sur `main`,
   dans le même conteneur, elle s'arrêtait une étape plus tôt (« la proie est abattue au plasma »). La prise de
   trophée n'a donc pas été observée ici, ni avant ni après ce lot.
+- Chasseur 2D natif : `scripts/qa-isles-parity-v268.mjs` (vraie scène, vrai peintre modulaire) : 22 contrôles sur
+  22 au second passage ; le premier s'est arrêté sur un délai de 25 s, comme un passage sur `main` (à une autre
+  étape). Capture `apres-chasseur-2d-natif.png` : plan droit, ombre au sol.
 - Performances (`scripts/perf-isles-archipelago-v1.mjs`, Chromium en rendu logiciel, même conteneur, une passe
   chacun ; tableaux complets dans `performance-avant.md` et `performance-apres.md`) :
 
