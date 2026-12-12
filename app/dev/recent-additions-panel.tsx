@@ -45,6 +45,10 @@ export default function RecentAdditionsPanel({ onSelect, disabled, filters, onFi
         <details><summary>Parcours et limites de cet accès</summary><ol>{item.steps.map(step => <li key={step}>{step}</li>)}</ol><p className={styles.scope}>{item.scope}</p>
           <a className={styles.source} href={`https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${item.sourceCommit ?? DEV_WORKSTREAM_REVIEW.catalogueCommit}/${item.source}`} target="_blank" rel="noreferrer">Lire le suivi du chantier <span className={styles.srOnly}>(nouvel onglet)</span>↗</a>
         </details>
+        {access === "all" && item.trial && <button className={styles.action} type="button" disabled={disabled}
+          data-dev-recent-launch={item.trial.destinationId} onClick={() => item.trial && onSelect(item.trial.destinationId, item.id)}>
+          {item.trial.label}<span aria-hidden="true">↗</span>
+        </button>}
         {"destinationId" in item.action ? <button className={styles.action} type="button" disabled={disabled}
           data-dev-recent-launch={item.action.destinationId} onClick={() => "destinationId" in item.action && onSelect(item.action.destinationId, item.id)}>{item.action.label}<span aria-hidden="true">↗</span></button>
           : <Link className={styles.action} href={item.action.href} prefetch={false}>{item.action.label}<span aria-hidden="true">↗</span></Link>}

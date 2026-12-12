@@ -3,7 +3,7 @@ import { horizonSiteO6 } from "../game/systems/originHorizonsO6";
 
 const terrace = horizonSiteO6("saar");
 
-export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals" | "space-boarding" | "origin-companions" | "open-world" | "reference-parts" | "reserve-hunt";
+export type DevExercise = "mobility" | "warp" | "recognition" | "forge" | "rites" | "coop" | "temple" | "appearance" | "queen-descent" | "earth-field" | "clan-war" | "orbital-signals" | "space-boarding" | "origin-companions" | "open-world" | "reference-parts" | "reserve-hunt" | "regional-watch";
 
 export const DEV_EXERCISES: readonly DevDestination[] = [
   {
@@ -259,5 +259,12 @@ export const DEV_EXERCISES: readonly DevDestination[] = [
     label: "Chenil · Adoption, soins et ordres",
     description: "Essai près des responsables du chenil avec des marques et un chien blessé pour tester les soins. L’essai peut se prolonger en chasse avec le compagnon choisi.",
     walkthrough: ["Parle au personnel du chenil. Adopte un pisteur ou soigne le chien blessé, puis choisis ton compagnon.", "Ouvre Chasser avec ce compagnon et teste les ordres, leurs refus et les commandes de terrain."],
+  },
+  {
+    id: "dev-regional-watch", category: "exercises", kind: "exercise", exercise: "regional-watch",
+    label: "Villages · Relève de la veilleuse",
+    description: "Compare la sentinelle et la tenue de guet des dix clans au même poste, avant et après le rapport au pisteur.",
+    walkthrough: ["Choisis un clan et compare les deux tenues et leur repère au sol. Les relevés ont déjà été préparés.",
+      "Revois l’attente, puis confirme le rapport. Le changement de tenue suit l’acquittement du pisteur. F8 revient aux lieux."],
   },
 ];

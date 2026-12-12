@@ -21,6 +21,13 @@ export interface DevRecentAddition {
   scope: string;
   source: string;
   sourceCommit?: string;
+  trial?: {
+    destinationId: string;
+    label: string;
+    summary: string;
+    steps: readonly string[];
+    scope: string;
+  };
   action: { destinationId: string; label: string } | { href: string; label: string };
 }
 
@@ -200,6 +207,16 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "Remets ton rapport au pisteur et attends sa confirmation. Reviens au poste ouest pour comparer la garde avec celle du premier passage."
     ],
     "scope": "La garde visible dépend du clan et de la remise du rapport. Un simple passage dans le village ne valide pas les relevés.",
+    "trial": {
+      "destinationId": "dev-regional-watch",
+      "label": "Comparer les dix clans en essai",
+      "summary": "Comparer la sentinelle et la tenue de guet au même poste avant et après le rapport au pisteur.",
+      "steps": [
+        "Choisis un clan. Compare les dessins et les repères de semelle de la même veilleuse.",
+        "Choisis Revoir l’attente, puis Confirmer le rapport. Observe la tenue à droite avant de passer au clan suivant."
+      ],
+      "scope": "Les relevés sont préparés en mémoire. Ce comparateur ne modifie ni la campagne ni les rapports de tes villages."
+    },
     "source": "docs/campagne/VEILLE_REGIONALE_20261212.md",
     "sourceCommit": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
     "action": {
@@ -1332,8 +1349,15 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
 ];
 
 export function filterDevRecentAdditions(query: string, access: DevRecentFilter = "all") {
-  return DEV_RECENT_ADDITIONS.filter(item => {
-    if (access !== "all" && item.access !== access) return false;
-    return devSearchMatches(query, [item.id, item.title, item.summary, ...item.keywords, ...item.steps, item.scope].join(" "));
+  return DEV_RECENT_ADDITIONS.flatMap((item): DevRecentAddition[] => {
+    const trial = item.trial;
+    if (access === "session" && trial) {
+      const { destinationId, label, summary, steps, scope } = trial;
+      item = { ...item, access: "session", action: { destinationId, label }, summary, steps, scope };
+    }
+    if (access !== "all" && item.access !== access) return [];
+    const extra = access === "all" && trial ? [trial.label, trial.summary, ...trial.steps, trial.scope] : [];
+    return devSearchMatches(query, [item.id, item.title, item.summary, ...item.keywords, ...item.steps, item.scope, ...extra].join(" "))
+      ? [item] : [];
   });
 }

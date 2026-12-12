@@ -122,7 +122,6 @@ test("composed additions keep an exact launch target and never cross session and
     ["canopy guidage", "campaign", "canopy-guidance", "/"],
     ["clinique jambe", "campaign", "prosthetics", "/"],
     ["carriere relais", "campaign", "pit-career", "/"],
-    ["guetteur pisteur", "campaign", "regional-watch", "/"],
     ["rappel unblooded", "campaign", "pack-justice", "/"],
     ["oeil relais", "campaign", "ocular-relay", "/"],
     ["radio relais", "campaign", "contact-radio-v1", "/"],
@@ -137,6 +136,58 @@ test("composed additions keep an exact launch target and never cross session and
   assert.deepEqual(development.filterDevDevelopmentWorkstreams("PR #323").map(item => [item.id, item.status]),
     [["fps-native-v1", "composed"], ["fps-followup", "draft"]]);
   assert.deepEqual(recent.filterDevRecentAdditions("#331"), []);
+});
+
+test("one watch card preserves the real campaign guide and a separate temporary route", () => {
+  const match = access => recent.filterDevRecentAdditions("guetteur pisteur", access);
+  const post = match("all");
+  assert.deepEqual(post.map(item => item.id), ["regional-watch"]);
+  assert.equal(post[0].action.href, "/");
+  const trial = match("session")[0];
+  assert.equal(trial.action.destinationId, "dev-regional-watch");
+  const destination = destinations.resolveDevDestination(trial.action.destinationId);
+  assert.equal(destination.exercise, "regional-watch");
+  assert.equal(destination.kind, "exercise");
+  assert.equal(match("campaign")[0].action.href, "/");
+  assert.equal(match("campaign")[0].steps[0], post[0].steps[0]);
+  assert.deepEqual(match("lab"), []);
+  assert.deepEqual(match("development"), []);
+  for (const access of ["all", "campaign", "session"]) {
+    const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true,
+      filters: { query: "guetteur pisteur", access }, onFiltersChange: assert.fail, onSelect: assert.fail });
+    assert.equal((html.match(/data-dev-recent-card=/g) ?? []).length, 1);
+    assert.equal(html.includes('data-dev-recent-launch="dev-regional-watch"'), access !== "campaign");
+    assert.equal(html.includes('href="/"'), access !== "session");
+  }
+});
+
+test("a real report and a pending guide interaction produce twenty exact native watch images without touching a save", () => {
+  const scene = "app/dev/regional-watch-exercise.tsx";
+  const { prepareWatchComparison } = qa.load(scene);
+  const { HOMEWORLD_REGION_IDS_V68: ids, HOMEWORLD_REGIONS_V68: regions } = qa.load("app/game/systems/homeworldRegionsV68.ts");
+  const { regionalWatchArtV86 } = qa.load("app/game/systems/homeworldRegionalWatchArtV86.ts");
+  const before = JSON.stringify(regions), assets = new Set();
+  assert.equal(ids.length, 10);
+  for (const id of ids) {
+    const comparison = prepareWatchComparison(id);
+    assert.ok(comparison, id);
+    assert.equal(comparison.before.resident, comparison.after.resident);
+    assert.equal(comparison.resident.id, "watcher-b");
+    assert.equal(comparison.before.reportReceived, false);
+    assert.equal(comparison.after.reportReceived, true);
+    const html = qa.render(scene, { initialRegion: id, suspended: true, onClose: assert.fail });
+    assert.equal((html.match(/data-homeworld-regional-watch-v86="watcher-b"/g) ?? []).length, 2);
+    for (const [phase, role] of [["before", "sentinelle"], ["after", "guetteur"]]) {
+      const art = regionalWatchArtV86(comparison[phase]);
+      assert.equal(art.clanName, regions[id].clan);
+      assert.equal(art.sourceRole, role);
+      assert.ok(html.includes('data-native-source="' + art.src + '"'), id);
+      assert.ok(html.includes('data-native-sha256="' + art.sha256 + '"'), id);
+      assets.add(art.src);
+    }
+  }
+  assert.equal(assets.size, 20);
+  assert.equal(JSON.stringify(regions), before);
 });
 
 test("recent catalogue server render exposes real links and disables pre-hydration actions", () => {

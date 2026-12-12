@@ -9,7 +9,7 @@ import { build } from "esbuild";
 import { chromium } from "playwright-core";
 
 /** Component/browser regression for the real developer catalogue and its real
- * Ahab exercise. This fixture does not qualify Next routing or production CSS
+ * Ahab and regional watch exercises. This fixture does not qualify Next routing or production CSS
  * chunking. No catalogue, React component, event handler or scene is replaced. */
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "outputs/qa-dev-catalogue-completion-20261210");
@@ -47,13 +47,16 @@ assert.match(review.catalogueCommit, /^[a-f0-9]{40}$/);
 if (process.env.DEV_CATALOGUE_SOURCE_COMMIT)
   assert.equal(sourceCommit, process.env.DEV_CATALOGUE_SOURCE_COMMIT, "Recipe must exercise the exact announced Git head");
 
-const report = { sourceCommit, catalogueCommit: review.catalogueCommit, scope: "Actual DevTravelClient, CSS modules and Ahab exercise in an esbuild component fixture; not a Next production or gameplay qualification.",
+const report = { sourceCommit, catalogueCommit: review.catalogueCommit, scope: "Actual DevTravelClient, CSS modules, Ahab and regional watch exercises in an esbuild component fixture; not a Next production or gameplay qualification.",
   checks: [], errors: [], missingAssets: [], httpErrors: [], storageWrites: [], captures: [],
   bundleBytes: Object.values(compilation.metafile.outputs).reduce((sum, item) => sum + item.bytes, 0),
   sources: [],
 };
 for (const name of ["app/dev/client.tsx", "app/dev/recent-additions.ts", "app/dev/recent-additions-panel.tsx",
   "app/dev/recent-additions.module.css", "app/dev/development-workstreams.ts", "app/dev/search.ts",
+  "app/dev/updates.ts", "app/dev/exercise.tsx", "app/dev/regional-watch-exercise.tsx", "app/dev/regional-watch-exercise.module.css",
+  "app/game/HomeworldRegionalWatchV86.tsx", "app/game/data/homeworldRegionalWatchArtV86.json",
+  "app/game/systems/homeworldRegionalWatchArtV86.ts", "app/game/systems/homeworldRegionsV68.ts",
   "scripts/qa-dev-catalogue-browser-20261210.mjs"]) {
   const bytes = await fs.readFile(path.join(root, name));
   report.sources.push({ path: name, bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") });
@@ -158,13 +161,17 @@ try {
   assert.equal(await page.locator("[data-dev-workstream]").count(), 23);
   report.checks.push("48 available entries and 23 dated source or composed checkpoints");
   for (const id of ["amengi-campaigns", "arsenal-articulated", "hunt-support-facilities", "companion-departure", "predator-1987", "planetary-reconnaissance", "planetary-encounters-v4",
-    "planetary-medicomp", "pack-justice", "pit-career", "life-saal", "trophy-conservation", "canopy-guidance", "regional-watch", "ocular-relay", "prosthetics"]) {
+    "planetary-medicomp", "pack-justice", "pit-career", "life-saal", "trophy-conservation", "canopy-guidance", "ocular-relay", "prosthetics"]) {
     const card = page.locator(`[data-dev-recent-card="${id}"]`);
     assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
     assert.equal(await card.locator('a[href="/"]').count(), 1);
     assert.equal(await card.locator("[data-dev-recent-launch]").count(), 0);
   }
-  report.checks.push("Sixteen composed campaign guides keep their real menu access and never launch a temporary fixture");
+  const post = page.locator('[data-dev-recent-card="regional-watch"]');
+  const compare = post.locator('[data-dev-recent-launch="dev-regional-watch"]');
+  assert.equal(await post.locator('a[href="/"]').count(), 1);
+  assert.equal(await compare.count(), 1);
+  report.checks.push("Fifteen campaign guides and one dual-access guide keep a distinct campaign menu link");
 
   const cycleLab = page.locator('[data-dev-recent-card="biomask-cycle-lab"]');
   assert.equal(await cycleLab.locator('[data-access="lab"]').count(), 1);
@@ -291,6 +298,76 @@ try {
     assert.equal(new URL(page.url()).searchParams.has("lieu"), false);
     report.checks.push(`Ahab native exercise and return by ${exit}: filters, focus and URL preserved`);
   }
+
+  const accessFilter = page.locator("[data-dev-recent-access]");
+  const searchFilter = page.locator("[data-dev-recent-search]");
+  await searchFilter.fill("guetteur pisteur");
+  await accessFilter.selectOption("campaign");
+  assert.equal(await post.locator('a[href="/"]').count(), 1);
+  assert.equal(await compare.count(), 0);
+  await accessFilter.selectOption("session");
+  assert.equal(await post.locator('a[href="/"]').count(), 0);
+  await compare.click();
+  const scene = page.locator("[data-dev-watch]");
+  const selector = scene.locator("[data-watch-clan]");
+  await selector.waitFor();
+  assert.equal(new URL(page.url()).searchParams.get("lieu"), "dev-regional-watch");
+  const source = JSON.parse(await fs.readFile(path.join(root, "app/game/data/homeworldRegionalWatchArtV86.json"), "utf8"));
+  assert.equal(source.bindings.length, 10);
+  assert.equal(await selector.locator("option").count(), 10);
+  report.regionalWatch = [];
+  for (const [index, binding] of source.bindings.entries()) {
+    await selector.selectOption(binding.regionId);
+    await page.locator('[data-dev-watch="' + binding.regionId + '"]').waitFor();
+    assert.equal(await scene.locator("[data-watch-phase]").count(), 2);
+    for (const [phase, role] of [["pending", "sentinelle"], ["received", "guetteur"]]) {
+      const expected = source.profiles.find(p => p.clanId === binding.clanId && p.sourceRole === role);
+      const bytes = await fs.readFile(path.join(publicRoot, expected.src));
+      assert.equal(createHash("sha256").update(bytes).digest("hex"), expected.sha256);
+      const image = scene.locator('[data-watch-phase="' + phase + '"] img[data-homeworld-regional-watch-v86="watcher-b"]');
+      const observed = await image.evaluate(async (element, pivot) => {
+        await element.decode();
+        const rect = element.getBoundingClientRect();
+        const origin = element.closest("[data-watch-origin]").getBoundingClientRect();
+        const scale = rect.width / element.naturalWidth;
+        return { width: element.naturalWidth, height: element.naturalHeight, src: element.getAttribute("src"),
+          role: element.getAttribute("data-source-role-v86"), clan: element.getAttribute("data-source-clan-v86"),
+          dx: rect.left + pivot.x * scale - origin.left, dy: rect.top + pivot.y * scale - origin.top };
+      }, expected.pivotPixels);
+      assert.equal(observed.width, expected.width);
+      assert.equal(observed.height, expected.height);
+      assert.equal(observed.src, expected.src);
+      assert.equal(observed.role, role);
+      assert.equal(observed.clan, binding.clanId);
+      assert.ok(Math.max(Math.abs(observed.dx), Math.abs(observed.dy)) < 0.25, expected.label);
+      report.regionalWatch.push({ ...observed, sha256: expected.sha256, regionId: binding.regionId });
+    }
+    if (index === 0) {
+      await scene.screenshot({ path: path.join(output, "watch-desktop.png") });
+      report.captures.push("watch-desktop.png");
+      await scene.locator("[data-watch-toggle]").click();
+      assert.equal(await scene.locator('[data-watch-phase="pending"] img[data-source-role-v86="sentinelle"]').count(), 2);
+      await scene.locator("[data-watch-toggle]").click();
+      await scene.locator('[data-watch-phase="received"] img[data-source-role-v86="guetteur"]').waitFor();
+    }
+  }
+  assert.equal(new Set(report.regionalWatch.map(image => image.src)).size, 20);
+  await scene.locator("[data-watch-next]").click();
+  assert.equal(await selector.inputValue(), source.bindings[0].regionId);
+  await scene.locator("[data-watch-prev]").click();
+  assert.equal(await selector.inputValue(), source.bindings.at(-1).regionId);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await scene.locator("img").evaluateAll(images => Promise.all(images.map(image => image.decode())));
+  assert.ok(await scene.evaluate(element => element.scrollWidth <= element.clientWidth + 1));
+  await scene.screenshot({ path: path.join(output, "watch-mobile.png") });
+  report.captures.push("watch-mobile.png");
+  await scene.locator("[data-watch-close]").click();
+  await page.waitForFunction(() => document.activeElement?.getAttribute("data-dev-recent-launch") === "dev-regional-watch");
+  assert.equal(await accessFilter.inputValue(), "session");
+  assert.equal(await searchFilter.inputValue(), "guetteur pisteur");
+  assert.equal(new URL(page.url()).searchParams.has("lieu"), false);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  report.checks.push("Ten clans, twenty decoded original images, sole alignment, pending/acknowledged switch, navigation, focus and campaign separation");
 
   await page.locator("[data-dev-recent-access]").selectOption("development");
   await page.locator("[data-dev-recent-search]").fill("Trophées V282");

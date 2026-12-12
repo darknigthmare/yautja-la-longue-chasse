@@ -1,0 +1,34 @@
+.watch { max-width: 860px; margin: auto; padding: clamp(12px, 2.4vw, 26px); color: #e6ecda; }
+.heading, .bottom { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+.watch small { color: #dbb878; font-size: 11px; letter-spacing: .08em; }
+.watch h2 { margin: 4px 0 0; font-size: clamp(21px, 3vw, 30px); font-weight: 500; }
+.controls { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 6px; margin-top: 16px; }
+.watch select, .watch button { min-width: 0; min-height: 44px; border: 1px solid #617960; color: #edf5db; background: #192b22; padding: 8px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.controls button { font-size: 24px; padding: 0; }
+.watch button:hover { background: #294435; }
+.watch button:focus-visible, .watch select:focus-visible { outline: 2px solid #efd597; outline-offset: 2px; }
+.watch :disabled { opacity: .6; cursor: default; }
+.post, .bottom p, .note { line-height: 1.5; font-size: 13px; color: #c0d0ba; }
+.post { text-align: center; margin: 12px 0; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.uniform { margin: 0; border: 1px solid #374939; background: #111f19; text-align: center; min-width: 0; }
+.uniform h3 { margin: 0; padding: 12px 2px; font-size: 14px; font-weight: 500; }
+.uniform[data-watch-phase="received"] h3 { color: #ead18c; }
+.stage { position: relative; height: 314px; background: radial-gradient(ellipse at 50% 65%, #405141, #12201a 76%); }
+.stage::before { content: ""; position: absolute; inset: auto 5% 50px; border-top: 1px solid #bfcd9870; }
+.origin { position: absolute; bottom: 50px; left: 50%; width: 0; height: 0; transform: scale(2); }
+.origin::after { position: absolute; content: ""; left: -2px; bottom: -2px; width: 4px; height: 4px; border-radius: 50%; background: #ffce76; }
+.missing { position: absolute; left: -45px; bottom: 40px; width: 90px; font-size: 9px; }
+.uniform figcaption { padding: 12px 6px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.uniform small { display: block; margin-top: 5px; font-size: 11px; letter-spacing: normal; color: #b6c8ad; }
+.bottom { margin-top: 12px; }
+.bottom p { flex: 1 1 230px; margin: 0; }
+.note { color: #a4b8ac; font-size: 12px; margin-bottom: 0; }
+@media (max-width: 600px) {
+  .stage { height: 180px; }
+  .stage::before, .origin { bottom: 28px; }
+  .origin { transform: scale(1.1); }
+  .uniform h3 { font-size: 12px; display: grid; place-items: center; min-height: 52px; }
+  .uniform figcaption { font-size: 12px; }
+  .watch select { padding: 6px; font-size: 13px; }
+}
