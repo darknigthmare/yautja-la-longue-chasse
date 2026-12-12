@@ -1,0 +1,31 @@
+# Objets par type de lieu — 12 décembre 2026
+
+Story : ISLES-PLACES-20261212. Captures prises avec `node scripts/perf-isles-archipelago-v1.mjs --review --sites … [--shift dx,dz]`
+(Chromium sans écran, WebGL logiciel, 1280 × 720, midi, interface masquée).
+
+| Fichier | Lieu | Ce qu'on y voit |
+|---|---|---|
+| `town-maple-hollow-2.4.png` | Maple Hollow (2.4), rue au sud-est du repère | trottoirs clairs, chaussée grise, feux aux angles, lampadaires, bancs, abribus, arbre de rue, borne à incendie, voiture |
+| `school-2.5.png` | École (2.5) | cars scolaires, jeux, but, bancs, poubelles, abribus, lampadaires, voiture |
+| `farm-2.7.png` | Ferme (2.7) | tracteurs, abreuvoirs, charrettes, tas de bois, botte de foin, épouvantail, clôture |
+| `warehouses-5.1.png` | Entrepôts (5.1) | camion, chariot élévateur |
+| `northwick-13.1.png` | Northwick (13.1) | pick-up, fourgon, un petit engin bleu (non identifié à l'image) |
+
+## Vérifié
+
+- Tests : `tests/isles-places-v1.test.mjs` 7/7, `tests/isles-archipelago-world-v1.test.mjs` 23/23, `tests/isles-render-resources-v270.test.mjs` 18/18 ;
+  tous les `tests/isles-*.mjs` passent, sauf trois fichiers qui lisent des sources absentes de cette extraction partielle.
+- Navigateur : les cinq lieux ci-dessus, vus un par un.
+
+## Non vérifié
+
+- Calder Midtown (4.3) et Downtown (4.6) : les tours cachent la rue dans la vue de dessus ; les trottoirs, passages et feux y sont
+  couverts par les tests, pas par une capture lisible.
+- Les passages piétons ne sont pas visibles sur la capture de Maple Hollow (hors cadre ou cachés par les toits).
+- Les 43 autres types de lieux (port, marina, aéroport, mine, zoo…) n'ont pas été regardés un par un.
+- Aucune mesure de performance après ce lot.
+
+## Défauts vus et laissés
+
+- En ville, la vue de dessus est presque toute occupée par les toits : la rue se lit mal.
+- Les ombres des immeubles assombrissent la chaussée au point de la confondre avec l'asphalte.

@@ -5,11 +5,30 @@
 
 /** Every prop the scene can draw. The order is the storage index: append only. */
 export const ISLES_PROP_KINDS_V1 = ["car", "wreck-car", "barrel", "lamp", "bench", "sign", "tent", "boat", "logs", "hay", "fence", "rock-pile",
-  "termite", "grave", "bin", "container", "pallet", "trap", "umbrella", "post"] as const;
+  "termite", "grave", "bin", "container", "pallet", "trap", "umbrella", "post",
+  // Street furniture and vehicles of the towns.
+  "traffic-light", "hydrant", "street-tree", "bus-stop", "mailbox", "bike", "planter", "dumpster", "cone", "barrier", "kiosk", "fountain", "statue",
+  "van", "truck", "bus", "motorbike", "taxi",
+  // Places: school, sport, farm, coast, camp, industry, antiquity, cold.
+  "school-bus", "flagpole", "playground", "goal", "picnic-table", "tractor", "scarecrow", "trough", "well", "cart", "beehive",
+  "buoy", "net-rack", "canoe", "deckchair", "campfire", "crate-stack", "stump", "fallen-log", "boulder", "bones",
+  "antenna", "generator", "sandbags", "tank", "solar-panel", "tire-stack", "amphora", "column", "trellis", "market-stall", "drying-rack", "snowmobile",
+  "forklift", "cable-reel", "pipe-stack", "flower-bed", "hedge", "bollard"] as const;
 export type IslesPropKindV1 = typeof ISLES_PROP_KINDS_V1[number];
 
 /** Props of one island: those of its zones, those of its wild land, and those along its roads. */
-export interface IslesPropSetV1 { zone: IslesPropKindV1[]; wild?: IslesPropKindV1[]; wildDensity?: number; road?: IslesPropKindV1[] }
+export interface IslesPropSetV1 {
+  zone: IslesPropKindV1[]; wild?: IslesPropKindV1[]; wildDensity?: number; road?: IslesPropKindV1[];
+  /** The island keeps to its own lists: no props of the kinds of place, no traffic lights (an abandoned island). */
+  ownOnly?: boolean;
+}
+
+/** Props of one kind of place (a school, a harbour, a farm…), whatever the island: on its open ground (`zone`), along its
+ * roads and on its streets (`road`), and on its pavements (`walk`). A list left out falls back on the island. */
+export interface IslesPlacePropSetV1 { zone?: IslesPropKindV1[]; road?: IslesPropKindV1[]; walk?: IslesPropKindV1[] }
+
+/** Paint of a street tile of a town grid: the pavement along the buildings, a pedestrian crossing, the corner of a junction. */
+export type IslesPaveV1 = "walk" | "crossing" | "corner";
 
 /** The `props` section of the living-world data. */
 export interface IslesPropRulesV1 {
@@ -21,6 +40,12 @@ export interface IslesPropRulesV1 {
   lampEvery: number;
   litStamps: string[];
   islands: Record<string, IslesPropSetV1>;
+  /** Props by kind of place; they are drawn `placeShare` of the time, the island set the rest of the time. */
+  stamps?: Record<string, IslesPlacePropSetV1>;
+  placeShare?: number;
+  /** Pavements: share of their tiles that carry street furniture, the furniture of a place without a `walk` list, and the
+   * kinds of place whose junctions have traffic lights (a lamp post stands at the others). */
+  walk?: {density: number; props: IslesPropKindV1[]; signalStamps: string[]};
 }
 
 /** What the generator knows about a tile when it asks for its prop. */
@@ -34,6 +59,8 @@ export interface IslesPropContextV1 {
   roadEdge: number;
   /** The tile is a street of a town grid: only street furniture stands there. */
   street?: boolean;
+  /** What the street tile is in its grid, when it is not the carriageway. */
+  pave?: IslesPaveV1;
 }
 
 /** Tiles of open ground that may carry a prop. */
@@ -48,24 +75,47 @@ function hash(x: number, z: number, seed: number): number {
 const STREET_SHARE = 0.15;
 const pick = <T>(list: readonly T[], r: number): T => list[Math.min(list.length - 1, Math.floor(r * list.length))];
 
-/** Prop standing on a tile of open ground, or null. Never on a road itself, so that roads stay clear. */
+/** Every prop a tile of this island and this kind of place may carry (tests and tools). */
+export function islesPropsAllowedV1(rules: IslesPropRulesV1, islandId: string, stamp: string | null): Set<IslesPropKindV1> {
+  const set = rules.islands[islandId], place = stamp && !set?.ownOnly ? rules.stamps?.[stamp] : undefined;
+  return new Set<IslesPropKindV1>([...(set?.zone ?? []), ...(set?.road ?? []), ...(set?.wild ?? []), ...(place?.zone ?? []), ...(place?.road ?? []),
+    ...(place?.walk ?? []), ...(stamp && !set?.ownOnly ? [...(rules.walk?.props ?? []), "traffic-light" as const] : []), "lamp"]);
+}
+
+/** Prop standing on a tile of open ground, or null. Never on a road itself, so that roads stay clear; in a town grid the
+ * carriageway takes parked vehicles only, the pavement its furniture, and the corners of the junctions their signals. */
 export function islesPropAtV1(rules: IslesPropRulesV1, ctx: IslesPropContextV1): IslesPropKindV1 | null {
   const set = rules.islands[ctx.islandId];
   if (!set || ctx.roadEdge <= 0) return null;
   const {tx, tz, seed} = ctx, r = hash(tx, tz, seed + 811), choice = hash(tz, tx, seed + 823);
+  const place = ctx.stamp && !set.ownOnly ? rules.stamps?.[ctx.stamp] : undefined, share = rules.placeShare ?? 0.75;
+  /** The list of the place most of the time, the list of the island otherwise: a school of Hollowpine is a school first. */
+  const from = (own: IslesPropKindV1[] | undefined, island: IslesPropKindV1[] | undefined) =>
+    own?.length && (!island?.length || hash(tx + 17, tz - 5, seed + 829) < share) ? own : island ?? [];
+  const lit = !!ctx.stamp && rules.litStamps.includes(ctx.stamp);
   if (ctx.street) {
-    if (!ctx.stamp || !set.road?.length) return null;
-    if (rules.litStamps.includes(ctx.stamp) && (tx + tz) % rules.lampEvery === 0 && (tx * 3 + tz) % 5 === 0) return "lamp";
-    return r < (rules.roadDensity[ctx.stamp] ?? rules.roadDensity.default ?? 0) * STREET_SHARE ? pick(set.road, choice) : null;
+    if (!ctx.stamp) return null;
+    // A crossing is paint: nothing stands on it.
+    if (ctx.pave === "crossing") return null;
+    if (ctx.pave === "corner") return !set.ownOnly && rules.walk?.signalStamps.includes(ctx.stamp) ? "traffic-light" : lit ? "lamp" : null;
+    if (ctx.pave === "walk" && rules.walk) {
+      if (lit && (tx + tz) % rules.lampEvery === 0) return "lamp";
+      const list = set.ownOnly ? set.road ?? [] : place?.walk?.length ? place.walk : rules.walk.props;
+      return list.length && r < rules.walk.density ? pick(list, choice) : null;
+    }
+    const road = from(place?.road, set.road);
+    if (!road.length) return null;
+    if (!rules.walk && lit && (tx + tz) % rules.lampEvery === 0 && (tx * 3 + tz) % 5 === 0) return "lamp";
+    return r < (rules.roadDensity[ctx.stamp] ?? rules.roadDensity.default ?? 0) * STREET_SHARE ? pick(road, choice) : null;
   }
   if (ctx.stamp) {
     // Along the roads of a settlement: lamp posts at a steady step on lit streets, then parked cars and street furniture.
     if (ctx.roadEdge <= 1.5) {
-      if (rules.litStamps.includes(ctx.stamp) && (tx + tz) % rules.lampEvery === 0) return "lamp";
-      if (r < (rules.roadDensity[ctx.stamp] ?? rules.roadDensity.default ?? 0)) return pick(set.road ?? set.zone, choice);
+      if (lit && (tx + tz) % rules.lampEvery === 0) return "lamp";
+      if (r < (rules.roadDensity[ctx.stamp] ?? rules.roadDensity.default ?? 0)) return pick(from(place?.road, set.road ?? set.zone), choice);
       return null;
     }
-    return r < (rules.zoneDensity[ctx.stamp] ?? rules.zoneDensity.default ?? 0) ? pick(set.zone, choice) : null;
+    return r < (rules.zoneDensity[ctx.stamp] ?? rules.zoneDensity.default ?? 0) ? pick(from(place?.zone, set.zone), choice) : null;
   }
   // The wild: rare props, along the roads first (wrecks, signs), then scattered.
   const wild = set.wild ?? [], density = set.wildDensity ?? 0;

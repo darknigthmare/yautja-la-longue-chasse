@@ -172,13 +172,14 @@ function fixture(options = {}, load) {
 
 test("production zone streaming preserves the four unit prop buffers through repeated unload and reload", () => {
   const {scene, renderer} = fixture(), first = renderer.scene.children.filter(node => node.isInstancedMesh);
-  assert.equal(first.length, 9, "trunks, crowns, second crowns of some broadleaf trees, bushes, crates and each of the four prop shapes are represented");
+  // A prop is drawn as composed volumes: one instanced mesh per unit shape it uses (the tent is a cone and a box).
+  assert.equal(first.length, 10, "trunks, crowns, second crowns of some broadleaf trees, bushes, crates and the volumes of the four props are represented");
   const shapeCounts = new Map(first.map(mesh => [mesh.geometry, disposals(mesh.geometry)])), instanceCounts = first.map(disposals);
   const terrain = renderer.scene.children.find(node => node.name.startsWith("zone-")), terrainCount = disposals(terrain.geometry);
   const baseline = scene.stats().resources.resources;
   for (let i = 0; i < 12; i++) { scene.render(state([], i % 2 ? 16 : 144)); assert.equal(scene.stats().zones, 1); assert.equal(scene.stats().resources.resources, baseline); }
-  assert.equal(terrainCount(), 1); assert.deepEqual(instanceCounts.map(count => count()), Array(9).fill(1));
-  // The two crown meshes share one shape: eight distinct shapes for nine instanced meshes.
+  assert.equal(terrainCount(), 1); assert.deepEqual(instanceCounts.map(count => count()), Array(10).fill(1));
+  // The two crown meshes share one shape, and so do the boxes of the car and of the tent: eight distinct shapes for ten instanced meshes.
   assert.deepEqual([...shapeCounts.values()].map(count => count()), Array(8).fill(0));
   assert.ok(renderer.scene.children.filter(node => node.isInstancedMesh).every(mesh => shapeCounts.has(mesh.geometry)));
   scene.dispose(); scene.dispose(); assert.deepEqual([...shapeCounts.values()].map(count => count()), Array(8).fill(1));

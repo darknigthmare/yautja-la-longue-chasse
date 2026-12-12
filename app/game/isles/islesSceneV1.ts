@@ -193,29 +193,101 @@ export interface IslesSceneV1 {
   dispose(): void;
 }
 
-/** Simple volume of each prop of the streamed world: shape, size in metres (width, height, length), colours. */
-interface PropShapeV1 { shape: "box" | "cylinder" | "cone" | "rock"; size: [number, number, number]; colors: string[]; align?: boolean; lift?: number }
+/** One volume of a prop: shape, size in metres (width, height, length), place of its foot from the centre of the tile
+ * (right, up, forward, before the prop is turned) and colours (one is drawn per prop; the first part gives the body colour). */
+interface PropPartV1 { shape: "box" | "cylinder" | "cone" | "rock"; size: [number, number, number]; at?: [number, number, number]; colors: string[] }
+/** A prop of the streamed world: a few simple volumes. `align`: lined up with the streets instead of turned freely. */
+interface PropShapeV1 { parts: PropPartV1[]; align?: boolean }
+const B = (size: [number, number, number], colors: string[], at?: [number, number, number]): PropPartV1 => ({shape: "box", size, colors, at});
+const C = (size: [number, number, number], colors: string[], at?: [number, number, number]): PropPartV1 => ({shape: "cylinder", size, colors, at});
+const K = (size: [number, number, number], colors: string[], at?: [number, number, number]): PropPartV1 => ({shape: "cone", size, colors, at});
+const R = (size: [number, number, number], colors: string[], at?: [number, number, number]): PropPartV1 => ({shape: "rock", size, colors, at});
+const TYRE = ["#1c1c1e"], GLASS = ["#2a3238"], STEEL = ["#3a3d40"], WOOD = ["#6b4a2f", "#7a5a3a"], STONE = ["#9a968c", "#8a8578"], LEAF = ["#3f7a3a", "#4f8a42", "#356b34"],
+  CAR = ["#8c2f2f", "#2f4f7c", "#c9c2b0", "#3a3a3a", "#6b7b3a", "#d6d0c4"], CLOTH = ["#d63a3a", "#3a8ad6", "#e6c84a", "#f2f2f2"], CONCRETE = ["#a9a59c"];
+const axles = (width: number, ...at: number[]): PropPartV1[] => at.map(z => B([width, 0.62, 0.7], TYRE, [0, 0, z]));
 const PROP_SHAPES: Record<string, PropShapeV1> = {
-  car: {shape: "box", size: [1.9, 1.5, 4.3], colors: ["#8c2f2f", "#2f4f7c", "#c9c2b0", "#3a3a3a", "#6b7b3a", "#d6d0c4"], align: true},
-  "wreck-car": {shape: "box", size: [1.9, 1.3, 4.2], colors: ["#6b3d22", "#5a4a3a", "#4a3a30"]},
-  barrel: {shape: "cylinder", size: [0.6, 0.9, 0.6], colors: ["#2f5f8a", "#7a2f22", "#5f6b2f", "#3a3a3a"]},
-  lamp: {shape: "cylinder", size: [0.18, 6, 0.18], colors: ["#3a3d40"]},
-  bench: {shape: "box", size: [0.6, 0.5, 1.8], colors: ["#6b4a2f", "#3d4a3a"], align: true},
-  sign: {shape: "box", size: [0.15, 2.4, 1.2], colors: ["#d8c04a", "#2f6b3a", "#c9c9c9"], align: true},
-  tent: {shape: "cone", size: [3, 2.2, 3], colors: ["#7a6b4a", "#4f5f3a", "#c9b48a", "#2f4f5f"]},
-  boat: {shape: "box", size: [1.6, 0.8, 4.8], colors: ["#e6e2d6", "#2f5f7a", "#8c3a2f"]},
-  logs: {shape: "box", size: [2.4, 1.2, 4], colors: ["#6b4a2f", "#7a5a3a"], align: true},
-  hay: {shape: "cylinder", size: [1.6, 1.2, 1.6], colors: ["#c9a85a", "#b8994a"]},
-  fence: {shape: "box", size: [0.12, 1.1, 2], colors: ["#7a6b5a", "#8a8a8a"], align: true},
-  "rock-pile": {shape: "rock", size: [1.8, 1.1, 1.6], colors: ["#8a8578", "#6f6a60"]},
-  termite: {shape: "cone", size: [1.2, 2.4, 1.2], colors: ["#a8683a", "#9a5f35"]},
-  grave: {shape: "box", size: [0.2, 0.9, 0.6], colors: ["#9a9a92"], align: true},
-  bin: {shape: "cylinder", size: [0.6, 1, 0.6], colors: ["#3a4a3a", "#4a4a52"]},
-  container: {shape: "box", size: [2.4, 2.6, 6], colors: ["#a83a2f", "#2f5f8a", "#d6a83a", "#3a6b4a"], align: true},
-  pallet: {shape: "box", size: [1.2, 0.9, 1.2], colors: ["#a8875a", "#8a6b3a"], align: true},
-  trap: {shape: "box", size: [0.8, 0.5, 0.8], colors: ["#5a5a52", "#7a6b4a"]},
-  umbrella: {shape: "cone", size: [2.4, 0.5, 2.4], colors: ["#d63a3a", "#3a8ad6", "#e6c84a", "#f2f2f2"], lift: 2},
-  post: {shape: "cylinder", size: [0.2, 8, 0.2], colors: ["#8a8a8a"]},
+  car: {align: true, parts: [B([1.8, 0.75, 4.2], CAR, [0, 0.3, 0]), B([1.6, 0.6, 2.2], GLASS, [0, 1.05, -0.2]), ...axles(1.95, 1.35, -1.35)]},
+  taxi: {align: true, parts: [B([1.8, 0.75, 4.2], ["#e0b420"], [0, 0.3, 0]), B([1.6, 0.6, 2.2], GLASS, [0, 1.05, -0.2]), B([0.5, 0.2, 0.3], ["#f2f2f2"], [0, 1.65, -0.2]), ...axles(1.95, 1.35, -1.35)]},
+  van: {align: true, parts: [B([1.9, 1.6, 4.8], ["#e8e8e4", "#3a5a7a", "#8a8f94", "#b06a2a"], [0, 0.35, 0]), B([1.7, 0.7, 0.9], GLASS, [0, 1.2, 2]), ...axles(2.05, 1.6, -1.6)]},
+  truck: {align: true, parts: [B([2.4, 2.6, 5.2], ["#d8d4c8", "#3a5a7a", "#8c2f2f", "#5f6b4a"], [0, 0.7, -1.3]), B([2.2, 2, 1.9], ["#c9c2b0", "#2f4f7c", "#a83a2f"], [0, 0.5, 2.4]),
+    B([2, 0.7, 0.2], GLASS, [0, 1.6, 3.3]), ...axles(2.5, 2.4, -0.6, -2.8)]},
+  bus: {align: true, parts: [B([2.5, 2.6, 10], ["#3a6a9a", "#b0402a", "#d8d4c8"], [0, 0.4, 0]), B([2.56, 0.8, 9], GLASS, [0, 1.7, 0]), ...axles(2.6, 3.5, -3.5)]},
+  "school-bus": {align: true, parts: [B([2.4, 2.4, 8], ["#e6b422"], [0, 0.4, 0]), B([2.46, 0.7, 7], GLASS, [0, 1.7, 0]), B([2.4, 0.9, 1.2], ["#e6b422"], [0, 0.4, 4.4]), ...axles(2.5, 3.2, -2.6)]},
+  motorbike: {align: true, parts: [B([0.35, 0.7, 1.8], ["#2a2a2e", "#8c2f2f", "#2f4f7c"], [0, 0.3, 0]), B([0.7, 0.08, 0.1], STEEL, [0, 1.05, 0.6]), B([0.2, 0.62, 0.62], TYRE, [0, 0, 0.75]), B([0.2, 0.62, 0.62], TYRE, [0, 0, -0.75])]},
+  "wreck-car": {parts: [B([1.8, 0.7, 4.2], ["#6b3d22", "#5a4a3a", "#4a3a30"], [0, 0.15, 0]), B([1.6, 0.5, 2], ["#4a3426", "#3a322c"], [0, 0.85, -0.2]), B([1.95, 0.5, 0.7], TYRE, [0, 0, -1.35])]},
+  tractor: {align: true, parts: [B([1.2, 1, 2.6], ["#3a7a3a", "#b8342a", "#2f5f9a"], [0, 0.7, 0.2]), B([1.2, 1.1, 1.1], GLASS, [0, 1.7, -0.6]), B([1.9, 1.4, 0.95], TYRE, [0, 0, -0.7]), B([1.6, 0.75, 0.6], TYRE, [0, 0, 1.2])]},
+  forklift: {align: true, parts: [B([1.1, 1, 1.8], ["#e0a820"], [0, 0.3, 0]), B([0.9, 2.2, 0.12], STEEL, [0, 0.2, 1]), B([0.8, 0.06, 1], STEEL, [0, 0.25, 1.5]), B([1.1, 0.08, 1.2], STEEL, [0, 2, -0.2]), ...axles(1.2, 0.6, -0.6)]},
+  snowmobile: {align: true, parts: [B([0.9, 0.6, 2.4], ["#c8302a", "#e0b02a", "#2a2a2e"], [0, 0.2, 0]), B([0.7, 0.4, 0.1], GLASS, [0, 0.8, 0.5]), B([1.1, 0.08, 0.9], STEEL, [0, 0, 1])]},
+  barrel: {parts: [C([0.6, 0.9, 0.6], ["#2f5f8a", "#7a2f22", "#5f6b2f", "#3a3a3a"]), C([0.64, 0.06, 0.64], STEEL, [0, 0.6, 0])]},
+  lamp: {align: true, parts: [C([0.18, 6, 0.18], STEEL), B([0.1, 0.1, 1.3], STEEL, [0, 5.9, 0.55]), C([0.36, 0.3, 0.36], STEEL)]},
+  post: {align: true, parts: [C([0.2, 8, 0.2], ["#6b5a48"]), B([1.7, 0.12, 0.12], ["#6b5a48"], [0, 7.2, 0]), B([1.1, 0.1, 0.1], ["#6b5a48"], [0, 6.6, 0])]},
+  "traffic-light": {align: true, parts: [C([0.16, 3.4, 0.16], ["#2e3033"]), B([0.38, 1, 0.38], TYRE, [0, 3.3, 0]), B([0.22, 0.22, 0.42], ["#d8342c"], [0, 3.98, 0]),
+    B([0.22, 0.22, 0.42], ["#e0a52a"], [0, 3.69, 0]), B([0.22, 0.22, 0.42], ["#3ac25a"], [0, 3.4, 0])]},
+  hydrant: {parts: [C([0.3, 0.7, 0.3], ["#c8302a", "#d8b020"]), C([0.42, 0.12, 0.42], ["#c8302a", "#d8b020"], [0, 0.7, 0]), B([0.6, 0.14, 0.14], ["#8a8a8a"], [0, 0.4, 0])]},
+  "street-tree": {parts: [C([0.26, 2.8, 0.26], ["#5a4632", "#4a3a2a"]), B([1.5, 0.06, 1.5], ["#55524c"]), R([2.8, 2.5, 2.8], LEAF, [0, 2.5, 0]), R([1.8, 1.6, 1.8], LEAF, [0.5, 3.8, -0.3])]},
+  "bus-stop": {align: true, parts: [B([1.4, 0.1, 3.2], ["#3d4a55"], [0, 2.4, 0]), B([0.08, 1.7, 3.2], ["#7fa3b3"], [-0.65, 0.6, 0]), B([0.4, 0.45, 2.2], WOOD, [-0.3, 0, 0]),
+    C([0.1, 2.4, 0.1], STEEL, [0.6, 0, 1.5]), C([0.1, 2.4, 0.1], STEEL, [0.6, 0, -1.5]), B([0.06, 0.5, 0.5], ["#2f6b9a"], [0.6, 2.5, 1.5])]},
+  mailbox: {parts: [B([0.5, 0.9, 0.5], ["#2f4f9a", "#c8302a", "#d8b020"], [0, 0.35, 0]), B([0.12, 0.35, 0.12], STEEL), B([0.54, 0.08, 0.54], STEEL, [0, 1.25, 0])]},
+  bike: {align: true, parts: [B([0.08, 0.5, 1.5], ["#c8302a", "#2f6b9a", "#3a3a3a", "#e0b02a"], [0, 0.4, 0]), B([0.08, 0.66, 0.66], TYRE, [0, 0, 0.6]), B([0.08, 0.66, 0.66], TYRE, [0, 0, -0.6]), B([0.5, 0.06, 0.06], STEEL, [0, 1, 0.5])]},
+  planter: {parts: [B([1.2, 0.5, 1.2], CONCRETE), R([1.1, 0.8, 1.1], LEAF, [0, 0.45, 0])]},
+  "flower-bed": {parts: [B([1.8, 0.22, 1.8], ["#5a4634"]), R([1.5, 0.45, 1.5], ["#d05a9a", "#e0b02a", "#c8302a", "#e8e2d0"], [0, 0.18, 0])]},
+  hedge: {align: true, parts: [B([0.8, 1.2, 2], LEAF)]},
+  bollard: {parts: [C([0.2, 0.9, 0.2], ["#2e3033"]), C([0.26, 0.08, 0.26], ["#d8d4c8"], [0, 0.9, 0])]},
+  dumpster: {align: true, parts: [B([1.4, 1.2, 2], ["#2f6b4a", "#2f4f7c", "#5a5a52"]), B([1.46, 0.1, 2.06], ["#26282b"], [0, 1.2, 0])]},
+  cone: {parts: [K([0.4, 0.7, 0.4], ["#e8702a"]), B([0.5, 0.05, 0.5], ["#e8702a"])]},
+  barrier: {align: true, parts: [B([0.5, 0.8, 2.4], CONCRETE), B([0.3, 0.2, 2.4], ["#e8702a", "#f2f2f2"], [0, 0.8, 0])]},
+  kiosk: {align: true, parts: [B([2, 2.4, 2], ["#3a6b5a", "#7a2f22", "#2f4f7c"]), B([2.7, 0.15, 2.7], CLOTH, [0, 2.4, 0]), B([1.6, 0.9, 0.1], GLASS, [0, 1.1, 1])]},
+  fountain: {parts: [C([3.4, 0.6, 3.4], STONE), C([3, 0.1, 3], ["#5a94b0"], [0, 0.55, 0]), C([0.5, 1.6, 0.5], STONE, [0, 0.6, 0]), C([1.2, 0.15, 1.2], STONE, [0, 2.2, 0])]},
+  statue: {parts: [B([1.2, 1.2, 1.2], STONE), C([0.5, 1.8, 0.5], ["#5d6b55", "#6b5a48"], [0, 1.2, 0]), R([0.45, 0.45, 0.45], ["#5d6b55", "#6b5a48"], [0, 3, 0])]},
+  bench: {align: true, parts: [B([0.5, 0.08, 1.8], ["#6b4a2f", "#3d4a3a"], [0, 0.42, 0]), B([0.08, 0.5, 1.8], ["#6b4a2f", "#3d4a3a"], [-0.25, 0.5, 0]), B([0.45, 0.42, 0.1], STEEL, [0, 0, 0.7]), B([0.45, 0.42, 0.1], STEEL, [0, 0, -0.7])]},
+  sign: {align: true, parts: [C([0.08, 2.3, 0.08], STEEL), B([0.06, 0.7, 1], ["#d8c04a", "#2f6b3a", "#c9c9c9", "#2f4f9a"], [0, 1.7, 0])]},
+  bin: {parts: [C([0.6, 1, 0.6], ["#3a4a3a", "#4a4a52"]), C([0.66, 0.08, 0.66], ["#26282b"], [0, 1, 0])]},
+  tent: {parts: [K([3, 2.2, 3], ["#7a6b4a", "#4f5f3a", "#c9b48a", "#2f4f5f"]), B([0.9, 1, 0.1], ["#2a2a26"], [0, 0, 1.2])]},
+  campfire: {parts: [C([1.2, 0.2, 1.2], ["#5a554c"]), K([0.7, 0.5, 0.7], ["#3a2a1c"], [0, 0.15, 0]), K([0.3, 0.45, 0.3], ["#e0702a"], [0, 0.3, 0])]},
+  boat: {parts: [B([1.6, 0.6, 4.8], ["#e6e2d6", "#2f5f7a", "#8c3a2f"]), B([1.1, 0.7, 1.4], ["#d6d0c4"], [0, 0.6, -0.9]), C([0.08, 2.6, 0.08], WOOD, [0, 0.6, 0.6]), B([1.2, 0.5, 0.9], ["#e6e2d6", "#2f5f7a", "#8c3a2f"], [0, 0.15, 2.6])]},
+  canoe: {parts: [B([0.8, 0.4, 4.2], ["#b8342a", "#3a7a3a", "#c9a85a"]), B([0.5, 0.3, 0.8], ["#b8342a", "#3a7a3a", "#c9a85a"], [0, 0.1, 2.4]), B([0.1, 0.06, 1.6], WOOD, [0, 0.4, 0])]},
+  buoy: {parts: [C([0.7, 0.5, 0.7], ["#d8342c", "#e8702a", "#e0b02a"]), C([0.08, 1.1, 0.08], STEEL, [0, 0.5, 0]), R([0.3, 0.3, 0.3], ["#e0b02a"], [0, 1.6, 0])]},
+  "net-rack": {align: true, parts: [C([0.08, 1.8, 0.08], WOOD, [0, 0, 1.3]), C([0.08, 1.8, 0.08], WOOD, [0, 0, -1.3]), B([0.05, 1.2, 2.6], ["#6b7a6a", "#5a6a7a"], [0, 0.5, 0])]},
+  "drying-rack": {align: true, parts: [C([0.08, 1.6, 0.08], WOOD, [0, 0, 1.2]), C([0.08, 1.6, 0.08], WOOD, [0, 0, -1.2]), B([0.06, 0.06, 2.6], WOOD, [0, 1.6, 0]), B([0.04, 0.6, 2.2], ["#b9a98a", "#c8bca0", "#a86a4a"], [0, 0.95, 0])]},
+  deckchair: {align: true, parts: [B([0.6, 0.12, 1.6], CLOTH, [0, 0.3, 0]), B([0.6, 0.6, 0.1], CLOTH, [0, 0.4, -0.75]), B([0.5, 0.3, 0.08], WOOD, [0, 0, 0.6]), B([0.5, 0.3, 0.08], WOOD, [0, 0, -0.6])]},
+  umbrella: {parts: [C([0.06, 2.2, 0.06], STEEL), K([2.4, 0.5, 2.4], CLOTH, [0, 2, 0])]},
+  logs: {align: true, parts: [B([2.4, 0.5, 4], WOOD), B([1.7, 0.5, 4], WOOD, [0, 0.5, 0]), B([0.9, 0.45, 4], WOOD, [0, 1, 0])]},
+  stump: {parts: [C([0.9, 0.5, 0.9], ["#5a4632", "#6b5238"]), C([0.7, 0.04, 0.7], ["#c9b08a"], [0, 0.5, 0])]},
+  "fallen-log": {parts: [B([0.6, 0.55, 3.8], ["#4a3a2a", "#5a4632"]), R([0.9, 0.8, 0.9], ["#3f6b34"], [0.3, 0, 1.2]), B([0.14, 0.14, 1.1], ["#4a3a2a"], [0.5, 0.4, -0.8])]},
+  boulder: {parts: [R([2.6, 1.9, 2.2], ["#8a8578", "#6f6a60", "#7a7468"]), R([1.2, 0.9, 1.1], ["#8a8578", "#6f6a60"], [1.5, 0, 0.6])]},
+  bones: {parts: [B([0.12, 0.12, 1.5], ["#e2dccb"]), R([0.42, 0.36, 0.5], ["#e2dccb"], [0, 0, 1]), K([0.7, 0.5, 0.7], ["#d6cfba"], [0, 0, -0.2])]},
+  hay: {parts: [C([1.6, 1.2, 1.6], ["#c9a85a", "#b8994a"]), C([1.64, 0.1, 1.64], ["#a8874a"], [0, 0.55, 0])]},
+  fence: {align: true, parts: [B([0.06, 0.12, 2], ["#7a6b5a", "#8a8a8a"], [0, 0.85, 0]), B([0.06, 0.12, 2], ["#7a6b5a", "#8a8a8a"], [0, 0.45, 0]), C([0.1, 1.1, 0.1], ["#6b5a48"], [0, 0, 0.95]), C([0.1, 1.1, 0.1], ["#6b5a48"], [0, 0, -0.95])]},
+  "rock-pile": {parts: [R([1.8, 1.1, 1.6], ["#8a8578", "#6f6a60"]), R([0.9, 0.6, 0.8], ["#8a8578", "#6f6a60"], [-0.9, 0, 0.5])]},
+  termite: {parts: [K([1.2, 2.4, 1.2], ["#a8683a", "#9a5f35"]), K([0.7, 1.2, 0.7], ["#a8683a", "#9a5f35"], [0.5, 0, 0.3])]},
+  grave: {align: true, parts: [B([0.2, 0.9, 0.6], ["#9a9a92", "#8a8a84"]), B([0.6, 0.1, 1.6], ["#8a8a84"], [0.4, 0, 0])]},
+  container: {align: true, parts: [B([2.4, 2.6, 6], ["#a83a2f", "#2f5f8a", "#d6a83a", "#3a6b4a"]), B([2.44, 2.4, 0.08], ["#55524c"], [0, 0.1, 3])]},
+  pallet: {align: true, parts: [B([1.2, 0.14, 1.2], ["#a8875a", "#8a6b3a"]), B([1, 0.8, 1], ["#c9b48a", "#8a8f94", "#b06a2a"], [0, 0.14, 0])]},
+  "crate-stack": {align: true, parts: [B([1.2, 1, 1.2], ["#8a6a3a", "#7a5a34"]), B([1, 0.9, 1], ["#8a6a3a", "#9a7a44"], [0.1, 1, -0.1]), B([0.9, 0.8, 0.9], ["#7a5a34"], [1.15, 0, 0.2])]},
+  trap: {parts: [B([0.8, 0.5, 0.8], ["#5a5a52", "#7a6b4a"]), B([0.84, 0.05, 0.84], WOOD, [0, 0.5, 0])]},
+  flagpole: {parts: [C([0.12, 8, 0.12], ["#c9c9c9"]), B([0.05, 0.9, 1.5], ["#c8302a", "#2f4f9a", "#3a7a3a", "#e8e2d0"], [0, 6.9, 0.8]), B([0.6, 0.2, 0.6], CONCRETE)]},
+  playground: {align: true, parts: [B([1.2, 2, 1.2], ["#c8302a", "#2f6b9a", "#e0b02a"], [-0.6, 0, 0]), B([0.7, 0.1, 3], ["#e0b02a", "#c8302a"], [1.2, 0.9, 0]), K([1.6, 0.7, 1.6], ["#3a7a3a", "#2f6b9a"], [-0.6, 2, 0]),
+    B([0.12, 0.12, 3], STEEL, [-2.4, 2.2, 0]), C([0.1, 2.2, 0.1], STEEL, [-2.4, 0, 1.5]), C([0.1, 2.2, 0.1], STEEL, [-2.4, 0, -1.5]), B([0.4, 0.06, 0.5], ["#2a2a2e"], [-2.4, 0.6, 0.5]), B([0.4, 0.06, 0.5], ["#2a2a2e"], [-2.4, 0.6, -0.5])]},
+  goal: {align: true, parts: [C([0.1, 2.4, 0.1], ["#f2f2f2"], [0, 0, 1.8]), C([0.1, 2.4, 0.1], ["#f2f2f2"], [0, 0, -1.8]), B([0.1, 0.1, 3.7], ["#f2f2f2"], [0, 2.4, 0]), B([0.04, 2.2, 3.6], ["#c9cdd0"], [-0.9, 0, 0])]},
+  "picnic-table": {align: true, parts: [B([0.8, 0.08, 1.8], WOOD, [0, 0.75, 0]), B([0.3, 0.06, 1.8], WOOD, [0.7, 0.45, 0]), B([0.3, 0.06, 1.8], WOOD, [-0.7, 0.45, 0]), B([1.5, 0.75, 0.1], WOOD, [0, 0, 0.6]), B([1.5, 0.75, 0.1], WOOD, [0, 0, -0.6])]},
+  scarecrow: {parts: [C([0.08, 1.9, 0.08], WOOD), B([0.08, 0.08, 1.4], WOOD, [0, 1.4, 0]), B([0.3, 0.6, 0.5], ["#8a6a3a", "#5a6f8c", "#a8442a"], [0, 0.95, 0]), R([0.32, 0.32, 0.32], ["#c9b27a"], [0, 1.72, 0]), K([0.6, 0.25, 0.6], ["#5a4a3a"], [0, 1.98, 0])]},
+  trough: {align: true, parts: [B([0.7, 0.5, 2.2], WOOD), B([0.5, 0.05, 2], ["#5a94b0"], [0, 0.46, 0])]},
+  well: {parts: [C([1.4, 0.8, 1.4], STONE), C([0.1, 1.5, 0.1], WOOD, [0.6, 0.8, 0]), C([0.1, 1.5, 0.1], WOOD, [-0.6, 0.8, 0]), K([1.9, 0.7, 1.9], ["#9b4f35", "#6b4a2f"], [0, 2.3, 0])]},
+  cart: {align: true, parts: [B([1.2, 0.5, 2], WOOD, [0, 0.5, 0]), B([1.5, 0.9, 0.15], ["#3a322c"], [0, 0, -0.2]), B([0.08, 0.08, 1.4], WOOD, [0.4, 0.7, 1.6]), B([0.08, 0.08, 1.4], WOOD, [-0.4, 0.7, 1.6])]},
+  beehive: {parts: [B([0.5, 0.7, 0.5], ["#e8e2d0", "#e0b02a", "#9fb0bd"], [0, 0.2, 0]), B([0.6, 0.08, 0.6], ["#8a8a84"], [0, 0.9, 0]), B([0.4, 0.2, 0.4], WOOD)]},
+  antenna: {parts: [C([0.15, 12, 0.15], ["#b8342a", "#c9c9c9"]), B([1, 0.6, 1], CONCRETE), B([1.4, 0.08, 0.08], STEEL, [0, 9, 0]), B([0.08, 0.08, 1.4], STEEL, [0, 10.5, 0]), C([0.9, 0.12, 0.9], ["#d8d4c8"], [0.4, 7, 0])]},
+  generator: {align: true, parts: [B([1, 0.9, 1.8], ["#e0a820", "#3a6b4a", "#b8342a"], [0, 0.1, 0]), B([1.1, 0.1, 2], STEEL), C([0.12, 0.5, 0.12], STEEL, [0.3, 1, 0.6])]},
+  sandbags: {align: true, parts: [B([0.6, 0.7, 2.4], ["#a89a72", "#9a8c66"]), B([0.55, 0.35, 2], ["#b0a27a"], [0, 0.7, 0])]},
+  tank: {parts: [C([2.2, 2.4, 2.2], ["#d8d4c8", "#8a8f94", "#5f6b4a"], [0, 0.3, 0]), K([2.2, 0.4, 2.2], ["#8a8f94"], [0, 2.7, 0]), B([1.8, 0.3, 1.8], STEEL)]},
+  "solar-panel": {align: true, parts: [C([0.12, 1, 0.12], STEEL), B([1.8, 0.08, 1.2], ["#1e2a44"], [0, 1, 0]), B([1.86, 0.04, 1.26], ["#c9c9c9"], [0, 0.97, 0])]},
+  "tire-stack": {parts: [C([0.8, 0.25, 0.8], TYRE), C([0.8, 0.25, 0.8], TYRE, [0.05, 0.25, 0]), C([0.8, 0.25, 0.8], TYRE, [-0.04, 0.5, 0.05])]},
+  amphora: {parts: [C([0.5, 0.7, 0.5], ["#b0683a", "#a05a32"]), C([0.25, 0.3, 0.25], ["#b0683a", "#a05a32"], [0, 0.7, 0]), C([0.34, 0.06, 0.34], ["#b0683a"], [0, 1, 0])]},
+  column: {parts: [C([0.7, 3.2, 0.7], ["#d8d2c4", "#c8c0ae"], [0, 0.2, 0]), B([0.95, 0.2, 0.95], ["#c8c0ae"]), B([0.95, 0.25, 0.95], ["#d8d2c4"], [0, 3.4, 0])]},
+  trellis: {align: true, parts: [C([0.08, 2.1, 0.08], WOOD, [0, 0, 1.2]), C([0.08, 2.1, 0.08], WOOD, [0, 0, -1.2]), B([0.9, 0.08, 2.6], WOOD, [0, 2.1, 0]), B([0.7, 0.5, 2.4], ["#4f7a3a", "#5f8a42"], [0, 1.6, 0])]},
+  "market-stall": {align: true, parts: [B([1.2, 0.8, 2.2], WOOD), B([1.8, 0.1, 2.8], CLOTH, [0, 2.2, 0]), B([1, 0.2, 2], ["#c8302a", "#e0b02a", "#4f8a42", "#e8702a"], [0, 0.8, 0]),
+    C([0.08, 2.2, 0.08], WOOD, [0.8, 0, 1.3]), C([0.08, 2.2, 0.08], WOOD, [0.8, 0, -1.3]), C([0.08, 2.2, 0.08], WOOD, [-0.8, 0, 1.3]), C([0.08, 2.2, 0.08], WOOD, [-0.8, 0, -1.3])]},
+  "cable-reel": {parts: [C([1.6, 0.15, 1.6], WOOD), C([0.8, 0.9, 0.8], ["#2a2a2e", "#e8702a"], [0, 0.15, 0]), C([1.6, 0.15, 1.6], WOOD, [0, 1.05, 0])]},
+  "pipe-stack": {align: true, parts: [B([1.8, 0.5, 6], ["#8a8f94", "#6b7078"]), B([1.2, 0.5, 6], ["#8a8f94", "#6b7078"], [0, 0.5, 0])]},
 };
 
 const KIND_COLORS: Record<IslesTileKindV1, string> = {
@@ -378,6 +450,7 @@ function groundOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKi
 const SEA_BED_V1 = -1.2;
 const LOOK = terrainLook as IslesTerrainLookV1;
 const rgbOf = (hex: string): [number, number, number] => { const c = new Color(hex); return [c.r, c.g, c.b]; };
+const PAVEMENT_RGB = rgbOf("#b3afa5"), CROSSING_RGB = rgbOf("#e2dfd4"), ASPHALT_RGB = rgbOf("#5a5b5e");
 const KIND_RGB = Object.fromEntries(Object.entries(KIND_COLORS).map(([kind, hex]) => [kind, rgbOf(hex)])) as Record<IslesTileKindV1, [number, number, number]>;
 const BARE_RGB = Object.fromEntries(Object.entries(LOOK.bare).map(([kind, hex]) => [kind, rgbOf(hex)])) as Record<string, [number, number, number]>;
 /** Grounds that dry out in patches (the warm tint of islesTerrainLookV1 `dryTint`). */
@@ -432,7 +505,13 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step: number
   };
   const ix0 = x0 / step, iz0 = z0 / step, ix1 = Math.min(map.width, x0 + ISLES_ZONE_TILES_V1) / step, iz1 = Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1) / step;
   for (let iz = iz0; iz < iz1; iz++) for (let ix = ix0; ix < ix1; ix++) {
-    const cell = surface.cell(ix, iz), lattice = surface.lattice(ix, iz), own = KIND_RGB[cell.kind];
+    const cell = surface.cell(ix, iz), lattice = surface.lattice(ix, iz);
+    // Pavements and pedestrian crossings of the town grids are paint on the street (near zones only).
+    const paint = (px: number, pz: number, kind: IslesTileKindV1): readonly number[] => {
+      const mark = step === 1 && kind === "road" && map.sample ? (map.sample(px, pz) as {mark?: number}).mark ?? 0 : 0;
+      return mark === 1 ? PAVEMENT_RGB : mark === 2 ? CROSSING_RGB : mark === 3 ? ASPHALT_RGB : KIND_RGB[kind];
+    };
+    const own = paint(ix, iz, cell.kind);
     spectral = islesTerrainVisionColorsV268(cell.kind, true);
     // Close-up finish of the ground: shadow at the foot of a wall or cliff next door, verge where grass meets a road,
     // and the darker foot of a tree, shrub or crate standing on the tile (near zones only).
@@ -466,7 +545,7 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step: number
       const inv = 1 / Math.hypot(gx, 1, gz), ny = inv;
       // Colour: mean of the grounds meeting at the point, patches of lighter, darker and drier ground, bare earth on slopes.
       let r = own[0], g = own[1], b = own[2], n = 1;
-      for (const [dx, dz] of sharers(i, j)) if (surface.joined(ix, iz, ix + dx, iz + dz)) { const o = KIND_RGB[surface.cell(ix + dx, iz + dz).kind]; r += o[0]; g += o[1]; b += o[2]; n++; }
+      for (const [dx, dz] of sharers(i, j)) if (surface.joined(ix, iz, ix + dx, iz + dz)) { const o = paint(ix + dx, iz + dz, surface.cell(ix + dx, iz + dz).kind); r += o[0]; g += o[1]; b += o[2]; n++; }
       r /= n; g /= n; b /= n;
       let shade = 1, wide = 0.5;
       LOOK.patches.forEach((patch, index) => { const value = islesPatchNoiseV1(x, z, patch.meters, index); if (!index) wide = value; shade += (value - 0.5) * 2 * patch.strength; });
@@ -908,13 +987,20 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
         if (prop && PROP_SHAPES[prop]) { const list = props.get(prop) ?? []; list.push([tx, tz]); props.set(prop, list); }
       }
       for (const [prop, list] of props) {
-        const shape = PROP_SHAPES[prop], geometry = shape.shape === "box" ? unitBox : shape.shape === "cylinder" ? unitCylinder : shape.shape === "cone" ? unitCone : unitRock;
-        const [sx, sy, sz] = shape.size, colors = shape.colors.map(c => new Color(c));
-        instance(geometry, propMaterialFor(prop), list, (tx, tz) => {
-          // Cars, benches, containers line up with the streets; barrels, rocks and tents turn freely.
-          const angle = shape.align ? Math.round(hash(tx, tz) * 2) * Math.PI / 2 : hash(tx, tz) * Math.PI * 2;
-          return [(tx + .5) * t, base(tx, tz) + sy / 2 + (shape.lift ?? 0), (tz + .5) * t, sx, sy, sz, angle];
-        }, (tx, tz) => colors[Math.floor(hash(tz, tx) * colors.length)]);
+        const shape = PROP_SHAPES[prop], material = propMaterialFor(prop);
+        // One instanced mesh per geometry of the prop: its parts of that geometry, for every tile that carries the prop.
+        for (const [kind, geometry] of [["box", unitBox], ["cylinder", unitCylinder], ["cone", unitCone], ["rock", unitRock]] as const) {
+          const parts = shape.parts.filter(part => part.shape === kind);
+          if (!parts.length) continue;
+          const entries = list.flatMap(tile => parts.map(() => tile)), tints = parts.map(part => part.colors.map(c => new Color(c)));
+          let placed = 0, tinted = 0;
+          instance(geometry, material, entries, (tx, tz) => {
+            const part = parts[placed++ % parts.length], [sx, sy, sz] = part.size, [ox, oy, oz] = part.at ?? [0, 0, 0];
+            // Cars, benches, containers line up with the streets; barrels, rocks and tents turn freely.
+            const angle = shape.align ? Math.round(hash(tx, tz) * 2) * Math.PI / 2 : hash(tx, tz) * Math.PI * 2, cos = Math.cos(angle), sin = Math.sin(angle);
+            return [(tx + .5) * t + ox * cos + oz * sin, base(tx, tz) + oy + sy / 2, (tz + .5) * t - ox * sin + oz * cos, sx, sy, sz, angle];
+          }, (tx, tz) => { const colors = tints[tinted++ % parts.length]; return colors[Math.floor(hash(tz, tx) * colors.length) % colors.length]; });
+        }
       }
     }
     zone.loadedTriangles += zone.triangles;

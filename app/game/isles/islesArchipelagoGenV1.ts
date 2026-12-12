@@ -8,7 +8,11 @@ import {ISLES_FEATURE_HOLD_V1, ISLES_FEATURE_OVER_WATER_V1, ISLES_FEATURE_RADIUS
   type IslesFeatureKindV1, type IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
 export type {IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
 import {islesUndergroundAtV1, islesUndergroundBandTilesV1, islesUndergroundTileV1, type IslesUndergroundPlaceV1, type IslesUndergroundRegistryV1} from "./islesUndergroundV1";
-import {ISLES_PROP_GROUND_V1, ISLES_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
+import {ISLES_PROP_GROUND_V1, ISLES_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
+
+/** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place (the corner of a junction is pavement). */
+export type IslesTileMarkV1 = 1 | 2 | 3;
+const PAVE_MARK: Record<IslesPaveV1, IslesTileMarkV1> = {walk: 1, corner: 1, crossing: 2};
 
 type Point = [number, number];
 /** Generic settlements, or a named feature of islesArchipelagoFeaturesV1.ts. */
@@ -401,14 +405,24 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       const street: IslesTileKindV1 = kind === "camp" || kind === "ruins" ? "mud" : "road";
       // Yards and verges are the ground of the place: sand on a caye or a dune, grass elsewhere.
       const yard: IslesTileKindV1 = land === "sand" ? "sand" : "grass";
-      if (lx < 2 || lz < 2) return up(ground(street));
+      const paved = kind === "town" || kind === "industrial";
+      if (lx < 2 || lz < 2) {
+        // A crossing on each side of a junction, in towns, in line with the pavements.
+        if (kind === "town" && ((lx < 2 && (lz === 2 || lz === cell - 1)) || (lz < 2 && (lx === 2 || lx === cell - 1)))) last.pave = "crossing";
+        last.asphalt = paved;
+        return up(ground(street));
+      }
       const cx = Math.floor(Math.round(dx) / cell), cz = Math.floor(Math.round(dz) / cell);
       const pick = hash2(cx * 7 + 3, cz * 11 + 5, seed + anchor.zone.id.length * 97 + Math.round(anchor.x));
       const density = kind === "camp" ? 0.3 : kind === "ruins" ? 0.6 : kind === "village" ? 0.62 : 0.8;
       const edge = dist > anchor.r * 0.82;
       if (pick > density || edge) return up(ground(kind === "village" || kind === "camp" ? yard : street));
       const inset = kind === "industrial" ? 4 : 3, far = cell - (kind === "industrial" ? 3 : 2);
-      if (lx < inset || lz < inset || lx >= far || lz >= far) return up(ground(kind === "village" ? yard : street));
+      if (lx < inset || lz < inset || lx >= far || lz >= far) {
+        // The ring of street around a building is its pavement; the tile nearest a junction is its corner.
+        if (paved) last.pave = (lx === 2 || lx === cell - 1) && (lz === 2 || lz === cell - 1) ? "corner" : "walk";
+        return up(ground(kind === "village" ? yard : street));
+      }
       if (kind === "camp") return up(pick < 0.08 ? ground("crate", 1) : ground("roof", 3.5));
       if (kind === "village") return up(ground("roof", 3.5));
       if (kind === "ruins") return up(hash2(x, z, seed + 41) < 0.25 ? ground("mud") : ground("ruin", pick < 0.2 ? 6.5 : pick < 0.4 ? 4 : 2));
@@ -427,10 +441,20 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     if (nearest > 560 + (fbm(x / 300, z / 300, seed + 241, 2) - 0.5) * 260) return null;
     const block = 46, lx = ((x % block) + block) % block, lz = ((z % block) + block) % block;
     const avenue = (Math.floor(x / block) % 5 === 0 && lx < 9) || (Math.floor(z / block) % 6 === 0 && lz < 8);
-    if (lx < 6 || lz < 5 || avenue) return ground("road");
+    if (lx < 6 || lz < 5 || avenue) {
+      // Pedestrian crossings on the four sides of a junction, one tile in two painted; avenues keep theirs at the same places.
+      const across = lx < 6 && lz >= 5 && (lz === 6 || lz === block - 2) && lx % 2 === 0, along = lz < 5 && lx >= 6 && (lx === 7 || lx === block - 2) && lz % 2 === 0;
+      if (across || along) last.pave = "crossing";
+      last.asphalt = true;
+      return ground("road");
+    }
     const bx = Math.floor(x / block), bz = Math.floor(z / block), pick = hash2(bx, bz, seed + 61);
     if (pick < 0.05) return hash2(x, z, seed + 53) < 0.06 ? tree("tree", "grass", 0) : ground("grass");
-    if (lx < 8 || lz < 7 || lx > block - 3 || lz > block - 3) return ground("road");
+    if (lx < 8 || lz < 7 || lx > block - 3 || lz > block - 3) {
+      const cornerX = lx === 6 || lx === block - 1, cornerZ = lz === 5 || lz === block - 1;
+      last.pave = cornerX && cornerZ ? "corner" : "walk";
+      return ground("road");
+    }
     const downtown = anchors.reduce((best, a) => Math.min(best, a.zone.id === "4.1" || a.zone.id === "4.3" ? Math.hypot(x - a.x, z - a.z) : best), Infinity);
     // Each block is split in two lots of different heights.
     const lot = hash2(bx * 2 + (lx > block / 2 ? 1 : 0), bz, seed + 67);
@@ -440,7 +464,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   }
 
   // What compute() learnt about the last tile, for the prop that stands on it.
-  const last: {shape: Shape | null; edge: number} = {shape: null, edge: 99};
+  const last: {shape: Shape | null; edge: number; pave?: IslesPaveV1; asphalt?: boolean} = {shape: null, edge: 99};
   /** Kind of zone a tile of a shape belongs to: the nearest anchor that reaches it, or null in the wild. */
   const zoneStampAt = (shape: Shape, tx: number, tz: number): string | null => {
     let best: string | null = null, nearest = Infinity;
@@ -451,14 +475,15 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     return best;
   };
   /** A tile and the prop on it. Props stand only on open, flat ground: never on a road, in water or on a building. */
-  function computeTile(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1} {
+  function computeTile(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1; mark?: IslesTileMarkV1} {
     if (underground && tz >= surfaceDepth) return tx < 0 || tx >= width || tz >= depth ? water : islesUndergroundTileV1(underground, tx, tz, seed);
-    last.shape = null; last.edge = 99;
+    last.shape = null; last.edge = 99; last.pave = undefined; last.asphalt = false;
     const t = compute(tx, tz);
-    const shape = last.shape as Shape | null;
-    if (!living?.props || !shape || !ISLES_PROP_GROUND_V1.has(t.kind) || t.height !== t.base) return t;
-    const prop = islesPropAtV1(living.props, {tx, tz, seed, islandId: baseId(shape.id), stamp: zoneStampAt(shape, tx, tz), roadEdge: last.edge, street: t.kind === "road"});
-    return prop ? {...t, prop} : t;
+    const shape = last.shape as Shape | null, pave = t.kind === "road" ? last.pave as IslesPaveV1 | undefined : undefined;
+    const marked = pave ? {...t, mark: PAVE_MARK[pave]} : last.asphalt && t.kind === "road" ? {...t, mark: 3 as IslesTileMarkV1} : t;
+    if (!living?.props || !shape || !ISLES_PROP_GROUND_V1.has(t.kind) || t.height !== t.base) return marked;
+    const prop = islesPropAtV1(living.props, {tx, tz, seed, islandId: baseId(shape.id), stamp: zoneStampAt(shape, tx, tz), roadEdge: last.edge, street: t.kind === "road", pave});
+    return prop ? {...marked, prop} : marked;
   }
 
   function compute(tx: number, tz: number): IslesWorldTileV1 {
@@ -613,7 +638,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   const KIND_LIST: IslesTileKindV1[] = ["water", "ford", "sand", "grass", "jungle", "mud", "road", "bush", "crate", "rock", "tree", "wall", "roof", "pillar", "ruin",
     "snow", "lava", "savanna", "pine", "palm", "building", "rail", "cactus", "deadtree", "reed", "crop"];
   const KIND_INDEX = new Map(KIND_LIST.map((kind, i) => [kind, i]));
-  interface Chunk { kinds: Uint8Array; grounds: Uint8Array; heights: Float32Array; bases: Float32Array; props: Uint8Array }
+  interface Chunk { kinds: Uint8Array; grounds: Uint8Array; heights: Float32Array; bases: Float32Array; props: Uint8Array; marks: Uint8Array }
   const cache = new Map<number, Chunk>();
   let lastKey = -1, lastChunk: Chunk | null = null;
   const recentKeys = new Int32Array(16).fill(-1), recentChunks: (Chunk | null)[] = Array(16).fill(null);
@@ -628,12 +653,12 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     let chunk = cache.get(key);
     if (chunk) { cache.delete(key); cache.set(key, chunk); } else {
       chunk = {kinds: new Uint8Array(ZONE * ZONE), grounds: new Uint8Array(ZONE * ZONE), heights: new Float32Array(ZONE * ZONE), bases: new Float32Array(ZONE * ZONE),
-        props: new Uint8Array(ZONE * ZONE)};
+        props: new Uint8Array(ZONE * ZONE), marks: new Uint8Array(ZONE * ZONE)};
       const x0 = Math.floor(tx / ZONE) * ZONE, z0 = Math.floor(tz / ZONE) * ZONE;
       for (let z = 0; z < ZONE; z++) for (let x = 0; x < ZONE; x++) {
         const t = computeTile(x0 + x, z0 + z), i = z * ZONE + x;
         chunk.kinds[i] = KIND_INDEX.get(t.kind)!; chunk.grounds[i] = KIND_INDEX.get(t.ground)!; chunk.heights[i] = t.height; chunk.bases[i] = t.base;
-        chunk.props[i] = islesPropIndexV1(t.prop ?? null);
+        chunk.props[i] = islesPropIndexV1(t.prop ?? null); chunk.marks[i] = t.mark ?? 0;
       }
       cache.set(key, chunk);
       if (cache.size > cacheZones) cache.delete(cache.keys().next().value as number);
@@ -644,8 +669,9 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   const sample = (tx: number, tz: number): IslesWorldTileV1 => {
     if (tx < 0 || tz < 0 || tx >= width || tz >= depth) return water;
     const chunk = chunkAt(tx, tz), i = (tz % ZONE) * ZONE + (tx % ZONE);
-    const tileOut: IslesWorldTileV1 & {prop?: IslesPropKindV1} = {kind: KIND_LIST[chunk.kinds[i]], height: chunk.heights[i], base: chunk.bases[i], ground: KIND_LIST[chunk.grounds[i]]};
+    const tileOut: IslesWorldTileV1 & {prop?: IslesPropKindV1; mark?: IslesTileMarkV1} = {kind: KIND_LIST[chunk.kinds[i]], height: chunk.heights[i], base: chunk.bases[i], ground: KIND_LIST[chunk.grounds[i]]};
     if (chunk.props[i]) tileOut.prop = ISLES_PROP_KINDS_V1[chunk.props[i] - 1];
+    if (chunk.marks[i]) tileOut.mark = chunk.marks[i] as IslesTileMarkV1;
     return tileOut;
   };
 

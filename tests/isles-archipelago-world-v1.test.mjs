@@ -280,7 +280,12 @@ test('props: each island draws from its own set, on open flat ground or a street
     const [ax, az] = path[i - 1], [bx, bz] = path[i], steps = Math.ceil(Math.hypot(bx - ax, bz - az));
     for (let k = 0; k <= steps; k++) { const x = Math.floor((ax + (bx - ax) * k / steps) / 2), z = Math.floor((az + (bz - az) * k / steps) / 2); lineTiles.add(x + ':' + z); }
   }
-  const allowed = id => { const set = living.props.islands[id]; assert.ok(set, 'jeu de props pour ' + id); return new Set([...set.zone, ...(set.road ?? []), ...(set.wild ?? []), 'lamp']); };
+  // The island set, and the sets of the kinds of place unless the island keeps to its own (islesPropsV1.ts).
+  const allowed = id => {
+    const set = living.props.islands[id]; assert.ok(set, 'jeu de props pour ' + id);
+    const places = set.ownOnly ? [] : [...Object.values(living.props.stamps).flatMap(place => [...(place.zone ?? []), ...(place.road ?? []), ...(place.walk ?? [])]), ...living.props.walk.props, 'traffic-light'];
+    return new Set([...set.zone, ...(set.road ?? []), ...(set.wild ?? []), ...places, 'lamp']);
+  };
   const seen = {};
   for (const id of ['4.3', '2.4', '1N.4', '14.3', '14.1', '1S.3', '5.1', '12.2', '9.4', '13.1']) {
     const site = world.sites.find(item => item.id === id), [cx, cz] = A.tileAtV1(map, site.x, site.z), islandId = world.placeAt(site.x, site.z).islandId;
@@ -295,7 +300,12 @@ test('props: each island draws from its own set, on open flat ground or a street
       assert.ok(allowed(here).has(t.prop), t.prop + ' n’appartient pas à ' + here);
       // Parked cars and street furniture may stand on the streets of a town grid, never on a way a transport line runs on.
       assert.ok(!['water', 'ford', 'building', 'roof', 'wall', 'pillar', 'crate', 'rail'].includes(t.kind), t.prop + ' sur ' + t.kind);
-      assert.ok(t.kind !== 'road' || t.prop === 'lamp' || (living.props.islands[here].road ?? []).includes(t.prop), t.prop + ' sur une rue');
+      // On the carriageway of a street: parked vehicles and what the roads of the place take; furniture stands on the pavements.
+      if (t.kind === 'road' && !t.mark) {
+        const roads = new Set([...(living.props.islands[here].road ?? []), ...(living.props.islands[here].ownOnly ? [] : Object.values(living.props.stamps).flatMap(place => place.road ?? [])), 'lamp']);
+        assert.ok(roads.has(t.prop), t.prop + ' sur la chaussée');
+      }
+      assert.ok(t.mark !== 2, t.prop + ' sur un passage piéton');
       assert.ok(!lineTiles.has(x + ':' + z), t.prop + ' sur le trajet d’une ligne en ' + x + ',' + z);
       assert.equal(t.height, t.base, t.prop + ' sur un arbre ou un buisson');
       seen[islandId] = (seen[islandId] ?? new Set()).add(t.prop);
