@@ -146,6 +146,14 @@ try {
       scenario = body + "-confirm-" + index;
       const before = await saved(), card = await openCard(referenceId);
       await card.locator('[data-official-arsenal-model-v251="' + MODEL + '"] button').click();
+      // HunterPieceForgeV146 publishes the preview from an effect after the click.
+      await page.waitForFunction(({ model, rightSide }) => {
+        const output = document.querySelector("[data-preview]");
+        if (!output?.textContent) return false;
+        const draft = JSON.parse(output.textContent);
+        return draft.producedArsenalSelections?.whip === model
+          && draft.clanLeaderTentacleMountV264 === (rightSide ? "right" : undefined);
+      }, { model: MODEL, rightSide: referenceId === right });
       assert.deepEqual(await saved(), before, "catalogue action remains a draft");
       const selected = (await preview());
       assert.equal(selected.producedArsenalSelections.whip, MODEL);

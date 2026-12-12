@@ -141,6 +141,11 @@ try {
     assert.equal(wasSelected, false, "fresh V265 recipe must exercise the real draft and confirmation for every source");
     if (!wasSelected) {
       await button.click();
+      // HunterPieceForgeV146 publishes the preview from an effect after the click.
+      await page.waitForFunction(({ family, model }) => {
+        const node = document.querySelector("[data-preview]");
+        return node && JSON.parse(node.textContent).producedArsenalSelections?.[family] === model;
+      }, { family: spec.weaponId, model: spec.modelId });
       assert.deepEqual(await saved(), before, "catalogue remains draft-only before Forge confirmation");
       assert.equal((await preview()).producedArsenalSelections[spec.weaponId], spec.modelId);
       await page.getByRole("button", { name: "Confirmer les couleurs", exact: true }).click();
