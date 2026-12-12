@@ -159,8 +159,14 @@ test('Canvas inspection keeps one source per painted layer and excludes independ
   try {
     for (const appearance of [fitted(base), fitted({ ...base, userVariant: { variantId: 'observations-spiked-tail', partOverrides: {} } })]) {
       const calls = [], pose = frame('run', -1);
-      const g = { save() {}, restore() {}, transform(...values) { calls.push(['matrix', values]); },
-        beginPath() {}, rect() {}, clip() {}, drawImage(image, ...bounds) { calls.push(['image', image.source, bounds, image]); } };
+      // Marks are stroked in a second pass under the layer's own matrix; only a
+      // matrix that places an image counts as a painted layer.
+      let placed = null;
+      const g = { save() {}, restore() { placed = null; }, transform(...values) { placed = values; },
+        beginPath() {}, rect() {}, clip() {}, stroke() {}, fill() {}, scale() {}, translate() {},
+        createPattern() { return null; }, drawImage(image, ...bounds) {
+          if (placed) calls.push(['matrix', placed]);
+          placed = null; calls.push(['image', image.source, bounds, image]); } };
       const layers = m.traversalAvatarLayersV246(inspected(appearance), pose);
       const result = m.drawTraversalAvatarV246(g, inspected(appearance), pose);
       assert.deepEqual(result, { selected: layers.length, ready: layers.length, failed: 0 });

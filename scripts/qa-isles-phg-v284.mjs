@@ -329,6 +329,10 @@ async function crossbolt({page,wait,key,snapshot,capture,check,observe,report}){
     const reloading=await snapshot();assert.equal(reloading.visual.crossboltLoaded,false);assert.equal(reloading.equipment.ammo["spear-gun"],reserve-3);
     await wait(id=>window.__islesV1.equipment().weaponMechanics.models[id].magazineRemaining===3,model);
     await wait(()=>window.__islesV1.hunterVisuals().find(v=>v.id==="me")?.crossboltLoaded===true);
+    // The 50 ms polls above can see the restored chamber between two frames.
+    // The sampler records it on its next frame; read the trace only after that.
+    await page.waitForFunction(observer=>observer.evidence().trace.some(row=>row.magazine===3&&row.remaining===0),
+      reloadObserver,{timeout:45000,polling:50});
     const ready=await snapshot(),timing=await reloadObserver.evaluate(observer=>observer.evidence());
     report.reloadTimingV285={...timing,lateSnapshotElapsed:ready.seconds-reloading.seconds};
     assert.equal(ready.equipment.ammo["spear-gun"],reserve-3);

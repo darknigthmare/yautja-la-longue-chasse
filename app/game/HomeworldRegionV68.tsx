@@ -147,12 +147,13 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     if (!success) { freeze(); setError('Le relevé est conservé ici, mais sa remise n’a pas été enregistrée. Réessaie la même remise.'); return null; }
     setError(''); current.current = acknowledged; publishState(acknowledged); return acknowledged;
   }, [freeze, persist, publishState]);
+  // The compiler tracks the two panel setters as inputs of the callbacks below; naming them keeps its memoization and ours identical.
   const bibleAction=useCallback((action:BibleSceneActionV86):BibleSceneResultV86=>{
     const s=current.current,p=latest.current;
     const result=s&&p.onBibleSceneAction?p.onBibleSceneAction(action,structuredClone(s)):
       {ok:false,changed:false,ledger:p.save.homeworld.bibleScenesV86??defaultBibleSceneLedgerV86(p.save.createdAt),message:'Cette halte ne peut pas être enregistrée.'};
     setBibleMessage(result.message);return result;
-  },[]);
+  },[setBibleMessage]);
   const pause = useCallback(() => { freeze();
     if(bibleOpenRef.current){bibleAction({type:'interrupt'});return;}
     if (current.current?.status === 'walking' && !current.current.pendingFieldEvent) persist(current.current);
@@ -164,7 +165,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     const acknowledged = s.pendingFieldEvent ? field(s) : persist(s) ? s : null;
     if (!acknowledged) return;
     clear(); noticeRef.current = ''; setNotice(''); setNoticeFromGuide(false); setLocalPanel(null); setNavigationError(''); pauseRef.current = false; setPaused(false); requestAnimationFrame(() => viewport.current?.focus({ preventScroll: true }));
-  }, [clear, field, persist,bibleAction]);
+  }, [clear, field, persist, bibleAction, setLocalPanel]);
   const leave = useCallback((s: HomeworldRegionStateV68) => {
     if (exiting.current || latest.current.suspended) return;
     exiting.current = true; freeze();
@@ -176,7 +177,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     const s = current.current;
     if (!s || s.zone !== 'village' || s.status !== 'walking' || latest.current.suspended || !readyRef.current || s.pendingFieldEvent) return;
     freeze(); if (persist(s)) { noticeRef.current = ''; setNotice(''); setLocalPanel('atlas'); setNavigationError(''); }
-  }, [freeze, persist]);
+  }, [freeze, persist, setLocalPanel]);
   const commitDeparture = useCallback((order: DepartureOrderO6) => {
     const live = current.current, host = latest.current;
     if (!live || host.suspended || pauseRef.current || !readyRef.current || !host.onTrainingYardO6 ||
@@ -197,7 +198,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     if (!houseId || (residence?.activeResidenceId !== houseId && residence?.transfer?.toHouseId !== houseId)) return;
     freeze();
     if (persist(live)) { noticeRef.current = ''; setNotice(''); setLocalPanel('residence-threshold'); }
-  }, [freeze, persist]);
+  }, [freeze, persist, setLocalPanel]);
   const chooseDestination = useCallback((id: string) => {
     const s = current.current;
     if (!s || s.zone !== 'village' || latest.current.suspended || !readyRef.current || !canEnterHomeworldRegionV68(latest.current.save, regionId).allowed || s.pendingFieldEvent) return;
@@ -212,7 +213,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
     freeze();const stopped={...s,actor:{...s.actor,vx:0,vy:0}};
     current.current=stopped;publishState(stopped);
     if(persist(stopped)){bibleOpenRef.current=true;noticeRef.current='';setNotice('');setBibleMessage('');setLocalPanel('bible-v86');}
-  },[freeze,persist,publishState]);
+  },[freeze, persist, publishState, setBibleMessage, setLocalPanel]);
   useEffect(() => {
     const el = viewport.current; if (!el) return;
     const resize = new ResizeObserver(() => { const b = el.getBoundingClientRect(); if (b.width && b.height) setSize({ width: b.width, height: b.height }); });
