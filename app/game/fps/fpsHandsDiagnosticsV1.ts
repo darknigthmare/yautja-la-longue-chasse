@@ -51,7 +51,7 @@ export function fpsHandsDiagnosticsV1(frame: FpsHandsFrameV1, width: number, hei
     cutBoundary: foreground.hands[side].cutBoundary.map(point => projectFpsHandsPointV1(point, layout.camera)),
   } : null;
   const hand = (port: FpsHandsPortV1) => ({
-    side: port.side, requestedRole: port.requestedRole, artSource: port.artSource,
+    side: port.side, pose: port.pose, requestedRole: port.requestedRole, artSource: port.artSource,
     contactBasis: port.contactBasis,
     gripFit: port.gripFit ? structuredClone(port.gripFit) : null,
     src: port.art?.src ?? null, crop: port.art ? [...port.art.crop] : null,
@@ -64,6 +64,7 @@ export function fpsHandsDiagnosticsV1(frame: FpsHandsFrameV1, width: number, hei
   });
   return {
     gripProfileId: layout.gripProfile?.id ?? null,
+    gesture: layout.gesture ? structuredClone(layout.gesture) : null,
     medicalAction: frame.medicalAction ? { ...frame.medicalAction } : null,
     // This is the current draw plan. A drawImage witness must establish paint.
     foreground: foreground ? { id: foreground.id, mode: foreground.mode, src: foreground.src,

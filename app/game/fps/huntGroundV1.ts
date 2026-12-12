@@ -90,9 +90,12 @@ function projectedFloor(ctx: CanvasRenderingContext2D, frame: HuntFpsFrameV1, ti
   paint.fillRect(0, 0, width, layer.height);
   paint.globalCompositeOperation = "destination-in";
   paint.globalAlpha = 1;
-  const fade = paint.createLinearGradient(0, 0, 0, layer.height);
+  // Limit the dissolve to distant ground. A long dissolve all the way
+  // to the feet makes objects at 200–600 units float over the panorama.
+  const blend = Math.min(layer.height, Math.max(12, (floorY - eyeY) * focal / 540));
+  const fade = paint.createLinearGradient(0, 0, 0, blend);
   fade.addColorStop(0, "rgba(0,0,0,0)");
-  fade.addColorStop(.24, "rgba(0,0,0,.07)");
+  fade.addColorStop(.24, "rgba(0,0,0,.31)");
   fade.addColorStop(.65, "rgba(0,0,0,.83)");
   fade.addColorStop(1, "rgba(0,0,0,.99)");
   paint.fillStyle = fade;
@@ -117,10 +120,15 @@ export function drawHuntGroundV1(ctx: CanvasRenderingContext2D, frame: HuntFpsFr
       const progress = frame.passageWidth && frame.passageWidth > 0
         ? Math.min(1, Math.max(0, c.x / frame.passageWidth)) : 0;
       const travel = c.facing > 0 ? progress : 1 - progress;
-      const fit = Math.max(width / w, height / h) * (c.zoom ?? 1) *
+      const band = frame.scenery?.backdropBand;
+      const sourceY = band ? h * band.y / band.sourceHeight : 0;
+      const sourceH = band ? h * band.height / band.sourceHeight : h;
+      const fit = Math.max(width / w, height / sourceH) * (c.zoom ?? 1) *
         (1 + travel * Math.max(0, frame.backdropParallax ?? 0));
       ctx.globalAlpha = .78;
-      ctx.drawImage(backdrop, (width - w * fit) * .5, (height - h * fit) * horizon / height, w * fit, h * fit);
+      const x = (width - w * fit) * .5, y = (height - sourceH * fit) * horizon / height;
+      if (band) ctx.drawImage(backdrop, 0, sourceY, w, sourceH, x, y, w * fit, sourceH * fit);
+      else ctx.drawImage(backdrop, x, y, w * fit, h * fit);
     }
   }
   const top = Math.ceil(horizon + (frame.floorY - c.eyeY) * c.focal / c.far);

@@ -1,5 +1,6 @@
 import { REFERENCE_BIOMASKS_V62 } from "../biomaskCatalogueV62.ts";
 import { findBiomaskEdition } from "../biomaskEditions.ts";
+import { fpsBiomaskProfileV1, type FpsBiomaskProfileV1 } from "./fpsBiomaskProfilesV1.ts";
 import { resolveFpsTargetingPresentationV1, type FpsTargetingPoseV1 } from "./fpsTargetingPresentationV1.ts";
 
 export interface FpsBiomaskLaserV1 {
@@ -78,11 +79,6 @@ const finite = (n: unknown): n is number => typeof n === "number" && Number.isFi
 const unit = (n: number) => finite(n) ? Math.min(1, Math.max(0, n)) : 0;
 const clean = (text: string) => String(text ?? "").replace(/\s+/g, " ").trim().slice(0, 160);
 const number = (n: number) => finite(n) ? String(Math.round(Math.max(0, n))) : "—";
-const palettes = {
-  classic: { ink: "#ffad94", dim: "#fda489", alert: "#ffe49a", red: "#ff2236", cyan: "#00ecfa", sight: "#ff4537" },
-  avp: { ink: "#ffbd94", dim: "#eea88c", alert: "#ffe49a", red: "#ff3829", cyan: "#16daff", sight: "#ff6241" },
-  feral: { ink: "#ffcf8a", dim: "#e5ba86", alert: "#fff2af", red: "#ff542e", cyan: "#20edc8", sight: "#ffb448" },
-};
 
 // Original segmented marks on a 26 × 36 grid. Each tuple describes a
 // disconnected stroke. No alphabet, sensor reading or animation is inferred.
@@ -105,8 +101,8 @@ const marks: Record<FpsBiomaskHudFamilyV1, readonly Mark[]> = {
   ],
 };
 
-// On alternate cells, the native mask can add its own silhouette to the
-// family pattern. Unknown and preserved identities keep the family default.
+// The first cell is the family emblem. Every second cell is derived from
+// the measured silhouette of the exact appearance selected in the wardrobe.
 const accents = new Map<string, readonly Mark[]>([
   ["city", [[2, 4, 8, 4], [18, 4, 24, 4], [13, 2, 13, 12], [4, 11, 10, 17], [22, 11, 16, 17], [8, 22, 8, 30], [18, 22, 18, 30]]],
   ["celtic", [[2, 3, 10, 3], [16, 3, 24, 3], [2, 7, 2, 17], [24, 7, 24, 17], [13, 9, 13, 24], [5, 21, 5, 29], [21, 21, 21, 29]]],
@@ -152,7 +148,7 @@ function readoutLayoutV1(frame: Readonly<FpsBiomaskHudFrameV1>) {
  * changing the size or position of the moving aim graphic.
  */
 function drawEdgeMeters(ctx: CanvasRenderingContext2D, frame: Readonly<FpsBiomaskHudFrameV1>,
-  layout: NonNullable<ReturnType<typeof readoutLayoutV1>>, family: FpsBiomaskHudFamilyV1) {
+  layout: NonNullable<ReturnType<typeof readoutLayoutV1>>, profile: FpsBiomaskProfileV1) {
   const { scale, verticalScale, insetTop } = layout;
   const { width, height } = frame;
   const reserved = finite(frame.insetBottom) ? Math.max(0, frame.insetBottom) : 0;
@@ -161,8 +157,9 @@ function drawEdgeMeters(ctx: CanvasRenderingContext2D, frame: Readonly<FpsBiomas
   const cells = 8, pitch = 38;
   const size = Math.min(scale, (bottom - top) / (cells * pitch));
   if (verticalScale <= 0 || size < scale * .45) return;
-  const palette = palettes[family];
-  const alternate = accents.get(frame.maskId ?? "") ?? marks[family];
+  const {palette,optic,alternate}=profile;
+  const family=optic==="scar"||optic==="celtic"||optic==="chopper"?"avp":optic==="feral"?"feral":"classic";
+  const primary=accents.get(optic)??marks[family];
   const meter = (direction: 1 | -1, ratio: number | undefined, color: string) => {
     if (ratio === undefined) return;
     const centre = direction === 1 ? 18 * scale : width - 18 * scale;
@@ -173,7 +170,7 @@ function drawEdgeMeters(ctx: CanvasRenderingContext2D, frame: Readonly<FpsBiomas
         const remaining = end - i * pitch;
         const y = top + i * pitch * size;
         const sx = direction * (i % 2 ? -size : size);
-        for (const [x0, y0, x1, y1] of i % 2 ? alternate : marks[family]) {
+        for (const [x0, y0, x1, y1] of i % 2 ? alternate : primary) {
           if (y0 >= remaining) continue;
           const t = y1 <= remaining ? 1 : (remaining - y0) / (y1 - y0);
           ctx.moveTo(centre + (x0 - 13) * sx, y + y0 * size);
@@ -206,7 +203,7 @@ function drawEdgeMeters(ctx: CanvasRenderingContext2D, frame: Readonly<FpsBiomas
   };
   ctx.save();
   try {
-    ctx.lineCap = family === "avp" ? "butt" : "round";
+    ctx.lineCap = family === "avp" || profile.archived ? "butt" : "round";
     ctx.shadowOffsetY = 0;
     meter(1, boundedGauge(frame.health, frame.maxHealth)?.ratio, palette.red);
     meter(-1, boundedGauge(frame.energy, frame.maxEnergy)?.ratio, palette.cyan);
@@ -259,8 +256,8 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
     finite(targeting.progress) && targeting.progress >= 0 && targeting.progress <= 1;
   // Keep the entire readout (including text/shadow) above the hands. Horizontal anchors
   // and reticle geometry retain their original scale when the vertical space shrinks.
-  const family = fpsBiomaskHudFamilyV1(frame.maskId);
-  const palette = palettes[family];
+  const profile = fpsBiomaskProfileV1(frame.maskId);
+  const {palette,optic} = profile;
   const font = (11 + 1.5 * wide) * verticalScale;
   const caption = (9 + 1.5 * wide) * verticalScale;
 
@@ -281,7 +278,7 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
     ctx.rect(0, 0, width, height);
     ctx.clip();
 
-    const text = (value: string, x: number, y: number, maxWidth: number, color = palette.ink, size = font) => {
+    const text = (value: string, x: number, y: number, maxWidth: number, color:string = palette.ink, size = font) => {
       if (verticalScale <= 0) return;
       ctx.font = `600 ${size}px ui-monospace, monospace`;
       ctx.fillStyle = color;
@@ -296,7 +293,7 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
         ctx.fillText(shown, x, y + insetTop, maxWidth);
       }
     };
-    const line = (points: readonly (readonly [number, number])[], color = palette.ink, offsetY = insetTop) => {
+    const line = (points: readonly (readonly [number, number])[], color:string = palette.ink, offsetY = insetTop) => {
       ctx.strokeStyle = color;
       ctx.beginPath();
       points.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y + offsetY) : ctx.lineTo(x, y + offsetY));
@@ -310,18 +307,17 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
     }
 
     // These small geometric marks are original ornament, with no assigned translation.
-    drawEdgeMeters(ctx, frame, layout, family);
-    const gx = gutter, gy = topMargin + 2 * verticalScale;
+    drawEdgeMeters(ctx, frame, layout, profile);
+    // Both the miniature at the vision label and the side marks come from
+    // the same measured face. The miniature has no numerical significance.
     if (verticalScale > 0) {
-      if (family === "avp") {
-        line([[gx, gy + 8 * verticalScale], [gx, gy], [gx + 12 * scale, gy], [gx + 12 * scale, gy + 8 * verticalScale]]);
-        line([[gx + 4 * scale, gy + 3 * verticalScale], [gx + 8 * scale, gy + 3 * verticalScale], [gx + 8 * scale, gy + 10 * verticalScale]]);
-      } else if (family === "feral") {
-        line([[gx, gy], [gx + 5 * scale, gy + 8 * verticalScale], [gx + 10 * scale, gy]]);
-        line([[gx + 4 * scale, gy], [gx + 9 * scale, gy + 8 * verticalScale], [gx + 14 * scale, gy]]);
-      } else {
-        for (let i = 0; i < 3; i++) line([[gx + i * 5 * scale, gy + 9 * verticalScale], [gx + i * 5 * scale, gy], [gx + (i * 5 + 2) * scale, gy]]);
+      ctx.beginPath();
+      for (const [x0,y0,x1,y1] of profile.alternate) {
+        ctx.moveTo(gutter+x0*.64*scale,insetTop+topMargin+(y0*.48-2)*verticalScale);
+        ctx.lineTo(gutter+x1*.64*scale,insetTop+topMargin+(y1*.48-2)*verticalScale);
       }
+      ctx.strokeStyle="#080d13b8";ctx.lineWidth=2.8*verticalScale;ctx.stroke();
+      ctx.strokeStyle=palette.ink;ctx.lineWidth=1.35*verticalScale;ctx.stroke();
     }
 
     const zoom = finite(frame.zoom) && frame.zoom >= 1 ? frame.zoom : null;
@@ -331,30 +327,49 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
     const subtitle = topMargin + 18 * verticalScale;
     text("ÉTAT DU CHASSEUR", gutter, subtitle, column, palette.dim, caption);
     text("ARSENAL", right, subtitle, column, palette.dim, caption);
+    if(verticalScale>0){
+      // Short cheek cuts close each heading inside its original column.
+      // Omit them before they can touch text on a compressed mobile view.
+      const end=(x:number,title:string)=>{
+        const outer=x+column,inner=x+ctx.measureText(title).width+7*verticalScale;
+        const y=subtitle+4.5*verticalScale,step=5*scale;
+        if(outer-inner<step*4)return;
+        const rise=(profile.archived?-1:1)*(2.2+profile.cheek*1.6)*verticalScale;
+        ctx.lineWidth=1.12*verticalScale;
+        line([[inner,y],[outer-3*step,y],[outer-2*step,y-rise]],palette.dim);
+        line([[outer-1.6*step,y+rise],[outer-.6*step,y]],palette.ink);
+      };
+      end(gutter,"ÉTAT DU CHASSEUR");end(right,"ARSENAL");
+    }
 
-    const gauge = (label: string, value: number, maximum: number, y: number, color: string, underline = false) => {
+    const underline = (x:number,y:number,ratio:number,ink:string) => {
+      if(verticalScale<=0)return;
+      const length = Math.min(column,108*scale);
+      const size=Math.min(scale,verticalScale);
+      ctx.fillStyle=ink;
+      ctx.globalAlpha=.30;
+      ctx.fillRect(x,insetTop+y+14*verticalScale,length,1.65*size);
+      ctx.globalAlpha=1;
+      if(ratio>0)ctx.fillRect(x,insetTop+y+14*verticalScale,length*ratio,1.65*size);
+    };
+    const gauge = (label: string, value: number, maximum: number, y: number, color: string) => {
       if (verticalScale <= 0) return;
       const state = boundedGauge(value, maximum);
       const ink = state && state.ratio <= .2 ? palette.alert : color;
       text(`${label} ${state ? `${number(state.value)}/${number(maximum)}` : "—"}`, gutter, y, column, ink);
-      if (!state || !underline) return;
-      const length = Math.min(column, 108 * scale);
-      ctx.fillStyle = ink;
-      ctx.globalAlpha = .3;
-      ctx.fillRect(gutter, insetTop + y + 14 * verticalScale, length, 2 * verticalScale);
-      ctx.globalAlpha = 1;
-      if (state.ratio > 0) ctx.fillRect(gutter, insetTop + y + 14 * verticalScale, length * state.ratio, 2 * verticalScale);
+      if(state)underline(gutter,y,state.ratio,ink);
     };
     const row = subtitle + 16 * verticalScale;
     gauge("VITAL", frame.health, frame.maxHealth, row, "#ff8c84");
     gauge("ÉNERGIE", frame.energy, frame.maxEnergy, row + 18 * verticalScale, "#8bf6fa");
-    gauge("ENDURANCE", frame.stamina, frame.maxStamina, row + 36 * verticalScale, palette.ink, true);
+    gauge("ENDURANCE", frame.stamina, frame.maxStamina, row + 36 * verticalScale, palette.ink);
 
     text(frame.weaponName || "ARME —", right, row, column);
     text(`STOCK ${frame.ammo === null ? "—" : number(Math.floor(frame.ammo))}`, right, row + 18 * verticalScale, column);
     if (frame.heat !== null) {
       const heatLabel = finite(frame.heat) ? `${Math.round(unit(frame.heat) * 100)} %` : "—";
       text(`CHALEUR ${heatLabel}`, right, row + 36 * verticalScale, column, finite(frame.heat) && unit(frame.heat) >= .8 ? palette.alert : palette.ink);
+      if(finite(frame.heat))underline(right,row+36*verticalScale,unit(frame.heat),frame.heat>=.8?palette.alert:palette.ink);
     }
     if (finite(frame.charge) && frame.charge > 0) {
       text(`CHARGE ${Math.round(unit(frame.charge) * 100)} %`, right, row + 54 * verticalScale, column, "#d2c2ff");
@@ -425,12 +440,18 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
       // lock the triangle has its own clear space around the aim point.
       const gap = hasLock && finite(targeting.progress) ? 6 * scale * targeting.progress ** 2 : 0;
       const r = 7 * scale + gap, arm = 3.5 * scale;
-      if (family === "feral") {
+      if(profile.guides.length){
+        const [mx,my]=profile.aperture;
+        const spread=scale+gap/9;
+        for(const [x0,y0,x1,y1] of profile.guides){
+          line([[x+x0*mx*spread,y+y0*my*spread],[x+x1*mx*spread,y+y1*my*spread]],palette.sight,0);
+        }
+      }else if (optic === "feral") {
         for (const sign of [-1, 1]) {
           line([[x + sign * (r + arm), y - arm], [x + sign * r, y + arm],
             [x + sign * (arm + gap), y]], palette.sight, 0);
         }
-      } else if (family === "avp") {
+      } else if (optic === "scar") {
         for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
           line([[x + sx * r, y + sy * (r - arm)], [x + sx * r, y + sy * r], [x + sx * (r - arm), y + sy * r]], palette.sight, 0);
         }

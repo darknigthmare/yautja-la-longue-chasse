@@ -6,6 +6,8 @@ import {
   RGBAFormat, ShaderMaterial, TextureLoader, type MeshLambertMaterial, type Scene, type Texture,
 } from "three";
 import type {IslesResourceScopeV270} from "./islesRenderResourcesV270";
+import {ISLES_ROOM_SURFACE_V1, ISLES_ROOM_V1, ISLES_VAULT_V1} from "./islesFpsVaultV1";
+import type {IslesUndergroundKindV1} from "./islesUndergroundV1";
 import type {IslesTileKindV1} from "./islesMapV1";
 
 type Finish = "terrain" | "foliage" | "bark" | "crate" | "metal" | "water";
@@ -53,18 +55,31 @@ float islesLine(float d, float width, float feather) {
 `;
 const TERRAIN = `
 varying vec4 vIslesFinish;
-varying float vIslesUpright;
+varying float vIslesUpright; varying float vIslesAcross;
 float islesEdge(float flags, vec4 edges) {
   vec4 marked = mod(floor(flags / vec4(1., 2., 4., 8.)), 2.);
   vec4 ds = mix(vec4(3.), edges, marked);
   return min(min(ds.x, ds.y), min(ds.z, ds.w));
 }
-vec3 islesTerrainFinish(vec3 paint, vec2 p) {
+// Offset only the albedo of the close material. Tile boundaries, verge
+// masks, depth and the near-plane silhouettes use the unperturbed point.
+vec2 islesParallax(vec2 p, vec3 point) {
+  vec3 sight = point - cameraPosition;
+  float falloff = 1. - smoothstep(3., 22., length(sight));
+  vec2 onFace = vIslesUpright > 0.5 ? vec2(mix(sight.x, sight.z, step(0.5, vIslesAcross)), sight.y) : sight.xz;
+  float depth = max(0.45, length(sight) * 0.56);
+  return p + onFace * (falloff * (islesGrain(p * 0.76).r - 0.5) * 0.124 / depth);
+}
+` + ISLES_VAULT_V1 + ISLES_ROOM_SURFACE_V1 + `
+vec3 islesTerrainFinish(vec3 paint, vec2 p, vec3 point) {
   // Only the wall distances interpolate. Recover integer tags after the
   // perspective division, including on long grazing triangles.
   float kind = floor(vIslesFinish.x + 0.5);
-  vec4 fleck = islesGrain(p * 4.1), clouds = islesGrain(p * 0.52);
-  float relief = islesGrit(p) * 2.4 + (fleck.g - 0.5) * 0.28;
+  vec2 gritPoint = islesParallax(p, point);
+  vec4 fleck = islesGrain(gritPoint * 4.1), clouds = islesGrain(p * 0.52);
+  float tooth = islesGrit(gritPoint);
+  float bevel = tooth - islesGrit(gritPoint - vec2(0.018, 0.036));
+  float relief = tooth * 2.4 + (fleck.g - 0.5) * 0.28 + clamp(bevel * 1.9, -0.28, 0.28);
   if (vIslesUpright > 0.5) {
     // Mineral cliff faces are continuous. Buildings get a separate scale
     // of panel joints, pilasters, rain marks, sill and coping stones.
@@ -172,17 +187,23 @@ const INSTANCE: Record<Exclude<Finish, "terrain">, string> = {
     return paint * (0.56 + 0.41 * ripple) + 0.23 * smoothstep(1.28, 1.92, ripple);`,
 };
 
-function makeSky(noise: Texture, skyColor: Color, horizon: Color, night: {value: number}) {
+function makeBackground(noise: Texture, skyColor: Color, horizon: Color, night: {value: number},
+  room?: Record<string, {value: unknown}>) {
   const material = new ShaderMaterial({
     depthWrite: false,
-    uniforms: {uIslesNoise: {value: noise}, sky: {value: skyColor}, mist: {value: horizon}, night},
+    uniforms: room ?? {uIslesNoise: {value: noise}, sky: {value: skyColor}, mist: {value: horizon}, night},
     vertexShader: `
       varying vec3 vRay;
       void main() {
         vRay = vec3(position.x / projectionMatrix[0][0], position.y / projectionMatrix[1][1], -1.) * mat3(viewMatrix);
         gl_Position = vec4(position.xy, 1., 1.);
       }`,
-    fragmentShader: NOISE + `
+    fragmentShader: room ? SURFACE + ISLES_VAULT_V1 + `
+      varying vec3 vRay;
+      void main() {
+        gl_FragColor = vec4(islesVault(vRay), 1.);
+        #include <colorspace_fragment>
+      }` : NOISE + `
       varying vec3 vRay;
       uniform vec3 sky; uniform vec3 mist; uniform float night;
       void main() {
@@ -196,12 +217,21 @@ function makeSky(noise: Texture, skyColor: Color, horizon: Color, night: {value:
         vec3 veil = mix(vec3(0.23, 0.295, 0.29), vec3(0.009, 0.016, 0.038), night);
         vec3 blue = sky * (1.5 - h * 0.62) + vec3(0.19, 0.16, 0.12) * pow(sun, 14.) * (1. - night);
         blue = mix(blue, veil, smoothstep(0.34, 0.74, cloud) * (0.63 + 0.27 * mass.g));
-        gl_FragColor = vec4(mix(mist, blue, smoothstep(0., 0.29, h)), 1.);
+        // Two ridges on different radii, seen only through the sky pixels.
+        // Fade to the exact streamed fog colour at the horizon and below.
+        vec2 bearing = ray.xz / max(0.1, length(ray.xz));
+        vec2 farRing = bearing * 14. + cameraPosition.xz * 0.011;
+        vec2 nearRing = bearing * 28. + cameraPosition.xz * 0.071;
+        float range = islesGrain(farRing).r * 0.125 + islesGrain(farRing * 3.9).g * 0.054 + 0.055;
+        float hill = islesGrain(nearRing).a * 0.083 + islesGrain(nearRing * 5.3).r * 0.027 + 0.026;
+        vec3 peaks = mix(mist * 0.62, blue, smoothstep(range, range + 0.008, h));
+        peaks = mix(mist * vec3(0.32, 0.48, 0.42), peaks, smoothstep(hill, hill + 0.004, h));
+        gl_FragColor = vec4(mix(mist, peaks, smoothstep(0., 0.12, h)), 1.);
         #include <colorspace_fragment>
       }`,
   });
   const sky = new Mesh(new PlaneGeometry(2, 2), material);
-  sky.name = "isles-fps-sky";
+  sky.name = room ? "isles-fps-vault" : "isles-fps-sky";
   sky.frustumCulled = false; sky.renderOrder = 1000;
   sky.raycast = () => {};
   return sky;
@@ -211,14 +241,15 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
   const horizon = new Color(), nightMist = new Color("#101d2a"), night = {value: 0};
   const uniforms = {
     uIslesSurface: {value: 0}, uIslesTile: {value: tileMeters},
+    uIslesRoom: {value: 0}, uIslesCeiling: {value: 0}, uIslesRoomMist: {value: new Color()}, uIslesRoomLamp: {value: new Color()},
     uIslesNoise: {value: null as Texture | null}, uIslesPlate: {value: null as Texture | null}, uIslesFern: {value: null as Texture | null},
   };
-  let sky: ReturnType<typeof makeSky> | undefined;
-  function enable(enabled: boolean, nightFactor: number) {
-    if (enabled && !sky) {
+  let sky: ReturnType<typeof makeBackground> | undefined, vault: typeof sky;
+  function enable(enabled: boolean, nightFactor: number, room?: IslesUndergroundKindV1) {
+    if ((enabled || room) && !sky) {
       const noise = resources.texture(valueNoise());
       uniforms.uIslesNoise.value = uniforms.uIslesPlate.value = noise;
-      sky = resources.tree(makeSky(noise, skyColor, horizon, night));
+      sky = resources.tree(makeBackground(noise, skyColor, horizon, night));
       scene.add(sky);
       if (typeof document !== "undefined" && typeof document.createElementNS === "function") {
         const loader = new TextureLoader();
@@ -232,11 +263,22 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
         load("/game/props/v4/foreground-ferns.png", uniforms.uIslesFern);
       }
     }
+    if (room && !vault) {
+      vault = resources.tree(makeBackground(uniforms.uIslesNoise.value!, skyColor, horizon, night, uniforms));
+      scene.add(vault);
+    }
+    if (vault) vault.visible = !!room;
+    uniforms.uIslesRoom.value = room ? ISLES_ROOM_V1[room] : 0;
     if (sky) sky.visible = enabled;
     uniforms.uIslesSurface.value = enabled ? 1 : 0;
     night.value = nightFactor;
     if (enabled) horizon.set("#648181").lerp(nightMist, nightFactor);
     return enabled ? horizon : skyColor;
+  }
+  function setVault(ceiling: number, fog: Color, lamp: Color) {
+    uniforms.uIslesCeiling.value = ceiling;
+    uniforms.uIslesRoomMist.value.copy(fog);
+    uniforms.uIslesRoomLamp.value.copy(lamp);
   }
   function finish(material: MeshLambertMaterial, style: Finish) {
     const initial = material.onBeforeCompile, key = material.customProgramCacheKey();
@@ -246,20 +288,32 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
       initial.call(this, shader, renderer);
       Object.assign(shader.uniforms, uniforms);
       shader.vertexShader = "varying vec2 vIslesSurfaceUV;\n"
-        + (terrain ? "attribute vec4 islesFinish; varying vec4 vIslesFinish; varying float vIslesUpright;\n" : "")
+        + (terrain ? "attribute vec4 islesFinish; varying vec4 vIslesFinish; varying float vIslesUpright; varying float vIslesAcross;\n" : "")
         + shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n" + (terrain ? `
           vIslesFinish = islesFinish;
           vIslesUpright = 1. - abs(normal.y);
+          vIslesAcross = abs(normal.x);
           vIslesSurfaceUV = normal.y > 0.5 ? position.xz : vec2(abs(normal.x) > 0.5 ? position.z : position.x, position.y);
         ` : "vIslesSurfaceUV = uv;"));
-      const sample = terrain ? "islesTerrainFinish(diffuseColor.rgb, vIslesSurfaceUV)"
+      const sample = terrain ? "islesTerrainFinish(diffuseColor.rgb, vIslesSurfaceUV, vIslesWorld)"
         : "islesInstanceFinish(diffuseColor.rgb, " + (style === "water" ? "vIslesWorld.xz" : "vIslesSurfaceUV") + ")";
       shader.fragmentShader = SURFACE
         + (terrain ? TERRAIN : "vec3 islesInstanceFinish(vec3 paint, vec2 uv) {\n" + INSTANCE[style] + "\n}\n")
         + shader.fragmentShader.replace("#include <color_fragment>",
-          "#include <color_fragment>\nif (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";");
+          "#include <color_fragment>\nif (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";" + (terrain ? `
+            else if (uIslesRoom > 0.5) diffuseColor.rgb = islesRoomFace(diffuseColor.rgb, islesParallax(vIslesSurfaceUV, vIslesWorld), vIslesWorld, vIslesGlow);` : ""));
+      if (terrain) {
+        shader.fragmentShader = shader.fragmentShader.replace("#include <tonemapping_fragment>", `
+          // A tall backing wall above the plane can show the same vault
+          // as the background. Low ledges, stairs and roofs retain their tops.
+          bool showVault = uIslesRoom > 0.5 && vIslesWorld.y > uIslesCeiling
+            && vIslesUpright > 0.5 && (vIslesFinish.z + vIslesFinish.w) * vIslesFinish.y > 44.;
+          if (showVault) gl_FragColor.rgb = islesVault(vIslesWorld - cameraPosition);
+          #include <tonemapping_fragment>`)
+          .replace("#include <fog_fragment>", "if (!showVault) {\n#include <fog_fragment>\n}");
+      }
     };
     return material;
   }
-  return {finish, enable};
+  return {finish, enable, setVault};
 }

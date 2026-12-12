@@ -45,7 +45,7 @@ function fixture(host) {
   const operate = (objective, site = 0) => {
     const step = scene.objectives[objective - 1], target = step.sites[site];
     place(target.x, target.y);
-    tick(step.action);
+    tick(step.action === "reach" ? "tick" : step.action);
   };
   const convoy = seconds => r.stepHuntCustomExtensionsV1(game, mission, seconds, game.boss.x);
   const frame = () => r.nativeHuntFpsFrameV1({ canvas: { width: 960, height: 720 } }, game, mission,
@@ -183,11 +183,9 @@ test("the war exercise offers the forge duel on the live target only and yields 
   assert.equal(start().id, "forge-duel");
   game.bossMechanics.purgeSeconds = 12;
   assert.equal(offer(), null);
-  for (const key of ["AME-P-M05", "AME-P-M06", "AME-A-M07"]) {
-    const other = fixture(key);
-    assert.ok(r.nativeHuntFpsUnavailableV1(other.mission, other.level));
-    assert.equal(other.offer(), null);
-  }
+  const flooded = fixture("AME-P-M03");
+  assert.ok(r.nativeHuntFpsUnavailableV1(flooded.mission, flooded.level));
+  assert.equal(flooded.offer(), null);
 });
 
 test("a descent watch binds actual wave members, runs on simulation time and never clears the host", () => {
@@ -239,4 +237,54 @@ test("a descent watch binds actual wave members, runs on simulation time and nev
     assert.equal(advance(next), "complete");
   }
   assert.doesNotMatch(JSON.stringify(r.captureCheckpoint(game)), /brood-watch|heldWaves|fpsEncounter|firstPerson/);
+});
+
+test("mapped Amengi doors admit both views without unlocking terrain or unrelated scenes", () => {
+  for (const key of ["AME-P-M05","AME-P-M06","AME-P-M09","AME-A-M01","AME-A-M04","AME-A-M07","AME-A-M09"]) {
+    const f=fixture(key);
+    const parts=f.level.terrain.primitives;
+    assert.equal(r.nativeHuntFpsUnavailableV1(f.mission,f.level),null,key);
+    assert.ok(r.nativeHuntFpsUnavailableV1(f.mission,{...f.level,authoredScene:undefined}));
+    assert.ok(r.nativeHuntFpsUnavailableV1(f.mission,{...f.level,terrain:{primitives:parts.slice(1)}}));
+    const gate=parts.find(p=>p.kind==="sealed-door");
+    f.place(gate.x-400);
+    const before=JSON.stringify(f.game.customTerrainV1);
+    const frame=f.frame();
+    assert.ok(frame.actors.find(a=>a.id==="door:"+gate.id),key);
+    assert.ok(frame.actors.find(a=>a.id==="plate:"+gate.plateId),key);
+    assert.equal(JSON.stringify(f.game.customTerrainV1),before);
+  }
+});
+
+test("tunnel, quarry and regent duels start on the native fourth objective and finish on its receipt",()=>{
+  for(const [key,id] of [["AME-P-M05","tunnel-duel"],["AME-A-M03","quarry-duel"],["AME-A-M09","regent-duel"]]){
+    const f=fixture(key);
+    f.game.paused=false;
+    assert.equal(f.offer(),null);
+    const objectives=f.level.authoredScene.objectives;
+    for(const [index,objective] of objectives.slice(0,3).entries()){
+      if(objective.action==="defeat"){
+        for(const actor of f.game.enemies)if(objective.targetActorIds.includes(actor.id))actor.alive=false;
+        f.tick();
+      }else for(let j=0;j<objective.sites.length;j++)f.operate(index+1,j);
+      assert.ok(f.game.completedObjectives.has(objective.id),objective.id);
+    }
+    const session=f.start();
+    assert.equal(session?.id,id,key);
+    assert.equal(session.mode,"mobile");
+    f.game.boss.alive=false;
+    f.tick();
+    assert.equal(f.advance(session),"complete");
+  }
+});
+
+test("the Alpha is only offered while the bottom-floor boss is active and no front wave is waiting",()=>{
+  const f=fixture(r.createQueenDescentActionV1({seed:7}));
+  f.game.phase="target";f.game.boss.active=true;
+  f.place(f.game.enemies[0].x-180);
+  assert.equal(f.offer().id,"brood-watch");
+  for(const enemy of f.game.enemies)enemy.alive=false;
+  assert.equal(f.start()?.id,"alpha-duel");
+  f.game.boss.alive=false;
+  assert.equal(f.offer(),null);
 });

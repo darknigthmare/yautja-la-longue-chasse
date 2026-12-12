@@ -17,6 +17,9 @@ import { type VisionMode, type VisionSignature } from "../visionMaterials";
 import { ISLES_VISION_INDEX_V268, islesEntityVisionSignatureV268, islesTileVisionSignatureV268, islesTerrainVisionColorsV268, islesVisionPaletteV268 } from "./islesVisionV268";
 import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from "../HuntCanvas";
 import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
+import type {IslesBossAppearanceV1} from "./islesBossAppearanceV1";
+import {islesCostumeFinishV1, islesCostumeTextureV1} from "./islesBossSculptV1";
+import {createIslesBossRigV1} from "./islesBossRigV1";
 import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
@@ -52,6 +55,7 @@ export interface IslesViewEntityV1 {
   x: number; y: number; z: number;
   facing: number;
   cloaked?: boolean;
+  bossAppearance?: IslesBossAppearanceV1;
   /** Body colour for a human role. */
   color?: string;
   downed?: boolean;
@@ -890,7 +894,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   // Entity pool.
   const updatePatrol = createIslesFpsPatrolsV1(sharedResources, (material, entity) =>
     withCutaway(material, uniforms, true, false, false, false, islesEntityVisionSignatureV268(entity)));
-  interface Slot { patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
+  interface Slot { boss?: ReturnType<typeof createIslesBossRigV1>; bossBody?: Group; patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
   let disposed = false, lastSeconds = 0;
   const pool = new Map<string, Slot>();
   const ownSlot = (slot: Omit<Slot, "resources">): Slot => {
@@ -955,6 +959,30 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       for(const child of slot.object.children)child.visible=false;slot.object.add(mesh);slot.houndSprite=mesh;slot.houndNativeFacing=entry?.facing==="left"?-1:1;
     }).catch(()=>{/* Keep the animal fallback while the native image is unavailable. */});
   };
+  let costumeTexture: Texture | undefined;
+  function presentBoss(slot: Slot, entity: IslesViewEntityV1, fps: boolean) {
+    const body = slot.bossBody, pose = entity.bossAppearance;
+    if (!body) return false;
+    const show = fps && pose && entity.id === "boss:" + pose.id;
+    body.visible = !show;
+    if (slot.boss) slot.boss.root.visible = !!show;
+    if (!show || !pose) return false;
+    if (slot.boss?.phase !== pose.phase) {
+      // Only a phase change rebuilds the costume. Dispose its shared vertex
+      // material and all joints together before admitting the next one.
+      if (slot.boss) slot.object.remove(slot.boss.root);
+      slot.attachmentResources?.dispose();
+      const scope = slot.attachmentResources = renderResources.scope();
+      const signature = islesEntityVisionSignatureV268(entity);
+      const paint = scope.material(withCutaway(new MeshLambertMaterial({vertexColors: true}), uniforms, true, false, false, false, signature));
+      const lenses = scope.material(withCutaway(new MeshBasicMaterial({vertexColors: true}), uniforms, true, false, false, false, signature));
+      costumeTexture ??= sharedResources.texture(islesCostumeTextureV1());
+      slot.boss = createIslesBossRigV1(pose, islesCostumeFinishV1(paint, costumeTexture), lenses);
+      slot.object.add(scope.tree(slot.boss.root));
+    }
+    slot.boss.update(pose, entity.facing, entity.deadFor ?? 1, !!options.reducedMotion);
+    return true;
+  }
   const make = (entity: IslesViewEntityV1): Slot => {
     if (entity.kind === "yautja") {
       const hunter = buildHunter(uniforms, entity.color ?? (entity.kind === "yautja" ? "#8c7f5a" : "#5a6f8c"));
@@ -966,6 +994,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     }
     if (entity.kind === "human") {
       const body = buildHuman(uniforms, entity.color ?? "#a8742f");
+      if (entity.id === "boss:kost" || entity.id === "boss:hale") {
+        return ownSlot({object: new Group().add(body), kind: entity.kind, bossBody: body});
+      }
       if (!islesPatrolTypeV1(entity)) return ownSlot({object: body, kind: entity.kind});
       return ownSlot({object: new Group().add(body), kind: entity.kind, patrol: islesPatrolStateV1(entity, body)});
     }
@@ -1064,6 +1095,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     const target = islesUndergroundCapV1(under.floor, state.feet.y, settings);
     capPlane = wasUnderground ? islesEaseTowardsV1(capPlane, target, settings.capEaseRate, Math.min(0.1, state.seconds - lastSeconds)) : target;
     wasUnderground = true;
+    surfaces.setVault(Math.max(capPlane, activeView.position.y + 0.7), fog.color, lamp.color);
     uniforms.uIslesUnder.value = [1, capPlane, look.lavaEmissive, (options.undergroundStartTz ?? 0) * t];
     (uniforms.uIslesUnderCap.value as Color).set(look.cap);
     const accent = accentColor.set(look.accent), pattern = look.accentPattern === "seams" ? 1 : look.accentPattern === "spots" ? 2 : 0;
@@ -1162,7 +1194,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       for (const slot of pool.values()) if (slot.lights) slot.lights.visible = lightsOn;
     }
     if (lightsOn) for (const zone of loaded.values()) for (const beam of zone.beams) beam.rotation.y = state.seconds / NIGHT.beamTurnSeconds * Math.PI * 2;
-    const horizon = surfaces.enable(!!firstPerson && vision === "normal" && !state.underground, nightFactor);
+    const eyeLevel = !!firstPerson && vision === "normal";
+    const horizon = surfaces.enable(eyeLevel && !state.underground, nightFactor, eyeLevel ? state.underground?.kind : undefined);
     applyUnderground(state, horizon);
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
     streamedOnce = true;
@@ -1198,7 +1231,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         object.rotation.set(0, entity.facing, Math.PI / 2);
         object.position.y += entity.kind === "npc" ? 0.3 : 0.2;
       }
-      if (entity.kind === "human") {
+      if (entity.kind === "human" && !presentBoss(slot, entity, !!firstPerson)) {
         object.rotation.z = entity.downed ? Math.PI / 2 : 0;
         if (entity.downed) object.position.y += 0.3;
       }

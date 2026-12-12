@@ -1,0 +1,2212 @@
+{
+  "scope": "Controlled pose studies, not campaign input or film comparisons.",
+  "browser": "154.0.8037.57",
+  "sources": {
+    "app/game/fps/fpsGripGestureV1.ts": "ed4e269df116572c1bc69a9122517d203cf7e40f2fb739662a68efb26a02cda4",
+    "app/game/fps/fpsHandsV1.ts": "a063c84c2d4b1a8fc0f73d37b3999fef64aae88ea4790fcec55647fda9106ae6",
+    "app/game/fps/fpsHandAssetsV1.ts": "7700313a0be968168c10a8fbe4dcf24a764f87be750ba96126eb0a642ee2e488",
+    "app/game/fps/fpsHandsDiagnosticsV1.ts": "aff5eb55b85938de261848fbe6a7b0be429197ae5b87caca63ee2af371e96202"
+  },
+  "samples": [
+    {
+      "name": "classic-1-lower.png",
+      "sha256": "3836f889ea602baec2654e4e738f2f4371ada1646fd946732954a850e16acc35",
+      "family": "classic",
+      "width": 640,
+      "height": 480,
+      "phase": "lower",
+      "elapsed": 0,
+      "before": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "after": {
+        "kind": "weapon",
+        "id": "rifle",
+        "modelId": "broken-tusk-rifle-neca"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "lower",
+        "progress": 0,
+        "elapsed": 0,
+        "previousId": "wristblades",
+        "selectedId": "rifle",
+        "lead": "right",
+        "reach": 0,
+        "dropPixels": 0,
+        "poses": null
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 287.32874999999996,
+            "y": 441.6375,
+            "scale": 461.03571047307986
+          },
+          "wrist": {
+            "x": 257.79749999999996,
+            "y": 478.65,
+            "scale": 461.03571047307986
+          },
+          "cutBoundary": [
+            {
+              "x": 183.77249999999998,
+              "y": 597.5624999999999,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 183.77249999999998,
+              "y": 613.70625,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 275.12249999999995,
+              "y": 613.70625,
+              "scale": 461.03571047307986
+            }
+          ],
+          "pose": "registered"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 409.78499999999997,
+            "y": 400.6875,
+            "scale": 461.03571047307986
+          },
+          "wrist": {
+            "x": 436.16625,
+            "y": 422.7375,
+            "scale": 461.03571047307986
+          },
+          "cutBoundary": [
+            {
+              "x": 460.57874999999996,
+              "y": 613.70625,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 586.5787499999999,
+              "y": 613.70625,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 586.5787499999999,
+              "y": 600.3187499999999,
+              "scale": 461.03571047307986
+            }
+          ],
+          "pose": "registered"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": true,
+        "foregroundId": "classic-reference-rest-v3",
+        "foregroundSrc": "/game/assets/fps/field-v3/classic-rest.png"
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/field-v3/classic-rest.png",
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "transform": [
+            0.39375001192092896,
+            0,
+            0,
+            0.39375001192092896,
+            183.7725067138672,
+            9.300000190734863
+          ]
+        }
+      ]
+    },
+    {
+      "name": "classic-2-reach.png",
+      "sha256": "c631f55c8b7250bea9ba5ba28185ea416e0f1db2da9fbdc0ff2fe27004676538",
+      "family": "classic",
+      "width": 640,
+      "height": 480,
+      "phase": "reach",
+      "elapsed": 0.192,
+      "before": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "after": {
+        "kind": "weapon",
+        "id": "rifle",
+        "modelId": "broken-tusk-rifle-neca"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "reach",
+        "progress": 0.3999999999999999,
+        "elapsed": 0.19199999999999995,
+        "previousId": "wristblades",
+        "selectedId": "rifle",
+        "lead": "right",
+        "reach": 0.3913043478260867,
+        "dropPixels": 0,
+        "poses": {
+          "left": "open",
+          "right": "open"
+        }
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 208.88307532775974,
+            "y": 423.15681719339295,
+            "scale": 621.2838191257159
+          },
+          "wrist": {
+            "x": 176.47479955542317,
+            "y": 459.2907403769864,
+            "scale": 621.2838191257159
+          },
+          "cutBoundary": [
+            {
+              "x": 69.22331778799978,
+              "y": 550.6180719325685,
+              "scale": 621.2838191257159
+            },
+            {
+              "x": 161.46559096263488,
+              "y": 568.4228161996327,
+              "scale": 621.2838191257159
+            }
+          ],
+          "pose": "open"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 386.3377766738927,
+            "y": 389.9003911958553,
+            "scale": 688.9050436598957
+          },
+          "wrist": {
+            "x": 424.1302890459569,
+            "y": 424.6764202266754,
+            "scale": 688.9050436598957
+          },
+          "cutBoundary": [
+            {
+              "x": 455.5068519011737,
+              "y": 543.4465441137854,
+              "scale": 688.9050436598957
+            },
+            {
+              "x": 556.3543397920286,
+              "y": 510.32316246599345,
+              "scale": 688.9050436598957
+            }
+          ],
+          "pose": "open"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": false,
+        "foregroundId": null,
+        "foregroundSrc": null
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/hands-v1/classic-arms.png",
+          "crop": [
+            0,
+            383,
+            512,
+            385
+          ],
+          "transform": [
+            298.91168212890625,
+            57.696388244628906,
+            -43.384979248046875,
+            224.76756286621094,
+            54.47285842895508,
+            316.44580078125
+          ]
+        },
+        {
+          "src": "/game/assets/fps/hands-v1/classic-arms.png",
+          "crop": [
+            512,
+            383,
+            512,
+            385
+          ],
+          "transform": [
+            320.7075500488281,
+            -105.33647155761719,
+            79.20808410644531,
+            241.15704345703125,
+            219.69410705566406,
+            355.8081970214844
+          ]
+        }
+      ]
+    },
+    {
+      "name": "classic-3-clasp.png",
+      "sha256": "e30bef05eee4b79f9636919e9cbcc7a8dbbcb875b0b5c7024c5b53883f877fa7",
+      "family": "classic",
+      "width": 640,
+      "height": 480,
+      "phase": "clasp",
+      "elapsed": 0.234,
+      "before": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "after": {
+        "kind": "weapon",
+        "id": "rifle",
+        "modelId": "broken-tusk-rifle-neca"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "clasp",
+        "progress": 0.4875,
+        "elapsed": 0.23399999999999999,
+        "previousId": "wristblades",
+        "selectedId": "rifle",
+        "lead": "right",
+        "reach": 0.5815217391304346,
+        "dropPixels": 0,
+        "poses": {
+          "left": "open",
+          "right": "pinch"
+        }
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 216.42621889324602,
+            "y": 406.2991096737708,
+            "scale": 633.2908110893954
+          },
+          "wrist": {
+            "x": 181.76000000000002,
+            "y": 441.6,
+            "scale": 633.2908110893954
+          },
+          "cutBoundary": [
+            {
+              "x": 68.3383227411635,
+              "y": 529.6539251289018,
+              "scale": 633.2908110893954
+            },
+            {
+              "x": 161.44649734855778,
+              "y": 552.0356287235062,
+              "scale": 633.2908110893954
+            }
+          ],
+          "pose": "open"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 332.0986278393305,
+            "y": 370.758126961329,
+            "scale": 690.1732192710775
+          },
+          "wrist": {
+            "x": 423.20000000000005,
+            "y": 422.88,
+            "scale": 690.1732192710776
+          },
+          "cutBoundary": [
+            {
+              "x": 466.22653308875994,
+              "y": 552.0068232637341,
+              "scale": 690.1732192710775
+            },
+            {
+              "x": 574.9704101101431,
+              "y": 512.8157423140259,
+              "scale": 690.1732192710775
+            }
+          ],
+          "pose": "pinch"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": false,
+        "foregroundId": null,
+        "foregroundSrc": null
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/hands-v1/classic-arms.png",
+          "crop": [
+            0,
+            383,
+            512,
+            385
+          ],
+          "transform": [
+            301.7176208496094,
+            72.5280532836914,
+            -54.537696838378906,
+            226.8775177001953,
+            64.11111450195312,
+            290.5202941894531
+          ]
+        },
+        {
+          "src": "/game/assets/fps/hands-v1/classic-arms.png",
+          "crop": [
+            512,
+            1151,
+            512,
+            385
+          ],
+          "transform": [
+            318.15350341796875,
+            -114.66190338134766,
+            86.22037506103516,
+            239.2365264892578,
+            220.13450622558594,
+            371.79193115234375
+          ]
+        }
+      ]
+    },
+    {
+      "name": "classic-4-clasp.png",
+      "sha256": "9d7010046dc7417672a3d7d4bc8b0384a74f9c01b08d499063ff19fe58120f6a",
+      "family": "classic",
+      "width": 640,
+      "height": 480,
+      "phase": "clasp",
+      "elapsed": 0.266,
+      "before": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "after": {
+        "kind": "weapon",
+        "id": "rifle",
+        "modelId": "broken-tusk-rifle-neca"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "clasp",
+        "progress": 0.5541666666666667,
+        "elapsed": 0.266,
+        "previousId": "wristblades",
+        "selectedId": "rifle",
+        "lead": "right",
+        "reach": 0.7264492753623188,
+        "dropPixels": 0,
+        "poses": {
+          "left": "pinch",
+          "right": "grip"
+        }
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 256.47507128004366,
+            "y": 385.1988069573529,
+            "scale": 633.2908110893954
+          },
+          "wrist": {
+            "x": 181.76000000000002,
+            "y": 441.6,
+            "scale": 633.2908110893954
+          },
+          "cutBoundary": [
+            {
+              "x": 50.122427442948265,
+              "y": 536.4725251518581,
+              "scale": 633.2908110893954
+            },
+            {
+              "x": 152.7970495740958,
+              "y": 563.0706553123331,
+              "scale": 633.2908110893954
+            }
+          ],
+          "pose": "pinch"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 347.51811858243684,
+            "y": 420.31758310426756,
+            "scale": 674.526597312252
+          },
+          "wrist": {
+            "x": 434.92247689206977,
+            "y": 445.5165071019278,
+            "scale": 674.5265973122519
+          },
+          "cutBoundary": [
+            {
+              "x": 476.125940506445,
+              "y": 576.7238824020241,
+              "scale": 674.526597312252
+            },
+            {
+              "x": 582.6397695842584,
+              "y": 541.0644552414018,
+              "scale": 674.526597312252
+            }
+          ],
+          "pose": "grip"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": false,
+        "foregroundId": null,
+        "foregroundSrc": null
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/hands-v1/classic-arms.png",
+          "crop": [
+            0,
+            1151,
+            512,
+            385
+          ],
+          "transform": [
+            300.3966064453125,
+            77.81852722167969,
+            -58.51588821411133,
+            225.88417053222656,
+            61.39736557006836,
+            299.6026306152344
+          ]
+        },
+        {
+          "src": "/game/assets/fps/hands-v1/classic-arms.png",
+          "crop": [
+            512,
+            0,
+            512,
+            383
+          ],
+          "transform": [
+            313.4200134277344,
+            -104.92888641357422,
+            78.49172973632812,
+            234.45285034179688,
+            241.9462432861328,
+            395.75482177734375
+          ]
+        }
+      ]
+    },
+    {
+      "name": "classic-5-raise.png",
+      "sha256": "a471edd3305907867751dfa47cbfb108673f0c95e2bc56b3a7de06cc9e5704f3",
+      "family": "classic",
+      "width": 640,
+      "height": 480,
+      "phase": "raise",
+      "elapsed": 0.4,
+      "before": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "after": {
+        "kind": "weapon",
+        "id": "rifle",
+        "modelId": "broken-tusk-rifle-neca"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "raise",
+        "progress": 0.8333333333333331,
+        "elapsed": 0.3999999999999999,
+        "previousId": "wristblades",
+        "selectedId": "rifle",
+        "lead": "right",
+        "reach": 1,
+        "dropPixels": 70.3125000000002,
+        "poses": null
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 396.08365761743505,
+            "y": 414.8216629637749,
+            "scale": 461.03571047307986
+          },
+          "wrist": {
+            "x": 350.3529838616,
+            "y": 444.6511296674157,
+            "scale": 461.03571047307986
+          },
+          "cutBoundary": [
+            {
+              "x": 196.0720887623619,
+              "y": 557.7071153846156,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 190.72324944273487,
+              "y": 586.2891602061138,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 299.26696727675795,
+              "y": 606.602014288983,
+              "scale": 461.03571047307986
+            }
+          ],
+          "pose": "registered"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 452.1211751860427,
+            "y": 487.9963553865466,
+            "scale": 461.03571047307986
+          },
+          "wrist": {
+            "x": 488.1828007296041,
+            "y": 538.0629242588818,
+            "scale": 461.03571047307986
+          },
+          "cutBoundary": [
+            {
+              "x": 448.64217771292135,
+              "y": 634.5560673998906,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 538.8117238759812,
+              "y": 651.4303819201424,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 547.7901327339266,
+              "y": 603.4533781126275,
+              "scale": 461.03571047307986
+            }
+          ],
+          "pose": "registered"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": true,
+        "foregroundId": "classic-reference-burner-v2",
+        "foregroundSrc": "/game/assets/fps/materials-v2/classic-burner.png"
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/materials-v2/classic-burner.png",
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "transform": [
+            0.34026244282722473,
+            0.06367665529251099,
+            -0.06367665529251099,
+            0.34026244282722473,
+            288.4669189453125,
+            63.98631715774536
+          ]
+        }
+      ]
+    },
+    {
+      "name": "classic-6-rest.png",
+      "sha256": "7792eda920794a36d20e0653d27ae36ddb019b8b0bb5f9ffa22d6f64ed4b1080",
+      "family": "classic",
+      "width": 640,
+      "height": 480,
+      "phase": "rest",
+      "elapsed": 0.5,
+      "before": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "after": {
+        "kind": "weapon",
+        "id": "rifle",
+        "modelId": "broken-tusk-rifle-neca"
+      },
+      "gesture": null,
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 396.08365761743505,
+            "y": 344.50916296377466,
+            "scale": 461.03571047307986
+          },
+          "wrist": {
+            "x": 350.3529838616,
+            "y": 374.3386296674155,
+            "scale": 461.03571047307986
+          },
+          "cutBoundary": [
+            {
+              "x": 196.0720887623619,
+              "y": 487.3946153846154,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 190.72324944273487,
+              "y": 515.9766602061136,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 299.26696727675795,
+              "y": 536.2895142889828,
+              "scale": 461.03571047307986
+            }
+          ],
+          "pose": "registered"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 452.1211751860427,
+            "y": 417.6838553865464,
+            "scale": 461.03571047307986
+          },
+          "wrist": {
+            "x": 488.1828007296041,
+            "y": 467.7504242588816,
+            "scale": 461.03571047307986
+          },
+          "cutBoundary": [
+            {
+              "x": 448.64217771292135,
+              "y": 564.2435673998904,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 538.8117238759812,
+              "y": 581.1178819201422,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 547.7901327339266,
+              "y": 533.1408781126273,
+              "scale": 461.03571047307986
+            }
+          ],
+          "pose": "registered"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": true,
+        "foregroundId": "classic-reference-burner-v2",
+        "foregroundSrc": "/game/assets/fps/materials-v2/classic-burner.png"
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/materials-v2/classic-burner.png",
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "transform": [
+            0.34026244282722473,
+            0.06367665529251099,
+            -0.06367665529251099,
+            0.34026244282722473,
+            288.4669189453125,
+            -6.326182842254639
+          ]
+        }
+      ]
+    },
+    {
+      "name": "avp-1-lower.png",
+      "sha256": "3eb4732006096b2a36d6369cf3b8c569d96578a79c5d36f7f6f5971c226f7aac",
+      "family": "avp",
+      "width": 390,
+      "height": 638,
+      "phase": "lower",
+      "elapsed": 0,
+      "before": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "after": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "lower",
+        "progress": 0,
+        "elapsed": 0,
+        "previousId": "wristblades",
+        "selectedId": "netgun",
+        "lead": "right",
+        "reach": 0,
+        "dropPixels": 0,
+        "poses": null
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 122.61515625000001,
+            "y": 585.439765625,
+            "scale": 280.94363606953306
+          },
+          "wrist": {
+            "x": 87.02671875000003,
+            "y": 636.2056249999999,
+            "scale": 280.94363606953306
+          },
+          "cutBoundary": [
+            {
+              "x": -15.551718749999964,
+              "y": 794.26015625,
+              "scale": 280.94363606953306
+            },
+            {
+              "x": -15.551718749999964,
+              "y": 815.717890625,
+              "scale": 280.94363606953306
+            },
+            {
+              "x": 109.00781250000003,
+              "y": 815.717890625,
+              "scale": 280.94363606953306
+            }
+          ],
+          "pose": "registered"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 289.04343750000004,
+            "y": 535.197265625,
+            "scale": 280.94363606953306
+          },
+          "wrist": {
+            "x": 327.77203125,
+            "y": 572.35578125,
+            "scale": 280.94363606953306
+          },
+          "cutBoundary": [
+            {
+              "x": 351.8465625,
+              "y": 815.717890625,
+              "scale": 280.94363606953306
+            },
+            {
+              "x": 519.844921875,
+              "y": 815.717890625,
+              "scale": 280.94363606953306
+            },
+            {
+              "x": 519.844921875,
+              "y": 800.54046875,
+              "scale": 280.94363606953306
+            }
+          ],
+          "pose": "registered"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": true,
+        "foregroundId": "avp-reference-rest-v3",
+        "foregroundSrc": "/game/assets/fps/field-v3/avp-rest.png"
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/field-v3/avp-rest.png",
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "transform": [
+            0.5233593583106995,
+            0,
+            0,
+            0.5233593583106995,
+            -15.551718711853027,
+            12.361249923706055
+          ]
+        }
+      ]
+    },
+    {
+      "name": "avp-2-reach.png",
+      "sha256": "d3bd2257028a067988d86a918818c04bc0f94a7a63fc168a0c1887d127a4d488",
+      "family": "avp",
+      "width": 390,
+      "height": 638,
+      "phase": "reach",
+      "elapsed": 0.192,
+      "before": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "after": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "reach",
+        "progress": 0.3999999999999999,
+        "elapsed": 0.19199999999999995,
+        "previousId": "wristblades",
+        "selectedId": "netgun",
+        "lead": "right",
+        "reach": 0.3913043478260867,
+        "dropPixels": 0,
+        "poses": {
+          "left": "open",
+          "right": "open"
+        }
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 126.52034724657354,
+            "y": 605.4270781687239,
+            "scale": 378.5948272797331
+          },
+          "wrist": {
+            "x": 107.53933097908599,
+            "y": 625.380294917226,
+            "scale": 378.5948272797331
+          },
+          "cutBoundary": [
+            {
+              "x": 33.22028113508409,
+              "y": 679.6719128008217,
+              "scale": 378.5948272797331
+            },
+            {
+              "x": 96.90138368968526,
+              "y": 691.9637363499096,
+              "scale": 378.5948272797331
+            }
+          ],
+          "pose": "open"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 235.92606242938933,
+            "y": 584.6223567963654,
+            "scale": 419.80151098024896
+          },
+          "wrist": {
+            "x": 258.45439488738,
+            "y": 604.2871935756302,
+            "scale": 419.80151098024896
+          },
+          "cutBoundary": [
+            {
+              "x": 277.9561893551255,
+              "y": 676.5373678771539,
+              "scale": 419.80151098024896
+            },
+            {
+              "x": 346.6624553677226,
+              "y": 653.9707782840349,
+              "scale": 419.80151098024896
+            }
+          ],
+          "pose": "open"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": false,
+        "foregroundId": null,
+        "foregroundSrc": null
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/hands-v1/avp-arms.png",
+          "crop": [
+            0,
+            383,
+            512,
+            385
+          ],
+          "transform": [
+            182.1492919921875,
+            35.15873718261719,
+            -26.437721252441406,
+            136.9677276611328,
+            33.125728607177734,
+            538.68994140625
+          ]
+        },
+        {
+          "src": "/game/assets/fps/hands-v1/avp-arms.png",
+          "crop": [
+            512,
+            383,
+            512,
+            385
+          ],
+          "transform": [
+            195.43115234375,
+            -64.18940734863281,
+            48.26742935180664,
+            146.95506286621094,
+            133.11270141601562,
+            562.5713500976562
+          ]
+        }
+      ]
+    },
+    {
+      "name": "avp-3-clasp.png",
+      "sha256": "09b8b9cbdab9dfa2af1473be3203af76d7d50ad889d67823a5b99997bfed4607",
+      "family": "avp",
+      "width": 390,
+      "height": 638,
+      "phase": "clasp",
+      "elapsed": 0.234,
+      "before": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "after": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "clasp",
+        "progress": 0.4875,
+        "elapsed": 0.23399999999999999,
+        "previousId": "wristblades",
+        "selectedId": "netgun",
+        "lead": "right",
+        "reach": 0.5815217391304346,
+        "dropPixels": 0,
+        "poses": {
+          "left": "open",
+          "right": "pinch"
+        }
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 131.00769614016573,
+            "y": 595.1567978864435,
+            "scale": 385.91158800760036
+          },
+          "wrist": {
+            "x": 110.76,
+            "y": 614.6,
+            "scale": 385.91158800760036
+          },
+          "cutBoundary": [
+            {
+              "x": 32.57984454595035,
+              "y": 666.4589146013888,
+              "scale": 385.91158800760036
+            },
+            {
+              "x": 96.85873763675532,
+              "y": 681.9105238571178,
+              "scale": 385.91158800760036
+            }
+          ],
+          "pose": "open"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 200.10063105182383,
+            "y": 572.2495472726163,
+            "scale": 420.57430549331286
+          },
+          "wrist": {
+            "x": 257.8875,
+            "y": 603.1924999999999,
+            "scale": 420.5743054933129
+          },
+          "cutBoundary": [
+            {
+              "x": 283.5916629437423,
+              "y": 681.6369651543025,
+              "scale": 420.57430549331286
+            },
+            {
+              "x": 354.022741864556,
+              "y": 656.2537418320541,
+              "scale": 420.57430549331286
+            }
+          ],
+          "pose": "pinch"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": false,
+        "foregroundId": null,
+        "foregroundSrc": null
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/hands-v1/avp-arms.png",
+          "crop": [
+            0,
+            383,
+            512,
+            385
+          ],
+          "transform": [
+            183.8591766357422,
+            44.196781158447266,
+            -33.233909606933594,
+            138.25347900390625,
+            38.98139190673828,
+            522.8948974609375
+          ]
+        },
+        {
+          "src": "/game/assets/fps/hands-v1/avp-arms.png",
+          "crop": [
+            512,
+            1151,
+            512,
+            385
+          ],
+          "transform": [
+            193.8748016357422,
+            -69.87210083007812,
+            52.54054260253906,
+            145.78475952148438,
+            134.0387420654297,
+            572.9545288085938
+          ]
+        }
+      ]
+    },
+    {
+      "name": "avp-4-clasp.png",
+      "sha256": "9da458cfede750d034baa8df521aeaaba436bb5f685eb7e7963a18c230b61772",
+      "family": "avp",
+      "width": 390,
+      "height": 638,
+      "phase": "clasp",
+      "elapsed": 0.266,
+      "before": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "after": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "clasp",
+        "progress": 0.5541666666666667,
+        "elapsed": 0.266,
+        "previousId": "wristblades",
+        "selectedId": "netgun",
+        "lead": "right",
+        "reach": 0.7264492753623188,
+        "dropPixels": 0,
+        "poses": {
+          "left": "open",
+          "right": "grip"
+        }
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 131.34621907752236,
+            "y": 595.5155851149335,
+            "scale": 385.91158800760036
+          },
+          "wrist": {
+            "x": 110.76,
+            "y": 614.6,
+            "scale": 385.91158800760036
+          },
+          "cutBoundary": [
+            {
+              "x": 31.680668597952035,
+              "y": 665.0771539952339,
+              "scale": 385.91158800760036
+            },
+            {
+              "x": 95.67812726737533,
+              "y": 681.65586351758,
+              "scale": 385.91158800760036
+            }
+          ],
+          "pose": "open"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 210.64814305446782,
+            "y": 600.7617130263994,
+            "scale": 411.03964523715354
+          },
+          "wrist": {
+            "x": 265.030884356105,
+            "y": 616.9866215152373,
+            "scale": 411.0396452371535
+          },
+          "cutBoundary": [
+            {
+              "x": 290.76041606371587,
+              "y": 696.3183181867432,
+              "scale": 411.03964523715354
+            },
+            {
+              "x": 358.27847636007766,
+              "y": 673.7141608298078,
+              "scale": 411.03964523715354
+            }
+          ],
+          "pose": "grip"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": false,
+        "foregroundId": null,
+        "foregroundSrc": null
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/hands-v1/avp-arms.png",
+          "crop": [
+            0,
+            383,
+            512,
+            385
+          ],
+          "transform": [
+            183.05418395996094,
+            47.4206657409668,
+            -35.658119201660156,
+            137.64816284179688,
+            40.6038818359375,
+            521.6478271484375
+          ]
+        },
+        {
+          "src": "/game/assets/fps/hands-v1/avp-arms.png",
+          "crop": [
+            512,
+            0,
+            512,
+            383
+          ],
+          "transform": [
+            190.9903106689453,
+            -63.9410400390625,
+            47.83089828491211,
+            142.8697052001953,
+            147.80902099609375,
+            586.5382080078125
+          ]
+        }
+      ]
+    },
+    {
+      "name": "avp-5-raise.png",
+      "sha256": "5319e6f874ae174535deaa203e90aa073bb4d74bb141a399cf4e25e54e7b3d40",
+      "family": "avp",
+      "width": 390,
+      "height": 638,
+      "phase": "raise",
+      "elapsed": 0.4,
+      "before": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "after": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "raise",
+        "progress": 0.8333333333333331,
+        "elapsed": 0.3999999999999999,
+        "previousId": "wristblades",
+        "selectedId": "netgun",
+        "lead": "right",
+        "reach": 1,
+        "dropPixels": 93.45703125000026,
+        "poses": null
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 176.71967756099022,
+            "y": 532.5736298623407,
+            "scale": 280.94363606953306
+          },
+          "wrist": {
+            "x": 138.84296979361463,
+            "y": 570.3021197924426,
+            "scale": 280.94363606953306
+          },
+          "cutBoundary": [
+            {
+              "x": -18.160827453143924,
+              "y": 681.4429195443622,
+              "scale": 280.94363606953306
+            },
+            {
+              "x": -33.65577241052384,
+              "y": 731.5338641941868,
+              "scale": 280.94363606953306
+            },
+            {
+              "x": 87.73579615526707,
+              "y": 769.0846767485579,
+              "scale": 280.94363606953306
+            }
+          ],
+          "pose": "registered"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 355.27073440022775,
+            "y": 642.690036959673,
+            "scale": 280.94363606953306
+          },
+          "wrist": {
+            "x": 381.91595977770135,
+            "y": 706.8053664319601,
+            "scale": 280.94363606953306
+          },
+          "cutBoundary": [
+            {
+              "x": 306.1503656193667,
+              "y": 836.648220526683,
+              "scale": 280.94363606953306
+            },
+            {
+              "x": 427.9932039567776,
+              "y": 874.3386271797693,
+              "scale": 280.94363606953306
+            },
+            {
+              "x": 444.1861194077333,
+              "y": 821.9913336718447,
+              "scale": 280.94363606953306
+            }
+          ],
+          "pose": "registered"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": true,
+        "foregroundId": "avp-reference-netgun-v2",
+        "foregroundSrc": "/game/assets/fps/materials-v2/avp-netgun.png"
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/materials-v2/avp-netgun.png",
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "transform": [
+            0.4512697756290436,
+            0.13959409296512604,
+            -0.13959409296512604,
+            0.4512697756290436,
+            180.6211700439453,
+            38.83476638793945
+          ]
+        }
+      ]
+    },
+    {
+      "name": "avp-6-rest.png",
+      "sha256": "a099890396400b4ddfd0a77f34a56989adc44ff0e2c800d8a0bd6d8719bacb7e",
+      "family": "avp",
+      "width": 390,
+      "height": 638,
+      "phase": "rest",
+      "elapsed": 0.5,
+      "before": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "after": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "gesture": null,
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 176.71967756099022,
+            "y": 439.1165986123404,
+            "scale": 280.94363606953306
+          },
+          "wrist": {
+            "x": 138.84296979361463,
+            "y": 476.84508854244234,
+            "scale": 280.94363606953306
+          },
+          "cutBoundary": [
+            {
+              "x": -18.160827453143924,
+              "y": 587.985888294362,
+              "scale": 280.94363606953306
+            },
+            {
+              "x": -33.65577241052384,
+              "y": 638.0768329441865,
+              "scale": 280.94363606953306
+            },
+            {
+              "x": 87.73579615526707,
+              "y": 675.6276454985576,
+              "scale": 280.94363606953306
+            }
+          ],
+          "pose": "registered"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 355.27073440022775,
+            "y": 549.2330057096727,
+            "scale": 280.94363606953306
+          },
+          "wrist": {
+            "x": 381.91595977770135,
+            "y": 613.3483351819599,
+            "scale": 280.94363606953306
+          },
+          "cutBoundary": [
+            {
+              "x": 306.1503656193667,
+              "y": 743.1911892766827,
+              "scale": 280.94363606953306
+            },
+            {
+              "x": 427.9932039567776,
+              "y": 780.8815959297691,
+              "scale": 280.94363606953306
+            },
+            {
+              "x": 444.1861194077333,
+              "y": 728.5343024218445,
+              "scale": 280.94363606953306
+            }
+          ],
+          "pose": "registered"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": true,
+        "foregroundId": "avp-reference-netgun-v2",
+        "foregroundSrc": "/game/assets/fps/materials-v2/avp-netgun.png"
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/materials-v2/avp-netgun.png",
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "transform": [
+            0.4512697756290436,
+            0.13959409296512604,
+            -0.13959409296512604,
+            0.4512697756290436,
+            180.6211700439453,
+            -54.62226486206055
+          ]
+        }
+      ]
+    },
+    {
+      "name": "feral-1-lower.png",
+      "sha256": "b1818b98079273b0ed3f4095d39db7dbc256849b1af2e16d32fcac36c7ac2d88",
+      "family": "feral",
+      "width": 640,
+      "height": 480,
+      "phase": "lower",
+      "elapsed": 0,
+      "before": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "after": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "lower",
+        "progress": 0,
+        "elapsed": 0,
+        "previousId": "netgun",
+        "selectedId": "wristblades",
+        "lead": "right",
+        "reach": 0,
+        "dropPixels": 0,
+        "poses": null
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 346.89375764816197,
+            "y": 346.4276252535843,
+            "scale": 461.03571047307986
+          },
+          "wrist": {
+            "x": 331.10403354587567,
+            "y": 379.5415953719092,
+            "scale": 461.03571047307986
+          },
+          "cutBoundary": [
+            {
+              "x": 193.8885082972899,
+              "y": 487.39461538461546,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 187.29760276907984,
+              "y": 522.6137621872336,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 295.9208660655761,
+              "y": 542.9415023952919,
+              "scale": 461.03571047307986
+            }
+          ],
+          "pose": "registered"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 490.44763585742976,
+            "y": 409.7448429922558,
+            "scale": 461.03571047307986
+          },
+          "wrist": {
+            "x": 509.9962490399495,
+            "y": 459.0648049304381,
+            "scale": 461.03571047307986
+          },
+          "cutBoundary": [
+            {
+              "x": 459.04112494086064,
+              "y": 573.4678016838436,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 566.5522046541163,
+              "y": 593.5874080331163,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 576.3344960170385,
+              "y": 541.3147796208092,
+              "scale": 461.03571047307986
+            }
+          ],
+          "pose": "registered"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": true,
+        "foregroundId": "feral-reference-netgun-v2",
+        "foregroundSrc": "/game/assets/fps/materials-v2/feral-netgun.png"
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/materials-v2/feral-netgun.png",
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "transform": [
+            0.37072786688804626,
+            0.06937795132398605,
+            -0.06937795132398605,
+            0.37072786688804626,
+            293.7927551269531,
+            -46.45350646972656
+          ]
+        }
+      ]
+    },
+    {
+      "name": "feral-2-reach.png",
+      "sha256": "25bbd95f9354eb2878daf58cdd332f9cbf900f39ba9e6e99b24bd2038af81039",
+      "family": "feral",
+      "width": 640,
+      "height": 480,
+      "phase": "reach",
+      "elapsed": 0.192,
+      "before": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "after": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "reach",
+        "progress": 0.3999999999999999,
+        "elapsed": 0.19199999999999995,
+        "previousId": "netgun",
+        "selectedId": "wristblades",
+        "lead": "right",
+        "reach": 0.3913043478260867,
+        "dropPixels": 0,
+        "poses": {
+          "left": "open",
+          "right": "open"
+        }
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 205.04213942998126,
+            "y": 424.23212323087097,
+            "scale": 621.2838191257159
+          },
+          "wrist": {
+            "x": 176.47479955542317,
+            "y": 459.2907403769864,
+            "scale": 621.2838191257159
+          },
+          "cutBoundary": [
+            {
+              "x": 65.63896432973993,
+              "y": 537.8149522733067,
+              "scale": 621.2838191257159
+            },
+            {
+              "x": 153.2107426600897,
+              "y": 554.7181905015324,
+              "scale": 621.2838191257159
+            }
+          ],
+          "pose": "open"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 388.0020110780995,
+            "y": 390.7416844411107,
+            "scale": 688.9050436598957
+          },
+          "wrist": {
+            "x": 424.1302890459569,
+            "y": 424.6764202266754,
+            "scale": 688.9050436598957
+          },
+          "cutBoundary": [
+            {
+              "x": 463.0876671516247,
+              "y": 526.3835534490897,
+              "scale": 688.9050436598957
+            },
+            {
+              "x": 555.7921901817273,
+              "y": 495.9347305678897,
+              "scale": 688.9050436598957
+            }
+          ],
+          "pose": "open"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": false,
+        "foregroundId": null,
+        "foregroundSrc": null
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/hands-v1/feral-arms.png",
+          "crop": [
+            0,
+            384,
+            512,
+            384
+          ],
+          "transform": [
+            298.91168212890625,
+            57.696388244628906,
+            -43.27228927612305,
+            224.18374633789062,
+            54.5651741027832,
+            312.83026123046875
+          ]
+        },
+        {
+          "src": "/game/assets/fps/hands-v1/feral-arms.png",
+          "crop": [
+            512,
+            384,
+            512,
+            384
+          ],
+          "transform": [
+            320.7075500488281,
+            -105.33647155761719,
+            79.00234985351562,
+            240.53065490722656,
+            216.37481689453125,
+            352.0407409667969
+          ]
+        }
+      ]
+    },
+    {
+      "name": "feral-3-clasp.png",
+      "sha256": "112080557dc22b27fe22046db86f6639896fca7f4055c2b38d21c1508aac0a55",
+      "family": "feral",
+      "width": 640,
+      "height": 480,
+      "phase": "clasp",
+      "elapsed": 0.234,
+      "before": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "after": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "clasp",
+        "progress": 0.4875,
+        "elapsed": 0.23399999999999999,
+        "previousId": "netgun",
+        "selectedId": "wristblades",
+        "lead": "right",
+        "reach": 0.5815217391304346,
+        "dropPixels": 0,
+        "poses": {
+          "left": "open",
+          "right": "pinch"
+        }
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 212.4654963715487,
+            "y": 407.2170482956351,
+            "scale": 633.2908110893954
+          },
+          "wrist": {
+            "x": 181.76000000000002,
+            "y": 441.6,
+            "scale": 633.2908110893954
+          },
+          "cutBoundary": [
+            {
+              "x": 65.27852733494919,
+              "y": 516.4515167232441,
+              "scale": 633.2908110893954
+            },
+            {
+              "x": 153.67236398753874,
+              "y": 537.6999695029318,
+              "scale": 633.2908110893954
+            }
+          ],
+          "pose": "open"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 331.2532852223528,
+            "y": 370.36068241234807,
+            "scale": 690.1732192710778
+          },
+          "wrist": {
+            "x": 423.20000000000005,
+            "y": 422.88,
+            "scale": 690.1732192710776
+          },
+          "cutBoundary": [
+            {
+              "x": 465.52636742568495,
+              "y": 540.3233871830939,
+              "scale": 690.1732192710778
+            },
+            {
+              "x": 561.2209792045021,
+              "y": 505.8352359473506,
+              "scale": 690.1732192710778
+            }
+          ],
+          "pose": "pinch"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": false,
+        "foregroundId": null,
+        "foregroundSrc": null
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/hands-v1/feral-arms.png",
+          "crop": [
+            0,
+            384,
+            512,
+            384
+          ],
+          "transform": [
+            301.7176208496094,
+            72.5280532836914,
+            -54.39603805541992,
+            226.28822326660156,
+            64.37176513671875,
+            286.8428955078125
+          ]
+        },
+        {
+          "src": "/game/assets/fps/hands-v1/feral-arms.png",
+          "crop": [
+            512,
+            1152,
+            512,
+            384
+          ],
+          "transform": [
+            318.15350341796875,
+            -114.66190338134766,
+            85.99642944335938,
+            238.61514282226562,
+            216.5796356201172,
+            371.66888427734375
+          ]
+        }
+      ]
+    },
+    {
+      "name": "feral-4-clasp.png",
+      "sha256": "ba4d707ae8331c2fe47ff3893e6070b142134f18f121bf3999d0c7233c3fec01",
+      "family": "feral",
+      "width": 640,
+      "height": 480,
+      "phase": "clasp",
+      "elapsed": 0.266,
+      "before": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "after": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "clasp",
+        "progress": 0.5541666666666667,
+        "elapsed": 0.266,
+        "previousId": "netgun",
+        "selectedId": "wristblades",
+        "lead": "right",
+        "reach": 0.7264492753623188,
+        "dropPixels": 0,
+        "poses": {
+          "left": "open",
+          "right": "fist"
+        }
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 213.06492067127505,
+            "y": 407.7619028742298,
+            "scale": 633.2908110893954
+          },
+          "wrist": {
+            "x": 181.76000000000002,
+            "y": 441.6,
+            "scale": 633.2908110893954
+          },
+          "cutBoundary": [
+            {
+              "x": 63.98124701028763,
+              "y": 514.3931890644817,
+              "scale": 633.2908110893954
+            },
+            {
+              "x": 151.98806597984262,
+              "y": 537.1915863448888,
+              "scale": 633.2908110893954
+            }
+          ],
+          "pose": "open"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 386.47199482951186,
+            "y": 392.29963156337055,
+            "scale": 674.526597312252
+          },
+          "wrist": {
+            "x": 434.92247689206977,
+            "y": 445.5165071019278,
+            "scale": 674.5265973122519
+          },
+          "cutBoundary": [
+            {
+              "x": 479.1733363878749,
+              "y": 565.492263391832,
+              "scale": 674.526597312252
+            },
+            {
+              "x": 572.2198997202175,
+              "y": 534.3414994354264,
+              "scale": 674.526597312252
+            }
+          ],
+          "pose": "fist"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": false,
+        "foregroundId": null,
+        "foregroundSrc": null
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/hands-v1/feral-arms.png",
+          "crop": [
+            0,
+            384,
+            512,
+            384
+          ],
+          "transform": [
+            300.3966064453125,
+            77.81852722167969,
+            -58.363895416259766,
+            225.29745483398438,
+            67.10922241210938,
+            284.8040771484375
+          ]
+        },
+        {
+          "src": "/game/assets/fps/hands-v1/feral-arms.png",
+          "crop": [
+            512,
+            768,
+            512,
+            384
+          ],
+          "transform": [
+            313.4200134277344,
+            -104.92888641357422,
+            78.69667053222656,
+            235.06500244140625,
+            236.63917541503906,
+            396.1700439453125
+          ]
+        }
+      ]
+    },
+    {
+      "name": "feral-5-raise.png",
+      "sha256": "7625782b8e2479ea64de8ec409fdb6c3be302dd3633f76916201b911c8da84b4",
+      "family": "feral",
+      "width": 640,
+      "height": 480,
+      "phase": "raise",
+      "elapsed": 0.4,
+      "before": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "after": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "gesture": {
+        "trigger": "equip",
+        "phase": "raise",
+        "progress": 0.8333333333333331,
+        "elapsed": 0.3999999999999999,
+        "previousId": "netgun",
+        "selectedId": "wristblades",
+        "lead": "right",
+        "reach": 1,
+        "dropPixels": 46.87500000000012,
+        "poses": null
+      },
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 286.54125,
+            "y": 487.72500000000014,
+            "scale": 461.03571047307986
+          },
+          "wrist": {
+            "x": 261.73499999999996,
+            "y": 523.9500000000002,
+            "scale": 461.03571047307986
+          },
+          "cutBoundary": [
+            {
+              "x": 183.77249999999998,
+              "y": 641.6812500000001,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 183.77249999999998,
+              "y": 660.5812500000001,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 277.87874999999997,
+              "y": 660.5812500000001,
+              "scale": 461.03571047307986
+            }
+          ],
+          "pose": "registered"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 407.4225,
+            "y": 448.7437500000001,
+            "scale": 461.03571047307986
+          },
+          "wrist": {
+            "x": 434.59124999999995,
+            "y": 472.7625000000001,
+            "scale": 461.03571047307986
+          },
+          "cutBoundary": [
+            {
+              "x": 460.57874999999996,
+              "y": 660.5812500000001,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 586.5787499999999,
+              "y": 660.5812500000001,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 586.5787499999999,
+              "y": 642.8625000000001,
+              "scale": 461.03571047307986
+            }
+          ],
+          "pose": "registered"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": true,
+        "foregroundId": "feral-reference-rest-v3",
+        "foregroundSrc": "/game/assets/fps/field-v3/feral-rest.png"
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/field-v3/feral-rest.png",
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "transform": [
+            0.39375001192092896,
+            0,
+            0,
+            0.39375001192092896,
+            183.7725067138672,
+            56.17500019073486
+          ]
+        }
+      ]
+    },
+    {
+      "name": "feral-6-rest.png",
+      "sha256": "b53ed4ab80028398062d127d0c318bdcbb93ef0598c1631bf1a1236132ddda7a",
+      "family": "feral",
+      "width": 640,
+      "height": 480,
+      "phase": "rest",
+      "elapsed": 0.5,
+      "before": {
+        "kind": "gear",
+        "id": "netgun"
+      },
+      "after": {
+        "kind": "weapon",
+        "id": "wristblades",
+        "state": "folded"
+      },
+      "gesture": null,
+      "hands": [
+        {
+          "side": "left",
+          "grip": {
+            "x": 286.54125,
+            "y": 440.85,
+            "scale": 461.03571047307986
+          },
+          "wrist": {
+            "x": 261.73499999999996,
+            "y": 477.075,
+            "scale": 461.03571047307986
+          },
+          "cutBoundary": [
+            {
+              "x": 183.77249999999998,
+              "y": 594.80625,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 183.77249999999998,
+              "y": 613.70625,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 277.87874999999997,
+              "y": 613.70625,
+              "scale": 461.03571047307986
+            }
+          ],
+          "pose": "registered"
+        },
+        {
+          "side": "right",
+          "grip": {
+            "x": 407.4225,
+            "y": 401.86875,
+            "scale": 461.03571047307986
+          },
+          "wrist": {
+            "x": 434.59124999999995,
+            "y": 425.8875,
+            "scale": 461.03571047307986
+          },
+          "cutBoundary": [
+            {
+              "x": 460.57874999999996,
+              "y": 613.70625,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 586.5787499999999,
+              "y": 613.70625,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 586.5787499999999,
+              "y": 595.9875,
+              "scale": 461.03571047307986
+            }
+          ],
+          "pose": "registered"
+        }
+      ],
+      "painted": {
+        "foregroundDrawn": true,
+        "foregroundId": "feral-reference-rest-v3",
+        "foregroundSrc": "/game/assets/fps/field-v3/feral-rest.png"
+      },
+      "draws": [
+        {
+          "src": "/game/assets/fps/field-v3/feral-rest.png",
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "transform": [
+            0.39375001192092896,
+            0,
+            0,
+            0.39375001192092896,
+            183.7725067138672,
+            9.300000190734863
+          ]
+        }
+      ]
+    }
+  ],
+  "images": {
+    "/game/backgrounds/jungle-depth-v4.webp": "d50bd065c9cb3f7ee745e58ee94976b090f43df975e90c2eea87f0c574690241",
+    "/game/assets/fps/terrain-v1/surface.png": "eb91eb63af071be87aeb0d631daec7b840059a58d2425e7b83dd513db366afd0",
+    "/game/assets/fps/hands-v1/classic-arms.png": "4ad60e45b25f57a891c652883cf80e1b40016c81f31472539d79f88e6de7010c",
+    "/game/assets/fps/field-v3/classic-rest.png": "9d99247cc6aae18e4cf30fa8119b26f80d737bb29da1bcbf42b8d722ad03a334",
+    "/game/assets/fps/materials-v2/classic-burner.png": "e27fa0b49ff19c56319bed0275650213c8632abdb98015f65e89851db082afda",
+    "/game/assets/fps/hands-v1/avp-arms.png": "c6f8e9fbc1eb741405aed196df95f2fcb39991d499e790df421f5be439ab599d",
+    "/game/assets/fps/field-v3/avp-rest.png": "394c0bde8029467ab96c0c9a3fda24d3296ad4217135fea75f98a68522d3e805",
+    "/game/assets/fps/materials-v2/avp-netgun.png": "a7ff32c2bcf8136bcb59f7f4a79a04d381beb20c10f8977364c4c2430b850baf",
+    "/game/assets/fps/hands-v1/feral-arms.png": "7b12c7b378338e73f09c499f48870e5c58c2c7a754f2b96b4361e3133fdbdf0c",
+    "/game/assets/fps/materials-v2/feral-netgun.png": "f8e15b7fa4a70d2bd62ebf54697a8b6b6d0093bdb73cdc6b5ae54d3813853367",
+    "/game/assets/fps/field-v3/feral-rest.png": "78430a7ba3041430509312b5d1b0ba26597e5fd6d666548e2c10a67c751aae73"
+  }
+}

@@ -1,0 +1,756 @@
+{
+  "browser": "154.0.8037.57",
+  "fixture": true,
+  "results": [
+    {
+      "id": "AME-I08-0",
+      "mode": "fixed",
+      "cell": 0,
+      "roster": "AME-I08",
+      "host": "AME-A-M08",
+      "seconds": 3.625,
+      "file": "AME-I08-0.webp",
+      "sha256": "597678913b5c7cf4bffcff33437b2f6899fc6be6da64e3a3b04fe6035104d43d"
+    },
+    {
+      "id": "AME-I08-1",
+      "mode": "mobile",
+      "cell": 1,
+      "roster": "AME-I08",
+      "host": "AME-A-M08",
+      "seconds": 3.625,
+      "file": "AME-I08-1.webp",
+      "sha256": "916c993f6c0deb201d0e76731acd3c5caee55b5d9034fc717497f1ba3edee590"
+    },
+    {
+      "id": "AME-I08-2",
+      "mode": "mobile",
+      "cell": 2,
+      "roster": "AME-I08",
+      "host": "AME-A-M08",
+      "seconds": 3.625,
+      "file": "AME-I08-2.webp",
+      "sha256": "256e638a454a836b3fec7fa6108a4a2e321f53ae494ebfd40645b834e4ef0968"
+    },
+    {
+      "id": "AME-I08-3",
+      "mode": "fixed",
+      "cell": 3,
+      "roster": "AME-I08",
+      "host": "AME-A-M08",
+      "seconds": 3.625,
+      "file": "AME-I08-3.webp",
+      "sha256": "2057b686fcaccfc77bdaab4878a1e3bb912d94fbcbbb88d36440a0d36122622e"
+    },
+    {
+      "id": "AME-I08-4",
+      "mode": "mobile",
+      "cell": 4,
+      "roster": "AME-I08",
+      "host": "AME-A-M08",
+      "seconds": 3.625,
+      "file": "AME-I08-4.webp",
+      "sha256": "a1bd6b5a4eb11991243e235aaf51a81f0c980bf7e031fc63a47f37d01e950e7d"
+    },
+    {
+      "id": "AME-I08-5",
+      "mode": "mobile",
+      "cell": 5,
+      "roster": "AME-I08",
+      "host": "AME-A-M08",
+      "seconds": 3.625,
+      "file": "AME-I08-5.webp",
+      "sha256": "db9dcf6d38a2c05612cda63bc26c61beec96cc3cb583e72f27d4b37956e801d6"
+    },
+    {
+      "id": "AME-I08-6",
+      "mode": "fixed",
+      "cell": 6,
+      "roster": "AME-I08",
+      "host": "AME-A-M08",
+      "seconds": 3.625,
+      "file": "AME-I08-6.webp",
+      "sha256": "7efcfa67c3599ed07713433520397f2e40949e864b6436a0a57003c53e25321a"
+    },
+    {
+      "id": "AME-I08-7",
+      "mode": "mobile",
+      "cell": 7,
+      "roster": "AME-I08",
+      "host": "AME-A-M08",
+      "seconds": 3.625,
+      "file": "AME-I08-7.webp",
+      "sha256": "7902988e53bd804a91d9830983571ba36b48d9388da0c0dab4f393693f9093ee"
+    },
+    {
+      "id": "AME-I08-8",
+      "mode": "mobile",
+      "cell": 8,
+      "roster": "AME-I08",
+      "host": "AME-A-M08",
+      "seconds": 3.625,
+      "file": "AME-I08-8.webp",
+      "sha256": "692bf81f1d27fb718150f1fcd331a23aab3fed29a63c68ca3d8a613e941885a6"
+    },
+    {
+      "id": "AME-P10-0",
+      "mode": "fixed",
+      "cell": 0,
+      "roster": "AME-P10",
+      "host": "AME-P-M10",
+      "seconds": 3.625,
+      "file": "AME-P10-0.webp",
+      "sha256": "0e7f0472ecd3f6060500694edf407cbfda899cd3cba187b22acf84ec0aa84e9f"
+    },
+    {
+      "id": "AME-P10-1",
+      "mode": "mobile",
+      "cell": 1,
+      "roster": "AME-P10",
+      "host": "AME-P-M10",
+      "seconds": 3.625,
+      "file": "AME-P10-1.webp",
+      "sha256": "e53359e8782c58c39cbcd8ba2a231d10db4def78df4f40628648c7dc07ff2abf"
+    },
+    {
+      "id": "AME-P10-2",
+      "mode": "mobile",
+      "cell": 2,
+      "roster": "AME-P10",
+      "host": "AME-P-M10",
+      "seconds": 3.625,
+      "file": "AME-P10-2.webp",
+      "sha256": "ef53fb69eac014242ecf73975c2e2efdbc7c83fd6d62e5c94d0f5a4a2be6095a"
+    },
+    {
+      "id": "AME-P10-3",
+      "mode": "fixed",
+      "cell": 3,
+      "roster": "AME-P10",
+      "host": "AME-P-M10",
+      "seconds": 3.625,
+      "file": "AME-P10-3.webp",
+      "sha256": "cc1c9a66e8912139b9a3039ae5bb3fddb3236ccb094edcc317d6caef95bf03cc"
+    },
+    {
+      "id": "AME-P10-4",
+      "mode": "mobile",
+      "cell": 4,
+      "roster": "AME-P10",
+      "host": "AME-P-M10",
+      "seconds": 3.625,
+      "file": "AME-P10-4.webp",
+      "sha256": "192788bda931d753427a89627c835636e58c6f7dd32b668bc4923fa6685a696f"
+    },
+    {
+      "id": "AME-P10-5",
+      "mode": "mobile",
+      "cell": 5,
+      "roster": "AME-P10",
+      "host": "AME-P-M10",
+      "seconds": 3.625,
+      "file": "AME-P10-5.webp",
+      "sha256": "d9890a784f2dc12a276e52cc2c6b5376974751cee45cdb0fdfe07264b7b0f951"
+    },
+    {
+      "id": "AME-P10-6",
+      "mode": "fixed",
+      "cell": 6,
+      "roster": "AME-P10",
+      "host": "AME-P-M10",
+      "seconds": 3.625,
+      "file": "AME-P10-6.webp",
+      "sha256": "3ce5b4b8c64e7e1c8ef23076749497afd858ea66c0537bb9bed765da0631b730"
+    },
+    {
+      "id": "AME-P10-7",
+      "mode": "mobile",
+      "cell": 7,
+      "roster": "AME-P10",
+      "host": "AME-P-M10",
+      "seconds": 3.625,
+      "file": "AME-P10-7.webp",
+      "sha256": "2d11cf8ac3e2c77f724de76feb0bee6f69c2f97c02edcfdf5074d25a45ad54a4"
+    },
+    {
+      "id": "AME-P10-8",
+      "mode": "mobile",
+      "cell": 8,
+      "roster": "AME-P10",
+      "host": "AME-P-M10",
+      "seconds": 3.625,
+      "file": "AME-P10-8.webp",
+      "sha256": "e6c1c8fa8477b6705639fa0a2c55f021cd9c03d7b92df4cd36511a9e07056425"
+    },
+    {
+      "id": "AME-I10-0",
+      "mode": "fixed",
+      "cell": 0,
+      "roster": "AME-I10",
+      "host": "AME-A-M09",
+      "seconds": 3.625,
+      "file": "AME-I10-0.webp",
+      "sha256": "78a25aa72c13a8745cb7e3717aa70a641cd8e7e65f2551b4e52f10c2316b8922"
+    },
+    {
+      "id": "AME-I10-1",
+      "mode": "mobile",
+      "cell": 1,
+      "roster": "AME-I10",
+      "host": "AME-A-M09",
+      "seconds": 3.625,
+      "file": "AME-I10-1.webp",
+      "sha256": "22118671e8b19d0e47de2015e1e621dab8574e0fd76769dd12a33bd897a69281"
+    },
+    {
+      "id": "AME-I10-2",
+      "mode": "mobile",
+      "cell": 2,
+      "roster": "AME-I10",
+      "host": "AME-A-M09",
+      "seconds": 3.625,
+      "file": "AME-I10-2.webp",
+      "sha256": "0b684bf584a955810e93a2e0328135b3d1e24a057cd1965f0a365282a2fe35b7"
+    },
+    {
+      "id": "AME-I10-3",
+      "mode": "fixed",
+      "cell": 3,
+      "roster": "AME-I10",
+      "host": "AME-A-M09",
+      "seconds": 3.625,
+      "file": "AME-I10-3.webp",
+      "sha256": "bae43ed29cb24100fc8bb5b12b25f13ff3dfaff78835ca49d87a07543dc5c5e4"
+    },
+    {
+      "id": "AME-I10-4",
+      "mode": "mobile",
+      "cell": 4,
+      "roster": "AME-I10",
+      "host": "AME-A-M09",
+      "seconds": 3.625,
+      "file": "AME-I10-4.webp",
+      "sha256": "aada2f1da77a09156ac2c87fb8f21a8dc5be4385f13fd54ea6327963b1f38902"
+    },
+    {
+      "id": "AME-I10-5",
+      "mode": "mobile",
+      "cell": 5,
+      "roster": "AME-I10",
+      "host": "AME-A-M09",
+      "seconds": 3.625,
+      "file": "AME-I10-5.webp",
+      "sha256": "c136d000fca038e3f0271d0002fe4e4e0b5cae5c1de49f98357a2efe7b8cb748"
+    },
+    {
+      "id": "AME-I10-6",
+      "mode": "fixed",
+      "cell": 6,
+      "roster": "AME-I10",
+      "host": "AME-A-M09",
+      "seconds": 3.625,
+      "file": "AME-I10-6.webp",
+      "sha256": "a5717ecf17d7581b1c091622e4f1700474c488c2ac755b703543e23a0f2b5482"
+    },
+    {
+      "id": "AME-I10-7",
+      "mode": "mobile",
+      "cell": 7,
+      "roster": "AME-I10",
+      "host": "AME-A-M09",
+      "seconds": 3.625,
+      "file": "AME-I10-7.webp",
+      "sha256": "c68024c7e8c837ba6a7e6adc2b7adb1582e5c26769e3169b886810b326a8c725"
+    },
+    {
+      "id": "AME-I10-8",
+      "mode": "mobile",
+      "cell": 8,
+      "roster": "AME-I10",
+      "host": "AME-A-M09",
+      "seconds": 3.625,
+      "file": "AME-I10-8.webp",
+      "sha256": "1f8632fa4d1305dea583daa877450f8bca8c7f8342e4690d6b14db04b0b729e5"
+    },
+    {
+      "id": "AME-I07-0",
+      "mode": "fixed",
+      "cell": 0,
+      "roster": "AME-I07",
+      "host": "AME-A-M03",
+      "seconds": 3.625,
+      "file": "AME-I07-0.webp",
+      "sha256": "04d6f8745baa20fd2bb14a241447f412ba5b76e9753cc47389fa8c7a4d98c64b"
+    },
+    {
+      "id": "AME-I07-1",
+      "mode": "mobile",
+      "cell": 1,
+      "roster": "AME-I07",
+      "host": "AME-A-M03",
+      "seconds": 3.625,
+      "file": "AME-I07-1.webp",
+      "sha256": "ca78440fd469b8460ced76433299ca0aff32266c177bd0da785873cbeec552b0"
+    },
+    {
+      "id": "AME-I07-2",
+      "mode": "mobile",
+      "cell": 2,
+      "roster": "AME-I07",
+      "host": "AME-A-M03",
+      "seconds": 3.625,
+      "file": "AME-I07-2.webp",
+      "sha256": "b6eb33357d7d93f28e720ba0002e617c1a2b9bdfaef224286eaa98c94aa877d5"
+    },
+    {
+      "id": "AME-I07-3",
+      "mode": "fixed",
+      "cell": 3,
+      "roster": "AME-I07",
+      "host": "AME-A-M03",
+      "seconds": 3.625,
+      "file": "AME-I07-3.webp",
+      "sha256": "72eaf8bb118f71680c86d327bfad6efffd2a82f327c6c4a6f0e1f25d575f4b90"
+    },
+    {
+      "id": "AME-I07-4",
+      "mode": "mobile",
+      "cell": 4,
+      "roster": "AME-I07",
+      "host": "AME-A-M03",
+      "seconds": 3.625,
+      "file": "AME-I07-4.webp",
+      "sha256": "0405583bd9bf0fcd85cffa978e4d746158806fff5b0dbd9324d52964c9c499ad"
+    },
+    {
+      "id": "AME-I07-5",
+      "mode": "mobile",
+      "cell": 5,
+      "roster": "AME-I07",
+      "host": "AME-A-M03",
+      "seconds": 3.625,
+      "file": "AME-I07-5.webp",
+      "sha256": "13ac34060b2e0d535b65a72bf640701dbe0e1001f028b2503dbd8e3e9e0a0def"
+    },
+    {
+      "id": "AME-I07-6",
+      "mode": "fixed",
+      "cell": 6,
+      "roster": "AME-I07",
+      "host": "AME-A-M03",
+      "seconds": 3.625,
+      "file": "AME-I07-6.webp",
+      "sha256": "d7bff85f823155f8b8738c3eb637b1275e7f3610a5405fc847bd89e980f168d3"
+    },
+    {
+      "id": "AME-I07-7",
+      "mode": "mobile",
+      "cell": 7,
+      "roster": "AME-I07",
+      "host": "AME-A-M03",
+      "seconds": 3.625,
+      "file": "AME-I07-7.webp",
+      "sha256": "16daae4ab959bb3c088583f38b62adb440098b3d0a1bb00115d14c7fab97db28"
+    },
+    {
+      "id": "AME-I07-8",
+      "mode": "mobile",
+      "cell": 8,
+      "roster": "AME-I07",
+      "host": "AME-A-M03",
+      "seconds": 3.625,
+      "file": "AME-I07-8.webp",
+      "sha256": "36b6ba44360ab6fca062bc41d954ed28c6c5026b16ac30ae3e1c1c75d1e36cd9"
+    },
+    {
+      "id": "AME-P08-0",
+      "mode": "fixed",
+      "cell": 0,
+      "roster": "AME-P08",
+      "host": "AME-P-M05",
+      "seconds": 3.625,
+      "file": "AME-P08-0.webp",
+      "sha256": "28b013b73b65ff19a4af864afd67889dab3a7e664dbb6325f5a77c7639fd149c"
+    },
+    {
+      "id": "AME-P08-1",
+      "mode": "mobile",
+      "cell": 1,
+      "roster": "AME-P08",
+      "host": "AME-P-M05",
+      "seconds": 3.625,
+      "file": "AME-P08-1.webp",
+      "sha256": "5a59ac07c5c1ac15f6de3a62cd7a2beabcc518d12dbc077097809d03fbb1e5d5"
+    },
+    {
+      "id": "AME-P08-2",
+      "mode": "mobile",
+      "cell": 2,
+      "roster": "AME-P08",
+      "host": "AME-P-M05",
+      "seconds": 3.625,
+      "file": "AME-P08-2.webp",
+      "sha256": "43dd3c5253f78dce30c32fe1b1f31b5f78af984019dc527bfc37e6da31cee60c"
+    },
+    {
+      "id": "AME-P08-3",
+      "mode": "fixed",
+      "cell": 3,
+      "roster": "AME-P08",
+      "host": "AME-P-M05",
+      "seconds": 3.625,
+      "file": "AME-P08-3.webp",
+      "sha256": "02d30ebdffba9d7fb096d1ab4c8e814cbf178dd3ac74591bcc2065f9300ec732"
+    },
+    {
+      "id": "AME-P08-4",
+      "mode": "mobile",
+      "cell": 4,
+      "roster": "AME-P08",
+      "host": "AME-P-M05",
+      "seconds": 3.625,
+      "file": "AME-P08-4.webp",
+      "sha256": "547ff8c6f26cbf0cdceb6e2c47dd707d4750503bb8edc7723faf4e132456cf29"
+    },
+    {
+      "id": "AME-P08-5",
+      "mode": "mobile",
+      "cell": 5,
+      "roster": "AME-P08",
+      "host": "AME-P-M05",
+      "seconds": 3.625,
+      "file": "AME-P08-5.webp",
+      "sha256": "b86a657abe42442bfde0391caf8be2984fc3e4f77ee19395df603f638d6d39df"
+    },
+    {
+      "id": "AME-P08-6",
+      "mode": "fixed",
+      "cell": 6,
+      "roster": "AME-P08",
+      "host": "AME-P-M05",
+      "seconds": 3.625,
+      "file": "AME-P08-6.webp",
+      "sha256": "9a5649bfbf8f89e2f10987d2f9ecca78ef93fbd9d529904f0673e13a20390762"
+    },
+    {
+      "id": "AME-P08-7",
+      "mode": "mobile",
+      "cell": 7,
+      "roster": "AME-P08",
+      "host": "AME-P-M05",
+      "seconds": 3.625,
+      "file": "AME-P08-7.webp",
+      "sha256": "83de2f3d230ea82da0b55180dd6188a4786f825a73ac872ad37f0c1c52fd6261"
+    },
+    {
+      "id": "AME-P08-8",
+      "mode": "mobile",
+      "cell": 8,
+      "roster": "AME-P08",
+      "host": "AME-P-M05",
+      "seconds": 3.625,
+      "file": "AME-P08-8.webp",
+      "sha256": "a8423bfc315f8554f40930a3febda93439fa933637e1da0b869221183fe3c7c6"
+    },
+    {
+      "id": "gate-closed",
+      "mode": "mobile",
+      "cell": null,
+      "roster": "AME-P08",
+      "host": "AME-P-M05",
+      "seconds": 3.625,
+      "file": "gate-closed.webp",
+      "sha256": "2702ef3213c82b6a21a9931540f1f9b70a75036b28b083e977ca836e6b2b525e"
+    },
+    {
+      "id": "gate-half",
+      "mode": "mobile",
+      "cell": null,
+      "roster": "AME-P08",
+      "host": "AME-P-M05",
+      "seconds": 3.625,
+      "file": "gate-half.webp",
+      "sha256": "b9ecec81fa9d19b79297bcaf20ed82a8d4e898ed31607b9a5d457fa27fa77fa3"
+    },
+    {
+      "id": "gate-open",
+      "mode": "mobile",
+      "cell": null,
+      "roster": "AME-P08",
+      "host": "AME-P-M05",
+      "seconds": 3.625,
+      "file": "gate-open.webp",
+      "sha256": "ee5c2c5dd63a8399646a5a945ba8325f8367a582b79e8aa5ad57c58e2504b68f"
+    },
+    {
+      "id": "boss-volcano-bad-blood-0",
+      "mode": "fixed",
+      "cell": 0,
+      "roster": "boss-volcano-bad-blood",
+      "host": "volcano-bad-blood",
+      "seconds": 3.625,
+      "file": "boss-volcano-bad-blood-0.webp",
+      "sha256": "7186043eca4b488b00d9f7e8fafb92cf9e19446f579f5e2d57a7558859cb1637"
+    },
+    {
+      "id": "boss-volcano-bad-blood-1",
+      "mode": "mobile",
+      "cell": 1,
+      "roster": "boss-volcano-bad-blood",
+      "host": "volcano-bad-blood",
+      "seconds": 3.825,
+      "file": "boss-volcano-bad-blood-1.webp",
+      "sha256": "05a60c0f7495efd649f63071a0c24ab106a0d87b53bcc5141820829bfeccfab8"
+    },
+    {
+      "id": "boss-volcano-bad-blood-2",
+      "mode": "mobile",
+      "cell": 2,
+      "roster": "boss-volcano-bad-blood",
+      "host": "volcano-bad-blood",
+      "seconds": 3.625,
+      "file": "boss-volcano-bad-blood-2.webp",
+      "sha256": "ff979434ada46b0d5c9f7d9ddc14349730e1361cbdbfe2ef5d0b2688bb26a92c"
+    },
+    {
+      "id": "boss-volcano-bad-blood-3",
+      "mode": "fixed",
+      "cell": 3,
+      "roster": "boss-volcano-bad-blood",
+      "host": "volcano-bad-blood",
+      "seconds": 3.625,
+      "file": "boss-volcano-bad-blood-3.webp",
+      "sha256": "58f4c00f757c70f3268811cfa4d06c453018b8c8f2adc39a61fd4ff15c8b57e9"
+    },
+    {
+      "id": "boss-volcano-bad-blood-4",
+      "mode": "mobile",
+      "cell": 4,
+      "roster": "boss-volcano-bad-blood",
+      "host": "volcano-bad-blood",
+      "seconds": 3.825,
+      "file": "boss-volcano-bad-blood-4.webp",
+      "sha256": "d3c0aae493cc80e2fc6013ca2dc7636eaf750ba83533d00cb524d0f70eaeb4d7"
+    },
+    {
+      "id": "boss-volcano-bad-blood-5",
+      "mode": "mobile",
+      "cell": 5,
+      "roster": "boss-volcano-bad-blood",
+      "host": "volcano-bad-blood",
+      "seconds": 3.625,
+      "file": "boss-volcano-bad-blood-5.webp",
+      "sha256": "8f8c6d478081070b0c662301306fc8178b95e77258546de185ef9cfd7b203512"
+    },
+    {
+      "id": "boss-volcano-bad-blood-6",
+      "mode": "fixed",
+      "cell": 6,
+      "roster": "boss-volcano-bad-blood",
+      "host": "volcano-bad-blood",
+      "seconds": 3.625,
+      "file": "boss-volcano-bad-blood-6.webp",
+      "sha256": "aec8f6d6f328625f607e0e0e4e63eb991205a52edf871f13cbc06618d63cb494"
+    },
+    {
+      "id": "boss-volcano-bad-blood-7",
+      "mode": "mobile",
+      "cell": 7,
+      "roster": "boss-volcano-bad-blood",
+      "host": "volcano-bad-blood",
+      "seconds": 3.825,
+      "file": "boss-volcano-bad-blood-7.webp",
+      "sha256": "70328c6b6b2923493d03c76f27cf64168e130e99b2ed3ad09809fb32206380bc"
+    },
+    {
+      "id": "boss-volcano-bad-blood-8",
+      "mode": "mobile",
+      "cell": 8,
+      "roster": "boss-volcano-bad-blood",
+      "host": "volcano-bad-blood",
+      "seconds": 3.625,
+      "file": "boss-volcano-bad-blood-8.webp",
+      "sha256": "b8204ec3b721379ba36357016c93b096827127fe1c460dab620de7f8018a01a8"
+    },
+    {
+      "id": "boss-jungle-vey-0",
+      "mode": "fixed",
+      "cell": 0,
+      "roster": "boss-jungle-vey",
+      "host": "jungle-vey",
+      "seconds": 3.625,
+      "file": "boss-jungle-vey-0.webp",
+      "sha256": "2dbf979d3879e128f7e406d47cbe19d93d3698eb4e609ec8f5fce8e272c16b0e"
+    },
+    {
+      "id": "boss-jungle-vey-1",
+      "mode": "mobile",
+      "cell": 1,
+      "roster": "boss-jungle-vey",
+      "host": "jungle-vey",
+      "seconds": 3.7416666666666667,
+      "file": "boss-jungle-vey-1.webp",
+      "sha256": "3f00ba3cebfe28e15763d31e6ff5f32022d7263144dfeafefa592244c6c1d0f1"
+    },
+    {
+      "id": "boss-jungle-vey-2",
+      "mode": "mobile",
+      "cell": 2,
+      "roster": "boss-jungle-vey",
+      "host": "jungle-vey",
+      "seconds": 3.625,
+      "file": "boss-jungle-vey-2.webp",
+      "sha256": "887ff6ebb9632dbf077a4466935ec324f5a497a207e25222638d79f98f264d5d"
+    },
+    {
+      "id": "boss-jungle-vey-3",
+      "mode": "fixed",
+      "cell": 3,
+      "roster": "boss-jungle-vey",
+      "host": "jungle-vey",
+      "seconds": 3.625,
+      "file": "boss-jungle-vey-3.webp",
+      "sha256": "a9c60208e14a367b9308c86997d85b22252e6eedd4a3af3c770a2e4d70a2743e"
+    },
+    {
+      "id": "boss-jungle-vey-4",
+      "mode": "mobile",
+      "cell": 4,
+      "roster": "boss-jungle-vey",
+      "host": "jungle-vey",
+      "seconds": 3.7416666666666667,
+      "file": "boss-jungle-vey-4.webp",
+      "sha256": "3de0864d232756dabdb704bc7b17872adf1f73dcd809966109fc0f363cfd1f01"
+    },
+    {
+      "id": "boss-jungle-vey-5",
+      "mode": "mobile",
+      "cell": 5,
+      "roster": "boss-jungle-vey",
+      "host": "jungle-vey",
+      "seconds": 3.625,
+      "file": "boss-jungle-vey-5.webp",
+      "sha256": "24ce7864d9b30398219518209631d9a88753c32e0f15c69598736b1088d1db03"
+    },
+    {
+      "id": "boss-jungle-vey-6",
+      "mode": "fixed",
+      "cell": 6,
+      "roster": "boss-jungle-vey",
+      "host": "jungle-vey",
+      "seconds": 3.625,
+      "file": "boss-jungle-vey-6.webp",
+      "sha256": "3c9ada17981bd7473a07f5564d345b8f41a7ec324fc8c5739dfc231f8bfdc1d4"
+    },
+    {
+      "id": "boss-jungle-vey-7",
+      "mode": "mobile",
+      "cell": 7,
+      "roster": "boss-jungle-vey",
+      "host": "jungle-vey",
+      "seconds": 3.7416666666666667,
+      "file": "boss-jungle-vey-7.webp",
+      "sha256": "4229269cdfe1ca17937a33b7ca2ae603e20e854b46e78c8fc30f716faeac0664"
+    },
+    {
+      "id": "boss-jungle-vey-8",
+      "mode": "mobile",
+      "cell": 8,
+      "roster": "boss-jungle-vey",
+      "host": "jungle-vey",
+      "seconds": 3.625,
+      "file": "boss-jungle-vey-8.webp",
+      "sha256": "4888541e74b70def9f1e8668f78a777c1403503ccb719ac085cb5ac3658fb8e3"
+    },
+    {
+      "id": "boss-ice-cryostalker-0",
+      "mode": "fixed",
+      "cell": 0,
+      "roster": "boss-ice-cryostalker",
+      "host": "ice-cryostalker",
+      "seconds": 3.625,
+      "file": "boss-ice-cryostalker-0.webp",
+      "sha256": "e730b71c610e49610a0bb3dde25e22366d514b52e0d0341e6b9a1d00cf3be364"
+    },
+    {
+      "id": "boss-ice-cryostalker-1",
+      "mode": "mobile",
+      "cell": 1,
+      "roster": "boss-ice-cryostalker",
+      "host": "ice-cryostalker",
+      "seconds": 3.625,
+      "file": "boss-ice-cryostalker-1.webp",
+      "sha256": "16429754718304b4c960ef437f9e5dfb0927cd7216c301c1e35a4bb06d6f14c3"
+    },
+    {
+      "id": "boss-ice-cryostalker-2",
+      "mode": "mobile",
+      "cell": 2,
+      "roster": "boss-ice-cryostalker",
+      "host": "ice-cryostalker",
+      "seconds": 3.625,
+      "file": "boss-ice-cryostalker-2.webp",
+      "sha256": "9577b7f795980a0f3be9ff22151c0842de060b17e7c5c38cab4d70f26d4ee725"
+    },
+    {
+      "id": "boss-ice-cryostalker-3",
+      "mode": "fixed",
+      "cell": 3,
+      "roster": "boss-ice-cryostalker",
+      "host": "ice-cryostalker",
+      "seconds": 3.625,
+      "file": "boss-ice-cryostalker-3.webp",
+      "sha256": "1323ed3b076b15fb79889b6d57b3b07fb19a4b2de84966e388b20fc4e301a598"
+    },
+    {
+      "id": "boss-ice-cryostalker-4",
+      "mode": "mobile",
+      "cell": 4,
+      "roster": "boss-ice-cryostalker",
+      "host": "ice-cryostalker",
+      "seconds": 3.625,
+      "file": "boss-ice-cryostalker-4.webp",
+      "sha256": "8906e866b777c35a5ca402d85c761595047cbf8c44b6dc6a3c449ad7ac6f986d"
+    },
+    {
+      "id": "boss-ice-cryostalker-5",
+      "mode": "mobile",
+      "cell": 5,
+      "roster": "boss-ice-cryostalker",
+      "host": "ice-cryostalker",
+      "seconds": 3.625,
+      "file": "boss-ice-cryostalker-5.webp",
+      "sha256": "d35a753e5edb99efcd39259cc5dd262e96ee4840cd19d29bfc89829b144cfb65"
+    },
+    {
+      "id": "boss-ice-cryostalker-6",
+      "mode": "fixed",
+      "cell": 6,
+      "roster": "boss-ice-cryostalker",
+      "host": "ice-cryostalker",
+      "seconds": 3.625,
+      "file": "boss-ice-cryostalker-6.webp",
+      "sha256": "28cc0b5d9c73e3c43d10c616b3f3eb1a2fc928325591cc268c83357e0e66f222"
+    },
+    {
+      "id": "boss-ice-cryostalker-7",
+      "mode": "mobile",
+      "cell": 7,
+      "roster": "boss-ice-cryostalker",
+      "host": "ice-cryostalker",
+      "seconds": 3.625,
+      "file": "boss-ice-cryostalker-7.webp",
+      "sha256": "2fb93b3f34a7f693748994cef821a3bbf43f7a689221b5ec0704fb59590a030b"
+    },
+    {
+      "id": "boss-ice-cryostalker-8",
+      "mode": "mobile",
+      "cell": 8,
+      "roster": "boss-ice-cryostalker",
+      "host": "ice-cryostalker",
+      "seconds": 3.625,
+      "file": "boss-ice-cryostalker-8.webp",
+      "sha256": "df5c89c5410f682a565f27fce75eedc4300de332c90709265b4ce245cc9cfc39"
+    }
+  ]
+}

@@ -190,3 +190,25 @@ test('a narrow off-centre view can change roll around the true sight without exp
   assert.deepEqual(shifted.aimPixels, { x: aim.x * camera.width, y: aim.y * camera.height });
   assert.equal(entry.rotationRadians, .3);
 });
+
+test('the raised thumb clears both native reticles on portrait phones', async () => {
+  const computers = art.filter(e => e.mode === 'wrist-computer');
+  assert.equal(new Set(computers.map(e => e.family)).size, 3);
+  for (const entry of computers) {
+    const alpha = await sharp('public' + entry.src).extractChannel('alpha').raw().toBuffer();
+    for (const camera of [view(390, 638), view(390, 844), view(360, 740)]) for (const y of [.44, .5]) {
+      const centre = { x: .5, y };
+      const frame = pose(entry, camera, { aim: centre, body: centre });
+      checkFrame(frame, camera);
+      const { scale, translateX, translateY, rotationRadians } = frame.transform;
+      const c = Math.cos(rotationRadians), s = Math.sin(rotationRadians);
+      // Sample the projected 36px aperture back into the original alpha channel.
+      for (let dy = -18; dy <= 18; dy++) for (let dx = -18; dx <= 18; dx++) {
+        const u = frame.aimPixels.x + dx - translateX, v = frame.aimPixels.y + dy - translateY;
+        const x = Math.floor((u * c + v * s) / scale), sy = Math.floor((v * c - u * s) / scale);
+        if (x >= 0 && x < entry.width && sy >= 0 && sy < entry.height)
+          assert.ok(alpha[sy * entry.width + x] < 128, entry.id + ' ' + camera.height + ' at ' + y);
+      }
+    }
+  }
+});

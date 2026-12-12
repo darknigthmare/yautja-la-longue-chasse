@@ -173,6 +173,8 @@ import {normalizeHuntAccessibilityV112,DEFAULT_HUNT_GAMEPAD_V112,stepHoldToggles
 import { missionOpeningV78, missionActionTextV78 } from "./missionOpeningV78";
 import presentationStyles from "./HuntCanvas.module.css";
 import { paintHuntEnemyFacingV1, type FpsEnemyImagesV1 } from "./fps/fpsEnemyFacingV1";
+import { paintFpsBossV1 } from "./fps/fpsBossFacingV1";
+import { huntGateLayersV1, mappedHuntGatesV1 } from "./fps/huntGateV1";
 import { huntCrowdSidesV1, paintHuntCrowdBodyV1 } from "./fps/huntCrowdV1";
 import { huntFpsOfferV1, huntFpsRelayMarkerV1, startHuntFpsEncounterV1, stepHuntFpsEncounterV1,
   type HuntFpsOfferV1, type HuntFpsSessionV1 } from "./fps/huntEncountersV1";
@@ -183,6 +185,10 @@ import { huntAmbientShadeV1 } from "./fps/fpsHandLightV1";
 import { huntHandSurfaceV1 } from "./fps/fpsHandSurfaceV1";
 import { drawHuntFpsRockV1, loadHuntFpsReliefV1, type HuntFpsReliefV1 } from "./fps/huntPassageReliefV1";
 import { drawFpsHandsV1, fpsHandsAssetPathsV1, resolveFpsHandsLayoutV1, projectFpsHandsPointV1, type FpsHandsFrameV1 } from "./fps/fpsHandsV1";
+import { fpsImmersionV1, fpsMaskSignalV1, type FpsMaskSignalV1 } from "./fps/fpsImmersionV1";
+import { drawFpsRiteHandsV1 } from "./fps/fpsRiteHandsV1";
+import { FpsMaskEchoV1 } from "./fps/FpsMaskEchoV1";
+import { clearFpsGripV1, observeFpsGripV1 } from "./fps/fpsGripGestureV1";
 import { resolveFpsTargetingPresentationV1 } from "./fps/fpsTargetingPresentationV1";
 import { clearFpsHudBottomOcclusionV1, fpsHandsDiagnosticsV1, fpsHudBottomOcclusionV1,
   measureFpsHudBottomOcclusionV1 } from "./fps/fpsHandsDiagnosticsV1";
@@ -431,6 +437,7 @@ import {
 } from "./systems/worldBlueprints";
 import {
   backgroundPathForBiome,
+  backgroundSourceRectForBiome,
   getWorldScreenAtX,
   worldScreensFor,
   type WorldScreenSector,
@@ -1529,6 +1536,7 @@ function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMar
 type CompanionMeleeReadoutV27 = Pick<ReturnType<typeof evaluateCompanionMeleeV27>, 'reason' | 'cooldownSeconds'>;
 
 interface UiSnapshot {
+  fpsMaskSignalV1?: FpsMaskSignalV1 | null;
   nativePredationBlockedV3?: boolean;
   nativePredationV3?: NativePredationMarkerV3;
   authoredV1?: {
@@ -5046,6 +5054,18 @@ function firstHuntObservation(state: GameState): FirstHuntObservation {
   };
 }
 
+function currentMaskSignalV1(state: GameState, mission: MissionDefinition) {
+  // The clan-war exercise uses Cinder's terrain for a different story.
+  return fpsMaskSignalV1({
+    campaignCinder: mission.id === "volcano-bad-blood" && mission.title === MISSION_BY_ID[mission.id].title &&
+      !state.customLevel && !state.badBloodNativeV3 && !state.nativeBoardingV13,
+    phase: state.phase, range: WRISTCOMP_SCAN.signatures.traceRange, player: state.player, nodes: state.scanNodes,
+    busy: !!state.huntRites.operation || !!state.riteMenuCorpseId || state.trophyExtracting ||
+      !!sampleMedicompV270(state.player.medicompTreatment) || !!state.scoutTargetV4?.selecting ||
+      (state.bossMechanics.missionId === "volcano-bad-blood" && state.bossMechanics.purgeSeconds !== null),
+  });
+}
+
 function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
   const objective = currentObjective(state, mission);
   const bossPhase = activeBossPhase(mission, state.boss);
@@ -5072,6 +5092,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     enemyBrains: state.aiBrains, covers: companionCoversV27,
   };
   return {
+    fpsMaskSignalV1: currentMaskSignalV1(state, mission),
     nativePredationBlockedV3: state.nativePredationBlockedV3,
     nativePredationV3: state.badBloodNativeV3,
     ...(state.customLevel?.authoredScene ? { authoredV1: {
@@ -8238,7 +8259,22 @@ function drawNativeHuntEnemyV1(context: CanvasRenderingContext2D, enemy: EnemySt
     const captureProfile = state.reserveCaptureV2?.config.actorId === enemy.id
       ? reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId) : null;
     const skullStudy = state.customLevel?.skullAnalogueV6?.skullId;
-    // Keep bespoke scripted actions, bosses and deaths on their own native
+    if (firstPerson && enemy.alive && (enemy.boss || enemy.authoredRosterIdV1 === "AME-I07") &&
+        !state.badBloodNativeV3 && !captureProfile && !skullStudy &&
+        (!authoredActor || authoredActorSpriteV1(authoredActor, enemy, state.elapsed).src === authoredActor.sprite.src)) {
+      const bottom = enemy.y + enemy.height, center = enemy.x + enemy.width / 2;
+      const windup = mission.boss.attacks.find(a => a.id === enemy.pendingAttackId)?.telegraphMs ?? 900;
+      // Authored duels expose their own animation clock. For the other bosses
+      // the action already emitted a timestamped event in the native simulation.
+      const lastAction = enemy.authoredActorIdV1 ? undefined : state.noiseEvents.findLast(event =>
+        event.sourceId === enemy.id && (event.kind === "weapon" || event.kind === "hazard"))?.createdAtSeconds;
+      if (paintFpsBossV1(context, enemy.authoredRosterIdV1 ?? enemy.archetype, enemy, {
+        facing: state.player.facing, seconds: state.elapsed, windup: windup / 1000, reducedMotion, lastAction,
+        grounded: Math.abs(bottom - state.world.floorY) <= 3 || state.world.platforms.some(platform =>
+          center >= platform.x && center <= platform.x + platform.width && Math.abs(bottom - platform.y) <= 3),
+      }, enemy.boss ? Math.max(.18, state.bossThermalVisibility) : 1, assets.fpsEnemyViewsV1 ??= {}, loadImage)) return;
+    }
+    // Keep bespoke scripted actions, unregistered bosses and deaths on their own native
     // art. A missing directional source must never replace a roster identity.
     if (firstPerson && enemy.alive && !enemy.boss && !captureProfile && !skullStudy &&
         (!authoredActor || authoredActorSpriteV1(authoredActor, enemy, state.elapsed).src === authoredActor.sprite.src)) {
@@ -8633,7 +8669,7 @@ function drawNativeHuntPurgeConsoleV1(context: CanvasRenderingContext2D, console
 
 function nativeHuntFpsUnavailableV1(mission: MissionDefinition, level?: HuntCustomLevelV1 | null,
   boarding = false, predation = false): string | null {
-  return huntFirstPersonUnavailableV1({ primitives: !!level?.terrain?.primitives?.length,
+  return huntFirstPersonUnavailableV1({ primitives: !!level?.terrain?.primitives?.length && !mappedHuntGatesV1(level),
     waters: !!level?.terrain?.waters?.length, shipInterior: !!level?.shipInterior || boarding,
     mounts: !!level?.mounts, bossMotion: !!level?.bossMotion,
     // Cinder's optional forge branch is explicitly mapped by native device callbacks below.
@@ -8690,13 +8726,16 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
   const p = state.player, zoom = p.maskOn && appearance.biomaskId ? presentation.zoom ?? 1 : 1;
   const camera = huntFirstPersonCameraV1(p, context.canvas.width, context.canvas.height, zoom);
   const eye = { x: camera.x, y: camera.eyeY };
-  const hidden = (point: HuntFpsPointV1) => huntStructuralBarrierV94(eye, point, state.world.platforms) ||
+  const gates = state.customLevel?.terrain?.primitives?.length ? huntGateLayersV1(state.customLevel, state.customTerrainV1?.state,
+    camera, state.world.floorY, state.elapsed, reducedMotion, assets.fpsEnemyViewsV1 ??= {}, loadImage) : null;
+  const hidden = (point: HuntFpsPointV1) => !!gates?.blocks(point) || huntStructuralBarrierV94(eye, point, state.world.platforms) ||
     state.world.covers.some(cover => !state.brokenPillarIds.has(cover.id) && sweptProjectileImpactTime(eye, point, 0, cover) !== null);
   const actors: HuntFpsActorV1[] = [...state.enemies, state.boss].filter(enemy => enemy.active &&
     (enemy.alive || enemy.deathAnimation > 0) && !state.huntRites.corpses.some(c => c.id === enemy.id && !c.erased))
     .map(enemy => ({ id: enemy.id, x: enemy.x, y: enemy.y, width: enemy.width, height: enemy.height,
       hostile: true, alive: enemy.alive, occluded: hidden({ x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 }),
       paint: (ctx, side) => drawNativeHuntEnemyV1(ctx, enemy, state, mission, assets, reducedMotion, true, side) }));
+  if (gates) actors.push(...gates.actors);
   if (actors.length > 1) {
     const sides = huntCrowdSidesV1(camera, actors, state.boss.id);
     for (const actor of actors) actor.side = sides.get(actor.id);
@@ -8980,6 +9019,7 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
   const activeItem: FpsActiveItemV1 = gearId && !swing ? { kind: "gear", id: gearId }
     : { kind: "weapon", id: handsWeapon.id, modelId: handsModelId, state: stateForWeapon(handsWeapon.id) };
   const treatment = p.medicompTreatment;
+  const medicomp = sampleMedicompV270(treatment, { reducedMotion });
   const timedGesture = handsWeapon.id === "yautja-bow" || handsModelId === "oni-chain-whip-phg";
   const release = timedGesture && !reducedMotion ? nativeFpsRangedGestureV1.get(state) : null;
   const rangedGesture = release && release.modelId === (handsModelId ?? null) && state.elapsed >= release.at && state.elapsed - release.at < .50
@@ -8996,7 +9036,13 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
         return Math.max(light, 1 - Math.hypot(projectile.x - eye.x, projectile.y - eye.y) / 170);
       }, 0) },
     activeItem, targetingPose, vanishingPoint: { x: .5, y: camera.horizon / camera.height },
-    medicalAction: treatment && sampleMedicompV270(treatment) ? { kind: "medicomp",
+    immersion: fpsImmersionV1({ health: p.health, reducedMotion, medical: medicomp,
+      trophy: state.trophyExtracting ? state.trophyRitual : null,
+      cueMeter: !state.trophyRitual ? 0 : state.huntAccessibility?.ritualTiming === "unlimited"
+        ? Math.min(.5, state.trophyRitual.cueElapsedSeconds * .8)
+        : trophyRitualMeterV112(state.trophyRitual, state.huntAccessibility?.ritualTiming),
+      rites: state.huntRites, duration: riteOperationSecondsV77 }),
+    medicalAction: treatment && medicomp ? { kind: "medicomp",
       phase: treatment.phase === "preparation" ? "prepare" : "apply",
       progress: clamp(1 - treatment.remainingSeconds / MEDICOMP_PHASE_SECONDS[treatment.phase], 0, 1) } : null,
     aim: { ...(targetingPose.aimNormalized ?? (fireProjection ? { x: fireProjection.x / camera.width, y: fireProjection.y / camera.height } : { x: .5, y: camera.horizon / camera.height })),
@@ -9006,7 +9052,22 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     held: gearId && !swing ? !(["audio-decoy", "snare", "motion-sensor"].includes(gearId) &&
       state.arsenal.slots[selectedSlot!].charges === 0 && !gearAttack)
       : !(handsWeapon.id === weapon.id && ["combistick", "smart-disc", "shuriken"].includes(handsWeapon.id) && p.weaponAmmo[p.activeWeaponSlot] === 0) };
+  hands.gesture = observeFpsGripV1(state, hands, !!swing || p.health <= 0);
+  const ground = state.customLevel?.materials?.ground ?? state.customLevel?.materials?.ledge;
+  const forest = ground ? ground === "jungle-wood" || ground === "marsh-root"
+    : !state.customLevel && (mission.biome === "jungle" || mission.biome === "swamp");
+  const stacked = !assets.customBackdropV1 && mission.biome === "jungle" && mission.presentation?.backgroundLayout !== "single";
   return { camera, seconds: state.elapsed, floorY: state.world.floorY, palette: mission.palette,
+    scenery: {
+      backdropBand: stacked ? backgroundSourceRectForBiome(mission.biome, getWorldScreenAtX(mission.id, camera.x).layers.background.band) : undefined,
+      placements: state.customLevel ? [] : [environmentDecorPlacementsForMission(mission.id, "world-back"), environmentDecorPlacementsForMission(mission.id, "actor-occluder")],
+      images: assets.environmentProps, pits: state.world.pits, ferns: forest ? assets.foregroundFerns : null, trunks: forest ? assets.treeTrunk : null,
+      root: assets.platformRoot, stone: assets.platformStone, metal: assets.platformExpedition,
+      platformImage: state.customLevel ? undefined : id => {
+        const placement = environmentGameplayPropForGeometryId(mission.id, id, encounterRun);
+        return placement?.asset.role === "platform" ? environmentPropImage(assets, placement.asset) : null;
+      },
+    },
     materials: state.customLevel?.materials, relief: assets.fpsReliefV1, passageWidth: state.world.width,
     backdropParallax: state.customLevel?.backdrop?.imageParallax ?? .06,
     backdrop: assets.customBackdropV1 ?? assets.background, groundTexture: assets.fpsGroundV1, platforms: state.world.platforms, actors, segments, hands,
@@ -9019,7 +9080,8 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     markers: [...markers, { x: state.world.extraction.x, y: state.world.floorY - 38, label: state.phase === 'extraction' ? 'EXTRACTION' : 'ISSUE' },
       ...state.scanNodes.filter(node => !node.scanned).map(node => ({ ...node, label: 'RELEVÉ' })),
       ...state.recoveryNodes.filter(node => !node.recovered).map(node => ({ ...node, label: 'RÉCUPÉRATION' })),
-      ...state.regularTrophyDrops.filter(drop => !drop.collected).map(drop => ({ x: drop.x, y: drop.y, label: drop.name + ' · [E]' }))],
+      ...state.regularTrophyDrops.filter(drop => !drop.collected && (!state.trophyExtracting || state.regularTrophyDropId !== drop.id))
+        .map(drop => ({ x: drop.x, y: drop.y, label: drop.name + ' · [E]' }))].filter(marker => !gates?.blocks(marker)),
     aim, mode: presentation.mode, maskOn: p.maskOn && !!appearance.biomaskId,
     vision: effectiveVisionMode(getSessionVisionMode(state), p.maskOn), health: p.health, maxHealth: p.maxHealth,
     energy: p.energy, maxEnergy: p.maxEnergy, ammo: heldAmmo, weapon: heldName,
@@ -9036,10 +9098,11 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
       worn: p.maskOn && !!appearance.biomaskId, vision: effectiveVisionMode(getSessionVisionMode(state), p.maskOn),
       zoom, fixed: presentation.mode === "fixed", reticle: fireProjection ?? aim, health: p.health, maxHealth: p.maxHealth,
       energy: p.energy, maxEnergy: p.maxEnergy, stamina: p.stamina, maxStamina: p.maxStamina,
-      weaponName: heldName, ammo: heldAmmo,
-      charge: !gearId && profile.canCharge ? equippedCharge : null,
-      chargeWeapon: !gearId && weapon.id === "plasma-caster" ? "plasma-caster" : undefined,
-      heat: !gearId && profile.heatPerUse > 0 && mechanism ? clamp(mechanism.heat / 100, 0, 1) : null, cloaked: p.cloaked,
+      weaponName: hands.immersion ? hands.immersion.kind === "medicomp" ? "Médicomp" : "Rite de chasse" : heldName,
+      ammo: hands.immersion ? hands.immersion.kind === "medicomp" ? p.medicomps : null : heldAmmo,
+      charge: !hands.immersion && !gearId && profile.canCharge ? equippedCharge : null,
+      chargeWeapon: !hands.immersion && !gearId && weapon.id === "plasma-caster" ? "plasma-caster" : undefined,
+      heat: !hands.immersion && !gearId && profile.heatPerUse > 0 && mechanism ? clamp(mechanism.heat / 100, 0, 1) : null, cloaked: p.cloaked,
       laser: { active: laserActive, colors: [laserColor, laserColor, laserColor] },
       plasmaLock, targetingPose,
       aimDistance },
@@ -9047,7 +9110,15 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
       label: state.trophyRitual.phase === 'ready' ? 'RITE · OBSERVEZ LE GESTE' : 'RITE · CONFIRMEZ AU BON INSTANT',
       meter: trophyRitualMeterV112(state.trophyRitual, state.huntAccessibility?.ritualTiming), errors: state.trophyRitual.mistakes,
     } : undefined,
-    drawHands: ctx => drawFpsHandsV1(ctx, hands, path => assets.fpsHandsV1?.[path] ?? null) };
+    drawHands: ctx => {
+      const image = (path: string) => assets.fpsHandsV1?.[path] ?? null;
+      let trophy: HTMLImageElement | null | undefined;
+      if (hands.immersion?.cue && canContinueTrophyHarvestV111(state)) {
+        const drop = state.regularTrophyDrops.find(item => item.id === state.regularTrophyDropId);
+        trophy = drop ? assets.enemyTrophies?.[drop.claim.definitionId] : assets.campaignTrophies?.[mission.trophy.id];
+      }
+      if (!drawFpsRiteHandsV1(ctx, hands, image, trophy)) drawFpsHandsV1(ctx, hands, image);
+    } };
 }
 
 function renderGame(
@@ -9068,7 +9139,8 @@ function renderGame(
     // Defer this material until the first passage, outside normal mission loading.
     if (assets.fpsGroundV1 === undefined) {
       assets.fpsGroundV1 = null;
-      assets.fpsReliefV1 = loadHuntFpsReliefV1(state.customLevel?.materials, ENVIRONMENT_PROP_AVAILABLE_RUNTIME_ASSETS, loadImage);
+      assets.fpsReliefV1 = loadHuntFpsReliefV1(state.customLevel?.materials, ENVIRONMENT_PROP_AVAILABLE_RUNTIME_ASSETS, loadImage,
+        !state.customLevel && mission.biome === "volcano");
       void loadImage("/game/assets/fps/terrain-v1/surface.png").then(image => { assets.fpsGroundV1 = image; });
     }
     const spectral = createVisionCanvasContext(context, effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn));
@@ -17972,7 +18044,12 @@ function stepHuntSimulation(
   if (state.supportExitPromptV2) state.paused = true;
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
-  if (input.firstPersonFixedV1) for (const action of HUNT_FIXED_POST_ACTIONS_V1) input.pressed.delete(action as Action);
+  if (input.firstPersonFixedV1) for (const action of HUNT_FIXED_POST_ACTIONS_V1) {
+    // The ritual consumes directional edges as glyphs. Held motion remains
+    // disabled at a fixed post, including on the tick the ritual finishes.
+    if (state.trophyExtracting && state.trophyRitual?.status === "active" && (action === "left" || action === "right")) continue;
+    input.pressed.delete(action as Action);
+  }
   if (wasPaused || interruption || input.pressed.has("pause")) {
     clearHuntScoutTargetV4(state);
     input.gamepadHoundOrderV147 = null;
@@ -18755,6 +18832,8 @@ export default function HuntCanvas({
   const firstPersonUnavailableV1 = nativeHuntFpsUnavailableV1(mission, frozenCustomLevel, isShipBoardingHost, !!frozenNativePredationV3);
   const firstPersonPresentationRefV1 = useRef<NativeHuntFpsPresentationV1>({ mode: "classic", pointer: null });
   const firstPersonChoiceRefV1 = useRef<(mode: HuntFirstPersonModeV1) => void>(() => undefined);
+  const [maskReadingV1, setMaskReadingV1] = useState<FpsMaskSignalV1 | null>(null);
+  const readMaskRefV1 = useRef<() => void>(() => undefined);
   const [fpsEncounterV1, setFpsEncounterV1] = useState<HuntFpsOfferV1 | HuntFpsSessionV1 | null>(null);
   const activeEncounterV1 = fpsEncounterV1 && "origin" in fpsEncounterV1 ? fpsEncounterV1 : null;
   const fpsEncounterChoiceRefV1 = useRef<(offer: HuntFpsOfferV1 | null) => void>(() => undefined);
@@ -19159,6 +19238,7 @@ export default function HuntCanvas({
         setFirstPersonNoticeV1("Le poste demande un appui immobile, hors corde, monture et transition. Immobilisez-vous puis ouvrez de nouveau la pause."); return;
       }
       setFirstPersonNoticeV1("");
+      if (mode === "classic") clearFpsGripV1(game);
       firstPersonPresentationRefV1.current = { mode, pointer: null, zoom: mode === "classic" ? 1 : firstPersonPresentationRefV1.current.zoom ?? 1,
         gearSlot: mode === "classic" ? null : firstPersonPresentationRefV1.current.gearSlot };
       setFirstPersonZoomV1(firstPersonPresentationRefV1.current.zoom ?? 1);
@@ -19173,6 +19253,7 @@ export default function HuntCanvas({
     // Transient for this mount only, including after a checkpoint restore.
     let encounterV1: HuntFpsSessionV1 | null = null;
     const heldWavesV1 = new Set<string>();
+    setMaskReadingV1(null);
     const publishEncounterV1 = () => {
       const blocked = nativeHuntFpsUnavailableV1(mission, game.customLevel, !!game.nativeBoardingV13, !!game.badBloodNativeV3)
         || game.scoutTargetV4?.selecting || postTransitionV1();
@@ -20086,6 +20167,7 @@ export default function HuntCanvas({
     input.scoutCommandV1 = null;
       game.paused = !game.paused;
       stopMimicryPreviewV277();
+      if (!game.paused) setMaskReadingV1(null);
       if (game.paused) stopVocals();
       if (!game.paused) {
         input.gamepadHeld.clear();
@@ -20099,6 +20181,14 @@ export default function HuntCanvas({
       publishEncounterV1();
       setUi(snapshot(game, mission));
       emitPersistence(persistHuntRef.current);
+    };
+    readMaskRefV1.current = () => {
+      if (game.paused || !assetsLoaded || openingActive || externallyPausedRef.current || !runtimeAppearance.biomaskId ||
+          firstPersonPresentationRefV1.current.mode === "classic") return;
+      const signal = currentMaskSignalV1(game, mission);
+      if (!signal) return;
+      togglePauseRef.current();
+      if (game.paused) setMaskReadingV1(signal);
     };
     reportFailureRef.current = () => {
       if (game.badBloodNativeV3) { finishNativePredationV3(game, "failed"); return; }
@@ -20414,6 +20504,7 @@ export default function HuntCanvas({
             weaponChargeSeconds: game.player.weaponChargeSeconds,
             medicompTreatment: game.player.medicompTreatment ? { ...game.player.medicompTreatment } : null,
             medicalAction: view.hands?.medicalAction ? { ...view.hands.medicalAction } : null,
+            immersion: view.hands?.immersion ? { ...view.hands.immersion } : null,
             grips: view.hands ? fpsHandsDiagnosticsV1(view.hands, view.camera.width, view.camera.height) : null,
             bore: (() => { if (!view.hands) return []; const layout = resolveFpsHandsLayoutV1(view.hands, view.camera.width, view.camera.height);
               return layout.items.filter(item => item.boreRear && item.muzzle).map(item => ({ id: item.visual.id,
@@ -20579,6 +20670,7 @@ export default function HuntCanvas({
       }
       if (game.paused !== lastObservedPaused) {
         lastObservedPaused = game.paused;
+        if (!game.paused) setMaskReadingV1(null);
         emitPersistence(persistHuntRef.current);
       } else if (
         capturePersistenceKeyV2() !== lastCapturePersistenceKeyV2 ||
@@ -20630,6 +20722,7 @@ export default function HuntCanvas({
     return () => {
       alive = false;
       firstPersonChoiceRefV1.current = () => undefined;
+      readMaskRefV1.current = () => undefined;
       fpsEncounterChoiceRefV1.current = () => undefined;
       firstPersonOpticsRefV1.current = () => undefined;
       canvas.removeEventListener("wheel", onFirstPersonWheelV1);
@@ -21213,6 +21306,12 @@ export default function HuntCanvas({
         </button>
         <span data-hunt-fps-progress={activeEncounterV1?.stage}>{activeEncounterV1?.progress ??
           (fpsEncounterV1 ? `${fpsEncounterV1.title} · ${fpsEncounterV1.blocked ?? "Pause"}` : "Passage · hauteur réelle")}</span>
+        {ui.fpsMaskSignalV1 && maskAvailable && !huntDialogOpen &&
+          <button type="button" data-hunt-fps-memory-open={ui.fpsMaskSignalV1.id}
+            onClick={() => readMaskRefV1.current()}>Lire le biomask · marque {ui.fpsMaskSignalV1.number}</button>}
+        {frozenCustomLevel?.restrictions?.medicomp !== false && (treatment || ui.health < ui.maxHealth && ui.medicomps > 0) &&
+          <button type="button" data-hunt-fps-heal disabled={ui.paused || ui.health <= 0 || !!ui.trophyCue}
+            onClick={() => pressAction("heal")}>{medicompLabel} · {controlActionShortcut("hunt.heal", activeBindings)}</button>}
         <label>En main <select aria-label="Objet tenu en FPS" value={firstPersonGearV1 ?? "weapon"}
           disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished"}
           onChange={event => { const slot = event.target.value === "weapon" ? null : Number(event.target.value) as 0 | 1;
@@ -21373,7 +21472,12 @@ export default function HuntCanvas({
         {!ui.nativePredationBlockedV3 && !externallyPaused && !ui.supportExitPromptV2 && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
           <HuntViewportDialogV79>
           <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
-            <div
+            {maskReadingV1 && ui.fpsMaskSignalV1?.id === maskReadingV1.id
+              ? <div ref={huntDialogRef} role="dialog" aria-modal="true" tabIndex={-1} aria-labelledby="hunt-memory-title">
+                  <FpsMaskEchoV1 signal={maskReadingV1} appearance={appearance} weaponId={weapon.id}
+                    fallback={backgroundPath(mission)} onReturn={() => togglePauseRef.current()} />
+                </div>
+              : <div
               ref={huntDialogRef}
               role="dialog"
               aria-modal="true"
@@ -21513,7 +21617,7 @@ export default function HuntCanvas({
                   fieldPin={ui.wristcomp.pin}
                 />
               </>}
-            </div>
+            </div>}
           </div>
           </HuntViewportDialogV79>
         ) : null}

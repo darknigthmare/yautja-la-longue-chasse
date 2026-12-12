@@ -24,8 +24,17 @@ interface EncounterWorld {
   bossMechanics: BossMechanicState;
 }
 
+const authoredDuels = [
+  { objective: "AME-A-M08-step-04", id: "court-duel", title: "Duel du Champion à vue nue" },
+  { objective: "AME-P-M10-step-03", id: "ash-duel", title: "Duel du Prétendant de cendre" },
+  { objective: "AME-P-M05-step-04", id: "tunnel-duel", title: "Le Maître des tunnels" },
+  { objective: "AME-A-M03-step-04", id: "quarry-duel", title: "L’Assaillant de la carrière" },
+  { objective: "AME-A-M09-step-04", id: "regent-duel", title: "Le Régent de la fosse" },
+] as const;
+type DuelId = typeof authoredDuels[number]["id"] | "forge-duel" | "alpha-duel";
+
 export interface HuntFpsOfferV1 {
-  id: "corniche-patrol" | "towpath-relay" | "brood-watch" | "court-duel" | "ash-duel" | "forge-duel";
+  id: "corniche-patrol" | "towpath-relay" | "brood-watch" | DuelId;
   stage: "patrol" | "beacon" | "traces" | "relay" | "escort" | "swarm" | "approach" | "duel";
   title: string;
   mode: "mobile" | "fixed";
@@ -69,7 +78,7 @@ function broodOffer(game: EncounterWorld, held: ReadonlySet<string>): HuntFpsOff
   return null;
 }
 
-function duel(game: EncounterWorld, id: "court-duel" | "ash-duel" | "forge-duel", title: string): HuntFpsOfferV1 | null {
+function duel(game: EncounterWorld, id: DuelId, title: string): HuntFpsOfferV1 | null {
   const boss = game.boss;
   if (!boss.active || !boss.alive || boss.health <= 0 || game.phase !== "target") return null;
   const ahead = (center(boss) - center(game.player)) * game.player.facing;
@@ -111,7 +120,7 @@ export function huntFpsOfferV1(game: EncounterWorld, held: ReadonlySet<string>):
   if (!level) return game.bossMechanics.missionId === "volcano-bad-blood" && game.bossMechanics.purgeSeconds === null
     ? duel(game, "forge-duel", "Duel de la forge") : null;
   if (game.world.missionId === "ice-cryostalker" && /^queen-descent-action-[0-9a-f]+(?:-r\d+)?$/.test(level.id))
-    return broodOffer(game, held);
+    return broodOffer(game, held) ?? duel(game, "alpha-duel", "L’Alpha du troisième palier");
   const scene = level.authoredScene;
   if (!scene || !game.authoredRuntimeV1) return null;
   const objective = scene.objectives.find(step => huntAuthoredObjectiveAvailableV1(step, game.completedObjectives));
@@ -136,12 +145,11 @@ export function huntFpsOfferV1(game: EncounterWorld, held: ReadonlySet<string>):
         progress: `${scan ? `Traces ${objective.sites.length - pending.length}/${objective.sites.length}` : "Borne"} · ${hint}` };
     }
     case "AME-P-M04-step-04": return relayOffer(game);
-    case "AME-A-M08-step-04":
-    case "AME-P-M10-step-03":
-      if (!objective.targetActorIds.includes(game.boss.id)) return null;
-      return scene.missionKey === "AME-A-M08"
-        ? duel(game, "court-duel", "Duel du Champion à vue nue") : duel(game, "ash-duel", "Duel du Prétendant de cendre");
-    default: return null;
+    default: {
+      const match = authoredDuels.find(d => d.objective === objective.id);
+      if (!match || !objective.targetActorIds.includes(game.boss.id)) return null;
+      return duel(game, match.id, match.title);
+    }
   }
 }
 
@@ -184,7 +192,8 @@ export function stepHuntFpsEncounterV1(game: EncounterWorld, session: HuntFpsSes
   }
   const offer = huntFpsOfferV1(game, held);
   if (offer?.id === session.id) return { ...session, ...offer };
-  const last = { "corniche-patrol": "AME-P-M01-step-03", "court-duel": "AME-A-M08-step-04",
-    "ash-duel": "AME-P-M10-step-03", "forge-duel": "defeat-bad-blood" }[session.id];
-  return game.completedObjectives.has(last) ? "complete" : "interrupted";
+  const last = session.id === "corniche-patrol" ? "AME-P-M01-step-03"
+    : session.id === "forge-duel" ? "defeat-bad-blood" : session.id === "alpha-duel" ? "defeat-cryostalker"
+    : authoredDuels.find(d => d.id === session.id)?.objective;
+  return last && game.completedObjectives.has(last) ? "complete" : "interrupted";
 }

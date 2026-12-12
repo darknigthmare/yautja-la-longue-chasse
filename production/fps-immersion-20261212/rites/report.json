@@ -1,0 +1,254 @@
+{
+  "entry": "tests/browser/fps-rites-20261212.fixture.tsx",
+  "head": "4036b7c6820b5d45c47dc42858676ec5878cb4a7",
+  "scope": "Actual HuntCanvas inputs. The rite lane is a pre-mount synthetic encounter with one stationary V7 drone. Memory uses Cinder-12. Unlimited glyph timing, reduced gore, local defaults, no campaign result.",
+  "bundles": {
+    "/host.js": "e734faf219ea13062b9bb051ca17489ab7c5f97f8c3ae2e7e1178252e0a8828d",
+    "/host.css": "c01c5b7ec9c3ed08ea88da87f16f197599ed1cad9c5959442d5af4286ac376d0"
+  },
+  "captures": [
+    {
+      "file": "medicomp-open.png",
+      "sha256": "10694bcfb3c6a49eac320249dbd8a3760be0ea03c8f2ea01f342b2892f515327",
+      "state": {
+        "x": 460.0525562251907,
+        "hp": 155,
+        "max": 160,
+        "stock": 3,
+        "mask": true,
+        "time": 5.116666666666654,
+        "mode": "mobile",
+        "paused": false,
+        "signal": 561,
+        "scanned": false,
+        "enemy": {
+          "x": 876.6715033106458,
+          "hp": 25,
+          "active": true,
+          "alive": true,
+          "id": "xeno-drone"
+        },
+        "stage": {
+          "kind": "medicomp",
+          "phase": "draw-tool",
+          "label": "Retrait de la pince",
+          "progress": 0.2105263157894739,
+          "gesture": 0,
+          "reducedMotion": false
+        },
+        "objectives": [],
+        "scans": 0,
+        "message": "Impact subi : -5 intégrité"
+      }
+    },
+    {
+      "file": "medicomp-contact.png",
+      "sha256": "dcb912dec4adfe8b7e5f0587b07da328d3bd3d190fd7507df6be35ea63c470d6",
+      "state": {
+        "x": 460.0525562251907,
+        "hp": 155,
+        "max": 160,
+        "stock": 2,
+        "mask": true,
+        "time": 5.866666666666651,
+        "mode": "mobile",
+        "paused": false,
+        "signal": 561,
+        "scanned": false,
+        "enemy": {
+          "x": 876.6715033106458,
+          "hp": 25,
+          "active": true,
+          "alive": true,
+          "id": "xeno-drone"
+        },
+        "stage": {
+          "kind": "medicomp",
+          "phase": "close-wound",
+          "label": "Fermeture de la blessure",
+          "progress": 0.6052631578947368,
+          "gesture": 1,
+          "reducedMotion": false
+        },
+        "objectives": [],
+        "scans": 0,
+        "message": "Impact subi : -5 intégrité"
+      }
+    },
+    {
+      "file": "trophy-cue.png",
+      "sha256": "c89e405e37192f4754a9b25a83022ab34db2f4fb9ff4e8cd9334a2cd74a7cc28",
+      "state": {
+        "x": 813.3989575585398,
+        "hp": 160,
+        "max": 160,
+        "stock": 2,
+        "mask": true,
+        "time": 11.983333333333508,
+        "mode": "fixed",
+        "paused": false,
+        "signal": 561,
+        "scanned": false,
+        "enemy": {
+          "x": 902.4011999307753,
+          "hp": 0,
+          "active": true,
+          "alive": false,
+          "id": "xeno-drone"
+        },
+        "drop": 943.4011999307753,
+        "accepted": 0,
+        "stage": {
+          "kind": "rite",
+          "phase": "cue",
+          "cue": "melee",
+          "steps": 3,
+          "reducedMotion": false,
+          "label": "Glyphe · Lames",
+          "progress": 0,
+          "gesture": 0.18666666666666543
+        },
+        "objectives": [],
+        "scans": 0,
+        "message": "Prise secondaire : Dôme crânien. Observe puis suis les trois glyphes."
+      }
+    },
+    {
+      "file": "trophy-response.png",
+      "sha256": "a869e2485d5512b747b90a201b1f9227de151b972bb69415a493b891a3ffd3ee",
+      "state": {
+        "x": 813.3989575585398,
+        "hp": 160,
+        "max": 160,
+        "stock": 2,
+        "mask": true,
+        "time": 12.883333333333553,
+        "mode": "fixed",
+        "paused": false,
+        "signal": 561,
+        "scanned": false,
+        "enemy": {
+          "x": 902.4011999307753,
+          "hp": 0,
+          "active": true,
+          "alive": false,
+          "id": "xeno-drone"
+        },
+        "drop": 943.4011999307753,
+        "accepted": 1,
+        "stage": {
+          "kind": "rite",
+          "phase": "cue",
+          "cue": "right",
+          "steps": 3,
+          "reducedMotion": false,
+          "label": "Glyphe · Droite",
+          "progress": 0.3333333333333333,
+          "gesture": 0.36
+        },
+        "objectives": [],
+        "scans": 0,
+        "message": "Prise secondaire : Dôme crânien. Observe puis suis les trois glyphes."
+      }
+    },
+    {
+      "file": "trophy-response-controls.png",
+      "sha256": "9104e331e909c34649703ada1ca97122dca6f4f5e37311d447eea14b447e9096",
+      "state": {
+        "x": 813.3989575585398,
+        "hp": 160,
+        "max": 160,
+        "stock": 2,
+        "mask": true,
+        "time": 14.016666666666943,
+        "mode": "fixed",
+        "paused": false,
+        "signal": 561,
+        "scanned": false,
+        "enemy": {
+          "x": 902.4011999307753,
+          "hp": 0,
+          "active": true,
+          "alive": false,
+          "id": "xeno-drone"
+        },
+        "drop": 943.4011999307753,
+        "accepted": 1,
+        "stage": {
+          "kind": "rite",
+          "phase": "cue",
+          "cue": "right",
+          "steps": 3,
+          "reducedMotion": false,
+          "label": "Glyphe · Droite",
+          "progress": 0.3333333333333333,
+          "gesture": 0.5
+        },
+        "objectives": [],
+        "scans": 0,
+        "message": "Prise secondaire : Dôme crânien. Observe puis suis les trois glyphes."
+      }
+    },
+    {
+      "file": "cinder-echo.png",
+      "sha256": "86ce9df0247923ab5ff5a2a363f8a8fced65e9e2e064bebde9201814b6668772",
+      "state": {
+        "x": 644.9458354801393,
+        "hp": 160,
+        "max": 160,
+        "stock": 3,
+        "mask": true,
+        "time": 3.5333333333333257,
+        "mode": "mobile",
+        "paused": true,
+        "signal": 924,
+        "scanned": true,
+        "enemy": {
+          "x": 1400.272727855447,
+          "hp": 64.35,
+          "active": true,
+          "alive": true,
+          "id": "cinder-12--volcanic-ashmaw"
+        },
+        "stage": null,
+        "objectives": [],
+        "scans": 1,
+        "message": "1 signature analysée."
+      }
+    },
+    {
+      "file": "cinder-echo-controls.png",
+      "sha256": "13fba493c99991383b0861c39b8c6f097f1c2b959daf7f4119c17781d4b4b3fd",
+      "state": {
+        "x": 644.9458354801393,
+        "hp": 160,
+        "max": 160,
+        "stock": 3,
+        "mask": true,
+        "time": 3.5333333333333257,
+        "mode": "mobile",
+        "paused": true,
+        "signal": 924,
+        "scanned": true,
+        "enemy": {
+          "x": 1400.272727855447,
+          "hp": 64.35,
+          "active": true,
+          "alive": true,
+          "id": "cinder-12--volcanic-ashmaw"
+        },
+        "stage": null,
+        "objectives": [],
+        "scans": 1,
+        "message": "1 signature analysée."
+      }
+    }
+  ],
+  "checks": [
+    "Real wound and an accepted treatment, with the charge spent exactly once.",
+    "Directional input counts as a glyph in fixed view without moving the player.",
+    "Native secondary ritual, explicit confirmation then cancellation without an extraction.",
+    "An observed mark opens a paused fragment and returns without adding scans or objectives."
+  ],
+  "errors": []
+}

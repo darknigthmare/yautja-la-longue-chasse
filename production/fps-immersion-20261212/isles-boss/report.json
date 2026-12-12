@@ -1,0 +1,427 @@
+{
+  "scope": "Controlled WebGL2 scene and real encounter state. No campaign, progression, profile or performance assertion.",
+  "command": "node scripts/qa-fps-isles-boss-v1.mjs",
+  "sources": {
+    "scripts/qa-fps-isles-boss-v1.mjs": "407e13e01cafbb91614a18289f09e7f32a2413b8ac729641cc5f4e9f3bc633b8",
+    "app/game/data/islesBossesV1.json": "fc00acfe2bf7596ab2e2f1845814cf7a827a464cc1112bcd32b1fd7930fcf32b",
+    "public/game/props/v4/foreground-ferns.png": "ce81d33f394f9e53188f4c0476d7c22d3a8f18e8f8514c6349bff6a0f13eb8bf",
+    "public/game/assets/fps/terrain-v1/surface.png": "eb91eb63af071be87aeb0d631daec7b840059a58d2425e7b83dd513db366afd0",
+    "app/game/isles/islesBossV1.ts": "f719d76b4810f41d25b563992b67cdc396a46fb10058335fee0e367281ac23fc",
+    "app/game/isles/islesBossAppearanceV1.ts": "a1921a0862c4580e30508550f7b936b78d76a96a253724cec3327227806fba0b",
+    "app/game/isles/islesBossSculptV1.ts": "b0b4c97a2b82ce7caf28fd9cbc47734f249deea309a3712cb27f6d376b386a2f",
+    "app/game/isles/islesBossCostumesV1.ts": "49d7681e4aee473de5d7c7b131d5214fa9ee7da212e211c0f67d8f0c89ed6c07",
+    "app/game/isles/islesBossRigV1.ts": "9a263400df7c50e821732d6c29b1beb64b3fb0b104c5e30f6c6348eda4057795",
+    "app/game/isles/islesSceneV1.ts": "db6983816e1ccc1fe9362da9bebb11bac3e26ca6974e9cedd9d728bf57be3654",
+    "app/game/isles/islesFpsSurfaceV1.ts": "f24c235730f1052c9e7518fd42df05012bbc3d38b1b04a8883d9b6e9316ae7c0",
+    "app/game/isles/islesFpsVaultV1.ts": "fb845c6b78244ddbdf15ccc40bf01d4786000a46bbf0f289282872030d21eebd",
+    "app/game/isles/islesVisionV268.ts": "29751b7a6ebd4142071482161ca19396dc961268b3536d92af86dcacd91fd1ed"
+  },
+  "captures": [
+    {
+      "file": "kost-thermal.png",
+      "pose": {
+        "id": "kost",
+        "phase": "thermal",
+        "seconds": 0.49,
+        "phaseSeconds": 0.49,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": true,
+        "gas": false,
+        "fallen": false,
+        "shoulder": false,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [],
+      "eye": {
+        "x": 8.5,
+        "y": 0,
+        "z": 9.55
+      },
+      "drawCalls": 36,
+      "sha256": "a50a69804a4c19eda2863a3c11c9165aa1bb24fb541133fe50fdc1df63a06c47"
+    },
+    {
+      "file": "kost-oblique.png",
+      "pose": {
+        "id": "kost",
+        "phase": "thermal",
+        "seconds": 0.49,
+        "phaseSeconds": 0.49,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": true,
+        "gas": false,
+        "fallen": false,
+        "shoulder": false,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [],
+      "eye": {
+        "x": 6.11,
+        "y": 0,
+        "z": 10.73
+      },
+      "drawCalls": 36,
+      "sha256": "87127649598dc594d25e310d32e30816d8a16eaf951051205aafda37942ba986"
+    },
+    {
+      "file": "kost-event.png",
+      "pose": {
+        "id": "kost",
+        "phase": "thermal",
+        "seconds": 1.37,
+        "phaseSeconds": 1.37,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": true,
+        "gas": false,
+        "fallen": false,
+        "shoulder": false,
+        "action": "fusil",
+        "gesture": 0.49999999999999956,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [
+        "attack"
+      ],
+      "eye": {
+        "x": 8.5,
+        "y": 0,
+        "z": 9.55
+      },
+      "drawCalls": 36,
+      "sha256": "ae074f2aa358f9b02e457b193054f0f1512283cbb1a77776e195de00614ef304"
+    },
+    {
+      "file": "kost-gas.png",
+      "pose": {
+        "id": "kost",
+        "phase": "gas",
+        "seconds": 1.8900000000000001,
+        "phaseSeconds": 0.51,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": true,
+        "gas": true,
+        "fallen": false,
+        "shoulder": false,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [
+        "phase",
+        "doors",
+        "gas"
+      ],
+      "eye": {
+        "x": 8.5,
+        "y": 0,
+        "z": 9.55
+      },
+      "drawCalls": 36,
+      "sha256": "cc636288bd7c821efd5c036953d2a630504b2b2c0268f4e40ee96a553030b2d7"
+    },
+    {
+      "file": "kost-knife.png",
+      "pose": {
+        "id": "kost",
+        "phase": "knife",
+        "seconds": 2.41,
+        "phaseSeconds": 0.51,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": true,
+        "gas": false,
+        "fallen": false,
+        "shoulder": false,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [
+        "phaseEnd",
+        "gas",
+        "doors",
+        "phase"
+      ],
+      "eye": {
+        "x": 8.5,
+        "y": 0,
+        "z": 9.55
+      },
+      "drawCalls": 36,
+      "sha256": "2ece5dc1bff695b174dd29784b08371ee08faaf4cf7e0a079e0c06517eba62c3"
+    },
+    {
+      "file": "kost-fallen.png",
+      "pose": {
+        "id": "kost",
+        "phase": "knife",
+        "seconds": 2.42,
+        "phaseSeconds": 0.52,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": false,
+        "gas": false,
+        "fallen": true,
+        "shoulder": false,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [
+        "defeated"
+      ],
+      "eye": {
+        "x": 8.5,
+        "y": 0,
+        "z": 9.55
+      },
+      "drawCalls": 32,
+      "sha256": "fadc7cc339f867bd28322526f22c3f6b43ee7b81a39ecb481cc8a4bfd17c8829"
+    },
+    {
+      "file": "hale-hunter.png",
+      "pose": {
+        "id": "hale",
+        "phase": "hunter",
+        "seconds": 0.49,
+        "phaseSeconds": 0.49,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": true,
+        "gas": false,
+        "fallen": false,
+        "shoulder": true,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [
+        "phase",
+        "line",
+        "spotted"
+      ],
+      "eye": {
+        "x": 8.5,
+        "y": 0,
+        "z": 9.55
+      },
+      "drawCalls": 36,
+      "sha256": "e584aa78e78b01e89992a41fce5d4560b6784a25080ca96278f9ca95212cba96"
+    },
+    {
+      "file": "hale-thermal.png",
+      "pose": {
+        "id": "hale",
+        "phase": "hunter",
+        "seconds": 0.49,
+        "phaseSeconds": 0.49,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": true,
+        "gas": false,
+        "fallen": false,
+        "shoulder": true,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "thermal",
+      "events": [],
+      "eye": {
+        "x": 8.5,
+        "y": 0,
+        "z": 9.55
+      },
+      "drawCalls": 35,
+      "sha256": "d1d65000e3d6219af4745d9cca0484b4f03782ee432ccfc6a8f2dce4b9222240"
+    },
+    {
+      "file": "hale-rear.png",
+      "pose": {
+        "id": "hale",
+        "phase": "hunter",
+        "seconds": 0.49,
+        "phaseSeconds": 0.49,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": true,
+        "gas": false,
+        "fallen": false,
+        "shoulder": true,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [],
+      "eye": {
+        "x": 8.5,
+        "y": 0,
+        "z": 15.45
+      },
+      "drawCalls": 36,
+      "sha256": "1e1b95862b06ac8879f36ba1ae1e9d33429298b5c126b0ad2a3eba27b1164d91"
+    },
+    {
+      "file": "hale-concealed.png",
+      "pose": {
+        "id": "hale",
+        "phase": "hunter",
+        "seconds": 0.49,
+        "phaseSeconds": 0.49,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": true,
+        "gas": false,
+        "fallen": false,
+        "shoulder": true,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [],
+      "eye": {
+        "x": 11.42,
+        "y": 0,
+        "z": 12.5
+      },
+      "drawCalls": 36,
+      "sha256": "2dd031bc0269f856e26ad57fee62a9f36aac542877836c5bfe9d5a500ce0bdab"
+    },
+    {
+      "file": "empty-wall.png",
+      "pose": {
+        "id": "hale",
+        "phase": "hunter",
+        "seconds": 0.49,
+        "phaseSeconds": 0.49,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": true,
+        "gas": false,
+        "fallen": false,
+        "shoulder": true,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [],
+      "eye": {
+        "x": 11.42,
+        "y": 0,
+        "z": 12.5
+      },
+      "drawCalls": 4,
+      "sha256": "2dd031bc0269f856e26ad57fee62a9f36aac542877836c5bfe9d5a500ce0bdab"
+    },
+    {
+      "file": "hale-broken.png",
+      "pose": {
+        "id": "hale",
+        "phase": "broken",
+        "seconds": 1.01,
+        "phaseSeconds": 0.51,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": true,
+        "gas": false,
+        "fallen": false,
+        "shoulder": false,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [
+        "partDestroyed",
+        "phase"
+      ],
+      "eye": {
+        "x": 8.5,
+        "y": 0,
+        "z": 9.55
+      },
+      "drawCalls": 36,
+      "sha256": "45e0cc1c97bb6ed10f8a0bc48356e8d5d7364366d6c7f8a94dda5fb50702897a"
+    },
+    {
+      "file": "hale-old-man.png",
+      "pose": {
+        "id": "hale",
+        "phase": "old-man",
+        "seconds": 2.12,
+        "phaseSeconds": 1.1,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": false,
+        "gas": false,
+        "fallen": false,
+        "shoulder": false,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [
+        "phase",
+        "line",
+        "choiceAwaited",
+        "lost"
+      ],
+      "eye": {
+        "x": 8.5,
+        "y": 0,
+        "z": 9.55
+      },
+      "drawCalls": 32,
+      "sha256": "e4ff02704f566f48b0c20516c5270a814793ba87cedb9ad719e768333b99eba1"
+    },
+    {
+      "file": "isometric.png",
+      "pose": {
+        "id": "hale",
+        "phase": "old-man",
+        "seconds": 2.12,
+        "phaseSeconds": 1.1,
+        "heading": 3.141592653589793,
+        "stride": 0,
+        "walking": false,
+        "sees": false,
+        "gas": false,
+        "fallen": false,
+        "shoulder": false,
+        "gesture": 0,
+        "flinch": 0
+      },
+      "vision": "normal",
+      "events": [],
+      "eye": {
+        "x": 8.5,
+        "y": 0,
+        "z": 9.55
+      },
+      "drawCalls": 13,
+      "sha256": "4c34bd1122bd2b0a382f713e594b60fa531261c76fa63db6b5ab65853aa65ff7"
+    }
+  ],
+  "errors": [],
+  "chromium": "154.0.8037.57"
+}

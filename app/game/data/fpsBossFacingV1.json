@@ -1,0 +1,666 @@
+[
+  {
+    "id": "AME-I08",
+    "source": "/game/amengi-v1/runtime/AME-I08.webp",
+    "sourceSha256": "7ca32483541ea19c47370d51254bab66c997e39b17eab76722d85f3c340ecb8a",
+    "src": "/game/assets/fps/boss-facing-v1/AME-I08.png",
+    "sha256": "7f05714085e6c4b9362985436066609d40e406b3caf94a6c3b7b242d2ed6502c",
+    "width": 1024,
+    "height": 1536,
+    "frames": [
+      {
+        "x": 34,
+        "y": 9,
+        "width": 283,
+        "height": 454,
+        "anchor": 142,
+        "feet": 451
+      },
+      {
+        "x": 369,
+        "y": 8,
+        "width": 289,
+        "height": 455,
+        "anchor": 140,
+        "feet": 452
+      },
+      {
+        "x": 692,
+        "y": 85,
+        "width": 301,
+        "height": 379,
+        "anchor": 162,
+        "feet": 376
+      },
+      {
+        "x": 35,
+        "y": 516,
+        "width": 267,
+        "height": 453,
+        "anchor": 135,
+        "feet": 450
+      },
+      {
+        "x": 353,
+        "y": 513,
+        "width": 310,
+        "height": 458,
+        "anchor": 148,
+        "feet": 455
+      },
+      {
+        "x": 690,
+        "y": 583,
+        "width": 319,
+        "height": 387,
+        "anchor": 177,
+        "feet": 384
+      },
+      {
+        "x": 29,
+        "y": 1019,
+        "width": 289,
+        "height": 478,
+        "anchor": 146,
+        "feet": 475
+      },
+      {
+        "x": 359,
+        "y": 1018,
+        "width": 297,
+        "height": 480,
+        "anchor": 151,
+        "feet": 477
+      },
+      {
+        "x": 686,
+        "y": 1098,
+        "width": 326,
+        "height": 394,
+        "anchor": 167,
+        "feet": 391
+      }
+    ]
+  },
+  {
+    "id": "AME-P10",
+    "source": "/game/amengi-v1/runtime/AME-P10.webp",
+    "sourceSha256": "a254d75e1600d8956c53f283c98c6f62d8d7dd4957705ff27d4762286c7bc504",
+    "src": "/game/assets/fps/boss-facing-v1/AME-P10.png",
+    "sha256": "8e2727a152cb69a33a5a3f47bf9e17f16023d7ec924ac5ab8111501679be4ab9",
+    "width": 1024,
+    "height": 1536,
+    "frames": [
+      {
+        "x": 39,
+        "y": 14,
+        "width": 268,
+        "height": 471,
+        "anchor": 117,
+        "feet": 468
+      },
+      {
+        "x": 376,
+        "y": 16,
+        "width": 267,
+        "height": 476,
+        "anchor": 122,
+        "feet": 473
+      },
+      {
+        "x": 694,
+        "y": 46,
+        "width": 304,
+        "height": 428,
+        "anchor": 150,
+        "feet": 425
+      },
+      {
+        "x": 33,
+        "y": 525,
+        "width": 273,
+        "height": 472,
+        "anchor": 121,
+        "feet": 469
+      },
+      {
+        "x": 342,
+        "y": 527,
+        "width": 314,
+        "height": 476,
+        "anchor": 140,
+        "feet": 473
+      },
+      {
+        "x": 687,
+        "y": 558,
+        "width": 324,
+        "height": 428,
+        "anchor": 155,
+        "feet": 425
+      },
+      {
+        "x": 38,
+        "y": 1037,
+        "width": 264,
+        "height": 483,
+        "anchor": 123,
+        "feet": 480
+      },
+      {
+        "x": 342,
+        "y": 1040,
+        "width": 296,
+        "height": 487,
+        "anchor": 148,
+        "feet": 484
+      },
+      {
+        "x": 674,
+        "y": 1073,
+        "width": 328,
+        "height": 441,
+        "anchor": 158,
+        "feet": 438
+      }
+    ]
+  },
+  {
+    "id": "AME-I10",
+    "source": "/game/amengi-v1/runtime/AME-I10.webp",
+    "sourceSha256": "ab2213e14f684dd16f37e9bd590c358a34584d35fb5eaceff5af346ccec79596",
+    "src": "/game/assets/fps/boss-facing-v1/AME-I10.png",
+    "sha256": "66eeff7ff092d80023df7f6aa1c2d9f0ab8aa80dda0d0c5f083f2e220c6a917b",
+    "width": 1024,
+    "height": 1536,
+    "frames": [
+      {
+        "x": 35,
+        "y": 7,
+        "width": 286,
+        "height": 460,
+        "anchor": 145,
+        "feet": 457
+      },
+      {
+        "x": 371,
+        "y": 7,
+        "width": 251,
+        "height": 468,
+        "anchor": 138,
+        "feet": 465
+      },
+      {
+        "x": 671,
+        "y": 31,
+        "width": 342,
+        "height": 433,
+        "anchor": 167,
+        "feet": 430
+      },
+      {
+        "x": 31,
+        "y": 494,
+        "width": 260,
+        "height": 466,
+        "anchor": 139,
+        "feet": 463
+      },
+      {
+        "x": 345,
+        "y": 494,
+        "width": 298,
+        "height": 473,
+        "anchor": 153,
+        "feet": 470
+      },
+      {
+        "x": 668,
+        "y": 525,
+        "width": 329,
+        "height": 432,
+        "anchor": 163,
+        "feet": 429
+      },
+      {
+        "x": 32,
+        "y": 996,
+        "width": 283,
+        "height": 463,
+        "anchor": 139,
+        "feet": 460
+      },
+      {
+        "x": 359,
+        "y": 997,
+        "width": 274,
+        "height": 469,
+        "anchor": 140,
+        "feet": 466
+      },
+      {
+        "x": 666,
+        "y": 1020,
+        "width": 337,
+        "height": 440,
+        "anchor": 186,
+        "feet": 437
+      }
+    ]
+  },
+  {
+    "id": "AME-I07",
+    "source": "/game/amengi-v1/runtime/AME-I07.webp",
+    "sourceSha256": "8017d9cc561314d948aebea4da536ba0a22696602902c74ec4cec8a178681372",
+    "src": "/game/assets/fps/boss-facing-v1/AME-I07.png",
+    "sha256": "ccedacaa7c241f3f523ce812e01b870ef88f9a4751f4d43bc29960d0223e4eff",
+    "width": 1024,
+    "height": 1536,
+    "frames": [
+      {
+        "x": 35,
+        "y": 6,
+        "width": 266,
+        "height": 478,
+        "anchor": 136,
+        "feet": 475
+      },
+      {
+        "x": 363,
+        "y": 7,
+        "width": 284,
+        "height": 475,
+        "anchor": 134,
+        "feet": 472
+      },
+      {
+        "x": 692,
+        "y": 33,
+        "width": 307,
+        "height": 447,
+        "anchor": 157,
+        "feet": 444
+      },
+      {
+        "x": 31,
+        "y": 512,
+        "width": 259,
+        "height": 485,
+        "anchor": 135,
+        "feet": 482
+      },
+      {
+        "x": 334,
+        "y": 515,
+        "width": 330,
+        "height": 471,
+        "anchor": 155,
+        "feet": 468
+      },
+      {
+        "x": 687,
+        "y": 556,
+        "width": 311,
+        "height": 438,
+        "anchor": 162,
+        "feet": 435
+      },
+      {
+        "x": 39,
+        "y": 1029,
+        "width": 266,
+        "height": 491,
+        "anchor": 131,
+        "feet": 488
+      },
+      {
+        "x": 362,
+        "y": 1030,
+        "width": 278,
+        "height": 492,
+        "anchor": 142,
+        "feet": 489
+      },
+      {
+        "x": 665,
+        "y": 1070,
+        "width": 346,
+        "height": 436,
+        "anchor": 171,
+        "feet": 433
+      }
+    ]
+  },
+  {
+    "id": "AME-P08",
+    "source": "/game/amengi-v1/runtime/AME-P08.webp",
+    "sourceSha256": "eb2e98a8619fbea143de2808777409d495eeb3aed69f5237fb0438719e9339d2",
+    "src": "/game/assets/fps/boss-facing-v1/AME-P08.png",
+    "sha256": "fc65e0bb2808431409b9dc6541e2d8e1ccb40900102dd20733a200bac3994925",
+    "width": 1024,
+    "height": 1536,
+    "frames": [
+      {
+        "x": 38,
+        "y": 16,
+        "width": 262,
+        "height": 483,
+        "anchor": 121,
+        "feet": 480
+      },
+      {
+        "x": 354,
+        "y": 22,
+        "width": 272,
+        "height": 480,
+        "anchor": 132,
+        "feet": 477
+      },
+      {
+        "x": 672,
+        "y": 80,
+        "width": 320,
+        "height": 414,
+        "anchor": 169,
+        "feet": 411
+      },
+      {
+        "x": 25,
+        "y": 525,
+        "width": 275,
+        "height": 476,
+        "anchor": 123,
+        "feet": 473
+      },
+      {
+        "x": 343,
+        "y": 526,
+        "width": 290,
+        "height": 472,
+        "anchor": 125,
+        "feet": 469
+      },
+      {
+        "x": 667,
+        "y": 586,
+        "width": 331,
+        "height": 410,
+        "anchor": 160,
+        "feet": 407
+      },
+      {
+        "x": 34,
+        "y": 1034,
+        "width": 278,
+        "height": 485,
+        "anchor": 156,
+        "feet": 482
+      },
+      {
+        "x": 374,
+        "y": 1039,
+        "width": 276,
+        "height": 478,
+        "anchor": 141,
+        "feet": 475
+      },
+      {
+        "x": 685,
+        "y": 1103,
+        "width": 317,
+        "height": 409,
+        "anchor": 168,
+        "feet": 406
+      }
+    ]
+  },
+  {
+    "id": "boss-volcano-bad-blood",
+    "source": "/game/sprites/bad-blood.webp",
+    "sourceSha256": "d237fc710705e015d5aab3897d096cbcddbf534630e790eefd2dd5e2ffaf706a",
+    "src": "/game/assets/fps/boss-facing-v1/boss-volcano-bad-blood.png",
+    "sha256": "efe9f5cb80ca34de7b06fd37d3a88ebaca5c9296ead4531ad0c9d7ba763c1154",
+    "width": 1254,
+    "height": 1254,
+    "frames": [
+      {
+        "x": 38,
+        "y": 2,
+        "width": 342,
+        "height": 391,
+        "anchor": 174,
+        "feet": 388
+      },
+      {
+        "x": 458,
+        "y": 3,
+        "width": 331,
+        "height": 393,
+        "anchor": 169,
+        "feet": 390
+      },
+      {
+        "x": 876,
+        "y": 32,
+        "width": 347,
+        "height": 351,
+        "anchor": 157,
+        "feet": 348
+      },
+      {
+        "x": 56,
+        "y": 421,
+        "width": 312,
+        "height": 381,
+        "anchor": 166,
+        "feet": 378
+      },
+      {
+        "x": 475,
+        "y": 422,
+        "width": 324,
+        "height": 391,
+        "anchor": 175,
+        "feet": 388
+      },
+      {
+        "x": 902,
+        "y": 444,
+        "width": 341,
+        "height": 347,
+        "anchor": 138,
+        "feet": 344
+      },
+      {
+        "x": 54,
+        "y": 843,
+        "width": 318,
+        "height": 387,
+        "anchor": 159,
+        "feet": 384
+      },
+      {
+        "x": 455,
+        "y": 843,
+        "width": 323,
+        "height": 388,
+        "anchor": 162,
+        "feet": 385
+      },
+      {
+        "x": 860,
+        "y": 861,
+        "width": 367,
+        "height": 350,
+        "anchor": 183,
+        "feet": 347
+      }
+    ]
+  },
+  {
+    "id": "boss-jungle-vey",
+    "source": "/game/sprites/v4/commandante-vey.png",
+    "sourceSha256": "0a9c6e7bd57d59e70e2092dc80e64929a7bc4b9fa343d13ba3844ab7c1c2dfe0",
+    "src": "/game/assets/fps/boss-facing-v1/boss-jungle-vey.png",
+    "sha256": "adcfbf8727e72767a733c46f24ef709b7ee14d221e57af5e5a9e3f6a76404496",
+    "width": 1024,
+    "height": 1536,
+    "frames": [
+      {
+        "x": 79,
+        "y": 25,
+        "width": 200,
+        "height": 468,
+        "anchor": 106,
+        "feet": 465
+      },
+      {
+        "x": 413,
+        "y": 25,
+        "width": 192,
+        "height": 472,
+        "anchor": 96,
+        "feet": 469
+      },
+      {
+        "x": 723,
+        "y": 74,
+        "width": 255,
+        "height": 419,
+        "anchor": 130,
+        "feet": 416
+      },
+      {
+        "x": 63,
+        "y": 533,
+        "width": 214,
+        "height": 468,
+        "anchor": 121,
+        "feet": 465
+      },
+      {
+        "x": 401,
+        "y": 532,
+        "width": 211,
+        "height": 466,
+        "anchor": 113,
+        "feet": 463
+      },
+      {
+        "x": 719,
+        "y": 590,
+        "width": 241,
+        "height": 412,
+        "anchor": 123,
+        "feet": 409
+      },
+      {
+        "x": 99,
+        "y": 1041,
+        "width": 202,
+        "height": 474,
+        "anchor": 94,
+        "feet": 471
+      },
+      {
+        "x": 414,
+        "y": 1039,
+        "width": 194,
+        "height": 476,
+        "anchor": 94,
+        "feet": 473
+      },
+      {
+        "x": 694,
+        "y": 1101,
+        "width": 288,
+        "height": 407,
+        "anchor": 144,
+        "feet": 404
+      }
+    ]
+  },
+  {
+    "id": "boss-ice-cryostalker",
+    "source": "/game/sprites/cryostalker.webp",
+    "sourceSha256": "5df8c8168d6c4ec2f4421f52a1663a50fa8a2acf3f645b0783883ee9102c1adf",
+    "src": "/game/assets/fps/boss-facing-v1/boss-ice-cryostalker.png",
+    "sha256": "c7ece93beccad13a241ff244979f938d1c04e971a0e37d245ef22ac8c2d19229",
+    "width": 1536,
+    "height": 1024,
+    "frames": [
+      {
+        "x": 92,
+        "y": 1,
+        "width": 353,
+        "height": 312,
+        "anchor": 152,
+        "feet": 309
+      },
+      {
+        "x": 601,
+        "y": 1,
+        "width": 350,
+        "height": 317,
+        "anchor": 145,
+        "feet": 314
+      },
+      {
+        "x": 1065,
+        "y": 13,
+        "width": 420,
+        "height": 291,
+        "anchor": 196,
+        "feet": 288
+      },
+      {
+        "x": 38,
+        "y": 349,
+        "width": 436,
+        "height": 284,
+        "anchor": 194,
+        "feet": 281
+      },
+      {
+        "x": 529,
+        "y": 345,
+        "width": 442,
+        "height": 289,
+        "anchor": 200,
+        "feet": 286
+      },
+      {
+        "x": 1028,
+        "y": 360,
+        "width": 466,
+        "height": 265,
+        "anchor": 216,
+        "feet": 262
+      },
+      {
+        "x": 74,
+        "y": 678,
+        "width": 374,
+        "height": 326,
+        "anchor": 162,
+        "feet": 323
+      },
+      {
+        "x": 598,
+        "y": 676,
+        "width": 363,
+        "height": 324,
+        "anchor": 139,
+        "feet": 321
+      },
+      {
+        "x": 1064,
+        "y": 694,
+        "width": 432,
+        "height": 317,
+        "anchor": 187,
+        "feet": 314
+      }
+    ]
+  }
+]

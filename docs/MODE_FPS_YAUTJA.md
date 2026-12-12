@@ -1,6 +1,6 @@
 # Bible de la présentation FPS yautja
 
-Mise à jour du 12 décembre 2026 sur la branche `feature/fps-continuation-20261210`. La [section 25](#25-traques-affûts-et-duels) et ses [captures de jeu](../production/fps-trails-20261212/README.md) décrivent la dernière passe. Les sections antérieures gardent les étapes de conception depuis `47e43fe3` et la [recette initiale](gameplay/fps-native-20261210.md).
+Mise à jour du 12 décembre 2026 sur la branche `feature/fps-continuation-20261210`. La [section 26](#26-gestes-duels-et-mémoire-du-biomask) et ses [captures de jeu](../production/fps-immersion-20261212/README.md) décrivent la dernière passe. Les sections antérieures gardent les étapes de conception depuis `47e43fe3` et la [recette initiale](gameplay/fps-native-20261210.md).
 
 ## 1. Intention et périmètre
 
@@ -468,3 +468,48 @@ La pluie perle sur les mains. La brume laisse de fines gouttes. La neige, le sab
 L’usure suit la santé du chasseur. En campagne, seules les particules récentes à proximité peuvent laisser une trace. Dans les Îles, le contact direct confirmé avec un humain peut laisser une marque pendant quatre secondes, réduites à 1,6 seconde sous la pluie. Les marques suivent la pose et son opacité, y compris en camouflage. L’option de réduction du sang conserve l’usure du matériel. La réduction des mouvements immobilise les gouttes.
 
 [Voir la galerie, les conditions des essais et les limites](../production/fps-trails-20261212/README.md)
+
+## 26. Gestes, duels et mémoire du biomask
+
+La campagne, les actions de clan prises en charge et les Îles gardent leur caméra habituelle. Le joueur peut passer en vue mobile ou s’immobiliser en poste fixe là où le terrain le permet. Les deux vues partagent la même partie. Une pose de main, un changement d’optique ou une animation de boss ne valide aucun objectif.
+
+### Choisir un duel dans la chasse
+
+Les quatre propositions suivantes complètent les six rencontres de la section 25. Une fois la cible active, ouvrir **Pause** puis choisir **Suivre en FPS mobile**. Le suivi indique d’abord l’approche et affiche la vitalité de l’adversaire à proximité. Le joueur peut quitter la présentation en cours de duel. L’hôte de la mission reste responsable de la victoire et du retour.
+
+| Mission | Déclencheur | Cible |
+| --- | --- | --- |
+| AME-P-M05 | Observer les accès, actionner les deux treuils et atteindre la galerie basse | Maître des tunnels |
+| AME-A-M03 | Franchir le palier, détourner le flux et vaincre les deux vigiles | Assaillant de la carrière |
+| AME-A-M09 | Baliser les accès, neutraliser les trois secteurs et empêcher la reprise des machines | Régent de la fosse |
+| Descente de la Reine | Troisième palier, cible active, priorité à la garde si un front de vague est encore proposé | Alpha du palier |
+
+Le Champion de la cour, le Prétendant de cendre, le Maître des tunnels, l’Assaillant, le Régent, le Bad Blood de la forge, l’Alpha et Vey ont chacun neuf vues. Vey apparaît dans les hôtes compatibles qui emploient son identité. L’exploration libre de sa mission d’origine garde ses règles. Ces dessins prolongent les huit portraits du jeu. Les trois angles sont la face, le trois-quarts et le dos. Pour chaque angle, une pose de garde, un pas et une anticipation s’enchaînent selon l’allure et la préparation réelle. Le recul, l’entrave, la réaction au contact, la charge et la reprise utilisent ces mêmes dessins. L’appui mesuré sur chaque image reste au sol ou sur la plateforme. Une pose spéciale de scénario, une mort ou une image indisponible redonne la main au rendu d’origine.
+
+Aux Îles, Kost et Hale ont deux modèles articulés originaux. Kost traverse les phases thermique, gaz et lame. L’état des pièces de Hale, sa rupture et l’attente du choix final se lisent sur son corps. Le mouvement d’action suit l’événement observé dans la simulation. La caméra isométrique conserve ses figurines.
+
+### Changer de prise
+
+Choisir une arme ou un objet, notamment avec **Changer** au tactile. Sur un changement accepté, les mains s’abaissent, s’ouvrent, rejoignent la prise et se referment. Le passage dure 0,48 seconde. Le lâcher du dernier consommable dure 0,32 seconde et la reprise 0,38 seconde. Les poignets se déplacent en continu. Les doigts passent par quatre positions dessinées de chaque côté pour les silhouettes classique, AVP et Feral, soit 24 cellules existantes. La main directrice et le retour dépendent de la sélection effective.
+
+Les sélections rapides se regroupent avant la remontée. La pause fige le geste. Une visée prioritaire, une action ou la réduction des mouvements laisse immédiatement voir l’état utile. Aucun délai supplémentaire ne s’applique aux commandes.
+
+### Lire le terrain
+
+En chasse, le paysage lointain, les deux bords du passage et les appuis proches défilent à des vitesses différentes. Les roches, racines et pans de maçonnerie prennent leur matière dans les ressources locales. Les flancs restent en arrière des acteurs. Les creux et la limite praticable restent liés au terrain de la mission.
+
+Les portes scellées et dalles reliées ouvrent les deux vues dans **AME-P-M05, P-M06, P-M09, A-M01, A-M04, A-M07 et A-M09**. La dalle change d’aspect une fois pressée. La porte s’enfonce au rythme du mécanisme de la mission, en 0,6 seconde. Les repères et cibles situés derrière la partie encore pleine restent masqués. La réduction des mouvements affiche directement l’état ouvert dès validation. Les terrains mixtes, les liaisons manquantes et l’eau gardent les restrictions existantes. Cette extension ne concerne aucune autre porte.
+
+Aux Îles, les parois et le sol changent avec la matière. Les voûtes distinguent grotte, lave, métro et intérieur bâti. Elles utilisent le ciel et les parois déjà opaques. Le joueur retrouve les mêmes escaliers, obstacles et passages. La voûte est un décor sans nouvelle collision.
+
+### Reconnaître son biomask
+
+Les 475 masques équipables se partagent 14 styles optiques et neuf palettes. Le modèle et l’édition déterminent les guides. Les contours et les pigments mesurés sur les illustrations du jeu donnent le signe de chaque variante. L’insigne n’est pas une traduction de glyphes. Les jauges latérales, les traits de joue et le cadre de visée changent sans déplacer la cible. Santé, énergie, endurance, camouflage, réserve, chaleur, distance et acquisition apparaissent suivant les valeurs disponibles. La charge du canon conserve sa barre. Lors du duel de la forge, le libellé de phase occupe l’espace entre les deux colonnes lorsque la largeur le permet.
+
+### Se soigner, accomplir un rite et consulter une trace
+
+- **Médicomp**. Blessé, au sol et immobile, utiliser la commande de soin configurée ou le bouton de soin. Aux Îles, la touche par défaut est **H**. Les mains suivent la préparation et le contact en chasse, ou les deux secondes d’application aux Îles. Le stock, les interruptions et la santé relèvent du soin existant.
+- **Rite**. Approcher une prise admissible et engager l’opération proposée par le terrain ou le trophée. Le geste accompagne l’examen, la marque, le prélèvement ou l’effacement lorsque l’action existe. Pour un trophée à glyphes, observer le signe puis confirmer à la commande indiquée. En poste fixe, gauche et droite répondent au rite sans déplacer le chasseur. Les options de temps et de confirmation restent actives.
+- **Mémoire du défunt**. Dans **Le dernier rite** sur Cinder-12, garder le masque, scanner une marque de clan et rester à portée de lecture, dans les 430 unités du terrain. En suivi ou en confrontation, hors action occupante, choisir **Lire le biomask · marque N** dans la barre FPS. La chasse se met en pause. Le fragment de sept secondes peut être quitté à tout instant par **Reprendre la chasse**. Les trois stèles recadrent une même reconstitution du paysage de Cinder. Aucun nom, témoignage, équipement ou gain n’est attribué au défunt. L’exercice de clan de la forge ne donne pas accès à ces traces.
+
+[Galerie, conditions des essais et limites](../production/fps-immersion-20261212/README.md)
