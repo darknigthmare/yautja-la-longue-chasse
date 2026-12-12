@@ -14,7 +14,9 @@ document.getElementById("root")!.append(canvas);
 const context = canvas.getContext("2d")!;
 const mission = MISSION_BY_ID["jungle-vey"];
 const save = defaultSave("2026-12-11T00:00:00.000Z");
-const loadout: Loadout = { ...save.loadout, weaponIds: ["wristblades", "plasma-caster"], gearIds: [] };
+const loadout: Loadout = { ...save.loadout, weaponIds: ["wristblades", "plasma-caster"],
+  // No field gear in this scene: the pair of casters is inspected alone (the save type always carries two slots).
+  gearIds: [] as unknown as Loadout["gearIds"] };
 let appearance: HunterAppearance, renderer: Awaited<ReturnType<typeof native.createModularHunterCanvasRenderer>>;
 let game: ReturnType<typeof native.makeGameState>;
 let input: { keyboardHeld: Set<string>; touchHeld: Set<string>; gamepadHeld: Set<string>; pressed: Set<string>;
