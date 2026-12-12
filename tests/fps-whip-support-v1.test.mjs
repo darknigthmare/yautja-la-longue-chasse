@@ -45,7 +45,9 @@ test("the ten native views retain their own source pixels and continuous arms th
       for(const hand of [rig.left,rig.right])assert.ok(hand.cutBoundary.every(p=>project(rig,p).y>h),entry.id);
       if(pose.base){
         const anchor=project(rig,model.origin);
-        assert.ok(anchor.x>=0&&anchor.x<w*.08&&anchor.y>0&&anchor.y<h*.4,entry.id);
+        const aperture=Math.min(h,.75*w);
+        assert.ok(anchor.x>.13*aperture&&anchor.x<.26*aperture,entry.id);
+        assert.ok(anchor.y>h-.40*aperture&&anchor.y<h-.23*aperture,entry.id);
         assert.equal(rig.left.pose,"open");
         assert.equal(rig.right.pose,"open");
       }else if(model.mount==="wrist-gauntlet"){

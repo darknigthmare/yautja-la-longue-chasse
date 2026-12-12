@@ -342,3 +342,27 @@ test("visible followers share one projected body with picking and lock, without 
     assert.equal(solo.actors.find(a=>a.id===f.target.id).side,undefined);
   }
 });
+
+test("Oni animates only an accepted gesture and keeps the simulated contact out of both FPS overlays",async()=>{
+  const r=await nativeRuntime(),f=nativeFixture(r),modelId="oni-chain-whip-phg";
+  f.save.loadout.weaponIds[1]="whip";f.save.appearance.producedArsenalSelections={whip:modelId};
+  f.state.player.activeWeaponSlot=1;
+  const frame=mode=>f.frame(960,600,{mode,pointer:null});
+  const fire=()=>r.playerWeapon(f.state,f.mission,f.save.loadout,f.save.inventory,f.save.appearance);
+  assert.equal(frame("mobile").hands.attack,0);
+  fire();
+  const contact=f.state.projectiles.find(p=>p.weaponModelId===modelId);
+  assert.ok(contact);
+  f.state.elapsed+=.25;
+  f.state.projectiles.push({...contact,hostile:true},{...contact,spentPickup:true});
+  for(const mode of ["fixed","mobile"]){
+    const view=frame(mode);
+    assert.equal(view.hands.attack,.5);
+    assert.equal(view.projectiles.length,2);
+    assert.equal(f.state.projectiles.length,3);
+  }
+  fire(); // Cooldown is still active, no second release.
+  assert.equal(frame("mobile").hands.attack,.5);
+  f.state.elapsed+=.25;
+  assert.equal(frame("fixed").hands.attack,0);
+});

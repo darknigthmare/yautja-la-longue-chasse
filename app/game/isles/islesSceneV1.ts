@@ -17,6 +17,7 @@ import { type VisionMode, type VisionSignature } from "../visionMaterials";
 import { ISLES_VISION_INDEX_V268, islesEntityVisionSignatureV268, islesTileVisionSignatureV268, islesTerrainVisionColorsV268, islesVisionPaletteV268 } from "./islesVisionV268";
 import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from "../HuntCanvas";
 import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
+import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
 import {createIslesModelCacheV270, createIslesRenderResourcesV270, type IslesResourceScopeV270} from "./islesRenderResourcesV270";
@@ -887,7 +888,9 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   };
 
   // Entity pool.
-  interface Slot { resources:IslesResourceScopeV270; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
+  const updatePatrol = createIslesFpsPatrolsV1(sharedResources, (material, entity) =>
+    withCutaway(material, uniforms, true, false, false, false, islesEntityVisionSignatureV268(entity)));
+  interface Slot { patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
   let disposed = false, lastSeconds = 0;
   const pool = new Map<string, Slot>();
   const ownSlot = (slot: Omit<Slot, "resources">): Slot => {
@@ -961,14 +964,23 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       const group=new Group(),material=withCutaway(new MeshBasicMaterial({color:entity.color??"#7ddcff"}),uniforms,false,false,false,false,entity.signature??{material:"plasma"});
       const shape=new Mesh(new DodecahedronGeometry(entity.size?.[0]??.12,0),material);group.add(shape);return ownSlot({object:group,kind:entity.kind});
     }
-    if (entity.kind === "human") return ownSlot({object: buildHuman(uniforms, entity.color ?? "#a8742f"), kind: entity.kind});
+    if (entity.kind === "human") {
+      const body = buildHuman(uniforms, entity.color ?? "#a8742f");
+      if (!islesPatrolTypeV1(entity)) return ownSlot({object: body, kind: entity.kind});
+      return ownSlot({object: new Group().add(body), kind: entity.kind, patrol: islesPatrolStateV1(entity, body)});
+    }
     if (entity.kind === "prey") return ownSlot({object: buildPrey(uniforms), kind: entity.kind});
     if (entity.kind === "plane") return ownSlot({object: buildPlane(uniforms), kind: entity.kind});
     if (entity.kind === "beacon") {
       const beam = new Mesh(new CylinderGeometry(0.5, 0.5, 30, 8, 1, true), withCutaway(beaconMaterial.clone(),uniforms,false,false,false,false,islesEntityVisionSignatureV268(entity))); beam.position.y = 15;
       const group = new Group(); group.add(beam); return ownSlot({object: group, kind: entity.kind});
     }
-    if (entity.kind === "npc") return withModel(entity, buildHuman(uniforms, entity.color ?? "#6b6b52"));
+    if (entity.kind === "npc") {
+      const body = buildHuman(uniforms, entity.color ?? "#6b6b52"), slot = withModel(entity, body);
+      // A GLB has an authored facing and animation. Reserve it even while loading.
+      if (entity.model && !options.models?.[entity.model] && islesPatrolTypeV1(entity)) slot.patrol = islesPatrolStateV1(entity, body);
+      return slot;
+    }
     if (entity.kind === "animal"){const slot=withModel(entity,buildPrey(uniforms));if(entity.houndKit)attachHound(slot,entity);return slot;}
     if (entity.kind === "decor") {
       // A simple volume: `size` (length along the facing, width, height) and `color` when given (the props of the cordon).
@@ -1189,9 +1201,13 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       if (entity.kind === "human") {
         object.rotation.z = entity.downed ? Math.PI / 2 : 0;
         if (entity.downed) object.position.y += 0.3;
-        const gun = object.getObjectByName("gun");
-        if (gun) gun.visible = !entity.surrendered;
       }
+      if (entity.kind === "human" || slot.patrol) {
+        const gun = object.getObjectByName("gun");
+        if (gun) gun.visible = (entity.kind === "npc" && !firstPerson) || !entity.surrendered;
+      }
+      if (slot.patrol) updatePatrol(slot.patrol, entity, object, slot.resources, state.seconds,
+        firstPerson ? firstPersonView.position : null, billboardYaw);
       if(entity.id==="me"&&slot.hunter&&modularPainter&&hunterTexture&&!slot.modular)attachNative(slot,modularPainter,hunterTexture,hunterOpticsTexture);
       if(entity.id!=="me"&&entity.hunterKit&&(!entity.id.startsWith("remote:")||remoteNatives++<7))attachPartner(slot,entity);
       else if(entity.id!=="me"){nativePool.remove(entity.id);if(slot.painter)detachNative(slot);}

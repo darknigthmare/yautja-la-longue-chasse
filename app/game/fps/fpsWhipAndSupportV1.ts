@@ -20,6 +20,10 @@ export interface FpsWhipAndSupportPoseV1 {
   base?:Point;
   deployment:number;
   chain?:{phase:number;amplitude:number;depth:number};
+  /** Exposed length in this view, independent of the inventory's artwork state. */
+  unfurl?:number;
+  /** Camera-space direction through the current sight, at unit depth. */
+  tipRay?:{x:number;y:number};
 }
 
 const unit=(n:number)=>Number.isFinite(n)?Math.min(1,Math.max(0,n)):0;
@@ -34,33 +38,39 @@ const normal=(x:number,y:number,z:number):Point=>{
 };
 const wrist=(x:number,above:number,z:number,roll:number):Wrist=>({anchor:[x,above,z],roll});
 
-// Keep the socket on the shoulder edge and the open top of these five
-// independent support illustrations above the frame, away from either palm.
+// The cut end of each arm runs back toward the left shoulder, behind the
+// frame. The terminal plate stays inside the view and below the red meter.
+// Rest and raised anchors use distances from the lower left of the aperture.
+type SupportAnchor = readonly [inward:number, above:number, roll:number];
 const supports:Readonly<Record<string,Readonly<{
-  span:number; edge:number; drop:number; rest:number; raised:number; duration:number;
+  span:number; rest:SupportAnchor; raised:SupportAnchor; duration:number;
 }>>>={
-  "jungle-articulated-arm":     {span:.38,edge:.020,drop:.33,rest:.02,raised:.18,duration:.46},
-  "wolf-articulated-arm":       {span:.37,edge:.025,drop:.35,rest:.05,raised:.29,duration:.31},
-  "scar-articulated-arm-avp":   {span:.35,edge:.014,drop:.31,rest:.01,raised:.23,duration:.38},
-  "celtic-articulated-arm-avp": {span:.29,edge:.010,drop:.27,rest:.18,raised:.32,duration:.52},
-  "chopper-articulated-arm-avp":{span:.32,edge:.016,drop:.29,rest:.14,raised:.34,duration:.41},
+  "jungle-articulated-arm":     {span:.32, rest:[.19,.32,.99],  raised:[.25,.37,.84],   duration:.46},
+  "wolf-articulated-arm":       {span:.34, rest:[.17,.33,.96],  raised:[.23,.395,.83],  duration:.31},
+  "scar-articulated-arm-avp":   {span:.28, rest:[.17,.295,1.02],raised:[.23,.356,.92],  duration:.38},
+  "celtic-articulated-arm-avp": {span:.23, rest:[.135,.26,.98], raised:[.17,.29,.955],  duration:.52},
+  "chopper-articulated-arm-avp":{span:.235,rest:[.14,.24,.95],  raised:[.196,.286,.895],duration:.41},
 };
 
 function supportPose(id:string,camera:Camera,state:FpsHandsFrameV1["stabilizer"]):FpsWhipAndSupportPoseV1 {
-  const {span,edge,drop,rest,raised,duration}=supports[id];
+  const {span,rest,raised,duration}=supports[id];
   const remaining=state?.modelId===id&&Number.isFinite(state.remainingSeconds)&&state.remainingSeconds>0&&state.remainingSeconds<=8
     ?state.remainingSeconds:0;
   const elapsed=8-remaining,lift=ease(elapsed,0,duration),release=ease(remaining,0,duration);
   const deployment=lift*release,settle=pulse(elapsed,0,duration,duration+.24);
   const {width,height,focal}=camera,s=Math.min(height,.75*width);
-  const z=.68-.055*deployment;
-  const base={x:((edge+.025*deployment)*s-width*.5)*z/focal,y:(height*.53-(drop-.02*deployment)*s)*z/focal,z};
+  const sample=(index:0|1|2)=>rest[index]+(raised[index]-rest[index])*deployment;
+  const angle=sample(2)+.018*settle;
+  // The far end recedes as it rises. The nearby strut has the opposite
+  // depth slope, so it widens towards the shoulder instead of the target.
+  const z=.69+.035*deployment;
+  const base={x:(sample(0)*s-width*.5)*z/focal,y:(sample(1)*s-height*.47)*z/focal,z};
   return {
     id,phase:!remaining?"rest":lift<1?"extend":release<1?"return":"hold",
-    left:wrist(-.36+.055*settle,.14+.045*settle,.82-.06*settle,.12-.11*settle),
-    right:wrist(.36-.02*settle,.15+.015*settle,.80,.16),
+    left:wrist(-.23+.035*settle,.13+.018*settle,.82-.06*settle,.12-.11*settle),
+    right:wrist(.30-.02*settle,.14+.015*settle,.80,.16),
     base,length:span,deployment,
-    axis:{x:rest+(raised-rest)*deployment+.03*settle,y:1,z:.13-.06*deployment},
+    axis:{x:-Math.sin(angle),y:-Math.cos(angle),z:-.18-.08*deployment},
   };
 }
 
@@ -74,16 +84,17 @@ export function fpsWhipAndSupportPoseV1(visual:FpsArsenalVisualV1,frame:FpsHands
   const wind=pulse(t,0,.18,.38),reach=pulse(t,.17,crest,.86),lag=pulse(t,.32,.61,.97),back=pulse(t,.56,.77,1);
   const phase=t===0||t===1?"rest":t<.18?"windup":t<=crest?"extend":"return";
   if(oni||clan){
-    // Both are mounted. The free hand withdraws while the left wrist turns.
-    // Oni only has a sheathed illustration, so it remains one rigid piece.
+    // Both are mounted. Oni's original fork remains rigid above the fist.
+    const feed=oni?ease(t,.12,.37)*(1-ease(t,.60,.94)):0;
     return {
       id,phase,deployment:1,
-      left:wrist(-.24-.045*wind+.125*reach,.23+.03*wind+.06*reach-.02*back,.72-.04*wind+.14*reach,.12-.20*wind+.17*lag),
+      left:wrist(-.24-.045*wind+.125*reach-.05*feed,.23+.03*wind+.06*reach-.02*back,
+        .72-.04*wind+.14*reach+.055*feed,.12-.20*wind+.17*lag-.09*feed),
       right:wrist(.36+.05*reach,.14-.035*reach,.82+.04*lag,.16+.08*reach),
       length:clan?.78:.51,
       axis:clan?{x:.86-.14*reach,y:.42+.28*wind-.19*lag,z:.34+.34*reach}
-        :{x:.81-.25*reach,y:.53+.23*wind-.29*lag,z:.29+.54*reach},
-      ...(clan?{chain:{phase:.17+t,amplitude:.53*lag+.18*wind,depth:.087*lag}}:{}),
+        :{x:.81-.14*reach-.37*feed,y:.53+.23*wind-.11*lag-.18*feed,z:.29+.2*reach+.63*feed},
+      ...(clan?{chain:{phase:.17+t,amplitude:.53*lag+.18*wind,depth:.087*lag}}:{unfurl:feed}),
     };
   }
   const left=wrist(-.36+.035*wind-.04*reach,.14+.025*wind-.03*reach,.81+.05*reach,.12+.07*wind);
@@ -91,6 +102,7 @@ export function fpsWhipAndSupportPoseV1(visual:FpsArsenalVisualV1,frame:FpsHands
     .73-.05*wind+.165*reach,.12+.19*wind-.12*reach-.08*back);
   if(wolf)return {
     id,phase,left,right,deployment:1,length:.89,
+    unfurl:ease(t,.15,.50)*(1-ease(t,.59,.97)),
     axis:{x:-.28+.32*wind-.68*lag,y:.88-.55*reach-.31*back,z:.56+.19*reach},
     chain:{phase:.04+1.1*t,amplitude:.50*lag+.23*wind,depth:.12*lag},
   };

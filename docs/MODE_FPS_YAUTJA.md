@@ -1,6 +1,6 @@
 # Bible de la présentation FPS yautja
 
-Mise à jour du 12 décembre 2026 sur la branche `feature/fps-continuation-20261210`. La [section 24](#24-du-premier-plan-aux-ennemis) et ses [captures de jeu](../production/fps-hunt-20261212/README.md) décrivent la dernière passe. Les sections antérieures gardent les étapes de conception depuis `47e43fe3` et la [recette initiale](gameplay/fps-native-20261210.md).
+Mise à jour du 12 décembre 2026 sur la branche `feature/fps-continuation-20261210`. La [section 25](#25-traques-affûts-et-duels) et ses [captures de jeu](../production/fps-trails-20261212/README.md) décrivent la dernière passe. Les sections antérieures gardent les étapes de conception depuis `47e43fe3` et la [recette initiale](gameplay/fps-native-20261210.md).
 
 ## 1. Intention et périmètre
 
@@ -429,3 +429,42 @@ Les pieds des ennemis au sol portent une ombre. Les variations de course, l’an
 La teinte de brume de la mission ou la nuit des Îles assombrit les mains. Un effet lumineux proche peut les éclairer brièvement. Dans les Îles, l’éclair de météo reste extérieur. La réduction des mouvements désactive ces éclats supplémentaires. La correction s’applique aux poses complètes et aux calques des mains. Les pièces détachées gardent leurs matières d’origine.
 
 [Voir les captures, les gestes et la formation contrôlée de trois ennemis](../production/fps-hunt-20261212/README.md)
+
+## 25. Traques, affûts et duels
+
+### Entrer dans une rencontre
+
+Pendant la mission, un avis près de l’objectif annonce une occasion. Ouvrir **Pause**, puis choisir **Prendre le poste fixe** ou **Suivre en FPS mobile**. Le jeu vérifie à nouveau l’objectif, les acteurs et la stabilité de l’appui. Si le départ est indisponible, le texte indique le déplacement à faire. La simulation reste en pause jusqu’à la reprise.
+
+**Quitter la rencontre** rend la vue précédente. Un changement de vue manuel interrompt le suivi. Quand le poste d’origine a perdu son appui, le retour se fait en mouvement. Une transition forcée garde la vue de sécurité du jeu. Les rencontres ne donnent aucune récompense supplémentaire. Les ennemis, les étapes, les pertes du convoi et les résultats de mission restent sous le contrôle de la chasse. Le suivi et la liste des affûts tenus durent jusqu’à la fin de la session ou la reprise d’un point de contrôle.
+
+| Occasion | Quand l’ouvrir | Ce que le chasseur voit et fait |
+| --- | --- | --- |
+| Traque sur la corniche · AME-P-M01 | Pendant les trois premiers objectifs | En mouvement, suivre le nombre d’adversaires de la patrouille puis les repères de la borne et des traces. L’indication change selon la hauteur, le sens et la distance au site. |
+| Guet du chemin de halage · AME-P-M04 | Pendant l’escorte, dépasser un relais que le convoi doit encore rejoindre, puis s’arrêter à proximité | Couvrir le chargement depuis le poste fixe. Lire son intégrité. Repartir en FPS mobile quand le relais est sûr ou si une menace déborde le poste par l’arrière. Le chasseur choisit quand se retourner. |
+| Descente de la Reine | À l’approche d’un groupe actif devant soi | Trois affûts possibles, pour les éclaireurs, le couvain et l’arrière-garde. Le cri à la reprise alerte les ennemis. Tenir douze secondes de simulation ou éliminer le groupe. Les retardataires du même groupe sont comptés. Les survivants continuent d’agir quand le temps est écoulé. |
+| Champion à vue nue · AME-A-M08 | Quatrième objectif, Champion actif | Rejoindre le cercle en vue mobile et suivre la vitalité de l’adversaire à portée du duel. |
+| Prétendant de cendre · AME-P-M10 | Troisième objectif, Prétendant actif | Garder le rival en vue pendant l’approche et le combat. L’indication de demi-tour suit le côté où se trouve le rival. |
+| Duel de la forge · Guerre des clans | Cible active de la forge volcanique, avant la purge | Se déplacer librement tant que le duel est ouvert. La purge ou la sortie du combat ferme la proposition. |
+
+### Lire les adversaires
+
+Chaque planche contient trois orientations, de face, de trois quarts et de dos. Pour chaque orientation, le jeu peut afficher le repos, le pas et l’anticipation. Le jeu sélectionne la planche par identifiant exact. En campagne le sens de marche et le décalage des poursuivants déterminent l’orientation. Une silhouette excentrée regarde vers l’axe, une retraite montre le dos. Les pieds restent ancrés au même endroit et la hauteur vient du corps simulé. Au premier plan, un adversaire ordinaire en anticipation masque celui qui arrive derrière lui. La pose et le mouvement des appuis préviennent de l’action.
+
+Les neuf planches couvrent l’Éclaireur des cendres, la Sentinelle des failles, le Récupérateur de reliques, le Guetteur voilé, la patrouille coloniale, la tique à spores, le drone errant, le drone et le prétorien de la Descente. Les deux drones ont des sources distinctes. Les poses spéciales des missions, les captures, les morts et les boss conservent leurs dessins dédiés. En attendant le chargement de la planche, le dessin courant reste visible.
+
+Dans les Îles, l’orientation est calculée par rapport à la caméra et le pas dépend du déplacement effectif. Les six rôles humains de la Chasse inversée et sept types de PNJ en uniforme sans modèle 3D peuvent partager la patrouille coloniale. Les Îles renseignent le repos et la marche. Les civils, les personnages nommés, les membres de gangs et les modèles 3D existants conservent leur représentation. Ces changements ne concernent que les deux vues à hauteur des yeux.
+
+### Suivre les gestes du premier plan
+
+- **Wolf** tient une boucle serrée. Les 44 sections de sa texture se déplient sur le mouvement de mêlée, gardent leurs points de jonction et reviennent à la main.
+- **Oni** garde le boîtier au poignet gauche. Après une action acceptée, jusqu’à 17 maillons sortent, rejoignent l’axe du viseur et rentrent en une demi-seconde de simulation. Le repère de contact du jeu disparaît du rendu pendant cette présentation. La réduction des mouvements conserve un repère simple.
+- **Jungle, Wolf, Scar, Celtic et Chopper** ont chacun un ancrage de bras articulé du côté gauche. La racine continue hors cadre sous la jauge. À la rotation, une bande de matière de la plaque fixe couvre le jour entre les pièces. Le dessin complet prend le relais si une pièce manque.
+
+### Ce que laissent les intempéries et les contacts
+
+La pluie perle sur les mains. La brume laisse de fines gouttes. La neige, le sable et les cendres déposent des grains différents. En campagne, le sol sous les pieds et les zones actives traversées règlent l’exposition. Dans les Îles, la météo, la mise à l’abri, le passage à gué et la nage interviennent. Un abri coupe les effets du ciel. La nage rince les traces de contact.
+
+L’usure suit la santé du chasseur. En campagne, seules les particules récentes à proximité peuvent laisser une trace. Dans les Îles, le contact direct confirmé avec un humain peut laisser une marque pendant quatre secondes, réduites à 1,6 seconde sous la pluie. Les marques suivent la pose et son opacité, y compris en camouflage. L’option de réduction du sang conserve l’usure du matériel. La réduction des mouvements immobilise les gouttes.
+
+[Voir la galerie, les conditions des essais et les limites](../production/fps-trails-20261212/README.md)

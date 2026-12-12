@@ -39,7 +39,7 @@ export interface HuntFpsProjectionV1 { x: number; y: number; depth: number; scal
 export interface HuntFpsProjectedRectV1 extends HuntFpsRectV1 { depth: number; scale: number }
 export interface HuntFpsActorV1 extends HuntFpsRectV1 {
   id: string; hostile: boolean; alive: boolean; occluded?: boolean;
-  paint(context: CanvasRenderingContext2D): void;
+  paint(context: CanvasRenderingContext2D, side?: number): void;
 }
 export interface HuntFpsProjectileV1 extends HuntFpsPointV1 { radius: number; color: string; hostile: boolean }
 export interface HuntFpsSegmentV1 { from: HuntFpsPointV1; to: HuntFpsPointV1; color: string; width: number }
@@ -330,7 +330,7 @@ export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: 
     }
     layers.push({ depth: projected.depth, paint() {
       context.save(); context.translate(projected.x, projected.y); context.scale(projected.scale, projected.scale);
-      context.translate(-actor.x, -actor.y); actor.paint(context); context.restore();
+      context.translate(-actor.x, -actor.y); actor.paint(context, actor.side); context.restore();
     } });
   }
   for (const projectile of frame.projectiles) {

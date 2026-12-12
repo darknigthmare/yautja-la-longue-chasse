@@ -84,7 +84,7 @@ const overlaps = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b
 function nativeRuntime(options = {}) {
   const messages = [], sounds = [], hits = [], draws = [], rigAimAngles = [];
   const context = {
-    ...m, nativeFpsBowReleaseV1: new WeakMap(), clamp, overlaps, HUNTER_BIND_FRAME: bindFrame, VIEW_HEIGHT: 720, ACHERON_VACUUM_MISSION: "special-vacuum",
+    ...m, nativeFpsRangedGestureV1: new WeakMap(), clamp, overlaps, HUNTER_BIND_FRAME: bindFrame, VIEW_HEIGHT: 720, ACHERON_VACUUM_MISSION: "special-vacuum",
     distance: (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
     forceDecloak: state => { state.player.cloaked = false; },
     announce: (_state, message) => messages.push(message),
@@ -111,7 +111,7 @@ function nativeRuntime(options = {}) {
     applyAffine: (ctx, matrix) => ctx.transform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f),
   };
   const runtime = runInNewContext(`${nativeCode}\n({${names.join(",")}});`, context);
-  return { ...runtime, messages, sounds, hits, draws, rigAimAngles, releases: context.nativeFpsBowReleaseV1 };
+  return { ...runtime, messages, sounds, hits, draws, rigAimAngles, releases: context.nativeFpsRangedGestureV1 };
 }
 
 function fixture(weaponId = "rifle") {

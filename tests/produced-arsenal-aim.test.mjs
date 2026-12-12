@@ -113,7 +113,7 @@ const code = ts.transpileModule([...declarations, scoutDispatch].join("\n"), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
 }).outputText;
 const runtime = runInNewContext(`${code}\n({${names.join(",")},drawNativeHuntScouts})`, {
-  ...m, nativeFpsBowReleaseV1: new WeakMap(),
+  ...m, nativeFpsRangedGestureV1: new WeakMap(),
   // Body raster and belt drawing are observation boundaries in this weapon
   // suite. Vision, colour descriptors, field work and pose helpers stay native.
   drawPaintedUserHunterLayerV251(context, image) { context.drawUserVariant?.(image); }, drawHunterBeltLoadout() {},

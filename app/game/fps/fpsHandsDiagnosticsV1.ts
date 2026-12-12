@@ -84,6 +84,7 @@ export function fpsHandsDiagnosticsV1(frame: FpsHandsFrameV1, width: number, hei
       sourceMirrored: item.sourceMirrored ?? false,
       offscreenByReference: item.offscreenByReference ?? false,
       coveredByForeground: item.coveredByForeground ?? false,
+      whipOrSupport: item.whipOrSupport ? structuredClone(item.whipOrSupport) : null,
       coupledPose: item.coupledPose ? structuredClone(item.coupledPose) : null,
       handleAlignment: item.handleAlignment ? { ...item.handleAlignment,
         sourceAxis: item.handleAlignment.sourceAxis.map(point => ({ ...point })),
