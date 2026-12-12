@@ -120,14 +120,18 @@ try {
   await page.waitForTimeout(2500);
   size = await hook(isles => isles.archipelago());
   if (argv.includes('--review')) {
-    // --review [--sites 9.1,4.3] [--shift 16,24] [--person prime-le-banni] [--animal zebre,renne] [--board]: one daylight capture per site, hunter calm, interface hidden.
+    // --review [--sites 9.1,4.3] [--shift 16,24] [--zoom 1] [--person prime-le-banni] [--animal zebre,renne] [--board]: one daylight capture per site, hunter calm, interface hidden.
     // With --person, the hunter also walks up to the first person of that type standing at the site. No timing is taken.
     // --shift moves the first capture of each site by that many metres east and south (a street beside the marker, say).
     const wanted = option('--sites', '').split(',').filter(Boolean), seen = [], personType = option('--person', '');
     const [shiftX, shiftZ] = option('--shift', '0,0').split(',').map(Number);
+    // --zoom N presses the zoom key N times before the captures (the three zooms cycle: one press widens the default view).
+    for (let i = Number(option('--zoom', '0')); i > 0; i--) { await page.keyboard.press('KeyV'); await page.waitForTimeout(150); }
     for (const site of size.sites.filter(item => !wanted.length || wanted.includes(item.id))) {
-      await hook((isles, at) => { isles.travel(at.x, at.z); if (at.dx || at.dz) isles.place(at.x + at.dx, at.z + at.dz); isles.calm(); }, {x: site.x, z: site.z, dx: shiftX, dz: shiftZ});
-      await page.waitForTimeout(5000);
+      await hook((isles, at) => { isles.travel(at.x, at.z); isles.calm(); }, {x: site.x, z: site.z});
+      // The journey lands first; the step aside comes after it, or the landing would undo it.
+      await page.waitForTimeout(shiftX || shiftZ ? 2500 : 5000);
+      if (shiftX || shiftZ) { await hook((isles, at) => { isles.place(at.x + at.dx, at.z + at.dz); isles.calm(); }, {x: site.x, z: site.z, dx: shiftX, dz: shiftZ}); await page.waitForTimeout(3500); }
       // Six in-game hours after the 6 h start: noon, whatever the minutes already played.
       await hook(isles => { isles.clock(360); isles.calm(); });
       await page.waitForTimeout(1500);

@@ -173,3 +173,16 @@ Règles posées, tirées de la vie réelle :
 Non vu à l'image : le kiosque, le jardin de haies, la ceinture boisée ; les portes des ruelles de Calder ; les étangs
 de la géothermie et du zoo avec leur nouvelle nappe. Les repères restent tirés de la connaissance générale des parcs
 et des rues, sans relevé sur une carte en ligne.
+
+### Recapture en vue large des lieux mal cadrés (80 m au sud du repère, un lieu par lancement)
+
+| Lieu | Lecture |
+|---|---|
+| Port 5.2 (`port-5.2-wide.png`) | Piles de conteneurs, chariot, véhicules : se lit bien, pas de défaut |
+| Foire 6.3 (`fair-6.3-wide.png`) | Stands, parasols, kiosques, bâtiments avec leurs portes : se lit bien |
+| Centre commercial 6.1 (`mall-6.1-wide.png`), parking 6.6 | Bords de toits en escalier : le lieu est tourné par rapport à la grille de tuiles. Défaut réel, non corrigé |
+| Circuit 4.14 | La vue tombe dans le dôme de l'arène, fait de gradins de 3 m ; la piste n'a pas été vue |
+| Mine 1S.4 | À 80 m du repère : désert et épaves ; le carreau et la fosse n'ont pas été vus |
+
+La recette de capture gagne `--zoom N` (N appuis sur la touche de zoom). Avec `--shift`, plusieurs lieux dans un même
+lancement restent sur le deuxième lieu : cause non trouvée, contournée par un lancement par lieu.
