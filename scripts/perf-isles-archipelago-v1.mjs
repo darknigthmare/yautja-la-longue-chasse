@@ -120,7 +120,7 @@ try {
   await page.waitForTimeout(2500);
   size = await hook(isles => isles.archipelago());
   if (argv.includes('--review')) {
-    // --review [--sites 9.1,4.3] [--person prime-le-banni] [--animal zebre,renne]: one daylight capture per site, hunter calm, interface hidden.
+    // --review [--sites 9.1,4.3] [--person prime-le-banni] [--animal zebre,renne] [--board]: one daylight capture per site, hunter calm, interface hidden.
     // With --person, the hunter also walks up to the first person of that type standing at the site. No timing is taken.
     const wanted = option('--sites', '').split(',').filter(Boolean), seen = [], personType = option('--person', '');
     for (const site of size.sites.filter(item => !wanted.length || wanted.includes(item.id))) {
@@ -161,6 +161,15 @@ try {
         const veil = await page.addStyleTag({content: 'body *:not(canvas):not(:has(canvas)){visibility:hidden!important}'});
         await shot('review-' + site.id.replace(/[^\w.]/g, '_') + '-' + species.replace(/[^\w.-]/g, '_'));
         await veil.evaluate(node => node.remove());
+      }
+      if (argv.includes('--board')) {
+        // --board: at a site that holds a lair, the contracts of the day are read with G and the capture keeps the interface.
+        await hook((isles, at) => { isles.place(at.x, at.z); isles.calm(); }, {x: site.x, z: site.z});
+        await page.waitForTimeout(600);
+        await page.keyboard.press('g');
+        await page.waitForTimeout(900);
+        living.board = await hook(isles => { const hunt = isles.hunt(); return hunt ? {island: hunt.board.island, accepted: hunt.board.accepted.length, contracts: hunt.contracts.map(c => c.text + ' · ' + c.reward)} : null; });
+        await shot('review-' + site.id.replace(/[^\w.]/g, '_') + '-board');
       }
       seen.push({id: site.id, label: site.label, island: site.island, ...living});
       process.stdout.write(JSON.stringify(seen[seen.length - 1]) + '\n');

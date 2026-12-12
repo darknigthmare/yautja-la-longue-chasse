@@ -17,7 +17,9 @@ import type {IslesPeopleTypeV1} from "./islesPeopleV1";
 import type {IslesArchipelagoHuntSaveV1} from "./islesSaveV1";
 
 /** How a contract wants its prey taken. */
-export type IslesHuntConditionV1 = "blade" | "night" | "dawnDusk" | "unseen" | "any";
+/** `masked` and `eyeLevel` are the trials of the mask: the kill is taken while a vision of the biomask is on, or seen
+ * through the eyes of the hunter (first-person view). */
+export type IslesHuntConditionV1 = "blade" | "night" | "dawnDusk" | "unseen" | "any" | "masked" | "eyeLevel";
 
 /** A contract of the islands other than Verdant: which prey of the island (`pick`), how, and for how much. `{label}` in the
  * text is replaced by the name of the prey. */
@@ -44,7 +46,9 @@ export interface IslesHuntRulesV1 {
   board: {altarZone: string; altarRadiusMeters: number};
   contracts: {verdantIsland: string; minHonor: number;
     /** Species never named by a contract, whatever their honour. */
-    excludedSpecies?: string[]; templates: IslesHuntTemplateV1[]};
+    excludedSpecies?: string[]; templates: IslesHuntTemplateV1[];
+    /** Trials of the mask, read after the usual contracts outside Verdant: at most `trialsPerDay` a day. */
+    trials?: IslesHuntTemplateV1[]; trialsPerDay?: number};
   bounties: {spawnMeters: number; stayHours: number;
     /** Metres from the centre of its zone a bounty stands at (the ship lands at the centre). */
     placeMeters: number; escortMeters: number; radioMeters: number; radioSeconds: number; list: IslesHuntBountyRuleV1[]};
@@ -72,7 +76,13 @@ export interface IslesHuntContractV1 {
 export type IslesHuntBoardV1 = IslesArchipelagoHuntSaveV1;
 
 /** A kill as the mode reports it. `seen`: somebody alive, other than the victim, sees the hunter. */
-export interface IslesHuntKillV1 { target: string; weapon: "blade" | "plasma"; night: boolean; dawnDusk: boolean; seen: boolean }
+export interface IslesHuntKillV1 {
+  target: string; weapon: "blade" | "plasma"; night: boolean; dawnDusk: boolean; seen: boolean;
+  /** A vision of the biomask was on when the prey fell. */
+  masked?: boolean;
+  /** The hunter was looking through its own eyes (first-person view). */
+  eyeLevel?: boolean;
+}
 
 export type IslesHuntEventV1 =
   | {type: "progress"; contract: IslesHuntContractV1; progress: number}
@@ -144,8 +154,22 @@ export function islesHuntContractsV1(rules: IslesHuntRulesV1, src: IslesHuntSour
         count: t.count ?? 1, reward: t.reward, text: t.text.split("{label}").join(label)});
     }
   }
-  return all.map(contract => ({contract, key: hashString(seed + ":" + day + ":" + contract.id)})).sort((a, b) => a.key - b.key || (a.contract.id < b.contract.id ? -1 : 1))
-    .slice(0, src.free.contracts.perDay).map(item => item.contract);
+  const order = (list: IslesHuntContractV1[]) => list.map(contract => ({contract, key: hashString(seed + ":" + day + ":" + contract.id)}))
+    .sort((a, b) => a.key - b.key || (a.contract.id < b.contract.id ? -1 : 1)).map(item => item.contract);
+  const usual = order(all).slice(0, src.free.contracts.perDay);
+  // Trials of the mask: read after the usual contracts, outside Verdant, whose altar keeps its own list.
+  const trials: IslesHuntContractV1[] = [];
+  if (island !== rules.contracts.verdantIsland && usual.length) {
+    const prey = islandPrey(rules, src, island);
+    for (const t of rules.contracts.trials ?? []) {
+      const pool = prey[t.pick];
+      if (!pool.length) continue;
+      const target = pool[hashString(seed + ":" + day + ":" + island + ":" + t.id) % pool.length];
+      trials.push({id: island + ":" + t.id + ":" + target, island, target, kind: t.pick === "armed" ? "person" : "animal", condition: t.condition,
+        count: t.count ?? 1, reward: t.reward, text: t.text.split("{label}").join(t.pick === "armed" ? src.types[target].label : src.species[target].label)});
+    }
+  }
+  return [...usual, ...order(trials).slice(0, Math.max(0, rules.contracts.trialsPerDay ?? 0))];
 }
 
 const emptyBoard = (seed: number, day: number): IslesHuntBoardV1 => ({seed, day, island: "", accepted: [], done: [], progress: {}});
@@ -191,6 +215,8 @@ export function islesHuntConditionMetV1(contract: Pick<IslesHuntContractV1, "con
     case "night": return kill.night;
     case "dawnDusk": return kill.dawnDusk;
     case "unseen": return !kill.seen;
+    case "masked": return kill.masked === true;
+    case "eyeLevel": return kill.eyeLevel === true;
   }
 }
 

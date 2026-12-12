@@ -1813,7 +1813,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
               : read.changed ? "Contrats du jour : " + read.contracts.map(contract => contract.text + " (" + contract.reward + ")").join(" · ") : "Contrats du jour déjà lus.");
           }
           for (const kill of huntKills) {
-            const told = islesHuntKillV1(huntRules, huntSources, board, {...kill, night: huntClock.night, dawnDusk: huntClock.dawnDusk});
+            // Trials of the mask: a vision of the biomask is on, or the hunter looks through its own eyes.
+            const told = islesHuntKillV1(huntRules, huntSources, board, {...kill, night: huntClock.night, dawnDusk: huntClock.dawnDusk,
+              masked: maskWorn && vision !== "normal", eyeLevel: fpsControl.mode !== "isometric"});
             board = told.board;
             for (const event of told.events) note(event.type === "done" ? "Contrat rempli : " + event.contract.text + " Honneur + " + event.contract.reward + "."
               : "Contrat : " + event.contract.text + " " + event.progress + "/" + event.contract.count);

@@ -19,6 +19,14 @@
       {"id": "arme-lame", "pick": "armed", "condition": "blade", "reward": 120, "text": "Adversaire désigné : {label}, à la lame."},
       {"id": "arme-aube", "pick": "armed", "condition": "dawnDusk", "reward": 100, "text": "Adversaire désigné : {label}, à l’aube ou au crépuscule."},
       {"id": "armes-trois", "pick": "armed", "condition": "any", "count": 3, "reward": 200, "text": "Adversaire désigné : {label}, trois fois."}
+    ],
+    "trialsNote": "épreuves du masque, hors de Verdant dont l’autel garde sa liste : une par jour, lue après les contrats. `masked` : une vision du biomasque est allumée quand la proie tombe ; `eyeLevel` : le chasseur regarde par ses propres yeux (vue à la première personne). Mêmes bornes de récompense que les contrats (50 à 200).",
+    "trialsPerDay": 1,
+    "trials": [
+      {"id": "epreuve-masque-apex", "pick": "apex", "condition": "masked", "reward": 140, "text": "Épreuve du masque : {label}, pris sous une vision du biomasque."},
+      {"id": "epreuve-masque-gibier", "pick": "game", "condition": "masked", "reward": 90, "text": "Épreuve du masque : {label}, pris sous une vision du biomasque."},
+      {"id": "epreuve-regard-apex", "pick": "apex", "condition": "eyeLevel", "reward": 160, "text": "Épreuve du regard : {label}, pris à hauteur d’yeux."},
+      {"id": "epreuve-regard-arme", "pick": "armed", "condition": "eyeLevel", "reward": 130, "text": "Épreuve du regard : {label}, pris à hauteur d’yeux."}
     ]
   },
   "bounties": {
