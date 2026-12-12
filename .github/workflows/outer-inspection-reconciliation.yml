@@ -42,8 +42,8 @@ jobs:
           node --experimental-strip-types --test --test-concurrency=1 \
             tests/clan-war-operations-v115.test.mjs \
             tests/clan-war-outer-recall-v116.test.mjs \
-            tests/clan-war-parallel-modes-v135.test.mjs \
-            tests/clan-war-parallel-modes-v136.test.mjs \
+            tests/clan-war-four-modes-v135.test.mjs \
+            tests/clan-war-four-modes-v136.test.mjs \
             tests/clan-war-four-modes-v{137,138,139,140,141,142,143,144,145}.test.mjs \
             tests/clan-war-outer-pace-reconcile.test.mjs \
             tests/clan-war-outer-inspection-reconcile.test.mjs \
