@@ -1,0 +1,69 @@
+{
+  "name": "Review integration regressions r7",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/diagnostic-reprise-r7-20261212"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "diagnose": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "env": {
+        "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "CHROMIUM_EXECUTABLE": "/usr/bin/google-chrome",
+        "NODE_OPTIONS": "--max-old-space-size=4096"
+      },
+      "steps": [
+        {
+          "name": "Checkout exact source and bounded resources",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "25ebc88de02d557dda9c98db319952e567a6d84c",
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/*\n!/*/\n/app/\n/tests/\n/scripts/\n/docs/\n/build/\n/worker/\n/.openai/\n/production/BIBLE_CONTINUATION_20261210.json\n/production/BIBLE_CONTINUATION_20261210.xlsx\n/content/the-pit/les-masques-brises/art-index.v1.json\n/content/the-pit/les-masques-brises/extension.v1.json\n/content/the-pit/les-masques-brises/poses.v209.json\n/public/**/manifest.json\n/public/assets/produced-arsenal/feral-gauntlet-neca.png\n/public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png\n/public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png\n/public/assets/produced-customisation/city-hand-open-lot08-r2.png\n/public/game/customisation/parts/v215/ahab-equipment-study-native.png\n/public/assets/produced-arsenal/anubis-eye-of-ra-phg.png\n/public/assets/produced-arsenal/ahab-wrist-blades-three-neca.png\n/production/modular-weapons-20261207/specs/exalted-dual-swords-phg.json\n/production/fps-lock-arsenal-20261210/source-requests.json\n/production/hunt-feedback-v288/art/*.json\n/public/game/assets/v28*/hunt-trophy-art/\n"
+          },
+          "id": "source_checkout"
+        },
+        {
+          "name": "Node 24",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24"
+          },
+          "id": "node_setup"
+        },
+        {
+          "name": "Check declared-input hydration safeguards",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/qa-bible-continuation-20261210\nnode --test tests/materialize-declared-runtime-inputs-v113.test.mjs 2>&1 | tee outputs/qa-bible-continuation-20261210/declared-inputs-tests.log",
+          "id": "hydration_contract"
+        },
+        {
+          "name": "Materialize exact declared runtime sources before qualification",
+          "shell": "bash",
+          "run": "set -o pipefail\nnode scripts/materialize-declared-runtime-inputs-v113.mjs 2>&1 | tee outputs/qa-bible-continuation-20261210/declared-inputs-materialization.log",
+          "id": "declared_inputs"
+        },
+        {
+          "name": "Install unchanged lock without lifecycle scripts",
+          "run": "npm ci --ignore-scripts --no-audit --no-fund",
+          "id": "locked_install"
+        },
+        {
+          "name": "Run each affected suite with bounded diagnostics",
+          "shell": "bash",
+          "run": "set -euo pipefail\nmkdir -p \"$RUNNER_TEMP/diagnostics\"\nstatus=0\nfor file in tests/user-hunter-variants.test.mjs tests/hunter-caster-colors-lot14.test.mjs tests/produced-bow-nocking-lot16.test.mjs tests/hunter-equipment-colors.test.mjs tests/hunt-code-v1.test.mjs tests/biomask-hunt-integration-v1.test.mjs tests/earth-pack-outing.test.mjs tests/homeworld-regional-watch-v86.test.mjs tests/pit-campaign-career.test.mjs tests/honor-sources-v169.test.mjs tests/campaign-coop-rewards.test.mjs tests/player-prosthetics-visual-v1.test.mjs tests/planet-arrival-observation.test.mjs tests/planetary-camp-medical-v1.test.mjs tests/planetary-camp-cargo-v1.test.mjs tests/game-client-reserve-capture-v2.test.mjs tests/hunt-projectile-runtime.test.mjs tests/produced-arsenal-hunt-runtime.test.mjs tests/produced-arsenal-wrist-side.test.mjs tests/produced-arsenal-aim.test.mjs tests/modular-weapon-melee-render.test.mjs tests/produced-arsenal-render.test.mjs tests/modular-weapons.test.mjs tests/modular-weapon-catalogue-reuse.test.mjs tests/hunter-palette-filters-v114.test.mjs tests/hunt-catalogue-contract-v112.test.mjs tests/hunt-skinning-worksite-20261109.test.mjs tests/hunt-tooth-work-contacts-v288.test.mjs tests/hunt-trophy-reference-clips-v288.test.mjs tests/hunt-trophy-teeth-art-v288.test.mjs; do\n  out=\"$RUNNER_TEMP/diagnostics/${file##*/}.log\"\n  echo \"SUITE $file\"\n  if timeout 100s node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \"$file\" > \"$out\" 2>&1; then\n    tail -n 8 \"$out\" | cut -c1-250\n  else\n    rc=$?\n    echo \"FAILURE $file exit=$rc\"\n    status=1\n    tail -n 55 \"$out\" | cut -c1-320\n  fi\ndone\nnode scripts/qa-pit-career-v1.mjs\nnode scripts/build-bible-continuation-20261210.mjs --check\nexit \"$status\""
+        }
+      ]
+    }
+  }
+}
