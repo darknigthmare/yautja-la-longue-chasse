@@ -1,250 +1,241 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-12T11:28:11Z",
-  "baseCommit": "b4d823e22afa80134b1e4e5758f94f4acac0135e",
-  "sourceCommit": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
-  "sourceTree": "57dbe742693f4d09346680d8b2b3b462187197bc",
+  "admittedAtUtc": "2026-12-12T12:49:50Z",
+  "baseCommit": "290c2621609bcc09cc9ce3ddfad4791f76e68500",
+  "sourceCommit": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
+  "sourceTree": "15eae2bccc4aa8fc533eb4560364b2fa8247e7d2",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 8826,
-    "entryBytes": 3447136544,
-    "bytes": 1705072,
-    "sha256": "ac853d4fe192dd4bd031aa5ed7dfffdc8b0a85c057383aeb4fa0f1d8ac0a780c",
-    "gitBlob": "812dbc51a2cb33c4379c35217123ed51beac3ea8"
+    "files": 8917,
+    "entryBytes": 3507618458,
+    "bytes": 1723077,
+    "sha256": "a4de0ff5f3c0619a14200955cd575729cb8f8f762439be587f966901fa70b00d",
+    "gitBlob": "e0e8bed51bb95df7bd6d5aaad97d5e169e8bc1bc"
   },
   "officialProduction": {
-    "workflowRunId": 48967479298,
-    "jobId": 150610469699,
-    "artifactId": 16613569634,
+    "workflowRunId": 48975562806,
+    "jobId": 150636097564,
+    "artifactId": 16617471827,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0132e151/generator-receipt-from-log.json",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-be3427a7/generator-receipt-from-log.json",
     "currentCommittedInventoryAdmissionStep": "skipped in candidate-only source run"
   },
   "independentReview": "root-review.json",
   "independentReviewEvidence": {
-    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0132e151/independent-review.json",
-    "gitBlob": "3d90ca22c46e72a918e605ed4ae633b4ea7bad3a",
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-be3427a7/independent-review.json",
+    "gitBlob": "a4207f29b0bfefda19ceae80738ce88d5c54a437",
     "status": "PASS_INDEPENDENT_INCREMENTAL_RUNTIME_INVENTORY_REVIEW_NOT_ADMISSION"
   },
   "incrementalBase": {
-    "admittedSource": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
-    "inventoryGitBlob": "3dd468525e4afd3b415d8373d5467af4cc1a133e",
-    "changedRows": 374,
-    "unchangedRows": 7133,
-    "added": 1319,
+    "admittedSource": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
+    "inventoryGitBlob": "812dbc51a2cb33c4379c35217123ed51beac3ea8",
+    "changedRows": 44,
+    "unchangedRows": 8782,
+    "added": 91,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-4cd0a926/",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-0132e151/",
   "targetedGameplayEvidence": {
-    "sourceCommit": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
-    "workflowRunId": 48967313794,
-    "jobId": 150611397489,
-    "conclusion": null,
-    "status": "in_progress",
-    "observedUtc": "2026-12-12 11:35:37 UTC",
+    "sourceCommit": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
+    "workflowRunId": 48975551606,
+    "jobId": 150636064000,
+    "conclusion": "success",
     "runAttempt": 1,
-    "checkUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48967313794",
+    "started": "2026-12-12T12:42:32Z",
+    "finished": "2026-12-12T13:03:26Z",
     "steps": [
       {
         "name": "Set up job",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Checkout exact source and bounded resources",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Node 24",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Check declared-input hydration safeguards",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Materialize exact declared runtime sources before qualification",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Record the exact checked out source for every new recipe",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Install unchanged lock without lifecycle scripts",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Typecheck complete source",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Gameplay and catalogue regressions",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Packets, real decisions and both native checkpoint decoders",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Native gameplay and storage regressions",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Continue exact-edition V264 references with the incomplete pair refused",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Seven additional exact-edition V265 references without previous-lot duplicates",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Clan Leader V266 wrist traces, atomic loading and native anatomy",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Legacy renderer harnesses with native equipment modules",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Regional watchers, pack responsibility, career, camp and clinic",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Rendering, recovery, native catalogue and trophy regressions",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "FPS mobile et fixe, sélection des poses et des familles",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Check deferred loading and exact modular ownership in the native renderers",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Scoped lint",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Lint phase-two sources, fixtures, exporters and qualification recipes",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Check the standalone radio state types",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Reproduce Excel bytes",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Isolated tribunal panel",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Residence presentation and transfer",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Developer catalogue and return navigation",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Forge reference choices and persistent appearance",
-        "status": "completed",
         "conclusion": "success"
       },
       {
         "name": "Mounted production HuntCanvas radio and native checkpoint",
-        "status": "in_progress",
-        "conclusion": null
+        "conclusion": "success"
       },
       {
         "name": "Real browser and localStorage service journey",
-        "status": "pending",
-        "conclusion": null
+        "conclusion": "success"
       },
       {
         "name": "Actual Forge choices, confirmation, reload and decoded source-bound rendering",
-        "status": "pending",
-        "conclusion": null
+        "conclusion": "success"
       },
       {
         "name": "V265 Forge choices, confirmation, reload and exact-source rendering",
-        "status": "pending",
-        "conclusion": null
+        "conclusion": "success"
       },
       {
         "name": "Actual V266 exclusive wrists, eight anatomies and delayed seventh image",
-        "status": "pending",
-        "conclusion": null
+        "conclusion": "success"
       },
       {
         "name": "First PIT title, declined save and return to the city",
-        "status": "pending",
-        "conclusion": null
+        "conclusion": "success"
       },
       {
         "name": "Build the actual native portable package",
-        "status": "pending",
-        "conclusion": null
+        "conclusion": "success"
       },
       {
         "name": "Verify current calibration, refusal cases, archived metadata and every native PNG",
-        "status": "pending",
-        "conclusion": null
+        "conclusion": "success"
       },
       {
         "name": "Reject tracked source changes after qualification",
-        "status": "pending",
-        "conclusion": null
+        "conclusion": "success"
       },
       {
         "name": "Preserve targeted receipts and screenshots",
-        "status": "pending",
-        "conclusion": null
+        "conclusion": "success"
       },
       {
         "name": "Post Node 24",
-        "status": "pending",
-        "conclusion": null
+        "conclusion": "success"
       },
       {
         "name": "Post Checkout exact source and bounded resources",
-        "status": "pending",
-        "conclusion": null
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
       }
     ],
-    "configuredTestPaths": [
+    "reportedNodeTotals": {
+      "tests": {
+        "groups": 63,
+        "count": 1036
+      },
+      "pass": {
+        "groups": 63,
+        "count": 1036
+      },
+      "fail": {
+        "groups": 63,
+        "count": 0
+      },
+      "cancelled": {
+        "groups": 63,
+        "count": 0
+      },
+      "skipped": {
+        "groups": 63,
+        "count": 0
+      },
+      "todo": {
+        "groups": 63,
+        "count": 0
+      }
+    },
+    "scope": "Totals from available Node test summaries only. Repeated test executions are not deduplicated. Browser recipes use dedicated saves and prepared situations. No global, hardware, complete campaign or artistic qualification.",
+    "testPaths": [
       "tests/biomask-capture-checkpoint-v1.test.mjs",
       "tests/biomask-hunt-integration-v1.test.mjs",
       "tests/campaign-coop-rewards.test.mjs",
@@ -261,6 +252,7 @@
       "tests/fps-biomask-hud-v1.test.mjs",
       "tests/fps-cannon-rigid-source-v1.test.mjs",
       "tests/fps-fallback-framing-v2.test.mjs",
+      "tests/fps-field-v3.test.mjs",
       "tests/fps-grip-art-v1.test.mjs",
       "tests/fps-grip-profiles-v1.test.mjs",
       "tests/fps-hands-v1.test.mjs",
@@ -268,10 +260,12 @@
       "tests/fps-hunt-ground-v1.test.mjs",
       "tests/fps-isles-gear-pose-v1.test.mjs",
       "tests/fps-materials-v2.test.mjs",
+      "tests/fps-portrait-sweep-v3.test.mjs",
       "tests/fps-preset-selection-v1.test.mjs",
       "tests/fps-reference-art-v1.test.mjs",
       "tests/fps-reference-framing-v2.test.mjs",
       "tests/fps-reference-viewmodels-v1.test.mjs",
+      "tests/fps-worn-fallback-v3.test.mjs",
       "tests/game-client-code-splitting.test.mjs",
       "tests/game-client-reserve-capture-v2.test.mjs",
       "tests/harvest-inventory-v112.test.mjs",
@@ -304,6 +298,8 @@
       "tests/hunter-official-references-v264.test.mjs",
       "tests/hunter-official-references-v265.test.mjs",
       "tests/hunter-palette-filters-v114.test.mjs",
+      "tests/isles-equipment-models-v1.test.mjs",
+      "tests/isles-parity-v268.test.mjs",
       "tests/materialize-declared-runtime-inputs-v113.test.mjs",
       "tests/modular-export-calibration-v258.test.mjs",
       "tests/modular-weapon-catalogue-reuse.test.mjs",
@@ -332,12 +328,33 @@
       "tests/trophy-harvest-v111.test.mjs",
       "tests/user-hunter-variants.test.mjs"
     ],
-    "scope": "Point-in-time API observation during the source run, before the separate publication. Open the linked run for the final outcome. Pending steps do not count as passes. Isolated browser exercises are separate from global CI and campaign play.",
+    "browserSteps": [
+      "Isolated tribunal panel",
+      "Residence presentation and transfer",
+      "Developer catalogue and return navigation",
+      "Forge reference choices and persistent appearance",
+      "Mounted production HuntCanvas radio and native checkpoint",
+      "Real browser and localStorage service journey",
+      "Actual Forge choices, confirmation, reload and decoded source-bound rendering",
+      "V265 Forge choices, confirmation, reload and exact-source rendering",
+      "Actual V266 exclusive wrists, eight anatomies and delayed seventh image",
+      "First PIT title, declined save and return to the city"
+    ],
+    "workbookStep": "success",
     "qualificationTransferToPublishingHead": false,
-    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0132e151/targeted-evidence.json"
+    "workbook": {
+      "result": "PASS_REPRODUCIBLE_BYTES",
+      "bytes": 227815,
+      "lots": 10,
+      "sourcePRs": 19,
+      "bibleTasks": 246,
+      "sheets": 4,
+      "sha256": "5b25c8a2bfe999f92d2167c8736e8038da8d48de3a8ef4fd6c3c98f2c41e5149"
+    },
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-be3427a7/targeted-evidence.json"
   },
-  "publicationChanges": "QA documents only. No changes to the runtime or source inputs.",
-  "publicationBoundary": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0132e151/publication-boundary.json",
+  "publicationChanges": "One out-of-inventory test fixture for the existing watcher lifecycle and QA evidence. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
+  "publicationBoundary": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-be3427a7/publication-boundary.json",
   "globalQualification": {
     "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
     "allOpenPullRequestsIntegrated": false,

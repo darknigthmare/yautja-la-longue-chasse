@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
   "status": "ROOT_INDEPENDENT_BYTE_REVIEW_PASS",
-  "reviewedAtUtc": "2026-12-12T11:28:11Z",
-  "sourceCommit": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
-  "sourceTree": "57dbe742693f4d09346680d8b2b3b462187197bc",
-  "workflowRunId": 48967479298,
-  "jobId": 150610469699,
-  "artifactId": 16613569634,
+  "reviewedAtUtc": "2026-12-12T12:49:50Z",
+  "sourceCommit": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
+  "sourceTree": "15eae2bccc4aa8fc533eb4560364b2fa8247e7d2",
+  "workflowRunId": 48975562806,
+  "jobId": 150636097564,
+  "artifactId": 16617471827,
   "candidate": {
-    "files": 8826,
-    "entryBytes": 3447136544,
-    "bytes": 1705072,
-    "sha256": "ac853d4fe192dd4bd031aa5ed7dfffdc8b0a85c057383aeb4fa0f1d8ac0a780c",
-    "gitBlob": "812dbc51a2cb33c4379c35217123ed51beac3ea8"
+    "files": 8917,
+    "entryBytes": 3507618458,
+    "bytes": 1723077,
+    "sha256": "a4de0ff5f3c0619a14200955cd575729cb8f8f762439be587f966901fa70b00d",
+    "gitBlob": "e0e8bed51bb95df7bd6d5aaad97d5e169e8bc1bc"
   },
   "officialProducer": {
     "name": "scripts/snapshot-runtime-v113.mjs",
@@ -21,71 +21,71 @@
     "jobConclusion": "success",
     "reproducedByOfficialProgram": true,
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0132e151/generator-receipt-from-log.json",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-be3427a7/generator-receipt-from-log.json",
     "receiptProvenance": "Original producer stdout. No independent extraction from the ZIP.",
-    "reproductionPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0132e151/reproduction-stdout.log",
+    "reproductionPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-be3427a7/reproduction-stdout.log",
     "candidateOnlyRun": true,
     "currentCommittedInventoryCheckSkipped": true
   },
   "artifact": {
-    "bytes": 1800213,
-    "sha256": "fc4e06d00f2cf10b54a433537fda8ae12e9ae21612552098baa8d4a1bb08823e",
+    "bytes": 1616568,
+    "sha256": "af290fc3fb07b55f931aedcfe2941380767aaaa08f807c69f84426fa77e702ed",
     "digestSource": "GitHub Actions artifact API",
-    "metadataPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0132e151/artifact-metadata.json",
+    "metadataPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-be3427a7/artifact-metadata.json",
     "independentZipInspection": false
   },
   "declared": {
-    "count": 4963,
-    "sha256": "9691ace08e3141cf24866466cbfb7f7a30f0e1cbce338a22d9ef8f728470a44e",
-    "gitBlob": "0fbbf87bf7536e93c5bba80c12fffdef0871387e"
+    "count": 5054,
+    "gitBlob": "0c3af1d67b52d32987247f9017d244b188bbba89",
+    "sha256": "06091f26b109e4bcdbfa085073e327bcad7eb387626534dd30bc61835f7f84a2"
   },
   "sourceFingerprint": {
     "result": "PASS_CURRENT_SOURCE_INPUTS",
-    "sourceRef": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
-    "files": 7141,
-    "bytes": 213590656,
-    "inventorySha256": "e3e202024e4eba2dd946a7ef9b8829b51ef8a6176b99bab2d0518462623b64da",
+    "sourceRef": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
+    "files": 7147,
+    "bytes": 213758457,
+    "inventorySha256": "0c9533156ad51f555db8098402385288730a59cb487c66eb8c3efe5e023aa87d",
     "currentSourceCovered": true,
     "runtimeExecuted": false,
     "historicalInventoryRewritten": false
   },
-  "independentReview": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0132e151/independent-review.json",
+  "independentReview": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-be3427a7/independent-review.json",
   "blobReadback": {
     "status": "GIT_BLOB_READBACK_EXACT_MATCH",
-    "sourceCommit": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
-    "helperCommit": "5e19e80f541a0b72e50efc364f0518abeea0bce1",
-    "workflowRunId": 48968142576,
-    "jobId": 150612547238,
+    "sourceCommit": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
+    "helperCommit": "ae9f9b7b3864f7811f2b55d937d67ba4d32cd5a2",
+    "workflowRunId": 48975627378,
+    "jobId": 150636309831,
     "receipt": {
-      "gitBlob": "812dbc51a2cb33c4379c35217123ed51beac3ea8",
-      "sha256": "ac853d4fe192dd4bd031aa5ed7dfffdc8b0a85c057383aeb4fa0f1d8ac0a780c",
-      "bytes": 1705072,
-      "files": 8826,
-      "runtimeBytes": 3447136544
+      "gitBlob": "e0e8bed51bb95df7bd6d5aaad97d5e169e8bc1bc",
+      "sha256": "a4de0ff5f3c0619a14200955cd575729cb8f8f762439be587f966901fa70b00d",
+      "bytes": 1723077,
+      "files": 8917,
+      "runtimeBytes": 3507618458
     },
     "encoding": "utf8",
-    "bytesRechecked": 1705072,
-    "verifiedAtUtc": "2026-12-12 11:28:11 UTC"
+    "bytesRechecked": 1723077,
+    "verifiedAtUtc": "2026-12-12 12:49:50 UTC"
   },
   "delta": {
     "schemaVersion": 1,
     "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
-    "sourceCommit": "0132e151a0504aed1d8224c4ea128ea1e3f80797",
+    "sourceCommit": "be3427a74938b11b70f6317072d0f26d4c1d1fd3",
     "base": {
-      "sha256": "9e6a91c1493763ab75f0a5ba60ae0ab2176e4f0a381d7475137dc9eaa9d0a98a",
-      "bytes": 1454379,
-      "files": 7507
+      "sha256": "ac853d4fe192dd4bd031aa5ed7dfffdc8b0a85c057383aeb4fa0f1d8ac0a780c",
+      "bytes": 1705072,
+      "files": 8826
     },
     "candidate": {
-      "sha256": "ac853d4fe192dd4bd031aa5ed7dfffdc8b0a85c057383aeb4fa0f1d8ac0a780c",
-      "gitBlob": "812dbc51a2cb33c4379c35217123ed51beac3ea8",
-      "bytes": 1705072,
-      "files": 8826,
-      "entryBytes": 3447136544
+      "sha256": "a4de0ff5f3c0619a14200955cd575729cb8f8f762439be587f966901fa70b00d",
+      "gitBlob": "e0e8bed51bb95df7bd6d5aaad97d5e169e8bc1bc",
+      "bytes": 1723077,
+      "files": 8917,
+      "entryBytes": 3507618458
     },
-    "unchangedCount": 7133,
-    "addedCount": 1319,
-    "changedCount": 374,
+    "unchangedCount": 8782,
+    "addedCount": 91,
+    "changedCount": 44,
     "removedCount": 0
   },
   "qualificationTransferToPublishingHead": false
