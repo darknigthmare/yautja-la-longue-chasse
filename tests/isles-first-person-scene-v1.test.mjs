@@ -119,3 +119,71 @@ test("refraction and texture admission use the active FPS camera without restori
     assert.equal(local.visible, false);
   } finally { scene.dispose(); }
 });
+
+test("eye-level surfaces preserve colliders, shadows, thermal bands and the overhead/underground scene", () => {
+  const tiles = {...map, tileMeters: 2, sample(x, z) {
+    if (x === 3 && z === 4) return {kind: "wall", height: 5};
+    if (x === 10 && z === 10) return {kind: "building", height: 40};
+    if (x === 5 && z === 4) return {kind: "road", height: 0};
+    if (x === 4 && z === 5) return {kind: "tree", height: 6, ground: "grass", base: 0};
+    if (x === 4 && z === 6) return {kind: "crate", height: 1, ground: "grass", base: 0};
+    if (x === 4 && z === 7) return {kind: "bush", height: .75, ground: "grass", base: 0};
+    return {kind: "grass", height: 0, prop: x === 4 && z === 8 ? "barrel" : undefined};
+  }};
+  const scene = createIslesSceneV1({}, tiles, tuning, {streamRadius: 0}), renderer = renderers.at(-1);
+  const firstPerson = {yaw: .1, pitch: 0, fovDegrees: 75};
+  const dispose = [];
+  try {
+    scene.render(state([]));
+    const {uniforms, fragmentShader} = shaderFor(renderer);
+    const zone = renderer.scene.getObjectByName("zone-0-0");
+    const sky = () => renderer.scene.getObjectByName("isles-fps-sky");
+    assert.equal(sky(), undefined); assert.equal(uniforms.uIslesNoise.value, null);
+    assert.equal(uniforms.uIslesSurface.value, 0);
+    const faces = zone.geometry.getAttribute("position"), normals = zone.geometry.getAttribute("normal");
+    const oldFaces = faces.array.slice(), tags = zone.geometry.getAttribute("islesFinish");
+    assert.equal(tags.itemSize, 4); assert.equal(tags.count, faces.count);
+    assert.ok(tags.array instanceof Uint8Array);
+    const top = (x, z) => {
+      for (let i = 0; i < tags.count; i += 6) {
+        if (normals.getY(i) && faces.getX(i) === x * 2 && faces.getZ(i) === z * 2) {
+          return [...tags.array.slice(4 * i, 4 * i + 4)];
+        }
+      }
+      assert.fail("tile missing");
+    };
+    assert.deepEqual(top(4, 4), [1, 2 | 16, 0, 0], "wall to the west and grass verge to the east");
+    assert.deepEqual(top(5, 4), [2, 240, 0, 0], "road with grass on all sides");
+    assert.deepEqual(top(4, 5), [1, 0, 1, 0], "contact below the tree");
+    assert.ok(tags.array.some((value, i) => i % 4 === 3 && value === 50), "five-metre wall");
+    assert.ok(tags.array.some((value, i) => i % 4 === 3 && value === 200 && tags.array[i - 2] === 2), "forty-metre facade");
+    assert.match(fragmentShader, /if \(uIslesSurface > 0.5\) diffuseColor.rgb = islesTerrainFinish/);
+    const instances = renderer.scene.children.filter(node => node.isInstancedMesh);
+    const cacheKeys = instances.map(node => node.material.customProgramCacheKey());
+    for (const style of ["bark", "foliage", "crate", "metal"]) assert.ok(cacheKeys.some(key => key.endsWith("-surface-" + style)));
+    const matrix = instances.map(node => node.instanceMatrix.array.slice());
+    const initial = scene.stats();
+    scene.render(state([], {firstPerson}));
+    assert.equal(uniforms.uIslesSurface.value, 1); assert.ok(uniforms.uIslesNoise.value.isDataTexture);
+    assert.ok(sky().visible); assert.equal(sky().material.depthWrite, false); assert.equal(sky().castShadow, false);
+    assert.deepEqual(sky().material.uniforms.mist.value, renderer.scene.fog.color);
+    for (const obj of [sky().geometry, sky().material, uniforms.uIslesNoise.value]) {
+      obj.addEventListener("dispose", () => dispose.push(obj));
+    }
+    const originalSky = sky(), noon = renderer.scene.fog.color.clone();
+    scene.render(state([], {firstPerson, nightFactor: 1}));
+    assert.equal(sky(), originalSky); assert.notDeepEqual(renderer.scene.fog.color, noon);
+    assert.equal(sky().material.uniforms.night.value, 1);
+    for (const extra of [{firstPerson, vision: "thermal"}, {firstPerson, vision: "electro"}, {firstPerson, vision: "predtech"},
+      {firstPerson, underground: {kind: "cave", floor: -10}}, {}]) {
+      scene.render(state([], extra));
+      assert.equal(uniforms.uIslesSurface.value, 0); assert.equal(sky().visible, false);
+    }
+    assert.equal(scene.stats().loadedTriangles, initial.loadedTriangles);
+    assert.deepEqual(zone.geometry.getAttribute("position").array, oldFaces);
+    assert.deepEqual(instances.map(node => node.instanceMatrix.array), matrix);
+    assert.equal(zone.castShadow, true); assert.equal(zone.receiveShadow, true);
+    assert.equal(dispose.length, 0);
+  } finally { scene.dispose(); }
+  assert.equal(new Set(dispose).size, 3); assert.equal(dispose.length, 3);
+});

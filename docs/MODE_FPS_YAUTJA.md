@@ -1,6 +1,6 @@
 # Bible de la présentation FPS yautja
 
-Édition du 10 décembre 2026. Base de lecture : `47e43fe3`, branche `feature/fps-continuation-20261210`. Cette bible décrit le développement présent dans ce checkout et sépare ses règles de conception de sa qualification. La [note de livraison datée](gameplay/fps-native-20261210.md) porte l'état des preuves.
+Mise à jour du 12 décembre 2026 sur la branche `feature/fps-continuation-20261210`. La [section 24](#24-du-premier-plan-aux-ennemis) et ses [captures de jeu](../production/fps-hunt-20261212/README.md) décrivent la dernière passe. Les sections antérieures gardent les étapes de conception depuis `47e43fe3` et la [recette initiale](gameplay/fps-native-20261210.md).
 
 ## 1. Intention et périmètre
 
@@ -383,3 +383,49 @@ Chaque ensemble peint se déplace d’un bloc. Le moteur conserve la proportion 
 Dans les Îles, le premier affichage prépare les poses des différents états de l’objet et le soin. Les images déjà préparées sont réutilisées lors du retour au même modèle. Les variantes sans vue complète gardent leurs propres calques. Ces derniers corrigent aussi la position du carter sur le poignet, le contact avec le clavier et le passage des doigts autour du moyeu.
 
 [Voir les comparaisons avant et après, les captures de jeu et les limites de la recette](../production/fps-field-20261212/README.md)
+
+## 24. Du premier plan aux ennemis
+
+Cette passe prolonge le travail de la section 23, sur la base de `f5e3425e`. Le poste fixe et le déplacement libre gardent les mêmes objectifs et le même équipement que la rencontre qui les accueille. Les personnages, emplacements, ressources, déblocages et sauvegardes restent ceux de la chasse ou des Îles. Les 72 illustrations complètes restent disponibles. Les gestes ci-dessous utilisent aussi les mains et les pièces séparées du catalogue.
+
+### Lire la distance dans les deux mondes
+
+Dans un passage de campagne, le grain du sol s’étend aux rebords. Une corniche vue de dessous montre son revers. Une paroi à escalader, un pilier qui sert de couvert et les gravats après sa rupture suivent leur géométrie native. Les matériaux compatibles utilisent les illustrations V19, teintées selon la mission. La profondeur et le sens de marche pilotent le défilement. Les zones de collision et les obstacles à la vue gardent les limites du niveau.
+
+À la surface des Îles, la vision naturelle montre le grain du terrain, les bordures, le bas des murs, les feuillages et les ombres au contact des bâtiments. Le ciel évolue avec l’heure. Les variations de matière restent attachées au monde quand le chasseur tourne la tête ou zoome. Les visions spécialisées et les souterrains gardent leurs propres couleurs et leurs règles de visibilité. Les silhouettes restent celles de la carte.
+
+### Lire le biomask et garder les doigts libres
+
+Le bord rouge indique la vitalité et le cyan l’énergie. Le dernier glyphe se remplit à proportion de la valeur restante. Les motifs alternent selon l’identité du masque, avec quatorze variantes graphiques dans les familles classique, AvP et Feral. Ces signes sont des créations du jeu. Les trois réticules distinguent recherche, acquisition et verrouillage. Les guides s’écartent à mesure que le triangle se ferme.
+
+La jauge violette indique la charge fournie par le modèle équipé. Le masque distingue une charge à zéro d’une donnée absente. La lecture de distance exige un contact visible dans la chasse native. Les mentions de stock, de chaleur, d’énergie, d’endurance, de camouflage et d’optique suivent la simulation. Les étiquettes d’objectif s’écartent du centre lorsqu’une silhouette hostile vivante traverse leur ligne.
+
+Dans les Îles, les commandes tactiles occupent des bandes séparées. Le sélecteur d’objet reste à portée des boutons **Frappe**, **Viser** et **Arme**. **Plus** regroupe les autres actions. **État** ouvre les détails. Les directions de déplacement disparaissent à l’affût. Sur les formats les plus étroits en paysage, le nom du mode peut être abrégé dans l’en-tête et reste affiché dans le masque.
+
+### Tendre les arcs de Dek et PHG
+
+La main gauche tient la poignée, le poignet droit s’approche de la corde. Les premiers 10 % du cycle servent à la prise. Ensuite les doigts, l’encoche et les deux segments de corde suivent un même point. Le trait passe au-dessus du pouce gauche. À pleine tension, le regard reste dégagé entre la poignée et la corde. Après une action acceptée, la main s’écarte et revient au repos en une demi-seconde. La perte de la charge efface le trait tenu. Le dessin ne consomme aucune ressource.
+
+Les six pièces de Dek fournissent les deux branches mobiles, la poignée, la corde énergétique et les deux portions du trait. Sur PHG, le moteur masque la corde peinte de la vue de profil et trace celle qui rejoint les doigts. Les attaches de PHG restent fixes. En cas de chargement incomplet, le rendu conserve le mécanisme de repli sur la source disponible. Les poses sont des projections des illustrations du jeu. Les faces cachées ne sont pas documentées par cette vue.
+
+### Faire suivre les équipements articulés
+
+| Équipement | Lecture du geste |
+| --- | --- |
+| Wolf | La chaîne suit la main et se courbe avec un léger retard. La source conserve une chaîne visible au repos. |
+| Dek | La prise se déplace entre les vues enroulée et déployée. Le changement de vue suit la séquence de mêlée. |
+| Clan Leader | Le tentacule suit le poignet. Les maillons se décalent en profondeur tandis que la main libre recule. |
+| Oni | L’illustration disponible reste enroulée et accompagne la rotation du poignet. |
+| Bras Jungle, Wolf, Scar, Celtic et Chopper | Le support apparaît du côté de l’épaule. Chaque modèle a son amplitude, son temps de montée et son repli. |
+
+Dans les Îles, le bras articulé s’active avec le canon d’épaule dans l’autre emplacement. L’activation acceptée engage son coût une fois et lance le délai de huit secondes. Passer au canon conserve le temps restant. Pendant cet intervalle, l’acquisition avance à 1,4 fois la cadence normale, comme en campagne. Un obstacle ou la perte du contact interrompt l’acquisition. Le bras ne produit aucun projectile. La pause suspend le décompte.
+
+### Distinguer une vague et lire les réactions
+
+Le premier ennemi d’un passage reste sur l’axe. Lorsque plusieurs silhouettes se recouvrent, les suivantes se décalent légèrement de part et d’autre. Cette séparation visuelle se résorbe au contact. La sélection à l’écran et le verrouillage utilisent la même projection. La résolution des impacts revient à la simulation d’origine. Une cible cachée, inactive ou morte ne prend aucune place dans cette répartition. Les boss et les compagnons gardent leur placement.
+
+Les pieds des ennemis au sol portent une ombre. Les variations de course, l’annonce d’attaque et le recul à l’impact s’appuient sur les états natifs. Le corps réagit autour de ses appuis. Les effets de capture et les jauges gardent leurs repères. Les animations supplémentaires s’arrêtent sur une cible entravée, en vol ou lorsque la réduction des mouvements est active. Les sprites latéraux restent visibles de profil.
+
+La teinte de brume de la mission ou la nuit des Îles assombrit les mains. Un effet lumineux proche peut les éclairer brièvement. Dans les Îles, l’éclair de météo reste extérieur. La réduction des mouvements désactive ces éclats supplémentaires. La correction s’applique aux poses complètes et aux calques des mains. Les pièces détachées gardent leurs matières d’origine.
+
+[Voir les captures, les gestes et la formation contrôlée de trois ennemis](../production/fps-hunt-20261212/README.md)

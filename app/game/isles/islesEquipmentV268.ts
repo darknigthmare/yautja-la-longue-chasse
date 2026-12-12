@@ -284,8 +284,11 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
     else if((state.cooldowns[weapon]??0)<=0){
       const a=attackFor(state,weapon,state.chargeSeconds);
       const cone=model&&(model.mechanism==="sonic"||model.mechanism==="targeting");
-      const shield=model?.mechanism==="shield";
-      if(a.projectileSpeedPx<=0&&!cone&&!shield){state.message="Cette arme se manie au corps à corps.";}
+      const shield=model?.mechanism==="shield", stabilizer=model?.mechanism==="stabilizer";
+      if(stabilizer&&!input.loadout.weaponIds.includes("plasma-caster")){
+        state.message="Équipe un canon d’épaule avec ce bras articulé.";
+      }
+      else if(a.projectileSpeedPx<=0&&!cone&&!shield&&!stabilizer){state.message="Cette arme se manie au corps à corps.";}
       else if(!model&&a.family==="energy"&&state.overheated){state.message="Le canon doit refroidir.";}
       else if(state.energy<a.energyCost||state.stamina<a.staminaCost||(state.ammo[weapon]??Infinity)<a.ammoCost){state.message="Énergie, endurance ou munitions insuffisantes.";}
       else if(!requestModel(state,weapon,input.actor.grounded,a.chargeRatio)){/* The common mechanism supplies the refusal message without spending resources. */}
@@ -294,7 +297,10 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
         state.cooldowns[weapon]=a.cooldownSeconds;const speed=a.projectileSpeedPx/PX;
         const rawAim=input.aimPoint,aim=model&&rawAim&&![rawAim.x,rawAim.y,rawAim.z].every(Number.isFinite)?undefined:rawAim,aimDistance=aim?distance(origin,aim):0;
         const direction=aim&&aimDistance>.01?{x:(aim.x-origin.x)/aimDistance,y:(aim.y-origin.y)/aimDistance,z:(aim.z-origin.z)/aimDistance}:{x:fx,y:0,z:fz};
-        if(shield){
+        if(stabilizer){
+          state.weaponMechanics!.stabilizerModelId=model.modelId;
+          state.weaponMechanics!.stabilizerRemainingSeconds=8;
+        }else if(shield){
           // A press starts the same timed guard as the main hunt. Releasing
           // the button does not end it or spend a second activation cost.
           state.weaponMechanics!.shieldModelId=model.modelId;
@@ -307,10 +313,10 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
             else{const c=impactFor(state,weapon,model.modelId);out.hits.push({targetId:target.id,amount:a.damage,weapon,melee:false,restrain:c.restrainSeconds,pull:c.pullSpeedPx/PX,knockback:c.pushSpeedPx/PX,hitStun:c.restrainSeconds});}}
         }else state.projectiles.push({...origin,id:++state.sequence,weapon,vx:direction.x*speed,vy:direction.y*speed,vz:direction.z*speed,travelled:0,remaining:a.rangePx/a.projectileSpeedPx+2,
           attack:a,hit:[],returning:false,dropped:false,...(model?{modelId:model.modelId}:{})});
-        out.fired.push(weapon);out.events.push(shield?"weapon-switch":cone?model.mechanism==="sonic"?"plasma":"scan":a.family==="energy"?"plasma":"slash");
+        out.fired.push(weapon);out.events.push(shield||stabilizer?"weapon-switch":cone?model.mechanism==="sonic"?"plasma":"scan":a.family==="energy"?"plasma":"slash");
         if(!model&&a.family==="energy"){state.heat+=plasma.plasmaHeat*(1+a.chargeRatio*.5);state.overheated=state.heat>=plasma.plasmaOverheat;}
-        if(!shield)out.noise=Math.max(out.noise,a.noiseRadius/PX);
-        state.message=state.overheated?"Le canon plasma surchauffe.":"";
+        if(!shield&&!stabilizer)out.noise=Math.max(out.noise,a.noiseRadius/PX);
+        state.message=stabilizer?"Bras stabilisé pendant huit secondes.":state.overheated?"Le canon plasma surchauffe.":"";
       }
     }
     state.chargeSeconds=0;state.chargeWeapon=null;

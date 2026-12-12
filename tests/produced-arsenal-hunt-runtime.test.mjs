@@ -84,7 +84,7 @@ const overlaps = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b
 function nativeRuntime(options = {}) {
   const messages = [], sounds = [], hits = [], draws = [], rigAimAngles = [];
   const context = {
-    ...m, clamp, overlaps, HUNTER_BIND_FRAME: bindFrame, VIEW_HEIGHT: 720, ACHERON_VACUUM_MISSION: "special-vacuum",
+    ...m, nativeFpsBowReleaseV1: new WeakMap(), clamp, overlaps, HUNTER_BIND_FRAME: bindFrame, VIEW_HEIGHT: 720, ACHERON_VACUUM_MISSION: "special-vacuum",
     distance: (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
     forceDecloak: state => { state.player.cloaked = false; },
     announce: (_state, message) => messages.push(message),
@@ -111,7 +111,7 @@ function nativeRuntime(options = {}) {
     applyAffine: (ctx, matrix) => ctx.transform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f),
   };
   const runtime = runInNewContext(`${nativeCode}\n({${names.join(",")}});`, context);
-  return { ...runtime, messages, sounds, hits, draws, rigAimAngles };
+  return { ...runtime, messages, sounds, hits, draws, rigAimAngles, releases: context.nativeFpsBowReleaseV1 };
 }
 
 function fixture(weaponId = "rifle") {
@@ -439,7 +439,11 @@ test("LOT16 PHG bow keeps its charge and the handheld caster fires immediately t
       assert.equal(f.state.player.weaponAmmo[1], initialAmmo - attack.ammoCost);
       assert.equal(f.state.player.weaponCooldown, attack.cooldownSeconds);
       assert.equal(f.state.player.weaponChargeSeconds, 0);
+      const release = runtime.releases.get(f.state);
+      assert.equal(release?.modelId, weaponId === "yautja-bow" ? id : undefined);
+      if (weaponId === "yautja-bow") assert.equal(release.at, f.state.elapsed);
       runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+      assert.equal(runtime.releases.get(f.state), release, "a refused shot does not restart the hand animation");
       assert.equal(f.state.projectiles.length, 1, "cooldown prevents a second free shot");
       f.state.enemies = weaponId === "yautja-bow"
         ? [prey("lot16-near", shot.x + facing * 45 - 5, shot.y - 10),

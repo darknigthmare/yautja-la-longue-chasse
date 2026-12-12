@@ -4,7 +4,7 @@
 import {
   AnimationMixer, Box3, LoopRepeat, LoadingManager, type AnimationAction, type AnimationClip, type Texture,
   AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DodecahedronGeometry,
-  Float32BufferAttribute, Frustum, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
+  Float32BufferAttribute, Uint8BufferAttribute, Frustum, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   Object3D, OrthographicCamera, PerspectiveCamera, PCFShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
   BackSide, DoubleSide, DataTexture, RGBAFormat, Fog, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
 } from "three";
@@ -17,6 +17,7 @@ import { type VisionMode, type VisionSignature } from "../visionMaterials";
 import { ISLES_VISION_INDEX_V268, islesEntityVisionSignatureV268, islesTileVisionSignatureV268, islesTerrainVisionColorsV268, islesVisionPaletteV268 } from "./islesVisionV268";
 import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from "../HuntCanvas";
 import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
+import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
 import {createIslesModelCacheV270, createIslesRenderResourcesV270, type IslesResourceScopeV270} from "./islesRenderResourcesV270";
 
@@ -343,18 +344,18 @@ if (uIslesVision > 0.5) {
 }
 
 /** Trees, bushes and crates are instanced; their tile shows the ground they stand on. */
-function groundOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKindV1; top: number} {
+function groundOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKindV1; top: number; grounded?: boolean} {
   if (map.sample && tx >= 0 && tz >= 0 && tx < map.width && tz < map.depth) {
     const t = map.sample(tx, tz) as {kind: IslesTileKindV1; height: number; base?: number; ground?: IslesTileKindV1};
-    return isTreeKindV1(t.kind) || isShrubKindV1(t.kind) || t.kind === "crate" ? {kind: t.ground ?? "grass", top: t.base ?? 0} : {kind: t.kind, top: t.height};
+    return isTreeKindV1(t.kind) || isShrubKindV1(t.kind) || t.kind === "crate" ? {kind: t.ground ?? "grass", top: t.base ?? 0, grounded: true} : {kind: t.kind, top: t.height};
   }
   const kind = kindAtV1(map, tx, tz);
   // A map with its own grounds (islesMapV1 `bases`): the level and the kind of what a tree, a shrub or a crate stands on.
   if (map.bases && map.grounds && (isTreeKindV1(kind) || isShrubKindV1(kind) || kind === "crate")) {
-    return {kind: map.grounds[tz * map.width + tx], top: map.bases[tz * map.width + tx]};
+    return {kind: map.grounds[tz * map.width + tx], top: map.bases[tz * map.width + tx], grounded: true};
   }
-  if (isTreeKindV1(kind) || kind === "bush") return {kind: map.id.includes("verdant") ? "jungle" : "grass", top: 0};
-  if (kind === "crate") return {kind: "grass", top: 0};
+  if (isTreeKindV1(kind) || kind === "bush") return {kind: map.id.includes("verdant") ? "jungle" : "grass", top: 0, grounded: true};
+  if (kind === "crate") return {kind: "grass", top: 0, grounded: true};
   return {kind, top: heightAtV1(map, tx, tz)};
 }
 
@@ -364,10 +365,22 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): B
   const t = map.tileMeters * step;
   const positions: number[] = [], normals: number[] = [], colors: number[] = [], glows: number[] = [];
   const thermal: number[] = [], electro: number[] = [], predtech: number[] = [];
+  const finishes: number[] = [];
   let spectral = islesTerrainVisionColorsV268("grass");
   const color = new Color();
-  const quad = (a: number[], b: number[], c: number[], d: number[], n: number[], shade: number, glow = 0) => {
-    for (const p of [a, b, c, a, c, d]) { positions.push(p[0], p[1], p[2]); normals.push(n[0], n[1], n[2]); colors.push(color.r * shade, color.g * shade, color.b * shade); glows.push(glow); thermal.push(...spectral[0]); electro.push(...spectral[1]); predtech.push(...spectral[2]); }
+  const quad = (a: number[], b: number[], c: number[], d: number[], n: number[], shade: number, kind: IslesTileKindV1, grounded = false, glow = 0) => {
+    const finish = ISLES_FINISH_V1[kind] ?? 0;
+    // Tall facades need a larger unit so their existing lit window positions
+    // are not compressed into the bottom 25.5 m of the wall.
+    const scale = n[1] ? 0 : Math.max(1, Math.ceil((a[1] - b[1]) / 25.5));
+    const height = scale ? Math.round((a[1] - b[1]) * 10 / scale) : 0;
+    for (const p of [a, b, c, a, c, d]) {
+      if (n[1]) finishes.push(finish, 0, grounded ? 1 : 0, 0);
+      else finishes.push(finish, scale, p[1] === b[1] ? 0 : height, p[1] === a[1] ? 0 : height);
+      positions.push(p[0], p[1], p[2]); normals.push(n[0], n[1], n[2]);
+      colors.push(color.r * shade, color.g * shade, color.b * shade); glows.push(glow);
+      thermal.push(...spectral[0]); electro.push(...spectral[1]); predtech.push(...spectral[2]);
+    }
   };
   const groundOf = (tx: number, tz: number) => {
     if (step === 1) return groundOfV1(map, tx, tz);
@@ -379,22 +392,22 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): B
     }
     return best;
   };
-  const columnTop = (tx: number, tz: number) => groundOf(tx, tz).top;
   for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz += step) {
     for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx += step) {
-      const {kind: groundKind, top} = groundOf(tx, tz);
+      const {kind: groundKind, top, grounded} = groundOf(tx, tz);
       color.set(KIND_COLORS[groundKind]);
       spectral = islesTerrainVisionColorsV268(groundKind);
       const jitter = 0.92 + hash(tx, tz) * 0.12;
       const x = tx * map.tileMeters, z = tz * map.tileMeters;
-      quad([x, top, z], [x, top, z + t], [x + t, top, z + t], [x + t, top, z], [0, 1, 0], jitter, groundKind === "lava" ? 1 : 0);
+      const firstTop = finishes.length;
+      quad([x, top, z], [x, top, z + t], [x + t, top, z + t], [x + t, top, z], [0, 1, 0], jitter, groundKind, step === 1 && grounded, groundKind === "lava" ? 1 : 0);
       if (top > 0.6 && step === 1) {
         // Ground inside a tall column, seen only through the cut-away.
         const inner = color.clone();
         const innerSpectral=spectral;
         const innerKind=map.sample ? "road" : map.id.includes("verdant") ? "jungle" : "grass";
         color.set(KIND_COLORS[innerKind]);spectral=islesTerrainVisionColorsV268(innerKind);
-        quad([x, 0.01, z], [x, 0.01, z + t], [x + t, 0.01, z + t], [x + t, 0.01, z], [0, 1, 0], jitter * 0.7);
+        quad([x, 0.01, z], [x, 0.01, z + t], [x + t, 0.01, z + t], [x + t, 0.01, z], [0, 1, 0], jitter * 0.7, innerKind);
         color.copy(inner);spectral=innerSpectral;
       }
       const sides: [number, number, number[], (bottom: number) => number[][]][] = [
@@ -403,13 +416,25 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): B
         [0, 1, [0, 0, 1], b => [[x, top, z + t], [x, b, z + t], [x + t, b, z + t], [x + t, top, z + t]]],
         [0, -1, [0, 0, -1], b => [[x + t, top, z], [x + t, b, z], [x, b, z], [x, top, z]]],
       ];
-      for (const [dx, dz, n, corners] of sides) {
+      // Reuse the four samples needed by the mesh, including across zone borders.
+      let edges = 0;
+      for (let side = 0; side < sides.length; side++) {
+        const [dx, dz, n, corners] = sides[side];
         const nx = tx + dx * step, nz = tz + dz * step;
-        const neighbour = nx < 0 || nz < 0 || nx >= map.width || nz >= map.depth ? -1.2 : columnTop(nx, nz);
+        const other = nx < 0 || nz < 0 || nx >= map.width || nz >= map.depth ? null : groundOf(nx, nz);
+        const neighbour = other?.top ?? -1.2;
+        if (step === 1 && other) {
+          if (neighbour > top + 0.35) edges |= 1 << side;
+          else if (Math.abs(neighbour - top) < 0.1) {
+            const here = finishes[firstTop], there = ISLES_FINISH_V1[other.kind];
+            if ((here === 1 && there === 2) || (here === 2 && there === 1)) edges |= 16 << side;
+          }
+        }
         if (neighbour >= top) continue;
         const [a, b, c, d] = corners(neighbour);
-        quad(a, b, c, d, n, jitter * (dx !== 0 ? 0.78 : 0.88));
+        quad(a, b, c, d, n, jitter * (dx !== 0 ? 0.78 : 0.88), groundKind);
       }
+      if (edges) for (let i = 1; i < 24; i += 4) finishes[firstTop + i] = edges;
     }
   }
   if (!positions.length) return null;
@@ -417,6 +442,7 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): B
   geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
   geometry.setAttribute("normal", new Float32BufferAttribute(normals, 3));
   geometry.setAttribute("color", new Float32BufferAttribute(colors, 3));
+  geometry.setAttribute("islesFinish", new Uint8BufferAttribute(finishes, 4));
   // Lava tops light themselves below and inside (uIslesUnder.z); unused on the surface.
   geometry.setAttribute("islesGlow", new Float32BufferAttribute(glows, 1));
   geometry.setAttribute("islesThermal", new Float32BufferAttribute(thermal, 3));
@@ -547,7 +573,10 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   let glowAt: ReturnType<typeof islesLavaGlowV1> = null;
 
   const t = map.tileMeters, width = map.width * t, depth = map.depth * t;
+  const skyColor = new Color();
+  const surfaces = createIslesFpsSurfacesV1(scene, sharedResources, t, skyColor);
   const sea = new Mesh(new PlaneGeometry(Math.min(width, 1200) + 400, Math.min(depth, 1200) + 400), withCutaway(new MeshLambertMaterial({color: "#2a6f86", transparent: true, opacity: 0.72}), uniforms, false, false, false, false, {material: "water"}));
+  surfaces.finish(sea.material, "water");
   sea.rotation.x = -Math.PI / 2; sea.position.set(width / 2, -0.06, depth / 2); sea.receiveShadow = true;
   scene.add(sea); sharedResources.tree(scene);
 
@@ -558,6 +587,9 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const trunkMaterial = lambert("#5b4630", uniforms, false, {material: "vegetation"}), leafMaterial = lambert("#ffffff", uniforms, false, {material: "vegetation"}), crateMaterial = lambert("#8a6a3a", uniforms);
   // Crowns open around a hunter on the ground (§4.1: the camera follows the three levels of Verdant).
   const crownMaterial = withCutaway(new MeshLambertMaterial({color: "#ffffff"}), uniforms, false, true, true, false, {material: "vegetation"});
+  surfaces.finish(terrain, "terrain");
+  surfaces.finish(trunkMaterial, "bark"); surfaces.finish(leafMaterial, "foliage");
+  surfaces.finish(crownMaterial, "foliage"); surfaces.finish(crateMaterial, "crate");
   const matrix = new Matrix4(), q = new Quaternion(), s = new Vector3(), p = new Vector3(), up = new Vector3(0, 1, 0);
   const pineColors = [new Color("#1f4a3a"), new Color("#28584a")], palmColor = new Color("#5f9a52");
   const cactusColor = new Color("#4f7f4a"), burntColor = new Color("#2a2420"), reedColor = new Color("#9aa35a"), cropColor = new Color("#c2b04e");
@@ -567,7 +599,10 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   for (const material of [terrain, trunkMaterial, leafMaterial, crateMaterial, crownMaterial]) sharedResources.material(material);
   const propMaterials = new Map<string, MeshLambertMaterial>();
   const propMaterialFor = (kind: string) => {
-    if (!propMaterials.has(kind)) propMaterials.set(kind, sharedResources.material(lambert("#ffffff", uniforms, false, islesTileVisionSignatureV268(kind))));
+    if (!propMaterials.has(kind)) {
+      const material = lambert("#ffffff", uniforms, false, islesTileVisionSignatureV268(kind));
+      propMaterials.set(kind, sharedResources.material(surfaces.finish(material, kind === "logs" ? "bark" : "metal")));
+    }
     return propMaterials.get(kind)!;
   };
   interface ZoneV1 { objects: Mesh[]; triangles: number; instances: number; lod: 0 | 1; loadedTriangles: number; lights: Mesh[]; beams: Mesh[]; resources: IslesResourceScopeV270 }
@@ -980,7 +1015,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   };
 
   /** Light, fog and cut plane below or inside (state.underground), or back to the surface. Runs after the surface lighting. */
-  function applyUnderground(state: IslesViewStateV1) {
+  function applyUnderground(state: IslesViewStateV1, horizon: Color) {
     const under = state.underground ?? null, settings = ISLES_UNDERGROUND_LOOK_V1;
     const look = under ? islesUndergroundLookV1(under.kind) : null;
     if (look && !undergroundReady) { scene.add(lamp, lavaGlow); scene.fog = fog; undergroundReady = true; }
@@ -1000,7 +1035,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       if (state.firstPerson) {
         // The native streamed terrain stays opaque; only its distant edge fades into the existing sky.
         const distance = Math.max(ISLES_ZONE_TILES_V1 * t, streamRadius * ISLES_ZONE_TILES_V1 * t);
-        fog.color.copy(skyColor); fog.near = Math.max(24, distance * .4); fog.far = Math.max(fog.near + 24, distance * .85);
+        fog.color.copy(horizon); fog.near = Math.max(24, distance * .4); fog.far = Math.max(fog.near + 24, distance * .85);
       }
       uniforms.uIslesUnder.value = [0, 0, 0, 0]; uniforms.uIslesAccent.value = [0, 0, 0, 0];
       wasUnderground = false; glowKey = ""; glowAt = null;
@@ -1040,7 +1075,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   }
 
   let cssWidth = 1, cssHeight = 1, cutEnabled = true;
-  const moonColor = new Color(), skyColor = new Color(), nightSky = new Color(), nightTint = new Color();
+  const moonColor = new Color(), nightSky = new Color(), nightTint = new Color();
   const toCam = new Vector3(), right = new Vector3(), screenUp = new Vector3();
   const nativeUploadFrustum = new Frustum(), nativeUploadProjection = new Matrix4();
 
@@ -1115,7 +1150,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       for (const slot of pool.values()) if (slot.lights) slot.lights.visible = lightsOn;
     }
     if (lightsOn) for (const zone of loaded.values()) for (const beam of zone.beams) beam.rotation.y = state.seconds / NIGHT.beamTurnSeconds * Math.PI * 2;
-    applyUnderground(state);
+    const horizon = surfaces.enable(!!firstPerson && vision === "normal" && !state.underground, nightFactor);
+    applyUnderground(state, horizon);
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
     streamedOnce = true;
     sea.position.x = state.target.x; sea.position.z = state.target.z;

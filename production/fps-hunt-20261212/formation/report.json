@@ -1,0 +1,57 @@
+{
+  "browser": "154.0.8037.57",
+  "fixture": true,
+  "results": [
+    {
+      "id": "approche",
+      "mode": "fixed",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "draws": 3,
+      "positions": [
+        0,
+        -94.72,
+        94.72
+      ],
+      "light": {
+        "night": 0.4509928,
+        "flash": 0
+      },
+      "file": "approche.webp",
+      "sha256": "da7f6e737a63c0c48d3faf9b7b09d022d2adbe150288af05eff9500733ba6535"
+    },
+    {
+      "id": "annonce",
+      "mode": "mobile",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "draws": 3,
+      "positions": [
+        0,
+        -94.72,
+        94.72
+      ],
+      "light": {
+        "night": 0.4509928,
+        "flash": 0
+      },
+      "file": "annonce.webp",
+      "sha256": "32dad998df00e981b945031d5c9d28564936e42e83396062975a8bf89b5de839"
+    },
+    {
+      "id": "impact",
+      "mode": "mobile",
+      "src": "/game/assets/fps/materials-v2/classic-combi.png",
+      "draws": 3,
+      "positions": [
+        0,
+        -94.72,
+        94.72
+      ],
+      "light": {
+        "night": 0.4509928,
+        "flash": 1
+      },
+      "file": "impact.webp",
+      "sha256": "2bc831c8320b7237b7d08da621db7063aa28f0e8aa704d9e33642625ec6d4aff"
+    }
+  ]
+}

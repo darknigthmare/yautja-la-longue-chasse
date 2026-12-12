@@ -172,9 +172,12 @@ import {normalizeHuntAccessibilityV112,DEFAULT_HUNT_GAMEPAD_V112,stepHoldToggles
   type HuntAccessibilityV112,type HoldToggleStateV112,type RitualAssistStateV112,type RitualAssistEventV112} from "./systems/huntAccessibilityV112";
 import { missionOpeningV78, missionActionTextV78 } from "./missionOpeningV78";
 import presentationStyles from "./HuntCanvas.module.css";
+import { huntCrowdSidesV1, paintHuntCrowdBodyV1 } from "./fps/huntCrowdV1";
 import { canUseHuntFixedPostV1, drawHuntFirstPersonV1, HUNT_FIXED_POST_ACTIONS_V1, huntFirstPersonAimV1,
   huntFirstPersonCameraV1, huntFirstPersonPrimaryActionV1, huntFirstPersonUnavailableV1, huntFixedPostDisplacedV1, type HuntFirstPersonModeV1, type HuntFpsActorV1,
   projectHuntFirstPersonV1, type HuntFpsFrameV1, type HuntFpsPointV1 } from "./fps/huntFirstPersonV1";
+import { huntAmbientShadeV1 } from "./fps/fpsHandLightV1";
+import { drawHuntFpsRockV1, loadHuntFpsReliefV1, type HuntFpsReliefV1 } from "./fps/huntPassageReliefV1";
 import { drawFpsHandsV1, fpsHandsAssetPathsV1, resolveFpsHandsLayoutV1, projectFpsHandsPointV1, type FpsHandsFrameV1 } from "./fps/fpsHandsV1";
 import { resolveFpsTargetingPresentationV1 } from "./fps/fpsTargetingPresentationV1";
 import { clearFpsHudBottomOcclusionV1, fpsHandsDiagnosticsV1, fpsHudBottomOcclusionV1,
@@ -469,6 +472,7 @@ import {
   environmentDecorPlacementsForMission,
   environmentGameplayPropForGeometryId,
   CINDER_FALLEN_HUNTER_MARKER_V19,
+  ENVIRONMENT_PROP_AVAILABLE_RUNTIME_ASSETS,
   environmentPropRuntimeUrlsForSector,
   type EnvironmentDecorPropPlacement,
   type EnvironmentPropRuntimeAsset,
@@ -1226,6 +1230,7 @@ interface AssetBank {
   insertionCompanions?: Partial<Record<ExpeditionMemberId, { appearance: HunterAppearance; loadout: Loadout; assets: AssetBank }>>;
   fpsHandsV1?: Record<string, HTMLImageElement | null>;
   fpsGroundV1?: HTMLImageElement | null;
+  fpsReliefV1?: HuntFpsReliefV1;
   background: HTMLImageElement | null;
   farLake: HTMLImageElement | null;
   hunterBodyFull: HTMLImageElement | null;
@@ -8203,7 +8208,7 @@ function drawHuntPods(context: CanvasRenderingContext2D, state: GameState, asset
 }
 
 function drawNativeHuntEnemyV1(context: CanvasRenderingContext2D, enemy: EnemyState,
-  state: GameState, mission: MissionDefinition, assets: AssetBank, reducedMotion: boolean): void {
+  state: GameState, mission: MissionDefinition, assets: AssetBank, reducedMotion: boolean, firstPerson = false): void {
   const palette = mission.palette;
     const authoredActor = authoredActorForV1(state, enemy);
     const v8Enemy = ecologyV8EnemyForId(enemy.archetype);
@@ -8222,7 +8227,7 @@ function drawNativeHuntEnemyV1(context: CanvasRenderingContext2D, enemy: EnemySt
     const signature = enemyVisionSignature(enemy, state.elapsed);
     if (enemy.boss) signature.mud = 1 - state.bossThermalVisibility;
     let renderedAsAdultHydraV276 = false;
-    withVisionSignature(context, signature, () => {
+    const paintBody = () => withVisionSignature(context, signature, () => {
     const captureProfile = state.reserveCaptureV2?.config.actorId === enemy.id
       ? reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId) : null;
     const skullStudy = state.customLevel?.skullAnalogueV6?.skullId;
@@ -8288,6 +8293,12 @@ function drawNativeHuntEnemyV1(context: CanvasRenderingContext2D, enemy: EnemySt
       );
     }
     });
+    if (firstPerson) {
+      const bottom = enemy.y + enemy.height, center = enemy.x + enemy.width / 2;
+      const grounded = Math.abs(bottom - state.world.floorY) <= 3 || state.world.platforms.some(platform =>
+        center >= platform.x && center <= platform.x + platform.width && Math.abs(bottom - platform.y) <= 3);
+      paintHuntCrowdBodyV1(context, enemy, state.elapsed, reducedMotion, grounded, paintBody);
+    } else paintBody();
     if (state.reserveCaptureV2?.secure && enemy.id === state.reserveCaptureV2.config.actorId) {
       const captureProfile = reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId)!;
       context.save(); context.strokeStyle = '#b7d7b4'; context.lineWidth = 2;
@@ -8669,7 +8680,11 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     (enemy.alive || enemy.deathAnimation > 0) && !state.huntRites.corpses.some(c => c.id === enemy.id && !c.erased))
     .map(enemy => ({ id: enemy.id, x: enemy.x, y: enemy.y, width: enemy.width, height: enemy.height,
       hostile: true, alive: enemy.alive, occluded: hidden({ x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 }),
-      paint: ctx => drawNativeHuntEnemyV1(ctx, enemy, state, mission, assets, reducedMotion) }));
+      paint: ctx => drawNativeHuntEnemyV1(ctx, enemy, state, mission, assets, reducedMotion, true) }));
+  if (actors.length > 1) {
+    const sides = huntCrowdSidesV1(camera, actors, state.boss.id);
+    for (const actor of actors) actor.side = sides.get(actor.id);
+  }
   for (const member of state.insertion.companions) {
     if (member.status === 'extracted') continue;
     const facade = { ...state, cameraX: member.x - VIEW_WIDTH / 2, insertion: { ...state.insertion, companions: [member] } };
@@ -8743,11 +8758,20 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     }
   }
   for (const cover of state.world.covers) actors.push({ ...cover, id: 'cover:' + cover.id, hostile: false, alive: false,
-    paint: ctx => drawNativeHuntCoverV1(ctx, cover, state, mission, assets, encounterRun) });
+    paint: ctx => {
+      const kind = state.brokenPillarIds.has(cover.id) ? "rubble" : "cover";
+      if (!cover.solid && assets.fpsReliefV1?.[kind] && !environmentGameplayPropForGeometryId(mission.id, cover.id, encounterRun) &&
+        drawHuntFpsRockV1(ctx, cover, kind, assets.fpsReliefV1[kind], mission.palette)) return;
+      drawNativeHuntCoverV1(ctx, cover, state, mission, assets, encounterRun);
+    } });
   for (const hazard of state.world.hazards) actors.push({ ...hazard, id: 'hazard:' + hazard.id, hostile: false, alive: false,
     paint: ctx => drawNativeHuntHazardV1(ctx, hazard, state, mission, assets, encounterRun, reducedMotion) });
   for (const zone of state.world.climbables) actors.push({ ...zone, id: 'climb:' + zone.id, hostile: false, alive: false,
-    paint: ctx => drawWorldClimbable(ctx, zone, assets, mission, mission.palette, encounterRun, state.player.canopySwing) });
+    paint: ctx => {
+      if (zone.kind === "rock-face" && assets.fpsReliefV1?.climb && !environmentGameplayPropForGeometryId(mission.id, zone.id, encounterRun) &&
+        drawHuntFpsRockV1(ctx, zone, "climb", assets.fpsReliefV1.climb, mission.palette)) return;
+      drawWorldClimbable(ctx, zone, assets, mission, mission.palette, encounterRun, state.player.canopySwing);
+    } });
   const escortConfig = state.customLevel?.escort, escort = state.customRuntimeV1?.escort;
   if (escortConfig && escort) {
     const holds = escortConfig.holds;
@@ -8905,7 +8929,7 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     (!!gearId || weapon.id !== "plasma-caster" || !state.energyWeaponsLocked);
   const nativeLock = laserActive && !gearId && weapon.id === "plasma-caster" ? state.plasmaLock : null;
   const lockTarget = nativeLock && actors.find(actor => actor.id === nativeLock.targetId && actor.alive && !actor.occluded);
-  const lockProjection = lockTarget && nativeLock ? projectHuntFirstPersonV1(camera, nativeLock.point) : null;
+  const lockProjection = lockTarget && nativeLock ? projectHuntFirstPersonV1(camera, nativeLock.point, lockTarget.side) : null;
   const lockPoint = lockProjection && lockProjection.x >= 0 && lockProjection.x <= camera.width &&
     lockProjection.y >= 0 && lockProjection.y <= camera.height ? lockProjection : null;
   const manualPoint = huntFirstPersonAimV1(camera, aim, actors.filter(actor => actor.hostile));
@@ -8918,8 +8942,9 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     ? Math.hypot(rangedPoint.x - eye.x, rangedPoint.y - eye.y) / NATIVE_FPS_PIXELS_PER_METRE_V1 : null;
   const laserColor = hunterLaserHex(appearance);
   // The actual firing endpoint remains manual until the simulation commits its lock.
-  const fireProjection = gearId ? projectHuntFirstPersonV1(camera, manualPoint)
-    : projectHuntFirstPersonV1(camera, p.aimPoint);
+  const fireSide = lockTarget && nativeLock && nativeLock.progress >= 1 ? lockTarget.side : manualTarget?.side;
+  const fireProjection = gearId ? projectHuntFirstPersonV1(camera, manualPoint, manualTarget?.side)
+    : projectHuntFirstPersonV1(camera, p.aimPoint, fireSide);
   const plasmaLock = lockPoint && nativeLock ? { point: { x: lockPoint.x, y: lockPoint.y }, progress: nativeLock.progress } : null;
   const targetingPose = resolveFpsTargetingPresentationV1({ width: camera.width, height: camera.height,
     seconds: state.elapsed, reticle: aim, firePoint: fireProjection ?? aim,
@@ -8937,19 +8962,31 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
   const activeItem: FpsActiveItemV1 = gearId && !swing ? { kind: "gear", id: gearId }
     : { kind: "weapon", id: handsWeapon.id, modelId: handsModelId, state: stateForWeapon(handsWeapon.id) };
   const treatment = p.medicompTreatment;
+  const release = handsWeapon.id === "yautja-bow" && !reducedMotion ? nativeFpsBowReleaseV1.get(state) : null;
+  const bowRecovery = release && release.modelId === (handsModelId ?? null) && state.elapsed >= release.at && state.elapsed - release.at < .50
+    ? Math.max(.001, (state.elapsed - release.at) / .50) : 0;
   const hands: FpsHandsFrameV1 = { appearance, weaponId: handsWeapon.id, modelId: handsModelId, seconds: state.elapsed,
+    stabilizer: { modelId: p.weaponMechanics?.stabilizerModelId ?? null, remainingSeconds: p.weaponMechanics?.stabilizerRemainingSeconds ?? 0 },
+    illumination: { night: huntAmbientShadeV1(mission.palette.haze),
+      flash: reducedMotion ? 0 : state.projectiles.reduce((light, projectile) => {
+        if (projectile.life <= 0 || (projectile.launchDelaySeconds ?? 0) > 0 || projectile.spentPickup ||
+          (projectile.weaponId !== "plasma-caster" && projectile.weaponId !== "energy-rifle" && projectile.weaponId !== "wrist-cannon")) return light;
+        return Math.max(light, 1 - Math.hypot(projectile.x - eye.x, projectile.y - eye.y) / 170);
+      }, 0) },
     activeItem, targetingPose, vanishingPoint: { x: .5, y: camera.horizon / camera.height },
     medicalAction: treatment && sampleMedicompV270(treatment) ? { kind: "medicomp",
       phase: treatment.phase === "preparation" ? "prepare" : "apply",
       progress: clamp(1 - treatment.remainingSeconds / MEDICOMP_PHASE_SECONDS[treatment.phase], 0, 1) } : null,
     aim: { ...(targetingPose.aimNormalized ?? (fireProjection ? { x: fireProjection.x / camera.width, y: fireProjection.y / camera.height } : { x: .5, y: camera.horizon / camera.height })),
       depth: fireProjection ? fireProjection.depth / NATIVE_FPS_PIXELS_PER_METRE_V1 : 80, locked: targetingPose.phase === "locked" },
-    attack: swing && swingDuration > 0 ? clamp(elapsedSwing / swingDuration, 0, 1) : gearId ? gearAttack : p.attackFlash > 0 ? .4 : 0,
+    attack: swing && swingDuration > 0 ? clamp(elapsedSwing / swingDuration, 0, 1) : gearId ? gearAttack : handsWeapon.id === "yautja-bow" ? bowRecovery : p.attackFlash > 0 ? .4 : 0,
     charge: meleeWeapon || gearId ? 0 : equippedCharge, bladeExtension: p.bladeExtension, cloaked: p.cloaked,
     held: gearId && !swing ? !(["audio-decoy", "snare", "motion-sensor"].includes(gearId) &&
       state.arsenal.slots[selectedSlot!].charges === 0 && !gearAttack)
       : !(handsWeapon.id === weapon.id && ["combistick", "smart-disc", "shuriken"].includes(handsWeapon.id) && p.weaponAmmo[p.activeWeaponSlot] === 0) };
   return { camera, seconds: state.elapsed, floorY: state.world.floorY, palette: mission.palette,
+    materials: state.customLevel?.materials, relief: assets.fpsReliefV1, passageWidth: state.world.width,
+    backdropParallax: state.customLevel?.backdrop?.imageParallax ?? .06,
     backdrop: assets.customBackdropV1 ?? assets.background, groundTexture: assets.fpsGroundV1, platforms: state.world.platforms, actors, segments, hands,
     projectiles: state.projectiles.filter(projectile => projectile.life > 0).map(projectile => ({ x: projectile.x, y: projectile.y,
       radius: projectile.radius, color: projectile.color, hostile: projectile.hostile })),
@@ -9005,6 +9042,7 @@ function renderGame(
     // Defer this material until the first passage, outside normal mission loading.
     if (assets.fpsGroundV1 === undefined) {
       assets.fpsGroundV1 = null;
+      assets.fpsReliefV1 = loadHuntFpsReliefV1(state.customLevel?.materials, ENVIRONMENT_PROP_AVAILABLE_RUNTIME_ASSETS, loadImage);
       void loadImage("/game/assets/fps/terrain-v1/surface.png").then(image => { assets.fpsGroundV1 = image; });
     }
     const spectral = createVisionCanvasContext(context, effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn));
@@ -10648,6 +10686,7 @@ function deployHuntDeviceV275(state: GameState, slotIndex: 0 | 1,
 }
 
 /** Read-only animation receipts; never persisted, charged, or inferred from clicks. */
+const nativeFpsBowReleaseV1 = new WeakMap<GameState, { modelId: string | null; at: number }>();
 const nativeFpsGearReceiptsV1 = new WeakMap<GameState, { id: GameState["arsenal"]["slots"][number]["gearId"]; slot: 0 | 1; at: number }>();
 function activateGearSlot(state: GameState, slotIndex: 0 | 1, manualAim?: Vec2): void {
   const before = state.arsenal.slots[slotIndex];
@@ -12436,6 +12475,7 @@ function playerWeapon(
 
   disturbCloak(state, weaponDefinition.id);
   player.weaponCooldown = attack.cooldownSeconds;
+  if (weapon.id === "yautja-bow") nativeFpsBowReleaseV1.set(state, { modelId: modelId ?? null, at: state.elapsed });
   player.weaponChargeSeconds = 0;
   if (hunterModelUsesWristAimV275(weapon.id, appearance) || profile.mechanism === "sonic") player.wristCannonFirePoseSeconds = 0.18;
   player.energy = Math.max(0, player.energy - attack.energyCost);

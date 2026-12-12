@@ -1,0 +1,983 @@
+{
+  "browser": "154.0.8037.57",
+  "results": [
+    {
+      "file": "arcs-classic.webp",
+      "sha256": "420f0cba31ec9d75950162b136adea78c03a29fc5e995dfb17898b9ce3dd4b91",
+      "cells": [
+        {
+          "modelId": "dek-bow-badlands",
+          "visual": "dek-bow-badlands",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-bow-badlands",
+          "visual": "dek-bow-badlands",
+          "charge": 0.28,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-bow-badlands",
+          "visual": "dek-bow-badlands",
+          "charge": 1,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-bow-badlands",
+          "visual": "dek-bow-badlands",
+          "charge": 0,
+          "attack": 0.25,
+          "remaining": 0
+        },
+        {
+          "modelId": "yautja-bow-phg",
+          "visual": "yautja-bow-phg",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "yautja-bow-phg",
+          "visual": "yautja-bow-phg",
+          "charge": 0.28,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "yautja-bow-phg",
+          "visual": "yautja-bow-phg",
+          "charge": 1,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "yautja-bow-phg",
+          "visual": "yautja-bow-phg",
+          "charge": 0,
+          "attack": 0.25,
+          "remaining": 0
+        }
+      ]
+    },
+    {
+      "file": "fouets-classic.webp",
+      "sha256": "ff6329d3bde5df04ec30b29d263f4b15556cfbe08f23ff1b78abbe4a2e5171ac",
+      "cells": [
+        {
+          "modelId": "wolf-chain-whip-avpr",
+          "visual": "wolf-chain-whip-avpr",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "wolf-chain-whip-avpr",
+          "visual": "wolf-chain-whip-avpr",
+          "charge": 0,
+          "attack": 0.17,
+          "remaining": 0
+        },
+        {
+          "modelId": "wolf-chain-whip-avpr",
+          "visual": "wolf-chain-whip-avpr",
+          "charge": 0,
+          "attack": 0.51,
+          "remaining": 0
+        },
+        {
+          "modelId": "wolf-chain-whip-avpr",
+          "visual": "wolf-chain-whip-avpr",
+          "charge": 0,
+          "attack": 0.81,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-whip-neca",
+          "visual": "dek-razor-grass-whip-coiled-neca",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-whip-neca",
+          "visual": "dek-razor-grass-whip-extended-neca",
+          "charge": 0,
+          "attack": 0.17,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-whip-neca",
+          "visual": "dek-razor-grass-whip-extended-neca",
+          "charge": 0,
+          "attack": 0.51,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-whip-neca",
+          "visual": "dek-razor-grass-whip-extended-neca",
+          "charge": 0,
+          "attack": 0.81,
+          "remaining": 0
+        },
+        {
+          "modelId": "clan-leader-tentacle-neca",
+          "visual": "clan-leader-tentacle-neca",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "clan-leader-tentacle-neca",
+          "visual": "clan-leader-tentacle-neca",
+          "charge": 0,
+          "attack": 0.17,
+          "remaining": 0
+        },
+        {
+          "modelId": "clan-leader-tentacle-neca",
+          "visual": "clan-leader-tentacle-neca",
+          "charge": 0,
+          "attack": 0.51,
+          "remaining": 0
+        },
+        {
+          "modelId": "clan-leader-tentacle-neca",
+          "visual": "clan-leader-tentacle-neca",
+          "charge": 0,
+          "attack": 0.81,
+          "remaining": 0
+        },
+        {
+          "modelId": "oni-chain-whip-phg",
+          "visual": "oni-chain-whip-phg",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "oni-chain-whip-phg",
+          "visual": "oni-chain-whip-phg",
+          "charge": 0,
+          "attack": 0.17,
+          "remaining": 0
+        },
+        {
+          "modelId": "oni-chain-whip-phg",
+          "visual": "oni-chain-whip-phg",
+          "charge": 0,
+          "attack": 0.51,
+          "remaining": 0
+        },
+        {
+          "modelId": "oni-chain-whip-phg",
+          "visual": "oni-chain-whip-phg",
+          "charge": 0,
+          "attack": 0.81,
+          "remaining": 0
+        }
+      ]
+    },
+    {
+      "file": "bras-classic.webp",
+      "sha256": "a068b9e639dfffbdace107909c07163bbdc0e01eb335ebce123b1f792e7b89ef",
+      "cells": [
+        {
+          "modelId": "jungle-articulated-arm",
+          "visual": "jungle-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "jungle-articulated-arm",
+          "visual": "jungle-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "jungle-articulated-arm",
+          "visual": "jungle-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "jungle-articulated-arm",
+          "visual": "jungle-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        },
+        {
+          "modelId": "wolf-articulated-arm",
+          "visual": "wolf-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "wolf-articulated-arm",
+          "visual": "wolf-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "wolf-articulated-arm",
+          "visual": "wolf-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "wolf-articulated-arm",
+          "visual": "wolf-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        },
+        {
+          "modelId": "scar-articulated-arm-avp",
+          "visual": "scar-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "scar-articulated-arm-avp",
+          "visual": "scar-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "scar-articulated-arm-avp",
+          "visual": "scar-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "scar-articulated-arm-avp",
+          "visual": "scar-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        },
+        {
+          "modelId": "celtic-articulated-arm-avp",
+          "visual": "celtic-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "celtic-articulated-arm-avp",
+          "visual": "celtic-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "celtic-articulated-arm-avp",
+          "visual": "celtic-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "celtic-articulated-arm-avp",
+          "visual": "celtic-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        },
+        {
+          "modelId": "chopper-articulated-arm-avp",
+          "visual": "chopper-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "chopper-articulated-arm-avp",
+          "visual": "chopper-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "chopper-articulated-arm-avp",
+          "visual": "chopper-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "chopper-articulated-arm-avp",
+          "visual": "chopper-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        }
+      ]
+    },
+    {
+      "file": "arcs-avp.webp",
+      "sha256": "e17590747a73fb0cc8ed07ec44ba7ffcb7539f0be10eee5d593843d792ed269c",
+      "cells": [
+        {
+          "modelId": "dek-bow-badlands",
+          "visual": "dek-bow-badlands",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-bow-badlands",
+          "visual": "dek-bow-badlands",
+          "charge": 0.28,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-bow-badlands",
+          "visual": "dek-bow-badlands",
+          "charge": 1,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-bow-badlands",
+          "visual": "dek-bow-badlands",
+          "charge": 0,
+          "attack": 0.25,
+          "remaining": 0
+        },
+        {
+          "modelId": "yautja-bow-phg",
+          "visual": "yautja-bow-phg",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "yautja-bow-phg",
+          "visual": "yautja-bow-phg",
+          "charge": 0.28,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "yautja-bow-phg",
+          "visual": "yautja-bow-phg",
+          "charge": 1,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "yautja-bow-phg",
+          "visual": "yautja-bow-phg",
+          "charge": 0,
+          "attack": 0.25,
+          "remaining": 0
+        }
+      ]
+    },
+    {
+      "file": "fouets-avp.webp",
+      "sha256": "27ee5c2734eb2799454fd4bd81b09938f1e01ce1e7653095cd6659c9721d642f",
+      "cells": [
+        {
+          "modelId": "wolf-chain-whip-avpr",
+          "visual": "wolf-chain-whip-avpr",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "wolf-chain-whip-avpr",
+          "visual": "wolf-chain-whip-avpr",
+          "charge": 0,
+          "attack": 0.17,
+          "remaining": 0
+        },
+        {
+          "modelId": "wolf-chain-whip-avpr",
+          "visual": "wolf-chain-whip-avpr",
+          "charge": 0,
+          "attack": 0.51,
+          "remaining": 0
+        },
+        {
+          "modelId": "wolf-chain-whip-avpr",
+          "visual": "wolf-chain-whip-avpr",
+          "charge": 0,
+          "attack": 0.81,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-whip-neca",
+          "visual": "dek-razor-grass-whip-coiled-neca",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-whip-neca",
+          "visual": "dek-razor-grass-whip-extended-neca",
+          "charge": 0,
+          "attack": 0.17,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-whip-neca",
+          "visual": "dek-razor-grass-whip-extended-neca",
+          "charge": 0,
+          "attack": 0.51,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-whip-neca",
+          "visual": "dek-razor-grass-whip-extended-neca",
+          "charge": 0,
+          "attack": 0.81,
+          "remaining": 0
+        },
+        {
+          "modelId": "clan-leader-tentacle-neca",
+          "visual": "clan-leader-tentacle-neca",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "clan-leader-tentacle-neca",
+          "visual": "clan-leader-tentacle-neca",
+          "charge": 0,
+          "attack": 0.17,
+          "remaining": 0
+        },
+        {
+          "modelId": "clan-leader-tentacle-neca",
+          "visual": "clan-leader-tentacle-neca",
+          "charge": 0,
+          "attack": 0.51,
+          "remaining": 0
+        },
+        {
+          "modelId": "clan-leader-tentacle-neca",
+          "visual": "clan-leader-tentacle-neca",
+          "charge": 0,
+          "attack": 0.81,
+          "remaining": 0
+        },
+        {
+          "modelId": "oni-chain-whip-phg",
+          "visual": "oni-chain-whip-phg",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "oni-chain-whip-phg",
+          "visual": "oni-chain-whip-phg",
+          "charge": 0,
+          "attack": 0.17,
+          "remaining": 0
+        },
+        {
+          "modelId": "oni-chain-whip-phg",
+          "visual": "oni-chain-whip-phg",
+          "charge": 0,
+          "attack": 0.51,
+          "remaining": 0
+        },
+        {
+          "modelId": "oni-chain-whip-phg",
+          "visual": "oni-chain-whip-phg",
+          "charge": 0,
+          "attack": 0.81,
+          "remaining": 0
+        }
+      ]
+    },
+    {
+      "file": "bras-avp.webp",
+      "sha256": "93f8f42f9329b7040ddaaf45b5c292ad87ddba85f2d5eee8d08bd710425bf173",
+      "cells": [
+        {
+          "modelId": "jungle-articulated-arm",
+          "visual": "jungle-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "jungle-articulated-arm",
+          "visual": "jungle-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "jungle-articulated-arm",
+          "visual": "jungle-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "jungle-articulated-arm",
+          "visual": "jungle-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        },
+        {
+          "modelId": "wolf-articulated-arm",
+          "visual": "wolf-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "wolf-articulated-arm",
+          "visual": "wolf-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "wolf-articulated-arm",
+          "visual": "wolf-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "wolf-articulated-arm",
+          "visual": "wolf-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        },
+        {
+          "modelId": "scar-articulated-arm-avp",
+          "visual": "scar-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "scar-articulated-arm-avp",
+          "visual": "scar-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "scar-articulated-arm-avp",
+          "visual": "scar-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "scar-articulated-arm-avp",
+          "visual": "scar-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        },
+        {
+          "modelId": "celtic-articulated-arm-avp",
+          "visual": "celtic-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "celtic-articulated-arm-avp",
+          "visual": "celtic-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "celtic-articulated-arm-avp",
+          "visual": "celtic-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "celtic-articulated-arm-avp",
+          "visual": "celtic-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        },
+        {
+          "modelId": "chopper-articulated-arm-avp",
+          "visual": "chopper-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "chopper-articulated-arm-avp",
+          "visual": "chopper-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "chopper-articulated-arm-avp",
+          "visual": "chopper-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "chopper-articulated-arm-avp",
+          "visual": "chopper-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        }
+      ]
+    },
+    {
+      "file": "arcs-feral.webp",
+      "sha256": "b59db4bdd619789b205d6c91ec2c46c6d933fd4acb6d9d9fc0bee5be226bbc73",
+      "cells": [
+        {
+          "modelId": "dek-bow-badlands",
+          "visual": "dek-bow-badlands",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-bow-badlands",
+          "visual": "dek-bow-badlands",
+          "charge": 0.28,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-bow-badlands",
+          "visual": "dek-bow-badlands",
+          "charge": 1,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-bow-badlands",
+          "visual": "dek-bow-badlands",
+          "charge": 0,
+          "attack": 0.25,
+          "remaining": 0
+        },
+        {
+          "modelId": "yautja-bow-phg",
+          "visual": "yautja-bow-phg",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "yautja-bow-phg",
+          "visual": "yautja-bow-phg",
+          "charge": 0.28,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "yautja-bow-phg",
+          "visual": "yautja-bow-phg",
+          "charge": 1,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "yautja-bow-phg",
+          "visual": "yautja-bow-phg",
+          "charge": 0,
+          "attack": 0.25,
+          "remaining": 0
+        }
+      ]
+    },
+    {
+      "file": "fouets-feral.webp",
+      "sha256": "d8a19a911e381db7de4b6c382f4e95629f5e08a0bbc9a68dfe0aa4b5e48a950d",
+      "cells": [
+        {
+          "modelId": "wolf-chain-whip-avpr",
+          "visual": "wolf-chain-whip-avpr",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "wolf-chain-whip-avpr",
+          "visual": "wolf-chain-whip-avpr",
+          "charge": 0,
+          "attack": 0.17,
+          "remaining": 0
+        },
+        {
+          "modelId": "wolf-chain-whip-avpr",
+          "visual": "wolf-chain-whip-avpr",
+          "charge": 0,
+          "attack": 0.51,
+          "remaining": 0
+        },
+        {
+          "modelId": "wolf-chain-whip-avpr",
+          "visual": "wolf-chain-whip-avpr",
+          "charge": 0,
+          "attack": 0.81,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-whip-neca",
+          "visual": "dek-razor-grass-whip-coiled-neca",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-whip-neca",
+          "visual": "dek-razor-grass-whip-extended-neca",
+          "charge": 0,
+          "attack": 0.17,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-whip-neca",
+          "visual": "dek-razor-grass-whip-extended-neca",
+          "charge": 0,
+          "attack": 0.51,
+          "remaining": 0
+        },
+        {
+          "modelId": "dek-whip-neca",
+          "visual": "dek-razor-grass-whip-extended-neca",
+          "charge": 0,
+          "attack": 0.81,
+          "remaining": 0
+        },
+        {
+          "modelId": "clan-leader-tentacle-neca",
+          "visual": "clan-leader-tentacle-neca",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "clan-leader-tentacle-neca",
+          "visual": "clan-leader-tentacle-neca",
+          "charge": 0,
+          "attack": 0.17,
+          "remaining": 0
+        },
+        {
+          "modelId": "clan-leader-tentacle-neca",
+          "visual": "clan-leader-tentacle-neca",
+          "charge": 0,
+          "attack": 0.51,
+          "remaining": 0
+        },
+        {
+          "modelId": "clan-leader-tentacle-neca",
+          "visual": "clan-leader-tentacle-neca",
+          "charge": 0,
+          "attack": 0.81,
+          "remaining": 0
+        },
+        {
+          "modelId": "oni-chain-whip-phg",
+          "visual": "oni-chain-whip-phg",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "oni-chain-whip-phg",
+          "visual": "oni-chain-whip-phg",
+          "charge": 0,
+          "attack": 0.17,
+          "remaining": 0
+        },
+        {
+          "modelId": "oni-chain-whip-phg",
+          "visual": "oni-chain-whip-phg",
+          "charge": 0,
+          "attack": 0.51,
+          "remaining": 0
+        },
+        {
+          "modelId": "oni-chain-whip-phg",
+          "visual": "oni-chain-whip-phg",
+          "charge": 0,
+          "attack": 0.81,
+          "remaining": 0
+        }
+      ]
+    },
+    {
+      "file": "bras-feral.webp",
+      "sha256": "f13b6d092e91bcb0e3a98c6a0e4a3afa324cd5902260ac71cec5e83ec50650b3",
+      "cells": [
+        {
+          "modelId": "jungle-articulated-arm",
+          "visual": "jungle-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "jungle-articulated-arm",
+          "visual": "jungle-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "jungle-articulated-arm",
+          "visual": "jungle-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "jungle-articulated-arm",
+          "visual": "jungle-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        },
+        {
+          "modelId": "wolf-articulated-arm",
+          "visual": "wolf-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "wolf-articulated-arm",
+          "visual": "wolf-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "wolf-articulated-arm",
+          "visual": "wolf-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "wolf-articulated-arm",
+          "visual": "wolf-articulated-arm",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        },
+        {
+          "modelId": "scar-articulated-arm-avp",
+          "visual": "scar-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "scar-articulated-arm-avp",
+          "visual": "scar-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "scar-articulated-arm-avp",
+          "visual": "scar-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "scar-articulated-arm-avp",
+          "visual": "scar-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        },
+        {
+          "modelId": "celtic-articulated-arm-avp",
+          "visual": "celtic-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "celtic-articulated-arm-avp",
+          "visual": "celtic-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "celtic-articulated-arm-avp",
+          "visual": "celtic-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "celtic-articulated-arm-avp",
+          "visual": "celtic-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        },
+        {
+          "modelId": "chopper-articulated-arm-avp",
+          "visual": "chopper-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0
+        },
+        {
+          "modelId": "chopper-articulated-arm-avp",
+          "visual": "chopper-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 7.77
+        },
+        {
+          "modelId": "chopper-articulated-arm-avp",
+          "visual": "chopper-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 5
+        },
+        {
+          "modelId": "chopper-articulated-arm-avp",
+          "visual": "chopper-articulated-arm-avp",
+          "charge": 0,
+          "attack": 0,
+          "remaining": 0.14
+        }
+      ]
+    }
+  ]
+}

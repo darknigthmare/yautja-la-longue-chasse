@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "sourceCommit": "f5e3425effbe0f694855f8eafced65f6c170a749",
+  "node": "v24.19.0",
+  "regressions": {
+    "command": "bash production/fps-hunt-20261212/regressions-command.txt",
+    "files": 65,
+    "tests": 687,
+    "pass": 687,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "typecheck": {
+    "commands": [
+      "node_modules/.bin/next typegen",
+      "npm run typecheck"
+    ],
+    "exit": 0
+  },
+  "lint": {
+    "commands": [
+      "node_modules/.bin/eslint app/game/HuntCanvas.tsx app/game/IslesModeV1.tsx app/game/fps/fpsBiomaskHudV1.ts app/game/fps/fpsGripProfilesV1.ts app/game/fps/fpsHandsV1.ts app/game/fps/huntFirstPersonV1.ts app/game/fps/huntGroundV1.ts app/game/isles/islesEquipmentV268.ts app/game/isles/islesFpsPlasmaTargetingV1.ts app/game/isles/islesSceneV1.ts tests/fps-biomask-hud-v1.test.mjs tests/fps-targeting-host-v1.test.mjs tests/isles-first-person-scene-v1.test.mjs tests/isles-shadow-reuse-v274.test.mjs app/game/fps/fpsBowV1.ts app/game/fps/fpsHandLightV1.ts app/game/fps/fpsWhipAndSupportV1.ts app/game/fps/huntCrowdV1.ts app/game/fps/huntPassageReliefV1.ts app/game/isles/islesFpsSurfaceV1.ts scripts/qa-fps-gestures-20261212.mjs scripts/qa-fps-hunt-20261212.mjs tests/browser/fps-hunt-20261212.fixture.tsx tests/fps-hunt-passage-relief-v1.test.mjs tests/fps-hunt-poses-v4.test.mjs tests/fps-whip-support-v1.test.mjs tests/isles-stabilizer-v4.test.mjs",
+      "node_modules/.bin/eslint tests/produced-arsenal-aim.test.mjs tests/produced-arsenal-hunt-runtime.test.mjs",
+      "node_modules/.bin/eslint app/game/fps/huntFirstPersonV1.ts tests/fps-hunt-poses-v4.test.mjs scripts/qa-fps-crowd-20261212.mjs production/fps-hunt-20261212/verify.mjs"
+    ],
+    "exit": 0
+  },
+  "web": {
+    "command": "npm run build",
+    "exit": 0,
+    "prebuild": [
+      "dlc:prepare",
+      "audio:manifest",
+      "biome-decor:v19:runtime-data"
+    ],
+    "pitPacks": 201,
+    "biomePairsDeclared": 800,
+    "audioSlots": 81,
+    "audioProvided": 41,
+    "sha256MatchedInClient": 135,
+    "scope": "Compilation web Vinext dans une copie isolée du dépôt partiel. Les sources app sont identiques après compilation. Les fichiers installables PC et le reste du catalogue ne sont pas couverts.",
+    "warnings": [
+      "Certains fichiers client minifiés dépassent 500 ko.",
+      "La classification statique de certaines routes reste indéterminée."
+    ]
+  },
+  "browser": {
+    "version": "154.0.8037.57",
+    "scenarios": 9,
+    "gameChecks": 32,
+    "gameCaptures": 17,
+    "comparisons": 6,
+    "poseSheets": 9,
+    "poses": 132,
+    "controlledFormations": 3,
+    "errors": 0
+  },
+  "sha256": {
+    "production/fps-hunt-20261212/regressions-command.txt": "dcf6275944d1d346c35a79232bb190bdc715822f9bca28d6b34ed405108d9107",
+    "production/fps-hunt-20261212/hosts/report.json": "2bd063ae2c0f621a3611302b1141cf589e6b87a9e1b9995b7567f75e57c85652",
+    "production/fps-hunt-20261212/formation/report.json": "723dcb64c3ac211aa72ee684ca07a6d73585365274f527be32c9b0b9799bd3cc",
+    "production/fps-hunt-20261212/poses/report.json": "3675e8e339399541b94f32e80d8ea10a22cc0bd356939388db9e83609aa14d97",
+    "production/fps-hunt-20261212/verify.mjs": "62a1c76d1d9d0a724363831a67d926b4de2fd7894d4444afd020019235371f40",
+    "tests/fps-biomask-hud-v1.test.mjs": "7360a38d36b8280202132257054dbc79eae1313eb1c76708e108f67b944ad67a",
+    "tests/fps-targeting-host-v1.test.mjs": "149cfc1a58f2251254ea9295a5c1aa405ca8a2e053a93dc0b5988affc2a8f081",
+    "tests/isles-first-person-scene-v1.test.mjs": "9154aaf074c83acedb8ae475a94fcdb637f512c00d0043d74dee618efeac5ac3",
+    "tests/isles-shadow-reuse-v274.test.mjs": "91bd55bfed1abdd2c5120f310a353fd228e7236177e4f016ff0b63bc80941491",
+    "scripts/qa-fps-gestures-20261212.mjs": "434a1d219d5d18bd81d7fa8b879d931001d74e220190d59057e8322d53423244",
+    "scripts/qa-fps-hunt-20261212.mjs": "4e00bcab2e7d36bef6e0d270012d66ddf3aef0d81d2ea95a839fa684325f032c",
+    "tests/browser/fps-hunt-20261212.fixture.tsx": "2152965ee039bd194ea19096de9f80eadba6356b7d8df1a9dc9e74f79d2aa522",
+    "tests/fps-hunt-passage-relief-v1.test.mjs": "6122830c3dd105f832040dd0e22efa978c272c333522574229873c7bc8014098",
+    "tests/fps-hunt-poses-v4.test.mjs": "33fa215cedabab3407bd8eb655360271136744b0b63933ad31b1a1ee3dd57dbe",
+    "tests/fps-whip-support-v1.test.mjs": "69c76651aab631a17baab1a519a6b9effea8ccb8294f7877f93d4a854fa5522b",
+    "tests/isles-stabilizer-v4.test.mjs": "b0b95eadfd6c4d54c8a48acd67c287c8067164b6b2bdc54105db253bf0e5438b",
+    "tests/produced-arsenal-aim.test.mjs": "b9c84e39d38db5f3ebc163440809befafd87453e87d4a700b1871517b99e5a0b",
+    "tests/produced-arsenal-hunt-runtime.test.mjs": "fbffe417f57e422300319ed307f7596265e865700da7277bcd8b2c9799e5e92d",
+    "scripts/qa-fps-crowd-20261212.mjs": "1d7d38e4d669ca3e89a5e117d8b8d6e819cceb795c9eac0357dfaa9e0faa9dd5"
+  }
+}
