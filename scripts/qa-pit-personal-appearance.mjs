@@ -99,8 +99,12 @@ try {
       const pigmentDelta = compare(source, color), materialDelta = compare(color, material);
       check(pigmentDelta.changedColorPixels > 200 && pigmentDelta.changedAlphaPixels === 0, "variant pigment did not preserve source silhouette: " + id);
       check(materialDelta.changedColorPixels > 100 && materialDelta.changedAlphaPixels === 0, "material vanished or changed silhouette: " + id);
-      const originalSlots = { ...tinted, userVariant: { ...tinted.userVariant, slotColors: Object.fromEntries(m.USER_HUNTER_SLOTS.map(slot => [slot, null])) } };
-      check(compare(source, paint(bank, originalSlots)).changedColorPixels === 0, "original local override was ignored");
+      // The chosen skin tone and dread pigment now colour a modular hunter too: the untouched reference is the same
+      // hunter with every slot set to its original colours, without the common pigments.
+      const everySlotOriginal = Object.fromEntries(m.USER_HUNTER_SLOTS.map(slot => [slot, null]));
+      const untouched = paint(bank, { ...original, userVariant: { ...original.userVariant, slotColors: everySlotOriginal } });
+      const originalSlots = { ...tinted, userVariant: { ...tinted.userVariant, slotColors: everySlotOriginal } };
+      check(compare(untouched, paint(bank, originalSlots)).changedColorPixels === 0, "original local override was ignored");
       show(source, id + " · source"); show(color, id + " · pigments"); show(material, id + " · matière et pigments");
       show(paint(bank, tinted, { ...state.fighters[0], facing: -1, crouching: true, guard: "low" }), id + " · garde basse à gauche");
       outcomes.push({ id, layers: bank.plan.layers.length, pigmentDelta, materialDelta, localOriginalExact: true });
@@ -210,8 +214,10 @@ try {
     results.push({ name: "Changing the campaign appearance during a live duel replaces the complete selected bank", status: "pass" });
     console.log("PASS changing personal appearance during combat");
     const failing = await page.evaluate(() => {
-      const m = window.pitQa, variant = m.USER_HUNTER_VARIANTS.at(-1);
-      const part = m.userHunterVariantParts({ userVariant: { variantId: variant.id, partOverrides: {} } }).find(part => part.slot === "hand-front");
+      // The last variant whose front hand is a file of its own: an atlas shared by every piece (Skinner) cannot lose one part.
+      const m = window.pitQa, hand = variant => m.userHunterVariantParts({ userVariant: { variantId: variant.id, partOverrides: {} } })
+        .find(part => part.slot === "hand-front" && !part.sourceRect && part.src.startsWith("/assets/user-variants/"));
+      const variant = m.USER_HUNTER_VARIANTS.findLast(hand), part = hand(variant);
       return { variantId: variant.id, partId: part.id, src: part.src };
     });
     let failedRequests = 0;
