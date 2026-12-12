@@ -97,6 +97,26 @@ for (const viewport of [{ width: 1440, height: 738 }, { width: 390, height: 600 
   });
 }
 
+test('à 390 px, les deux noms tiennent dans la bande étroite entre le paquetage et les commandes', () => {
+  const actors = [
+    { id: 'player', body: { x: 131, y: 144, width: 74, height: 110 }, priority: 0, focal: true },
+    { id: 'karhek', body: { x: 220, y: 157, width: 83, height: 118 }, priority: 1, focal: false },
+  ].map(actor => ({ ...actor, anchor: { x: actor.body.x + actor.body.width / 2, y: actor.body.y + actor.body.height * .42 } }));
+  // Après les marges, il reste 111 px à gauche. Dans le cadre le plus bas,
+  // les 58 px entiers libres imposent deux lignes et leur intervalle de 6 px.
+  for (const height of [366, 312]) {
+    const viewport = { width: 390, height };
+    const blocked = [{ x: 13, y: 12, width: 364, height: 72 },
+      { x: 13, y: 102, width: 364, height: 50.25 },
+      { x: 13, y: height - 86.5, width: 364, height: 74.5 }];
+    const result = layout({ viewport, actors, blocked });
+    assert.deepEqual(result.callouts.map(label => label.id), ['player', 'karhek'], `Scène de 390 × ${height} px`);
+    assert.deepEqual(result.omittedIds, []);
+    assertLayout(result, actors, blocked, viewport);
+    assert.deepEqual(layout({ viewport, actors: [...actors].reverse(), blocked }), result);
+  }
+});
+
 test('une zone entièrement prise par le HUD conserve les silhouettes et signale les noms non placés', () => {
   const actor = { id: 'player', body: { x: 100, y: 100, width: 66, height: 99 }, anchor: { x: 133, y: 145 }, priority: 0, focal: true };
   const result = layout({ viewport: { width: 390, height: 330 }, actors: [actor], blocked: [{ x: 0, y: 0, width: 390, height: 330 }] });

@@ -101,6 +101,12 @@ export function reserveDeploymentFocusCutoutV2(source: DeploymentTransportV2, fo
   }) };
 }
 
+const makeCallout = (actor: DeploymentCalloutActorV2, rect: DeploymentRectV2): DeploymentCalloutV2 => ({
+  id: actor.id, x: rect.x, y: rect.y, width: rect.width, height: rect.height,
+  anchor: actor.anchor, focal: actor.focal, compact: rect.height === 26,
+  end: { x: clamp(actor.anchor.x, rect.x, rect.x + rect.width), y: clamp(actor.anchor.y, rect.y, rect.y + rect.height) },
+});
+
 /** Screen-sized names stay outside silhouettes and measured HUD rectangles.
  * Stable ids resolve ties; no wall-clock, random or mutable layout history is
  * involved. When space is exhausted the persistent focal readout and accessible
@@ -148,13 +154,57 @@ export function reserveDeploymentCalloutsV2({ viewport, actors, blocked = [] }: 
       });
       const rect = options[0];
       if (!rect) continue;
-      placed = { id: actor.id, x: rect.x, y: rect.y, width: rect.width, height: rect.height,
-        anchor: actor.anchor, focal: actor.focal, compact: height === 26,
-        end: { x: clamp(actor.anchor.x, rect.x, rect.x + rect.width), y: clamp(actor.anchor.y, rect.y, rect.y + rect.height) } };
+      placed = makeCallout(actor, rect);
       break;
     }
     if (placed) callouts.push(placed);
     else omittedIds.push(actor.id);
+  }
+  // A full-size focal name can occupy the only strip left for the group.
+  // On a phone, retry that strip as a group before omitting every companion.
+  // Snap to both sides of each measured exclusion: a grid can skip a gap
+  // only one line high. Keep the same font, margins and projected anchors.
+  if (viewport.width <= 720 && ordered.length > 1 && callouts.length <= 1) {
+    const height = 26;
+    let best = callouts;
+    for (const labelWidth of [110, 88, 72]) {
+      const maxX = Math.floor(viewport.width - inset - labelWidth), maxY = Math.floor(viewport.height - inset - height);
+      const xs = new Set([inset, maxX]), ys = new Set([inset, maxY]);
+      for (const rect of reserved) {
+        xs.add(Math.floor(rect.x - labelWidth)).add(Math.ceil(rect.x + rect.width));
+        ys.add(Math.floor(rect.y - height)).add(Math.ceil(rect.y + rect.height));
+      }
+      // Also try the closest row or column, so an open flank does not send
+      // both leader lines all the way to opposite corners.
+      for (const { anchor } of ordered) {
+        xs.add(Math.round(anchor.x - labelWidth / 2));
+        ys.add(Math.round(anchor.y - height / 2));
+      }
+      let slots: DeploymentRectV2[] = [];
+      for (const x of xs) for (const y of ys) {
+        if (x < inset || x > maxX || y < inset || y > maxY) continue;
+        const rect = { x, y, width: labelWidth, height };
+        if (!reserved.some(obstacle => reserveDeploymentOverlapAreaV2(rect, obstacle) > 0)) slots.push(rect);
+      }
+      const packed: DeploymentCalloutV2[] = [];
+      for (const actor of ordered) {
+        if (!slots.length) break;
+        const distance = (rect: DeploymentRectV2) => Math.hypot(rect.x + labelWidth / 2 - actor.anchor.x,
+          (rect.y + height / 2 - actor.anchor.y) * 1.4);
+        slots.sort((a, b) => distance(a) - distance(b) || a.y - b.y || a.x - b.x);
+        // Prefer a focal slot that leaves a second name legible.
+        const chosen = packed.length ? slots[0] : slots.find(slot => {
+          const margin = expand(slot, 6);
+          return slots.some(other => reserveDeploymentOverlapAreaV2(margin, other) === 0);
+        }) ?? slots[0];
+        packed.push(makeCallout(actor, chosen));
+        const margin = expand(chosen, 6);
+        slots = slots.filter(slot => reserveDeploymentOverlapAreaV2(slot, margin) === 0);
+      }
+      if (packed.length > best.length || (packed.length === 1 && best[0]?.id !== ordered[0].id)) best = packed;
+      if (best.length > 1) break;
+    }
+    if (best !== callouts) return { callouts: best, omittedIds: ordered.slice(best.length).map(actor => actor.id) };
   }
   return { callouts, omittedIds };
 }

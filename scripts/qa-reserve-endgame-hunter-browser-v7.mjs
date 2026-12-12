@@ -117,8 +117,15 @@ async function dom() {
       loaded: image.complete && image.naturalWidth > 0, width: image.naturalWidth, height: image.naturalHeight,
       opacity: Number(getComputedStyle(image).opacity), transform: getComputedStyle(image).transform,
     }));
-    const sampled = rig.querySelector('img[data-rig-slot="body-torso"]') ?? rig.querySelector('img[data-rig-slot]');
-    const canvas = document.createElement('canvas'); canvas.width = sampled.naturalWidth; canvas.height = sampled.naturalHeight;
+    // Once its pigment is ready the canvas owns the slot and the original image
+    // leaves the DOM. Keep measuring the torso even after that handoff.
+    const sampled = rig.querySelector(':is(img,canvas)[data-rig-slot="body-torso"]')
+      ?? rig.querySelector(':is(img,canvas)[data-rig-slot="user-variant-torso"]')
+      ?? rig.querySelector('img[data-rig-slot]');
+    const painted = sampled instanceof HTMLCanvasElement;
+    const canvas = document.createElement('canvas');
+    canvas.width = painted ? sampled.width : sampled.naturalWidth;
+    canvas.height = painted ? sampled.height : sampled.naturalHeight;
     const ctx = canvas.getContext('2d', { willReadFrequently: true }); ctx.drawImage(sampled, 0, 0);
     const rgba = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     let opaque = 0, digest = 2166136261;
@@ -145,7 +152,8 @@ async function dom() {
         backgroundImage: getComputedStyle(targetWindow).backgroundImage,
         backgroundSize: getComputedStyle(targetWindow).backgroundSize,
         backgroundPosition: getComputedStyle(targetWindow).backgroundPosition },
-      sample: { src: sampled.getAttribute('src'), opaque, digest: digest.toString(16) },
+      sample: { src: painted ? sampled.dataset.rigCanvasSourceV7 : sampled.getAttribute('src'),
+        surface: sampled.localName, opaque, digest: digest.toString(16) },
       mounted: [...rig.querySelectorAll('[data-mounted-carry]')].map(node => ({ ...node.dataset })),
       face: !!rig.querySelector('[data-hunter-face-surface]'), mask: !!rig.querySelector('[data-rig-biomask-pigment-v131]'),
       laser: !!rig.querySelector('[data-hunter-laser-beam], [data-rig-slot="laser-beam"]'),
@@ -198,19 +206,28 @@ async function startMotionTrace(label, durationMs = 1800) {
   await page.evaluate(({ label, durationMs }) => {
     const record = { label, durationMs, startedAt: performance.now(), done: false, frames: [], errors: [] };
     window.__reserveNetTraceV7 = record;
-    const alphaCache = new Map();
+    // A native painted hand is a registered 256x384 plate. Modular hands may
+    // instead be cropped surfaces. Measure the actual owner in its own pixels,
+    // then use its DOM transform on every RAF, for both kinds of surface.
+    const alphaCache = new WeakMap();
     const imagePoints = image => {
-      const key = image.currentSrc;
-      if (alphaCache.has(key)) return alphaCache.get(key);
-      if (!image.complete || !image.naturalWidth) return [];
-      const canvas = document.createElement('canvas'); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+      const painted = image instanceof HTMLCanvasElement;
+      if (!painted && (!image.complete || !image.naturalWidth)) return [];
+      const width = painted ? image.width : image.naturalWidth;
+      const height = painted ? image.height : image.naturalHeight;
+      const source = painted ? image.dataset.rigCanvasSourceV7 : image.currentSrc;
+      if (!source || !width || !height) return [];
+      const cached = alphaCache.get(image);
+      if (cached?.source === source && cached.width === width && cached.height === height) return cached.points;
+      const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
       const context = canvas.getContext('2d', { willReadFrequently: true }); context.drawImage(image, 0, 0);
       const rgba = context.getImageData(0, 0, canvas.width, canvas.height).data, points = [];
       for (let y = 0; y < canvas.height; y++) for (let x = 0; x < canvas.width; x++) {
         if (rgba[(y * canvas.width + x) * 4 + 3] >= 32) points.push([x / canvas.width, y / canvas.height]);
       }
       const sampled = points.filter((_, index) => index % Math.max(1, Math.ceil(points.length / 1500)) === 0);
-      alphaCache.set(key, sampled); return sampled;
+      if (sampled.length) alphaCache.set(image, { source, width, height, points: sampled });
+      return sampled;
     };
     const imageToRig = (image, rig) => {
       let node = image, matrix = new DOMMatrix(), count = 0;
@@ -234,7 +251,8 @@ async function startMotionTrace(label, durationMs = 1800) {
         const gripRaw = scene.querySelector('[data-net-hand-grip]')?.getAttribute('data-net-hand-grip');
         const grip = gripRaw?.split(':').map(Number);
         const rearGrip = presentation.getAttribute('data-net-rear-grip')?.split(':').map(Number);
-        const hands = [...rig.querySelectorAll('img[data-rig-slot]')].filter(image => /^(?:body|user-variant)-(?:hand|glove)-(?:front|back)$/.test(image.dataset.rigSlot));
+        const surfaces = [...rig.querySelectorAll('img[data-rig-slot], canvas[data-rig-slot][data-rig-canvas-source-v7]')];
+        const hands = surfaces.filter(image => /^(?:body|user-variant)-(?:hand|glove)-(?:front|back)$/.test(image.dataset.rigSlot));
         const bounds = { x: Number(foreign.getAttribute('x')), y: Number(foreign.getAttribute('y')),
           width: Number(foreign.getAttribute('width')), height: Number(foreign.getAttribute('height')) };
         const handRows = hands.map(image => {
@@ -253,7 +271,8 @@ async function startMotionTrace(label, durationMs = 1800) {
               x0 = Math.min(x0, worldX); y0 = Math.min(y0, worldY); x1 = Math.max(x1, worldX); y1 = Math.max(y1, worldY);
             }
           }
-          return { slot: image.dataset.rigSlot, src: image.getAttribute('src'), distance: Number.isFinite(distance) ? distance : null,
+          return { slot: image.dataset.rigSlot, surface: image.localName,
+            src: image.dataset.rigCanvasSourceV7 ?? image.getAttribute('src'), distance: Number.isFinite(distance) ? distance : null,
             rearDistance: Number.isFinite(rearDistance) ? rearDistance : null,
             visiblePixels, bounds: visiblePixels ? { x0, y0, x1, y1 } : null, matrix: matrix?.toString() ?? null, imageTransform: style.transform };
         });
@@ -263,7 +282,7 @@ async function startMotionTrace(label, durationMs = 1800) {
           view: observed.view, grip: grip ?? null, rearGrip: rearGrip ?? null, hands: handRows,
           flight: scene.querySelector('[data-net-in-flight]')
             ? scene.querySelector('[data-net-flight-progress]')?.getAttribute('data-net-flight-progress') ?? null : null,
-          arms: [...rig.querySelectorAll('img[data-rig-slot]')]
+          arms: surfaces
             .filter(image => /^(?:body|user-variant)-(?:upper-arm|lower-arm|forearm|hand|glove)-(?:front|back)$/.test(image.dataset.rigSlot))
             .map(image => ({ slot: image.dataset.rigSlot, transform: imageToRig(image, rig)?.toString() ?? null })),
         });

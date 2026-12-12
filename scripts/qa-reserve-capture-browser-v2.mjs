@@ -102,7 +102,9 @@ const mime = { '.js': 'application/javascript', '.css': 'text/css', '.json': 'ap
 const publicRoot = path.join(root, 'public'), changedAssets = [], changedSources = [], assetFailures = [], assetCache = new Map();
 let gitReaders = 0; const gitQueue = [];
 async function nativeAsset(pathname, fresh = false) {
-  assert(/^\/game\/[a-zA-Z0-9._/-]+$/.test(pathname), 'only original game resource paths are served');
+  // HuntCanvas also preloads this registered Skinner image when reduced gore is off.
+  assert((/^\/game\/[a-zA-Z0-9._/-]+$/.test(pathname) && !pathname.includes('..'))
+    || pathname === '/assets/comics/spiderman-skinner/human-face-mask.png', 'only original game resource paths are served');
   const file = path.resolve(publicRoot, '.' + pathname);
   assert(file.startsWith(publicRoot + path.sep), 'asset path stays within public');
   if (!fresh && assetCache.has(pathname)) return assetCache.get(pathname);

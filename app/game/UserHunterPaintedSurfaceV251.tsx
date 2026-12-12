@@ -67,6 +67,7 @@ function PaintedSurface({ appearance, part, style, base, slot }: Props) {
       <canvas ref={canvas} aria-hidden="true"
         data-user-painted-surface-v251={ready ? 'ready' : 'loading'}
         data-skin-pattern-v146={pattern ?? undefined}
+        data-rig-canvas-source-v7={ready ? src : undefined}
         data-rig-slot={ready ? slot : undefined}
         style={{ position: 'absolute', pointerEvents: 'none', left: `${x / 256 * 100}%`, top: `${y / 384 * 100}%`,
           width: `${width / 256 * 100}%`, height: `${height / 384 * 100}%` }} />
