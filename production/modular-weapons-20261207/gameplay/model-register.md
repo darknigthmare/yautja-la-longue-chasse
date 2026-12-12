@@ -1,6 +1,6 @@
 # Registre gameplay — 8 décembre 2026
 
-Ce fichier est calculé par `export-profiles.mjs` depuis les fonctions employées dans la chasse. Le lot courant contient **62 modèles d’armes** et le catalogue compilé **231 modèles d’armes**. Les autres équipements restent dans leur système existant.
+Ce fichier est calculé par `export-profiles.mjs` depuis les fonctions employées dans la chasse. Le lot courant contient **62 modèles d’armes** et le catalogue compilé **238 modèles d’armes**. Les autres équipements restent dans leur système existant.
 
 Toutes les valeurs du fichier JSON voisin sont des valeurs d’équilibrage de **La Longue Chasse**. Les références d’origine identifient les objets ; elles ne certifient pas les dégâts, les coûts, les délais ou les distances du jeu. Les armes non différenciées mécaniquement conservent leur famille, ce qui inclut les variantes d’apparence du Smart Disc.
 
