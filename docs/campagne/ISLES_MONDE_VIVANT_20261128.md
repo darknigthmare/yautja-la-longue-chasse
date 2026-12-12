@@ -397,9 +397,18 @@ Lecture des colonnes :
 | mouettes | oiseau | 0 | 6 | 0 | 10 | fuit | 5 à 20 | jour | Solana, Calder, Eastbank, Steelwater | — |
 | fauve échappé du zoo | apex | 25 | 160 | 22 | 7,5 | chasseur | 1 | nuit | Eastbank | seulement si un enclos a été ouvert |
 | lézard des laves | petit gibier | 2 | 25 | 4 | 5 | fuit | 1 à 4 | jour | Ember | — |
+| rennes | gros gibier | 0 | 90 | 0 | 8,5 | fuit | 6 à 14 | jour | Frost Isle | harde de la toundra ; proie du loup arctique |
+| renard arctique | petit gibier | 0 | 18 | 0 | 7 | fuit | 1 à 2 | jour et nuit | Frost Isle | suit l'ours polaire de loin pour ses restes |
+| poneys des landes | gros gibier | 0 | 100 | 6 | 8 | fuit | 3 à 7 | jour | Highland Isle | à demi sauvages sur la lande |
+| zèbres | gros gibier | 0 | 95 | 8 | 9,5 | fuit | 6 à 16 | jour | Tallgrass | avec les antilopes autour du point d'eau ; proie du lion |
+| phacochères | gros gibier | 4 | 60 | 10 | 8 | charge blessé | 2 à 5 | jour | Tallgrass | proie de la hyène |
+| tapir | gros gibier | 0 | 130 | 6 | 6 | fuit | 1 à 2 | nuit | Verdant | au bord du fleuve ; nage ; proie du jaguar |
+| ragondins | petit gibier | 0 | 12 | 0 | 4 | fuit | 2 à 6 | aube et crépuscule | Saltmarsh | dans les bayous ; nage |
 | chèvre sauvage | gros gibier | 4 | 45 | 6 | 7,5 | fuit | 3 à 7 | jour | Ember | — |
 
 **Révision du 28 novembre (décision du propriétaire : l'ancien texte gagne).** Dix espèces déjà écrites dans le [mode](MODE_THE_ISLES_20261121.md), section 9.2, et dans la [fiche des zones](ISLES_ARCHIPEL_ZONES_20261128.md) rejoignent les données : guépard, python, panthère des marais, élan, crocodile marin, raie, barracudas, harpie féroce, chevaux sauvages, renard. Le puma redevient l'apex de Redmesa, l'ours brun et le renard reviennent sur le plateau de Grayhaven, le loup sur Solana. Le métro noyé d'Ashgrove reste une ruine sans rame : la règle « pas de métro hors de Calder » vise le métro en service.
+
+**Révision du 12 décembre (demande du propriétaire : plus de faune, de gens et de détails cohérents).** Sept espèces rejoignent les îles les moins peuplées : rennes et renard arctique (Frost Isle), poneys des landes (Highland Isle), zèbres et phacochères (Tallgrass), tapir (Verdant), ragondins (Saltmarsh). Aucune n'est un apex : la règle « un apex par île sauvage » tient. Des espèces déjà écrites gagnent d'autres îles où elles sont chez elles : renard et corbeau à Hollowpine, phoque et renard à Highland Isle, mouton et renard à Solana, corbeau à Calder, Eastbank, Steelwater et Redmesa, aigle à Redmesa, tortue marine et requin de récif autour d'Ember, tortue à Saltmarsh, mouettes à Halcyon Cay. L'habitat se lit maintenant dans les données (`habitat`, `swims`) : les barracudas et la raie restent dans l'eau, le crocodile marin, le python, le tapir et le ragondin tiennent les berges et nagent. Avant, les quatre premiers naissaient sur la terre ferme.
 
 ### 7.2 Un apex par climat
 

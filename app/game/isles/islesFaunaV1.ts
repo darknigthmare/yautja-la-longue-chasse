@@ -17,6 +17,10 @@ export interface IslesFaunaSpeciesV1 {
   group: number[];
   /** "jour" | "nuit" | "jour et nuit" | "aube et crépuscule". */
   active: string;
+  /** Where the species lives, when the table of the module is not enough ("sea", "bank", "shore", "mountain"…); an unknown value is ignored. */
+  habitat?: string;
+  /** Whether it crosses deep water (a species of the sea always does). */
+  swims?: boolean;
   note?: string;
 }
 
@@ -225,6 +229,7 @@ const HABITAT_BY_ID: Record<string, IslesFaunaHabitatV1> = {
   phoque: "shore", morse: "shore", mouflon: "mountain", "chevre-sauvage": "mountain", aigle: "mountain",
 };
 const HABITAT_BY_CLASS: Record<string, IslesFaunaHabitatV1> = {oiseau: "anywhere", "bétail": "livestock", nuisible: "settled", "dressé": "settled"};
+const HABITATS: ReadonlySet<string> = new Set(["sea", "bank", "shore", "anywhere", "mountain", "livestock", "settled", "land"]);
 const SWIMMERS = new Set(["requin", "crocodile", "alligator", "anaconda", "tortue", "phoque", "morse"]);
 const TOLERATED_CLASSES = new Set(["nuisible", "oiseau", "dressé"]);
 /** Tiles an animal walks on (reeds and crops stand like bushes). Any kind absent from GROUND and PERCH (lava, kinds added later) is an obstacle. */
@@ -258,8 +263,9 @@ const isNight = (hour: number) => { const h = ((hour % 24) + 24) % 24; return h 
 
 /** Habitat and way of moving of a species, from its id and its class. */
 export function islesFaunaProfileV1(id: string, species: IslesFaunaSpeciesV1): IslesFaunaProfileV1 {
-  const habitat = HABITAT_BY_ID[id] ?? HABITAT_BY_CLASS[species.class] ?? "land";
-  return {habitat, swims: SWIMMERS.has(id), waterOnly: habitat === "sea", flies: species.class === "oiseau", tolerated: TOLERATED_CLASSES.has(species.class)};
+  const written = species.habitat !== undefined && HABITATS.has(species.habitat) ? species.habitat as IslesFaunaHabitatV1 : undefined;
+  const habitat = written ?? HABITAT_BY_ID[id] ?? HABITAT_BY_CLASS[species.class] ?? "land";
+  return {habitat, swims: habitat === "sea" || (species.swims ?? SWIMMERS.has(id)), waterOnly: habitat === "sea", flies: species.class === "oiseau", tolerated: TOLERATED_CLASSES.has(species.class)};
 }
 
 /** Whether a species is in its hours: night is 20 h – 5 h, dawn and dusk are 5 – 8 h and 17 – 20 h. */

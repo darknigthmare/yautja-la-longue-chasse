@@ -120,7 +120,7 @@ try {
   await page.waitForTimeout(2500);
   size = await hook(isles => isles.archipelago());
   if (argv.includes('--review')) {
-    // --review [--sites 9.1,4.3] [--person prime-le-banni]: one daylight capture per site, hunter calm, interface hidden.
+    // --review [--sites 9.1,4.3] [--person prime-le-banni] [--animal zebre,renne]: one daylight capture per site, hunter calm, interface hidden.
     // With --person, the hunter also walks up to the first person of that type standing at the site. No timing is taken.
     const wanted = option('--sites', '').split(',').filter(Boolean), seen = [], personType = option('--person', '');
     for (const site of size.sites.filter(item => !wanted.length || wanted.includes(item.id))) {
@@ -148,6 +148,19 @@ try {
           await shot('review-' + site.id.replace(/[^\w.]/g, '_') + '-' + personType.replace(/[^\w.-]/g, '_'));
           await veil.evaluate(node => node.remove());
         }
+      }
+      for (const species of option('--animal', '').split(',').filter(Boolean)) {
+        // --animal zebre,renne: the hunter is set down beside the nearest living animal of each species, when one is about.
+        const animal = await hook((isles, id) => { const me = isles.actor();
+          const a = isles.fauna().filter(item => item.species === id && !item.dead).sort((p, q) => Math.hypot(p.x - me.x, p.z - me.z) - Math.hypot(q.x - me.x, q.z - me.z))[0];
+          if (a) { isles.place(a.x - 4, a.z + 5); isles.calm(); }
+          return a ? {x: Math.round(a.x), z: Math.round(a.z), state: a.state} : null; }, species);
+        (living.closeUps ??= {})[species] = animal;
+        if (!animal) continue;
+        await page.waitForTimeout(700);
+        const veil = await page.addStyleTag({content: 'body *:not(canvas):not(:has(canvas)){visibility:hidden!important}'});
+        await shot('review-' + site.id.replace(/[^\w.]/g, '_') + '-' + species.replace(/[^\w.-]/g, '_'));
+        await veil.evaluate(node => node.remove());
       }
       seen.push({id: site.id, label: site.label, island: site.island, ...living});
       process.stdout.write(JSON.stringify(seen[seen.length - 1]) + '\n');
