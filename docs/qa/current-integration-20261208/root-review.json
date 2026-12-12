@@ -1,92 +1,36 @@
 {
   "schemaVersion": 2,
-  "status": "ROOT_INDEPENDENT_BYTE_REVIEW_PASS",
-  "reviewedAtUtc": "2026-12-12T14:27:11Z",
-  "sourceCommit": "1e6de52f55bd09998e2cdf5aeca743918fe9a369",
-  "sourceTree": "f2c5e0c4a0f4c5e4627411e5f10a44374e8569c1",
-  "workflowRunId": 48984701175,
-  "jobId": 150665383185,
-  "artifactId": 16620484975,
+  "status": "INCREMENTAL_BYTE_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-12T17:05:00Z",
+  "sourceCommit": "9e602917eec579bfcd5256eb066df1818a7f723f",
+  "sourceTree": "a4a016c4b76f047387a60d6bdd945ddc92dc7ab6",
+  "workflowRunId": 48999017818,
+  "jobId": 150710989194,
+  "artifactId": 16627890348,
   "candidate": {
-    "files": 8991,
-    "entryBytes": 3613729231,
-    "bytes": 1738677,
-    "sha256": "a27748ac2149cdd8c0a22e4139f89a0fec036ef61d6b5e14c5494e6538f9f70f",
-    "gitBlob": "1218b5b525b4c0368abeac4a9c0ad1560864f2ae"
+    "files": 8993,
+    "entryBytes": 3613737045,
+    "bytes": 1739019,
+    "sha256": "44e4e635cf5cfdabbe7bfb1d45762d02bd077724a2f5e6bba11a2d15596a49cc",
+    "gitBlob": "c85043453b3c72619b75c929f2fde0e8a980de1a"
   },
   "officialProducer": {
     "name": "scripts/snapshot-runtime-v113.mjs",
-    "gitBlob": "76f610fb3fa5473f1d667d1118a6b8a3388a92e1",
     "exitCode": 0,
-    "jobConclusion": "success",
     "reproducedByOfficialProgram": true,
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-1e6de52f/generator-receipt-from-log.json",
-    "receiptProvenance": "Original producer stdout. No independent extraction from the ZIP.",
-    "reproductionPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-1e6de52f/reproduction-stdout.log",
-    "candidateOnlyRun": true,
-    "currentCommittedInventoryCheckSkipped": true
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-9e602917/generator-receipt.json"
   },
-  "artifact": {
-    "bytes": 1628465,
-    "sha256": "583097ebad9a800aa0cf8d87c4f48137d4d9591ba57cdec36eccc26f6f0f79f9",
-    "digestSource": "GitHub Actions artifact API",
-    "metadataPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-1e6de52f/artifact-metadata.json",
-    "independentZipInspection": false
-  },
-  "declared": {
-    "count": 5128,
-    "gitBlob": "222a2a8704e6aece7e089423e8209c99aa5b9b27",
-    "sha256": "d7f33494ccb263bb2e259ba0ad6f8b55325bc5b5cfe3e35d60814bf1c7d4614b"
-  },
-  "sourceFingerprint": {
-    "result": "PASS_CURRENT_SOURCE_INPUTS",
-    "sourceRef": "1e6de52f55bd09998e2cdf5aeca743918fe9a369",
-    "files": 7164,
-    "bytes": 213994123,
-    "inventorySha256": "3e3aa15b067ff67e542a567c88d0945429dfd29621e8f7bb3329327a5287e12e",
-    "currentSourceCovered": true,
-    "runtimeExecuted": false,
-    "historicalInventoryRewritten": false
-  },
-  "independentReview": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-1e6de52f/independent-review.json",
-  "blobReadback": {
-    "status": "GIT_BLOB_READBACK_EXACT_MATCH",
-    "sourceCommit": "1e6de52f55bd09998e2cdf5aeca743918fe9a369",
-    "helperCommit": "52dd5238e102e269d0d055159ac4241f933888fe",
-    "workflowRunId": 48984795300,
-    "jobId": 150665675891,
-    "receipt": {
-      "gitBlob": "1218b5b525b4c0368abeac4a9c0ad1560864f2ae",
-      "sha256": "a27748ac2149cdd8c0a22e4139f89a0fec036ef61d6b5e14c5494e6538f9f70f",
-      "bytes": 1738677,
-      "files": 8991,
-      "runtimeBytes": 3613729231
-    },
-    "encoding": "utf8",
-    "bytesRechecked": 1738677,
-    "verifiedAtUtc": "2026-12-12 14:27:11 UTC"
-  },
-  "delta": {
-    "schemaVersion": 1,
-    "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
-    "sourceCommit": "1e6de52f55bd09998e2cdf5aeca743918fe9a369",
-    "base": {
-      "sha256": "a4de0ff5f3c0619a14200955cd575729cb8f8f762439be587f966901fa70b00d",
-      "bytes": 1723077,
-      "files": 8917
-    },
-    "candidate": {
-      "sha256": "a27748ac2149cdd8c0a22e4139f89a0fec036ef61d6b5e14c5494e6538f9f70f",
-      "gitBlob": "1218b5b525b4c0368abeac4a9c0ad1560864f2ae",
-      "bytes": 1738677,
-      "files": 8991,
-      "entryBytes": 3613729231
-    },
-    "unchangedCount": 8851,
-    "addedCount": 74,
-    "changedCount": 66,
-    "removedCount": 0
-  },
-  "qualificationTransferToPublishingHead": false
+  "checks": [
+    {"name": "Candidate bytes and SHA-256 equal the values the committed-inventory gate reported as current in two separate jobs (150710989194, 150710987870)", "result": "PASS"},
+    {"name": "Row comparison against the previously admitted inventory: 16 changed, 2 added, 0 removed, 8975 identical", "result": "PASS"},
+    {"name": "Every changed or added path is in git diff 5562b974..9e602917", "result": "PASS"},
+    {"name": "Bytes and SHA-256 of the 18 changed or added files recomputed from a checkout of 9e602917", "result": "PASS"}
+  ],
+  "notCovered": [
+    "The 8975 unchanged rows were not re-hashed locally; they rely on the previous review and on the official generator run.",
+    "No independent reconstruction of the whole inventory outside the official generator.",
+    "Four files of the git diff are outside the inventory scope: docs/BAD_BLOOD_CONTENU_RESERVE_20261212.md, tests/bad-blood-content-v1.test.mjs, tests/produced-arsenal-save.test.mjs, tests/produced-arsenal.test.mjs."
+  ],
+  "previousReview": "bible-continuation-20261210/previous-current-1e6de52f/root-review.json"
 }
