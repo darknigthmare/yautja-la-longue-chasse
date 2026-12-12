@@ -415,3 +415,17 @@ test('every species of an island list has a model or a simple shape, and every p
   for (const [predator, preys] of Object.entries(rules.predation.preys)) for (const id of [predator, ...preys]) assert.ok(rules.species[id], id);
   for (const id of Object.keys(rules.migration.meters)) assert.ok(rules.species[id], id);
 });
+
+test('the wild keeps its distance from the places of people: no herd starts inside a camp, a ranch or a lodge', () => {
+  const peopled = world.sites.filter(site => site.stamp !== 'none');
+  let wild = 0;
+  for (const island of ['tallgrass', 'hollowpine']) for (const cell of boxCells(island, 1)) for (const group of F.islesFaunaCellV1(rules, world, cell.cx, cell.cz, SEED, NOON)) {
+    const profile = profileOf(group.species);
+    if (profile.tolerated || profile.habitat === 'livestock' || profile.habitat === 'settled' || profile.habitat === 'sea') continue;
+    wild++;
+    // The first member stands on the anchor of its group.
+    const anchor = group.members[0];
+    for (const site of peopled) assert.ok(far(anchor, site) >= T.wildSiteMeters - TILE, group.species + ' à ' + Math.round(far(anchor, site)) + ' m de ' + site.id);
+  }
+  assert.ok(wild > 20, wild + ' groupes sauvages');
+});

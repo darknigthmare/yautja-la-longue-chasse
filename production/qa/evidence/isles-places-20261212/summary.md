@@ -110,3 +110,11 @@ qui convient à l'espèce.
 | `vache-7.1-silhouette.png` | lande de Highland Isle (7.1) : vaches brunes, blanche et noire, avec leurs taches |
 
 Le gnou a été vu au lodge (14.2) : silhouette lisible, mais le troupeau traverse le camp entre voitures et tente (défaut d’habitat, à corriger). Le poney n’a pas été relu.
+
+## Septième passe : la faune sauvage loin des lieux habités
+
+Vu au lodge (14.2) : un troupeau de gnous entre les voitures et la tente. Règle ajoutée (`islesFaunaV1.ts`,
+`wildSiteMeters` = 110 m) : un groupe sauvage ne démarre pas à moins de 110 m d'un lieu nommé où des gens vivent ou
+travaillent. Oiseaux, nuisibles, animaux dressés et bétail ne sont pas concernés. Test : `tests/isles-fauna-v1.test.mjs`,
+« the wild keeps its distance from the places of people » (Tallgrass et Hollowpine). Pas encore revu à l'image ; un
+troupeau peut encore s'approcher d'un lieu en broutant ou en migrant.

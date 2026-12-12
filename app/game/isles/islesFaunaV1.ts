@@ -39,6 +39,8 @@ export interface IslesFaunaTuningV1 {
   settledShare: number;
   /** Livestock keeps within this distance of a named place. */
   livestockSiteMeters: number;
+  /** A wild herd or a wild hunter starts no closer than this to a named place where people live or work. */
+  wildSiteMeters: number;
   /** "Near the water" for bank species, "on the shore" for seals, "near a coast" for sharks. */
   bankMeters: number; shoreMeters: number; coastMeters: number;
   /** Ground level from which a tile counts as relief for mountain species. */
@@ -74,7 +76,7 @@ export interface IslesFaunaTuningV1 {
 export const ISLES_FAUNA_TUNING_V1: IslesFaunaTuningV1 = {
   cellMeters: 128, groupsPerCell: 1 / 3, cellSlots: 2, spawnTries: 20,
   classWeights: {apex: 1, "prédateur": 2, venimeux: 2, default: 4},
-  settledShare: 0.15, livestockSiteMeters: 900, bankMeters: 20, shoreMeters: 12, coastMeters: 60, mountainBase: 30,
+  settledShare: 0.15, livestockSiteMeters: 900, wildSiteMeters: 110, bankMeters: 20, shoreMeters: 12, coastMeters: 60, mountainBase: 30,
   spawnRadius: 260, despawnRadius: 380, maxActive: 40, respawnMinutes: 20, respawnClearMeters: 60, scanSeconds: 1, cellsPerScan: 3, liveRadius: 180,
   sightDay: 26, sightNight: 14, restSightFactor: 0.5, cloakStillFactor: 0.5, cloakMovingFactor: 0.6, trackerCloakMeters: 14,
   walkFactor: 0.35, stepMeters: 1, contactMeters: 1.8, ambushMeters: 4, attackSeconds: 1.5, reachHeight: 2.5, packMin: 3,
@@ -111,7 +113,7 @@ export interface IslesFaunaLegendaryV1 {
 /** What the module asks of the world; the result of createArchipelagoWorldV1 fits as it is. */
 export interface IslesFaunaWorldV1 {
   map: IslesMapV1;
-  sites: {x: number; z: number}[];
+  sites: {x: number; z: number; stamp?: string}[];
   placeAt(x: number, z: number): {islandId: string; underground?: string} | null;
   tileAt(tx: number, tz: number): {kind: string; height: number; base: number};
 }
@@ -346,6 +348,10 @@ export function islesFaunaCellV1(rules: IslesFaunaRulesV1, world: IslesFaunaWorl
   const holder = {rng: hashInt(cellX, cellZ, seed, 977)}, random = () => draw(holder);
   const weightOf = (id: string) => t.classWeights[rules.species[id].class] ?? t.classWeights.default ?? 1;
 
+  /** Named places where people live or work, close enough to matter to this cell. */
+  const peopled = world.sites.filter(site => site.stamp !== undefined && site.stamp !== "none"
+    && Math.hypot(site.x - centerX, site.z - centerZ) <= t.wildSiteMeters + span * tile);
+  const wild = (profile: IslesFaunaProfileV1) => !profile.tolerated && profile.habitat !== "livestock" && profile.habitat !== "settled";
   /** Whether the cell as a whole suits the species (cheap, before any tile is tried). */
   const cellSuits = (profile: IslesFaunaProfileV1) => {
     if (!profile.tolerated && town) return false;
@@ -366,6 +372,8 @@ export function islesFaunaCellV1(rules: IslesFaunaRulesV1, world: IslesFaunaWorl
     if (kind === DEEP) return false;
     if (!profile.tolerated && BUILT.has(kind)) return false;
     if (!anchor) return true;
+    // The wild keeps its distance from the places of people: no herd grazes between the cars of a camp.
+    if (wild(profile) && peopled.some(site => Math.hypot(site.x - (tx + 0.5) * tile, site.z - (tz + 0.5) * tile) < t.wildSiteMeters)) return false;
     if (profile.habitat === "bank" && kind !== SHALLOW && !tileNear(world, tx, tz, Math.round(t.bankMeters / tile), other => other === DEEP || other === SHALLOW)) return false;
     if (profile.habitat === "shore" && !tileNear(world, tx, tz, Math.round(t.shoreMeters / tile), other => other === DEEP)) return false;
     // Not an isolated block: at least one neighbour can be walked to.
