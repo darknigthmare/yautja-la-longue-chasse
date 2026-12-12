@@ -38,7 +38,10 @@ const painter = {canvas: source, maskOpticsCanvas: optics, maskOpticsIntensity: 
     sourceContext.clearRect(0, 0, 384, 512);
     sourceContext.fillStyle = colours[0]; sourceContext.fillRect(16, 32, 176, 448);
     sourceContext.fillStyle = colours[1]; sourceContext.fillRect(192, 32, 176, 448);
-  }, dispose() {},
+  },
+  // The fixture never detaches a biomask: nothing is painted into the separate object texture.
+  renderBiomaskObjectV3() { return false; },
+  dispose() {},
 };
 const map: IslesMapV1 = {id: "vision-v272", name: "Material fixture", width: 24, depth: 24, tileMeters: 1,
   kinds: [], heights: new Float32Array(), markers: {},
