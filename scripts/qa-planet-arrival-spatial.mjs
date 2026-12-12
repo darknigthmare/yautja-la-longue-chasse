@@ -249,11 +249,13 @@ function observePage(target, label) {
   });
   target.on('request', request => {
     const url = new URL(request.url());
-    if (url.pathname.startsWith('/game/')) requested.add('public' + url.pathname);
+    if (url.pathname.startsWith('/game/') || (url.pathname.startsWith('/assets/') && request.resourceType() === 'image')) {
+      requested.add('public' + url.pathname);
+    }
   });
   target.on('response', response => {
     const url = new URL(response.url());
-    if ((url.pathname.startsWith('/game/') || url.pathname.startsWith('/audio/')) &&
+    if ((url.pathname.startsWith('/game/') || url.pathname.startsWith('/audio/') || url.pathname.startsWith('/assets/')) &&
         (response.status() >= 400 || (['image', 'media'].includes(response.request().resourceType()) &&
           response.headers()['content-type']?.includes('text/html')))) missing.add(url.pathname);
   });

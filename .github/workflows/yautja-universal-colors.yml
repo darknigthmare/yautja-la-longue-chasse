@@ -186,7 +186,8 @@ jobs:
         run: |
           "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m unittest discover -s tests -p test_yautja_expanded_universe_colors.py -v
           "$RUNNER_TEMP/yautja-color-sampler/bin/python" scripts/build-yautja-expanded-universe-colors.py --check
-          "$RUNNER_TEMP/yautja-color-sampler/bin/python" production/yautja-colors-continuation-20261207/phg/build-continuation.py --check
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m unittest discover -s tests -p test_yautja_phg_historical_sampling.py -v
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" production/yautja-colors-continuation-20261207/phg/check-historical-samples.py
           node scripts/audit-yautja-color-coverage.mjs --check
       - name: Verify colours, saves, local overrides and existing renderers
         run: |

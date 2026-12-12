@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { build } from 'esbuild';
 import sharp from 'sharp';
 
@@ -21,7 +22,7 @@ export { mountedBodyProfileFor } from './app/game/mountedBodyProfiles';
 export { FERAL_BACKPACK_V253 } from './app/game/hunterFeralBackpackV253';
 export { begin, reset, renderStaticComponent } from 'react';
 ` },
-  bundle: true, write: false, platform: 'node', format: 'esm', jsx: 'automatic', logLevel: 'silent',
+  bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic', logLevel: 'silent',
   plugins: [{ name: 'inspection-preview-hooks', setup(builder) {
     builder.onResolve({ filter: /^react(?:\/jsx-runtime)?$/ }, args => ({ path: args.path, namespace: 'inspection-hooks' }));
     builder.onLoad({ filter: /.*/, namespace: 'inspection-hooks' }, args => ({ loader: 'js', contents: args.path === 'react' ? `
@@ -37,7 +38,11 @@ export { begin, reset, renderStaticComponent } from 'react';
     ` : 'export const Fragment="fragment"; export const jsx=(type,props,key)=>({type,props,key}); export const jsxs=jsx;' }));
   } }],
 });
-const m = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
+// Avoid embedding the entire base64 bundle in every failing stack frame.
+const loaded = { exports: {} };
+new Function('require', 'module', 'exports', bundle.outputFiles[0].text + '\n//# sourceURL=biomask-inspection-v1.bundle.cjs')(
+  createRequire(import.meta.url), loaded, loaded.exports);
+const m = loaded.exports;
 const base = { presetId: 'custom', bodyMorphId: 'super', headStyleId: 'reference', biomaskId: 'jungle',
   skinId: 'ochre-mottle', dreadStyleId: 'classic', dreadTintId: 'obsidian', armorStyleId: 'classic',
   armorTintId: 'bronze', trophyAdornmentId: 'skull-spine', laserColorId: 'crimson',
@@ -76,7 +81,15 @@ test('native inspection keeps the exact anatomy and fit across six morphs, head 
         for (const layer of layers) {
           assert.ok(layer.id.startsWith('body-') || layer.id === 'biomask');
           assert.deepEqual(geometry(layer), geometry(normal.find(other => other.id === layer.id)));
-          for (const field of ['channel','piece','skinPattern','decal','maskSrc','backpack','scabbard']) assert.equal(layer[field], undefined);
+          if (layer.id.startsWith('body-')) {
+            assert.equal(layer.channel, 'skin');
+            assert.equal(layer.piece, 'skin');
+            assert.equal(layer.skinPattern, true);
+            assert.equal(layer.filter, normal.find(other => other.id === layer.id).filter);
+          } else {
+            for (const field of ['channel','piece','skinPattern']) assert.equal(layer[field], undefined);
+          }
+          for (const field of ['decal','maskSrc','backpack','scabbard','officialEquipment']) assert.equal(layer[field], undefined);
         }
         assert.deepEqual(m.traversalAvatarLayersV246(visual(appearance), pose), normal, 'inspection leaves normal rendering unchanged');
       }
@@ -107,23 +120,64 @@ test('modular inspection keeps the selected native pixels, including baked cloth
   }
 });
 
-test('Canvas inspection draws each selected original image once with no painting or decorative pass', () => {
+test('Canvas inspection keeps one source per painted layer and excludes independent equipment', () => {
   const previous = { Image: globalThis.Image, document: globalThis.document, Path2D: globalThis.Path2D };
-  class TestImage { naturalWidth = 256; set src(value) { this.source = value; this.onload?.(); } }
+  const painted = new Set(), requested = new Set();
+  class TestImage {
+    naturalWidth = 256; naturalHeight = 384;
+    set src(value) { requested.add(value); this.source = value; this.onload?.(); }
+  }
   globalThis.Image = TestImage;
-  globalThis.document = { createElement() { throw new Error('Inspection must not create a paint canvas'); } };
-  globalThis.Path2D = class { constructor() { throw new Error('Inspection must not draw cosmetic marks'); } };
+  globalThis.Path2D = class { constructor(path) { assert.equal(typeof path, 'string'); } };
+  // Follow the original image through the real pigment, skin tile and facial
+  // passes. A second source in the same cutout would change the anatomy.
+  globalThis.document = { createElement(tag) {
+    assert.equal(tag, 'canvas');
+    const sources = new Set();
+    const surface = { width: 0, height: 0,
+      get source() { assert.equal(sources.size, 1); return [...sources][0]; },
+      getContext(kind) { assert.equal(kind, '2d'); return context; } };
+    const context = {
+      canvas: surface, globalAlpha: 1,
+      save() {}, restore() {}, transform() {}, setTransform() {},
+      beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, rect() {}, clip() {},
+      fill() {}, stroke() {}, fillRect() {}, ellipse() {},
+      clearRect() { sources.clear(); },
+      createPattern(tile, repeat) { assert.equal(repeat, 'repeat'); return { tile }; },
+      drawImage(image) { sources.add(image.source); painted.add(image.source); },
+      getImageData(_x, _y, width, height) {
+        const data = new Uint8ClampedArray(width * height * 4);
+        data.fill(127);
+        for (let i = 3; i < data.length; i += 4) data[i] = 255;
+        return { width, height, data, source: surface.source };
+      },
+      putImageData(pixels) { sources.add(pixels.source); },
+    };
+    return surface;
+  } };
+  const selected = new Set();
   try {
     for (const appearance of [fitted(base), fitted({ ...base, userVariant: { variantId: 'observations-spiked-tail', partOverrides: {} } })]) {
       const calls = [], pose = frame('run', -1);
       const g = { save() {}, restore() {}, transform(...values) { calls.push(['matrix', values]); },
-        beginPath() {}, rect() {}, clip() {}, drawImage(image, ...bounds) { assert.ok(image instanceof TestImage); calls.push(['image', image.source, bounds]); } };
+        beginPath() {}, rect() {}, clip() {}, drawImage(image, ...bounds) { calls.push(['image', image.source, bounds, image]); } };
       const layers = m.traversalAvatarLayersV246(inspected(appearance), pose);
       const result = m.drawTraversalAvatarV246(g, inspected(appearance), pose);
       assert.deepEqual(result, { selected: layers.length, ready: layers.length, failed: 0 });
       assert.deepEqual(calls.filter(call => call[0] === 'image').map(call => call[1]), layers.map(layer => layer.src));
       assert.deepEqual(calls.filter(call => call[0] === 'matrix').map(call => call[1]), layers.map(layer => Object.values(layer.matrix)));
+      for (const layer of layers) {
+        selected.add(layer.src);
+        const image = calls.find(call => call[0] === 'image' && call[1] === layer.src)[3];
+        if (layer.id === 'biomask') {
+          assert.ok(image instanceof TestImage);
+          assert.equal(painted.has(layer.src), false, 'native shell stays unpainted');
+        } else if (layer.channel === 'skin' || layer.userPartSlot === 'head') {
+          assert.ok(painted.has(layer.src) && !(image instanceof TestImage), layer.id);
+        }
+      }
     }
+    assert.deepEqual(requested, selected, 'inspection must not load hidden equipment');
   } finally { for (const [key, value] of Object.entries(previous)) { if (value === undefined) delete globalThis[key]; else globalThis[key] = value; } }
 });
 
@@ -155,7 +209,24 @@ test('the real DOM inspection emits only the same registered anatomy and mask as
       const images = all.filter(node => node.type === 'img'), layers = m.traversalAvatarLayersV246(inspected(appearance), pose);
       assert.equal(tree.props['data-inspection-mode'], 'biomask');
       assert.equal(images.length, layers.length);
-      assert.equal(all.some(node => node.type === 'svg' || node.type === 'canvas'), false);
+      const surfaces = all.filter(node => node.type === 'canvas');
+      const patterns = all.filter(node => node.type === 'svg');
+      assert.ok(surfaces.length > 0);
+      for (const { props } of surfaces) {
+        assert.equal(props['data-rig-slot'], undefined, 'loading surfaces cannot duplicate the fallback');
+        assert.ok(props['data-piece-zones-v148'] === 'skin'
+          || props['data-hunter-face-surface'] && props['data-ready'] === false
+          || props['data-user-painted-surface-v251'] === 'loading');
+      }
+      assert.ok(patterns.every(node => node.props['data-skin-pattern-v146'] === appearance.skinPatternIdV146));
+      const bodySources = layers.filter(layer => layer.channel === 'skin').map(layer => layer.src);
+      assert.deepEqual(patterns.flatMap(node => nodes(node).filter(n => n.type === 'image').map(n => n.props.href)).sort(),
+        bodySources.sort(), 'each native pattern must be clipped to the selected body source');
+      if (appearance.userVariant) {
+        assert.equal(surfaces.filter(node => node.props['data-hunter-face-surface']).length, 1);
+      } else {
+        assert.equal(surfaces.filter(node => node.props['data-piece-zones-v148'] === 'skin').length, bodySources.length);
+      }
       for (const layer of layers) {
         const slot = layer.userPartSlot ? 'user-variant-' + layer.userPartSlot : layer.id === 'biomask' ? 'mask-' + appearance.biomaskId : layer.id;
         const image = images.find(node => node.props['data-rig-slot'] === slot);

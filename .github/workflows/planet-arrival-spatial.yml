@@ -72,6 +72,7 @@ jobs:
             /.openai/hosting.json
             /public/**/manifest.json
             /public/audio/
+            /public/assets/comics/spiderman-skinner/human-face-mask.png
             /public/game/ship-interior/
             /public/game/hud/field/chronometer.webp
             /public/game/hud/field/cloak-off.webp
@@ -180,7 +181,16 @@ jobs:
       - name: Install pinned Chromium and its video support
         run: node node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Measure real transforms, inspect every shot, and play the native sequence
-        run: xvfb-run -a --server-args="-screen 0 1920x1200x24" node scripts/qa-planet-arrival-spatial.mjs
+        shell: bash
+        run: |
+          set -o pipefail
+          # Keep the byte-for-byte review stream in the existing evidence artifact.
+          # Only the duplicate JSON and PNG chunks are omitted from the console.
+          xvfb-run -a --server-args="-screen 0 1920x1200x24" node scripts/qa-planet-arrival-spatial.mjs 2>&1 |
+            tee outputs/qa-planet-arrival-spatial/native-audit.log |
+            awk '/^QA_REVIEW_(JSON|PNG) \{"suite":"spatial",/ { chunks++; next }
+                 { print; fflush() }
+                 END { if (chunks) print "Review chunks retained in native-audit.log", chunks }'
       - name: Expose the observed failure in readable check annotations
         if: failure()
         run: |
@@ -194,6 +204,11 @@ jobs:
             message = json.dumps(failure, ensure_ascii=False) if not isinstance(failure, str) else failure
           else:
             message = 'No native spatial report was produced; inspect the preceding setup or build step.'
+          print('QA_SPATIAL_FAILURE ' + json.dumps(message[:3000], ensure_ascii=False))
+          if path.is_file():
+            for key in ('missingAssets', 'errors', 'consoleErrors'):
+              if report.get(key):
+                print('QA_SPATIAL_' + key + ' ' + json.dumps(report[key], ensure_ascii=False)[:3000])
           message = message[:16000].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
           print('::error title=Native arrival spatial diagnostic::' + message)
           PY
