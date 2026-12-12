@@ -1,3 +1,4 @@
+import { drawHuntGroundV1 } from "./huntGroundV1.ts";
 import type { FpsHandsFrameV1 } from "./fpsHandsV1.ts";
 import type { WeaponDefinition } from "../types";
 import { drawFpsBiomaskHudV1, fpsBiomaskHudReadoutBottomV1, type FpsBiomaskHudFrameV1 } from "./fpsBiomaskHudV1.ts";
@@ -45,6 +46,7 @@ export interface HuntFpsFrameV1 {
   camera: HuntFpsCameraV1; seconds: number; floorY: number;
   palette: { sky: string; haze: string; ground: string; accent: string; danger: string };
   backdrop?: CanvasImageSource | null;
+  groundTexture?: HTMLImageElement | null;
   platforms: readonly HuntFpsPlatformV1[];
   actors: readonly HuntFpsActorV1[]; projectiles: readonly HuntFpsProjectileV1[];
   segments?: readonly HuntFpsSegmentV1[];
@@ -277,13 +279,6 @@ function poly(context: CanvasRenderingContext2D, points: readonly HuntFpsPointV1
   context.closePath(); context.fillStyle = fill; context.fill();
   if (stroke) { context.strokeStyle = stroke; context.stroke(); }
 }
-function surface(camera: HuntFpsCameraV1, from: number, to: number, y: number, halfWidth: number): HuntFpsPointV1[] {
-  return [[from, -halfWidth], [from, halfWidth], [to, halfWidth], [to, -halfWidth]].map(([depth, side]) => ({
-    x: camera.width / 2 + side * camera.focal / depth,
-    y: camera.horizon + (y - camera.eyeY) * camera.focal / depth,
-  }));
-}
-
 /** Native painters are transformed as rigid billboards. Their registered
  * sprites, articulated anatomy, damage poses and status effects are retained. */
 export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: HuntFpsFrameV1): void {
@@ -292,15 +287,7 @@ export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: 
   const sky = context.createLinearGradient(0, 0, 0, h);
   sky.addColorStop(0, palette.sky); sky.addColorStop(.55, palette.haze); sky.addColorStop(1, palette.ground);
   context.fillStyle = sky; context.fillRect(0, 0, w, h);
-  if (frame.backdrop) { context.save(); context.globalAlpha = .65; context.drawImage(frame.backdrop, 0, 0, w, h * .7); context.restore(); }
-  // These guides express the width of the presentation, not additional collision walls.
-  const passageHalfWidth = 115;
-  for (let i = 23; i >= 0; i--) {
-    const a = c.near * Math.pow(c.far / c.near, i / 24), b = c.near * Math.pow(c.far / c.near, (i + 1) / 24);
-    poly(context, surface(c, a, b, frame.floorY, passageHalfWidth), i % 2 ? palette.ground : palette.haze);
-    context.globalAlpha = .18;
-    poly(context, surface(c, a, b, frame.floorY, passageHalfWidth), "#06100c"); context.globalAlpha = 1;
-  }
+  drawHuntGroundV1(context, frame);
   type Layer = { depth: number; paint(): void };
   const layers: Layer[] = frame.platforms.flatMap(platform => projectHuntFirstPersonPlatformV1(c, platform).map(face => ({
     depth: face.depth, paint() {

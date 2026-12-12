@@ -26,6 +26,21 @@ export interface FpsArsenalItemV1 {
   /** Closed master and kit-part paths. Presence/loading is the renderer's responsibility. */
   readonly assetPaths:readonly string[];
 }
+// Only the mask uses the short in-world names. The armoury and save keep
+// the catalogue names, licences and model IDs, including the two R2 sprites.
+const maskLabels = new Map([
+  ["broken-tusk-rifle-neca", "Burner · Broken Tusk"],
+  ["ahab-engineer-gun", "Fusil d’Engineer · Ahab"],
+  ["wolf-plasma-pistol-avpr", "Pistolet plasma · Wolf"],
+  ["scarface-spear-gun", "Lance-harpons · Scarface"],
+  ["feral-spear-gun-neca", "Lance-projectiles · Feral"],
+  ["net-gun-phg", "Lance-filet · PHG"],
+  ["golden-angel-sword", "Épée · Golden Angel"],
+]);
+export function fpsEquipmentLabelV1(modelId: string | null | undefined, fallback: string): string {
+  return modelId ? maskLabels.get(modelId) ?? fallback : fallback;
+}
+
 type Appearance=Pick<HunterAppearance,"producedArsenalSelections">;
 const states=new Set<ProducedArsenalVisualState>(["default","extended","folded","deployed","coiled","alternate"]);
 const registered="/game/assets/v3/actors/yautja/hunter/";
@@ -84,7 +99,8 @@ export function resolveFpsArsenalItemV1(item:FpsActiveItemV1,appearance:Appearan
     visuals=Object.freeze([main]);availableStates=Object.freeze([...new Set<ProducedArsenalVisualState>(["default",...choices.map(v=>v.state)])]);
   }
   const resolvedState=visuals[0].state;
-  return Object.freeze({kind:item.kind,id:item.id,label:entry?.label??(item.kind==="weapon"?WEAPON_BY_ID[item.id].name:GEAR_BY_ID[item.id].name),
+  return Object.freeze({kind:item.kind,id:item.id,label:fpsEquipmentLabelV1(entry?.id,
+    entry?.label??(item.kind==="weapon"?WEAPON_BY_ID[item.id].name:GEAR_BY_ID[item.id].name)),
     modelId:entry?.id??null,source:entry?"produced":"legacy",requestedState,resolvedState,availableStates,
     usedStateFallback:requestedState!=="default"&&resolvedState!==requestedState,visuals,assetPaths:pathsFor(visuals)});
 }

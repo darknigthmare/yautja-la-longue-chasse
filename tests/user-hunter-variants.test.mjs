@@ -56,6 +56,11 @@ const bundle = await build({
     export { userHunterColorCanvasSource } from "./app/game/userHunterColors.ts";
     export { emptyCustomizationV146, saveOutfitV146, encodeOutfitShareCodeV146, decodeOutfitShareCodeV146 } from "./app/game/systems/hunterCustomizationV146.ts";
     export * from "./app/game/userHunterPartCanvasV251.ts";
+    export { sampleHuntFace } from "./app/game/huntFacePerformance.ts";
+    export { drawUserHunterFaceV264 } from "./app/game/userHunterFaceCanvasV264.ts";
+    export { hunterDreadAdornmentLayersV264, drawHunterDreadAdornmentV264 } from "./app/game/hunterDreadAdornmentsV264.ts";
+    export { hunterWeaponIsCarried } from "./app/game/systems/huntSystems.ts";
+    export { clanLeaderShoulderMountV265 } from "./app/game/hunterClanLeaderTentacleV265.ts";
     export * from "./app/game/playerProstheticsVisualV1.ts";
     export * from "./app/game/systems/biomaskLifecycleV1.ts";
     export * from "./app/game/biomaskPresentationV1.ts";
@@ -627,7 +632,7 @@ test("the actual GameClient confirmation wears a new native mask and removes it 
 
 const huntSource = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", huntSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const names = ["readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258", "requiredUserHunterPartsV258", "queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant", "hunterInitialMaskState", "hunterBiomaskWornV1", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "currentFieldTrophyVictoryV282", "drawUserHunterInHunt", "hunterWeaponProjectileOrigin"];
+const names = ["selectedHandWeapon", "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258", "requiredUserHunterPartsV258", "queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant", "hunterInitialMaskState", "hunterBiomaskWornV1", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "currentFieldTrophyVictoryV282", "drawUserHunterInHunt", "hunterWeaponProjectileOrigin"];
 const extracted = names.map(name => ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name).getText(ast));
 const nativeCode = ts.transpileModule(extracted.join("\n"), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
 const bindFrame = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });
@@ -658,7 +663,7 @@ test("mission loads the equipped components only, rejects empty images and falls
   assert.ok(requests.every(request => request.path.includes("ref-a")));
   for (const request of requests) request.assign({ naturalWidth: 200, naturalHeight: 300, src: request.path });
   requests[0].assign({ naturalWidth: 0, naturalHeight: 0 });
-  const state = { player: { maskOn: true, bladeExtension: 1 } }, loadout = { weaponIds: [], gearIds: [] };
+  const state = { elapsed: 0, paused: false, phase: "hunt", player: { maskOn: true, bladeExtension: 1, activeWeaponSlot: 0 } }, loadout = { weaponIds: [], gearIds: [] };
   const context = { save() {}, restore() {}, transform() {}, drawImage() { throw new Error("must not draw a partial character"); } };
   assert.equal(runtime.drawUserHunterInHunt(context, state, loadout, appearance, bank, bindFrame, 1, false), false);
   requests[0].assign({ naturalWidth: 200, naturalHeight: 300, src: requests[0].path });
@@ -667,6 +672,7 @@ test("mission loads the equipped components only, rejects empty images and falls
   calls.length = 0;
   assert.equal(runtime.drawUserHunterInHunt(context, state, loadout, appearance, bank, bindFrame, 1, false), true);
   assert.equal(draws.length, fixture.variants[0].defaultPartIds.length);
+  assert.equal(draws.filter(src => src === "/assets/user-variants/ref-a/head.png").length, 1, "one real head painter");
   assert.deepEqual(calls, ["hand-weapon-back", "wrist-cannon", "hand-weapon-front", "gear"]);
 });
 
@@ -733,7 +739,7 @@ test("the native trophy guard releases custom rendering after a deposit or a for
   runtime.queueUserHunterVariantRuntime(appearance, bank, (path, assign) => requests.push({ path, assign }));
   for (const request of requests) request.assign({ naturalWidth: 200, naturalHeight: 300, src: request.path });
   const item = { id: "jungle-vey:0:source:tooth", sourceId: "jungle-vey:0:source", speciesId: "hell-hound-stalker", partId: "tooth" };
-  const state = { player: { maskOn: true, bladeExtension: 1 }, phase: "hunt",
+  const state = { elapsed: 0, paused: false, player: { maskOn: true, bladeExtension: 1, activeWeaponSlot: 0 }, phase: "hunt",
     huntRites: { ...m.createRitesOfHuntV77("jungle-vey:0", "jungle-vey"), specimensV112: [item] },
     fieldTrophyVictoryV282: { specimenId: item.id, sourceId: item.sourceId, speciesId: item.speciesId, partId: item.partId } };
   const draws = [], context = { save() {}, restore() {}, transform() {}, drawImage(image) { draws.push(image.src); } };

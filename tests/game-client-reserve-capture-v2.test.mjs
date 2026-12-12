@@ -48,7 +48,8 @@ function attachCaptureSession(environment) {
   const names = ['lifePathsOpen', 'captureExpeditionOpenV2', 'captureExpeditionWritePendingV2', 'captureExpeditionMessageV2',
     'captureExpeditionFailureV2', 'captureExpeditionExitRevisionV2', 'captureExpeditionCandidateRefV2',
     'captureExpeditionFinishRefV2', 'captureExpeditionSuspendRefV2', 'pendingSocialWriteRef', 'planetaryWriteStateRefV1', 'planetaryWriterOwnsRefV1',
-    'planetaryClockRefV1', 'mimicryWriteAttemptRefV276', 'nurseryWriteAttemptRef'];
+    'planetaryClockRefV1', 'planetarySceneOpenV1', 'warHeroExitReadyRef',
+    'mimicryWriteAttemptRefV276', 'nurseryWriteAttemptRef'];
   const values = [], exported = [], statements = [];
   let stateIndex = 0;
   for (const name of names) {
@@ -127,14 +128,16 @@ function client(stage = 'ready') {
     reserveCaptureCheckpointCommandV2: campaign.api.reserveCaptureCheckpointCommandV2,
     reserveCaptureFinishCommandV2: campaign.api.reserveCaptureFinishCommandV2,
   });
-  for (const name of ['activeLifeActivityV2', 'activeWarpPrototypeSearchV10', 'retainUnchangedSaveReferencesV276', 'confirmedMainlineYearV1', 'tribunalBlocksChroniclePromotionV147', 'getChronicleRank',
+  for (const name of ['readPlanetaryClockV1', 'activeLifeActivityV2', 'activeWarpPrototypeSearchV10', 'retainUnchangedSaveReferencesV276', 'confirmedMainlineYearV1', 'tribunalBlocksChroniclePromotionV147', 'getChronicleRank',
     'createMimicryProfileV276', 'availableMimicryClipsV275', 'mimicryCapturedGoalsV276',
     'temporalHistoricalSaveIntegrityV1', 'temporalDepartureWarningV1', 'temporalConsentMatchesV1', 'temporalWarningFingerprintV1',
     'temporalDeparturePreflightBlockV1', 'inspectSpaceRoutesV159', 'historicalDepartureOnArrivalV1', 'shipReceiptV161',
     'currentSpaceRescueRecoveryR1EH', 'spaceRescuePlayerPresenceR1EE', 'activeSpaceRescuePresenceR1EF'])
     environment[name] = imported(name, source);
-  environment.rescuePhysicalActivityRefusalR1EE = actual(tree.statements.find(node => ts.isFunctionDeclaration(node)
-    && node.name?.text === 'rescuePhysicalActivityRefusalR1EE'), environment);
+  environment.planetaryClockRefV1.current = environment.readPlanetaryClockV1(first.save.planetaryClockV1, first.save.createdAt);
+  for (const name of ['rescuePhysicalActivityRefusalR1EE', 'rescueRecoveryOwnsSceneR1EH'])
+    environment[name] = actual(tree.statements.find(node => ts.isFunctionDeclaration(node)
+      && node.name?.text === name), environment);
   Object.defineProperty(environment, 'save', { enumerable: true, get: () => environment.saveRef.current });
   function render() {
     // Primitives are copied per render, as in React; refs keep their identity.
@@ -165,6 +168,21 @@ function client(stage = 'ready') {
     async flushExit() { render().exitEffect(); await Promise.resolve(); await Promise.resolve(); },
   };
 }
+
+test('capture writes carry the current owner clock and a planetary scene owns its exit', async () => {
+  const c = client();
+  const { createPlanetaryClockV1 } = c.fixture.source.load('app/game/systems/planetaryClockV1.ts');
+  const clock = createPlanetaryClockV1(c.save.createdAt, (c.save.planetaryClockV1?.elapsedGameMs ?? 0) + 100);
+  c.environment.planetaryClockRefV1.current = clock;
+  c.environment.setPlanetarySceneOpenV1(true);
+  await c.invoke('returnToMainMenu');
+  assert.equal(c.calls.menu, 0);
+  assert.equal(c.calls.slots.length, 0);
+  c.environment.setPlanetarySceneOpenV1(false);
+  c.start();
+  assert.deepEqual(c.calls.attempts.at(-1).planetaryClockV1, clock);
+  assert.deepEqual(c.restored().planetaryClockV1, clock);
+});
 
 test('real GameClient callbacks persist start, native checkpoints, terminal return and one intake settlement', () => {
   const c = client(), before = structuredClone(c.save); c.start();

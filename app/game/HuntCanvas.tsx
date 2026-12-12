@@ -244,7 +244,7 @@ import { resolveFpsTargetingPresentationV1 } from "./fps/fpsTargetingPresentatio
 import { clearFpsHudBottomOcclusionV1, fpsHandsDiagnosticsV1, fpsHudBottomOcclusionV1,
   measureFpsHudBottomOcclusionV1 } from "./fps/fpsHandsDiagnosticsV1";
 import { fpsBiomaskHudChargeBarV1 } from "./fps/fpsBiomaskHudV1";
-import type { FpsActiveItemV1 } from "./fps/fpsArsenalV1";
+import { fpsEquipmentLabelV1, type FpsActiveItemV1 } from "./fps/fpsArsenalV1";
 import { createHuntAnnouncementQueueV78, enqueueHuntAnnouncementV78, advanceHuntAnnouncementQueueV78,
   type HuntAnnouncementQueueV78, type HuntAnnouncementPriorityV78 } from "./huntAnnouncementQueueV78";
 import HuntRitesMenuV77 from './HuntRitesMenuV77';
@@ -1536,6 +1536,7 @@ interface AssetBank {
     fragment: HTMLImageElement | null; vapor: HTMLImageElement | null };
   insertionCompanions?: Partial<Record<ExpeditionMemberId, { appearance: HunterAppearance; loadout: Loadout; assets: AssetBank }>>;
   fpsHandsV1?: Record<string, HTMLImageElement | null>;
+  fpsGroundV1?: HTMLImageElement | null;
   background: HTMLImageElement | null;
   farLake: HTMLImageElement | null;
   hunterBodyFull: HTMLImageElement | null;
@@ -10141,7 +10142,9 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
   const mechanism = p.weaponMechanics?.models[profile.modelId];
   const selectedSlot = presentation.gearSlot;
   const gearId = selectedSlot !== undefined && selectedSlot !== null ? state.arsenal.slots[selectedSlot].gearId : null;
-  const heldName = gearId ? GEAR_BY_ID[gearId].name : weapon.name;
+  const heldName = gearId
+    ? fpsEquipmentLabelV1(selectedProducedArsenal(appearance, gearId)?.id, GEAR_BY_ID[gearId].name)
+    : fpsEquipmentLabelV1(modelId, weapon.name);
   const heldAmmo = gearId ? state.arsenal.slots[selectedSlot!].charges : p.weaponAmmo[p.activeWeaponSlot] < 0 ? null : p.weaponAmmo[p.activeWeaponSlot];
   const laserActive = p.aiming && p.maskOn && !!appearance.biomaskId &&
     (!!gearId || weapon.id !== "plasma-caster" || !state.energyWeaponsLocked);
@@ -10192,7 +10195,7 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
       state.arsenal.slots[selectedSlot!].charges === 0 && !gearAttack)
       : !(handsWeapon.id === weapon.id && ["combistick", "smart-disc", "shuriken"].includes(handsWeapon.id) && p.weaponAmmo[p.activeWeaponSlot] === 0) };
   return { camera, seconds: state.elapsed, floorY: state.world.floorY, palette: mission.palette,
-    backdrop: assets.customBackdropV1 ?? assets.background, platforms: state.world.platforms, actors, segments, hands,
+    backdrop: assets.customBackdropV1 ?? assets.background, groundTexture: assets.fpsGroundV1, platforms: state.world.platforms, actors, segments, hands,
     projectiles: state.projectiles.filter(projectile => projectile.life > 0).map(projectile => ({ x: projectile.x, y: projectile.y,
       radius: projectile.radius, color: projectile.color, hostile: projectile.hostile })),
     markers: [...markers, { x: state.world.extraction.x, y: state.world.floorY - 38, label: state.phase === 'extraction' ? 'EXTRACTION' : 'ISSUE' },
@@ -10244,6 +10247,11 @@ function renderGame(
   firstPersonV1?: NativeHuntFpsPresentationV1,
 ): void {
   if (firstPersonV1 && firstPersonV1.mode !== "classic") {
+    // Defer this material until the first passage, outside normal mission loading.
+    if (assets.fpsGroundV1 === undefined) {
+      assets.fpsGroundV1 = null;
+      void loadImage("/game/assets/fps/terrain-v1/surface.png").then(image => { assets.fpsGroundV1 = image; });
+    }
     const spectral = createVisionCanvasContext(context, huntBiomaskVisionV1(state));
     drawHuntFirstPersonV1(spectral, nativeHuntFpsFrameV1(spectral, state, mission, loadout, appearance, assets, firstPersonV1, reducedMotion, encounterRun));
     return;

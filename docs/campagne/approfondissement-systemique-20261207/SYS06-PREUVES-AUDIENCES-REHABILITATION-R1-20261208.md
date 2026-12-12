@@ -218,10 +218,12 @@ Depuis la Terre, lancer la sortie de pack T-CT-P3 au Pantanal. Avancer deux fois
 
 | Propriétaire | Fait disponible | Limite de connaissance |
 | --- | --- | --- |
-| `save.ts / withDefenselessInfractionsV147` | Mission, cible et heure de clôture du rapport de chasse | Le relevé du masque exige un masque porté au règlement. Le résultat de mission reste distinct de la peine. |
+| `save.ts / withDefenselessInfractionsV147` | Mission, cible et heure de clôture du rapport de chasse | La chasse fige l’état des capteurs pour chaque cible au moment de l’acte. Le résultat de mission reste distinct de la peine. |
 | `earthHuntInfractionV171` | Duel terrestre, contrat et ordre après désarmement | Seul le nouvel acte constaté avec le masque ouvre cette affaire. |
 | `endgameArenaInfractionV213` | Rencontre de réserve et compteur de l’acte | La transition de l’arène doit correspondre au civil présent. |
 | `earthPackInfraction` | Sortie, numéro de l’ordre terrestre, tour et jeune concerné | Le jeune peut témoigner. Sans masque porté, aucune trace de masque n’est ajoutée. |
+
+Pendant une chasse, le masque peut encore être porté après la déconnexion des capteurs. Dans ce cas, le jeu signale l’infraction sans ajouter de relevé. À l’inverse, retirer le masque après un constat ne supprime pas sa trace. Le champ `maskRecordingV147` conserve cette distinction à la reprise. Seuls les anciens rapports sans ce champ consultent le masque de la tenue au règlement. La perte d’honneur prévue par la chasse reste la même dans les deux cas.
 
 Le format 4 de `honorTribunalV147` préserve les dossiers 1 à 3, leurs verdicts et leurs affaires en attente sans déduire une origine d’un texte ancien. La nouvelle règle de responsabilité du pack exige l’origine explicite. Un dossier historique sans origine garde son interprétation antérieure. Le format futur est refusé. Un événement déjà enregistré ne crée pas une deuxième affaire. Dans un même dossier, une copie renvoie directement à son original. Une réfutation ciblée écarte cet original et ses copies. Les témoins indépendants et les autres observations restent examinés. Les anciennes preuves contraires sans cible conservent leur portée globale. Le panneau affiche quatre affaires prioritaires, les suivantes restent accessibles. La campagne contrôle la succession des étapes et refuse le recul d’une audience active.
 

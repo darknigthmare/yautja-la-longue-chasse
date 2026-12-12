@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import sharp from 'sharp';
+import { CITY_SUPPORT_V261 } from '../scripts/lib/modular-city-support-v261.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const sharpPath=createRequire(import.meta.url).resolve('sharp');
@@ -23,6 +24,14 @@ async function fixture(t) {
   await mkdir(join(directory,'scripts','lib'),{recursive:true});
   for(const name of ['lib/modular-city-support-v261.mjs','build-modular-weapons.mjs','build-produced-arsenal-manifest.py'])
     await copyFile(join(root,'scripts',name),join(directory,'scripts',name));
+  // The actual compiler always appends City after the authored fixture kits.
+  // Provide its original receipts and PNGs even for deliberately invalid specs.
+  const city=JSON.parse(await readFile(join(root,CITY_SUPPORT_V261.recordsPath),'utf8'));
+  for(const name of [CITY_SUPPORT_V261.recordsPath,CITY_SUPPORT_V261.extractionPath,
+    ...[city.asset,...city.kit.parts].map(record=>'public'+record.src)]) {
+    await mkdir(join(directory,name,'..'),{recursive:true});
+    await copyFile(join(root,name),join(directory,name));
+  }
   const assets=[], originalBytes=new Map();
   for(const [index,id] of ['historic-sheath','historic-sword-open','historic-sword-folded'].entries()) {
     // Tiny deterministic test pixels, including a translucent fringe. These are
@@ -81,6 +90,14 @@ print(json.dumps(result,ensure_ascii=False))`;
   return spawnSync('python3',['-c',code,f.directory,twice?'twice':'once'],{encoding:'utf8',maxBuffer:2*1024*1024});
 }
 async function readJson(f,relative){return JSON.parse(await readFile(join(f.directory,relative),'utf8'));}
+async function fixtureKits(f){
+  const installed=await readJson(f,'app/game/data/modularWeaponKits.json');
+  const city=await readJson(f,CITY_SUPPORT_V261.recordsPath);
+  assert.deepEqual(installed.kits.at(-1),city.kit,'the pinned City kit must be installed intact and last');
+  assert.equal(installed.kits.filter(k=>k.id===city.kit.id).length,1);
+  // Only the extraction performed by this fixture owns the historical test PNGs.
+  return {...installed,kits:installed.kits.slice(0,-1)};
+}
 function succeeds(result){assert.equal(result.status,0,result.stderr||result.stdout);}
 
 async function runtime(catalogue,kits) {
@@ -99,7 +116,7 @@ test('the real extraction and catalogue merge retain one historical model, its c
   const f=await fixture(t);succeeds(compile(f));succeeds(compile(f,true));
   const compiled=await readJson(f,owner+'/compiled-arsenal.json');
   assert.deepEqual(compiled,f.catalogue,'every historical field, including unrelated metadata, is retained verbatim');
-  const kits=await readJson(f,'app/game/data/modularWeaponKits.json');
+  const kits=await fixtureKits(f);
   assert.equal(kits.kits.length,2);
   assert.deepEqual(kits.kits.map(k=>[k.id,k.modelId,k.visualId]),[
     ['historic-sword-open','historic-sword','historic-sword-open'],['historic-sword-folded','historic-sword','historic-sword-folded']]);
@@ -108,7 +125,10 @@ test('the real extraction and catalogue merge retain one historical model, its c
   const merged=merge(f,true);succeeds(merged);
   assert.deepEqual(JSON.parse(merged.stdout),f.catalogue,'both initial and repeated merges retain the old objects and order');
   const m=await runtime(JSON.parse(merged.stdout),kits);
-  assert.equal(m.MODULAR_WEAPON_KITS.length,2);assert.equal(m.PRODUCED_ARSENAL.length,1);
+  assert.equal(m.MODULAR_WEAPON_KITS.length,2);
+  const supplemental=JSON.parse(await readFile(join(root,'app/game/data/spidermanSkinnerArsenalV1.json'),'utf8'));
+  assert.deepEqual(m.PRODUCED_ARSENAL.map(item=>item.id).sort(),
+    ['historic-sword',...supplemental.entries.map(item=>item.id)].sort());
   for(const kit of m.MODULAR_WEAPON_KITS){
     const {data:master}=await sharp(f.originalBytes.get(kit.visualId)).ensureAlpha().raw().toBuffer({resolveWithObject:true});
     const restored=Buffer.alloc(master.length),owners=new Set();
@@ -129,7 +149,7 @@ test('the real extraction and catalogue merge retain one historical model, its c
 
 test('equipping and the real campaign export/import preserve model identity while each state selects its own kit',async t=>{
   const f=await fixture(t);succeeds(compile(f));const merged=merge(f);succeeds(merged);
-  const m=await runtime(JSON.parse(merged.stdout),await readJson(f,'app/game/data/modularWeaponKits.json'));
+  const m=await runtime(JSON.parse(merged.stdout),await fixtureKits(f));
   const save=m.defaultSave('2026-12-08T12:00:00Z');
   save.inventory.unlockedWeaponIds=m.WEAPONS.map(w=>w.id);save.inventory.unlockedGearIds=m.GEAR.map(g=>g.id);
   const equipped=m.equipProducedArsenal(save,'historic-sword');assert.equal(equipped.ok,true);
@@ -209,7 +229,7 @@ test('the historical merge refuses record divergence, duplicate compiled identit
 });
 
 test('the runtime accepts distinct model identities but rejects duplicate visual ownership and invalid model IDs',async t=>{
-  const f=await fixture(t);succeeds(compile(f));const raw=await readJson(f,'app/game/data/modularWeaponKits.json');
+  const f=await fixture(t);succeeds(compile(f));const raw=await fixtureKits(f);
   const m=await runtime(f.catalogue,raw);assert.equal(m.compileModularWeaponKits(raw).length,2);
   for(const modelId of ['',null,'../historic-sword',42]){
     const bad=structuredClone(raw.kits[0]);bad.modelId=modelId;
@@ -226,7 +246,7 @@ test('the non-reuse path still creates an independent model and deterministic ou
   f.spec.weapons=[legacy];await writeJson(join(f.directory,owner,'spec.json'),f.spec);
   await rm(join(f.directory,snapshotPath));
   succeeds(compile(f));succeeds(compile(f,true));
-  const compiled=await readJson(f,owner+'/compiled-arsenal.json'),kits=await readJson(f,'app/game/data/modularWeaponKits.json');
+  const compiled=await readJson(f,owner+'/compiled-arsenal.json'),kits=await fixtureKits(f);
   assert.equal(compiled.entries.length,1);assert.equal(compiled.entries[0].id,'independent-sword');
   assert.equal(kits.kits[0].modelId,'independent-sword');assert.equal(kits.kits[0].visualId,'independent-sword');
   assert.equal(compiled.assets[0].sha256,digest(f.originalBytes.get('historic-sword-open')));

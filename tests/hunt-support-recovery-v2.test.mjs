@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 
 // Production campaign/scout/storage code and the real GameClient callbacks.
@@ -197,6 +198,7 @@ function client(kind = FALCONER, withSupplies = false, withBiomask = false) {
     clearActiveHuntSave: options => active.clearActiveHuntSave({ ...options, storage: disk }),
     clearHuntSession: () => assert.fail('managed corruption must offer a choice before any automatic deletion'),
   };
+  attachGameClientPlanetaryWriteV1(env);
   env.isJsonObject = native('isJsonObject', env);
   env.legacyHuntBiomaskIdentityV2 = native('legacyHuntBiomaskIdentityV2', env);
   env.explorationWriteFailure = native('explorationWriteFailure', env);

@@ -283,8 +283,8 @@ try {
     // Keep the real lazy scene pending while testing both controls of one card.
     // These checks exercise navigation, not a loaded FPS simulation.
     const fps = page.locator('[data-dev-recent-card="fps-native"]');
-    for (const family of ["Classic", "AvP", "Feral"]) {
-      await page.locator("[data-dev-recent-search]").fill("FPS mains " + family);
+    for (const query of ["FPS sol zoom", "FPS 39 poses", "FPS Burner", "FPS mains Classic", "FPS mains AvP", "FPS mains Feral"]) {
+      await page.locator("[data-dev-recent-search]").fill(query);
       assert.equal(await page.locator("[data-dev-recent-card]").count(), 1);
       assert.equal(await fps.locator("[data-dev-recent-launch]").count(), 2);
     }

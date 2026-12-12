@@ -97,9 +97,6 @@ function activeFor(frame:FpsHandsFrameV1):FpsActiveItemV1 {
   const active=frame.activeItem??{kind:"weapon" as const,id:frame.weaponId,modelId:frame.modelId};
   return active.state!==undefined?active:{...active,...(active.kind==="weapon"&&active.id==="wristblades"&&(frame.bladeExtension??1)<.5?{state:"folded" as const}:{})};
 }
-function visualsFor(frame:FpsHandsFrameV1):readonly NativeVisual[] {
-  return resolveFpsArsenalItemV1(activeFor(frame),frame.appearance)?.visuals??[];
-}
 const familyFor=(a:HunterAppearance):FpsHandFamilyV1=>a.bodyMorphId==="feral"?"feral":a.armorStyleId==="avp"?"avp":"classic";
 function artQuad(grip:FpsHandsPointV1,a:FpsHandArtV1,size:number,angle:number):FpsHandsQuadV1 {
   const unit=size/Math.max(a.crop[2],a.crop[3]),c=Math.cos(angle),s=Math.sin(angle);
@@ -113,7 +110,7 @@ function handPort(side:"left"|"right",pose:FpsHandPoseV1,grip:FpsHandsPointV1,fa
   const artSource=specialized?"specialized" as const:art?"legacy-fallback" as const:"missing" as const;
   if(!art)return {side,pose,requestedRole,artSource,contactBasis,interactionTip:null,grip,wrist:add(grip,{x:side==="left"?-.035:.035,y:-.09,z:0}),fitScale:1,art:null,quad:null,exit:null};
   let size=.52,quad=artQuad(grip,art,size,angle);
-  const p=projectFpsHandsPointV1(grip,camera)!,points=art.exit.map(uv=>projectFpsHandsPointV1(quadPoint(quad,...uv),camera));
+  const p=projectFpsHandsPointV1(grip,camera)!,points=[...art.exit,...(art.cutCorners??[])].map(uv=>projectFpsHandsPointV1(quadPoint(quad,...uv),camera));
   if(fitExit&&points.every(Boolean)){
     const minDown=Math.min(...points.map(e=>e!.y-p.y));
     if(minDown>1e-6){size*=Math.max(1,(camera.height+8-p.y)/minDown);quad=artQuad(grip,art,size,angle);}
@@ -122,7 +119,61 @@ function handPort(side:"left"|"right",pose:FpsHandPoseV1,grip:FpsHandsPointV1,fa
     grip,wrist:quadPoint(quad,...art.wrist),fitScale:size/.52,art,quad,exit:[quadPoint(quad,...art.exit[0]),quadPoint(quad,...art.exit[1])],
     cutBoundary:[...art.exit,...(art.cutCorners??[])].map(uv=>quadPoint(quad,...uv))};
 }
+/** Stage the native illustrations at their own painted handholds. The offsets
+ * use the camera's reference span so a wider window reveals more scenery.
+ * Both palms travel with the same rigid plane during the action. */
+function heldPlane(visual:NativeVisual,profile:FpsGripProfileV1,camera:Camera,attack:number) {
+  const {primary,support}=profile.sourceContacts;
+  if(!primary||primary.visualId!==visual.id||primary.evidence!=="inspected-handle")return null;
+  const {width,height,focal}=camera,span=Math.min(height,width*.75);
+  const foreshortening=focal/(focal+.47*(height-span));
+  const anchor=(x:number,above:number,z:number):FpsHandsPointV1=>({
+    x:x*span*z/focal,y:(above*span-height*.47)*z/focal,z,
+  });
+  const rear=anchor(.36,.16,.71),right=anchor(.36-.09*attack,.16+.055*attack,.71+.09*attack);
+  let left=anchor(-.37,.14,.82);
+  const plane=(dx:number,dy:number,direction:FpsHandsPointV1,normal:FpsHandsPointV1,length:number,mirrored=false)=>{
+    const unit=length/(dx*dx+dy*dy);
+    const u=norm(direction),dot=u.x*normal.x+u.y*normal.y+u.z*normal.z;
+    const v=norm(sub(normal,scale(u,dot)));
+    const sourcePoint=(x:number,y:number)=>{
+      const rx=(x-primary.x)*unit,ry=(y-primary.y)*unit;
+      return add(right,add(scale(u,rx*dx+ry*dy),scale(v,ry*dx-rx*dy)));
+    };
+    return {right,left,model:{...sourcePlaneItem(visual,sourcePoint),...(mirrored?{sourceMirrored:true as const}:{})}};
+  };
+  const up={x:0,y:1,z:0},down={x:0,y:-1,z:0},lateral={x:1,y:0,z:0},b=visual.bounds;
+  if(profile.morphology==="two-handed-shaft"&&support?.visualId===visual.id){
+    // Reserve room for the far end, even on an asymmetric or diagonal master.
+    // Solve the forward palm's lateral limit from the projected axis, without
+    // changing either source contact or stretching the illustration.
+    const dx=support.x-primary.x,dy=support.y-primary.y;
+    const reach=((b.x+(dx>0?b.width:0)-primary.x)*dx+(b.y+(dy>0?b.height:0)-primary.y)*dy)/(dx*dx+dy*dy);
+    const rise=.18*foreshortening,z=rear.z+rise,tipDepth=rear.z+reach*rise;
+    const minX=((reach-1)*.36*rear.z-.60*tipDepth)/(reach*z);
+    const between=sub(anchor(Math.max(-.17,minX),.20,z),rear);
+    left=add(right,between);
+    return plane(dx,dy,between,up,Math.hypot(between.x,between.y,between.z));
+  }
+  if(profile.morphology==="collapsed-shaft"){
+    const horizontal=b.width>b.height;
+    return plane(horizontal?-b.width:0,horizontal?0:-b.height,{x:-.86,y:.17,z:.39*foreshortening},up,.33);
+  }
+  if(visual.id==="legacy-disc")return plane(0,b.height,{x:.84,y:-.39,z:-.14*foreshortening},{x:-.39,y:-.84,z:0},.27);
+  if(visual.id==="legacy-netgun")return plane(b.width,0,{x:-.78,y:.18,z:.60*foreshortening},down,.33,true);
+  if(visual.id==="golden-angel-sword-r2"&&primary.axis){
+    const [guard,pommel]=primary.axis;
+    return plane(guard.x-pommel.x,guard.y-pommel.y,{x:-.12,y:.63,z:.77*foreshortening},lateral,.15);
+  }
+  return null;
+}
 /** The same projection and exact native pivot are used for every part of a kit. */
+function sourcePlaneItem(visual:NativeVisual,sourcePoint:FpsHandsItemV1["sourcePoint"]):FpsHandsItemV1 {
+  const b=visual.bounds,p=visual.pivot,origin=sourcePoint(p.x,p.y);
+  const calibration=fpsBoreCalibrationV1(visual.id),mu=calibration?.muzzle??visual.muzzle,rear=calibration?.rear;
+  const quad:FpsHandsQuadV1=[sourcePoint(b.x,b.y),sourcePoint(b.x+b.width,b.y),sourcePoint(b.x+b.width,b.y+b.height),sourcePoint(b.x,b.y+b.height)];
+  return {visual,sourceVisualId:visual.id,presentation:"source-plane",povArtId:null,origin,sourcePoint,quad,muzzle:mu?sourcePoint(mu.x,mu.y):null,mount:visual.registration.anchor,boreRear:rear?sourcePoint(rear.x,rear.y):null,boreCalibrationId:calibration?.id??null};
+}
 function item(visual:NativeVisual,origin:FpsHandsPointV1,forward:FpsHandsPointV1,length:number,shoulder=false,target?:FpsHandsPointV1,roll=0,surface=false,raised=false):FpsHandsItemV1 {
   const b=visual.bounds,p=visual.pivot,calibration=fpsBoreCalibrationV1(visual.id),mu=calibration?.muzzle??visual.muzzle,rear=calibration?.rear;
   let axis=mu?{x:mu.x-(rear??p).x,y:mu.y-(rear??p).y}:b.width>b.height?{x:-1,y:0}:{x:0,y:-1};
@@ -155,8 +206,7 @@ function item(visual:NativeVisual,origin:FpsHandsPointV1,forward:FpsHandsPointV1
   const useful=ends.reduce((a,b)=>Math.hypot(a.x,a.y)>Math.hypot(b.x,b.y)?a:b),usefulLength=Math.hypot(useful.x,useful.y)||1,usefulAxis={x:useful.x/usefulLength,y:useful.y/usefulLength};
   const raisedUp=norm({x:-.25,y:.90,z:.25}),raisedAcross=norm(sub({x:1,y:0,z:0},scale(raisedUp,raisedUp.x)));
   const sourcePoint=(x:number,y:number)=>{const dx=x-p.x,dy=y-p.y;return add(origin,raised?add(scale(raisedUp,(dx*usefulAxis.x+dy*usefulAxis.y)*unit),scale(raisedAcross,(-dx*usefulAxis.y+dy*usefulAxis.x)*unit)):surface?add(scale(faceRight,dx*unit),scale(faceDown,dy*unit)):add(scale(f,(dx*axis.x+dy*axis.y)*unit),scale(across,(-dx*axis.y+dy*axis.x)*unit)));};
-  const quad:FpsHandsQuadV1=[sourcePoint(b.x,b.y),sourcePoint(b.x+b.width,b.y),sourcePoint(b.x+b.width,b.y+b.height),sourcePoint(b.x,b.y+b.height)];
-  return {visual,sourceVisualId:visual.id,presentation:"source-plane",povArtId:null,origin,sourcePoint,quad,muzzle:mu?sourcePoint(mu.x,mu.y):null,mount:visual.registration.anchor,boreRear:rear?sourcePoint(rear.x,rear.y):null,boreCalibrationId:calibration?.id??null};
+  return sourcePlaneItem(visual,sourcePoint);
 }
 /** Relative palm presentation fits, not canonical dimensions or gameplay reach. */
 const gearFits={"motion-sensor":.11,"audio-decoy":.12,snare:.18,netgun:.33,"wolf-trace-syringe":.22,"wolf-cleaner":.24} as const;
@@ -332,10 +382,32 @@ function alignSupportHand(hand:FpsHandsPortV1,model:FpsHandsItemV1,contact:Sourc
   return{...hand,wrist:point(hand.wrist),quad:[point(hand.quad[0]),point(hand.quad[1]),point(hand.quad[2]),point(hand.quad[3])],
     exit:[point(hand.exit[0]),point(hand.exit[1])],interactionTip:hand.interactionTip?point(hand.interactionTip):null,cutBoundary:hand.cutBoundary?.map(point)};
 }
-export function resolveFpsHandsLayoutV1(frame:FpsHandsFrameV1,width:number,height:number):FpsHandsLayoutV1 {
+/** Resolve the host aim and active art once for both the painter and diagnostics.
+ * Building an unused fallback can otherwise search many placements every frame. */
+function resolveForegroundPlan(frame:FpsHandsFrameV1,width:number,height:number) {
   width=Math.max(1,width);height=Math.max(1,height);
   const active=activeFor(frame),activeId=active.id,effectiveAnchor=(v:NativeVisual)=>active.kind==="gear"&&v.registration.anchor==="gear-mount"?"hand-grip":v.registration.anchor;
-  const camera={width,height,focal:Math.min(height,width*.75)/(2*Math.tan(55*Math.PI/360))},family=familyFor(frame.appearance),visuals=visualsFor(frame),anchor=visuals[0]?effectiveAnchor(visuals[0]):undefined;
+  const camera={width,height,focal:Math.min(height,width*.75)/(2*Math.tan(55*Math.PI/360))},family=familyFor(frame.appearance),visuals=resolveFpsArsenalItemV1(active,frame.appearance)?.visuals??[],anchor=visuals[0]?effectiveAnchor(visuals[0]):undefined;
+  const finitePoint=(p:{x:number;y:number}|null|undefined)=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?{x:p.x,y:p.y}:null;
+  const rawVp=finitePoint(frame.vanishingPoint),vp=rawVp?{x:clamp(rawVp.x),y:clamp(rawVp.y)}:{x:.5,y:.5};
+  // Switching the laser off cannot redirect a shot to the camera horizon.
+  // A live shared pose wins; otherwise retain the host's actual manual aim.
+  const poseAim=frame.targetingPose?.phase!=="off"?finitePoint(frame.targetingPose?.aimNormalized):null;
+  const aimScreenNormalized=poseAim??finitePoint(frame.aim)??vp;
+  const selection:FpsReferenceViewmodelSelectionV1={family,activeItem:active,visualIds:visuals.map(v=>v.id),mounts:visuals.map(v=>effectiveAnchor(v)),
+    state:active.kind==="weapon"&&active.id==="wristblades"&&(frame.bladeExtension??1)<.5?"folded":active.state??"default",
+    held:frame.held!==false,medicalAction:frame.medicalAction};
+  const reference=selectFpsReferenceViewmodelV1(selection);
+  const foreground=reference?layoutFpsReferenceViewmodelV1(reference,selection,camera,aimScreenNormalized,vp,frame.attack):null;
+  return {width,height,camera,family,active,activeId,effectiveAnchor,visuals,anchor,aimScreenNormalized,foreground};
+}
+
+export function resolveFpsHandsLayoutV1(frame:FpsHandsFrameV1,width:number,height:number):FpsHandsLayoutV1 {
+  return resolveLayeredHands(frame,resolveForegroundPlan(frame,width,height));
+}
+
+function resolveLayeredHands(frame:FpsHandsFrameV1,plan:ReturnType<typeof resolveForegroundPlan>):FpsHandsLayoutV1 {
+  const {width,height,camera,family,active,activeId,effectiveAnchor,visuals,anchor,aimScreenNormalized,foreground}=plan;
   const gripProfile=resolveFpsGripProfileV1(active,frame.appearance);
   const offscreenCannon=active.kind==="weapon"&&active.id==="plasma-caster"&&anchor==="shoulder-cannon";
   const freeHand:FpsGripHandV1={role:"free-open",fallbackPose:"open",contact:"none",socket:"none"};
@@ -346,12 +418,6 @@ export function resolveFpsHandsLayoutV1(frame:FpsHandsFrameV1,width:number,heigh
     const contact=gripProfile?.sourceContacts[request.contact];
     return contact&&visuals.some(visual=>visual.id===contact.visualId)?contact.evidence:"legacy-layout-estimate";
   };
-  const finitePoint=(p:{x:number;y:number}|null|undefined)=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?{x:p.x,y:p.y}:null;
-  const rawVp=finitePoint(frame.vanishingPoint),vp=rawVp?{x:clamp(rawVp.x),y:clamp(rawVp.y)}:{x:.5,y:.5};
-  // Switching the laser off cannot redirect a shot to the camera horizon.
-  // A live shared pose wins; otherwise retain the host's actual manual aim.
-  const poseAim=frame.targetingPose?.phase!=="off"?finitePoint(frame.targetingPose?.aimNormalized):null;
-  const aimScreenNormalized=poseAim??finitePoint(frame.aim)??vp;
   const depth=frame.aim?.depth!==undefined&&Number.isFinite(frame.aim.depth)?clamp(frame.aim.depth,.5,10000):80;
   const target={x:(aimScreenNormalized.x*width-width*.5)/camera.focal*depth,y:(height*.53-aimScreenNormalized.y*height)/camera.focal*depth,z:depth};
   const attack=Math.sin(clamp(frame.attack)*Math.PI),charge=clamp(frame.charge);
@@ -366,6 +432,8 @@ export function resolveFpsHandsLayoutV1(frame:FpsHandsFrameV1,width:number,heigh
   const bladeLeft=anchor==="wrist-blades"&&visuals[0]?.registration.wristSide==="left",rightMotion=anchor==="hand-grip"||anchor==="wrist-blades"&&!bladeLeft?attack:0;
   let lg:FpsHandsPointV1=lower({x:-.27+(bladeLeft?attack*.07:0),y:-.17+(bladeLeft?attack*.10:0),z:.65+(bladeLeft?attack*.18:0)}),rg:FpsHandsPointV1=lower({x:.26-rightMotion*.07,y:-.17+rightMotion*.10,z:.54+rightMotion*.18});
   const forward=norm(sub(target,rg));if(support)lg=add(rg,scale(forward,.18));
+  const staged=!released&&anchor==="hand-grip"&&gripProfile?heldPlane(visuals[0],gripProfile,camera,attack):null;
+  if(staged){lg=staged.left;rg=staged.right;}
   let bow:FpsHandsLayoutV1["bow"]=null;
   if(isBow){lg=lower({x:-.12,y:-.17,z:.78});rg=lower({x:.14,y:-.20,z:.60-charge*.12});}
   const candidateStudy=frame.held!==false&&gripProfile?heldSourceStudies[gripProfile.sourceVisualId]:undefined;
@@ -390,6 +458,7 @@ export function resolveFpsHandsLayoutV1(frame:FpsHandsFrameV1,width:number,heigh
   const right=handPort("right",requestFor("right")?.fallbackPose??(!visuals.length||frame.held===false&&!mounted?"open":mounted?"open":isBow?"pinch":"grip"),rg,family,camera,
     requestFor("right"),gripProfile?.id,basisFor("right"),!(study&&gripProfile?.primarySide==="right"));
   const items=visuals.filter(v=>frame.held!==false||effectiveAnchor(v)!=="hand-grip").map((v,i)=>{
+    if(staged&&i===0)return {...staged.model,mount:effectiveAnchor(v)};
     const a=effectiveAnchor(v),side=a==="wrist-blades"?(v.registration.wristSide==="left"?left:right):["wrist-cannon","wrist-gauntlet","wrist-shield"].includes(a)?left:right;
     const isWrist=["wrist-blades","wrist-cannon","wrist-gauntlet","wrist-shield"].includes(a);
     const anatomicalScale=isWrist?side.fitScale:1;
@@ -497,41 +566,65 @@ export function resolveFpsHandsLayoutV1(frame:FpsHandsFrameV1,width:number,heigh
       Object.assign(hand,model.presentation==="rigid-native-source-study"
         ?fitMeasuredSupportHand(supportHand,model,secondary,camera,gripProfile!.id,primarySide==="left"?left:right)??alignSupportHand(supportHand,model,secondary,camera):supportHand);}
   }
-  const selection:FpsReferenceViewmodelSelectionV1={family,activeItem:active,visualIds:visuals.map(v=>v.id),mounts:visuals.map(v=>effectiveAnchor(v)),
-    state:active.kind==="weapon"&&active.id==="wristblades"&&(frame.bladeExtension??1)<.5?"folded":active.state??"default",
-    held:frame.held!==false,medicalAction:frame.medicalAction};
-  const reference=selectFpsReferenceViewmodelV1(selection);
-  const foreground=reference?layoutFpsReferenceViewmodelV1(reference,selection,camera,aimScreenNormalized,vp,frame.attack):null;
   return {camera,family,left,right,gripProfile,items:foreground?items.map(model=>({...model,coveredByForeground:true as const})):items,bow,aimScreenNormalized,aimPoint3D:target,foreground};
 }
 export function fpsHandsAssetPathsV1(frame:FpsHandsFrameV1):readonly string[] {
-  const paths=new Set(fpsHandArtPathsV1(familyFor(frame.appearance)));
-  for(const path of fpsGripHandArtPathsV1(familyFor(frame.appearance)))paths.add(path);
-  for(const path of fpsReferenceViewmodelPathsV1(familyFor(frame.appearance)))paths.add(path);
+  const family=familyFor(frame.appearance),paths=new Set(fpsHandArtPathsV1(family));
+  for(const path of fpsGripHandArtPathsV1(family))paths.add(path);
   const active=activeFor(frame),resolved=resolveFpsArsenalItemV1(active,frame.appearance);
+  for(const path of fpsReferenceViewmodelPathsV1(family,resolved))paths.add(path);
   if(!(active.kind==="weapon"&&active.id==="plasma-caster"&&resolved?.visuals[0]?.registration.anchor==="shoulder-cannon"))
     for(const path of fpsArsenalAssetPathsV1(active,frame.appearance,{allStates:true}))paths.add(path);
-  if(activeFor(frame).id==="yautja-bow")paths.add(registered+"arrow.webp");
+  if(active.id==="yautja-bow")paths.add(registered+"arrow.webp");
   return [...paths];
 }
 function polygon(ctx:CanvasRenderingContext2D,points:readonly {x:number;y:number}[],fill:string){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
-function textureTriangle(ctx:CanvasRenderingContext2D,image:HTMLImageElement,crop:readonly[number,number,number,number],q:FpsHandsQuadV1,camera:Camera,uv:readonly[FpsHandUvV1,FpsHandUvV1,FpsHandUvV1]){
+/** Overlap the antialiased internal seams of opaque perspective tiles. Keep the
+ * source transform exact and leave cutouts and translucent draws untouched. */
+function seamPoint(p:{x:number;y:number},q:{x:number;y:number},r:{x:number;y:number}){
+  const u=Math.hypot(p.x-q.x,p.y-q.y)||1,v=Math.hypot(p.x-r.x,p.y-r.y)||1;
+  const ux=(p.x-q.x)/u,uy=(p.y-q.y)/u,vx=(p.x-r.x)/v,vy=(p.y-r.y)/v;
+  const inset=Math.min(1,.55/Math.abs(ux*vy-uy*vx));
+  return {x:p.x+(ux+vx)*inset,y:p.y+(uy+vy)*inset};
+}
+function textureTriangle(ctx:CanvasRenderingContext2D,image:HTMLImageElement,crop:readonly[number,number,number,number],q:FpsHandsQuadV1,camera:Camera,uv:readonly[FpsHandUvV1,FpsHandUvV1,FpsHandUvV1],overlap:boolean){
   const [u,v,w]=uv,a=projectFpsHandsPointV1(quadPoint(q,...u),camera),b=projectFpsHandsPointV1(quadPoint(q,...v),camera),c=projectFpsHandsPointV1(quadPoint(q,...w),camera);if(!a||!b||!c)return;
   const dx1=v[0]-u[0],dy1=v[1]-u[1],dx2=w[0]-u[0],dy2=w[1]-u[1],det=dx1*dy2-dx2*dy1;if(Math.abs(det)<1e-10)return;
   const aa=((b.x-a.x)*dy2-(c.x-a.x)*dy1)/det,cc=((c.x-a.x)*dx1-(b.x-a.x)*dx2)/det,bb=((b.y-a.y)*dy2-(c.y-a.y)*dy1)/det,dd=((c.y-a.y)*dx1-(b.y-a.y)*dx2)/det;
-  ctx.save();ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.closePath();ctx.clip();ctx.transform(aa,bb,cc,dd,a.x-aa*u[0]-cc*u[1],a.y-bb*u[0]-dd*u[1]);ctx.drawImage(image,...crop,0,0,1,1);ctx.restore();
+  const p=overlap?seamPoint(a,b,c):a,r=overlap?seamPoint(b,c,a):b,s=overlap?seamPoint(c,a,b):c;
+  ctx.save();ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(r.x,r.y);ctx.lineTo(s.x,s.y);ctx.closePath();ctx.clip();ctx.transform(aa,bb,cc,dd,a.x-aa*u[0]-cc*u[1],a.y-bb*u[0]-dd*u[1]);ctx.drawImage(image,...crop,0,0,1,1);ctx.restore();
 }
 function texture(ctx:CanvasRenderingContext2D,image:HTMLImageElement,crop:readonly[number,number,number,number],quad:FpsHandsQuadV1,camera:Camera,cut?:readonly[number,number,number,number]){
-  const un=Math.max(Math.abs(quad[0].z-quad[1].z),Math.abs(quad[2].z-quad[3].z))>.04?5:1,vn=Math.max(Math.abs(quad[0].z-quad[3].z),Math.abs(quad[1].z-quad[2].z))>.04?5:1;
+  // Constant-depth images (especially the arm atlas) need no diagonal split.
+  if(!cut&&quad.every(p=>p.z===quad[0].z)){
+    const a=projectFpsHandsPointV1(quad[0],camera),b=projectFpsHandsPointV1(quad[1],camera),d=projectFpsHandsPointV1(quad[3],camera);
+    if(!a||!b||!d)return;
+    ctx.save();ctx.transform(b.x-a.x,b.y-a.y,d.x-a.x,d.y-a.y,a.x,a.y);
+    ctx.drawImage(image,...crop,0,0,1,1);ctx.restore();return;
+  }
+  const du=Math.abs(quad[0].z-quad[1].z),dv=Math.abs(quad[0].z-quad[3].z);
+  const steps=(depth:number)=>Math.ceil(clamp(depth/.04,1,Math.min(du,dv)>.04?5:12));
+  const un=steps(du),vn=steps(dv),overlap=!cut&&ctx.globalAlpha===1;
   const us=Array.from({length:un+1},(_,i)=>i/un),vs=Array.from({length:vn+1},(_,i)=>i/vn);if(cut){us.push(cut[0],cut[0]+cut[2]);vs.push(cut[1],cut[1]+cut[3]);}
   const xs=[...new Set(us)].sort((a,b)=>a-b),ys=[...new Set(vs)].sort((a,b)=>a-b);
-  for(let y=0;y<ys.length-1;y++)for(let x=0;x<xs.length-1;x++){const u=xs[x],v=ys[y],r=xs[x+1],b=ys[y+1];if(cut&&(u+r)/2>cut[0]&&(u+r)/2<cut[0]+cut[2]&&(v+b)/2>cut[1]&&(v+b)/2<cut[1]+cut[3])continue;textureTriangle(ctx,image,crop,quad,camera,[[u,v],[r,v],[r,b]]);textureTriangle(ctx,image,crop,quad,camera,[[u,v],[r,b],[u,b]]);}
+  for(let y=0;y<ys.length-1;y++)for(let x=0;x<xs.length-1;x++){const u=xs[x],v=ys[y],r=xs[x+1],b=ys[y+1];if(cut&&(u+r)/2>cut[0]&&(u+r)/2<cut[0]+cut[2]&&(v+b)/2>cut[1]&&(v+b)/2<cut[1]+cut[3])continue;textureTriangle(ctx,image,crop,quad,camera,[[u,v],[r,v],[r,b]],overlap);textureTriangle(ctx,image,crop,quad,camera,[[u,v],[r,b],[u,b]],overlap);}
 }
 function validImage(image:HTMLImageElement|null,width?:number,height?:number):image is HTMLImageElement{return !!image&&image.complete&&image.naturalWidth>0&&(width===undefined||image.naturalWidth===width)&&(height===undefined||image.naturalHeight===height);}
 function drawArt(ctx:CanvasRenderingContext2D,port:FpsHandsPortV1,camera:Camera,imageFor:(src:string)=>HTMLImageElement|null,front=false){
   const art=port.art,image=art?imageFor(art.src):null;if(!art||!port.quad||!validImage(image,art.width,art.height))return false;
-  if(front&&!art.foregroundPolygons?.length)return true;ctx.save();
-  if(front){ctx.beginPath();for(const poly of art.foregroundPolygons!){const points=poly.map(uv=>projectFpsHandsPointV1(quadPoint(port.quad!,...uv),camera));if(points.some(p=>!p))continue;points.forEach((p,i)=>i?ctx.lineTo(p!.x,p!.y):ctx.moveTo(p!.x,p!.y));ctx.closePath();}ctx.clip();}
+  // The transverse shaft sits behind the full closed knuckles. Showing only
+  // the old finger islands leaves a stripe through the back of each hand.
+  const fullFront=port.contactBasis==="inspected-handle"&&
+    (port.requestedRole==="shaft-forward"||port.requestedRole==="shaft-rear"||port.requestedRole==="disc-rim");
+  if((fullFront&&!front)||(!fullFront&&front&&!art.foregroundPolygons?.length))return true;
+  ctx.save();
+  if(front&&!fullFront){ctx.beginPath();for(const poly of art.foregroundPolygons!){const points=poly.map(uv=>projectFpsHandsPointV1(quadPoint(port.quad!,...uv),camera));if(points.some(p=>!p))continue;points.forEach((p,i)=>i?ctx.lineTo(p!.x,p!.y):ctx.moveTo(p!.x,p!.y));ctx.closePath();}ctx.clip();}
+  if(fullFront&&art.crop[1]>0){
+    // Exclude the atlas row above the sprite from bilinear sampling.
+    const [x,y,w,h]=art.crop,quad=port.quad;
+    texture(ctx,image,[x,y+2,w,h-2],[quadPoint(quad,0,2/h),quadPoint(quad,1,2/h),quad[2],quad[3]],camera);
+    ctx.restore();return true;
+  }
   texture(ctx,image,art.crop,port.quad,camera);ctx.restore();return true;
 }
 /** Temporary missing-image drawing is an original articulated study, not a
@@ -566,6 +659,7 @@ function drawItem(ctx:CanvasRenderingContext2D,model:FpsHandsItemV1,frame:FpsHan
   if(model.sourceStudyDrawable===false)return;
   ctx.save();
   try{
+    if(model.visual.width===256&&model.visual.height===384)ctx.imageSmoothingQuality="high";
     if(model.sourceClip){const points=model.sourceClip.map(p=>projectFpsHandsPointV1(model.sourcePoint(p.x,p.y),camera));
       if(points.some(point=>!point))return;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p!.x,p!.y):ctx.moveTo(p!.x,p!.y));ctx.closePath();ctx.clip();}
     drawNativeItem(ctx,model,frame,camera,imageFor);
@@ -573,15 +667,16 @@ function drawItem(ctx:CanvasRenderingContext2D,model:FpsHandsItemV1,frame:FpsHan
 }
 export interface FpsHandsPaintReceiptV1 { readonly foregroundDrawn:boolean; readonly foregroundId:string|null; readonly foregroundSrc:string|null }
 export function drawFpsHandsV1(ctx:CanvasRenderingContext2D,frame:FpsHandsFrameV1,imageFor:(src:string)=>HTMLImageElement|null):FpsHandsPaintReceiptV1 {
-  const layout=resolveFpsHandsLayoutV1(frame,ctx.canvas.width,ctx.canvas.height),c=layout.camera;
+  const plan=resolveForegroundPlan(frame,ctx.canvas.width,ctx.canvas.height),c=plan.camera;
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=frame.cloaked?.35:1;ctx.globalCompositeOperation="source-over";
-  const foreground=layout.foreground,foregroundImage=foreground?imageFor(foreground.src):null;
+  const foreground=plan.foreground,foregroundImage=foreground?imageFor(foreground.src):null;
   if(foreground&&foreground.framingStatus==="ready"&&validImage(foregroundImage,foreground.width,foreground.height)){
     const t=foreground.transform,cos=Math.cos(t.rotationRadians),sin=Math.sin(t.rotationRadians);
     ctx.transform(t.scale*cos,t.scale*sin,-t.scale*sin,t.scale*cos,t.translateX,t.translateY);
     ctx.drawImage(foregroundImage,...foreground.crop,...foreground.crop);ctx.restore();
     return {foregroundDrawn:true,foregroundId:foreground.id,foregroundSrc:foreground.src};
   }
+  const layout=resolveLayeredHands(frame,plan);
   for(const hand of [layout.left,layout.right])if(!drawArt(ctx,hand,c,imageFor))fallbackHand(ctx,hand,c);
   for(const model of layout.items.filter(m=>m.mount==="hand-grip"))drawItem(ctx,model,frame,c,imageFor);
   if(layout.bow){const b=layout.bow,points=b.tips?[b.tips[0],b.nock,b.tips[1]].map(p=>projectFpsHandsPointV1(p,c)):[];if(points.length&&points.every(Boolean)){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p!.x,p!.y):ctx.moveTo(p!.x,p!.y));ctx.strokeStyle="#d1c9a7";ctx.lineWidth=1.5;ctx.stroke();}const arrow=clamp(frame.charge)>0?imageFor(registered+"arrow.webp"):null;if(validImage(arrow)){const across={x:0,y:.005,z:0};texture(ctx,arrow,[121,219,125,20],[add(b.nock,across),add(b.arrowTip,across),sub(b.arrowTip,across),sub(b.nock,across)],c);}}

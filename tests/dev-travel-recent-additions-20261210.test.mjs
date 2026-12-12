@@ -139,15 +139,16 @@ test("composed additions keep an exact launch target and never cross session and
 });
 
 test("FPS family comparisons retain both temporary destinations and the separate follow-up source", () => {
-  for (const query of ["FPS mains Classic", "FPS prises AvP", "Feral FPS", "FPS Medicomp", "FPS Wristcomp", "FPS Broken Tusk"]) {
+  for (const query of ["FPS mains Classic", "FPS prises AvP", "Feral FPS", "FPS Medicomp", "FPS Wristcomp", "FPS Broken Tusk",
+    "FPS Burner", "FPS Dachande", "FPS Ahab", "FPS sol zoom", "FPS Golden Angel", "FPS 39 poses"]) {
     const matches = recent.filterDevRecentAdditions(query, "session");
     assert.deepEqual(matches.map(item => item.id), ["fps-native"], query);
     assert.deepEqual(recent.filterDevRecentAdditions(query, "campaign"), []);
     assert.deepEqual(development.filterDevDevelopmentWorkstreams(query).map(item => item.id), ["fps-followup"]);
   }
   const [fps] = recent.filterDevRecentAdditions("FPS prises AvP");
-  assert.equal(fps.source, "docs/gameplay/fps-reference-20261212.md");
-  assert.equal(fps.sourceCommit, "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8");
+  assert.equal(fps.source, "docs/MODE_FPS_YAUTJA.md");
+  assert.equal(fps.sourceCommit, "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe");
   assert.equal(destinations.resolveDevDestination(fps.action.destinationId).missionId, "jungle-vey");
   assert.equal(destinations.resolveDevDestination(fps.alternateSession.destinationId).exercise, "appearance");
   const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true, onSelect: assert.fail,
@@ -156,6 +157,20 @@ test("FPS family comparisons retain both temporary destinations and the separate
   assert.deepEqual([...html.matchAll(/data-dev-recent-launch="([^"]+)"/g)].map(hit => hit[1]),
     ["mission-jungle-vey", "dev-hunter-appearance"]);
   assert.ok(html.includes(fps.sourceCommit + "/" + fps.source));
+});
+
+test("FPS guide counts active foregrounds by hand family without counting retired art or terrain", () => {
+  const { entries } = qa.load("app/game/data/fpsReferenceViewmodelsV1.json");
+  assert.equal(entries.length, 39);
+  assert.equal(new Set(entries.map(row => row.src)).size, 39);
+  for (const family of ["classic", "avp", "feral"]) {
+    const paths = entries.filter(row => row.family === family).map(row => row.src);
+    assert.equal(paths.length, 13);
+    assert.equal(paths.filter(src => src.startsWith("/game/assets/fps/materials-v2/")).length, 10);
+    assert.ok(paths.includes("/game/assets/fps/materials-v2/" + family + "-burner.png"));
+    assert.deepEqual(paths.filter(src => src.includes("/reference-v1/")).sort(),
+      ["computer", "medicomp", "wristblades"].map(name => "/game/assets/fps/reference-v1/" + family + "-" + name + ".png"));
+  }
 });
 
 test("one watch card preserves the real campaign guide and a separate temporary route", () => {
@@ -292,7 +307,7 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
     "reserve-continuation-v6": "3727c5731766a7e4d6f0da9663222e33427b782d",
     "planetary-v1": "996d823b2fe581a4d63eeafd552324fe46b87220",
     "fps-native-v1": "304340431fb143bdad4a5c0a8c1d98c317162744",
-    "fps-followup": "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8",
+    "fps-followup": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
     "integration-resume": "821a91f9801583955348a1dfeef1d238adf35dc6",
     "reserve-sectors": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
     "clinical-integration": "b4d823e22afa80134b1e4e5758f94f4acac0135e",

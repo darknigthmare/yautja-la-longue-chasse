@@ -486,7 +486,7 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
   {
     "id": "fps-followup",
     "title": "FPS · Mains Classic, AvP et Feral",
-    "summary": "Comparer les trois familles de mains, la posture au poignet et les soins. Douze illustrations couvrent quatre poses par famille.",
+    "summary": "Les mains Classic, AvP et Feral disposent de treize poses par famille. Dans les passages natifs, le grain du sol suit le déplacement et la hauteur du chasseur.",
     "keywords": [
       "Classic",
       "AvP",
@@ -502,12 +502,25 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "lames",
       "Broken Tusk",
       "charge",
-      "portrait"
+      "portrait",
+      "sol",
+      "grain",
+      "zoom",
+      "perspective",
+      "Burner",
+      "Dachande",
+      "Ahab",
+      "Wolf",
+      "Golden Angel",
+      "Scarface",
+      "disque",
+      "combistick",
+      "39 poses"
     ],
-    "commit": "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8",
+    "commit": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
     "pullRequest": 323,
     "status": "composed",
-    "scope": "Le corps Feral est prioritaire. Sur les autres corps, l’armure AvP sélectionne les mains AvP. Les autres associations utilisent Classic. Les vues complètes sont limitées aux modèles et aux actions compatibles. Les 98 cellules de prise se répartissent sur 14 images. Le cadrage en portrait et la fidélité artistique restent à revoir."
+    "scope": "Le corps Feral prime sur l’armure. Les autres corps utilisent les mains AvP avec l’armure AvP et Classic ailleurs. Les 39 illustrations actives comprennent 30 nouvelles images et neuf conservées. Les trois nouvelles vues du Burner remplacent celles du fusil. Les 98 cellules de prise restent distinctes. Les Îles gardent leur propre terrain en 3D."
   },
   {
     "id": "wolf-articulation",

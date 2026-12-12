@@ -19,6 +19,9 @@ const { outputFiles } = await build({
     'export * from "./app/game/producedArsenal.ts";',
     'export { hunterLasershotVisualV258, hunterLasershotImagesReadyV258, hunterLasershotRegistrationV258 } from "./app/game/hunterOfficialEquipmentArsenalV258.ts";',
     'export { CLAN_LEADER_TENTACLE_V264, producedArsenalWristOwnerV264 } from "./app/game/hunterClanLeaderTentacleV266.ts";',
+    'export { clanLeaderShoulderMountV265 } from "./app/game/hunterClanLeaderTentacleV265.ts";',
+    'export { userHunterSourceBitmapV1 } from "./app/game/userHunterSourceRectV1.ts";',
+    'export { normalizeUserHunterVariant } from "./app/game/userHunterVariants.ts";',
     'export * from "./app/game/hunterEquipmentColors.ts";',
     'export * from "./app/game/hunterNativeColorCanvas.ts";',
     'export * from "./app/game/hunterRig.ts";',
@@ -41,7 +44,7 @@ const api = loaded.exports;
 const source = readFileSync(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_LOADOUT_ASSET_ROOT", "externalCrossboltLoadedV282", "hunterRegisteredAssetPath", "selectedHandWeapon",
-  "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
+  "hunterBackWristTentacleV266", "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "clamp", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal", "drawHunterHandWeapon"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||

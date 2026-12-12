@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
+import { attachGameClientPlanetaryWriteV1 } from "./helpers/game-client-planetary-write-v1.mjs";
 import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 
 const qa = homeworldSceneSsrV78();
@@ -70,6 +71,7 @@ function fixture(originId) {
     writeSaveWithStatus: save => api.writeSaveWithStatus(save, storage, KEY),
     reconcileSaveWrite: (attempt, owner) => api.reconcileSaveWrite(attempt, owner, storage, KEY),
   };
+  attachGameClientPlanetaryWriteV1(env);
   for (const name of handlers) {
     assert(bodies.has(name), name);
     env[name] = new Function(...Object.keys(env), bodies.get(name))(...Object.values(env));

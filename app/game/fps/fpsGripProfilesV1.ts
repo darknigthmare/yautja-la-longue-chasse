@@ -64,6 +64,7 @@ const one = (morphology: string, role: FpsGripRoleV1, socket: FpsGripSocketV1, f
   Object.freeze({ morphology, primarySide: "right", left: free, right: hand(role, fallbackPose, "primary", socket) });
 const shaft: Shape = Object.freeze({ morphology: "two-handed-shaft", primarySide: "right",
   left: hand("shaft-forward", "grip", "support", "shaft"), right: hand("shaft-rear", "grip", "primary", "shaft") });
+const collapsedShaft = one("collapsed-shaft", "shaft-rear", "shaft");
 const rifle: Shape = Object.freeze({ morphology: "long-gun-working-grip", primarySide: "right",
   left: hand("rifle-support", "grip", "support", "palm"), right: hand("rifle-trigger", "grip", "primary", "pistol") });
 const bow: Shape = Object.freeze({ morphology: "bow-and-draw-string", primarySide: "left",
@@ -124,6 +125,48 @@ interface InspectedContacts {readonly primary:readonly[number,number]|null;reado
  * A null entry must not fall back to a native point on an empty trigger guard.
  */
 const inspectedContacts:Readonly<Record<string,InspectedContacts>>=Object.freeze({
+  // The merged catalogue adds this 1024 × 1536 source. Opaque row centres at alpha ≥ 240, measured in the full PNG before cropping.
+  "spiderman-hunter-03-polearm": {"primary":[262,1150],"support":[574,650],"trigger":null,"uncertaintyPx":3,"sha256":"ea92bde92370a1fcfb3445c7cda8bbcfa9490cd1d7924a5037526b9347b28175"},
+  // FPS palm centres selected on the painted shafts of the individual masters.
+  // The axis is the line joining the two contacts, including on diagonal art.
+  // Folded views have a single handhold and leave the other hand free.
+  "legacy-combi": {"primary":[172,229],"support":[111,229],"trigger":null,"uncertaintyPx":2,"sha256":"ec02e3ad7cf7f8360283582825e7cea26d5ff83399c918ff95d595cb4551e297"},
+  "legacy-combi-folded": {"primary":[211,229],"support":null,"trigger":null,"uncertaintyPx":2,"sha256":"0d98337262f5a5efb59dfefd213774b526636d8843548c4dd94aca29daf73b8e"},
+  "ahab-spear-r2": {"primary":[360,1425],"support":[361,875],"trigger":null,"uncertaintyPx":3,"sha256":"aa83482548d2b197b297cc1ca6329489373a343522607187c3de379c8644187b"},
+  "alpha-hunting-staff": {"primary":[597,1040],"support":[556,550],"trigger":null,"uncertaintyPx":3,"sha256":"bd47733d8b36585f5077aca3f437bac09af5036f8daabcb85cd2080dedae5309"},
+  "bad-blood-ultimate-spear-neca": {"primary":[355,1420],"support":[360,825],"trigger":null,"uncertaintyPx":3,"sha256":"8b6f8b6710eb55f9a636e173fbc6e729a217443501a91623c99887bed44f3e05"},
+  "broken-tusk-double-bladed-spear-neca": {"primary":[995,360],"support":[535,711],"trigger":null,"uncertaintyPx":3,"sha256":"bb0721821320652771b76e29b962881bac4428f93111a1ccef36acf9aedf2ca7"},
+  "city-combistick-collapsed": {"primary":[1070,367],"support":null,"trigger":null,"uncertaintyPx":3,"sha256":"c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec"},
+  "city-combistick-extended": {"primary":[1380,362],"support":[770,361],"trigger":null,"uncertaintyPx":3,"sha256":"b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437"},
+  "clan-leader-staff-neca-r2": {"primary":[374,1420],"support":[374,965],"trigger":null,"uncertaintyPx":3,"sha256":"3479ca9b799477523afdc99211060100b7aa85ffc4bc10a585bf8104c32895b3"},
+  "feral-combistick-collapsed": {"primary":[369,904],"support":null,"trigger":null,"uncertaintyPx":3,"sha256":"ec3bdcca2ba2f3d269fa1ce38c01f8aa8515ef6c66de5eb28c287d5a97433e1f"},
+  "shaman-ritual-staff-neca-r2": {"primary":[365,1430],"support":[366,870],"trigger":null,"uncertaintyPx":3,"sha256":"f7d16dbcc72afd326e47f17177c70550308325ec80770f74e02a93fc4f0c2d69"},
+  "sinestro-corps-spear-neca": {"primary":[362,1460],"support":[362,860],"trigger":null,"uncertaintyPx":3,"sha256":"d26ebe32dfb4a8c04b212160cccfb234febc6ae0765610c577820e4ab0a368a0"},
+  "user-ref06-polearm-partner-weapon-1": {"primary":[388,81],"support":[691,81],"trigger":null,"uncertaintyPx":3,"sha256":"a7ee12fec1af1586dce42822481c4d7debc9b8ee8a4bd109704988649bcb2cf3"},
+  "user-ref07-blue-dreads-polearm-weapon-1": {"primary":[258,51],"support":[526,51],"trigger":null,"uncertaintyPx":3,"sha256":"f9f56a625fcd21f524559a149fda1bbfb9f2815e72b9417340e583d5f50f7d03"},
+  "user-ref08-silver-bone-trophies-weapon-1": {"primary":[798,31],"support":[445,31],"trigger":null,"uncertaintyPx":3,"sha256":"99de7abfb5d42af26d41454402995526802f28dfffd76574738876dce44300e4"},
+  "user-ref09-black-harness-hunter-weapon-1": {"primary":[840,43],"support":[507,42],"trigger":null,"uncertaintyPx":3,"sha256":"991f17d3a34081fac86c63ada4ee9f20c38a3f28cd6e626a799c2ac76d396f29"},
+  "user-ref11-silver-reference-sheet-weapon-3": {"primary":[616,25],"support":[353,25],"trigger":null,"uncertaintyPx":3,"sha256":"ee35bd23f466b8d7d37c7c4d964cd50ac1112b142c5a075be42edeb7adf9a83c"},
+  "user-ref17-axe-cannon-statue-weapon-2": {"primary":[340,72],"support":[620,71],"trigger":null,"uncertaintyPx":3,"sha256":"a7d3b77dc958b565fdbe2d7593872a59dfdd1e762cb577667ab3c7d953ccc35f"},
+  "user-ref19-clan-leader-weapon-1": {"primary":[58,664],"support":[59,397],"trigger":null,"uncertaintyPx":3,"sha256":"b85d9e259267825e9cef19bc80a874d7afec1892c6993cb24f6a2dc60079866b"},
+  "user-ref19-unblooded-weapon-1": {"primary":[580,21],"support":[334,28],"trigger":null,"uncertaintyPx":3,"sha256":"f77a522a6f85753b157f8eee2ae211f36fae35ccab37961f2d72a8ea4c81e87e"},
+  "user-series02-rhino-rider-weapon-1": {"primary":[34,645],"support":[34,404],"trigger":null,"uncertaintyPx":3,"sha256":"12ba2a06b1896a60a6bc95b571aedb8f1a507523faec94889a3a10e7433e8c09"},
+  "user-series02-biomech-rider-weapon-1": {"primary":[74,622],"support":[72,392],"trigger":null,"uncertaintyPx":3,"sha256":"dc8b1fda5adfb8a3f8a3304109e6ce3339cf2c6f38f78e315cde85704f3eff13"},
+  "user-series02-radiant-equipment-weapon-1": {"primary":[22,608],"support":[22,320],"trigger":null,"uncertaintyPx":3,"sha256":"ff7f4117c5756273740f68d2c551d2a179534a095575bba5f9d2a9345a3d0590"},
+  "user-series03-black-panther-horned-leader-weapon-1": {"primary":[55,532],"support":[55,337],"trigger":null,"uncertaintyPx":3,"sha256":"c3ec89b977b3106e3c3043adc6372a368d8011cb95b7c285ac9df6e7027e7250"},
+  "user-series03-dark-plated-red-eyes-weapon-2": {"primary":[21,550],"support":[21,306],"trigger":null,"uncertaintyPx":3,"sha256":"046799f2d5a7a4c20531ecda2aa09558ce971ef482a66215c7d9aca405009491"},
+  "user-series03-throne-elder-red-rune-weapon-1": {"primary":[118,30],"support":[224,30],"trigger":null,"uncertaintyPx":3,"sha256":"03848adfdb35ae6887dde433972acb40c19981b47400488220da4d3706c8e657"},
+  "user-series03-bone-shield-spear-weapon-1": {"primary":[31,700],"support":[33,393],"trigger":null,"uncertaintyPx":3,"sha256":"b8aa0009b09a9609fcdec8a17faea72b643355950d3dbb0513750c8a27984dec"},
+  "user-series03-feather-crown-warrior-weapon-1": {"primary":[21,525],"support":[20,325],"trigger":null,"uncertaintyPx":3,"sha256":"bb1ad612b07f6d2dd91ea316e6c83a83badc608f09074c19d5005c8e48641847"},
+  "user-series03-gold-trophy-red-cape-weapon-1": {"primary":[38,727],"support":[39,428],"trigger":null,"uncertaintyPx":3,"sha256":"3a5da441512d210e9212fcd080ed1c1159b2bcf3c7372d36fb729b5c933aad57"},
+  "user-series03-spotted-ivory-gold-statue-weapon-1": {"primary":[16,301],"support":[15,548],"trigger":null,"uncertaintyPx":3,"sha256":"2cda3b76ba7825ca56a85019f35b423c1fc663af8dd702f2b102972b77533358"},
+  "gladiator-trident-phg": {"primary":[755,360],"support":[1333,360],"trigger":null,"uncertaintyPx":3,"sha256":"21f922b1ec4c129386d2c5e8ee68017b63b910e1a44766efebc0fb9cc3953978"},
+  "dek-combistick-badlands": {"primary":[590,364],"support":[1360,364],"trigger":null,"uncertaintyPx":3,"sha256":"b001aa12431a1da18c55da175f5a25b64118ba956bd2d199861b1eb75bbd7d22"},
+  "wolf-combistick-avpr": {"primary":[1385,360],"support":[786,359],"trigger":null,"uncertaintyPx":3,"sha256":"ab2074896bfe9d24d3c73a070fbed78f9a09aa12d6e836765b1d3f0ac25c39cc"},
+  "renegade-battle-blade-neca": {"primary":[680,297],"support":[1140,292],"trigger":null,"uncertaintyPx":3,"sha256":"db04fae85263513250b61698856c2d76269da9206571121084480cccb0d23836"},
+  "user-observations-bone-crown-weapon-1": {"primary":[35,454],"support":[34,262],"trigger":null,"uncertaintyPx":3,"sha256":"f3c6d5929515b8bdf7033d60381b50e49d21056b1a295dc70338a5c3a63e026a"},
+  "user-observations-bone-crown-weapon-2": {"primary":[35,502],"support":[35,303],"trigger":null,"uncertaintyPx":3,"sha256":"7b8c801f8f0cfe8f80b9bb3fc2ed3393e5ad8df31f365a6d01635c3bc5a005e7"},
+  "legacy-disc": {"primary":[223,229],"support":null,"trigger":null,"uncertaintyPx":2,"sha256":"0eb9855f821e24bb589fa6d54d30caffbeb02605779442afd867a25f90359b4d"},
   "golden-angel-sword-r2":{"primary":[800,255],"support":null,"trigger":null,"uncertaintyPx":10,"sha256":"35c3e806d1bd8b396fca5a08de547ca2e5f4f2aee2b8b7d22a99a8f5f6d81b27"},
   "broken-tusk-rifle-neca": {"primary":[315,435],"support":[724,468],"trigger":null,"uncertaintyPx":18,"sha256":"93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab"},
   "emissary1-rifle-packout-view-neca": {"primary":[530,1327],"support":[246,918],"trigger":null,"uncertaintyPx":18,"sha256":"a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9"},
@@ -182,7 +225,8 @@ export function resolveFpsGripProfileV1(item: FpsActiveItemV1, appearance: Appea
         : { left: relaxed, right: relaxed }), sourceContacts: Object.freeze({ primary: null, support: null, trigger: null }), missingMeasurements: Object.freeze([]) });
   }
   const override = resolved.modelId ? modelShapes[resolved.modelId] : undefined;
-  const shape = override ?? familyShapes[item.id];
+  const familyShape = familyShapes[item.id];
+  const shape = override ?? (familyShape === shaft && visual.state === "folded" ? collapsedShaft : familyShape);
   if (!shape) return null;
   const measured = inspectedContacts[visual.id];
   const contact = (point: readonly[number,number] | null, usage: FpsGripContactV1["usage"] = "handle"): FpsGripContactV1 | null => point ? Object.freeze({

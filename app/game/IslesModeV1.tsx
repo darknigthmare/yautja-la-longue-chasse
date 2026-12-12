@@ -173,6 +173,22 @@ const cordonRules = cordonJson as unknown as IslesCordonRulesV1;
 const siegeRules = siegeJson as unknown as IslesSiegeRulesV1;
 const islandIds = new Map<string, string>([...islandNames].map(([id, name]) => [name, id] as [string, string]));
 
+type FpsGearReceipt = { id: GearId; startedAt: number };
+const GEAR_GESTURE_SECONDS = .5;
+
+/** During deployment the last device is still visible. Once released, keep the
+ * empty slot selected for the HUD without painting a second copy in the hand. */
+function islesFpsGearPoseV1(selected: GearId | undefined, charges: Readonly<Partial<Record<GearId, number>>>,
+  receipt: FpsGearReceipt | null, seconds: number) {
+  const elapsed = receipt ? seconds - receipt.startedAt : Infinity;
+  const deploying = receipt && elapsed >= 0 && elapsed < GEAR_GESTURE_SECONDS;
+  const id = deploying ? receipt.id : selected;
+  if (!id) return null;
+  const singleUse = id === "motion-sensor" || id === "snare" || id === "audio-decoy";
+  return { id, held: !!deploying || !singleUse || (charges[id] ?? 0) > 0,
+    attack: deploying ? Math.max(.001, elapsed / GEAR_GESTURE_SECONDS) : 0 };
+}
+
 const clock = (seconds: number) => {
   const s = Math.max(0, Math.ceil(seconds));
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
@@ -857,7 +873,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let fpsHud:FpsBiomaskHudFrameV1|null=null;
     let fpsPlasmaLock:IslesFpsPlasmaLockV1|null=null,fpsFirePoint:{x:number;y:number;z:number}|null=null;
     let fpsTargetingPose:FpsTargetingPoseV1|null=null,fpsHands:FpsHandsFrameV1|null=null;
-    let fpsHeldSlot:"weapon"|0|1="weapon",fpsGearReceipt:{id:GearId;startedAt:number}|null=null;
+    let fpsHeldSlot:"weapon"|0|1="weapon",fpsGearReceipt:FpsGearReceipt|null=null;
     let fpsFiredReceipt:{id:typeof hunter.loadout.weaponIds[number];startedAt:number}|null=null;
     queueMicrotask(()=>{setPresentation("isometric");setFpsHeldObject("weapon");});
     const lookFps=(right:number,up:number)=>{fpsControl=lookIslesFpsV1(fpsControl,right,up,canvas.clientWidth/Math.max(1,canvas.clientHeight));};
@@ -871,8 +887,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         :equipment.melee.phase==="active"?swing.startupSeconds+swing.activeSeconds-equipment.melee.phaseRemainingSeconds:duration-equipment.melee.phaseRemainingSeconds;
       const weaponId=swing&&equipment.melee.profile?equipment.melee.profile.weaponId as typeof selected:selected;
       const modelId=swing?equipment.melee.profile?.modelId:selectedProducedArsenal(hunter.appearance,weaponId)?.id;
-      const gearReceipt=fpsGearReceipt&&seconds-fpsGearReceipt.startedAt<.5?fpsGearReceipt:null;
-      const heldGear=!swing?(gearReceipt?.id??(fpsHeldSlot!=="weapon"?hunter.loadout.gearIds[fpsHeldSlot]:undefined)):undefined;
+      const gearPose=swing?null:islesFpsGearPoseV1(fpsHeldSlot==="weapon"?undefined:hunter.loadout.gearIds[fpsHeldSlot],
+        equipment.charges,fpsGearReceipt,seconds);
+      const heldGear=gearPose?.id;
       const mechanism=modelId?equipment.weaponMechanics?.models[modelId]:undefined;
       const extension=mechanism?.deployment??1;
       let activeItem:FpsActiveItemV1=heldGear?{kind:"gear",id:heldGear,modelId:selectedProducedArsenal(hunter.appearance,heldGear)?.id}
@@ -888,10 +905,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       return {appearance:hunter.appearance,weaponId,modelId,seconds,
         medicalAction:equipment.healRemaining>0&&Number.isFinite(equipment.healRemaining)?{kind:"medicomp",phase:"apply",
           progress:Math.max(0,Math.min(1,1-equipment.healRemaining/2))}:null,
-        attack:heldGear?gearReceipt?Math.max(.001,Math.min(1,(seconds-gearReceipt.startedAt)/.5)):0
+        attack:gearPose?gearPose.attack
           :swing&&duration>0?Math.max(.001,Math.min(1,elapsed/duration)):seconds-lastFpsAttack<.5?Math.max(.001,(seconds-lastFpsAttack)/.5):0,
         charge:heldGear?0:weaponModelChargeRatio(weaponId,equipment.chargeSeconds,modelId),bladeExtension:extension,cloaked:actor.cloaked,activeItem,
-        held:heldGear?true:!["combistick","smart-disc","shuriken"].includes(weaponId)||(equipment.ammo[weaponId]??1)>0,
+        held:gearPose?gearPose.held:!["combistick","smart-disc","shuriken"].includes(weaponId)||(equipment.ammo[weaponId]??1)>0,
         vanishingPoint:{x:.5,y:.5}};
     };
     const fpsImage=(src:string)=>{let image=fpsImages.get(src);if(!image){image=new Image();image.decoding="async";image.src=src;fpsImages.set(src,image);}return image.complete&&image.naturalWidth>0?image:null;};
@@ -1258,7 +1275,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(!maskWorn)fpsControl={...fpsControl,zoom:1};
       const selectedGearPrimary=fpsActive&&fpsHeldSlot!=="weapon"&&first&&once("KeyF")?fpsHeldSlot:undefined;
       const gear=first&&once("Digit9")?0:first&&once("Digit0")?1:selectedGearPrimary;
-      const gearInHand=fpsActive&&(fpsHeldSlot!=="weapon"||!!fpsGearReceipt&&seconds-fpsGearReceipt.startedAt<.5);
+      const gearInHand=fpsActive&&(fpsHeldSlot!=="weapon"||!!fpsGearReceipt&&seconds-fpsGearReceipt.startedAt<GEAR_GESTURE_SECONDS);
       const selectedWeapon=hunter.loadout.weaponIds[first&&once("KeyU")&&!actionLocked?(equipment.selected===0?1:0):equipment.selected],selectedModel=equipment.modelProfiles?.[selectedWeapon];
       const lockAttack=selectedModel?resolveWeaponModelAttack(selectedWeapon,equipment.weapons[selectedWeapon],equipment.chargeSeconds,selectedModel.modelId)
         :resolveHunterWeaponAttack(selectedWeapon,equipment.weapons[selectedWeapon],equipment.chargeSeconds);

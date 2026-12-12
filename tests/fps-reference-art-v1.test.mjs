@@ -7,7 +7,9 @@ import {build} from 'esbuild';
 
 const bundle=await build({stdin:{contents:`export {FPS_REFERENCE_VIEWMODEL_ART_V1,layoutFpsReferenceViewmodelV1} from './app/game/fps/fpsReferenceViewmodelsV1';`,resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,platform:'node',format:'esm',logLevel:'silent'});
 const {FPS_REFERENCE_VIEWMODEL_ART_V1:entries,layoutFpsReferenceViewmodelV1:layout}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
-const manifest=JSON.parse(await readFile('production/fps-reference-20261212/generated-assets.json','utf8'));
+const first=JSON.parse(await readFile('production/fps-reference-20261212/generated-assets.json','utf8'));
+const second=JSON.parse(await readFile('production/fps-materials-20261212/generated-assets.json','utf8'));
+const activeSources=[...first.entries.filter(e=>!e.src.endsWith('-rifle.png')),...second.entries];
 const sources=new Map();
 for(const entry of entries){
   const bytes=await readFile('public'+entry.src),{data,info}=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});
@@ -15,11 +17,16 @@ for(const entry of entries){
 }
 const alpha=(source,[x,y])=>source.data[(y*source.info.width+x)*4+3];
 
-test('all twelve complete viewmodels retain distinct measured native images and unvalidated provenance',()=>{
-  assert.equal(entries.length,12);assert.equal(sources.size,12);assert.equal(new Set([...sources.values()].map(s=>s.sha256)).size,12);
+test('the three families retain the nine original poses and distinct measured replacement and additional images',()=>{
+  assert.equal(second.entries.length,30);
+  assert.equal(entries.length,39);
+  assert.deepEqual(new Set(activeSources.map(e=>e.src)),new Set(sources.keys()));
+  assert.equal(new Set([...sources.values()].map(s=>s.sha256)).size,entries.length);
+  for(const family of ['classic','avp','feral'])assert.equal(entries.filter(e=>e.family===family).length,13);
   for(const entry of entries){
-    const source=sources.get(entry.src),attestation=manifest.entries.find(e=>e.src===entry.src);
+    const source=sources.get(entry.src),attestation=activeSources.find(e=>e.src===entry.src);
     assert.ok(attestation,entry.id);assert.equal(source.sha256,attestation.sha256);assert.equal(source.bytes.length,attestation.bytes);
+    assert.equal(source.sha256,entry.sourceSha256);
     assert.equal(source.info.width,entry.width);assert.equal(source.info.height,entry.height);
     assert.equal(entry.status,'generated-unvalidated');assert.equal(entry.depiction,'original-viewmodel-study-not-certified-1to1');
     let transparent=0,visible=0;for(let i=3;i<source.data.length;i+=4){if(source.data[i]===0)transparent++;if(source.data[i]>=200)visible++;}
@@ -46,8 +53,8 @@ test('measured whole foregrounds fit three actual viewport formats without break
   for(const entry of entries)for(const [width,height]of [[640,480],[1280,720],[390,844]])for(const attack of [0,.5]){
     const camera={width,height,focal:Math.min(height,width*.75)/(2*Math.tan(55*Math.PI/360))};
     const medical=entry.mode==='medicomp';
-    const selection={family:entry.family,activeItem:{kind:'weapon',id:entry.mode==='rifle'?'rifle':entry.mode==='wrist-computer'?'plasma-caster':'wristblades'},
-      visualIds:entry.visualIds??['legacy-caster'],mounts:[entry.mode==='rifle'?'hand-grip':entry.mode==='wrist-computer'?'shoulder-cannon':'wrist-blades'],
+    const selection={family:entry.family,activeItem:{kind:entry.mode==='netgun'?'gear':'weapon',id:entry.itemIds?.[0]??'wristblades'},
+      visualIds:entry.visualIds??['legacy-caster'],mounts:[entry.mode==='wrist-computer'?'shoulder-cannon':entry.mode==='wristblades'?'wrist-blades':'hand-grip'],
       state:entry.states[0],held:true,...(medical?{medicalAction:{kind:'medicomp',phase:'apply',progress:.5}}:{})};
     const foreground=layout(entry,selection,camera,{x:.5,y:.44},{x:.5,y:.44},attack);
     assert.equal(foreground.framingStatus,'ready',`${entry.id} ${width}x${height} attack=${attack}`);

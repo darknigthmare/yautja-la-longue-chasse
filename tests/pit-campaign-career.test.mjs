@@ -119,10 +119,24 @@ function careerDisk() {
     removeItem: name => values.delete(name),
   };
 }
+function readPrimary(disk) {
+  // Storage already contains the exact serialized primary. The read() helper
+  // above is for in-memory objects and would JSON-encode this string twice.
+  const serialized = disk.getItem(pit.SAVE_STORAGE_KEY);
+  assert.equal(typeof serialized, "string");
+  const parsed = pit.parseSaveImport(serialized);
+  assert.equal(parsed.failure, null);
+  assert.equal(parsed.save.createdAt, owner);
+  return parsed.save;
+}
 function write(save, disk) {
   const result = pit.writeSaveWithStatus(save, disk);
   assert.equal(result.persisted, true, result.failure ?? "career");
-  return read(disk.getItem(pit.SAVE_STORAGE_KEY)).save;
+  const persisted = readPrimary(disk);
+  assert.deepEqual(persisted.pitCareer, result.save.pitCareer);
+  assert.equal(persisted.profile.honor, result.save.profile.honor);
+  assert.deepEqual(persisted.honorSourcesV169, result.save.honorSourcesV169);
+  return persisted;
 }
 function throughRelay(disk) {
   const fresh = pit.defaultSave(owner);
@@ -215,13 +229,20 @@ test("the same held verdict survives quota refusal and uncertain readback with o
   disk.fail = "quota";
   assert.equal(pit.confirmPitCareerVerdict(verdict, attempt), verdict);
   assert.equal(pit.reconcileSaveWrite(result, owner, disk).status, "retry");
-  assert.equal(read(disk.getItem(pit.SAVE_STORAGE_KEY)).save.pitCareer.completedEvents, 2);
+  const afterRefusal = readPrimary(disk);
+  assert.equal(afterRefusal.pitCareer.completedEvents, 2);
+  assert.equal(afterRefusal.profile.honor, 1499);
+  assert.deepEqual(afterRefusal.honorSourcesV169, prior.honorSourcesV169);
   disk.fail = "readback";
   assert.equal(pit.confirmPitCareerVerdict(verdict, attempt), verdict);
   disk.fail = "";
   const confirmed = pit.reconcileSaveWrite(result, owner, disk);
   assert.equal(confirmed.status, "confirmed");
   assert.equal(confirmed.save.profile.honor, 1509);
+  const primary = readPrimary(disk);
+  assert.equal(primary.pitCareer.completedEvents, 3);
+  assert.equal(primary.profile.honor, 1509);
+  assert.equal(primary.honorSourcesV169.entries.filter(entry => entry.source === "pit-career").length, 1);
   const accepted = pit.confirmPitCareerVerdict(verdict,
     index => pit.settlePitCareerWin(confirmed.save, owner, index) === confirmed.save);
   assert.equal(accepted.phase, "earned");

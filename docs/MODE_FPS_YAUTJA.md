@@ -313,6 +313,43 @@ La chasse engage la dose au début de l’application et permet de reprendre une
 
 ### Garder les mains au contact
 
-Le [registre](../app/game/data/fpsReferenceViewmodelsV1.json) contient douze images complètes, soit quatre poses déclinées en Classic, AvP et Feral. Chaque image réunit les deux mains, les avant-bras et l’équipement. L’ensemble pivote et change d’échelle d’un seul bloc. Le cadrage conserve les prises visibles et repousse les bords coupés des bras hors de l’écran. En portrait, une partie de l’arme ou des doigts peut sortir du cadre. Les autres modèles gardent leurs propres images et leurs prises parmi les 98 cellules disponibles.
+La première version du [registre](../app/game/data/fpsReferenceViewmodelsV1.json) réunissait douze illustrations, soit quatre poses déclinées en Classic, AvP et Feral. La section 22 décrit la série actuelle. Chaque image réunit les deux mains, les avant-bras et l’équipement. L’ensemble pivote et change d’échelle d’un seul bloc. Le cadrage conserve les prises visibles et repousse les bords coupés des bras hors de l’écran. En portrait, une partie de l’arme ou des doigts peut sortir du cadre. Les autres modèles gardent leurs propres images et leurs prises parmi les 98 cellules disponibles.
 
 La [note de gameplay](gameplay/fps-reference-20261212.md) décrit les mesures, les états compatibles et les limites de ces études graphiques. Les [contrôles du 12 décembre](../production/fps-reference-20261212/README.md) couvrent 391 tests ciblés, 52 présentations et 15 contrôles avec commandes réelles. En chasse mobile, une blessure suivie d’un soin a rétabli la santé de 152 à 160 et fait passer le stock de trois doses à deux. À l’affût et dans les Îles, les essais d’interface ont vérifié que la pleine santé empêche le soin. Ces résultats portent sur les vues et les actions observées. La fidélité à chaque modèle de la franchise reste à apprécier séparément.
+
+## 22. Prises, matières et profondeur du passage
+
+[Voir les comparaisons et les captures de mission](../production/fps-materials-20261212/README.md)
+
+### Lire la pose depuis les yeux du chasseur
+
+Quand Dachande lève le Burner, le joueur doit encore distinguer le sol devant lui et la silhouette qu’il observe. La main gauche soutient l’avant. La main droite reste plus proche et plus basse. L’arrière du fusil prend place dans le quart inférieur droit. Le métal sombre porte des arêtes frottées et des incrustations discrètes. Le cuir, la peau et les plaques du brassard gardent chacun leur grain. Les trois familles Classic, AvP et Feral ont leurs propres mains et avant-bras.
+
+En affût et en déplacement, le jeu choisit la vue d’après le modèle en main et son état. Quand la cible se décale, le prolongement de l’axe peint rejoint le point de visée fourni par le jeu. Le canon d’épaule conserve sa commande au poignet gauche. Même si les trois points suivent une cible, les mains restent devant le corps. Le soin interrompt la pose courante et les deux outils montent ensemble jusqu’au moment de l’application.
+
+| Équipement | Pose et geste visibles |
+| --- | --- |
+| Burner de Broken Tusk | Deux prises séparées, carcasse sombre et appui avant sous le fût. |
+| Fusil d’Engineer d’Ahab | La main droite se loge dans la partie arrière massive. La main gauche suit les nervures vers l’avant. |
+| Pistolet plasma de Wolf | La main gauche vient sous le corps court de l’arme. Les plaques rouges usées restent visibles au-dessus des doigts. |
+| Lance-projectiles Feral et modèle de Scarface | Le modèle Feral présente ses longues nervures. Celui de Scarface conserve ses trois pointes et sa prise transversale. |
+| Lance-filet de base et variante de Hunting Grounds | Le premier laisse la main gauche libre. Pour la variante cylindrique, les deux mains se répartissent autour du corps de l’objet. |
+| Combistick de base | Les poings se referment à distance l’un de l’autre sur la même hampe. Le repli retrouve la prise courte à une main. |
+| Smart Disc de base | Les doigts de la main droite passent par l’ouverture. Le disque disparaît à la perte de possession du dernier exemplaire. |
+| Épée de Golden Angel | La pointe monte à droite de la visée. La garde et le pommeau accompagnent le poignet pendant le geste. |
+
+Avec les lames du gantelet, la commande au poignet et le médicomp, cela représente **treize poses par famille**, soit **39 illustrations actives**. Les trois nouvelles vues du Burner prennent la suite des anciens fusils. Les autres armes conservent leurs images de catalogue et leurs prises. Un visuel indisponible, un objet replié sans pose dédiée ou un cadrage impossible déclenche le rendu par couches du modèle équipé. Le jeu ne prête pas à un modèle la silhouette d’un autre.
+
+### Choisir son équipement
+
+À la sélection de Dachande, le second emplacement accueille un fusil si cette famille est débloquée. Avant cela, il garde le canon d’épaule. Pour Ahab, le second emplacement passe du disque à la famille des armes énergétiques portées après déblocage. Le choix du joueur dans la famille reste prioritaire. Choisir Wolf comme modèle énergétique puis sélectionner Ahab laisse donc le pistolet de Wolf en main. La sélection du profil et les préférences enregistrées déterminent le résultat. Cette mise à jour ne distribue aucun objet et ne réécrit aucune partie en cours.
+
+Dans les Îles, le chasseur termine le geste de pose du dernier capteur, leurre sonore ou piège. L’emplacement vide reste lisible sur le biomask et l’objet quitte la main. Le lance-filet reste en main lorsque sa réserve est vide.
+
+### Garder la même profondeur en mouvement et à l’affût
+
+En écran large, l’espace supplémentaire découvre les côtés du décor. La taille des mains suit la hauteur de la vue. En portrait, la composition peut pivoter pour conserver les prises visibles et les extrémités coupées des bras hors champ. Le bord d’une longue lame ou un doigt peut sortir de l’image, surtout lorsque la visée est très décentrée.
+
+Dans les passages natifs, le fond conserve ses proportions et le zoom s’effectue autour de l’horizon. Le sol reprend la couleur de la mission. Son grain est projeté selon la position du chasseur, sa hauteur et le sens de sa marche. Un demi-tour retrouve les mêmes marques au sol et un poste immobile garde une projection stable. Les plateformes, obstacles et zones dangereuses conservent leurs limites de jeu. Les Îles gardent leur propre terrain en trois dimensions.
+
+Les [mesures de placement](../app/game/data/fpsReferenceViewmodelsV1.json) correspondent aux images du jeu. Les parties invisibles sur les références ont été interprétées pour cette vue. Ces études ne constituent pas une certification de reproduction à l’identique des œuvres.
