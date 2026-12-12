@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "baseCommit": "f3f7a7cf7d554cc02b07d36b3c4dc004b64c0cf3",
+  "attempt": "production/freeroam-continuation-v265/verification/attempts/2026-12-11T01-05-34Z",
+  "changedProductionFiles": [
+    "app/game/HomeworldOpenWorldV225.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/MobilityGarage.tsx",
+    "app/game/UtilityAvailabilityV265.tsx",
+    "app/game/homeworldTraversalAvatarV246.ts",
+    "app/game/homeworldTraversalRendererV231.ts",
+    "app/game/hunterClanLeaderTentacleV265.ts",
+    "app/game/hunterMountedCarry.ts",
+    "app/game/hunterOfficialArsenalLinksV251.ts",
+    "app/game/hunterOfficialArsenalReferencesV265.ts",
+    "app/game/producedArsenal.ts",
+    "app/game/save.ts",
+    "app/game/systems/homeworldCanopyCarryEquipmentV265.ts",
+    "app/game/systems/homeworldCanopyCarryGuidanceV265.ts",
+    "app/game/systems/homeworldNavigationCacheV263.ts",
+    "app/game/systems/homeworldOpenWorldV225.ts",
+    "app/game/systems/homeworldTraversalCheckpointV236.ts",
+    "app/game/systems/homeworldTraversalNavigationIntentV239.ts",
+    "app/game/types.ts"
+  ],
+  "steps": [
+    {
+      "name": "typescript",
+      "status": "PASS",
+      "receipt": "production/freeroam-continuation-v265/verification/typescript-verification.json"
+    },
+    {
+      "name": "eslint",
+      "status": "PASS",
+      "receipt": "production/freeroam-continuation-v265/verification/eslint-verification.json"
+    },
+    {
+      "name": "unit-tests",
+      "status": "PASS",
+      "receipt": "production/freeroam-continuation-v265/verification/unit-tests-verification.json"
+    }
+  ],
+  "finishedAt": "2026-12-11T01:10:17Z",
+  "verificationMode": "Final compiler graph unchanged; targeted-only test and lint reconciliation after one test-contract correction"
+}

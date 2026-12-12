@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-10T08:34:53.592724+00:00",
+  "command": [
+    "node",
+    "--max-old-space-size=8192",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/GameClient.tsx",
+    "--format",
+    "json"
+  ],
+  "exitCode": 0,
+  "seconds": 45.45,
+  "scope": "Composant central GameClient, fichier entier; seule modification : propagation gauntletVariantIdV134",
+  "log": "eslint-game-client.json"
+}

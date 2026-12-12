@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-12-10T15:39:53.522835+00:00",
+  "manifests": [
+    {
+      "path": "production/freeroam-continuation-v262/equipment-audit-files.json",
+      "sha256": "ab5ab62d38f3d666f582ea39dc1ae3c07d2f8066b3f15c7e04bd5abc116a7ddf",
+      "bytes": 17986,
+      "checkedReferences": 73
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/manifest.json",
+      "sha256": "f93bbee55e35b9b4c64f6d9b50dca8d009a21f1917f8ec68a2b1695ca3b0c762",
+      "bytes": 7972,
+      "checkedReferences": 38
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/verification/manifest.json",
+      "sha256": "d6166bf4ec402f7ba7c25b0001da4130ca4e49f2ea83189d3fd3a44c276b222a",
+      "bytes": 125039,
+      "checkedReferences": 961
+    }
+  ],
+  "uniqueReadFiles": 1043,
+  "parsedJsonFiles": 71,
+  "mismatches": [],
+  "protectedInputs": [
+    {
+      "path": "app/game/data/canopyWingRigV261.json",
+      "sha256": "880bc74157c799ed97458f3e1a7bc5914bc00688c98c86cbb20b3f7be05bad5c",
+      "unchangedFromV261": true
+    },
+    {
+      "path": "app/game/data/canopyGliderV260.json",
+      "sha256": "3d5b59023ab51d8bedacebd264afbd73854ccf6cb41f87c4f7ae528a05c19445",
+      "unchangedFromV261": true
+    },
+    {
+      "path": "app/game/data/homeworldUtilityStationsV261.json",
+      "sha256": "65de3a2cd3842e76ca5ec531b2b9d8a6bb3c705c592e9866f31b3a7699753f5f",
+      "unchangedFromV261": true
+    },
+    {
+      "path": "app/game/data/modularWeaponKits.json",
+      "sha256": "c0ae01a6ba47cb7c1683378421b8b2eb212c803374a9c54ec965f86767925137",
+      "unchangedFromV261": true
+    },
+    {
+      "path": "app/game/data/producedArsenal.json",
+      "sha256": "08b99ea398801bbe191943a142da7977e7b1715530ab900d14013325ee29028e",
+      "unchangedFromV261": true
+    },
+    {
+      "path": "public/game/mobility/canopy-v260/deployed.png",
+      "sha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+      "unchangedFromV261": true
+    },
+    {
+      "path": "public/game/mobility/utility-v261/trophy-thief-sled-r1.png",
+      "sha256": "2e87ae6afc123544f86d25760a3ba1c5a13805c3b10828ed858dab7e004a9c11",
+      "unchangedFromV261": true
+    },
+    {
+      "path": "public/game/mobility/utility-v261/mobile-forge-r1.png",
+      "sha256": "4ca1b378d0e992c4fdea17838f02a573c12aeba2282a5856a6a82ef900635dc3",
+      "unchangedFromV261": true
+    },
+    {
+      "path": "public/game/mobility/utility-v261/grand-trophy-hauler-r1.png",
+      "sha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5",
+      "unchangedFromV261": true
+    }
+  ],
+  "logFormatting": {
+    "path": "production/freeroam-continuation-v262/verification/log-formatting.json",
+    "bytes": 4078,
+    "sha256": "102baa0ed662dea0d9f1a43f8c80ca21d1b28b01a13f1f2bd3da8d6c00d7b798"
+  },
+  "note": "Current final manifests and raw assets checked. Earlier attempt snapshots are historical; their explicitly reconciled deltas are not rewritten."
+}

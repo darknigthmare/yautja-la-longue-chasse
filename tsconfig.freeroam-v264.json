@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": []
+  },
+  "include": [],
+  "files": [
+    "node_modules/next/types/global.d.ts",
+    "types/clan-war-v120-css.d.ts",
+    "app/game/HomeworldOpenWorldV225.tsx",
+    "app/game/MobilityGarage.tsx",
+    "app/game/CanopyFlightSchoolV262.tsx",
+    "app/game/homeworldTraversalRendererV231.ts",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/HunterOfficialVariantArchiveV181.tsx",
+    "app/game/HunterPieceForgeV146.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/hunterOfficialArsenalReferencesV264.ts",
+    "tests/browser/canopy-carry-v264.fixture.tsx",
+    "tests/browser/canopy-carry-fit-v264.gallery.ts",
+    "tests/browser/clan-leader-wrist-v264.fixture.tsx",
+    "tests/helpers/canopy-carry-v264.fixture.ts"
+  ]
+}

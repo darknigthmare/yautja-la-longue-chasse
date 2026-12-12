@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "counts": {
+    "tests": 30,
+    "pass": 29,
+    "fail": 1
+  },
+  "reason": "V260 regression could not read the historical Father sword blob from the sparse local object store. Exact source recovery is recorded separately; no assertion or source-art alteration used to pass.",
+  "logSha256": "21fddbe6a7880c1d6a370c97b9e5b9642df8da1bb9039238939e9c716c8c838a"
+}

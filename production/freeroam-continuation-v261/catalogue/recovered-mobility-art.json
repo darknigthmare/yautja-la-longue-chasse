@@ -1,0 +1,78 @@
+{
+  "version": 261,
+  "modelId": "canopy_glider",
+  "count": 4,
+  "note": "Quatre poses historiques du Canopy conservées. V261 anime uniquement le master déployé ; les trois autres poses restent des études archivées. Ce sous-catalogue ne réduit pas le nombre de références officielles restantes ; le sac dorsal demeure ouvert.",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "original-not-franchise-replica",
+  "entries": [
+    {
+      "id": "folded",
+      "progress": 0,
+      "src": "/game/mobility/canopy-v260/folded.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d610caf8b2630c625bc163910cd0f980f0d4130d9b04ccf225a15aa9db116ceb",
+      "bytes": 1593050,
+      "sourceTitle": "Planeur bronze à ailes repliées.png",
+      "libraryFileId": "libfile_ea222205fdb481919d565974c61b56b5",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixels": 1309156,
+      "visiblePixels": 263708
+    },
+    {
+      "id": "opening-quarter",
+      "progress": 0.28,
+      "src": "/game/mobility/canopy-v260/opening-quarter.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "4cb80a46ecfc7484671aa9e6e47b3238ef14e67452089a99b82d88a3f2a93acc",
+      "bytes": 1629149,
+      "sourceTitle": "Planeur Canopy aux ailes repliées.png",
+      "libraryFileId": "libfile_72a1efc586e88191869f8616049abb67",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixels": 1296260,
+      "visiblePixels": 276604
+    },
+    {
+      "id": "opening-half",
+      "progress": 0.66,
+      "src": "/game/mobility/canopy-v260/opening-half.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "e226f7cb5a07c39aa6bc2a4dcecc042891c4c5217f07464f2a776cdbd12701db",
+      "bytes": 1869421,
+      "sourceTitle": "Planeur Canopy aux ailes semi-pliées.png",
+      "libraryFileId": "libfile_edda1cee987c819190cb26a7b7951ab7",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixels": 1212139,
+      "visiblePixels": 360725
+    },
+    {
+      "id": "deployed",
+      "progress": 1,
+      "src": "/game/mobility/canopy-v260/deployed.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+      "bytes": 2022347,
+      "sourceTitle": "Planeur aux ailes trois quarts ouvertes.png",
+      "libraryFileId": "libfile_38c46a3f6e6c8191963da16ab52cfcdd",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixels": 1126500,
+      "visiblePixels": 446364
+    }
+  ]
+}

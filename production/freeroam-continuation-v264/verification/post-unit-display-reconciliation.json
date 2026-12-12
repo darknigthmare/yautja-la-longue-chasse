@@ -1,0 +1,25 @@
+{
+  "status": "RECONCILED",
+  "changeAfterUnitTests": [
+    {
+      "path": "app/game/HomeworldOpenWorldV225.tsx",
+      "testedSnapshotSha256": "6cc2a72deed415a80bd6f72e7b9b7b489f2b92c973cab5ab978506635965dc98",
+      "currentSha256": "801a982de5e37e1736fa24120fd6c30ff9a0b98825f526d53d91bca0622f61a0"
+    }
+  ],
+  "reason": "Synchronize the throttled display HUD at explicit Pause/Map/Journal actions. No simulation, replay, carry pose or version-guard functions changed after the 58-test run.",
+  "integrationProof": {
+    "path": "production/freeroam-continuation-v264/canopy-carry/ui/latest-report.json",
+    "sha256": "c51d6fde634af24ff089f02a4997f39e2dfc396bb681df87959a5a3e9d2b8c7d",
+    "checks": [
+      "young-lift-production-renderer",
+      "live-keyboard-walking",
+      "pause-freezes-real-simulation",
+      "fresh-process-checkpoint-replay",
+      "place-and-remount-single-hull"
+    ]
+  },
+  "unitTestCount": 58,
+  "repeatedTestsCounted": false,
+  "scopeNote": "The unit receipt snapshots all app/game TS files for concurrency detection; this does not claim each component was executed by these nine test files."
+}

@@ -1,0 +1,15 @@
+✖ tests/homeworld-canopy-carry-v262.test.mjs (42947.88201ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42957.101885
+
+✖ failing tests:
+
+test at tests/homeworld-canopy-carry-v262.test.mjs:1:1
+✖ tests/homeworld-canopy-carry-v262.test.mjs (42947.88201ms)
+  'test failed'

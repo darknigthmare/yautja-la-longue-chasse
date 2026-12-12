@@ -1,0 +1,736 @@
+{
+  "version": 264,
+  "status": "PASS_CARRY_PRESENTATION_TARGETED_SCOPE",
+  "dateParis": "2026-12-11",
+  "artStatus": "generated-unvalidated",
+  "humanArtisticValidation": false,
+  "change": "Fixed anatomical dorsal attachment for the existing native-size compact Canopy; opt-in V264 only. Young and Bone Crown need lift, other six inspected bodies retain their existing geometry.",
+  "runtime": [
+    {
+      "path": "app/game/homeworldCanopyCarryPresentationV264.ts",
+      "bytes": 11272,
+      "sha256": "64f60de8810280ab947c589cac2674ee1f47b56b27c18bdd36bb39b8bc29e57c"
+    }
+  ],
+  "unchangedHistoricalSources": [
+    {
+      "path": "app/game/homeworldCanopyCarryPresentationV262.ts",
+      "unchangedFrom": "13847680",
+      "sha256": "9ebb00eb643c5a5614d884b52455caccbdef7455c1b7a2620e5ed8e0849e447c"
+    },
+    {
+      "path": "app/game/homeworldCanopyCarryPresentationV263.ts",
+      "unchangedFrom": "13847680",
+      "sha256": "af9054e9499ed1db1ab2a84b7590bea683bcf58df2b7a150c32be4e819451e6a"
+    },
+    {
+      "path": "app/game/canopyCompactRigV263.ts",
+      "unchangedFrom": "13847680",
+      "sha256": "17b8c8c889250e0cc924ddd3c4333dbee6a3b9acb49c1ccd9c291e1370ff6d5c"
+    },
+    {
+      "path": "app/game/data/canopyCompactRigV263.json",
+      "unchangedFrom": "13847680",
+      "sha256": "9975c1607f5b7ae881a16dc28a5449d112c4e9422d5e7a3acc14297c60f94cd6"
+    }
+  ],
+  "numeric": {
+    "distinctTests": 3,
+    "passed": 3,
+    "includedOnceInRoot58Tests": true,
+    "journal": {
+      "path": "production/freeroam-continuation-v264/verification/canopy-regression-final.tap",
+      "bytes": 7823,
+      "sha256": "1d63d7b3b49be54e349924e6c7c7e9af4126720af2ebd36ba4ac318ec466be05"
+    },
+    "metrics": {
+      "poses": 8320,
+      "gestures": 2336,
+      "maxHandError": 1.7288250917028502e-13,
+      "nativeScaleError": 2.7755575615628914e-17,
+      "bodies": [
+        {
+          "id": "classic",
+          "oldMin": 6.377821235114652,
+          "newMin": 6.377821235114652,
+          "lift": 0
+        },
+        {
+          "id": "elder",
+          "oldMin": 7.823755565993906,
+          "newMin": 7.823755565993906,
+          "lift": 0
+        },
+        {
+          "id": "super",
+          "oldMin": 12.884525724071068,
+          "newMin": 12.884525724071068,
+          "lift": 0
+        },
+        {
+          "id": "feral",
+          "oldMin": 8.546722731433533,
+          "newMin": 8.546722731433533,
+          "lift": 0
+        },
+        {
+          "id": "huntress",
+          "oldMin": 5.654854069675139,
+          "newMin": 5.654854069675139,
+          "lift": 0
+        },
+        {
+          "id": "young",
+          "oldMin": -2.2977847501606448,
+          "newMin": 4.5,
+          "lift": 45.55023237778113
+        },
+        {
+          "id": "series03-bone-crown-lineart",
+          "oldMin": 0.816937935442752,
+          "newMin": 4.5,
+          "lift": 18.756241583376166
+        },
+        {
+          "id": "observations-spiked-tail",
+          "oldMin": 6.285096931535918,
+          "newMin": 6.285096931535918,
+          "lift": 0
+        }
+      ]
+    }
+  },
+  "browser": {
+    "report": {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/report.json",
+      "bytes": 408944,
+      "sha256": "b84f69e65f64e27f3db7b2ff3a5e93aa5ba7a97ae4a269577d98b2f0fc6550f5"
+    },
+    "originalMeasurementReport": {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/report.json",
+      "bytes": 408007,
+      "sha256": "6d4df2cee628ab264acf6ffcf05e7529777493217f04b013c4f9b4cbf0a8a80f"
+    },
+    "anatomies": 8,
+    "cycleComparisons": 2080,
+    "rasterScaleComparisons": 160,
+    "captureRefreshRepeatedMeasurements": 0,
+    "javascriptErrors": [],
+    "sourceHashesRechecked": 780,
+    "assetsServed": 134,
+    "missingAssets": 0,
+    "pixelClearanceByBody": [
+      {
+        "id": "classic",
+        "zoom": 2.4,
+        "count": 260,
+        "oldMin": 7.916666666666667,
+        "newMin": 7.916666666666667,
+        "fringeMin": 7.5,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 0,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 7.916666666666667,
+          "fringeClearance": 7.916666666666667
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 7.916666666666667,
+          "fringeClearance": 7.916666666666667
+        }
+      },
+      {
+        "id": "elder",
+        "zoom": 2.4,
+        "count": 260,
+        "oldMin": 9.166666666666668,
+        "newMin": 9.166666666666668,
+        "fringeMin": 9.166666666666668,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 0,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.53125,
+          "clearance": 9.166666666666668,
+          "fringeClearance": 9.166666666666668
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.53125,
+          "clearance": 9.166666666666668,
+          "fringeClearance": 9.166666666666668
+        }
+      },
+      {
+        "id": "super",
+        "zoom": 2.4,
+        "count": 260,
+        "oldMin": 14.166666666666668,
+        "newMin": 14.166666666666668,
+        "fringeMin": 14.166666666666668,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 0,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.59375,
+          "clearance": 14.166666666666668,
+          "fringeClearance": 14.166666666666668
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.59375,
+          "clearance": 14.166666666666668,
+          "fringeClearance": 14.166666666666668
+        }
+      },
+      {
+        "id": "feral",
+        "zoom": 2.4,
+        "count": 260,
+        "oldMin": 10,
+        "newMin": 10,
+        "fringeMin": 10,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 0,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 10,
+          "fringeClearance": 10
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 10,
+          "fringeClearance": 10
+        }
+      },
+      {
+        "id": "huntress",
+        "zoom": 2.4,
+        "count": 260,
+        "oldMin": 7.083333333333334,
+        "newMin": 7.083333333333334,
+        "fringeMin": 7.083333333333334,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 0,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 7.083333333333334,
+          "fringeClearance": 7.083333333333334
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 7.083333333333334,
+          "fringeClearance": 7.083333333333334
+        }
+      },
+      {
+        "id": "young",
+        "zoom": 2.4,
+        "count": 260,
+        "oldMin": -0.8333333333333334,
+        "newMin": 5.833333333333334,
+        "fringeMin": 5.833333333333334,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 2.2737367544323206e-13,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": -0.8333333333333334,
+          "fringeClearance": -0.8333333333333334
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.53125,
+          "clearance": 5.833333333333334,
+          "fringeClearance": 5.833333333333334
+        }
+      },
+      {
+        "id": "series03-bone-crown-lineart",
+        "zoom": 2.4,
+        "count": 260,
+        "oldMin": 2.0833333333333335,
+        "newMin": 5.833333333333334,
+        "fringeMin": 5.833333333333334,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 2.2737367544323206e-13,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.59375,
+          "clearance": 2.0833333333333335,
+          "fringeClearance": 2.0833333333333335
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.53125,
+          "clearance": 5.833333333333334,
+          "fringeClearance": 5.833333333333334
+        }
+      },
+      {
+        "id": "observations-spiked-tail",
+        "zoom": 2.4,
+        "count": 260,
+        "oldMin": 7.5,
+        "newMin": 7.5,
+        "fringeMin": 7.5,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 0,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.65625,
+          "clearance": 7.5,
+          "fringeClearance": 7.5
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.65625,
+          "clearance": 7.5,
+          "fringeClearance": 7.5
+        }
+      }
+    ],
+    "fallbacks": [
+      {
+        "failure": "master",
+        "changedChannels": 0,
+        "result": {
+          "selected": 25,
+          "ready": 25,
+          "failed": 0,
+          "sourceReady": false,
+          "phase": 1,
+          "contactError": 0,
+          "compact": false,
+          "compactProgress": 0,
+          "auxiliaryReady": false,
+          "carryPresentationVersion": 262,
+          "dorsalLift": 0,
+          "compactGroundClearance": null
+        },
+        "recovery": {
+          "selected": 25,
+          "ready": 25,
+          "failed": 0,
+          "sourceReady": true,
+          "phase": 1,
+          "contactError": 0,
+          "compact": true,
+          "compactProgress": 1,
+          "auxiliaryReady": true,
+          "carryPresentationVersion": 264,
+          "dorsalLift": 45.55023237778113,
+          "compactGroundClearance": 4.500000000000028
+        }
+      },
+      {
+        "failure": "auxiliary",
+        "changedChannels": 0,
+        "result": {
+          "selected": 25,
+          "ready": 25,
+          "failed": 0,
+          "sourceReady": true,
+          "phase": 1,
+          "contactError": 0,
+          "compact": false,
+          "compactProgress": 0,
+          "auxiliaryReady": false,
+          "carryPresentationVersion": 262,
+          "dorsalLift": 0,
+          "compactGroundClearance": null
+        },
+        "recovery": {
+          "selected": 25,
+          "ready": 25,
+          "failed": 0,
+          "sourceReady": true,
+          "phase": 1,
+          "contactError": 0,
+          "compact": true,
+          "compactProgress": 1,
+          "auxiliaryReady": true,
+          "carryPresentationVersion": 264,
+          "dorsalLift": 45.55023237778113,
+          "compactGroundClearance": 4.500000000000028
+        }
+      }
+    ],
+    "rasterScales": [
+      {
+        "id": "young",
+        "zoom": 0.6,
+        "count": 20,
+        "oldMin": -1.6666666666666667,
+        "newMin": 5,
+        "fringeMin": 5,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 4.547473508864641e-13,
+        "sourceScaleError": 0,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.75,
+          "clearance": -1.6666666666666667,
+          "fringeClearance": -1.6666666666666667
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.75,
+          "clearance": 5,
+          "fringeClearance": 5
+        }
+      },
+      {
+        "id": "young",
+        "zoom": 1,
+        "count": 20,
+        "oldMin": -1,
+        "newMin": 6,
+        "fringeMin": 6,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 4.547473508864641e-13,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": -1,
+          "fringeClearance": -1
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 6,
+          "fringeClearance": 6
+        }
+      },
+      {
+        "id": "young",
+        "zoom": 1.9,
+        "count": 20,
+        "oldMin": -1.0526315789473684,
+        "newMin": 5.7894736842105265,
+        "fringeMin": 5.7894736842105265,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 1.7053025658242404e-13,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.75,
+          "clearance": -1.0526315789473684,
+          "fringeClearance": -1.0526315789473684
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.75,
+          "clearance": 5.7894736842105265,
+          "fringeClearance": 5.7894736842105265
+        }
+      },
+      {
+        "id": "young",
+        "zoom": 3.8,
+        "count": 20,
+        "oldMin": -0.7894736842105263,
+        "newMin": 6.052631578947369,
+        "fringeMin": 0.7894736842105263,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 1.1368683772161603e-13,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": -0.7894736842105263,
+          "fringeClearance": -0.7894736842105263
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 6.052631578947369,
+          "fringeClearance": 1.3157894736842106
+        }
+      },
+      {
+        "id": "series03-bone-crown-lineart",
+        "zoom": 0.6,
+        "count": 20,
+        "oldMin": 1.6666666666666667,
+        "newMin": 5,
+        "fringeMin": 5,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 4.547473508864641e-13,
+        "sourceScaleError": 0,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 1.6666666666666667,
+          "fringeClearance": 1.6666666666666667
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.75,
+          "clearance": 5,
+          "fringeClearance": 5
+        }
+      },
+      {
+        "id": "series03-bone-crown-lineart",
+        "zoom": 1,
+        "count": 20,
+        "oldMin": 2,
+        "newMin": 6,
+        "fringeMin": 6,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 2.984279490192421e-13,
+        "sourceScaleError": 0,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 2,
+          "fringeClearance": 2
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 6,
+          "fringeClearance": 6
+        }
+      },
+      {
+        "id": "series03-bone-crown-lineart",
+        "zoom": 1.9,
+        "count": 20,
+        "oldMin": 2.1052631578947367,
+        "newMin": 5.7894736842105265,
+        "fringeMin": 5.7894736842105265,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 1.5631940186722204e-13,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.75,
+          "clearance": 2.1052631578947367,
+          "fringeClearance": 2.1052631578947367
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0.75,
+          "clearance": 5.7894736842105265,
+          "fringeClearance": 5.7894736842105265
+        }
+      },
+      {
+        "id": "series03-bone-crown-lineart",
+        "zoom": 3.8,
+        "count": 20,
+        "oldMin": 2.368421052631579,
+        "newMin": 6.052631578947369,
+        "fringeMin": 0.7894736842105263,
+        "maxFrameAnatomyChange": 0,
+        "maxAttachmentDrift": 1.1368683772161603e-13,
+        "sourceScaleError": 2.7755575615628914e-17,
+        "worstOld": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 2.368421052631579,
+          "fringeClearance": -2.368421052631579
+        },
+        "worstNew": {
+          "heading": 0,
+          "speed": 120,
+          "phase": 0,
+          "clearance": 6.052631578947369,
+          "fringeClearance": 1.3157894736842106
+        }
+      }
+    ]
+  },
+  "visualReview": {
+    "reviewer": "assistant",
+    "capturesInspected": 16,
+    "captures": [
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/classic.jpg",
+        "sha256": "be5ccc0b2e232ef83a4bf13e2596ccee0fab6ae87dad5764634e56e4329e6d37",
+        "compositions": 8,
+        "gesture": false
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/elder.jpg",
+        "sha256": "6c3188ffbaa0b200d231e662b77e85126ed542313c23a0e53886317ba2b98cbe",
+        "compositions": 8,
+        "gesture": false
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/super.jpg",
+        "sha256": "571f1068ce5242eee0d14a8962ef3b1ddb476a8044e260b0a8f56c6a96cfb0b1",
+        "compositions": 8,
+        "gesture": false
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/feral.jpg",
+        "sha256": "87b6d7f7bcf854c1ec5638e7d5cf9cbdb5679652f2ff645ed8f8544ec72e72d7",
+        "compositions": 8,
+        "gesture": false
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/huntress.jpg",
+        "sha256": "8233af7e62595c5da300ab362e8e60e167590d05ef9a1e23ee472719de05a790",
+        "compositions": 8,
+        "gesture": false
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/young.jpg",
+        "sha256": "9f2296d3b0288a5f9bd6551bd85cf81e3d032f25833e940db8611875f1d761fa",
+        "compositions": 8,
+        "gesture": false
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/series03-bone-crown-lineart.jpg",
+        "sha256": "a177765fc20c3e7b9f7a58bebe89cca9da0f17414bfd58aa97bf6ab35af0835f",
+        "compositions": 8,
+        "gesture": false
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/observations-spiked-tail.jpg",
+        "sha256": "0c654203dbee8864d4d519bf6bf6359bbbb713c2f028cc0611e84884bd09d8cf",
+        "compositions": 8,
+        "gesture": false
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/classic-hands.jpg",
+        "sha256": "6d5bbd7cf079eb71cd9e5c86bc4f9b822840fa15a16df2e1e8b75721dcdb6bd1",
+        "compositions": 8,
+        "gesture": true
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/elder-hands.jpg",
+        "sha256": "94682db036dfd60f60d6595bc8a1f73e3af018bb8e982c2a07764a11bb07e3e5",
+        "compositions": 8,
+        "gesture": true
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/super-hands.jpg",
+        "sha256": "fdbd74e6d3c18537cdf8d1f50c359eb801e3cfbb79cac55a6b3e2e003ab94315",
+        "compositions": 8,
+        "gesture": true
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/feral-hands.jpg",
+        "sha256": "2e0eae95945e40429fa941f6976b9de0630829174d3ef40f6ce38deb9d92c9d5",
+        "compositions": 8,
+        "gesture": true
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/huntress-hands.jpg",
+        "sha256": "9cef4c8ad4dc50aaa1a1ecac70f127423cc2f6457e7d1a259645723d12776373",
+        "compositions": 8,
+        "gesture": true
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/young-hands.jpg",
+        "sha256": "7086c35c89235672da80956e010d1d03b72f024d5e0f14a610d4897cd3a6cdfa",
+        "compositions": 8,
+        "gesture": true
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/series03-bone-crown-lineart-hands.jpg",
+        "sha256": "38ca35f6344dc8a5575a7c6a24b5998f7927a03920c27df2b202c77fa458195f",
+        "compositions": 8,
+        "gesture": true
+      },
+      {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/observations-spiked-tail-hands.jpg",
+        "sha256": "a8ce1a5ecaee7812cf667b6676397a2ac19ba3236913c1e0d79d7a1ad3701d59",
+        "compositions": 8,
+        "gesture": true
+      }
+    ],
+    "findings": [
+      "The Young compact pack is visibly higher and clear of the registered ground in both facing directions.",
+      "Bone Crown retains its own body bind and has improved pack clearance.",
+      "Six other inspected bodies keep the old attachment and locomotion matrices.",
+      "All eight refreshed gesture sheets show the unfolding wing inside its cell, with native hand grips and unarmoured anatomy visible.",
+      "Native source scale, visible silhouette and source identity are retained; no reverse view or canonical art certification is supplied."
+    ]
+  },
+  "files": [
+    {
+      "path": "tests/canopy-carry-fit-v264.test.mjs",
+      "bytes": 6662,
+      "sha256": "796f964f858dcc2bb981a3119e2297b991b920d688f7876d6023000979b49cee"
+    },
+    {
+      "path": "tests/helpers/canopy-carry-v264.fixture.ts",
+      "bytes": 1529,
+      "sha256": "8d03b0eb90196eefa3a97882a9be9aee8034becef1ea1bb168aa05dbb5f0bc76"
+    },
+    {
+      "path": "tests/browser/canopy-carry-fit-v264.gallery.ts",
+      "bytes": 7660,
+      "sha256": "3d636505e16c3185e670ea9d3f715015d6b9f638facb4f6799d9d1035d163551"
+    },
+    {
+      "path": "scripts/qa-canopy-carry-fit-v264.mjs",
+      "bytes": 9392,
+      "sha256": "ddd1055a326aaafbb04a83b22f4af4b9bb1d84e1523dabbcd3cc055fab3531d2"
+    },
+    {
+      "path": "docs/canopy-carry-fit-v264.md",
+      "bytes": 8710,
+      "sha256": "c8d3a1687e4cbe4df1cf7789a1c4dff6994471c5b940e72047bb5677b5ec2496"
+    }
+  ],
+  "limits": [
+    "Only flat projected floor clearance is measured; collision footprints and interior access remain unchanged.",
+    "The native-size pack remains large on Young.",
+    "UI, leases, replay and full production type/lint gates belong to the root V264 integration.",
+    "No new source art, source pixel edit, anatomy scaling or equipment removal.",
+    "First failures and pre-framing recipes remain preserved; refreshed captures do not increase test counts."
+  ]
+}

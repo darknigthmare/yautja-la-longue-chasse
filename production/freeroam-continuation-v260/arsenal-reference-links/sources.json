@@ -1,0 +1,179 @@
+{
+  "version": 260,
+  "createdAt": "2026-12-10T12:17:42.491934+00:00",
+  "startingHead": "bb9fe046ad30edc0f4ad23c6c9e3e71fca956718",
+  "references": 9,
+  "uniqueModels": 8,
+  "preservedGraphicalFiles": 24,
+  "newArtworkProduced": 0,
+  "records": [
+    {
+      "path": "public/assets/modular-weapons/father-yautja-sword-phg/blade.png",
+      "bytes": 466432,
+      "sha256": "3648a2b8c0e0d30744dcdc4dd1efa12b066d1f1c02324fddc940de0b7523320c",
+      "gitBlob": "38bb058c8349d92e2b5d1e4cda31fd56a35f7275",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/father-yautja-sword-phg/hilt.png",
+      "bytes": 192942,
+      "sha256": "d2e5d0f6c026e5ab5f511da6000a9575c90ca71530cb3d68d45803969145795f",
+      "gitBlob": "23c1241482d48ddeca4822f3807aaefe4459db40",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/golden-angel-smart-disc-neca/hub.png",
+      "bytes": 289404,
+      "sha256": "db029a3179559f73c0d479483b2a63d696b44adfd032f93a1a22aa5f3199dd94",
+      "gitBlob": "be15396941ae5cb36eeda2bb65ae0a10434d2c31",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/golden-angel-smart-disc-neca/left-half-ring.png",
+      "bytes": 770063,
+      "sha256": "be06e41f02f0d9db8b59f25b0beb440fbe9bcd6b854bd30ba458d961754affb0",
+      "gitBlob": "be6a5828ad4d089ccd7f1873c6b4a1b584136c64",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/golden-angel-smart-disc-neca/right-half-ring.png",
+      "bytes": 823487,
+      "sha256": "56b205dccc86741038f66b485b636c9f6bf24f2814ec5eb0f87175bbc5189ca2",
+      "gitBlob": "00b5ee2397c8fa1d8546b36d6c411f949acddb65",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/crank.png",
+      "bytes": 35818,
+      "sha256": "f72695733a959111468bcd177248c04f67b79ee0f75b3c661641913f4f3358b1",
+      "gitBlob": "2ebbfbdd5313101322f74956cbea859d95d097d7",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/emitter-stem.png",
+      "bytes": 81837,
+      "sha256": "35b8ccab7f5bed243669999a86671112b7bce76249e86c943205b5dd24584b67",
+      "gitBlob": "f3fedc3c506b55c955a3e093158abe7dc753f0a5",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/housing.png",
+      "bytes": 1388545,
+      "sha256": "f3b705fe4e7bd3790652fae6ee1a53beeb7a593e44abc6a0fe6c8e294ba49f65",
+      "gitBlob": "e921fbbada0361a17b21605da4219dd5ca461b0b",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/sonic-dish.png",
+      "bytes": 268426,
+      "sha256": "120917b72c8d726fcc8a12e97fe0a583096d1480864c803d629a31fc13bb5362",
+      "gitBlob": "c014a7b413daf271ed1f43a02b70bb7e5e063047",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-assault-cannon-neca/cannon.png",
+      "bytes": 1496607,
+      "sha256": "59be7ad99050292852ae8e79b0a533e5e4281d25662c7a240d0357435a3a5abe",
+      "gitBlob": "004d5a53886dc3eab8eaf6ef82db718c972c3c80",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-assault-cannon-neca/mount-base.png",
+      "bytes": 34514,
+      "sha256": "f4ea66c9e8cfb3efb41465336e076ff3c53ab9dbcb572c0042ce779b0e22219b",
+      "gitBlob": "56b8d7cf4b96b6cd402340be1b7557f0559376c5",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-assault-cannon-neca/swivel.png",
+      "bytes": 90878,
+      "sha256": "6e76aa67c65ca23760dbd7dd125c33634ebfbca436686612eca8e25854830365",
+      "gitBlob": "003eac6fc8f34d6e5e48f7544d05411bd40998b2",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/samurai-katana-phg/blade.png",
+      "bytes": 237757,
+      "sha256": "a108746f365c9a380452bcdb3d2a79c30031913a1958d6d53778bd230fb70143",
+      "gitBlob": "b23f4fd607063cd21948bbde6ca6f0a2ffbe4405",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/samurai-katana-phg/grip.png",
+      "bytes": 92354,
+      "sha256": "6721a8979b47802162dbbb072e6a599360316f168908153d7b2fd5c259c80f87",
+      "gitBlob": "9ae42b3bec20ad0f126f9cb0a123c2bca9fcd5cb",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/modular-weapons/samurai-katana-phg/housing.png",
+      "bytes": 78134,
+      "sha256": "a812f7360994eb930b0c6309e23a57a481720dea7f5f4e58888259a4538af43a",
+      "gitBlob": "8b3999c1582d9778be2061598436333af276e31e",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/father-yautja-sword-phg.png",
+      "bytes": 623147,
+      "sha256": "a111c46a1220b1140a205ae91f2f7a9c5208faae3b98ed2c389e0f13409e7281",
+      "gitBlob": "bfdb0c97f9bbb4a514d7ff258b7b72548be6b54a",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+      "bytes": 1059562,
+      "sha256": "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
+      "gitBlob": "3fcae1545396bc9b1f6b3a46e6c71969946ee163",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/golden-angel-smart-disc-neca.png",
+      "bytes": 2263205,
+      "sha256": "3609e4b36967244208a5ba5f020df8761735885f3645bbe7610e73dea7b18ef2",
+      "gitBlob": "ab53cd2b48c2406b5f42fe3e00847fca443ee870",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/jotun-shock-gauntlet-phg.png",
+      "bytes": 1628713,
+      "sha256": "cef77865300a5151c6701a7bf3de334f57ff1bdd098448214235965835bdd67b",
+      "gitBlob": "5a3e64e6d1d979d4ae347e477a969033d5fcfbb5",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/lasershot-assault-cannon-neca.png",
+      "bytes": 1931918,
+      "sha256": "24e35e307a77e1ca560af95670503e7a4351ee75f04a2ee7635f948704bd3a6f",
+      "gitBlob": "a48465bd1c857818a4440510a6fb711d3ab1f39b",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/lasershot-grappling-hook-neca-r2.png",
+      "bytes": 275167,
+      "sha256": "1ee9a1824e4b91aca91b4a62c37b151532b02a4a24d176c5d82c9042f5e8829d",
+      "gitBlob": "cbd2705727c2757db0ec6c94cdbfa889bee0cb39",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/oni-chain-whip-phg.png",
+      "bytes": 1467672,
+      "sha256": "ae9f7910084fe926cd04f937c1525526b81d308f6e709750245e07bbfdc5a323",
+      "gitBlob": "9a4007f6afdf7fdd4961535df832a61b518685d9",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/samurai-katana-phg.png",
+      "bytes": 398348,
+      "sha256": "164382343102c70272dc19f30c2f796c0451eb7f662a9902a1b028e2c24ed629",
+      "gitBlob": "d0d9acfa35fb3f75b966762a6408fdbbfc1a0f4f",
+      "identicalToStartingHead": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/valkyrie-norse-hammer-phg.png",
+      "bytes": 1496020,
+      "sha256": "84aecfb905002b10fb653b8107f0b928b9d523e2b338973f3d1b7ef22ce64941",
+      "gitBlob": "fa3b631ded084776851b4f1265786df5224b4749",
+      "identicalToStartingHead": true
+    }
+  ]
+}

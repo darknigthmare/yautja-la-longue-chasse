@@ -1,0 +1,5 @@
+
+/workspace/scratch/56aaaa6e9a3c/yautja-modular/scripts/qa-traversal-controls-v260.mjs
+  117:43  warning  '_frame' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)

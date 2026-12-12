@@ -6,6 +6,8 @@ import { normalizeBadlandsNativeProgressV1 } from './systems/badlandsNativeProgr
 import { normalizeAmengiCampaignProgressV1 } from './systems/amengiCampaignV1';
 import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 import { normalizeBiomaskFitProfilesV1 } from "./biomaskFitProfilesV1";
+import { normalizeClanLeaderTentacleMountV264 } from "./hunterClanLeaderTentacleV264";
+import { normalizeClanLeaderTentacleMountV265 } from "./hunterClanLeaderTentacleV265";
 import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { EARTH_EMERGENCY_HONOR } from "./systems/earthExtractionWindows";
@@ -183,6 +185,7 @@ import { normalizeHunterExtrasV180 } from "./hunterCustomizationV180";
 import { normalizeAssembliesV188 } from "./hunterAssembliesV188";
 import { normalizeHunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 import { normalizeOfficialSelectionsV181 } from "./hunterOfficialVariantsV181";
+import { normalizeHunterKneeGuardsV259 } from "./hunterKneeGuardsV259";
 import { normalizeProducedArsenalSelections } from "./producedArsenal";
 import { normalizeUserHunterVariant } from "./userHunterVariants";
 import { reconcileHunterBodyIdentityV253 } from "./hunterBodyIdentityV253";
@@ -831,8 +834,14 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if(morphologyProfileV185)appearance.morphologyProfileIdV185=morphologyProfileV185;
   const officialSelectionsV181 = normalizeOfficialSelectionsV181(source.officialSelectionsV181);
   if (officialSelectionsV181) appearance.officialSelectionsV181 = officialSelectionsV181;
+  const kneeGuardsV259 = normalizeHunterKneeGuardsV259(source.kneeGuardsV259);
+  if (kneeGuardsV259) { appearance.kneeGuardsV259 = kneeGuardsV259; appearance.presetId = "custom"; }
   const producedArsenalSelections = normalizeProducedArsenalSelections(source.producedArsenalSelections);
   if (producedArsenalSelections) appearance.producedArsenalSelections = producedArsenalSelections;
+  const clanLeaderMount = normalizeClanLeaderTentacleMountV264(source.clanLeaderTentacleMountV264, appearance);
+  if (clanLeaderMount) appearance.clanLeaderTentacleMountV264 = clanLeaderMount;
+  const clanLeaderShoulder = normalizeClanLeaderTentacleMountV265(source.clanLeaderTentacleMountV265, appearance);
+  if (clanLeaderShoulder) appearance.clanLeaderTentacleMountV265 = clanLeaderShoulder;
   const userVariant = normalizeUserHunterVariant(source.userVariant);
   if (userVariant) { appearance.userVariant = userVariant; appearance.presetId = "custom"; }
   const biomaskFitsV1 = normalizeBiomaskFitProfilesV1(source.biomaskFitsV1);

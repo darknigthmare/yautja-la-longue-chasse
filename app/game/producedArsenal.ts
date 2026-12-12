@@ -1,4 +1,5 @@
 import manifest from "./data/producedArsenal.json";
+import { clanLeaderSelectedVisualV265 } from "./hunterClanLeaderTentacleV265";
 import { ARMOR_BY_ID, GEAR_BY_ID, PRODUCED_WEAPON_FAMILY_IDS, WEAPON_BY_ID } from "./data";
 import type { GearId, HunterAppearance, HunterBodyMorphId, Loadout, SaveGame, WeaponId } from "./types";
 import { HUNTER_RIG_BIND_POINTS, invertAffine, multiplyAffine, transformPoint, type AffineMatrix, type HunterRigPose } from "./hunterRig";
@@ -223,23 +224,23 @@ export function producedArsenalEntryVisual(entry: ProducedArsenalEntry,
 }
 
 export function producedArsenalVisualFor(
-  appearance: Pick<HunterAppearance, "producedArsenalSelections">,
+  appearance: Pick<HunterAppearance, "producedArsenalSelections" | "clanLeaderTentacleMountV264" | "clanLeaderTentacleMountV265" | "officialSelectionsV181">,
   equipmentId: WeaponId | GearId,
   state: ProducedArsenalVisualState = "default",
 ): ProducedArsenalVisual | null {
   const entry = selectedProducedArsenal(appearance, equipmentId);
-  return entry ? producedArsenalEntryVisual(entry, state) : null;
+  return entry ? clanLeaderSelectedVisualV265(appearance, producedArsenalEntryVisual(entry, state)) : null;
 }
 
 /** Paired blades are components of one item, not two inventory weapons. */
 export function producedArsenalVisualsFor(
-  appearance: Pick<HunterAppearance, "producedArsenalSelections">,
+  appearance: Pick<HunterAppearance, "producedArsenalSelections" | "clanLeaderTentacleMountV264" | "clanLeaderTentacleMountV265" | "officialSelectionsV181">,
   equipmentId: WeaponId | GearId,
   state: ProducedArsenalVisualState = "default",
 ): readonly ProducedArsenalVisual[] {
   const entry = selectedProducedArsenal(appearance, equipmentId);
   if (!entry) return [];
-  return [producedArsenalEntryVisual(entry, state), ...entry.visuals.filter(visual => visual.role === "paired")];
+  return [clanLeaderSelectedVisualV265(appearance, producedArsenalEntryVisual(entry, state)), ...entry.visuals.filter(visual => visual.role === "paired")];
 }
 
 export interface ProducedArsenalCalibration {
@@ -371,6 +372,13 @@ export function producedArsenalCasterRegistration(
   cannonMatrix: AffineMatrix,
   shoulderMatrix: AffineMatrix,
 ): AffineMatrix {
+  // City's inspected source pivot is on its underside, not the receiver's
+  // centre used by the legacy cannon. Seat that same source point on the
+  // existing yoke pivot. This is a working fit to the generic support, not a
+  // City-specific articulated mount; pixels, scale and muzzle stay native.
+  if (visual.id === "city-plasma-caster") return { a: 1, b: 0, c: 0, d: 1,
+    e: HUNTER_RIG_BIND_POINTS.casterYoke.x - visual.registration.rigPivot.x,
+    f: HUNTER_RIG_BIND_POINTS.casterYoke.y - visual.registration.rigPivot.y };
   if (!producedArsenalCasterDrawsBehindBody(visual)) {
     return { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
   }

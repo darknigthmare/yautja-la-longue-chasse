@@ -1,0 +1,80 @@
+{
+  "status": "VISUALLY_REVIEWED_WITH_LIMITS",
+  "reviewer": "Implementation agent, direct image inspection",
+  "panels": [
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/classic-lift.png",
+      "sha256": "8c67d82ac9b1affaf64192292a8ff292e950629a636bb4d05dc30de93d981ab6",
+      "compositions": 12
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/elder-lift.png",
+      "sha256": "aa4d81675a39f2449f3a480c4d9248e2a2f218f6997f5c86a400597552b62100",
+      "compositions": 12
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/super-place.png",
+      "sha256": "dacb2fe99ef4ec77f30a70fd4c7e1fdcaca7eb28295c34564fe6c7b646afd9a9",
+      "compositions": 12
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/feral-place.png",
+      "sha256": "9e619715796f73c9d973b06290be8a5b17ea4012300188a471c7d6558ae89252",
+      "compositions": 12
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/huntress-lift.png",
+      "sha256": "e82b9981daf24cab73ba2e6acda1a65e11f53ec21537433cf6dc29b6d8ec8a92",
+      "compositions": 12
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/young-lift.png",
+      "sha256": "df88b598effc8934678978153a84a4b2dd2f88e417e208300e384c81fa705074",
+      "compositions": 12
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/series03-bone-crown-lineart-lift.png",
+      "sha256": "b3f47a1601128b0df1caf6e7ed6bad50450056de4a477bc0f3bac8eb4925afd6",
+      "compositions": 12
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/observations-spiked-tail-place.png",
+      "sha256": "8bbae588834aaf90f5088c9a9dc3e49952147a9344c319806afa207c85fbd790",
+      "compositions": 12
+    }
+  ],
+  "inspectedCompositions": 96,
+  "numericallyCapturedCompositions": 192,
+  "observations": [
+    "The actual native bodies and two selected modular variants are visible without equipment; none of the inspected panels shows a missing limb image.",
+    "The hands approach the existing lower woven rim; the rigid harness keeps the same width throughout the displayed lifting or placing phases.",
+    "The existing folded wings remain much wider than a compact backpack. The large frame, dangling straps and stirrups remain visible in both directions.",
+    "The gallery ellipse is a fixed fixture ground reference. Unique world ownership is verified separately by the UI and deterministic simulation tests."
+  ],
+  "limits": [
+    "This inspection covers one twelve-composition gesture panel per anatomy, not every image pixel in all 192 compositions.",
+    "No human artistic certification, hidden surface, compact bag, or independent mechanical folding mechanism is claimed."
+  ],
+  "flightCanvasReview": {
+    "method": "Direct image inspection of unmodified production canvas exports",
+    "panels": [
+      {
+        "path": "production/freeroam-continuation-v262/canopy-carry/flight-canvas/attempts/2026-12-10T15-30-44.176Z/classic-zoom-2.png",
+        "sha256": "a2f17bc3c4924d4d6556283dd691fdcb65101e30225f2428222382ac6b654b2b"
+      },
+      {
+        "path": "production/freeroam-continuation-v262/canopy-carry/flight-canvas/attempts/2026-12-10T15-30-44.176Z/super-zoom-2.png",
+        "sha256": "b6c5131ad2393e784e89c96ab9c0025472c7d2df1b6c1f3433f98f0dcba05f32"
+      }
+    ],
+    "observations": [
+      "Both selected native anatomies remain seated in the original harness; the hands and feet align with the existing handles and stirrups.",
+      "The bank rotates the vehicle and its pilot together; the ground shadow and ground marker remain below the airborne composition.",
+      "Restored original landscape assets are present; no DOM suspension shade covers the exported canvas."
+    ],
+    "limits": [
+      "The images represent one controlled airborne state after launch plus 120 fixed steps, not all flight states or a full campaign journey.",
+      "No independent human artistic certification is claimed."
+    ]
+  }
+}

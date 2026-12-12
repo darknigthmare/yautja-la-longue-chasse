@@ -1,0 +1,44 @@
+{
+  "version": 266,
+  "status": "PASS_WITH_DOCUMENTED_LIMITS",
+  "browserReceipt": "production/freeroam-continuation-v266/utility/browser.json",
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  },
+  "captures": [
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/01-detailed-quote-secondary-chassis.jpg",
+      "sha256": "ca2de69055bf27bf1efd53e85656bff72853ee5c87f7c28d075932e28e2f9659",
+      "hashVerified": true,
+      "openedAndReviewed": true,
+      "finding": "Selected secondary serial is visible; condition 62%, reserve 27%, detail 67+30 and total 97 are readable; complete workshop and both workers are framed."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/02-confirmed-complete-service.jpg",
+      "sha256": "a49f7d763984531883db901cf82925411a8c5ef26e297a5ede3867e2a1d0db96",
+      "hashVerified": true,
+      "openedAndReviewed": true,
+      "finding": "Both resources read 100%; the paid receipt and accepted component prices remain 97=67+30 during the gesture; service controls are visibly unavailable."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/03-retry-exact-quote-after-storage-failure.jpg",
+      "sha256": "7ba15ba287b938bb7db16bb99ca7379ea4aadd305b7cc9163917629f71e4586b",
+      "hashVerified": true,
+      "openedAndReviewed": true,
+      "finding": "After the injected pre-write failure, resources remain 62%/27% and the exact 97-mark quote exposes retry/abandon. The technical write-failed marker is supplied by the isolated fixture; GameClient has its existing French failure message."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/04-reloaded-newer-campaign-remaining-repair.jpg",
+      "sha256": "8ab812c9e2164c887a026cf47d36a90e125c1cdd8a2cc9e286cf067c1d3a6ff7",
+      "hashVerified": true,
+      "openedAndReviewed": true,
+      "finding": "After reloading the campaign written by the separate native recharge, condition 62% and reserve 100% yield 67+0; the reserve-full explanation is legible."
+    }
+  ],
+  "limits": [
+    "The panel scrolls vertically; screenshots capture its full element, not all controls above the viewport fold.",
+    "The paid service changes campaign state; the selected chassis is identified by its record and is not drawn under physical repair in this existing workshop scene.",
+    "No mobile-layout or human artistic 1:1 certification; V263 poses and V261 artwork remain unmodified."
+  ]
+}

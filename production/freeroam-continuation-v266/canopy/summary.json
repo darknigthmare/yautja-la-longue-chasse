@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "version": 266,
+  "date": "2026-12-11",
+  "baseCommit": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+  "change": "Read-only carried-Canopy route diagnosis using the existing V262 native clearance and authored terrain; bounded local guidance and explicit exterior placement instruction.",
+  "productionFiles": [
+    {
+      "path": "app/game/systems/homeworldCanopyNavigationV266.ts",
+      "sha256": "a30b98aa5387c5c9a7d13e6691b33458d210f467eaad959679a322b6694a0cdd"
+    },
+    {
+      "path": "app/game/systems/homeworldNavigationCacheV263.ts",
+      "sha256": "f74f5f99da67b38c7a659a91f1154fe7c44f79cfedfc195d7af0759e9fd1df56"
+    },
+    {
+      "path": "app/game/HomeworldOpenWorldV225.tsx",
+      "sha256": "68b1dcbc2e4210585bfe6b74b8cf80b524ca8367f1e14f44e73a249ccdffd6b3"
+    }
+  ],
+  "testFiles": [
+    {
+      "path": "tests/canopy-navigation-v266.test.mjs",
+      "sha256": "c4afa5b21482e7ec4cce245b950d2d645131204b804ab1be31b483e01a98afdd"
+    },
+    {
+      "path": "tests/browser/canopy-navigation-v266.fixture.tsx",
+      "sha256": "5c4d142470d75017a614f08ab14653546b0f33eef6bcefa248b8bb66e55604f2"
+    },
+    {
+      "path": "scripts/qa-canopy-navigation-v266.mjs",
+      "sha256": "463ac59ec588b8d8f9cead895bdc5a0885c0b814e45b766c2fce88a9ebf7dd46"
+    }
+  ],
+  "documentation": {
+    "path": "docs/canopy-navigation-v266.md",
+    "sha256": "6af695bef832cc1f3f3805e031aa60d92798a068e7048a045284937dec40d1c9"
+  },
+  "unitTests": {
+    "status": "PASS",
+    "distinctTests": 13,
+    "passed": 13,
+    "failed": 0,
+    "report": {
+      "path": "production/freeroam-continuation-v266/canopy/unit-tests/report.json",
+      "sha256": "d67be96aa01dc1a36c35389e9e5a145fe3ff15238a61fa5bec8849e5599a08a6"
+    },
+    "finalReceipt": {
+      "path": "production/freeroam-continuation-v266/canopy/unit-tests/attempt-02.tap",
+      "sha256": "027b6baaaec1e3a7b35ffb95b439d6b64efab54a2cc6970d597b739d3d61d9b7"
+    },
+    "priorReceipt": {
+      "path": "production/freeroam-continuation-v266/canopy/unit-tests/attempt-01.tap",
+      "sha256": "be3bb8c09c6a56b962f5da41d9911c61b5c32b5fb12982c26e58b027c6a58636"
+    },
+    "countingRule": "Thirteen distinct tests, not the sum of repeated executions.",
+    "recordedMovement": {
+      "observedTicksAfterPickup": 238,
+      "recordedSegments": 142,
+      "finalTick": 672,
+      "singleOwnerAtEveryObservedTick": true,
+      "exactReplay": true,
+      "exactReplayWithoutEquipmentV265Marker": true
+    },
+    "authoredTrailRefusal": {
+      "nativeCarriedRefusalTick": 986,
+      "firstDiagnosticRefusedSweep": 19,
+      "approximateDistanceBetweenNativeRefusalAndDiagnosticEndpointWorld": 4,
+      "endpointIsNotClaimedSpatiallyBeforeRefusal": true,
+      "initialPositionIsDedicatedGeometryFixture": true
+    },
+    "localHelperMeasurement": {
+      "iterations": 200,
+      "elapsedMs": 57.9718670000002,
+      "localSweepLimit": 8,
+      "lookAheadWorld": 128,
+      "notGameFpsBenchmark": true,
+      "priorElapsedMs": 27.921519000000444
+    }
+  },
+  "browser": {
+    "status": "PASS",
+    "checks": [
+      "recorded-wide-route-has-carry-diagnostic-and-real-line",
+      "fresh-browser-exact-replay-and-recomputed-unsaved-diagnostic",
+      "real-placement-clears-carry-diagnostic-without-resource-change",
+      "labelled-geometric-trail-refusal-does-not-draw-a-verified-line",
+      "recorded-threshold-arrival-names-placement-before-entry",
+      "actual-threshold-placement-restores-pedestrian-entry-guidance"
+    ],
+    "distinctChecks": 6,
+    "captures": 4,
+    "assets": 43,
+    "allAssetsStatus200": true,
+    "errors": 0,
+    "sourceGraphEntriesRechecked": 860,
+    "sourceGraphMismatches": 0,
+    "browserVersion": "153.0.8010.0",
+    "finalReceipt": {
+      "path": "production/freeroam-continuation-v266/canopy/browser/latest-report.json",
+      "sha256": "e94a9f2abd745332ae8587cc2c6d4e2bdbc895d21b4a0dd474e1abf62463b081"
+    },
+    "finalAttemptReceipt": {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/report.json",
+      "sha256": "e94a9f2abd745332ae8587cc2c6d4e2bdbc895d21b4a0dd474e1abf62463b081"
+    },
+    "initialFailedAttempt": {
+      "receipt": {
+        "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-34-07.873Z/failure.json",
+        "sha256": "933af67b1e7c9afd1287cddf3c347343b5d1f07e7897bd3c405b981a54b5bfdf"
+      },
+      "reason": "A concurrent sparse-checkout update removed the baseline V15 trophies manifest before the final source-hash check. All six UI checks had completed; the attempt remains FAIL.",
+      "resolution": "The exact baseline manifest was restored, the sparse configuration was frozen, and the complete unmodified recipe was rerun successfully.",
+      "sourceGuardWeakened": false
+    }
+  },
+  "legacySourceIdentity": {
+    "status": "PASS",
+    "byteIdenticalFiles": 10,
+    "receipt": {
+      "path": "production/freeroam-continuation-v266/canopy/legacy-source-identity.json",
+      "sha256": "10ea1ab76c6d95f0e00c72f933823d4d0f30d90c2e5899025f42f42e19ffb200"
+    }
+  },
+  "visualReview": {
+    "status": "PASS_WITH_DOCUMENTED_LIMITS",
+    "receipt": {
+      "path": "production/freeroam-continuation-v266/canopy/visual-review.json",
+      "sha256": "7bf77eceaaf1310097557137a9c98ffa4b84cb03f574bcd59c10a10e9d41d5cc"
+    }
+  },
+  "lint": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": "npx eslint app/game/systems/homeworldCanopyNavigationV266.ts app/game/systems/homeworldNavigationCacheV263.ts app/game/HomeworldOpenWorldV225.tsx tests/canopy-navigation-v266.test.mjs tests/browser/canopy-navigation-v266.fixture.tsx scripts/qa-canopy-navigation-v266.mjs",
+    "note": "No ESLint diagnostics. npm emitted its existing http-proxy environment warning before ESLint."
+  },
+  "invariants": [
+    "No change to physics, movement commands, checkpoint schema, replay, ownership or historical four/five-argument cache output.",
+    "No diagnostic is serialized; resume recomputes it from physical state and the destination.",
+    "No automatic movement, alternate-route search, placement or interior entry.",
+    "No new source artwork, invented rear view, image-derived collision or 3D depth."
+  ],
+  "limits": [
+    "Existing V262 clearance remains a conservative 2D adaptation.",
+    "Only the proposed line is certified or refused; no exhaustive alternate-route search.",
+    "Standing side changes at route corners can conservatively reject a line that a different wider turn could pass.",
+    "The narrow-trail fixture is a dedicated geometric position, not a recorded trip from the capital.",
+    "Isolated Node helper timing is not a game FPS benchmark or a performance guarantee.",
+    "The sub-lot does not certify full campaign behavior, responsive UI, or artistic fidelity.",
+    "No commit, publication, deployment or merge was performed by this sub-agent."
+  ]
+}

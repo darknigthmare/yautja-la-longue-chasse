@@ -1,0 +1,71 @@
+{
+  "status": "PASS_WITH_DOCUMENTED_LIMITS",
+  "date": "2026-12-11",
+  "reviewMethod": "Direct visual inspection of each of the four final JPEGs, followed by SHA256 comparison with the final browser receipt.",
+  "browserReceipt": {
+    "path": "production/freeroam-continuation-v266/canopy/browser/latest-report.json",
+    "sha256": "e94a9f2abd745332ae8587cc2c6d4e2bdbc895d21b4a0dd474e1abf62463b081"
+  },
+  "captures": [
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/01-wide-carried-route.jpg",
+      "sha256": "7ea7f2558788487da6eee64517ad54c95c24b5f444c9e33b325995bf4541110a",
+      "hashMatchesReceipt": true,
+      "scene": "Recorded pickup and carried route on a wide road",
+      "observations": [
+        "The original carried harness and classic hunter are visible in the production scene.",
+        "The carry-specific checked-route message is readable in the left HUD; the destination panel identifies the wide test road.",
+        "The next-passage marker is visible and labelled 128 world units; the placement button remains available."
+      ],
+      "scope": "Native command replay from an isolated valid checkpoint; no user-campaign acquisition claim."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/02-placed-pedestrian-route.jpg",
+      "sha256": "ccaa592c16d8f30d6de334387fd9304f22ee008f1ec3162dda442ba57ca77be8",
+      "hashMatchesReceipt": true,
+      "scene": "Actual placement followed by pedestrian guidance",
+      "observations": [
+        "The Canopy is visibly parked beside the hunter, with its native access and carry point labels.",
+        "The carried-route diagnostic is absent; the ordinary pedestrian next-passage marker remains visible.",
+        "The UI reports the completed placement and offers the native carry or remount actions."
+      ],
+      "scope": "Placement was triggered through the production browser UI, with transport energy and condition unchanged."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/03-narrow-trail-refusal.jpg",
+      "sha256": "360948d503a4befa5c0003c0bb4335a3c18da7c2c2878d49533273deba9dc44d",
+      "hashMatchesReceipt": true,
+      "scene": "Dedicated authored-terrain narrow-trail fixture",
+      "observations": [
+        "The heading explicitly identifies a dedicated position on real terrain and does not claim a campaign journey to this location.",
+        "Both the carry hint and destination panel explain that this pedestrian line refuses the carried Canopy.",
+        "The ordinary destination marker remains, while no checked-route line or next-passage marker is shown."
+      ],
+      "scope": "The screenshot establishes the displayed refusal. Native movement refusal is separately verified by the unit test."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/04-threshold-placement-instruction.jpg",
+      "sha256": "48c90a9611f708e69d33d090c9c690cdb277904f22b31b8bd23bd685a0f101e3",
+      "hashMatchesReceipt": true,
+      "scene": "Recorded approach to the actual capital building threshold",
+      "observations": [
+        "The hunter and carried harness are visible outside the building.",
+        "The destination panel names the available Poser le Canopy action before pedestrian entry.",
+        "The native exterior threshold message also says that the carried harness cannot cross; the placement button is readable.",
+        "The central destination and building labels locally overlap the actor and marker rings. The new guidance panel and action remain readable."
+      ],
+      "scope": "The subsequent actual placement and return of the pedestrian entry instruction are verified in the browser report; no interior entry is claimed by this capture."
+    }
+  ],
+  "conclusions": [
+    "The new route and placement instructions are readable in the captured desktop viewport.",
+    "Refusal is not presented as a verified route; the independent destination marker remains intentionally visible.",
+    "Placement removes the carried-route hint and preserves ordinary pedestrian guidance."
+  ],
+  "limitations": [
+    "Desktop captures only; no responsive-layout certification.",
+    "Local overlap of existing central building, destination and actor labels at the threshold is documented above.",
+    "These images do not validate new anatomy, a rear view, 3D depth, sprite fidelity, or full-campaign behavior.",
+    "Visual review by the assistant is not an artistic approval by the user."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 262,
+  "status": "generated-unvalidated",
+  "sourceClass": "original-project-design",
+  "generator": "image_gen built-in",
+  "prompt": "Use case: precise-object-edit. Asset type: transparent game-sprite clean deck underlay for an original project vehicle, Mobile Forge V262. Input image is the edit target, the existing Mobile Forge V261 sprite. Preserve its exact 1536 by 1024 canvas, three-quarter left view, vehicle silhouette, original seat position, two handgrip controls and their control stalks, shield behind the seat, workshop, crane, furnace, lighting, texture and colors. Change only the two ribbed driver footrest plates in the lower-left cockpit and the little brackets directly supporting those plates: remove those two plates and their own short brackets, revealing a continuous matching metal cockpit floor beneath them. The affected original source region is approximately x=170..420, y=725..820. Keep the two handgrips and their separate upright control stalks; those are not footrest brackets. The cockpit floor should be a plausible original continuation of the adjacent visible worn metal deck, without new pedals, levers, rails, feet or characters. This newly drawn uncovered floor is original concept art, not recovered canonical geometry. No changes to the cargo/workshop or other vehicle features. Keep the whole vehicle in precisely the same location and scale so this can be used as a registered local underlay. Actual transparent background outside the vehicle; no solid backdrop, no scene, no text, no labels, no border.",
+  "transparentBackgroundRequested": true,
+  "sourceDimensions": [
+    1536,
+    1024
+  ],
+  "outputSha256": "a339f9142cd3d4d49fcd5efe5b855a17345270475367a3fe86d0298ef21ac080",
+  "zeroAlphaPixels": 646908,
+  "generatedOriginal": "/workspace/scratch/56aaaa6e9a3c/generated_images/exec-f19d636a-0722-428c-bd7e-b14f6f54fcaf.png",
+  "sourceCopy": "art-source/mobility/utility-v262/mobile-forge-floor-r1.png",
+  "publicCopy": "/game/mobility/utility-v262/mobile-forge-floor-r1.png",
+  "references": [
+    {
+      "source": "art-source/mobility/utility-v261/mobile-forge-r1.png",
+      "sha256": "4ca1b378d0e992c4fdea17838f02a573c12aeba2282a5856a6a82ef900635dc3"
+    }
+  ],
+  "scope": "Only newly exposed local cockpit-floor regions under moving V261 footplates; never the full replacement vehicle.",
+  "pixelOperations": "Source and public copies are byte-identical to the generated output. No manual raster retouch, recolour or alpha extraction.",
+  "limits": [
+    "Original project creation; no 1:1 franchise certification.",
+    "Human artistic validation remains open.",
+    "V261 source PNGs and their provenance remain intact."
+  ]
+}

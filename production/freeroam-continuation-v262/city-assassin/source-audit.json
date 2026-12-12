@@ -1,0 +1,215 @@
+{
+  "version": 262,
+  "reviewedOn": "2026-12-10",
+  "baseCommit": "b5cb5c33639149f855026dbd75b780198a94449a",
+  "remoteReviewRef": "4a52cf14",
+  "scope": "Targeted continuation after V261: one exact existing City PHG source link, recent archive candidates, and a primary MPC reference. No new generation, pixel editing, figure reclassification or Super-to-Assassin relabelling.",
+  "city": {
+    "referenceId": "v182-illfonic-gauntlet-city-hunter-97-wrist-launcher",
+    "existingModelId": "city-wrist-launcher-phg",
+    "existingSourceReferenceId": "v275-city-wrist-launcher-phg-reference",
+    "assetPath": "public/assets/produced-arsenal/city-wrist-launcher-phg.png",
+    "assetSha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+    "masterCount": 1,
+    "modularKit": false,
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "directPixelInspection": "Existing 1774×887 transparent master opened: one wrist housing, a raised fin and a rectangular forward aperture. No second view or separated joint parts supplied.",
+    "immutableRegistration": {
+      "pivot": {
+        "x": 850,
+        "y": 530
+      },
+      "muzzle": {
+        "x": 1650,
+        "y": 448
+      },
+      "anchor": "wrist-cannon",
+      "longSideRigPx": 80
+    },
+    "sourceImageUrl": "https://forum.predator.illfonic.com/uploads/default/original/2X/f/f357dab2e35247f0b5984b675ccb8939436bab0b.png",
+    "primaryIdentityEvidence": [
+      {
+        "url": "https://blog.playstation.com/2020/07/17/july-free-update-comes-to-predator-hunting-grounds/",
+        "publisher": "IllFonic design director on PlayStation Blog",
+        "observation": "The City Hunter DLC explicitly includes Classic Combistick and Wrist Launcher. This verifies equipment identity, not fidelity of the generated master."
+      },
+      {
+        "url": "https://forum.predator.illfonic.com/t/patch-1-16/12536",
+        "publisher": "IllFonic official patch notes",
+        "observation": "Names Wrist Launcher as gear and the City Hunter Combistick as a weapon skin variant; no new model counted for a recolour."
+      }
+    ],
+    "excludedCrossLinks": [
+      "assassin-wrist-cannon-neca",
+      "city-plasma-caster",
+      "city-neca-short-mount-study-v261",
+      "city-net-launcher",
+      "NECA combistick borrowed for PHG"
+    ],
+    "shoulderSources": {
+      "hcg": "Preserved V259/V260 identity and generic working support; no new dedicated canonical mount source recovered.",
+      "necaStudy": "Preserved V261 three-quarter generated study and fixed source pieces; no lateral edit retried.",
+      "newProfileSource": false
+    }
+  },
+  "assassin": {
+    "currentCatalogue": {
+      "bodyOwners": 83,
+      "parts": 2460,
+      "accessoryCollections": 7,
+      "assassinNamedOwners": 0
+    },
+    "currentProfile": "assassin-upgrade-screen",
+    "currentAppearance": "Explicit incomplete Super proxy; no distinct modular anatomy linked.",
+    "statusesRechecked": [
+      {
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/4a52cf14/production/user-body-observations-20261208/assassin/generation-status.json",
+        "gitBlobSha": "7395c7d09c48e9667c5f2ca89f94b11287e40e15",
+        "status": "not-produced",
+        "attempts": 1
+      },
+      {
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/4a52cf14/dlc/the-predator-2018/production/art/recovery-20261205/attempts.json",
+        "gitBlobSha": "58b87669713bf6c2b022a12301bc0e9e5b77b3e4",
+        "status": "rejected-Upgrade-and-blocked-correction-recorded"
+      },
+      {
+        "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/4a52cf14/dlc/the-predator-2018/production/art/lot-02-film-correction/FILM_FIDELITY_GATE.json",
+        "gitBlobSha": "e73b427511fc5cdd1e041ae9a12e2e63bd102bef",
+        "status": "block-all-unapproved-film-art",
+        "approvedAssetPaths": []
+      }
+    ],
+    "primaryMpcReference": {
+      "url": "https://www.mpcvfx.com/en/filmography/predator/",
+      "publisher": "MPC",
+      "observation": "The creator describes its Character Lab modelling, sculpting, texturing and animation of the Upgrade. This is primary production evidence, not delivery of a modular body or reusable meshes.",
+      "pageTextRead": true,
+      "imageBodiesReceivedLocally": 0,
+      "pixelReviewClaimed": false,
+      "downloadObservation": "Three advertised media.mpcvfx.com still downloads returned empty bodies locally. No empty file is integrated or offered as visual evidence.",
+      "runtimeIntegrated": false
+    },
+    "newAdmissibleCompleteKitFound": false,
+    "rejectedCandidatesReused": false,
+    "newGenerationRequests": 0,
+    "alternativeGeneratorUsed": false,
+    "conclusion": "The reviewed recent archive paths and two targeted ZIPs add no admissible complete Assassin anatomy. V261 anatomy/leg/head/source limitations remain open."
+  },
+  "archives": [
+    {
+      "branch": "archive/gpt-customisation-originals-20261210-lot01",
+      "commit": "ef015fcfab5187f4b0600090f4ac08fc634d4c2b",
+      "treeEntries": 14,
+      "truncated": false,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/ef015fcfab5187f4b0600090f4ac08fc634d4c2b",
+      "inspection": "Full recursive tree; source inventories read where listed. Pixel completeness is not inferred from filenames.",
+      "memberManifest": {
+        "path": "lot01-validation-public.json",
+        "gitBlobSha": "3ce9acc7520ab61cd394d07afb1ec5574b3edfac",
+        "memberCount": 32,
+        "imageCount": 13,
+        "imageMembers": [
+          {
+            "path": "sprites/jungle-wrist-computer-closed.png",
+            "sha256": "18a65722fc939e6d773c3a0d1c3bee109d1a7c921b2ef5e0ecd32dfb27ff803e"
+          },
+          {
+            "path": "sprites/jungle-shoulder-left.png",
+            "sha256": "127014fec50b45b5fa43c3876b8c43d4d9872ff0f8f091fdc6896be5c1627b56"
+          },
+          {
+            "path": "sprites/jungle-shoulder-right.png",
+            "sha256": "d5aa01a1bb90216e4bfd262ad58357267553b0b83f2038c1dc47d025bc42eac0"
+          },
+          {
+            "path": "sprites/jungle-shin-guard-right.png",
+            "sha256": "6cf9511daa22f8bfbe8ad6c4cec6c226370dc902a47ef0e0daa164de92609215"
+          },
+          {
+            "path": "sprites/jungle-thigh-plate-right.png",
+            "sha256": "d09cb6008732083d60c22e37f31b0743fdba4198218873d613766acc16436246"
+          },
+          {
+            "path": "sprites/feral-backpack.png",
+            "sha256": "dadc1564d4125b3106a416d87eadcae90c34c5800a25453478fbd9c8b4912b87"
+          },
+          {
+            "path": "sprites/feral-shield-deployed.png",
+            "sha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8"
+          },
+          {
+            "path": "sprites/feral-shield-cuff-folded.png",
+            "sha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3"
+          },
+          {
+            "path": "sprites/feral-waist-front-plates.png",
+            "sha256": "3f4e8d53a95b0f79696cab372c48bad0b0d97e3682402437c50d37a1d73c2378"
+          },
+          {
+            "path": "sprites/jungle-thigh-plate-right-r2.png",
+            "sha256": "bb679855144cea5521ef9befa7cbc8649acb4d7293ce0ec62795a96b0f16ab14"
+          },
+          {
+            "path": "sprites/jungle-wrist-computer-closed-r2.png",
+            "sha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804"
+          },
+          {
+            "path": "sprites/jungle-shin-guard-right-r2.png",
+            "sha256": "306c64e6e02d9d41377792817fd3ad1ef97d3d44e5e4fb5e3f603710b5190428"
+          },
+          {
+            "path": "sprites/jungle-shoulder-left-r2.png",
+            "sha256": "5ee47eb9598bf4c6d0899722fc6b86afa2c16f111b5d9b5a12878f80b1b28c9e"
+          }
+        ],
+        "observation": "Thirteen named Jungle/Feral sprites; no named City cannon profile or Assassin anatomy. Archive not reconstructed for this inspection."
+      }
+    },
+    {
+      "branch": "archive/gpt-local-files-20261210",
+      "commit": "bfdd6a760ce9baf447890c15c4cdf336aca91bcf",
+      "treeEntries": 50,
+      "truncated": false,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/bfdd6a760ce9baf447890c15c4cdf336aca91bcf",
+      "inspection": "Full recursive tree; source inventories read where listed. Pixel completeness is not inferred from filenames.",
+      "manifests": [
+        {
+          "path": "MANIFEST.json",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/bfdd6a760ce9baf447890c15c4cdf336aca91bcf/MANIFEST.json",
+          "gitBlobSha": "5dcd49dbebc3c3bee542ea64cdccd2321c1fe23a",
+          "recordCount": null
+        },
+        {
+          "path": "standalone-manifest.json",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/bfdd6a760ce9baf447890c15c4cdf336aca91bcf/standalone-manifest.json",
+          "gitBlobSha": "13b77f225208dd5a4b0cf832de27e7b8060c3bec",
+          "recordCount": 145
+        },
+        {
+          "path": "saved-files-restore-manifest.json",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/bfdd6a760ce9baf447890c15c4cdf336aca91bcf/proofs/saved-files-restore-manifest.json",
+          "gitBlobSha": "d382e752a5a18203167a2a74916d73a25e744ee4",
+          "recordCount": 465
+        },
+        {
+          "path": "MANIFEST.json",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/bfdd6a760ce9baf447890c15c4cdf336aca91bcf/complements/20261210-095555/MANIFEST.json",
+          "gitBlobSha": "e67dfc42a59f9d0a48f101897a3e77ac03089a6a",
+          "recordCount": 423
+        }
+      ],
+      "zipInspection": "archive-zip-inspection.json"
+    },
+    {
+      "branch": "archive/local-files-20261209",
+      "commit": "d2f234c50900e2d17a032832e235c2102e048649",
+      "treeEntries": 1212,
+      "truncated": false,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/d2f234c50900e2d17a032832e235c2102e048649",
+      "inspection": "Full recursive tree; source inventories read where listed. Pixel completeness is not inferred from filenames."
+    }
+  ],
+  "scopeLimit": "This is a bounded examination of the listed branches, manifests and ZIPs, not an exhaustive pixel review of every historical branch or archive."
+}

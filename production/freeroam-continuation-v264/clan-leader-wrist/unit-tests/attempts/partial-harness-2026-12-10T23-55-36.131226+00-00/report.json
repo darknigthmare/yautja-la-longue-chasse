@@ -1,0 +1,9 @@
+{
+  "status": "FAIL",
+  "tests": 5,
+  "pass": 3,
+  "fail": 2,
+  "reason": "Historical harness still omitted the production muzzle-flash helper; no production failure or assertion change.",
+  "testSourceSha256": "f3129fd52c09c2161f5e20a1446ecbf012c97e58cd1be0cea3d32cff2d237e2b",
+  "tapSha256": "a5fc6fe7bf324588d95fa7372a04e046b95146edd4d2e397fb68d27b613f7541"
+}

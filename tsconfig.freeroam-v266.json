@@ -1,0 +1,29 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": []
+  },
+  "include": [],
+  "files": [
+    "node_modules/next/types/global.d.ts",
+    "types/clan-war-v120-css.d.ts",
+    "app/game/HomeworldOpenWorldV225.tsx",
+    "app/game/UtilityAvailabilityV265.tsx",
+    "app/game/UtilityCrewWorkshopV263.tsx",
+    "app/game/hunterHeadArtV62.ts",
+    "app/game/systems/homeworldCanopyNavigationV266.ts",
+    "app/game/systems/homeworldNavigationCacheV263.ts",
+    "app/game/systems/homeworldUtilityWorkV263.ts",
+    "app/game/systems/mobility/ledger.ts",
+    "app/game/HuntCanvas.tsx",
+    "app/game/HomeworldModularHunter.tsx",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/homeworldTraversalAvatarV246.ts",
+    "app/game/pitFighterRendering.ts",
+    "app/game/pitPersonalFighterArt.ts",
+    "tests/browser/canopy-navigation-v266.fixture.tsx",
+    "tests/browser/utility-maintenance-v266.fixture.tsx",
+    "tests/browser/young-limb-clipping-v266.fixture.tsx"
+  ]
+}

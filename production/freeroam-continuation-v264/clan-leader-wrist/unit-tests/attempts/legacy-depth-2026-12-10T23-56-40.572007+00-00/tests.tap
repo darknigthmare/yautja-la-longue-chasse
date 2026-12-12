@@ -1,0 +1,57 @@
+TAP version 13
+# Subtest: anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit
+ok 1 - anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit
+  ---
+  duration_ms: 50.719896
+  type: 'test'
+  ...
+# Subtest: both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms
+not ok 2 - both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms
+  ---
+  duration_ms: 32.689626
+  type: 'test'
+  location: '/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:190:1'
+  failureType: 'testCodeFailure'
+  error: 'viper-wrist-gauntlet-left-neca: forearm depth'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:211:16)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters
+ok 3 - complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters
+  ---
+  duration_ms: 437.523418
+  type: 'test'
+  ...
+# 128 equipped caster cases, 384 part matrices; both body painters, both facings, four poses, two aim angles
+# Subtest: inspection shows each model's actions and computed upgrade values, including distinct Viper wrists
+ok 4 - inspection shows each model's actions and computed upgrade values, including distinct Viper wrists
+  ---
+  duration_ms: 12.201522
+  type: 'test'
+  ...
+# Subtest: support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions
+ok 5 - support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions
+  ---
+  duration_ms: 10.393722
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2742.76902

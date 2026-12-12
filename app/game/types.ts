@@ -349,8 +349,14 @@ export interface HunterAppearance {
   armorStyleId: HunterArmorStyleId;
   /** V181: franchise reference ids per slot, saved separately from real rendered parts. */
   officialSelectionsV181?: HunterOfficialSelectionsV181;
+  /** Independent archived knee-guard sources; cosmetic, optional and normalised. */
+  kneeGuardsV259?: import("./hunterKneeGuardsV259").HunterKneeGuardSelectionsV259;
   /** Stable produced model IDs, independent of image revisions and gameplay unlocks. */
   producedArsenalSelections?: Partial<Record<WeaponId | GearId, string>>;
+  /** Explicit socket choice for the same Clan Leader item; absent preserves its historical left wrist. */
+  clanLeaderTentacleMountV264?: "right";
+  /** Explicit upper-chest socket; no old reference alone activates this adaptation. */
+  clanLeaderTentacleMountV265?: import("./hunterClanLeaderTentacleV265").ClanLeaderShoulderMountV265;
   /** User-reference character and replaceable parts; cosmetic only, normalized by save.ts. */
   userVariant?: import("./userHunterVariants").UserHunterVariantSelection;
   /** V180: options additionnelles, jamais de nouveaux sprites certifiés sans contrôle artistique. */

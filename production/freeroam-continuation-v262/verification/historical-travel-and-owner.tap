@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: real world owner deploys, holds open at zero speed, folds while parked and reverses continuously on remount
+ok 1 - real world owner deploys, holds open at zero speed, folds while parked and reverses continuously on remount
+  ---
+  duration_ms: 10.100156
+  type: 'test'
+  ...
+# Subtest: world owner freezes at the paused simulation tick and snaps correctly for reduced motion and rewind
+ok 2 - world owner freezes at the paused simulation tick and snaps correctly for reduced motion and rewind
+  ---
+  duration_ms: 2.68942
+  type: 'test'
+  ...
+# Subtest: two actual world canvases retain independent owner states and model switches clear the prior cache
+ok 3 - two actual world canvases retain independent owner states and model switches clear the prior cache
+  ---
+  duration_ms: 0.985377
+  type: 'test'
+  ...
+# Subtest: V238 compatibility: unchanged V237 setups reproduce complete pre-change state fingerprints
+ok 4 - V238 compatibility: unchanged V237 setups reproduce complete pre-change state fingerprints
+  ---
+  duration_ms: 2655.153636
+  type: 'test'
+  ...
+# Subtest: V238 recording: bit64 requires the full opt-in, keeps dog bits distinct and respects existing record caps
+ok 5 - V238 recording: bit64 requires the full opt-in, keeps dog bits distinct and respects existing record caps
+  ---
+  duration_ms: 60.021186
+  type: 'test'
+  ...
+# Subtest: V238 resume: a complete drive/walk/return sequence preserves the exact state and parked latch across storage reload
+ok 6 - V238 resume: a complete drive/walk/return sequence preserves the exact state and parked latch across storage reload
+  ---
+  duration_ms: 4652.806444
+  type: 'test'
+  ...
+# Subtest: V238 resources: pedestrian rest and repeated boarding preserve injuries, separate heat and never refill the vehicle
+ok 7 - V238 resources: pedestrian rest and repeated boarding preserve injuries, separate heat and never refill the vehicle
+  ---
+  duration_ms: 125.252223
+  type: 'test'
+  ...
+# Subtest: V238 guards: speed, mount-only passages, dangerous ground and absent transports refuse switching
+ok 8 - V238 guards: speed, mount-only passages, dangerous ground and absent transports refuse switching
+  ---
+  duration_ms: 217.893776
+  type: 'test'
+  ...
+# Subtest: V238 actions: F owns simultaneous E, loaded cargo blocks dismounting, and parked cargo cannot be carried by the pedestrian
+ok 9 - V238 actions: F owns simultaneous E, loaded cargo blocks dismounting, and parked cargo cannot be carried by the pedestrian
+  ---
+  duration_ms: 77.795892
+  type: 'test'
+  ...
+# Subtest: V238 return: proximity alone never permits boarding through a parked body or a real terrain barrier
+ok 10 - V238 return: proximity alone never permits boarding through a parked body or a real terrain barrier
+  ---
+  duration_ms: 87.484892
+  type: 'test'
+  ...
+# Subtest: V238 settlement: returning while on foot applies only the original vehicle resources and driven distance once
+ok 11 - V238 settlement: returning while on foot applies only the original vehicle resources and driven distance once
+  ---
+  duration_ms: 917.735306
+  type: 'test'
+  ...
+# Subtest: V238 mount ledger: walking beside a parked mount adds no ridden fatigue or distance-derived bond
+ok 12 - V238 mount ledger: walking beside a parked mount adds no ridden fatigue or distance-derived bond
+  ---
+  duration_ms: 3326.540628
+  type: 'test'
+  ...
+# Subtest: V238 checkpoint compatibility: old road outings remain unmodified and unknown mobility revisions are preserved but refused
+ok 13 - V238 checkpoint compatibility: old road outings remain unmodified and unknown mobility revisions are preserved but refused
+  ---
+  duration_ms: 37.307534
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 27761.445287

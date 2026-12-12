@@ -1,0 +1,20 @@
+{
+  "status": "INCOMPLETE_NO_RESULT",
+  "cause": "Historical ENOSPC attempt wrote no JSON bytes. Exact empty byte streams retained with .empty suffix so they are not advertised as valid JSON reports.",
+  "files": [
+    {
+      "originalName": "seed.json",
+      "preservedAs": "seed.json.empty",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "originalName": "failure.json",
+      "preservedAs": "failure.json.empty",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "renamedAt": "2026-12-10T15:30:21.933803+00:00",
+  "noRunResultReconstructed": true
+}

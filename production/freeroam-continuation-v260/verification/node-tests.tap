@@ -1,0 +1,116 @@
+{"configurations":1926,"appearances":107,"worstHand":0.00000948562406761216,"worstFoot":8.038873388460929e-14,"worstSupportShiftAtZoom1":4.624427751760227}
+✔ resume is already deployed or parked; idle never retracts an occupied glider (1.364823ms)
+✔ mount, pause, reversal and rewind follow the simulation tick without mutating state (0.94824ms)
+✔ reduced motion, foreign model and invalid clocks cannot leak a prior transition (0.205888ms)
+✔ four recovered PNGs are unchanged and blend weights keep a complete silhouette (6.939992ms)
+✔ one failed or wrong-sized image retains the legacy assembly as one complete unit (0.254952ms)
+✔ the suspended harness fits every registered body without stretching its bones (8850.694122ms)
+{"configurations":9630,"appearances":107,"adjustedConfigurations":4760,"maximumPasses":1,"worstHandError":0.00000999228254424098,"worstOriginalErrorAtZoom1":10.146655253665264,"maximumAdjustmentAtZoom1":10.607431238938355,"worstFootError":5.1237965343830035e-14}
+✔ only five previously drawn command stations opt into the original adjustable endpoints (3.854884ms)
+✔ fitted hands, source requests and rigid anatomy across every body, build, heading, speed and zoom (52797.888046ms)
+✔ reduced motion is stable, mirror controls remain symmetric and opted-out vehicles are unchanged (195.996296ms)
+✔ four calibrated stations retain exact source pixels and never accept the wrong transport kind (931.077574ms)
+✔ standing feet stay on the deck and seated pelvis stays on the cushion across authored bodies and both headings (14212.139487ms)
+✔ standing balance follows actual stature and freezes with reduced motion (3.554213ms)
+{"configurations":1818,"appearances":101,"worstFootError":4.0194366942304644e-14,"worstHandError":5.6871505617685205,"worstHandCase":{"modelId":"escape_orb","appearanceId":"series03-narin-twin-cannon","heading":0,"speed":200,"distance":137,"errors":{"saddle":2.842170943040401e-14,"handFront":0.13754349269691793,"handBack":5.6871505617685205,"footFront":1.4210854715202004e-14,"footBack":0}}}
+✔ three observed seats retain exact source images, source roles and four unresolved driver stations (570.00256ms)
+✔ three new seats keep contacts and limb lengths for 67 appearances, two directions and three speeds (5086.121691ms)
+✔ actual renderer clips all occupant passes, restores state and puts glass patches after hands (1.936078ms)
+✔ previous stations preserve their pass order and closed cabins still have no exterior rider (1.012486ms)
+{"configurations":1926,"appearances":107,"worstContactError":0.000009662939684484987,"worstFootAndSeatError":5.818755025955795e-14,"worstSupportDisplacementAtZoom1":17.557753149705867}
+✔ Deployment Skiff uses the observed passenger seat with unchanged source and ownership (92.375581ms)
+✔ adjustable rests retain source distances, all anatomy and the seat across every body, build, heading and zoom (8145.930703ms)
+✔ the short-leg failure is detected without the declared rest adaptation, while prior stations opt out (69.009066ms)
+✔ real renderer draws the passenger before restraints and links each adjusted foot to its unchanged source socket (1.152506ms)
+✔ missing stations do not paint a fictitious driver in the cargo cage or workshop (0.532167ms)
+✔ City's new catalogue row resolves its existing cannon, never Jungle or the separate blast accessory (1.522268ms)
+✔ the preserved City master and two fixed pieces retain their source identities and have no claimed City mount (117.063548ms)
+✔ the actual catalogue action survives save normalization without changing body, inventory or loadout (12.622006ms)
+✔ a source-only choice does not equip City, invalid alternatives are rejected and campaign acquisition still gates equip (0.625106ms)
+✔ nine historical source records expose eight exact existing models without replacing their provenance (1.620036ms)
+✔ the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes (25.493364ms)
+✔ reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition (0.798375ms)
+✔ duplicate or stale source registrations fail closed without borrowing a similarly named model (0.408962ms)
+✔ the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha (1776.601413ms)
+✔ current coverage removes nine missing references without inventing models or completing absent views (3.682404ms)
+✔ 44 historical references expose exact registered equipment or the explicitly mounted Golden Angel sheath (1319.305381ms)
+✔ every linked model survives save normalization with the existing body, inventory and loadout intact (49.648429ms)
+✔ Warrior's axe and flail remain explicit alternatives and can restore a changed model (0.391576ms)
+✔ a source-only action and invalid cross-source models never choose a first matching weapon (0.32077ms)
+✔ an unregistered sheath is not promoted by its role alone (0.21356ms)
+✔ the explicit Emissary #2 appearance preserves the historical #1 default and uses the existing rifle equip gate (1.209511ms)
+✔ the Emissary #2 grip and launch point lie on the inspected retained source pixels (41.543274ms)
+✔ folded and deployed references share one model without forcing its pose or adding duplicate inventory (0.608821ms)
+✔ selecting a locked family's art does not bypass the existing campaign equip gate (0.270305ms)
+✔ coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies (3.712909ms)
+✔ real attached models keep their existing owner and never occupy a generic hip or back carry slot (3.070748ms)
+✔ the real mounted renderer keeps exactly one attached presentation across far, near and grip passes (283.605113ms)
+✔ native aim compensates real articulated hand rotation while preserving grip, scale and reflection (4.165577ms)
+✔ the actual DOM and Canvas agree on native firing axes and exact grips on both sides (575.239187ms)
+ℹ 23 installed native models, including every historical firearm and grapple
+✔ each produced rifle fires from its visible native launch point across aim, facing and body scale (46.170878ms)
+ℹ 18 installed firearms tested across aim, facing and body scale
+✔ City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces (462.689249ms)
+ℹ 108 actual DOM/Canvas poses across three morphologies, both facings, three aims and two scales
+✔ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (19.240143ms)
+ℹ 41 native shoulder cannons with authored muzzles
+✔ complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming (7707.014444ms)
+ℹ 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+✖ the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports (2.960092ms)
+✖ only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks (3.153031ms)
+✔ Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin (180.911194ms)
+✔ native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig (94.940269ms)
+✔ compact modular cannon aiming and real climb shots use the moving barrel (26.615436ms)
+ℹ 64 compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction
+✔ a worn custom biomask acquires the real caster lock even if the historical mask was absent (1.131444ms)
+✔ the grappling hook still launches from the rendered hand (0.6277ms)
+✔ rifle targeting agrees with the native muzzle rendered after the aim update (9.087345ms)
+✔ a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change (76.464017ms)
+ℹ 320 final trajectories; maximum pointer-ray error 0.00022784913893729582 px (scout-long-range-blaster-neca:from1:to-1:range90:y30)
+✔ the authored legacy bow aim convention remains unchanged in both renderers (22.992202ms)
+✔ the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot (67.922539ms)
+✔ wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged (0.631745ms)
+✔ the mounted cannon follows the resting/climbing/extracting arm instead of residual aim (20.530657ms)
+✔ the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly (67.193027ms)
+✔ the installed recon drone assembly preserves every native part and its whole-master fallback (0.980979ms)
+✔ the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown (3.401352ms)
+✔ the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting (14.410765ms)
+✔ a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact (1.16259ms)
+✔ Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle (1.15567ms)
+{"nativeBodies":6,"modularBodies":83,"maskAndEquipmentHidden":true}
+✔ all six native anatomies retain complete head, dreads and grip hands without armour, mask or net (12.764079ms)
+✔ every modular body keeps all anatomy slots and bare hands after hiding its gloves and other equipment (2550.175332ms)
+ℹ tests 70
+ℹ suites 0
+ℹ pass 68
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128043.248734
+
+✖ failing tests:
+
+test at tests/produced-arsenal-aim.test.mjs:452:1
+✖ the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports (2.960092ms)
+  ReferenceError [Error]: readyHuntOfficialEquipmentV258 is not defined
+      at Object.drawUserHunterInHunt (evalmachine.<anonymous>:381:31)
+      at TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-aim.test.mjs:469:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/produced-arsenal-aim.test.mjs:487:1
+✖ only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks (3.153031ms)
+  ReferenceError [Error]: readyHuntOfficialEquipmentV258 is not defined
+      at Object.drawUserHunterInHunt (evalmachine.<anonymous>:381:31)
+      at TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-aim.test.mjs:510:28)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

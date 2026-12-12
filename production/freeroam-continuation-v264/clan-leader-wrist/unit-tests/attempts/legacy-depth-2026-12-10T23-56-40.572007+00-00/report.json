@@ -1,0 +1,9 @@
+{
+  "status": "FAIL",
+  "tests": 5,
+  "pass": 4,
+  "fail": 1,
+  "reason": "Historical Viper DOM assertion read a part-local z-index as if it were the whole assembly depth; V263 uses an integer stacking-context wrapper. Preserve the forearm-depth assertion by inspecting the actual parent group, plus authored integer depths of each part.",
+  "testSourceSha256": "2ebbdd7f9cf8fda62687a4e331a3abc6a863d5185410e1fad524516a9ef31769",
+  "tapSha256": "199f96dac86031bd03d14ec43c8097873e6c8e4b33c73384e89f3b64fe91c66b"
+}

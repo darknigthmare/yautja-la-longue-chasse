@@ -1,0 +1,21 @@
+{
+  "version": 258,
+  "referenceId": "v185-feral-prey-screen-gadget-feral-camo-reveal-dispositif-medical",
+  "source": {
+    "assetId": "feral-camo-medical-device",
+    "src": "/assets/produced-arsenal/feral-camo-medical-device.png",
+    "width": 1322,
+    "height": 1190,
+    "sha256": "b75942cef966d533ff78bf092fc8dfcc35f79646b09bb8a4ef6bf1f8529736dd",
+    "grip": { "x": 625, "y": 578 },
+    "contact": { "x": 630, "y": 850 }
+  },
+  "mount": {
+    "gripToContactRigPx": 22.47220505424423,
+    "owner": "handFront",
+    "phaseOwner": "PlayerState.medicompTreatment"
+  },
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "note": "Instrument de figurine existant, appliqué comme variante cosmétique du soin du jeu. Le repère inférieur est un bord visible, pas une aiguille ou un mécanisme canonique déduit. Image rigide sans pièce inventée ni déformation. Le geste et la trousse restent une adaptation originale."
+}

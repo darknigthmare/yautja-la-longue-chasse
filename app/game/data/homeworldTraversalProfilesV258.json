@@ -1,0 +1,52 @@
+{
+  "version": 258,
+  "status": "source-registered-not-art-certified",
+  "provenance": "Reprise du 10 décembre 2026 depuis les images suivies dans main. Les coordonnées désignent les surfaces visibles des fichiers existants, conservés octet pour octet. La largeur d'affichage est un réglage de composition ; elle ne certifie pas une dimension canonique.",
+  "profiles": [
+    {
+      "id": "hunt_deployment_skiff",
+      "kind": "vehicle",
+      "role": "occupant",
+      "src": "/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+      "sourceDimensions": [1536, 1024],
+      "sourceSha256": "117d55d89029fc89f6ac3910154258903129654e94ca4bbc87b566523d616cc8",
+      "width": 420,
+      "posture": "seated",
+      "adjustableFootrests": true,
+      "station": [944, 513],
+      "hands": [[1020, 478], [884, 449]],
+      "feet": [[845, 583], [793, 553]],
+      "footY": 0.06,
+      "facesRight": false,
+      "foreground": [
+        [[1022, 410], [1058, 413], [1081, 438], [1067, 507], [1036, 531], [1016, 513]],
+        [[856, 453], [880, 425], [897, 433], [874, 506], [846, 524]],
+        [[887, 523], [941, 535], [996, 530], [1000, 549], [938, 555], [886, 543]],
+        [[713, 592], [851, 550], [944, 562], [965, 599], [843, 641], [728, 662]]
+      ],
+      "interiorClip": [],
+      "reflections": [],
+      "contactProvenance": {
+        "station": "visible-near-front-passenger-seat-cushion",
+        "hands": "visible-passenger-restraint-rails-not-flight-controls",
+        "feet": "visible-deck-ahead-of-the-passenger-seat-with-fitted-rests",
+        "foreground": "unchanged-seat-restraint-seat-rim-and-near-hull-pixels"
+      },
+      "notes": "Le personnage est assis à la place du chasseur passager de la rangée avant, côté proche. Les mains tiennent les montants de retenue ; ils ne sont pas rebaptisés commandes de pilotage. Les repose-pieds réglables sont une adaptation originale de présentation : leurs liaisons retournent aux deux repères de pont visibles, et leur déplacement est conservé dans le diagnostic. Le poste du pilote séparé reste absent du dessin. Aucun pilote PNJ, siège supplémentaire, changement d'acquisition ou nouvelle conduite n'est ajouté par ce raccord de présentation."
+    }
+  ],
+  "remainingUncalibrated": [
+    {
+      "id": "grand_trophy_hauler",
+      "reason": "Les arches, treuils et plateforme de cargaison n'identifient pas le poste séparé du pilote. Il faut produire une vue où ce poste, ses commandes et ses appuis sont visibles avant de le raccorder."
+    },
+    {
+      "id": "mobile_forge",
+      "reason": "Le dessin représente l'atelier des artisans ; la place près du bras de forge ne constitue pas une preuve de poste conducteur. La cabine ou le poste de conduite distinct reste à dessiner."
+    },
+    {
+      "id": "trophy_thief_sled",
+      "reason": "La source montre une cage de chargement, sans siège ni appuis de conducteur. Aucun personnage n'est calibré à l'intérieur de cette cage comme s'il s'agissait du pilote."
+    }
+  ]
+}

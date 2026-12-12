@@ -1,0 +1,19 @@
+
+/workspace/scratch/56aaaa6e9a3c/yautja-modular/scripts/qa-canopy-carry-ui-v262.mjs
+  70:3  error  Do not assign to the variable `module`. See: https://nextjs.org/docs/messages/no-assign-module-variable  @next/next/no-assign-module-variable
+
+/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/browser/canopy-carry-v262.fixture.tsx
+  52:25  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/browser/canopy-carry-v262.fixture.tsx:52:25
+  50 |     enterFlight: (nextBody: HunterAppearance['bodyMorphId']) => { setBody(nextBody); setMode('flight'); },
+  51 |   };
+> 52 |   Object.assign(window, { canopyCarryUiV262: qa });
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^ Passing a ref to a function may read its value during render
+  53 |   return <main style={{ background: '#14221b', color: '#e5e9d8', minHeight: '100vh', padding: 18 }}>
+  54 |     <h1 style={{ margin: '0:0 6px', font: '600 22px system-ui' }}>Canopy V262 · {mode === 'carry' ? 'portage, interactions et reprise enregistrée' : 'scène de vol contrôlée'}</h1>
+  55 |     <p style={{ margin: '0:0 14px', font: '14px system-ui' }}>  react-hooks/refs
+
+✖ 2 problems (2 errors, 0 warnings)

@@ -1,0 +1,15 @@
+{
+  "startedAt": "2026-12-10T08:27:54.687353+00:00",
+  "command": [
+    "node",
+    "--max-old-space-size=8192",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "-p",
+    "tsconfig.freeroam-v258.json"
+  ],
+  "exitCode": 0,
+  "seconds": 45.501,
+  "configSha256": "ead40190d903321ee054ebce42640c6861f3d4a6502bdda61077e850357033da",
+  "scope": "Projet ciblé composants modulaires et leurs dépendances transitives; pas build Next complet"
+}

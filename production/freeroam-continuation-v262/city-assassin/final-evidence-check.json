@@ -1,0 +1,32 @@
+{
+  "version": 262,
+  "checkedAt": "2026-12-10T15:35:36.760Z",
+  "status": "PASS",
+  "report": {
+    "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/report.json",
+    "bytes": 241985,
+    "sha256": "f20f095171738416f9c464b5f1865f0427b5352e8820815a64250a92706e68c5"
+  },
+  "method": "Recompute SHA-256 from the working tree for every source and screenshot. Assets use public URL bytes from the working tree, falling back only to the exact HEAD Git blob when absent, matching the runner. No browser, test or image generation rerun.",
+  "sources": {
+    "expected": 842,
+    "verified": 842,
+    "mismatches": []
+  },
+  "assets": {
+    "expected": 78,
+    "verified": 78,
+    "workingTree": 14,
+    "exactHeadBlob": 64,
+    "mismatches": []
+  },
+  "captures": {
+    "expected": 15,
+    "verified": 15,
+    "mismatches": []
+  },
+  "unreadable": [],
+  "bundleSha256": "644ed3d138b75a93c88dadcd232160718a149c047f9b59965b7da80fd9bac9cd",
+  "bundleNote": "Hash recorded by the browser runner; temporary bundle is not restamped by this receipt.",
+  "runtimeAndRunnerChangedForFinalRetry": false
+}

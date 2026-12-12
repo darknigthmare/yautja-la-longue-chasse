@@ -1,0 +1,727 @@
+{
+  "version": 262,
+  "createdAt": "2026-12-10T14:29:34.653170+00:00",
+  "baseCommit": "b5cb5c33639149f855026dbd75b780198a94449a",
+  "status": "PARTIAL-BROWSER",
+  "scope": "One strict City PHG catalogue reference linked to an already installed single master; bounded Assassin source audit. No artwork, renderer, registration, gameplay, inventory unlock or save-contract change.",
+  "runtimeChanges": [
+    "app/game/hunterOfficialCityReferenceV262.ts",
+    "app/game/hunterOfficialArsenalLinksV251.ts"
+  ],
+  "outcome": {
+    "linkedReferenceId": "v182-illfonic-gauntlet-city-hunter-97-wrist-launcher",
+    "existingModelId": "city-wrist-launcher-phg",
+    "newArtAssets": 0,
+    "newModels": 0,
+    "newArticulatedKits": 0,
+    "newAssassinAnatomy": false,
+    "canonicalFidelity": "not-certified-1-to-1"
+  },
+  "coverage": {
+    "before": {
+      "referenceCount": 408,
+      "runtimeModuleCount": 72,
+      "modularReferenceCount": 6,
+      "arsenalReferenceCount": 58,
+      "accessoryReferenceCount": 5,
+      "tintStudyCount": 13,
+      "materialStudyCount": 15,
+      "referenceOnlyCount": 239,
+      "producedStudyCount": 5,
+      "missingArtCount": 234
+    },
+    "beforeEvidence": "production/freeroam-continuation-v262/city-assassin/coverage-before.json",
+    "after": {
+      "referenceCount": 408,
+      "arsenalReferenceCount": 59,
+      "referenceOnlyCount": 238,
+      "producedStudyCount": 5,
+      "missingArtCount": 233
+    },
+    "afterEvidence": {
+      "test": "tests/hunter-city-reference-v262.test.mjs",
+      "case": "stale source registrations fail closed and one missing reference becomes one existing-model link",
+      "log": "production/freeroam-continuation-v262/city-assassin/catalogue-tests-serial.tap",
+      "method": "Actual coverage function assertions passed in the new test; this receipt does not claim a separate final global-audit invocation.",
+      "assertedFields": [
+        "referenceCount",
+        "arsenalReferenceCount",
+        "referenceOnlyCount",
+        "producedStudyCount",
+        "missingArtCount"
+      ]
+    },
+    "interpretation": "One existing-model source link, not an additional produced model or newly certified 1:1 asset."
+  },
+  "tests": [
+    {
+      "file": "tests/hunter-city-reference-v262.test.mjs",
+      "status": "PASS",
+      "passed": 4,
+      "failedAssertions": 0,
+      "log": "production/freeroam-continuation-v262/city-assassin/catalogue-tests-serial.tap",
+      "scope": "Exact source and family identity; apply/normalize on Classic, Super and Hornhead; immutable original appearance/inventory/loadout/body; acquisition gate; source SHA/dimensions; single-master contract; stale/duplicate source records rejected; coverage totals.",
+      "batchCaveat": "The enclosing three-file batch has 4 passes and 2 process failures: the older V260/V251 file processes were SIGKILLed. This is not a full three-file pass."
+    },
+    {
+      "file": "tests/produced-arsenal-aim.test.mjs",
+      "status": "PASS",
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "log": "production/freeroam-continuation-v262/city-assassin/aim-tests-isolated.tap",
+      "cityPhgCases": 36,
+      "cityHcgCases": 108,
+      "cityV261ShortMountCases": 108,
+      "scope": "Real catalogue selection, DOM and Canvas transforms, one existing wrist master, and projectile origin/direction at its authored aperture; existing HCG and V261 support geometry remains covered."
+    }
+  ],
+  "interruptedAttempts": [
+    {
+      "log": "production/freeroam-continuation-v262/city-assassin/catalogue-tests.tap",
+      "status": "PROCESS-FAILURES",
+      "note": "Concurrent three-file batch: 14 assertions passed; two file processes SIGKILLed."
+    },
+    {
+      "log": "production/freeroam-continuation-v262/city-assassin/catalogue-tests-serial.tap",
+      "status": "PARTIAL",
+      "note": "Four new City tests pass; the older V260 and V251 file processes SIGKILLed before their assertions."
+    },
+    {
+      "log": "production/freeroam-continuation-v262/city-assassin/aim-tests.tap",
+      "status": "SIGKILL",
+      "note": "Initial aim process stopped before tests; superseded for that suite by 27/27 isolated pass."
+    }
+  ],
+  "lint": {
+    "status": "INCOMPLETE",
+    "exitCode": 137,
+    "log": "production/freeroam-continuation-v262/city-assassin/lint.log",
+    "codeDiagnostics": null,
+    "observedOutput": "npm http-proxy configuration warning followed by Killed; no ESLint code diagnostic was returned.",
+    "retryPerformedAfterStop": false
+  },
+  "whitespace": {
+    "gitDiffCheckExitCode": 0,
+    "gitDiffCheckOutput": "",
+    "ownedFileTrailingWhitespace": []
+  },
+  "browser": {
+    "status": "FAIL",
+    "report": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-19-40-020Z/report.json",
+    "startedAt": "2026-12-10T14:19:40.020Z",
+    "finishedAt": "2026-12-10T14:19:49.256Z",
+    "plannedPaths": 3,
+    "completedPaths": 1,
+    "plannedViews": 12,
+    "completedViews": 0,
+    "captures": 1,
+    "completedScenarios": [
+      "native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher"
+    ],
+    "nativeSelectionConfirmedAndReloaded": true,
+    "inventoryUnchanged": true,
+    "loadoutUnchanged": true,
+    "failureScenario": "super-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher",
+    "failure": "Error: page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:45221/?body=super&reference=v182-illfonic-gauntlet-city-hunter-97-wrist-launcher\", waiting until \"domcontentloaded\"\u001b[22m\n",
+    "causeEstablished": false,
+    "errors": [],
+    "missingAssets": [],
+    "changedSourcesDuringRun": [],
+    "sourceCount": 836,
+    "assetCount": 34,
+    "bundleSha256": "634fd7a7eff259995b95fe3c1c492a9a4d7ce60610b3bcdd548166dd805e90ce",
+    "harnessMemory": {
+      "nodeExecArgv": [],
+      "explicitSharedContext": true,
+      "singleProcess": false,
+      "assetBytesRetainedBetweenReloads": false,
+      "observations": [
+        {
+          "stage": "bundle-ready",
+          "rss": 232267776,
+          "heapTotal": 80674816,
+          "heapUsed": 44481616,
+          "external": 64718059,
+          "arrayBuffers": 60552949
+        },
+        {
+          "stage": "native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher:before-reload",
+          "rss": 231309312,
+          "heapTotal": 118644736,
+          "heapUsed": 53350016,
+          "external": 55631468,
+          "arrayBuffers": 51481473
+        },
+        {
+          "stage": "native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher:after-reload",
+          "rss": 231309312,
+          "heapTotal": 118644736,
+          "heapUsed": 54327776,
+          "external": 55656624,
+          "arrayBuffers": 51506629
+        }
+      ]
+    },
+    "inspectionPresentation": {
+      "previewOnly": true,
+      "appearanceHelper": "traversalInspectionAppearanceV260",
+      "showArmor": false,
+      "showNativeArmor": false,
+      "showGauntlet": false,
+      "nativeNet": "DOM nodes retained; portrait-only display:none; effective visibility and zero bounds asserted",
+      "savedAppearanceModified": false,
+      "inspectedCannonRetained": true
+    },
+    "visualReview": "production/freeroam-continuation-v262/city-assassin/visual-review.json",
+    "dependencyComparison": {
+      "comparedAt": "2026-12-10T14:29:34.653170+00:00",
+      "sourceMismatches": [
+        {
+          "path": "app/game/systems/homeworldOpenWorldV225.ts",
+          "atRunSha256": "f06a8b89117e960c539741167d201c4ec33100afa0275c23216727da19c7ead0",
+          "atComparisonSha256": "7551e8972ba1dfea8a4855956f5abab8e4654cb0999092656e142491aa909eaf"
+        },
+        {
+          "path": "app/game/systems/homeworldCanopyCarryV262.ts",
+          "atRunSha256": "ef06cb89e16c54edddc56b46992454f7a0192a7c8b6e6e654b1d5d084007f288",
+          "atComparisonSha256": "3c23553b3c45989890b6d3106b34b7f8c7ea5bcdb695631cef9ea3ae107465b1"
+        },
+        {
+          "path": "app/game/data/canopyCarryV262.json",
+          "atRunSha256": "3028a52bd2c6c5b9a2d2685cea2e4bebe6b34a740d11d543a0af6b66fc977b3d",
+          "atComparisonSha256": "2716bebfcc292457a0d0ffba4837277fba87941d3b277473b39b61f8e033bf46"
+        }
+      ],
+      "assetMismatches": [],
+      "interpretation": "Comparison after the parent resumed shared Canopy integration. At-run source hashes remain immutable in the report. This partial browser run is not a seal of the evolving final dependency graph.",
+      "assetComparedAt": "2026-12-10T14:30:00.810317+00:00",
+      "assetSourceMethod": "Same as recipe: working tree when present, otherwise exact HEAD:public path blob. Sparse-checkout absence alone is not an asset mismatch.",
+      "verifiedAssets": [
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+          "bytes": 6402,
+          "sha256": "7d3a8803e0877655c455914f07dd01738c9d40ef4a7fb2051a660b5d89cdee0e",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+          "bytes": 6490,
+          "sha256": "af57e5c656a0df4297c6a73f5f460ecf9ea43068b952b7042221b80dfbb3fa3a",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+          "bytes": 5694,
+          "sha256": "ac103c84c6adb451e4779ff4c28ca6965cd4484cc96213d90a68fe0a34d75064",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+          "bytes": 2970,
+          "sha256": "412becddc6cd2b4bf78f61f848fe847afff6ad682850eb430672a498e54ec544",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+          "bytes": 4900,
+          "sha256": "df94bf95aa47f8ecba7f6b7756cc576a3b56872041135ad6df0378ae6c8cf2e1",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+          "bytes": 3212,
+          "sha256": "b29809aeb1f77aa3a4686eaaaca350535d84dba89f1aab18c478c7edf8f26fc3",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+          "bytes": 5454,
+          "sha256": "a6c83af29fdb0a346b49f5827088afa17708b434d011b8e3029588d5b400c8d7",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+          "bytes": 6364,
+          "sha256": "4ebbab85960059eee93d4f64f246fab27c6ace6f041dfb20368fa1512777f92a",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+          "bytes": 2906,
+          "sha256": "27545f03f48de88c5f64634f7372e36fd503c0077f6ad39413c4035a0d8b2435",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+          "bytes": 9632,
+          "sha256": "a530fcb2b93dadd0753e7a2ce325cd2d77aca2a3f997e9786d65b501671411ac",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+          "bytes": 6838,
+          "sha256": "15d09331c50d9dc59828c69dc44de5a6cebff322a6107911555cbcb1eb5492d1",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+          "bytes": 3834,
+          "sha256": "fda2af229ced15fe2dd1e00392c0c8a04d149e81ac6a80132e72b8873afb0c46",
+          "origin": "working-tree",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+          "bytes": 9576,
+          "sha256": "0d34e7d21f68366fbc0159395e66798452cea56a731b591b62c4f001a79af681",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+          "bytes": 5770,
+          "sha256": "ebdb67e2130b46c3892552d3b77103c2e9c387cbf6616313b1e10c70fbc148de",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+          "bytes": 14142,
+          "sha256": "a7e6741ff184bde8af00b25867c675b1c10835935004f32308dc049c5f50297e",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+          "bytes": 6562,
+          "sha256": "c8e43e27fb057de7048346b3f3b176029860b32a3c8ce2fec365fe6ea77fe4e4",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/sprites/v62/heads/classic-head.png",
+          "bytes": 1434487,
+          "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd",
+          "origin": "working-tree",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+          "bytes": 2462,
+          "sha256": "ea30cb687a1e6eb28762dec97495e39951dc655179d8a9270c1b95cffa8ad1b9",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+          "bytes": 7340,
+          "sha256": "d3fdf2267dcd60047cc6d86a56e9fb0531f8540d4c0d9b355f320a4d7ff555cc",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+          "bytes": 4568,
+          "sha256": "394635bb8c9644f78dfd37e14e13dd02fb4bdbd2029ea45563381fc4e6303b4a",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+          "bytes": 560,
+          "sha256": "c3cf5fa1829e0068fc7ed7515d6bf697f9aa5959b126f58eb01865de30190a7d",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+          "bytes": 8984,
+          "sha256": "5729bb2d559caa2eb14ad100e28973e41e97245b253705a2b3b893dfecaca55b",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+          "bytes": 15080,
+          "sha256": "6f6d4ca67e52451c2f824c10dc36bbf5c774340b0d3346b408440dae02019503",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+          "bytes": 4094,
+          "sha256": "b0386958f84f0cd05b76529a3dfbfb8b6989fbc4885a54ff1a76ab93de6706cb",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+          "bytes": 2770,
+          "sha256": "91ab8f6afadcc6b2fc7577673b976153aa6b7085ee76ee72e57333d9a9d29040",
+          "origin": "working-tree",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+          "bytes": 3254,
+          "sha256": "ed15b7d86f64e7894536ad7b553513dc7a17b7aef57dbc81f8c492186c97b7bf",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+          "bytes": 6560,
+          "sha256": "aad6b53951e97f8cff9c2390a5f7836cd471f0b40491fa6772888e2bc06769cc",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+          "bytes": 6088,
+          "sha256": "30b643e0a6893edfb749262407bff0355ab0dadb782b5d9dc9917ec99764edde",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-knee-guard-right.png",
+          "bytes": 1693284,
+          "sha256": "545bc54300416b211cda128a5c216f512652e9fbb235ac17db37c4bbd6e5fff1",
+          "origin": "working-tree",
+          "matchesRun": true
+        },
+        {
+          "url": "/game/imports/archive-recovery-20261204/customisation-lot05/jungle-knee-guard-left.png",
+          "bytes": 1278207,
+          "sha256": "9dc876eeacf9baffb915d6c4af19c338047844890b2c08e1f8ccd576281f83f7",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/assets/produced-arsenal/jotun-shock-gauntlet-phg.png",
+          "bytes": 1628713,
+          "sha256": "cef77865300a5151c6701a7bf3de334f57ff1bdd098448214235965835bdd67b",
+          "origin": "working-tree",
+          "matchesRun": true
+        },
+        {
+          "url": "/assets/produced-arsenal/city-wrist-launcher-phg.png",
+          "bytes": 1755081,
+          "sha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+          "origin": "working-tree",
+          "matchesRun": true
+        },
+        {
+          "url": "/assets/produced-arsenal/jungle-wrist-computer-open-r2.png",
+          "bytes": 2592476,
+          "sha256": "0ba6d777d070b4c4a961395d1469370e700d0cbbd1f2a69728c05d1034a7238e",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        },
+        {
+          "url": "/assets/produced-arsenal/city-wrist-computer-open.png",
+          "bytes": 2140063,
+          "sha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+          "origin": "HEAD-blob (same fallback as recipe)",
+          "matchesRun": true
+        }
+      ]
+    },
+    "attempts": [
+      {
+        "report": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-15-06-812Z/report.json",
+        "status": "FAIL",
+        "startedAt": "2026-12-10T14:15:06.812Z",
+        "finishedAt": "2026-12-10T14:15:12.503Z",
+        "completedPaths": 0,
+        "completedViews": 0,
+        "captures": 0,
+        "failure": "Error: page.reload: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for navigation until \"domcontentloaded\"\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:39071/?body=native&reference=v182-illfonic-gauntlet-city-hunter-97-wrist-launcher\"\u001b[22m\n"
+      },
+      {
+        "report": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-18-40-035Z/report.json",
+        "status": "FAIL",
+        "startedAt": "2026-12-10T14:18:40.035Z",
+        "finishedAt": "2026-12-10T14:18:46.310Z",
+        "completedPaths": 1,
+        "completedViews": 0,
+        "captures": 1,
+        "failure": "Error: page.goto: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:41849/?body=super&reference=v182-illfonic-gauntlet-city-hunter-97-wrist-launcher\", waiting until \"domcontentloaded\"\u001b[22m\n"
+      },
+      {
+        "report": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-19-40-020Z/report.json",
+        "status": "FAIL",
+        "startedAt": "2026-12-10T14:19:40.020Z",
+        "finishedAt": "2026-12-10T14:19:49.256Z",
+        "completedPaths": 1,
+        "completedViews": 0,
+        "captures": 1,
+        "failure": "Error: page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:45221/?body=super&reference=v182-illfonic-gauntlet-city-hunter-97-wrist-launcher\", waiting until \"domcontentloaded\"\u001b[22m\n"
+      }
+    ],
+    "furtherRetriesStopped": true,
+    "scopeLimit": "No complete Super/Hornhead browser path, no additional run/climb views, no full campaign and no artistic 1:1 certification."
+  },
+  "protectedInputs": [
+    {
+      "path": "app/game/producedArsenal.ts",
+      "bytes": 27417,
+      "sha256": "83eee1c03df126d933c5472164bcc70f4e0cb5594c5a169cf6d9ed2ec7b1f826",
+      "baseGitBlobSha": "76ddc10556a226eccd6088cdcbb99e1721c8c5e1",
+      "currentGitBlobSha": "76ddc10556a226eccd6088cdcbb99e1721c8c5e1",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/data/producedArsenal.json",
+      "bytes": 550723,
+      "sha256": "08b99ea398801bbe191943a142da7977e7b1715530ab900d14013325ee29028e",
+      "baseGitBlobSha": "453811918024aa2bb2f8fcd387b61e34fc96d6c6",
+      "currentGitBlobSha": "453811918024aa2bb2f8fcd387b61e34fc96d6c6",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/data/modularWeaponKits.json",
+      "bytes": 220158,
+      "sha256": "c0ae01a6ba47cb7c1683378421b8b2eb212c803374a9c54ec965f86767925137",
+      "baseGitBlobSha": "654a3dcf98e71c74e642d6f720fec9b44148c4ca",
+      "currentGitBlobSha": "654a3dcf98e71c74e642d6f720fec9b44148c4ca",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/modularWeapons.ts",
+      "bytes": 7129,
+      "sha256": "a27b561b0f703d2e13bf55eeadd3ecb94ee6cc7d0940c0b7b65e98095f859cfe",
+      "baseGitBlobSha": "4d41d9c12c5478dec93c7cea76f955eaaeeec3ff",
+      "currentGitBlobSha": "4d41d9c12c5478dec93c7cea76f955eaaeeec3ff",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/systems/weaponModelGameplay.ts",
+      "bytes": 50808,
+      "sha256": "8519a6453b2416c070546bb29752fd8912f239bd88781aa4fa104cc79a22de44",
+      "baseGitBlobSha": "cec743f27a9c9a1afa539abb1117076c4138e7a7",
+      "currentGitBlobSha": "cec743f27a9c9a1afa539abb1117076c4138e7a7",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalReferencesV260.ts",
+      "bytes": 2884,
+      "sha256": "c30a5e8e8391c4c67c2c9b29c3b169e5018cc6811df1bfb0d2aaf3780d114f95",
+      "baseGitBlobSha": "7f6edd29892fc106d31c1ebb7e46c8d6b5ebc579",
+      "currentGitBlobSha": "7f6edd29892fc106d31c1ebb7e46c8d6b5ebc579",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/hunterMorphologyProfilesV249.ts",
+      "bytes": 3151,
+      "sha256": "3818a2aa705c2d24831bd39c89c4ae2782aefe489fb2bea8e6d3afbc583e3e48",
+      "baseGitBlobSha": "039a111200f82663d324cdb5b147bf9d6e8df919",
+      "currentGitBlobSha": "039a111200f82663d324cdb5b147bf9d6e8df919",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "bytes": 71787,
+      "sha256": "4182db668a4785b7440bf7707cde4e617848aeda666ab4e91f5353ed06a5e3d2",
+      "baseGitBlobSha": "2c639b157a568e975db7cb76ad67b93aab5bbf71",
+      "currentGitBlobSha": "2c639b157a568e975db7cb76ad67b93aab5bbf71",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1038761,
+      "sha256": "6b17a9b8fb92f790b282c04ad5800a0b3ddb28c7055f481f2a1ac608693d1bb1",
+      "baseGitBlobSha": "5011ace7f8012234f75eb4bbf44938cfa198b0be",
+      "currentGitBlobSha": "5011ace7f8012234f75eb4bbf44938cfa198b0be",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/hunterOfficialVariantsV181.ts",
+      "bytes": 135294,
+      "sha256": "189841810ce29eb01a5ddd7057d06d6863c6ae120580f285b34ef619c19a6ebd",
+      "baseGitBlobSha": "658d60e1d2a260dee8ac613f646b21322040ff76",
+      "currentGitBlobSha": "658d60e1d2a260dee8ac613f646b21322040ff76",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/save.ts",
+      "bytes": 183710,
+      "sha256": "40c361e6a25f7efb126a85ee33b8273449115139708cc074fa5f41a87265ec36",
+      "baseGitBlobSha": "33303cfb89cfecb302f9c6d3125a653eaa691930",
+      "currentGitBlobSha": "33303cfb89cfecb302f9c6d3125a653eaa691930",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-wrist-launcher-phg.png",
+      "bytes": 1755081,
+      "sha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+      "baseGitBlobSha": "51e8ffe16ea3627bc5ff6fe09ec1d775323aa1ac",
+      "currentGitBlobSha": "51e8ffe16ea3627bc5ff6fe09ec1d775323aa1ac",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/previews/city-wrist-launcher-phg.webp",
+      "bytes": 36874,
+      "sha256": "cc4054e2a14b79d83a70ac525adeb6cc239261e83fed82aa7fa64e489d5cd36f",
+      "baseGitBlobSha": "c2051610f835476894b7e95212ea0d5896ad4537",
+      "currentGitBlobSha": "c2051610f835476894b7e95212ea0d5896ad4537",
+      "unchangedFromBase": true
+    }
+  ],
+  "codeAndDocFingerprints": [
+    {
+      "path": "app/game/hunterOfficialCityReferenceV262.ts",
+      "bytes": 1844,
+      "sha256": "4a9093eed218f49bbd8e30f9c5074794bb7937f8c50cc88968a49fb2fa532e4f"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalLinksV251.ts",
+      "bytes": 4136,
+      "sha256": "724fc6903b8f31e308e4d421a1c57f56c0c8e2503dc80c3e0e65dcc6bfe8fdc2"
+    },
+    {
+      "path": "tests/hunter-city-reference-v262.test.mjs",
+      "bytes": 6939,
+      "sha256": "e83fc8b209165947946b80881b974e9587e419e9a4c56b5d296d291ad5e714bc"
+    },
+    {
+      "path": "tests/hunter-official-arsenal-v251.test.mjs",
+      "bytes": 12348,
+      "sha256": "bf335ef06b52c40b2a12f4b25777ec46a1b2d20090772598460f68897ed1ffcf"
+    },
+    {
+      "path": "tests/hunter-official-arsenal-references-v260.test.mjs",
+      "bytes": 9155,
+      "sha256": "361869758c652e0153087cfe35ae139d8b905e673c47fab4a26f3b7cb542b90b"
+    },
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "bytes": 74819,
+      "sha256": "bdb2a728c1e06a41bf3631c1f51e9d1b4197a58afe30c717996563365aadcd91"
+    },
+    {
+      "path": "tests/browser/city-reference-v262.fixture.tsx",
+      "bytes": 4639,
+      "sha256": "0ab50d8b4d6ba7d77d7e3ca910bdba8ae782a72ddf463b8c5023ce936436a87c"
+    },
+    {
+      "path": "scripts/qa-city-reference-v262.mjs",
+      "bytes": 17943,
+      "sha256": "6aa7d0490b15b239716d216fd769d1caa19dba37d6fd1128bdbe52e837314e6f"
+    },
+    {
+      "path": "docs/city-phg-reference-and-assassin-sources-v262.md",
+      "bytes": 11647,
+      "sha256": "35e4c1734adb1440ba7f562e8eb74189cf4326bafdc7396d813bed61ae288273"
+    }
+  ],
+  "receiptFingerprints": [
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/aim-tests-isolated.tap",
+      "bytes": 8382,
+      "sha256": "771d6c6159a1bef7c8ce8f11bc37d85135296439a9d6c2d7126d3a288d8e21d0"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/aim-tests.tap",
+      "bytes": 486,
+      "sha256": "a431a02ae301226bab039b49eb2e420b47b5bb32c1edfe4487d594821f34bef5"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/archive-zip-inspection.json",
+      "bytes": 12559,
+      "sha256": "42c91f3df7a215a0c2d5b6b684803b4d6fb7b04a156f2d04c147f1b1945f3009"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-19-40-020Z/native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher.jpg",
+      "bytes": 138424,
+      "sha256": "5429e6a07bc1d506786a67a51dd8ca23c15c6484aa47511ebab2ad503c385016"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-19-40-020Z/report.json",
+      "bytes": 117744,
+      "sha256": "335663e345ca905fd38dfdfdc9b7497a540f6aa899a8d409c40b92e32e591dc2"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/latest-report.json",
+      "bytes": 117744,
+      "sha256": "335663e345ca905fd38dfdfdc9b7497a540f6aa899a8d409c40b92e32e591dc2"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser-run-explicit-context.log",
+      "bytes": 651,
+      "sha256": "7a169d7f493fc281521701fe95149d0a6696e4b25edea1c59eef110c2972033e"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser-run-memory-bounded.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser-run-standard-processes.log",
+      "bytes": 3735,
+      "sha256": "6785d935f83ac06ef07ea172db8ee2f863e6a0c808c2ae2b98953e2b097ee59f"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser-run.log",
+      "bytes": 512,
+      "sha256": "96ca34fccaab6cac578964bdbc80bfee54a75c130f36a2f9b911d3ed6e093cb4"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/catalogue-tests-serial.tap",
+      "bytes": 2012,
+      "sha256": "cb110cfafeb2e88ee9bd413bb616df3e54a4f0996c7eeeae0d9c2cdf415ecbe4"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/catalogue-tests.tap",
+      "bytes": 4615,
+      "sha256": "4be7a33c5c7b4fc169aebfc8862173433debce54c227b516af914193600fb42b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/coverage-before.json",
+      "bytes": 283,
+      "sha256": "a45a850cb6f98427b548f52a5a2a534dd98dde1de9458ddfe66b9b7cdb0f02e4"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/environment-restoration.json",
+      "bytes": 775,
+      "sha256": "63e9cf6e198517eb8016e4032e317d54341bff06f36032af7c597d9b1efe52f4"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/lint.log",
+      "bytes": 157,
+      "sha256": "6f707a68e65e52e2da3d69ac8b2679e9599ad358d298e6875313dddb0c5dd91d"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/source-audit.json",
+      "bytes": 10416,
+      "sha256": "b01ecbe304741dee5b673ea6c8428980bae2e08f0438a32944947a0dd7af138b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/visual-review.json",
+      "bytes": 2291,
+      "sha256": "151f35e1cf61df74aff53421840e6f9877bbbddecb6db2f7ed196d856e89debd"
+    }
+  ],
+  "sourceAudit": {
+    "path": "production/freeroam-continuation-v262/city-assassin/source-audit.json",
+    "newAdmissibleAssassinKitFound": false,
+    "newCitySideProfileFound": false,
+    "newGenerationRequests": 0,
+    "rejectedSourcesReused": false,
+    "scope": "Listed recent branch trees/manifests, two actual ZIPs and MPC primary production text; not an exhaustive pixel review of all archives."
+  },
+  "fullTypecheckRun": false,
+  "fullBuildRun": false,
+  "commitOrPushPerformed": false
+}

@@ -1,0 +1,5 @@
+{
+  "status": "INCOMPLETE",
+  "reason": "Single-file check, JIT disabled, heap384 MiB, killed by SIGKILL before JSON output.",
+  "diagnosticsProduced": false
+}

@@ -1,0 +1,11 @@
+✔ real world owner deploys, holds open at zero speed, folds while parked and reverses continuously on remount (3.403867ms)
+✔ world owner freezes at the paused simulation tick and snaps correctly for reduced motion and rewind (8.510415ms)
+✔ two actual world canvases retain independent owner states and model switches clear the prior cache (0.735151ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 795.869035

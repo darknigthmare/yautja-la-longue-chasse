@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-10T21:56:52.708Z",
+  "path": "public/game/customisation/parts/v215/ahab-equipment-study-native.png",
+  "gitSha": "095d9d544c483a4eaaf851df08a14fb02947d459",
+  "sha256": "7f34274e8ab31c940da46db97cbb513cbae36ab2c3418f3af2fb4d7bdb1af795",
+  "bytes": 1863733,
+  "role": "Historical Ahab study thumbnail encountered before Viper catalogue filter settles; not a V263 model.",
+  "source": "Exact HEAD object read from original promisor; no source image or runtime change."
+}

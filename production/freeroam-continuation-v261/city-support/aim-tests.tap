@@ -1,0 +1,43 @@
+✔ native aim compensates real articulated hand rotation while preserving grip, scale and reflection (3.406876ms)
+✔ the actual DOM and Canvas agree on native firing axes and exact grips on both sides (672.386066ms)
+ℹ 23 installed native models, including every historical firearm and grapple
+✔ each produced rifle fires from its visible native launch point across aim, facing and body scale (47.946584ms)
+ℹ 18 installed firearms tested across aim, facing and body scale
+✔ City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces (466.389991ms)
+ℹ 108 actual DOM/Canvas poses across three morphologies, both facings, three aims and two scales
+✔ City V261's short mounting shoe and visible aperture agree in actual DOM, Canvas and targeting (516.676113ms)
+ℹ 108 actual City V261 DOM/Canvas poses with one complete short mount and no generic duplicate
+✔ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (19.25868ms)
+ℹ 42 native shoulder cannons with authored muzzles
+✔ complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming (7062.966338ms)
+ℹ 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+✔ the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports (208.416786ms)
+ℹ 32 complete cannon painter cases, including 2 equipment collections and 26 collection equipment layers; all native body segments retained
+✔ only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks (398.42396ms)
+✔ Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin (130.937678ms)
+✔ native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig (77.510661ms)
+✔ compact modular cannon aiming and real climb shots use the moving barrel (25.882502ms)
+ℹ 64 compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction
+✔ a worn custom biomask acquires the real caster lock even if the historical mask was absent (1.339516ms)
+✔ the grappling hook still launches from the rendered hand (0.652363ms)
+✔ rifle targeting agrees with the native muzzle rendered after the aim update (9.338067ms)
+✔ a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change (73.974408ms)
+ℹ 320 final trajectories; maximum pointer-ray error 0.00022784913893729582 px (scout-long-range-blaster-neca:from1:to-1:range90:y30)
+✔ the authored legacy bow aim convention remains unchanged in both renderers (18.743476ms)
+✔ the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot (51.354717ms)
+✔ wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged (0.599052ms)
+✔ the mounted cannon follows the resting/climbing/extracting arm instead of residual aim (13.712462ms)
+✔ the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly (51.310961ms)
+✔ the installed recon drone assembly preserves every native part and its whole-master fallback (0.91659ms)
+✔ the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown (2.897081ms)
+✔ the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting (13.339211ms)
+✔ a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact (0.735748ms)
+✔ Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle (0.895738ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12330.766029

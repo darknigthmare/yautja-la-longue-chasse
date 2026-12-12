@@ -1,0 +1,22 @@
+{
+  "typescript": {
+    "command": "node_modules/.bin/tsc --project tsconfig.freeroam-v258.json --noEmit",
+    "exitCode": 137,
+    "diagnostic": "Shell reported Killed; no TypeScript diagnostic emitted. Ran concurrently with multi-file Node suite. Cause not proven by a memory event log.",
+    "log": "typescript-initial-stopped.txt"
+  },
+  "integration": {
+    "command": "node --test [10 targeted test files]",
+    "exitCode": 130,
+    "diagnostic": "Default parallel runner stopped explicitly after output ceased while other compilation was killed. Partial output is not counted as a passing suite. Rerun uses test-concurrency=1.",
+    "log": "integration-tests-parallel-interrupted.log",
+    "followup": "The isolated utility matrix is synchronous and takes about 126 seconds before printing. Long silence alone is not evidence of a test hang; the sequential rerun completed."
+  },
+  "typescriptBroader": {
+    "command": "node --max-old-space-size=3072 node_modules/typescript/bin/tsc --project production/freeroam-continuation-v261/verification/tsconfig.broader-attempt.json --noEmit",
+    "exitCode": 137,
+    "diagnostic": "Shell reported Killed; no TypeScript diagnostic emitted. The broader imported graph includes the Forge fixture; no full-project typing result is claimed.",
+    "log": "typescript-broader-stopped.txt",
+    "originalConfigName": "tsconfig.scoped.json"
+  }
+}

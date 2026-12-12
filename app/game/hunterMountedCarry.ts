@@ -2,6 +2,9 @@ import { multiplyAffine, transformPoint, type AffineMatrix, type HunterRigFrame,
 import { HUNTER_WEAPONS_V3 } from "./hunterVisuals";
 import { producedArsenalVisualFor, type ProducedArsenalBounds } from "./producedArsenal";
 import type { HunterAppearance, WeaponId } from "./types";
+import { hunterWeaponIsCarried } from "./systems/huntSystems";
+import { CLAN_LEADER_TENTACLE_V264 } from "./hunterClanLeaderTentacleV264";
+import { clanLeaderShoulderSelectedV265 } from "./hunterClanLeaderTentacleV265";
 
 export interface MountedWeaponCarryLayer {
   readonly equipmentId: WeaponId;
@@ -29,7 +32,10 @@ const BUILT_IN_CARRY = {
 } as const;
 
 export function isMountedHandWeapon(id: WeaponId): boolean {
-  return id !== "wristblades" && id !== "plasma-caster" && id !== "wrist-cannon";
+  // The wrist shield/gauntlet and articulated shoulder arm already have their
+  // own attachment. Recon drones use their companion presentation. Sharing the
+  // on-foot ownership rule avoids a second copy attached to the rider's hip.
+  return hunterWeaponIsCarried(id);
 }
 
 /**
@@ -43,6 +49,10 @@ export function mountedHunterCarryLayers(appearance: HunterAppearance, weaponIds
   const occupied = { back: 0, hip: 0 };
   return [...new Set(weaponIds)].filter(isMountedHandWeapon).flatMap(equipmentId => {
     const visual = producedArsenalVisualFor(appearance, equipmentId, equipmentId === "whip" ? "coiled" : "folded");
+    // The explicit V264 wrist attachment remains on its arm with hands free.
+    // Historical left-wrist selections keep their existing presentation.
+    if (clanLeaderShoulderSelectedV265(appearance, visual)
+      || visual?.id === CLAN_LEADER_TENTACLE_V264.visualId && visual.registration.wristSide === "right") return [];
     const fallback = BUILT_IN_CARRY[equipmentId as keyof typeof BUILT_IN_CARRY];
     if (!visual && !fallback) return [];
     const src = visual?.src ?? fallback!.src;

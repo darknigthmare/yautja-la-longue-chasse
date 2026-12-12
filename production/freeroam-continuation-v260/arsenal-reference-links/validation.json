@@ -1,0 +1,102 @@
+{
+  "reviewedAt": "2026-12-10T12:26:58.668418+00:00",
+  "startingHead": "bb9fe046",
+  "catalogue": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/hunter-official-arsenal-references-v260.test.mjs",
+      "tests/hunter-official-arsenal-v251.test.mjs",
+      "tests/hunter-city-caster-catalogue-v259.test.mjs"
+    ],
+    "status": "PASS",
+    "tests": 20,
+    "failures": 0,
+    "log": "catalogue-tests.tap"
+  },
+  "geometry": {
+    "command": [
+      "node",
+      "--test",
+      "--test-name-pattern=City's underside|each native shoulder cannon fires",
+      "tests/produced-arsenal-aim.test.mjs"
+    ],
+    "status": "PASS",
+    "tests": 2,
+    "failures": 0,
+    "cityConfigurations": 108,
+    "nativeShoulderCannons": 41,
+    "log": "city-attachment-tests.log",
+    "previousHarnessAttempts": [
+      {
+        "log": "city-attachment-harness-attempt-1.log",
+        "reason": "Existing extraction harness omitted the real V258 Lasershot and muzzle helpers. They are now imported, not stubbed."
+      },
+      {
+        "log": "city-attachment-harness-attempt-2.log",
+        "reason": "New test did not retarget its Canvas frame to modular anatomy; test now supplies the same production retargeted frame as DOM."
+      }
+    ]
+  },
+  "lint": {
+    "status": "PASS_WITH_EXISTING_WARNING",
+    "errors": 0,
+    "warnings": 1,
+    "warning": "Existing next/no-img-element in HunterOfficialVariantArchiveV181.tsx",
+    "log": "lint.log"
+  },
+  "sourceHashes": {
+    "app/game/hunterOfficialArsenalReferencesV260.ts": "c30a5e8e8391c4c67c2c9b29c3b169e5018cc6811df1bfb0d2aaf3780d114f95",
+    "app/game/data/officialArsenalReferenceLinksV260.json": "01ad4c28150b4b79427eb5d745156d0dc3e55409037eeb456fa2cd72bc648eb5",
+    "app/game/hunterOfficialArsenalLinksV251.ts": "9352df88a16803d1f43c5be48a4334bcda6d02866302e6e76a8f8d0d97d65dc4",
+    "app/game/HunterOfficialVariantArchiveV181.tsx": "874efd94d0ea445b78a2aa90785819ce6ddbfddb70bd6c12acffe88ba99f482c",
+    "app/game/HunterRigPreview.tsx": "4182db668a4785b7440bf7707cde4e617848aeda666ab4e91f5353ed06a5e3d2",
+    "app/game/producedArsenal.ts": "83eee1c03df126d933c5472164bcc70f4e0cb5594c5a169cf6d9ed2ec7b1f826",
+    "app/game/hunterRig.ts": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64",
+    "app/game/modularWeapons.ts": "a27b561b0f703d2e13bf55eeadd3ecb94ee6cc7d0940c0b7b65e98095f859cfe",
+    "app/game/data/modularWeaponKits.json": "0ee0e2c9d72b0f6b5fd0c46e49d0c5b656e6b88e424a8adfd240ba38ba2bf838",
+    "tests/hunter-official-arsenal-references-v260.test.mjs": "abbcf41072e539db9883dcff92a018539433cd595e91bea4b1f5bf9b13b53fcf",
+    "tests/hunter-official-arsenal-v251.test.mjs": "0d5374805802f86d63642cbc99c63f2a57bcde634149bd38441aafa9b18e4b11",
+    "tests/hunter-city-caster-catalogue-v259.test.mjs": "4c6ac205b787b72f7c9925535678f79ee26547fa9b8315d5f08a93e4e907f5fc",
+    "tests/produced-arsenal-aim.test.mjs": "4ba129f36e454bc19efe605e11a53a1962e3c65df3aa3cc9dd8f4c709cb11dab"
+  },
+  "scope": "Catalogue identities, exact preserved files, selection/save/acquisition, City shared registration and actual DOM/Canvas native draw geometry. No full campaign or 1:1 artistic certification.",
+  "aimHarnessFollowup": {
+    "reviewedAt": "2026-12-10T12:31:35.905367+00:00",
+    "reason": "The parent consolidated run passed 68 of 70 tests; two real modular Hunt painter cases could not call readyHuntOfficialEquipmentV258 because its production declaration and imported V258/V259 dependencies were absent from the extraction harness.",
+    "correction": "Extract real readyHuntOfficialEquipmentV258 and huntLasershotHandReadyV258 from HuntCanvas, and bundle real hunterOfficialEquipmentV258, hunterEquipmentReadinessV258 and hunterKneeGuardsV259 exports. No runtime edits and no substitute stubs.",
+    "initialConsolidatedLog": {
+      "path": "production/freeroam-continuation-v260/verification/node-tests.tap",
+      "sha256": "849168ce8da30d922a7724791fcde900fb39a5b3213e7d2bb54ef3c624f4af50",
+      "status": "PRESERVED_68_PASS_2_FAIL"
+    },
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/produced-arsenal-aim.test.mjs"
+    ],
+    "status": "PASS",
+    "tests": 25,
+    "failures": 0,
+    "skipped": 0,
+    "log": "aim-full-tests.tap",
+    "lint": {
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "tests/produced-arsenal-aim.test.mjs"
+      ],
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 0,
+      "log": "aim-harness-lint.log"
+    },
+    "testSourceBeforeSha256": "a6c7595154629b3322ba0c5e5f182f96b8108686f84928b7760f1ed52eebafde",
+    "testSourceAfterSha256": "4ba129f36e454bc19efe605e11a53a1962e3c65df3aa3cc9dd8f4c709cb11dab",
+    "browserSourcesUnchanged": true,
+    "browserSourceCount": 830,
+    "changedBrowserSources": []
+  }
+}

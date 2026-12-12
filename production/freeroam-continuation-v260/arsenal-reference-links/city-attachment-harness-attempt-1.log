@@ -1,0 +1,38 @@
+✖ City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces (2.915361ms)
+✖ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (3.754579ms)
+ℹ 41 native shoulder cannons with authored muzzles
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2615.633196
+
+✖ failing tests:
+
+test at tests/produced-arsenal-aim.test.mjs:361:1
+✖ City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces (2.915361ms)
+  ReferenceError [Error]: hunterLasershotVisualV258 is not defined
+      at drawProducedHunterArsenal (evalmachine.<anonymous>:128:5)
+      at evalmachine.<anonymous>:122:58
+      at withHunterVisionPartV269 (eval at <anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-aim.test.mjs:75:1), <anonymous>:297106:57)
+      at Object.drawProducedArsenalLayer (evalmachine.<anonymous>:122:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-aim.test.mjs:372:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at tests/produced-arsenal-aim.test.mjs:386:1
+✖ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (3.754579ms)
+  ReferenceError [Error]: recordHunterMuzzleFlashV258 is not defined
+      at Object.playerWeapon (evalmachine.<anonymous>:910:5)
+      at TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-aim.test.mjs:394:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

@@ -1,0 +1,46 @@
+{
+  "version": 259,
+  "recordType": "combined-targeted-runs",
+  "checkedAt": "2026-12-10T09:50:17.843679+00:00",
+  "status": "PASS",
+  "uniqueTestsCovered": 248,
+  "filesCovered": 32,
+  "scope": "Validation consolidée de deux exécutions. La suite initiale de 32 fichiers a validé 245 contrôles et échoué sur 3 sources PNG absentes du checkout. Après restauration exacte, les 3 fichiers concernés ont réussi leurs 23 contrôles. Aucun second lancement complet ni changement runtime/source entre ces exécutions n’est revendiqué.",
+  "runs": [
+    {
+      "report": "node-tests-attempt1.json",
+      "log": "node-tests-attempt1.tap",
+      "tests": 248,
+      "pass": 245,
+      "fail": 3
+    },
+    {
+      "report": "source-recovery-tests.json",
+      "tests": 23,
+      "pass": 23,
+      "fail": 0,
+      "overlapWithInitial": 23
+    }
+  ],
+  "resolvedSourceChecks": [
+    {
+      "number": 48,
+      "name": "four calibrated stations retain exact source pixels and never accept the wrong transport kind",
+      "file": "tests/homeworld-traversal-profiles-v251.test.mjs",
+      "resolvedBy": "source-recovery-tests.json"
+    },
+    {
+      "number": 142,
+      "name": "six exact historical references resolve only to their source body's real exported pieces",
+      "file": "tests/hunter-official-modular-parts-v250.test.mjs",
+      "resolvedBy": "source-recovery-tests.json"
+    },
+    {
+      "number": 157,
+      "name": "five removable mask references use their existing registered edition and exact PNG, without rewriting historical sources",
+      "file": "tests/hunter-official-native-parts-v251.test.mjs",
+      "resolvedBy": "source-recovery-tests.json"
+    }
+  ],
+  "remainingFailures": 0
+}

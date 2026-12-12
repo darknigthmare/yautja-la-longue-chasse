@@ -1,0 +1,309 @@
+{
+  "version": 261,
+  "source": "/game/mobility/canopy-v260/deployed.png",
+  "sourceSha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "sourceClass": "original-project-design",
+  "artStatus": "generated-unvalidated",
+  "animationStatus": "original-2d-deformation-under-review",
+  "angularSteps": 14,
+  "radialStops": [
+    0,
+    560
+  ],
+  "wings": [
+    {
+      "id": "far-left",
+      "hinge": [
+        408,
+        246
+      ],
+      "angleMin": 0.9,
+      "angleMax": 4.8,
+      "foldAxis": 3.62,
+      "foldSpread": 0.18,
+      "mask": [
+        [
+          0,
+          0
+        ],
+        [
+          430,
+          0
+        ],
+        [
+          451,
+          202
+        ],
+        [
+          426,
+          260
+        ],
+        [
+          440,
+          289
+        ],
+        [
+          448,
+          315
+        ],
+        [
+          461,
+          348
+        ],
+        [
+          477,
+          371
+        ],
+        [
+          494,
+          390
+        ],
+        [
+          501,
+          423
+        ],
+        [
+          493,
+          471
+        ],
+        [
+          461,
+          542
+        ],
+        [
+          402,
+          619
+        ],
+        [
+          0,
+          650
+        ]
+      ],
+      "jointRadius": 24,
+      "fixed": [
+        [
+          [
+            418,
+            252
+          ],
+          [
+            437,
+            281
+          ],
+          [
+            450,
+            307
+          ],
+          [
+            465,
+            339
+          ],
+          [
+            482,
+            365
+          ],
+          [
+            512,
+            384
+          ],
+          [
+            509,
+            413
+          ],
+          [
+            479,
+            403
+          ],
+          [
+            461,
+            376
+          ],
+          [
+            448,
+            345
+          ],
+          [
+            432,
+            314
+          ],
+          [
+            412,
+            276
+          ]
+        ],
+        [
+          [
+            463,
+            407
+          ],
+          [
+            481,
+            416
+          ],
+          [
+            479,
+            452
+          ],
+          [
+            472,
+            482
+          ],
+          [
+            466,
+            511
+          ],
+          [
+            453,
+            529
+          ],
+          [
+            456,
+            490
+          ],
+          [
+            458,
+            449
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "near-right",
+      "hinge": [
+        960,
+        337
+      ],
+      "angleMin": -1.3,
+      "angleMax": 2.2,
+      "foldAxis": -0.62,
+      "foldSpread": 0.18,
+      "mask": [
+        [
+          812,
+          422
+        ],
+        [
+          914,
+          348
+        ],
+        [
+          947,
+          307
+        ],
+        [
+          980,
+          275
+        ],
+        [
+          1010,
+          0
+        ],
+        [
+          1536,
+          0
+        ],
+        [
+          1536,
+          840
+        ],
+        [
+          815,
+          840
+        ],
+        [
+          804,
+          600
+        ],
+        [
+          804,
+          470
+        ]
+      ],
+      "jointRadius": 24,
+      "fixed": [
+        [
+          [
+            812,
+            419
+          ],
+          [
+            838,
+            403
+          ],
+          [
+            885,
+            371
+          ],
+          [
+            932,
+            330
+          ],
+          [
+            949,
+            320
+          ],
+          [
+            970,
+            340
+          ],
+          [
+            947,
+            370
+          ],
+          [
+            887,
+            411
+          ],
+          [
+            850,
+            448
+          ],
+          [
+            830,
+            470
+          ],
+          [
+            808,
+            452
+          ]
+        ],
+        [
+          [
+            811,
+            434
+          ],
+          [
+            838,
+            444
+          ],
+          [
+            851,
+            488
+          ],
+          [
+            842,
+            617
+          ],
+          [
+            821,
+            621
+          ],
+          [
+            809,
+            557
+          ]
+        ]
+      ]
+    }
+  ],
+  "limits": [
+    "Original image-preserving texture deformation, not a canonical vehicle or a physical wing simulation.",
+    "The suspended harness stays fixed. Wing silhouettes fold continuously from one source, without crossfading multiple contours.",
+    "No independent membrane thickness, reverse surfaces, compact backpack or installation gesture is authored by this rig."
+  ],
+  "rasterScale": 0.5
+}

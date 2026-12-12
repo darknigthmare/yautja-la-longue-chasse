@@ -1,0 +1,67 @@
+{
+  "createdAt": "2026-12-10T15:32:22.026182+00:00",
+  "reason": "Only trailing horizontal whitespace or excess final blank lines removed from six initial failed logs for git diff --check. Exact pre-normalization streams preserved losslessly; earlier receipt hashes remain verifiable against decompression. No outcome, assertion or diagnostic rewritten.",
+  "files": [
+    {
+      "path": "production/freeroam-continuation-v262/canopy-acquisition/node-tests-initial.tap",
+      "originalExactBytes": "production/freeroam-continuation-v262/canopy-acquisition/node-tests-initial.tap.original.gz",
+      "originalSha256": "dada1c4d55e936fbf01ac22a81f2f79d8068c7410cf9a26f1bf3ac85c7273c41",
+      "normalizedSha256": "c85883bf0fa75a96356c41f2657471afbe075646d6ec298d2b46f150f323c06b",
+      "archiveSha256": "212874195a9218b8466eebc3abcec90d09e4d3428d084fdeefbc3a29bb172c7c",
+      "originalBytes": 1968,
+      "normalizedBytes": 1964,
+      "removedTrailingWhitespaceBytes": 4
+    },
+    {
+      "path": "production/freeroam-continuation-v262/flight/model-initial-failed.log",
+      "originalExactBytes": "production/freeroam-continuation-v262/flight/model-initial-failed.log.original.gz",
+      "originalSha256": "6144d9b3dde3393f2071c0564aaedcc61a69be6f38ff55d65bd4a5584a1d59bc",
+      "normalizedSha256": "a8018eda87ad0f76f1583e9abae846171f16d885c15dce913aaa3dd9f7acdc5a",
+      "archiveSha256": "88f9d76fd4a6d864ef8a215020500ba1076aabff6b5fa08f644ab271facf4922",
+      "originalBytes": 2067,
+      "normalizedBytes": 2063,
+      "removedTrailingWhitespaceBytes": 4
+    },
+    {
+      "path": "production/freeroam-continuation-v262/flight/world-initial-failed.log",
+      "originalExactBytes": "production/freeroam-continuation-v262/flight/world-initial-failed.log.original.gz",
+      "originalSha256": "dece3b61637d0b7f045bf43203191c8105439fa0e64bdf63ed1a024b219f2b32",
+      "normalizedSha256": "e6f6493409094f8d3794f60064387241e808d1ba077ec3e792c51655a10dce5d",
+      "archiveSha256": "d96cf378e73752bef57a2c026e8f7a203998d5ee2d49ee1c6e5797a7fde06ebc",
+      "originalBytes": 1750,
+      "normalizedBytes": 1746,
+      "removedTrailingWhitespaceBytes": 4
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/verification/eslint-after-recovery.log",
+      "originalExactBytes": "production/freeroam-continuation-v262/canopy-carry/verification/eslint-after-recovery.log.original.gz",
+      "originalSha256": "69bb2b2704c2cb0f5841bca865f38a17e5c7b98bfb1877317264156337125a7c",
+      "normalizedSha256": "84d61f76af2cc575b1834d4f07524e0b112e28041229b9ebf9647bb1416e76c0",
+      "archiveSha256": "abc6154f511172f1e51e64ad6c89e25db5010b2c0512a435385728f0caad6a8c",
+      "originalBytes": 1518,
+      "normalizedBytes": 1517,
+      "removedExcessFinalLineEndingBytes": 1
+    },
+    {
+      "path": "production/freeroam-continuation-v262/verification/eslint-before-test-loader-rename.log",
+      "originalExactBytes": "production/freeroam-continuation-v262/verification/eslint-before-test-loader-rename.log.original.gz",
+      "originalSha256": "b54c5dabab9ad64c7f3462fc3be9f5ac31d7cf7178312c31d0bd28b2a7718199",
+      "normalizedSha256": "22c5d4086d6487374f72f3b9bec4c812a9eb408b2662001161ffe2e96f5dfaa6",
+      "archiveSha256": "02c7056cb8683728f477a198a2b02e85804a7d9e95ff299c11e238696f76f298",
+      "originalBytes": 6299,
+      "normalizedBytes": 6298,
+      "removedExcessFinalLineEndingBytes": 1
+    },
+    {
+      "path": "production/freeroam-continuation-v262/verification/eslint-final.log",
+      "originalExactBytes": "production/freeroam-continuation-v262/verification/eslint-final.log.original.gz",
+      "originalSha256": "b54c5dabab9ad64c7f3462fc3be9f5ac31d7cf7178312c31d0bd28b2a7718199",
+      "normalizedSha256": "22c5d4086d6487374f72f3b9bec4c812a9eb408b2662001161ffe2e96f5dfaa6",
+      "archiveSha256": "02c7056cb8683728f477a198a2b02e85804a7d9e95ff299c11e238696f76f298",
+      "originalBytes": 6299,
+      "normalizedBytes": 6298,
+      "removedExcessFinalLineEndingBytes": 1
+    }
+  ],
+  "updatedAt": "2026-12-10T15:39:53.376869+00:00"
+}

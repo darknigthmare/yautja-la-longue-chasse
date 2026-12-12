@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "f3f7a7cf7d554cc02b07d36b3c4dc004b64c0cf3",
+  "scope": "Canopy departure equipment and advisory guidance V265",
+  "command": "TMPDIR=/tmp/yautja-modular-v265 node --expose-gc --test --test-reporter=tap --test-concurrency=1 tests/canopy-equipment-v265.test.mjs",
+  "finalTests": {
+    "total": 14,
+    "pass": 14,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 4852.304643,
+    "log": "production/freeroam-continuation-v265/equipment/verification/equipment-tests-final.tap",
+    "historicalRunsAddedToCount": false
+  },
+  "coveredSelections": {
+    "isolatedDorsalReferences": 14,
+    "connectedFeralBackpacks": 1,
+    "actualModularBackpacks": 19,
+    "explicitV180Packs": 4,
+    "explicitClanLeaderShoulderSockets": 2
+  },
+  "recordedThresholdRoute": {
+    "entranceId": "capital-clan-heart",
+    "ticksFromDeparture": 1387,
+    "observedTicks": 1029,
+    "compressedSegments": 485,
+    "exteriorDistance": 1002.3484543883299,
+    "interiorDistance": 288.03333333333546,
+    "largestLocalStep": 2.1666666666684087,
+    "transitions": [
+      {
+        "tick": 1087,
+        "from": null,
+        "to": "capital-clan-heart-hall"
+      },
+      {
+        "tick": 1312,
+        "from": "capital-clan-heart-hall",
+        "to": null
+      }
+    ],
+    "replayBeforeEntry": true,
+    "replayAfterRetrieval": true,
+    "physicalStateMatchesHistorical": true
+  },
+  "legacySourcesUnchanged": [
+    "app/game/systems/homeworldCanopyCarryV262.ts",
+    "app/game/systems/homeworldCanopyCarryEquipmentV262.ts",
+    "app/game/systems/homeworldCanopyFlightV262.ts",
+    "app/game/homeworldCanopyCarryPresentationV262.ts",
+    "app/game/homeworldCanopyCarryPresentationV263.ts",
+    "app/game/homeworldCanopyCarryPresentationV264.ts"
+  ],
+  "sourceSnapshotAfterFinalTargetedRun": [
+    {
+      "path": "app/game/systems/homeworldCanopyCarryEquipmentV265.ts",
+      "bytes": 4505,
+      "sha256": "007c26484a9f7a55431c077a880c9e37b840cea98bfc3125db2257efc7c7a13e"
+    },
+    {
+      "path": "app/game/systems/homeworldCanopyCarryGuidanceV265.ts",
+      "bytes": 810,
+      "sha256": "f501db7396b8911f9ac2433b878b105692070bbdc905c9503c0b78ca115c1ddf"
+    },
+    {
+      "path": "app/game/systems/homeworldNavigationCacheV263.ts",
+      "bytes": 4581,
+      "sha256": "dc26144e4a18ff09479a7d614ba1fe0829a24a997ef044d61700c73db2c6289b"
+    },
+    {
+      "path": "tests/canopy-equipment-v265.test.mjs",
+      "bytes": 18743,
+      "sha256": "b271ccc4f187c3a093310af5ee015b809afda7996f00ea9e8be97407c5927564"
+    },
+    {
+      "path": "docs/canopy-carry-equipment-v265.md",
+      "bytes": 9106,
+      "sha256": "4017189b05b8e30673b65bfd2299b5a94064550090a67fa5d08dca5bb01f5e4e"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/equipment/verification/equipment-tests-final.tap",
+      "bytes": 4483,
+      "sha256": "2ba3b2462c39393e6c17e651312f456d4eb59a85fb9f7a627e6524d5e24fa4ff"
+    }
+  ],
+  "browserCapturesInThisSublot": 0,
+  "newArtAssetsInThisSublot": 0,
+  "limits": [
+    "The route validates one capital threshold, not all instances.",
+    "Carried collision remains the conservative V262 footprint; no 3D depth or new safe-route planning.",
+    "No browser or artistic review is claimed by this targeted unit and recorded-command receipt.",
+    "Integrated UI, full TypeScript, lint and publication belong to the parent lot."
+  ]
+}

@@ -1,0 +1,16 @@
+✔ ten exact catalogue references reuse their historical source, edition, bytes and placement (1.76233ms)
+✔ all ten actual catalogue selections survive normalization on three anatomies without granting equipment (28.141617ms)
+✔ appearance links keep the real family acquisition and Badlands era gates (1.689331ms)
+✔ incorrect source, placement, side or duplicate registrations fail closed (1.624635ms)
+✔ unsupported editions, missing sides and incomplete pairs remain open (0.357245ms)
+✔ all reused masters and native pieces preserve their real pixels and dimensions (4244.360471ms)
+ℹ 44 unchanged master/part assets, including both Dek poses
+✔ coverage adds ten links and zero physical models; Cleopatra is explicitly an appearance (5.306571ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7337.314563

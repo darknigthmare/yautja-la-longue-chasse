@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "path": "app/game/homeworldTraversalRendererV231.ts",
+  "oldSourceSha256": "c6bff1fc98ce39e48d82dc184c4d6b0e54c15464f1568670f1b88ab96f2e0ab2",
+  "newSourceSha256": "c28acaab8260b8750bd10586cb99aa7fc249f9139c52771df3f02ebeefe8cb99",
+  "emittedJavaScriptIdentical": true,
+  "emittedJavaScriptSha256": "d55da7276eb8f6a622866b6c205875494aefb26bd591a6266a0a06f4c15a17e1",
+  "esbuildVersion": "0.28.1",
+  "options": {
+    "loader": "ts",
+    "format": "esm",
+    "minify": true,
+    "sourcemap": false
+  },
+  "change": "Type-only result annotation preserves the optional compact telemetry in the V262/V263 union. No cast, rule disable or runtime branch change.",
+  "priorEvidence": "All earlier browser receipts retain their original renderer source hash; this exact emitted-code comparison reconciles the declaration-only change."
+}
