@@ -36,6 +36,34 @@ const ticks=(state,input,seconds)=>{
   return all;
 };
 
+// Melee with a support item selected invokes the shared wristblades. Its
+// separate primary action is covered by the model-aware equipment suite.
+const supportIds = new Set(['wrist-gauntlet','wrist-shield','articulated-arm','recon-drone']);
+for(const id of supportIds) test(`melee with ${id} uses the native wristblades without activating the support item`,()=>{
+  assert.ok(G.WEAPONS.some(weapon=>weapon.id===id));
+  const loadout=kit(id),state=G.createIslesEquipmentV268(loadout),input=base(loadout);
+  const ammo={...state.ammo},charges={...state.charges};
+  input.targets[0].z=11.2;
+  const first=G.stepIslesEquipmentV268(state,{...input,melee:true});
+  assert.equal(state.melee.profile.weaponId,'wristblades');
+  assert.equal(state.stamina,state.maxStamina-state.weapons.wristblades.staminaCost);
+  const results=[first,...ticks(state,input,1.5)];
+  const hits=results.flatMap(step=>step.hits);
+  assert.equal(hits.length,1);
+  assert.ok(hits[0].melee&&hits[0].weapon==='wristblades'&&hits[0].targetId==='prey'&&hits[0].amount>0);
+  assert.deepEqual(results.flatMap(step=>step.fired),[]);
+  assert.deepEqual(results.flatMap(step=>step.events),['slash','hit']);
+  assert.equal(state.energy,state.maxEnergy);
+  assert.equal(state.cooldowns[id],undefined);
+  assert.equal(state.chargeWeapon,null);
+  assert.equal(state.weaponMechanics,undefined);
+  assert.deepEqual(state.ammo,ammo);
+  assert.deepEqual(state.charges,charges);
+  assert.deepEqual(state.projectiles,[]);
+  assert.deepEqual(state.gadgets,[]);
+  assert.deepEqual(state.marks,{});
+});
+
 // These support families use the same wristblade fallback as the native hunt.
 // A zero projectile speed does not make their primary action a damaging melee hit.
 const supportContracts={
@@ -82,7 +110,10 @@ function verifySupportContract(weapon,contract){
   assert.deepEqual(activation.activations.map(({kind,weapon,modelId,action})=>({kind,weapon,modelId,action})),
     [{kind:contract.kind,weapon:weapon.id,modelId:contract.modelId,action:'activate'}]);
   assert.equal(activation.hits.length,0,'the selected non-offensive support model cannot invent damage');
-  assert.equal(activation.fired.length,0,'an activation is not a fabricated projectile');
+  // V284 sends a scan notification to the HUD for targeting only. No
+  // support action is allowed to create a projectile or an impact here.
+  assert.deepEqual(activation.fired,contract.kind==='targeting'?[weapon.id]:[]);
+  if(contract.kind==='targeting')assert.deepEqual(activation.events,['scan']);
   assert.equal(state.projectiles.length,0);
   assert.equal(state.energy,energy-native.energyCost,'accepted activation pays the shared native model cost exactly once');
   assert.equal(state.stamina,stamina-native.staminaCost);
@@ -273,6 +304,15 @@ test('netgun and snare cause real restraint; sensor and decoy persist at deploye
   assert.ok(tools.marks.prey>0);assert.equal(tools.gadgets[1].gear,'audio-decoy');assert.equal(tools.gadgets[1].x,10);
   const count=tools.charges['audio-decoy'];
   G.stepIslesEquipmentV268(tools,{...support,gear:1,rangedLocked:true});assert.equal(tools.charges['audio-decoy'],count,'duel does not consume forbidden gear');
+});
+
+test('the scene consumes an empty cloak reserve on the next movement tick',()=>{
+  const map=flatMap(),actor=G.createIslesActorV1(map,40,40,tuning.cloak);
+  actor.cloaked=true;actor.cloakEnergy=0;
+  const next=G.stepIslesActorV1(actor,G.NO_MOVE_INPUT_V1,map,tuning.movement,tuning.cloak,dt);
+  assert.equal(next.actor.cloaked,false);
+  assert.equal(next.actor.cloakEnergy,0);
+  assert.ok(next.events.includes('cloak-off'));
 });
 
 function flatMap(obstacle=false){

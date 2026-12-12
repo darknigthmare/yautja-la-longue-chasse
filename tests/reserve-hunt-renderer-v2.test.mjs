@@ -153,9 +153,12 @@ test('le rendu démarre en pause, honore les mouvements réduits et cadre une ce
   assert.match(art[1], /data-reserve-art-frame="0"/);
   assert.match(art[1], /data-reserve-art-clip="native-sheet:0"/);
   assert.equal(art[2], '0:0:256:192', 'Le mouvement réduit tient la première cellule 4:3, sans afficher la bande entière.');
-  assert.match(art[1], /width:145px;height:108\.75px/, 'Le cadre conserve les proportions de la cellule source.');
-  assert.match(art[3], /width:145px;height:108\.75px/);
-  assert.match(art[3], /background-size:870px 108\.75px/, 'Les six cellules reçoivent la même échelle uniforme.');
+  // Le cadre humain V3 de Sere Voss (240 × 176) borne les six cellules 4:3.
+  const scale = Math.min(240 / 256, 176 / 192);
+  const cell = `width:${256 * scale}px;height:${192 * scale}px`;
+  assert.ok(art[1].includes(cell), 'Le cadre conserve les proportions de la cellule source.');
+  assert.ok(art[3].includes(cell), 'La fenêtre reproduit exactement la cellule sans étirement.');
+  assert.ok(art[3].includes(`background-size:${6 * 256 * scale}px ${192 * scale}px`), 'Les six cellules reçoivent la même échelle uniforme.');
   assert.match(art[3], /background-position:0px 0px/);
   assert.match(html, /aria-label="Pause de chasse"/);
   assert.match(html, /Sauvegarder et quitter/);

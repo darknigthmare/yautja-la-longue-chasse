@@ -328,7 +328,9 @@ test("the native blade-extension flag excludes a complete extended psprite even 
     const activeItem={kind:"weapon",id:"wristblades",...(state?{state}:{})};
     const input={...frame("wristblades"),activeItem,bladeExtension:0},before=JSON.stringify(input);
     const rig=m.resolveFpsHandsLayoutV1(input,1280,720);
-    assert.equal(rig.foreground,null,"retracted hardware must not borrow a pre-painted extended pair of blades");
+    assert.equal(rig.foreground?.mode,"wrist-rest","the retracted pose has no exposed blades");
+    assert.equal(rig.foreground.sourceVisualIds[0],"legacy-blades-folded");
+    assert.equal(rig.items[0].visual.id,"legacy-blades-folded","the fallback and the complete pose must agree");
     assert.equal(JSON.stringify(input),before);
   }
 });

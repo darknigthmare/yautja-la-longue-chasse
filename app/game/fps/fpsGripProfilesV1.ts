@@ -125,6 +125,13 @@ interface InspectedContacts {readonly primary:readonly[number,number]|null;reado
  * A null entry must not fall back to a native point on an empty trigger guard.
  */
 const inspectedContacts:Readonly<Record<string,InspectedContacts>>=Object.freeze({
+  // The five throwing stars have different hubs. In particular the Wolf and
+  // Fugitive silhouettes have openings beside the solid contact.
+  "alpha-bone-shuriken": {"primary":[577,733],"support":null,"trigger":null,"uncertaintyPx":8,"sha256":"076b47a8ce61e985aabaafe8470daad40d653a8db30adf285cb8226a6083ae41"},
+  "fugitive-lab-shuriken-neca": {"primary":[714,678],"support":null,"trigger":null,"uncertaintyPx":6,"sha256":"0be904029b7a27f374b6f706e7711fd03c4ad28fd7c203bd5b6ba7f6ccb24e98"},
+  "user-ref06-dual-red-discs-weapon-1": {"primary":[124,94],"support":null,"trigger":null,"uncertaintyPx":2,"sha256":"6bf7f7ef7b4d33754c19b1de480333a12a9df264e509cc895b2c9654302762de"},
+  "user-ref06-dual-red-discs-weapon-2": {"primary":[136,95],"support":null,"trigger":null,"uncertaintyPx":2,"sha256":"f0110397e11a89b8a0ddf0e3819d816ae53df01c239d5a0cbde18595bf09dc95"},
+  "wolf-shuriken-avpr": {"primary":[526,748],"support":null,"trigger":null,"uncertaintyPx":8,"sha256":"cf34306e2f34d24f2ef2a6c3d2e7a4c381d04c6f5d8ea5dd03f304f647410182"},
   // The merged catalogue adds this 1024 × 1536 source. Opaque row centres at alpha ≥ 240, measured in the full PNG before cropping.
   "spiderman-hunter-03-polearm": {"primary":[262,1150],"support":[574,650],"trigger":null,"uncertaintyPx":3,"sha256":"ea92bde92370a1fcfb3445c7cda8bbcfa9490cd1d7924a5037526b9347b28175"},
   // FPS palm centres selected on the painted shafts of the individual masters.
@@ -214,7 +221,8 @@ export function resolveFpsGripProfileV1(item: FpsActiveItemV1, appearance: Appea
     const wrist = ["wrist-blades", "wrist-cannon", "wrist-gauntlet", "wrist-shield"].includes(mount);
     const side: FpsHandSideV1 = mount === "wrist-blades" ? visual.registration.wristSide ?? "right" : "left";
     const poseState = item.state && item.state !== "default" ? item.state : resolved.resolvedState;
-    const braced = (mount === "wrist-blades" && poseState === "extended") ||
+    // Most produced blade sets call their visible extended master "default".
+    const braced = (mount === "wrist-blades" && (poseState === "extended" || poseState === "default")) ||
       (mount === "wrist-shield" && ["extended", "deployed"].includes(poseState));
     const controlsOpen = mount === "wrist-gauntlet" && resolved.modelId === "jungle-wrist-gauntlet" && resolved.resolvedState === "deployed";
     const wornHand = controlsOpen ? hand("wrist-control", "open") : braced ? hand("wrist-braced-fist", "fist") : relaxed;

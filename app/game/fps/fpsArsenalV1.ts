@@ -22,6 +22,8 @@ export interface FpsArsenalItemV1 {
   readonly modelId:string|null;readonly source:"produced"|"legacy";
   readonly requestedState:ProducedArsenalVisualState;readonly resolvedState:ProducedArsenalVisualState;
   readonly availableStates:readonly ProducedArsenalVisualState[];readonly usedStateFallback:boolean;
+  /** Exact primary artwork across states of this model, excluding paired parts and sheaths. */
+  readonly mainVisualIds:readonly string[];
   readonly visuals:readonly FpsArsenalVisualV1[];
   /** Closed master and kit-part paths. Presence/loading is the renderer's responsibility. */
   readonly assetPaths:readonly string[];
@@ -36,6 +38,14 @@ const maskLabels = new Map([
   ["feral-spear-gun-neca", "Lance-projectiles · Feral"],
   ["net-gun-phg", "Lance-filet · PHG"],
   ["golden-angel-sword", "Épée · Golden Angel"],
+  ["wolf-shuriken-avpr", "Shuriken · Wolf"],
+  ["alpha-bone-shuriken", "Shuriken d’os · Alpha"],
+  ["assassin-wrist-cannon-neca", "Canon de poignet · Assassin"],
+  ["city-wrist-launcher-phg", "Lanceur de poignet · City"],
+  ["city-net-launcher", "Lance-filet · City"],
+  ["feral-wrist-shield", "Bouclier · Feral"],
+  ["jungle-wrist-gauntlet", "Gantelet · Jungle"],
+  ["ahab-spear", "Lance · Ahab"],
 ]);
 export function fpsEquipmentLabelV1(modelId: string | null | undefined, fallback: string): string {
   return modelId ? maskLabels.get(modelId) ?? fallback : fallback;
@@ -87,21 +97,24 @@ export function resolveFpsArsenalItemV1(item:FpsActiveItemV1,appearance:Appearan
   const entry=explicit?producedArsenalById(item.modelId):selectedProducedArsenal(appearance,item.id);
   if(explicit&&(!entry||entry.binding.kind!==item.kind||entry.binding.id!==item.id))return null;
   const requestedState=item.state??"default";
-  let visuals:readonly FpsArsenalVisualV1[],availableStates:readonly ProducedArsenalVisualState[];
+  let visuals:readonly FpsArsenalVisualV1[],availableStates:readonly ProducedArsenalVisualState[],mainVisualIds:readonly string[];
   if(entry){
     if(entry.binding.kind!==item.kind||entry.binding.id!==item.id)return null;
     const main=producedArsenalEntryVisual(entry,requestedState);
+    const primary=entry.visuals.filter(v=>v.role==="main");
+    mainVisualIds=Object.freeze(primary.map(v=>v.id));
     visuals=Object.freeze([visualFor(main),...entry.visuals.filter(v=>v.role==="paired"&&(v.state===main.state||v.state==="default")).map(visualFor)]);
-    availableStates=Object.freeze([...new Set<ProducedArsenalVisualState>(["default",...entry.visuals.filter(v=>v.role==="main").map(v=>v.state)])]);
+    availableStates=Object.freeze([...new Set<ProducedArsenalVisualState>(["default",...primary.map(v=>v.state)])]);
   }else{
     const choices=legacy[item.id as keyof typeof legacy];if(!choices)return null;
     const main=choices.find(v=>v.state===requestedState)??choices[0];
+    mainVisualIds=Object.freeze(choices.map(v=>v.id));
     visuals=Object.freeze([main]);availableStates=Object.freeze([...new Set<ProducedArsenalVisualState>(["default",...choices.map(v=>v.state)])]);
   }
   const resolvedState=visuals[0].state;
   return Object.freeze({kind:item.kind,id:item.id,label:fpsEquipmentLabelV1(entry?.id,
     entry?.label??(item.kind==="weapon"?WEAPON_BY_ID[item.id].name:GEAR_BY_ID[item.id].name)),
-    modelId:entry?.id??null,source:entry?"produced":"legacy",requestedState,resolvedState,availableStates,
+    modelId:entry?.id??null,source:entry?"produced":"legacy",requestedState,resolvedState,availableStates,mainVisualIds,
     usedStateFallback:requestedState!=="default"&&resolvedState!==requestedState,visuals,assetPaths:pathsFor(visuals)});
 }
 /** Preload exactly the held/mounted catalogue views, never sheaths, projectiles or effect illustrations. */

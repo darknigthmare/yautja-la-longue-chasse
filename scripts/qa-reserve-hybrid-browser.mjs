@@ -200,7 +200,8 @@ async function navigate(goal,stop,timeout=60000) {
  throw Error('Route timeout '+goal+' '+JSON.stringify(await getState()));
 }
 try {
- await page.goto(`http://127.0.0.1:${address.port}/?crew=1`,{waitUntil:'networkidle'});
+ await page.goto(`http://127.0.0.1:${address.port}/?crew=1&terrain=legacy`,{waitUntil:'networkidle'});
+ check('Legacy map campaign retains its original Vharuun sector IDs',await page.evaluate(()=>window.__reserveQa.view.state.draft.worldId==='vharuun'));
  await page.getByRole('heading',{name:/Réserve.*Vharuun/i}).waitFor();
  check('Planning describes all three physical play modes',await page.getByText('Traque isométrique',{exact:true}).isVisible()&&await page.getByText('Forêt et corniches en 2D',{exact:true}).isVisible()&&await page.getByText('Combat en profondeur',{exact:true}).isVisible());
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
@@ -367,6 +368,7 @@ try {
  await apply();await page.close();
  page=await browser.newPage({viewport:{width:1440,height:900}});observePage(page);
  await page.goto(`http://127.0.0.1:${address.port}/`,{waitUntil:'networkidle'});
+ check('Fresh encounter uses the current expanded terrain',await page.evaluate(()=>window.__reserveQa.view.state.draft.worldId==='vharuun-expanse-v3'));
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
  await page.getByRole('button',{name:'Marché des caissons →',exact:true}).click();
  const armedOfferName=await page.evaluate(()=>window.__reserveQa.view.offers.find(offer=>offer.definitionId==='sere-voss')?.name);
@@ -409,7 +411,7 @@ try {
  // so a nearby stunned captive cannot take priority over the shared E action.
  await apply();await page.close();
  page=await browser.newPage({viewport:{width:1440,height:900}});observePage(page);
- await page.goto(`http://127.0.0.1:${address.port}/`,{waitUntil:'networkidle'});
+ await page.goto(`http://127.0.0.1:${address.port}/?terrain=legacy`,{waitUntil:'networkidle'});
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
  await page.getByRole('button',{name:'Marché des caissons →',exact:true}).click();
  await page.getByRole('button',{name:/Acquérir ·/}).first().click();
@@ -501,7 +503,7 @@ try {
  // that initial fixture uses the market, preparation and real physical inputs.
  await apply();await page.close();
  page=await browser.newPage({viewport:{width:1440,height:900}});observePage(page);
- await page.goto(`http://127.0.0.1:${address.port}/?canopy=1`,{waitUntil:'networkidle'});
+ await page.goto(`http://127.0.0.1:${address.port}/?canopy=1&terrain=legacy`,{waitUntil:'networkidle'});
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
  await page.getByRole('button',{name:'Marché des caissons →',exact:true}).click();
  const canopyOfferName=await page.evaluate(()=>window.__reserveQa.view.offers.find(offer=>offer.definitionId==='ghost-amber')?.name);

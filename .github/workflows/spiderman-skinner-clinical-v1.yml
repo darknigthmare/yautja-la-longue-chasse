@@ -180,7 +180,8 @@ jobs:
               assert (out / 'domain-exit-code.txt').read_text().strip() == (out / 'browser-exit-code.txt').read_text().strip() == '0'
               log = (out / 'domain-tests.log').read_text()
               summary = {k: int(v) for k,v in re.findall(r'^# (tests|pass|fail|cancelled|skipped|todo) (\d+)\s*$', log, re.M)}
-              assert summary['tests'] == summary['pass'] == 76, summary
+              # V3 adds a second sewn-covering case for saved slots and head tilt in both facings.
+              assert summary['tests'] == summary['pass'] == 77, summary
               assert all(summary[k] == 0 for k in ['fail','cancelled','skipped','todo']), summary
               expected = os.environ['QA_SKINNER_SOURCE_SHA']
               assert report['source'] == context['expectedHead'] == material['sourceCommit'] == expected
@@ -192,6 +193,7 @@ jobs:
               assert len(report['tests']) == 9 and all(t['passed'] is True for t in report['tests'])
               ids = ['spiderman-hunter-01','spiderman-hunter-02','spiderman-hunter-03','spiderman-skinner','spiderman-skinner-rat-outfit']
               captures = {c['file']: c for c in report['captures']}
+              assert len(report['captures']) == len(captures) == 7, 'Seven distinct captures required'
               assert set(captures) == {i+'.png' for i in ids} | {'ground-mask-'+i+'.png' for i in ids[:2]}
               for name, capture in captures.items():
                   raw = (out / name).read_bytes()

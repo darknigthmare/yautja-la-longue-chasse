@@ -1,0 +1,60 @@
+{
+  "sourceCommit": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
+  "formats": [
+    [
+      320,
+      520
+    ],
+    [
+      390,
+      608
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      375,
+      896
+    ],
+    [
+      360,
+      900
+    ]
+  ],
+  "rows": [
+    0.39,
+    0.44,
+    0.5,
+    0.56
+  ],
+  "x": [
+    0.28,
+    0.72
+  ],
+  "intervals": 100,
+  "before": {
+    "poses": 21,
+    "samples": 42420,
+    "unresolved": 0,
+    "maxRollDegrees": 20.61,
+    "maxHandStepPixels": 105.382,
+    "maxScaleChangePercent": 20.219
+  },
+  "after": {
+    "poses": 21,
+    "samples": 42420,
+    "unresolved": 0,
+    "maxRollDegrees": 0.853,
+    "maxHandStepPixels": 5.625,
+    "maxScaleChangePercent": 1.598
+  },
+  "all": {
+    "poses": 30,
+    "samples": 60600,
+    "unresolved": 0,
+    "maxRollDegrees": 0.853,
+    "maxHandStepPixels": 6.537,
+    "maxScaleChangePercent": 1.598
+  }
+}

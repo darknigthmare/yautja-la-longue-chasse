@@ -486,7 +486,7 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
   {
     "id": "fps-followup",
     "title": "FPS · Mains Classic, AvP et Feral",
-    "summary": "Les mains Classic, AvP et Feral disposent de treize poses par famille. Dans les passages natifs, le grain du sol suit le déplacement et la hauteur du chasseur.",
+    "summary": "Classic, AvP et Feral ont chacune 24 poses. Le gantelet Jungle s’ouvre et le bouclier Feral se déplie à l’écran. Le grain du sol suit le déplacement et la hauteur du chasseur.",
     "keywords": [
       "Classic",
       "AvP",
@@ -515,12 +515,22 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "Scarface",
       "disque",
       "combistick",
-      "39 poses"
+      "72 poses",
+      "repos",
+      "action",
+      "gantelet Jungle",
+      "bouclier",
+      "City Hunter",
+      "Assassin",
+      "Alpha",
+      "shuriken",
+      "replié",
+      "déployé"
     ],
-    "commit": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
+    "commit": "f5e3425effbe0f694855f8eafced65f6c170a749",
     "pullRequest": 323,
     "status": "composed",
-    "scope": "Le corps Feral prime sur l’armure. Les autres corps utilisent les mains AvP avec l’armure AvP et Classic ailleurs. Les 39 illustrations actives comprennent 30 nouvelles images et neuf conservées. Les trois nouvelles vues du Burner remplacent celles du fusil. Les 98 cellules de prise restent distinctes. Les Îles gardent leur propre terrain en 3D."
+    "scope": "Le corps Feral prime sur l’armure. Les autres corps utilisent les mains AvP avec l’armure AvP et Classic ailleurs. La chasse et les Îles partagent 72 poses, dont 39 conservées et 33 nouvelles. Les 98 cellules de prise restent distinctes. En portrait, le rendu par couches prend le relais aux angles extrêmes si la pose ne tient plus dans le cadre. Les Îles gardent leur propre terrain en 3D."
   },
   {
     "id": "wolf-articulation",

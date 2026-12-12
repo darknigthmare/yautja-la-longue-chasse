@@ -283,11 +283,20 @@ try {
     // Keep the real lazy scene pending while testing both controls of one card.
     // These checks exercise navigation, not a loaded FPS simulation.
     const fps = page.locator('[data-dev-recent-card="fps-native"]');
-    for (const query of ["FPS sol zoom", "FPS 39 poses", "FPS Burner", "FPS mains Classic", "FPS mains AvP", "FPS mains Feral"]) {
+    for (const query of ["FPS sol zoom", "FPS 39 poses", "FPS 72 poses", "FPS Burner", "FPS portrait repos",
+      "FPS gantelet Jungle", "FPS bouclier Feral", "FPS mains Classic", "FPS mains AvP", "FPS mains Feral"]) {
       await page.locator("[data-dev-recent-search]").fill(query);
       assert.equal(await page.locator("[data-dev-recent-card]").count(), 1);
       assert.equal(await fps.locator("[data-dev-recent-launch]").count(), 2);
     }
+    const fpsDetails = fps.locator("details");
+    await fpsDetails.locator("summary").click();
+    const fpsGuide = await fpsDetails.innerText();
+    assert.match(fpsGuide, /72 poses, soit 24 par famille/);
+    assert.match(fpsGuide, /rendu par couches/);
+    assert.equal(await fpsDetails.locator("a").getAttribute("href"),
+      "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f5e3425effbe0f694855f8eafced65f6c170a749/docs/MODE_FPS_YAUTJA.md");
+    await fpsDetails.locator("summary").click();
     for (const id of ["mission-jungle-vey", "dev-hunter-appearance"]) {
       const button = fps.locator('[data-dev-recent-launch="' + id + '"]');
       await button.click();

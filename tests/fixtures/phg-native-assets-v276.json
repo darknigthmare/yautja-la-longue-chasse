@@ -31,7 +31,19 @@
     "/audio/sfx/ui/v54.wav",
     "/audio/sfx/victory/v54.wav",
     "/audio/sfx/weapon-switch/v54.wav",
+    "/game/assets/fps/field-v3/classic-rest.png",
+    "/game/assets/fps/grips-v2/classic-a.png",
+    "/game/assets/fps/grips-v2/classic-b.png",
+    "/game/assets/fps/grips-v2/classic-broken-tusk-support.png",
+    "/game/assets/fps/grips-v2/classic-c.png",
+    "/game/assets/fps/grips-v2/classic-d.png",
+    "/game/assets/fps/grips-v2/classic-emissary-support.png",
     "/game/assets/fps/hands-v1/classic-arms.png",
+    "/game/assets/fps/materials-v2/classic-combi.png",
+    "/game/assets/fps/materials-v2/classic-netgun.png",
+    "/game/assets/fps/reference-v1/classic-computer.png",
+    "/game/assets/fps/reference-v1/classic-medicomp.png",
+    "/game/assets/fps/reference-v1/classic-wristblades.png",
     "/game/assets/v15/trophies/trophy-vey.webp",
     "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-balise-de-clan-profanee.webp",
     "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-c-ur-ligneux-spirale.webp",
@@ -272,5 +284,14 @@
     "sha256": "46fca36b1ca0406ee2ebeab5bed2f29c862bb6432add99e52f853402b8ceb505",
     "reason": "Additional real new-hunt mount for keyboard blade contact changes the native encounter seed; hydrate all observed original decor, prey and trophy requests.",
     "addedNativePaths": 11
+  },
+  "fpsPreloadContinuation": {
+    "runId": 48969561347,
+    "jobId": 150617021736,
+    "observedCommit": "290c2621609bcc09cc9ce3ddfad4791f76e68500",
+    "observedMissingPaths": 11,
+    "additionalSourceCommit": "f5e3425effbe0f694855f8eafced65f6c170a749",
+    "additionalPath": "/game/assets/fps/field-v3/classic-rest.png",
+    "reason": "Native Vey HuntCanvas preloads the Classic hand set, the default loadout, both device pairs and the backup wrist states. The field registry adds the folded backup pose."
   }
 }

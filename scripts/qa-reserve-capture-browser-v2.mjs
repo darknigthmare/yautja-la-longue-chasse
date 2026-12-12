@@ -391,8 +391,23 @@ try {
   await resumeDeployment();
   await visibleDeploymentBody('[data-deployment-kind="cargo"][data-deployment-phase="braking"]', 'desktop-cargo-parachute', true);
   await screenshot('desktop-cargo-parachute'); await pauseDeployment();
+  // During the V3 dissolve, the terrain and orbital cameras render the same crate.
+  // Require one native image per active shot, both tied to the sole manifest event.
+  const cargoId = manifest.events.find(event => event.kind === 'cargo').id;
+  const cargoArt = '[data-deployment-native-art="/game/clan-war/v240/terrain/mission-cargo-crate-ground.png"]';
+  const cargoViews = await page.evaluate(({ cargoId, cargoArt }) => {
+    const ground = document.querySelectorAll('[data-deployment-kind="cargo"]');
+    const orbital = document.querySelectorAll('[data-reserve-stratosphere-v3][data-stratosphere-group="hunters"]');
+    const orbitCargo = document.querySelectorAll('[data-stratosphere-kind="cargo"]');
+    return ground.length === 1 && ground[0].dataset.deploymentActor === cargoId
+      && ground[0].querySelectorAll(cargoArt).length === 1
+      && orbital.length <= 1 && orbitCargo.length === orbital.length
+      && (!orbital.length || (orbital[0].contains(orbitCargo[0]) && orbitCargo[0].dataset.stratosphereActor === cargoId
+        && orbitCargo[0].querySelectorAll(cargoArt).length === 1))
+      && document.querySelectorAll(cargoArt).length === 1 + orbital.length;
+  }, { cargoId, cargoArt });
   check('desktop: the equipped loadout crate opens its parachute before the hunter lands',
-    await page.locator('[data-deployment-native-art="/game/clan-war/v240/terrain/mission-cargo-crate-ground.png"]').count() === 1);
+    cargoViews && Number((await field()).fieldTick) < manifest.events.find(event => event.kind === 'player').landTick);
   await resumeDeployment();
   await visibleDeploymentBody('[data-deployment-kind="player"][data-deployment-phase="braking"]', 'desktop-hunter-parachute', true);
   await screenshot('desktop-hunter-parachute'); await pauseDeployment(); await resumeDeployment();

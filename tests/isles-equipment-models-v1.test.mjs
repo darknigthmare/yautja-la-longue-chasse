@@ -1,9 +1,44 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { build } from "esbuild";
+import { readFile } from "node:fs/promises";
+import ts from "typescript";
+
+// The live cloak balance belongs to the scene. Execute its actual handoff to
+// the equipment reducer so this fixture cannot debit or credit it independently.
+const scene = ts.createSourceFile("IslesModeV1.tsx",
+  await readFile(new URL("../app/game/IslesModeV1.tsx", import.meta.url), "utf8"),
+  ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+function sceneCallback(name) {
+  const found = [];
+  function visit(node) {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === name)
+      found.push(node.initializer);
+    ts.forEachChild(node, visit);
+  }
+  visit(scene);
+  assert.equal(found.length, 1, name);
+  return found[0].getText(scene);
+}
 
 const bundle = await build({ stdin: { contents: `
   export * from './app/game/isles/islesEquipmentV268';
+  import {mitigateIslesBiomaskHitV3} from './app/game/isles/islesBiomaskCombatV3';
+  // This scenario has no mask, boarding, ride or external objectives.
+  export function sceneReceipts(equipment,actor) {
+    const match=null, free=null, living=null, biomask={item:null}, fieldcraft={rites:{}};
+    const health=()=>100, pausedNow=false, seconds=equipment.time, shieldContacts=[];
+    const unexpected=()=>{throw new Error('No mask surface or terrain interaction expected')};
+    const supportGround=unexpected, lineClear=unexpected, biomaskResult=unexpected;
+    let biomaskFailureInStepV3=false, observed=[];
+    const subjects=()=>observed;
+    const biomaskInput=${sceneCallback("biomaskInput")};
+    const receiveHunterHitV3=${sceneCallback("receiveHunterHitV3")};
+    return { shieldContacts, receive(amount,position) {
+      observed=position?[{id:'prey',y:0,...position}]:[];
+      return receiveHunterHitV3(amount,position?'prey':undefined);
+    }};
+  }
   export * from './app/game/systems/weaponModelGameplay';
   export {effectiveWeaponStats} from './app/game/systems/arsenal';
   export {resolveHunterWeaponAttack} from './app/game/systems/huntSystems';
@@ -166,5 +201,141 @@ test("the real sonic and targeting cones follow vertical FPS aim instead of stri
     assert.deepEqual(run({ x: 10, y: 100, z: 10.01 }), ["above"]);
     assert.deepEqual(run({ x: 10, y: 1, z: 13 }), ["front"]);
     assert.deepEqual(run({ x: 100, y: 1.35, z: 10 }), []);
+  }
+});
+
+const shieldKit = () => fixture("wrist-shield", "feral-wrist-shield");
+
+test("one shield press pays the native costs once and lasts 1.4 seconds through release, hold and pause", () => {
+  const f = shieldKit(), { state } = f;
+  const cost = m.resolveWeaponModelAttack("wrist-shield", state.weapons["wrist-shield"], 0, "feral-wrist-shield");
+  const loadout = structuredClone(f.input.loadout), ammo = structuredClone(state.ammo);
+  const initial = state.weaponMechanics;
+  const activated = shot(f, { fireHeld: true });
+  assert.deepEqual(activated.activations.map(({kind,modelId,action}) => ({kind,modelId,action})),
+    [{kind:"shield",modelId:"feral-wrist-shield",action:"activate"}]);
+  assert.deepEqual(activated.fired, []);
+  assert.deepEqual(activated.events, ["weapon-switch"]);
+  assert.equal(activated.noise, 0);
+  assert.deepEqual(activated.hits, []);
+  assert.deepEqual(state.projectiles, []);
+  assert.equal(state.chargeWeapon, null);
+  assert.equal(state.energy, state.maxEnergy - cost.energyCost);
+  assert.equal(state.stamina, state.maxStamina - cost.staminaCost);
+  assert.equal(state.cooldowns["wrist-shield"], cost.cooldownSeconds);
+  assert.equal(state.weaponMechanics.shieldRemainingSeconds, 1.4);
+  assert.equal(state.weaponMechanics.shieldModelId, "feral-wrist-shield");
+  assert.equal(initial.shieldRemainingSeconds, 0, "the previous snapshot stays unchanged");
+  assert.ok(m.isWeaponMechanicsSnapshot(state.weaponMechanics));
+  const duplicate = shot(f);
+  assert.deepEqual(duplicate.fired, []);
+  assert.deepEqual(duplicate.activations, [], "a second press during recovery cannot refresh the guard");
+  assert.ok(state.weaponMechanics.shieldRemainingSeconds < 1.4);
+  assert.ok(state.weaponMechanics.shieldRemainingSeconds > 1.3, "release does not retract the guard");
+  const paused = JSON.stringify(state);
+  ticks(f, 2, { paused: true, firePressed: true, switchWeapon: true });
+  assert.equal(JSON.stringify(state), paused);
+  const held = ticks(f, 1.4 - 2 * dt, { fireHeld: true });
+  assert.equal(held.flatMap(step => step.fired).length, 0);
+  assert.deepEqual(held.flatMap(step => step.activations), []);
+  assert.ok(state.weaponMechanics.shieldRemainingSeconds > 0);
+  ticks(f, dt, { fireHeld: false });
+  assert.equal(state.weaponMechanics.shieldRemainingSeconds, 0);
+  assert.equal(state.weaponMechanics.shieldModelId, null);
+  assert.equal(state.energy, state.maxEnergy - cost.energyCost);
+  assert.deepEqual(state.ammo, ammo);
+  assert.deepEqual(f.input.loadout, loadout);
+  const next = shot(f);
+  assert.deepEqual(next.fired, []);
+  assert.deepEqual(next.activations.map(event => event.modelId), ["feral-wrist-shield"]);
+});
+
+test("shield activation respects input locks, resources and the opt-in model contract", () => {
+  for (const [resources, input] of [[{ energy: 0 }, {}], [{ stamina: 0 }, {}], [{}, { locked: true }],
+    [{}, { rangedLocked: true }], [{}, { health: 0 }], [{}, { parry: true }]]) {
+    const f = shieldKit();
+    Object.assign(f.state, resources);
+    const energy = f.state.energy;
+    const refused = shot(f, input);
+    assert.deepEqual(refused.fired, []);
+    assert.deepEqual(refused.activations, []);
+    assert.equal(f.state.energy, energy);
+    assert.equal(f.state.weaponMechanics.shieldRemainingSeconds, 0);
+    assert.equal(f.state.cooldowns["wrist-shield"], undefined);
+  }
+  const legacy = fixture("wrist-shield");
+  assert.equal(Object.hasOwn(legacy.state, "weaponMechanics"), false);
+  assert.deepEqual(shot(legacy).fired, []);
+  assert.equal(Object.hasOwn(legacy.state, "modelProfiles"), false);
+  assert.deepEqual(legacy.state.projectiles, []);
+  const other = fixture("articulated-arm", "jungle-articulated-arm");
+  assert.deepEqual(shot(other).fired, []);
+  assert.equal(other.state.weaponMechanics.shieldModelId, null);
+  assert.equal(other.state.energy, other.state.maxEnergy);
+});
+
+test("a shield reads current world facing and debits the live cloak reserve exactly once per frontal hit", () => {
+  const f = shieldKit(), { state } = f;
+  shot(f);
+  const actor = { ...f.input.actor, facing: Math.PI / 2, cloakEnergy: 60, cloaked: true };
+  const scene = m.sceneReceipts(state, actor);
+  // The scene reads the live energy before each receipt, including refused hits.
+  const incoming = source => scene.receive(50, source);
+  assert.equal(incoming({ x: 5, z: 15 }), 50);
+  const before = JSON.stringify(state);
+  assert.equal(incoming({ x: NaN, z: 10 }), 50);
+  assert.equal(incoming(), 50, "no position for environmental damage");
+  assert.equal(JSON.stringify(state), before);
+  assert.deepEqual(scene.shieldContacts, []);
+  assert.equal(actor.cloakEnergy, 60);
+  assert.equal(incoming({ x: 15, z: 5 }), 5);
+  assert.equal(actor.cloakEnergy, 42);
+  assert.equal(state.energy, 42);
+  assert.equal(actor.cloaked, true);
+  actor.facing = Math.PI;
+  m.stepIslesEquipmentV268(state, { ...f.input, actor });
+  assert.equal(incoming({ x: 15, z: 15 }), 50);
+  assert.equal(incoming({ x: 5, z: 5 }), 5);
+  assert.equal(actor.cloakEnergy, 24);
+  assert.equal(state.energy, actor.cloakEnergy);
+  assert.deepEqual(scene.shieldContacts.map(event => event.energySpent), [18, 18]);
+});
+
+test("mixed receipts debit only the attributed event and overload cannot restart a spent guard", () => {
+  const f = shieldKit(), { state } = f;
+  shot(f);
+  const actor = { ...f.input.actor, cloakEnergy: 22, cloaked: true };
+  const scene = m.sceneReceipts(state, actor);
+  const direct = () => scene.receive(50, { x: 10, z: 20 });
+  // V284 accepts separate receipts. An unattributed ambient event has no
+  // world direction and leaves both the charge and the contact log intact.
+  const ambient = scene.receive(4);
+  assert.equal(ambient, 4);
+  assert.equal(actor.cloakEnergy, 22);
+  assert.deepEqual(scene.shieldContacts, []);
+  assert.equal(ambient + direct(), 9);
+  assert.equal(actor.cloakEnergy, 4);
+  assert.equal(direct(), 40);
+  assert.equal(actor.cloakEnergy, 0);
+  assert.equal(state.energy, 0);
+  assert.deepEqual(scene.shieldContacts.map(event => event.energySpent), [18, 4]);
+  assert.equal(state.weaponMechanics.shieldRemainingSeconds, 0);
+  assert.equal(state.weaponMechanics.shieldModelId, null);
+  assert.ok(m.isWeaponMechanicsSnapshot(state.weaponMechanics));
+  actor.cloakEnergy = 30;
+  assert.equal(direct(), 50);
+  assert.equal(actor.cloakEnergy, 30, "regeneration must not restore a broken guard");
+});
+
+test("switching away from the shield by key or at a rack folds it without affecting later hits", () => {
+  for (const byKey of [true, false]) {
+    const f = shieldKit(), { state } = f;
+    shot(f);
+    if (!byKey) state.selected = 1;
+    m.stepIslesEquipmentV268(state, { ...f.input, switchWeapon: byKey });
+    assert.equal(state.weaponMechanics.shieldModelId, null);
+    assert.equal(state.weaponMechanics.shieldRemainingSeconds, 0);
+    assert.equal(state.energy, state.maxEnergy - 4);
+    assert.equal(m.mitigateIslesHitV268(state, 10, "prey"), 10);
   }
 });

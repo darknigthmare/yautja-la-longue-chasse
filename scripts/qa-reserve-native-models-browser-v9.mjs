@@ -449,6 +449,7 @@ try {
   await screenshot('desktop-required-terrain-recovered'); await closeScenario();
 
   check('All V9 scenarios finish without page exceptions', errors.length === 0);
+  if (missing.length || assetFailures.length) console.error('V9 asset failures', JSON.stringify({ missing, assetFailures }));
   check('Every unexpected asset request succeeds; deliberate optional/required faults are recorded separately', missing.length === 0);
   for (const [name, expected] of Object.entries(sourceHashes)) if (hash(await fs.readFile(path.join(root, name))) !== expected) changedSources.push(name);
   for (const [name, expected] of Object.entries(assetHashes)) if (hash((await nativeAsset(name, true)).bytes) !== expected) changedAssets.push(name);

@@ -40,7 +40,7 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     "id": "fps-native",
     "title": "Vey · FPS mobile et poste d’affût",
     "access": "session",
-    "summary": "Comparer le cadrage des mains et le sol pendant une même chasse. Pour changer de famille de mains, commence par la personnalisation.",
+    "summary": "Compare le sol et les mains au repos, en action et lors d’un soin. Pour changer de famille de mains, commence par la personnalisation.",
     "keywords": [
       "FPS",
       "première personne",
@@ -77,21 +77,33 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "Scarface",
       "disque",
       "combistick",
-      "39 poses"
+      "72 poses",
+      "repos",
+      "action",
+      "gantelet Jungle",
+      "bouclier",
+      "City Hunter",
+      "Assassin",
+      "Alpha",
+      "shuriken",
+      "replié",
+      "déployé"
     ],
     "steps": [
       "Sur Vey, ouvre la pause et passe en FPS mobile. Repère un motif du sol, avance, reviens au même endroit et compare le motif. Observe les proportions du décor au zoom.",
       "Choisis le poste d’affût au sol. Vérifie que le sol reste stable et que la marche est bloquée, puis reviens au mode mobile et à la vue initiale.",
       "Pour comparer les mains, ouvre la personnalisation. Essaie un corps classique sans armure AvP, puis avec la famille d’armure AvP, et enfin le corps Feral. Feral reste prioritaire sur l’armure.",
-      "Pour chaque parure confirmée, choisis « Chasser avec la parure confirmée » et passe en vue FPS. Compare les avant-bras à équipement identique. Un soin accepté affiche la pose du Médicomp pendant le traitement."
+      "Pour chaque parure confirmée, choisis « Chasser avec la parure confirmée » et passe en vue FPS. Compare les avant-bras à équipement identique, au repos puis en mouvement.",
+      "Si le gantelet Jungle est équipé, observe le volet qui découvre le clavier pendant un relevé. Un soin accepté affiche le Médicomp. À la fin du soin, vérifie que la pose correspond à l’équipement actuel.",
+      "En portrait, tourne lentement le regard de gauche à droite. Observe les doigts et les bords de l’écran au passage d’un coin à l’autre."
     ],
-    "scope": "Le chapitre 22 présente 39 poses réparties entre trois familles. Les autres modèles gardent le rendu par couches. Les choix déjà débloqués priment sur les préférences des profils Dachande et Ahab. Ces essais séparés ne débloquent rien en campagne. En portrait, une visée décentrée peut faire pivoter le premier plan. La revue artistique reste ouverte.",
+    "scope": "Le chapitre 23 recense 72 poses, soit 24 par famille (39 conservées et 33 nouvelles au total). Ces essais sur Vey ne débloquent rien en campagne et ne donnent pas accès à tous les modèles. Le rendu par couches reste possible pour les variantes sans illustration complète ou aux angles extrêmes en portrait. La revue artistique reste ouverte.",
     "source": "docs/MODE_FPS_YAUTJA.md",
     "action": {
       "destinationId": "mission-jungle-vey",
       "label": "Comparer les vues sur Vey"
     },
-    "sourceCommit": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
+    "sourceCommit": "f5e3425effbe0f694855f8eafced65f6c170a749",
     "alternateSession": {
       "destinationId": "dev-hunter-appearance",
       "label": "Choisir la parure avant la chasse"

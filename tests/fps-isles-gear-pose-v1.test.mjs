@@ -11,7 +11,7 @@ const url = new URL("../app/game/IslesModeV1.tsx", import.meta.url);
 const bundle = await build({
   stdin: {
     contents: `${await readFile(url, "utf8")}
-      export { islesFpsGearPoseV1, createIslesEquipmentV268, stepIslesEquipmentV268, resolveFpsHandsLayoutV1 };`,
+      export { islesFpsMeleeModelV1, islesFpsGearPoseV1, createIslesEquipmentV268, stepIslesEquipmentV268, resolveFpsHandsLayoutV1 };`,
     resolveDir: fileURLToPath(new URL(".", url)), sourcefile: fileURLToPath(url), loader: "tsx",
   },
   bundle: true, write: false, format: "cjs", platform: "node", jsx: "automatic",
@@ -80,4 +80,26 @@ test("Isles FPS keeps reusable tools visible and returns from a shortcut to the 
   assert.equal(pose("motion-sensor", charges, receipt, 1.5).id, "motion-sensor");
   assert.equal(pose("motion-sensor", charges, receipt, 1.5).held, true);
   assert.equal(pose(undefined, charges, receipt, 1.5), null);
+});
+
+test("an accepted Islands swing keeps the base blades visible without treating its combat key as catalogue art", () => {
+  const loadout = { armorId: "hunter", weaponIds: ["wristblades", "plasma-caster"], gearIds: ["snare", "netgun"] };
+  const equipment = runtime.createIslesEquipmentV268(loadout, { modelSelections: {} });
+  runtime.stepIslesEquipmentV268(equipment, {
+    dt: 1 / 60, actor: { x: 0, y: 0, z: 0, facing: 0, grounded: true },
+    loadout, melee: true, targets: [], clear: () => true, health: 100, maxHealth: 100,
+  });
+  const { weaponId, modelId } = equipment.melee.profile;
+  assert.equal(modelId, "base-wristblades");
+  const displayId = runtime.islesFpsMeleeModelV1(weaponId, modelId);
+  assert.equal(displayId, undefined);
+  const pose = bladeExtension => runtime.resolveFpsHandsLayoutV1({
+    appearance: { bodyMorphId: "classic", armorStyleId: "classic" }, weaponId, modelId: displayId,
+    seconds: 1, attack: bladeExtension * .5, charge: 0, bladeExtension,
+  }, 640, 480).foreground?.mode;
+  assert.deepEqual([pose(0), pose(1), pose(0)], ["wrist-rest", "wristblades", "wrist-rest"]);
+  for (const id of ["jungle-wrist-blades", "base-combistick", "missing"]) {
+    assert.equal(runtime.islesFpsMeleeModelV1(weaponId, id), id);
+  }
+  assert.equal(equipment.melee.profile.modelId, "base-wristblades");
 });

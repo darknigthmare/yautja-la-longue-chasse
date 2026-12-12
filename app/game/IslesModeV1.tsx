@@ -173,6 +173,12 @@ const cordonRules = cordonJson as unknown as IslesCordonRulesV1;
 const siegeRules = siegeJson as unknown as IslesSiegeRulesV1;
 const islandIds = new Map<string, string>([...islandNames].map(([id, name]) => [name, id] as [string, string]));
 
+/** The combat profile also names the built-in weapon. Its synthetic key
+ * never names a catalogue illustration. Only unwrap the exact family key. */
+function islesFpsMeleeModelV1(weaponId: string, profileId?: string) {
+  return profileId === "base-" + weaponId ? undefined : profileId;
+}
+
 type FpsGearReceipt = { id: GearId; startedAt: number };
 const GEAR_GESTURE_SECONDS = .5;
 
@@ -878,6 +884,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     queueMicrotask(()=>{setPresentation("isometric");setFpsHeldObject("weapon");});
     const lookFps=(right:number,up:number)=>{fpsControl=lookIslesFpsV1(fpsControl,right,up,canvas.clientWidth/Math.max(1,canvas.clientHeight));};
     const fpsImages=new Map<string,HTMLImageElement>();
+    // A session keeps its appearance. Warm every authored state of a model once,
+    // including the folded pose, without enumerating the catalogue on every draw.
+    const preparedFpsItems=new Set<string>();
     const fpsContext=()=>({riding:!!living?.riding,networked:!!room||!!localNetRoom,unavailable:health()<=0,placeId:inside?.placeId??null});
     const updateFpsControl=(next:typeof fpsControl)=>{const changed=next.mode!==fpsControl.mode;fpsControl=next;if(changed)setPresentation(next.mode);};
     const fpsFrame=():FpsHandsFrameV1=>{
@@ -886,19 +895,21 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const elapsed=!swing?0:equipment.melee.phase==="startup"?swing.startupSeconds-equipment.melee.phaseRemainingSeconds
         :equipment.melee.phase==="active"?swing.startupSeconds+swing.activeSeconds-equipment.melee.phaseRemainingSeconds:duration-equipment.melee.phaseRemainingSeconds;
       const weaponId=swing&&equipment.melee.profile?equipment.melee.profile.weaponId as typeof selected:selected;
-      const modelId=swing?equipment.melee.profile?.modelId:selectedProducedArsenal(hunter.appearance,weaponId)?.id;
+      const modelId=swing?islesFpsMeleeModelV1(weaponId,equipment.melee.profile?.modelId):selectedProducedArsenal(hunter.appearance,weaponId)?.id;
       const gearPose=swing?null:islesFpsGearPoseV1(fpsHeldSlot==="weapon"?undefined:hunter.loadout.gearIds[fpsHeldSlot],
         equipment.charges,fpsGearReceipt,seconds);
       const heldGear=gearPose?.id;
       const mechanism=modelId?equipment.weaponMechanics?.models[modelId]:undefined;
-      const extension=mechanism?.deployment??1;
+      // Match the island character rig: the native wrist blades only extend
+      // during the accepted melee sequence. Model-specific deployment stays authoritative.
+      const extension=mechanism?.deployment??(weaponId==="wristblades"&&!swing?0:1);
       let activeItem:FpsActiveItemV1=heldGear?{kind:"gear",id:heldGear,modelId:selectedProducedArsenal(hunter.appearance,heldGear)?.id}
         :{kind:"weapon",id:weaponId,modelId};
       if(activeItem.kind==="weapon"){
         const available=resolveFpsArsenalItemV1(activeItem,hunter.appearance)?.availableStates??[];
         const fired=fpsFiredReceipt?.id===weaponId&&seconds-fpsFiredReceipt.startedAt<.5;
         const state=weaponId==="wristblades"||weaponId==="combistick"||weaponId==="sword"?(extension<.5?"folded":"extended")
-          :weaponId==="whip"?(swing?"extended":"coiled"):weaponId==="wrist-shield"?((equipment.weaponMechanics?.shieldRemainingSeconds??0)>0?"deployed":"folded")
+          :weaponId==="whip"?(swing?"extended":"coiled"):weaponId==="wrist-shield"?((equipment.weaponMechanics?.shieldRemainingSeconds??0)>0?"default":"folded")
           :weaponId==="wrist-gauntlet"&&fired?"deployed":undefined;
         if(state&&available.includes(state))activeItem={...activeItem,state};
       }
@@ -2319,7 +2330,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           const cameraRay=islesFirstPersonRayV1(fpsControl.post??actor,islesFpsViewV1(fpsControl,movement.bodyHeight*.85));
           const point=fpsFirePoint??fpsAim?.point,depth=point?(point.x-cameraRay.origin.x)*cameraRay.direction.x+(point.y-cameraRay.origin.y)*cameraRay.direction.y+(point.z-cameraRay.origin.z)*cameraRay.direction.z:80;
           fpsHands={...hands,aim:{x:firePixels.x/w,y:firePixels.y/h,depth,locked:!heldGear&&fpsPlasmaLock?.progress===1},targetingPose:fpsTargetingPose};
-          fpsHandsAssetPathsV1(fpsHands).forEach(fpsImage);drawFpsHandsV1(overlayContext,fpsHands,fpsImage);
+          const preloadKey=activeItem.kind+":"+activeItem.id+":"+(activeItem.modelId??"");
+          if(!preparedFpsItems.has(preloadKey)){
+            fpsHandsAssetPathsV1(fpsHands).forEach(fpsImage);
+            preparedFpsItems.add(preloadKey);
+          }
+          drawFpsHandsV1(overlayContext,fpsHands,fpsImage);
           const active=resolveFpsArsenalItemV1(activeItem,hunter.appearance);
           fpsHud={width:w,height:h,insetTop:120*h/Math.max(1,canvas.clientHeight),
             insetBottom:fpsHudBottomOcclusionV1(overlay,w,h).insetBottom,

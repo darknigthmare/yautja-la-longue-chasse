@@ -140,7 +140,8 @@ test("composed additions keep an exact launch target and never cross session and
 
 test("FPS family comparisons retain both temporary destinations and the separate follow-up source", () => {
   for (const query of ["FPS mains Classic", "FPS prises AvP", "Feral FPS", "FPS Medicomp", "FPS Wristcomp", "FPS Broken Tusk",
-    "FPS Burner", "FPS Dachande", "FPS Ahab", "FPS sol zoom", "FPS Golden Angel", "FPS 39 poses"]) {
+    "FPS Burner", "FPS Dachande", "FPS Ahab", "FPS sol zoom", "FPS Golden Angel", "FPS 39 poses",
+    "FPS 72 poses", "FPS 24 poses", "FPS portrait repos", "FPS gantelet Jungle", "FPS bouclier Feral", "FPS Alpha"]) {
     const matches = recent.filterDevRecentAdditions(query, "session");
     assert.deepEqual(matches.map(item => item.id), ["fps-native"], query);
     assert.deepEqual(recent.filterDevRecentAdditions(query, "campaign"), []);
@@ -148,7 +149,7 @@ test("FPS family comparisons retain both temporary destinations and the separate
   }
   const [fps] = recent.filterDevRecentAdditions("FPS prises AvP");
   assert.equal(fps.source, "docs/MODE_FPS_YAUTJA.md");
-  assert.equal(fps.sourceCommit, "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe");
+  assert.equal(fps.sourceCommit, "f5e3425effbe0f694855f8eafced65f6c170a749");
   assert.equal(destinations.resolveDevDestination(fps.action.destinationId).missionId, "jungle-vey");
   assert.equal(destinations.resolveDevDestination(fps.alternateSession.destinationId).exercise, "appearance");
   const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true, onSelect: assert.fail,
@@ -161,11 +162,20 @@ test("FPS family comparisons retain both temporary destinations and the separate
 
 test("FPS guide counts active foregrounds by hand family without counting retired art or terrain", () => {
   const { entries } = qa.load("app/game/data/fpsReferenceViewmodelsV1.json");
-  assert.equal(entries.length, 39);
-  assert.equal(new Set(entries.map(row => row.src)).size, 39);
+  assert.equal(entries.length, 72);
+  assert.equal(new Set(entries.map(row => row.src)).size, 72);
+  const retained = entries.filter(row => !row.src.includes("/field-v3/"));
+  assert.equal(retained.length, 39);
+  assert.equal(new Set(retained.map(row => row.src)).size, 39);
   for (const family of ["classic", "avp", "feral"]) {
     const paths = entries.filter(row => row.family === family).map(row => row.src);
-    assert.equal(paths.length, 13);
+    assert.equal(paths.length, 24);
+    assert.equal(paths.filter(src => !src.includes("/field-v3/")).length, 13);
+    const field = paths.filter(src => src.includes("/field-v3/")).sort();
+    assert.deepEqual(field, [
+      "alpha", "assassin", "city-launcher", "city-net", "jungle", "jungle-open",
+      "rest", "shield", "shield-folded", "spear", "wolf-star",
+    ].map(name => "/game/assets/fps/field-v3/" + family + "-" + name + ".png").sort());
     assert.equal(paths.filter(src => src.startsWith("/game/assets/fps/materials-v2/")).length, 10);
     assert.ok(paths.includes("/game/assets/fps/materials-v2/" + family + "-burner.png"));
     assert.deepEqual(paths.filter(src => src.includes("/reference-v1/")).sort(),
@@ -307,7 +317,7 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
     "reserve-continuation-v6": "3727c5731766a7e4d6f0da9663222e33427b782d",
     "planetary-v1": "996d823b2fe581a4d63eeafd552324fe46b87220",
     "fps-native-v1": "304340431fb143bdad4a5c0a8c1d98c317162744",
-    "fps-followup": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
+    "fps-followup": "f5e3425effbe0f694855f8eafced65f6c170a749",
     "integration-resume": "821a91f9801583955348a1dfeef1d238adf35dc6",
     "reserve-sectors": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
     "clinical-integration": "b4d823e22afa80134b1e4e5758f94f4acac0135e",

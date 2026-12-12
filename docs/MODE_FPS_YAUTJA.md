@@ -353,3 +353,33 @@ En écran large, l’espace supplémentaire découvre les côtés du décor. La 
 Dans les passages natifs, le fond conserve ses proportions et le zoom s’effectue autour de l’horizon. Le sol reprend la couleur de la mission. Son grain est projeté selon la position du chasseur, sa hauteur et le sens de sa marche. Un demi-tour retrouve les mêmes marques au sol et un poste immobile garde une projection stable. Les plateformes, obstacles et zones dangereuses conservent leurs limites de jeu. Les Îles gardent leur propre terrain en trois dimensions.
 
 Les [mesures de placement](../app/game/data/fpsReferenceViewmodelsV1.json) correspondent aux images du jeu. Les parties invisibles sur les références ont été interprétées pour cette vue. Ces études ne constituent pas une certification de reproduction à l’identique des œuvres.
+
+## 23. Le chasseur au repos et en action
+
+Depuis la révision `f8f9f64e`, les vues mobile et fixe de la chasse et des Îles partagent **24 poses complètes par famille**. Classic, AvP et Feral ont chacune leurs mains et leurs brassards. Les 33 illustrations ajoutées portent le total à **72**. Une même pièce peut demander plusieurs poses. Le catalogue et les conditions de déblocage restent inchangés.
+
+### Lire le geste dans le biomask
+
+| Équipement | Ce que voit le chasseur |
+| --- | --- |
+| Lames de base | Au repos, le poing droit dépasse le carter vide. En mêlée, les lames sortent au-dessus du poing. À la fin du geste, les deux bras reviennent en position basse. |
+| Gantelet Jungle | L’avant-bras gauche pivote vers les yeux. Le doigt droit rejoint le clavier quand le volet découvre les signes rouges. La chasse suit l’ouverture du gantelet pendant le relevé ou l’extraction. Dans les Îles, l’ouverture accompagne l’utilisation acceptée. |
+| Bouclier Feral | Replié, il laisse le côté gauche dégagé. Déployé, son revers occupe ce côté de l’image, avec le poing devant la face intérieure. Le centre du champ reste lisible. |
+| Canon de poignet de l’Assassin et lanceur de City Hunter | Le boîtier monte avec le poignet gauche et suit le point de visée. La main droite reste libre. Le canon d’épaule conserve sa commande distincte au poignet. |
+| Lance-filet de City Hunter | La main droite tient la poignée sous la coque nervurée. La partie éloignée de la coque se resserre dans la direction du regard. L’emplacement appartient toujours aux gadgets. |
+| Shurikens d’Alpha et de Wolf | Chez Alpha, les doigts se ferment sur l’une des cinq branches en os. Chez Wolf, ils passent dans le moyeu ajouré entre les six branches. Quand le dernier exemplaire quitte la main, la vue complète disparaît. |
+| Lance d’Ahab | Les deux mains se ferment sur la même hampe en diagonale. Le fer à crochets se détache à gauche du regard. La main avant accompagne la poussée. |
+
+Le soin prend priorité pendant les phases de préparation et d’application reconnues par la mission. À sa fin, la pose reflète le modèle, l’état et la possession actuels. Un geste de mêlée avec un objet de soutien sélectionné peut faire apparaître les lames de base, puis restituer cet objet sans l’activer.
+
+### Tenir la garde dans les Îles
+
+La garde du bouclier reprend les **1,4 seconde** de la chasse principale. Une fois la commande acceptée, relâcher le bouton laisse la garde se terminer. Son expiration, une surcharge ou un changement d’arme la replient. Un coup direct reçu de face entame la réserve d’énergie partagée avec le camouflage. Les atteintes de dos, le gaz et les dégâts d’environnement ne sont pas absorbés. Si le boss frappe dans un nuage de gaz, seule la part du coup direct peut être réduite. Changer de caméra conserve le temps et la réserve de la même partie.
+
+### Tourner le regard en portrait
+
+Chaque ensemble peint se déplace d’un bloc. Le moteur conserve la proportion entre la main, le brassard et l’objet. Il vérifie toute la ligne où l’image coupe chaque bras. Cette ligne peut contourner un coin de l’écran si elle reste entièrement hors champ. Le cadrage évite ainsi un saut des mains pendant le suivi latéral. Sur une visée extrême, si aucune position ne garde les prises visibles et les coupes hors champ, le jeu retrouve le rendu par couches du modèle choisi.
+
+Dans les Îles, le premier affichage prépare les poses des différents états de l’objet et le soin. Les images déjà préparées sont réutilisées lors du retour au même modèle. Les variantes sans vue complète gardent leurs propres calques. Ces derniers corrigent aussi la position du carter sur le poignet, le contact avec le clavier et le passage des doigts autour du moyeu.
+
+[Voir les comparaisons avant et après, les captures de jeu et les limites de la recette](../production/fps-field-20261212/README.md)

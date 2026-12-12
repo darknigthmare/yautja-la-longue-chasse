@@ -95,7 +95,10 @@ export function projectFpsHandsPointV1(p:FpsHandsPointV1,camera:Camera){
 const registered="/game/assets/v3/actors/yautja/hunter/weapons/registered/";
 function activeFor(frame:FpsHandsFrameV1):FpsActiveItemV1 {
   const active=frame.activeItem??{kind:"weapon" as const,id:frame.weaponId,modelId:frame.modelId};
-  return active.state!==undefined?active:{...active,...(active.kind==="weapon"&&active.id==="wristblades"&&(frame.bladeExtension??1)<.5?{state:"folded" as const}:{})};
+  // Physical retraction can precede the host's equipment label by a frame.
+  if(active.kind==="weapon"&&active.id==="wristblades"&&(frame.bladeExtension??1)<.5)
+    return {...active,state:"folded"};
+  return active;
 }
 const familyFor=(a:HunterAppearance):FpsHandFamilyV1=>a.bodyMorphId==="feral"?"feral":a.armorStyleId==="avp"?"avp":"classic";
 function artQuad(grip:FpsHandsPointV1,a:FpsHandArtV1,size:number,angle:number):FpsHandsQuadV1 {
@@ -104,9 +107,9 @@ function artQuad(grip:FpsHandsPointV1,a:FpsHandArtV1,size:number,angle:number):F
   const tl=sub(sub(grip,scale(right,a.grip[0])),scale(down,a.grip[1]));return [tl,add(tl,right),add(add(tl,right),down),add(tl,down)];
 }
 function handPort(side:"left"|"right",pose:FpsHandPoseV1,grip:FpsHandsPointV1,family:FpsHandFamilyV1,camera:Camera,
-  request?:FpsGripHandV1,profileId?:string,contactBasis:FpsHandsPortV1["contactBasis"]="none",fitExit=true):FpsHandsPortV1 {
+  request?:FpsGripHandV1,profileId?:string,contactBasis:FpsHandsPortV1["contactBasis"]="none",fitExit=true,angle=side==="left"?.12:.16):FpsHandsPortV1 {
   const requestedRole=request?.role??"free-open",specialized=fpsGripHandArtV1(family,side,requestedRole,profileId);
-  const art=specialized??fpsHandArtV1(family,side,pose),angle=side==="left"?.12:.16;
+  const art=specialized??fpsHandArtV1(family,side,pose);
   const artSource=specialized?"specialized" as const:art?"legacy-fallback" as const:"missing" as const;
   if(!art)return {side,pose,requestedRole,artSource,contactBasis,interactionTip:null,grip,wrist:add(grip,{x:side==="left"?-.035:.035,y:-.09,z:0}),fitScale:1,art:null,quad:null,exit:null};
   let size=.52,quad=artQuad(grip,art,size,angle);
@@ -119,6 +122,11 @@ function handPort(side:"left"|"right",pose:FpsHandPoseV1,grip:FpsHandsPointV1,fa
     grip,wrist:quadPoint(quad,...art.wrist),fitScale:size/.52,art,quad,exit:[quadPoint(quad,...art.exit[0]),quadPoint(quad,...art.exit[1])],
     cutBoundary:[...art.exit,...(art.cutCorners??[])].map(uv=>quadPoint(quad,...uv))};
 }
+/** Position on the same reference span in landscape and portrait. */
+function handAnchor(camera:Camera,x:number,above:number,z:number):FpsHandsPointV1 {
+  const span=Math.min(camera.height,camera.width*.75);
+  return {x:x*span*z/camera.focal,y:(above*span-camera.height*.47)*z/camera.focal,z};
+}
 /** Stage the native illustrations at their own painted handholds. The offsets
  * use the camera's reference span so a wider window reveals more scenery.
  * Both palms travel with the same rigid plane during the action. */
@@ -127,10 +135,9 @@ function heldPlane(visual:NativeVisual,profile:FpsGripProfileV1,camera:Camera,at
   if(!primary||primary.visualId!==visual.id||primary.evidence!=="inspected-handle")return null;
   const {width,height,focal}=camera,span=Math.min(height,width*.75);
   const foreshortening=focal/(focal+.47*(height-span));
-  const anchor=(x:number,above:number,z:number):FpsHandsPointV1=>({
-    x:x*span*z/focal,y:(above*span-height*.47)*z/focal,z,
-  });
-  const rear=anchor(.36,.16,.71),right=anchor(.36-.09*attack,.16+.055*attack,.71+.09*attack);
+  const anchor=(x:number,above:number,z:number)=>handAnchor(camera,x,above,z);
+  const star=profile.morphology==="shuriken-safe-hub";
+  const rear=anchor(.36,.16,.71),right=star?anchor(.30-.07*attack,.235+.05*attack,.73+.09*attack):anchor(.36-.09*attack,.16+.055*attack,.71+.09*attack);
   let left=anchor(-.37,.14,.82);
   const plane=(dx:number,dy:number,direction:FpsHandsPointV1,normal:FpsHandsPointV1,length:number,mirrored=false)=>{
     const unit=length/(dx*dx+dy*dy);
@@ -160,6 +167,7 @@ function heldPlane(visual:NativeVisual,profile:FpsGripProfileV1,camera:Camera,at
     return plane(horizontal?-b.width:0,horizontal?0:-b.height,{x:-.86,y:.17,z:.39*foreshortening},up,.33);
   }
   if(visual.id==="legacy-disc")return plane(0,b.height,{x:.84,y:-.39,z:-.14*foreshortening},{x:-.39,y:-.84,z:0},.27);
+  if(star)return plane(b.width,0,{x:.96,y:.22,z:.25*foreshortening},{x:.22,y:-.96,z:-.29*foreshortening},.34);
   if(visual.id==="legacy-netgun")return plane(b.width,0,{x:-.78,y:.18,z:.60*foreshortening},down,.33,true);
   if(visual.id==="golden-angel-sword-r2"&&primary.axis){
     const [guard,pommel]=primary.axis;
@@ -173,6 +181,48 @@ function sourcePlaneItem(visual:NativeVisual,sourcePoint:FpsHandsItemV1["sourceP
   const calibration=fpsBoreCalibrationV1(visual.id),mu=calibration?.muzzle??visual.muzzle,rear=calibration?.rear;
   const quad:FpsHandsQuadV1=[sourcePoint(b.x,b.y),sourcePoint(b.x+b.width,b.y),sourcePoint(b.x+b.width,b.y+b.height),sourcePoint(b.x,b.y+b.height)];
   return {visual,sourceVisualId:visual.id,presentation:"source-plane",povArtId:null,origin,sourcePoint,quad,muzzle:mu?sourcePoint(mu.x,mu.y):null,mount:visual.registration.anchor,boreRear:rear?sourcePoint(rear.x,rear.y):null,boreCalibrationId:calibration?.id??null};
+}
+/** Native wrist art is packed in both directions. The long edge alone cannot
+ * tell which end is attached, especially for off-centre housings. */
+function wristArtAxis(v:NativeVisual):readonly[number,number] {
+  const b=v.bounds,p=v.pivot;
+  if(v.id==="legacy-blades")return [1.32,1];
+  if(v.id==="legacy-blades-folded")return [2,1];
+  if(v.id==="assassin-wristblade-neca")return [2.4,1];
+  if(v.id==="user-series03-green-chitin-warrior-equipment-weapon-2")return [-1,1];
+  if(v.registration.anchor==="wrist-shield")return [0,-1];
+  if(v.registration.anchor==="wrist-gauntlet")return b.width>b.height?[1,0]:[0,-1];
+  if(v.registration.anchor==="wrist-cannon"&&v.muzzle)return [v.muzzle.x-p.x,v.muzzle.y-p.y];
+  const slide=v.kit?.parts.find(part=>part.joint.type==="slide")?.joint;
+  if(slide?.type==="slide"&&slide.axis)return [-slide.axis.x,-slide.axis.y];
+  return b.width>b.height?[p.x<b.x+b.width/2?1:-1,0]:[0,p.y<b.y+b.height/2?1:-1];
+}
+/** Put a single rigid plane through the registered wrist. A positive depth
+ * toward the knuckles foreshortens the distal end. Every kit part retains
+ * the same pixel scale and its own calibrated source coordinates. */
+function wristPlane(v:NativeVisual,hand:FpsHandsPortV1,origin:FpsHandsPointV1,camera:Camera):FpsHandsItemV1 {
+  const b=v.bounds,p=v.pivot,mount=v.registration.anchor;
+  const [dx,dy]=wristArtAxis(v),d=Math.hypot(dx,dy)||1,ax=dx/d,ay=dy/d;
+  const forearm=norm(sub(hand.grip,hand.wrist));
+  const portrait=camera.focal/(camera.focal+.47*Math.max(0,camera.height-camera.width*.75));
+  const blade=mount==="wrist-blades"&&v.state!=="folded";
+  const tilt=blade?(v.role==="paired"?.44:.75):1;
+  const forward=norm({x:forearm.x*tilt,y:forearm.y+(blade?.13:0),z:.24*portrait});
+  const across=norm({x:forward.y,y:-forward.x,z:0});
+  const long=Math.max(b.width,b.height),short=Math.min(b.width,b.height);
+  const reach=((b.x+(ax>0?b.width:0)-p.x)*ax+(b.y+(ay>0?b.height:0)-p.y)*ay)/long;
+  let length=.25;
+  if(v.id==="legacy-blades")length=.43;
+  else if(v.id==="lasershot-cyber-claw")length=.38;
+  else if(blade)length=Math.min(.65,.16*long/short,.36*clamp(v.registration.longSideRigPx/110,.7,1.15)/clamp(reach,.5,1));
+  else if(mount==="wrist-shield")length=v.state==="folded"?.26:.39;
+  else if(mount==="wrist-cannon")length=.36;
+  else if(mount==="wrist-gauntlet"&&b.width>b.height)length=.38*clamp(v.registration.longSideRigPx/95,1,1.55);
+  const unit=length*hand.fitScale/long;
+  return sourcePlaneItem(v,(x,y)=>{
+    const u=(x-p.x)*unit,w=(y-p.y)*unit;
+    return add(origin,add(scale(forward,u*ax+w*ay),scale(across,w*ax-u*ay)));
+  });
 }
 function item(visual:NativeVisual,origin:FpsHandsPointV1,forward:FpsHandsPointV1,length:number,shoulder=false,target?:FpsHandsPointV1,roll=0,surface=false,raised=false):FpsHandsItemV1 {
   const b=visual.bounds,p=visual.pivot,calibration=fpsBoreCalibrationV1(visual.id),mu=calibration?.muzzle??visual.muzzle,rear=calibration?.rear;
@@ -395,7 +445,7 @@ function resolveForegroundPlan(frame:FpsHandsFrameV1,width:number,height:number)
   const poseAim=frame.targetingPose?.phase!=="off"?finitePoint(frame.targetingPose?.aimNormalized):null;
   const aimScreenNormalized=poseAim??finitePoint(frame.aim)??vp;
   const selection:FpsReferenceViewmodelSelectionV1={family,activeItem:active,visualIds:visuals.map(v=>v.id),mounts:visuals.map(v=>effectiveAnchor(v)),
-    state:active.kind==="weapon"&&active.id==="wristblades"&&(frame.bladeExtension??1)<.5?"folded":active.state??"default",
+    state:active.state??"default",
     held:frame.held!==false,medicalAction:frame.medicalAction};
   const reference=selectFpsReferenceViewmodelV1(selection);
   const foreground=reference?layoutFpsReferenceViewmodelV1(reference,selection,camera,aimScreenNormalized,vp,frame.attack):null;
@@ -434,6 +484,16 @@ function resolveLayeredHands(frame:FpsHandsFrameV1,plan:ReturnType<typeof resolv
   const forward=norm(sub(target,rg));if(support)lg=add(rg,scale(forward,.18));
   const staged=!released&&anchor==="hand-grip"&&gripProfile?heldPlane(visuals[0],gripProfile,camera,attack):null;
   if(staged){lg=staged.left;rg=staged.right;}
+  if(anchor==="wrist-blades"){
+    const side=bladeLeft?-1:1;
+    const fist=handAnchor(camera,side*(.33-.115*attack),.21+.13*attack,.68+.17*attack);
+    lg=bladeLeft?fist:handAnchor(camera,-.37,.14,.82);
+    rg=bladeLeft?handAnchor(camera,.37,.14,.82):fist;
+  }else if(anchor==="wrist-gauntlet"||anchor==="wrist-shield"||anchor==="wrist-cannon"){
+    const panel=visuals[0].id==="jungle-wrist-gauntlet-open";
+    lg=handAnchor(camera,panel?-.09:-.17,panel?.25:.275,.73);
+    rg=handAnchor(camera,.37,.14,.82);
+  }
   let bow:FpsHandsLayoutV1["bow"]=null;
   if(isBow){lg=lower({x:-.12,y:-.17,z:.78});rg=lower({x:.14,y:-.20,z:.60-charge*.12});}
   const candidateStudy=frame.held!==false&&gripProfile?heldSourceStudies[gripProfile.sourceVisualId]:undefined;
@@ -468,9 +528,10 @@ function resolveLayeredHands(frame:FpsHandsFrameV1,plan:ReturnType<typeof resolv
     let origin=a==="shoulder-cannon"?{x:shoulder*.34,y:-.25,z:.48}:isWrist?side.wrist:sharedOrigin;
     if(a==="companion"||a==="gear-mount"||a==="articulated-arm")origin={x:.43,y:-.26,z:.65};
     if(i>0){const primary=visuals[0].registration.rigPivot,relative=v.registration.rigPivot;origin=add(origin,{x:(relative.x-primary.x)/400*anatomicalScale,y:-(relative.y-primary.y)/400*anatomicalScale,z:0});}
-    const direction=isWrist?norm(sub(side.grip,side.wrist)):norm(sub(target,origin));
-    const length=isWrist?.34:a==="shoulder-cannon"?.42:activeId==="smart-disc"?.23:support?.75:.53;
-    const fit=active.kind==="gear"?gearFits[active.id]*right.fitScale:length*clamp(v.registration.longSideRigPx/130,.6,1.7)*anatomicalScale;
+    if(isWrist)return wristPlane(v,side,origin,camera);
+    const direction=norm(sub(target,origin));
+    const length=a==="shoulder-cannon"?.42:activeId==="smart-disc"?.23:support?.75:.53;
+    const fit=active.kind==="gear"?gearFits[active.id]*right.fitScale:length*clamp(v.registration.longSideRigPx/130,.6,1.7);
     const surface=a==="hand-grip"&&!v.muzzle&&!support&&!isBow;
     const raised=surface&&active.kind==="weapon"&&!["smart-disc","shuriken"].includes(active.id);
     const native={...item(v,origin,direction,fit,a==="shoulder-cannon",target,0,surface,raised),mount:a,
@@ -484,6 +545,14 @@ function resolveLayeredHands(frame:FpsHandsFrameV1,plan:ReturnType<typeof resolv
     }
     return mapped;
   });
+  if(items[0]?.sourceVisualId==="jungle-wrist-gauntlet-open"&&right.art?.interactionTip){
+    // The second illuminated key in the open master. Rotate the entire right
+    // arm before solving from the measured claw tip, without resizing fingers.
+    const targetKey=items[0].sourcePoint(380,762),angle=.665;
+    const offset=quadPoint(artQuad({x:0,y:0,z:0},right.art,.52,angle),...right.art.interactionTip);
+    Object.assign(right,handPort("right","pinch",sub(targetKey,offset),family,camera,
+      requestFor("right"),gripProfile?.id,"none",false,angle));
+  }
   if(isBow&&items[0]){
     const v=items[0].visual,b=v.bounds,p=v.pivot;
     // A held oblique bow plane; source branch proportions remain intact.
@@ -615,11 +684,11 @@ function drawArt(ctx:CanvasRenderingContext2D,port:FpsHandsPortV1,camera:Camera,
   // The transverse shaft sits behind the full closed knuckles. Showing only
   // the old finger islands leaves a stripe through the back of each hand.
   const fullFront=port.contactBasis==="inspected-handle"&&
-    (port.requestedRole==="shaft-forward"||port.requestedRole==="shaft-rear"||port.requestedRole==="disc-rim");
+    (port.requestedRole==="shaft-forward"||port.requestedRole==="shaft-rear"||port.requestedRole==="disc-rim"||port.requestedRole==="shuriken-hub");
   if((fullFront&&!front)||(!fullFront&&front&&!art.foregroundPolygons?.length))return true;
   ctx.save();
   if(front&&!fullFront){ctx.beginPath();for(const poly of art.foregroundPolygons!){const points=poly.map(uv=>projectFpsHandsPointV1(quadPoint(port.quad!,...uv),camera));if(points.some(p=>!p))continue;points.forEach((p,i)=>i?ctx.lineTo(p!.x,p!.y):ctx.moveTo(p!.x,p!.y));ctx.closePath();}ctx.clip();}
-  if(fullFront&&art.crop[1]>0){
+  if((fullFront||port.requestedRole==="wrist-braced-fist")&&art.crop[1]>0){
     // Exclude the atlas row above the sprite from bilinear sampling.
     const [x,y,w,h]=art.crop,quad=port.quad;
     texture(ctx,image,[x,y+2,w,h-2],[quadPoint(quad,0,2/h),quadPoint(quad,1,2/h),quad[2],quad[3]],camera);
@@ -637,21 +706,34 @@ function fallbackHand(ctx:CanvasRenderingContext2D,p:FpsHandsPortV1,c:Camera,fro
   for(let i=0;i<4;i++){const x=grip.x+(i-1.5)*size*.36;ctx.beginPath();ctx.moveTo(x,grip.y-size*.25);if(p.pose==="open"){ctx.quadraticCurveTo(x+(i-1.5)*size*.2,grip.y-size*1.4,x+(i-1.5)*size*.25,grip.y-size*(1.9-Math.abs(i-1.5)*.2));}else ctx.bezierCurveTo(x+sign*size*.65,grip.y-size*.8,x+sign*size*.60,grip.y+size*.15,x+sign*size*.12,grip.y+size*.18);ctx.stroke();}
   ctx.beginPath();ctx.moveTo(grip.x-sign*size*.62,grip.y+size*.45);ctx.quadraticCurveTo(grip.x-sign*size*1.35,grip.y+size*.05,grip.x-sign*size*.8,grip.y-size*.35);ctx.stroke();
 }
+// These housing layers include pixels from the extended tips beyond the end
+// of the casing. Exclusive right edges in the inspected master coordinates.
+const stowedHousingEnd:Readonly<Record<string,number>>={
+  "city-wrist-blades":898,"wolf-wrist-blades-avpr":1154,"dek-training-wrist-blades":1030,
+  "scar-wrist-blades-avp":679,"chopper-right-gauntlet-avp":948,
+};
 function drawNativeItem(ctx:CanvasRenderingContext2D,model:FpsHandsItemV1,frame:FpsHandsFrameV1,camera:Camera,imageFor:(src:string)=>HTMLImageElement|null){
   const visual=model.visual,kit=modularWeaponKit(visual.id);
+  const deployment=model.mount!=="wrist-blades"?1:frame.activeItem?.state==="folded"?0:frame.bladeExtension??1;
   // A complete unsegmented extended illustration cannot become a retracted
   // housing by stretching/cropping it. Use its actual folded view, or omit it.
-  if(model.mount==="wrist-blades"&&!kit&&(frame.bladeExtension??1)<.5&&visual.state!=="folded"&&visual.id!=="legacy-blades-folded")return;
+  if(!kit&&deployment<.5&&visual.state!=="folded")return;
   if(kit){
-    const solved=solveModularWeapon(kit,{deployment:model.mount==="wrist-blades"?frame.bladeExtension??1:1,attack:Math.sin(clamp(frame.attack)*Math.PI),recoil:Math.sin(clamp(frame.attack)*Math.PI),phase:frame.seconds,projectileVisible:activeFor(frame).id==="yautja-bow"?clamp(frame.charge)>0:true}).map(p=>({...p,image:imageFor(p.part.src)}));
+    const solved=solveModularWeapon(kit,{deployment,attack:Math.sin(clamp(frame.attack)*Math.PI),recoil:Math.sin(clamp(frame.attack)*Math.PI),phase:frame.seconds,projectileVisible:activeFor(frame).id==="yautja-bow"?clamp(frame.charge)>0:true})
+      // Some side illustrations leave a detached sliver above the knuckles at
+      // zero travel. Omit only the fully stowed sliders, retaining fixed parts.
+      .filter(({part})=>deployment>0||part.role!=="blade"||part.joint.type!=="slide")
+      .map(p=>({...p,image:imageFor(p.part.src)}));
     if(solved.some(p=>!validImage(p.image))){
       const master=imageFor(visual.src),b=visual.bounds;
-      if(validImage(master)&&!(model.mount==="wrist-blades"&&(frame.bladeExtension??1)<.5&&visual.state!=="folded"))texture(ctx,master,[b.x,b.y,b.width,b.height],model.quad,camera);
+      if(validImage(master)&&(deployment>=.5||visual.state==="folded"))texture(ctx,master,[b.x,b.y,b.width,b.height],model.quad,camera);
       return;
     }
     for(const {part,matrix,image} of solved){
     if(!validImage(image))continue;
-    const point=(x:number,y:number)=>model.sourcePoint(matrix.a*x+matrix.c*y+matrix.e,matrix.b*x+matrix.d*y+matrix.f),w=part.sourceRect.width,h=part.sourceRect.height;
+    const end=deployment===0&&part.id==="housing"?stowedHousingEnd[visual.id]:undefined;
+    const w=end===undefined?part.sourceRect.width:end-part.sourceRect.x,h=part.sourceRect.height;
+    const point=(x:number,y:number)=>model.sourcePoint(matrix.a*x+matrix.c*y+matrix.e,matrix.b*x+matrix.d*y+matrix.f);
     texture(ctx,image,[0,0,w,h],[point(0,0),point(w,0),point(w,h),point(0,h)],camera);
   }}else{const image=imageFor(visual.src),b=visual.bounds;if(validImage(image))texture(ctx,image,[b.x,b.y,b.width,b.height],model.quad,camera,visual.id==="legacy-bow"?[6/58,12/154,6/58,131/154]:undefined);}
 }
@@ -677,12 +759,15 @@ export function drawFpsHandsV1(ctx:CanvasRenderingContext2D,frame:FpsHandsFrameV
     return {foregroundDrawn:true,foregroundId:foreground.id,foregroundSrc:foreground.src};
   }
   const layout=resolveLayeredHands(frame,plan);
-  for(const hand of [layout.left,layout.right])if(!drawArt(ctx,hand,c,imageFor))fallbackHand(ctx,hand,c);
+  const pointing=layout.right.requestedRole==="wrist-control"&&layout.right.interactionTip!==null;
+  const baseHands=pointing?[layout.left]:[layout.left,layout.right];
+  for(const hand of baseHands)if(!drawArt(ctx,hand,c,imageFor))fallbackHand(ctx,hand,c);
   for(const model of layout.items.filter(m=>m.mount==="hand-grip"))drawItem(ctx,model,frame,c,imageFor);
   if(layout.bow){const b=layout.bow,points=b.tips?[b.tips[0],b.nock,b.tips[1]].map(p=>projectFpsHandsPointV1(p,c)):[];if(points.length&&points.every(Boolean)){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p!.x,p!.y):ctx.moveTo(p!.x,p!.y));ctx.strokeStyle="#d1c9a7";ctx.lineWidth=1.5;ctx.stroke();}const arrow=clamp(frame.charge)>0?imageFor(registered+"arrow.webp"):null;if(validImage(arrow)){const across={x:0,y:.005,z:0};texture(ctx,arrow,[121,219,125,20],[add(b.nock,across),add(b.arrowTip,across),sub(b.arrowTip,across),sub(b.nock,across)],c);}}
-  for(const hand of [layout.left,layout.right])if(!drawArt(ctx,hand,c,imageFor,true))fallbackHand(ctx,hand,c,true);
+  for(const hand of baseHands)if(!drawArt(ctx,hand,c,imageFor,true))fallbackHand(ctx,hand,c,true);
   // Dorsal and shoulder hardware lies above skin, never under a second palm.
   for(const model of layout.items.filter(m=>m.mount!=="hand-grip"))drawItem(ctx,model,frame,c,imageFor);
+  if(pointing&&!drawArt(ctx,layout.right,c,imageFor))fallbackHand(ctx,layout.right,c);
   ctx.restore();
   return {foregroundDrawn:false,foregroundId:foreground?.id??null,foregroundSrc:foreground?.src??null};
 }

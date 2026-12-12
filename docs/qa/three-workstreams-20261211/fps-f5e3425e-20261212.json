@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceCommit": "f5e3425effbe0f694855f8eafced65f6c170a749",
+  "sourceParent": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
+  "comparedWith": "290c2621609bcc09cc9ce3ddfad4791f76e68500",
+  "scope": "Intégrité des images et correspondance du registre FPS de la PR 323. Aucune homologation artistique ni validation de jeu sur la version combinée.",
+  "metadata": "production/fps-field-20261212/generated-assets.json",
+  "registry": "app/game/data/fpsReferenceViewmodelsV1.json",
+  "assetDirectory": "public/game/assets/fps/field-v3",
+  "method": "SHA-256 recalculé sur les octets de chaque PNG, contrôle des dimensions IHDR et du blob Git. Empreinte du lot calculée sur les lignes ASCII triées par chemin, sans en-tête.",
+  "digestLine": "<sha256 PNG en minuscules>  <chemin public/…>\\n",
+  "batchSha256": "9a49bb23162595607a8b3f5b6a8953efc480c18509a4b9e6b9f274137177a677",
+  "bytes": 54824584,
+  "pngMatched": 33,
+  "matchingRegistryEntries": 33,
+  "uniquePaths": 72,
+  "uniqueDigests": 72,
+  "retainedEntriesUnchanged": 39,
+  "activeViewsByFamily": {
+    "classic": 24,
+    "avp": 24,
+    "feral": 24
+  },
+  "status": "generated-unvalidated",
+  "mismatches": 0
+}

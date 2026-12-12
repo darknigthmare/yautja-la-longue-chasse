@@ -3370,6 +3370,2760 @@
         "prepare",
         "apply"
       ]
+    },
+    {
+      "id": "classic-reference-assassin-v3",
+      "family": "classic",
+      "mode": "wrist-cannon",
+      "itemIds": [
+        "wrist-cannon"
+      ],
+      "states": [
+        "default",
+        "deployed"
+      ],
+      "src": "/game/assets/fps/field-v3/classic-assassin.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        565,
+        711
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            456,
+            1023
+          ],
+          "wrist": [
+            363,
+            1054
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1257
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              280,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            789,
+            1190
+          ],
+          "wrist": [
+            837,
+            1278
+          ],
+          "cutBoundary": [
+            [
+              770,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1384
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "033d0e0dba8bc28176eb5849076ed6c9635c5ef0622bc381e90bcbea74e6a4c7",
+      "visualIds": [
+        "assassin-wrist-cannon-neca"
+      ],
+      "rotationRadians": -0.1,
+      "sourceBore": {
+        "rear": [
+          333,
+          855
+        ],
+        "muzzle": [
+          507,
+          747
+        ],
+        "uncertaintyPx": 8
+      }
+    },
+    {
+      "id": "classic-reference-city-launcher-v3",
+      "family": "classic",
+      "mode": "wrist-cannon",
+      "itemIds": [
+        "wrist-cannon"
+      ],
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/classic-city-launcher.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        605,
+        836
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            463,
+            993
+          ],
+          "wrist": [
+            432,
+            1031
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1251
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              307,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            769,
+            1214
+          ],
+          "wrist": [
+            809,
+            1282
+          ],
+          "cutBoundary": [
+            [
+              764,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1413
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "9727acce4d21cbfb1e908252a2f219d1ceb9f03aee80fbdbfe351793ed9f5e45",
+      "visualIds": [
+        "city-wrist-launcher-phg"
+      ],
+      "rotationRadians": -0.22,
+      "sourceBore": {
+        "rear": [
+          203,
+          1118
+        ],
+        "muzzle": [
+          404,
+          977
+        ],
+        "uncertaintyPx": 8
+      }
+    },
+    {
+      "id": "classic-reference-alpha-v3",
+      "family": "classic",
+      "mode": "shuriken",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/classic-alpha.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        494,
+        1056
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            230,
+            1015
+          ],
+          "wrist": [
+            182,
+            1126
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1388
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              258,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            757,
+            1096
+          ],
+          "wrist": [
+            847,
+            1194
+          ],
+          "cutBoundary": [
+            [
+              766,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1344
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "f252189839ea0410dc22a8ce60ad7f36e807e6c5da6da362aca7811539e7ca60",
+      "visualIds": [
+        "alpha-bone-shuriken"
+      ],
+      "itemIds": [
+        "shuriken"
+      ]
+    },
+    {
+      "id": "classic-reference-shield-folded-v3",
+      "family": "classic",
+      "mode": "wrist-shield",
+      "states": [
+        "folded"
+      ],
+      "src": "/game/assets/fps/field-v3/classic-shield-folded.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        523,
+        981
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            271,
+            950
+          ],
+          "wrist": [
+            220,
+            1054
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1438
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              245,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            774,
+            1011
+          ],
+          "wrist": [
+            818,
+            1122
+          ],
+          "cutBoundary": [
+            [
+              742,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1364
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "934eb288ad9436e1184561a5708a0c897a539768a986315329cd420cbbf83d7b",
+      "visualIds": [
+        "feral-wrist-shield-folded"
+      ],
+      "itemIds": [
+        "wrist-shield"
+      ]
+    },
+    {
+      "id": "classic-reference-shield-v3",
+      "family": "classic",
+      "mode": "wrist-shield",
+      "states": [
+        "default",
+        "extended",
+        "deployed"
+      ],
+      "src": "/game/assets/fps/field-v3/classic-shield.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        596,
+        1015
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            387,
+            966
+          ],
+          "wrist": [
+            314,
+            1058
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1467
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              377,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            804,
+            1064
+          ],
+          "wrist": [
+            852,
+            1173
+          ],
+          "cutBoundary": [
+            [
+              803,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1396
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "46b6aeef11eed9c55ce37d6f0814616d61decfac56db9bf9fc350e31dca99266",
+      "visualIds": [
+        "feral-wrist-shield"
+      ],
+      "itemIds": [
+        "wrist-shield"
+      ]
+    },
+    {
+      "id": "classic-reference-jungle-v3",
+      "family": "classic",
+      "mode": "wrist-gauntlet",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/classic-jungle.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        512,
+        600
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            417,
+            775
+          ],
+          "wrist": [
+            291,
+            862
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1341
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              255,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            567,
+            1265
+          ],
+          "wrist": [
+            707,
+            1340
+          ],
+          "cutBoundary": [
+            [
+              684,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1533
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "094c3f351d766b9d6558528a3ea77d69e479615c312e510ee8f093253612afad",
+      "visualIds": [
+        "jungle-wrist-gauntlet"
+      ],
+      "itemIds": [
+        "wrist-gauntlet"
+      ],
+      "rotationRadians": -0.2
+    },
+    {
+      "id": "classic-reference-jungle-open-v3",
+      "family": "classic",
+      "mode": "wrist-gauntlet",
+      "states": [
+        "deployed"
+      ],
+      "src": "/game/assets/fps/field-v3/classic-jungle-open.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        512,
+        600
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            417,
+            775
+          ],
+          "wrist": [
+            291,
+            862
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1339
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              256,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            568,
+            1206
+          ],
+          "wrist": [
+            685,
+            1317
+          ],
+          "cutBoundary": [
+            [
+              695,
+              1535
+            ],
+            [
+              1020,
+              1535
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "f1ef915609fe45185bd3458b8e1519d7c1f02f2928ce38d6c2d6314a0f8c5bbd",
+      "visualIds": [
+        "jungle-wrist-gauntlet-open"
+      ],
+      "itemIds": [
+        "wrist-gauntlet"
+      ],
+      "rotationRadians": -0.2
+    },
+    {
+      "id": "classic-reference-rest-v3",
+      "family": "classic",
+      "mode": "wrist-rest",
+      "states": [
+        "folded"
+      ],
+      "src": "/game/assets/fps/field-v3/classic-rest.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        450,
+        720
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            263,
+            1098
+          ],
+          "wrist": [
+            188,
+            1192
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1494
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              232,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            574,
+            994
+          ],
+          "wrist": [
+            641,
+            1050
+          ],
+          "cutBoundary": [
+            [
+              703,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1501
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "9d99247cc6aae18e4cf30fa8119b26f80d737bb29da1bcbf42b8d722ad03a334",
+      "visualIds": [
+        "legacy-blades-folded"
+      ],
+      "itemIds": [
+        "wristblades"
+      ],
+      "rotationRadians": 0
+    },
+    {
+      "id": "classic-reference-spear-v3",
+      "family": "classic",
+      "mode": "polearm",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/classic-spear.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        502,
+        1002
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            356,
+            942
+          ],
+          "wrist": [
+            292,
+            1042
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1389
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              222,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            648,
+            1063
+          ],
+          "wrist": [
+            680,
+            1153
+          ],
+          "cutBoundary": [
+            [
+              729,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1488
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "0117c76a868740b68db4bbeac925e3a83ae9db48c78b51f67cb27657e0bb92f9",
+      "visualIds": [
+        "ahab-spear-r2"
+      ],
+      "itemIds": [
+        "polearm"
+      ]
+    },
+    {
+      "id": "classic-reference-city-net-v3",
+      "family": "classic",
+      "mode": "netgun",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/classic-city-net.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        382,
+        578
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            291,
+            1038
+          ],
+          "wrist": [
+            239,
+            1120
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1359
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              247,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            677,
+            1064
+          ],
+          "wrist": [
+            780,
+            1191
+          ],
+          "cutBoundary": [
+            [
+              722,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1398
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "3698358aad71760f59eb7f98475dcb937fbc339fc7eb1840240f3933fe9873ad",
+      "visualIds": [
+        "city-net-launcher-r2"
+      ],
+      "itemIds": [
+        "netgun"
+      ],
+      "rotationRadians": 0.16,
+      "sourceBore": {
+        "rear": [
+          826,
+          1038
+        ],
+        "muzzle": [
+          493,
+          693
+        ],
+        "uncertaintyPx": 15
+      }
+    },
+    {
+      "id": "classic-reference-wolf-star-v3",
+      "family": "classic",
+      "mode": "shuriken",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/classic-wolf-star.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        469,
+        1050
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            232,
+            1099
+          ],
+          "wrist": [
+            190,
+            1185
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1354
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              214,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            650,
+            994
+          ],
+          "wrist": [
+            758,
+            1142
+          ],
+          "cutBoundary": [
+            [
+              747,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1427
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "e688337f27fb4c6668b9e0e733392c410e445a09761c403fc6f2729175866fca",
+      "visualIds": [
+        "wolf-shuriken-avpr"
+      ],
+      "itemIds": [
+        "shuriken"
+      ]
+    },
+    {
+      "id": "avp-reference-assassin-v3",
+      "family": "avp",
+      "mode": "wrist-cannon",
+      "itemIds": [
+        "wrist-cannon"
+      ],
+      "states": [
+        "default",
+        "deployed"
+      ],
+      "src": "/game/assets/fps/field-v3/avp-assassin.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        494,
+        717
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            465,
+            947
+          ],
+          "wrist": [
+            393,
+            1007
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1282
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              275,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            766,
+            1167
+          ],
+          "wrist": [
+            810,
+            1246
+          ],
+          "cutBoundary": [
+            [
+              770,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1352
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "8f89e84941e205a76cf3c4e3ed0a0753c1454d7796555e61b97e37b23fc6d9f4",
+      "visualIds": [
+        "assassin-wrist-cannon-neca"
+      ],
+      "rotationRadians": -0.1,
+      "sourceBore": {
+        "rear": [
+          286,
+          893
+        ],
+        "muzzle": [
+          442,
+          761
+        ],
+        "uncertaintyPx": 8
+      }
+    },
+    {
+      "id": "avp-reference-city-launcher-v3",
+      "family": "avp",
+      "mode": "wrist-cannon",
+      "itemIds": [
+        "wrist-cannon"
+      ],
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/avp-city-launcher.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        620,
+        696
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            507,
+            944
+          ],
+          "wrist": [
+            455,
+            977
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1148
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              291,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            760,
+            1176
+          ],
+          "wrist": [
+            799,
+            1265
+          ],
+          "cutBoundary": [
+            [
+              788,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1389
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "21a8d38801bf1de00805ca9d209eca79d414d9c3f0ad230fe1f7134b36d3f250",
+      "visualIds": [
+        "city-wrist-launcher-phg"
+      ],
+      "rotationRadians": -0.29,
+      "sourceBore": {
+        "rear": [
+          182,
+          1056
+        ],
+        "muzzle": [
+          401,
+          876
+        ],
+        "uncertaintyPx": 8
+      }
+    },
+    {
+      "id": "avp-reference-alpha-v3",
+      "family": "avp",
+      "mode": "shuriken",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/avp-alpha.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        494,
+        1052
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            232,
+            1012
+          ],
+          "wrist": [
+            180,
+            1122
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1418
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              258,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            756,
+            1092
+          ],
+          "wrist": [
+            849,
+            1184
+          ],
+          "cutBoundary": [
+            [
+              773,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1360
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "16b6d2bcb5a160e559e5b7790a324fc730589d7a0fc918a68cdbbdb6800c17fd",
+      "visualIds": [
+        "alpha-bone-shuriken"
+      ],
+      "itemIds": [
+        "shuriken"
+      ]
+    },
+    {
+      "id": "avp-reference-shield-folded-v3",
+      "family": "avp",
+      "mode": "wrist-shield",
+      "states": [
+        "folded"
+      ],
+      "src": "/game/assets/fps/field-v3/avp-shield-folded.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        518,
+        976
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            270,
+            945
+          ],
+          "wrist": [
+            217,
+            1055
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1437
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              250,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            765,
+            1007
+          ],
+          "wrist": [
+            813,
+            1120
+          ],
+          "cutBoundary": [
+            [
+              741,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1394
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "f4536675fbd3dbc117347fb6fec5227d14834b5c7f0bcad2a57894ef023e6886",
+      "visualIds": [
+        "feral-wrist-shield-folded"
+      ],
+      "itemIds": [
+        "wrist-shield"
+      ]
+    },
+    {
+      "id": "avp-reference-shield-v3",
+      "family": "avp",
+      "mode": "wrist-shield",
+      "states": [
+        "default",
+        "extended",
+        "deployed"
+      ],
+      "src": "/game/assets/fps/field-v3/avp-shield.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        595,
+        1016
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            386,
+            965
+          ],
+          "wrist": [
+            313,
+            1057
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1465
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              374,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            803,
+            1067
+          ],
+          "wrist": [
+            855,
+            1174
+          ],
+          "cutBoundary": [
+            [
+              798,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1383
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "a95d9721c94ae35b16df5f17379be5b4bf40da82c3f334aff901b93b58e908d3",
+      "visualIds": [
+        "feral-wrist-shield"
+      ],
+      "itemIds": [
+        "wrist-shield"
+      ]
+    },
+    {
+      "id": "avp-reference-jungle-v3",
+      "family": "avp",
+      "mode": "wrist-gauntlet",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/avp-jungle.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        512,
+        600
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            415,
+            770
+          ],
+          "wrist": [
+            291,
+            857
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1377
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              248,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            561,
+            1263
+          ],
+          "wrist": [
+            704,
+            1339
+          ],
+          "cutBoundary": [
+            [
+              691,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1530
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "6e48803d72c93fbc86add98ae947ad48d0de52520a801a6f942a5d69bb539964",
+      "visualIds": [
+        "jungle-wrist-gauntlet"
+      ],
+      "itemIds": [
+        "wrist-gauntlet"
+      ],
+      "rotationRadians": -0.2
+    },
+    {
+      "id": "avp-reference-jungle-open-v3",
+      "family": "avp",
+      "mode": "wrist-gauntlet",
+      "states": [
+        "deployed"
+      ],
+      "src": "/game/assets/fps/field-v3/avp-jungle-open.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        512,
+        600
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            415,
+            770
+          ],
+          "wrist": [
+            291,
+            857
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1381
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              250,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            561,
+            1195
+          ],
+          "wrist": [
+            672,
+            1305
+          ],
+          "cutBoundary": [
+            [
+              692,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1519
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "2c23bb3b80d6e0d3cfa1775ac50c91dafe096e0e2faa35ce6a3aca66098fcd6f",
+      "visualIds": [
+        "jungle-wrist-gauntlet-open"
+      ],
+      "itemIds": [
+        "wrist-gauntlet"
+      ],
+      "rotationRadians": -0.2
+    },
+    {
+      "id": "avp-reference-rest-v3",
+      "family": "avp",
+      "mode": "wrist-rest",
+      "states": [
+        "folded"
+      ],
+      "src": "/game/assets/fps/field-v3/avp-rest.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        450,
+        720
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            264,
+            1095
+          ],
+          "wrist": [
+            196,
+            1192
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1494
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              238,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            582,
+            999
+          ],
+          "wrist": [
+            656,
+            1070
+          ],
+          "cutBoundary": [
+            [
+              702,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1506
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "394c0bde8029467ab96c0c9a3fda24d3296ad4217135fea75f98a68522d3e805",
+      "visualIds": [
+        "legacy-blades-folded"
+      ],
+      "itemIds": [
+        "wristblades"
+      ],
+      "rotationRadians": 0
+    },
+    {
+      "id": "avp-reference-spear-v3",
+      "family": "avp",
+      "mode": "polearm",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/avp-spear.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        502,
+        1002
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            356,
+            942
+          ],
+          "wrist": [
+            292,
+            1042
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1402
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              220,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            648,
+            1063
+          ],
+          "wrist": [
+            680,
+            1153
+          ],
+          "cutBoundary": [
+            [
+              722,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1514
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "445cd9f92218dbb09a7a74511203c6d0b15903fca3bcf5c717a0567e232039e9",
+      "visualIds": [
+        "ahab-spear-r2"
+      ],
+      "itemIds": [
+        "polearm"
+      ]
+    },
+    {
+      "id": "avp-reference-city-net-v3",
+      "family": "avp",
+      "mode": "netgun",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/avp-city-net.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        382,
+        578
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            291,
+            1038
+          ],
+          "wrist": [
+            239,
+            1120
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1376
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              244,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            677,
+            1064
+          ],
+          "wrist": [
+            780,
+            1191
+          ],
+          "cutBoundary": [
+            [
+              727,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1392
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "d1aa663502b086f8abdcefd77ab438bf3e9f00d9851b4eeea8df5cc05d33a693",
+      "visualIds": [
+        "city-net-launcher-r2"
+      ],
+      "itemIds": [
+        "netgun"
+      ],
+      "rotationRadians": 0.16,
+      "sourceBore": {
+        "rear": [
+          826,
+          1038
+        ],
+        "muzzle": [
+          493,
+          693
+        ],
+        "uncertaintyPx": 15
+      }
+    },
+    {
+      "id": "avp-reference-wolf-star-v3",
+      "family": "avp",
+      "mode": "shuriken",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/avp-wolf-star.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        469,
+        1050
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            232,
+            1099
+          ],
+          "wrist": [
+            190,
+            1185
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1357
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              215,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            650,
+            994
+          ],
+          "wrist": [
+            758,
+            1142
+          ],
+          "cutBoundary": [
+            [
+              748,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1413
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "55ce0b2da353d71c85f57f4a8fab11b921c05ce93cb8b4a32225cc219902892c",
+      "visualIds": [
+        "wolf-shuriken-avpr"
+      ],
+      "itemIds": [
+        "shuriken"
+      ]
+    },
+    {
+      "id": "feral-reference-assassin-v3",
+      "family": "feral",
+      "mode": "wrist-cannon",
+      "itemIds": [
+        "wrist-cannon"
+      ],
+      "states": [
+        "default",
+        "deployed"
+      ],
+      "src": "/game/assets/fps/field-v3/feral-assassin.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        524,
+        657
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            444,
+            906
+          ],
+          "wrist": [
+            366,
+            938
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1181
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              257,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            752,
+            1091
+          ],
+          "wrist": [
+            782,
+            1189
+          ],
+          "cutBoundary": [
+            [
+              731,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1330
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "75c603132d870b272b6680845923fafc50d6e1b6a25e4596bcd3b3c957622a51",
+      "visualIds": [
+        "assassin-wrist-cannon-neca"
+      ],
+      "rotationRadians": -0.1,
+      "sourceBore": {
+        "rear": [
+          280,
+          797
+        ],
+        "muzzle": [
+          463,
+          692
+        ],
+        "uncertaintyPx": 8
+      }
+    },
+    {
+      "id": "feral-reference-city-launcher-v3",
+      "family": "feral",
+      "mode": "wrist-cannon",
+      "itemIds": [
+        "wrist-cannon"
+      ],
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/feral-city-launcher.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        595,
+        775
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            456,
+            952
+          ],
+          "wrist": [
+            412,
+            983
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1196
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              269,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            746,
+            1142
+          ],
+          "wrist": [
+            778,
+            1233
+          ],
+          "cutBoundary": [
+            [
+              745,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1384
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "f8896d11a9ff3bc338c41a12328da9d8dd0612becbbec4a456d70cceb9daa5fe",
+      "visualIds": [
+        "city-wrist-launcher-phg"
+      ],
+      "rotationRadians": -0.22,
+      "sourceBore": {
+        "rear": [
+          187,
+          1039
+        ],
+        "muzzle": [
+          391,
+          907
+        ],
+        "uncertaintyPx": 8
+      }
+    },
+    {
+      "id": "feral-reference-alpha-v3",
+      "family": "feral",
+      "mode": "shuriken",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/feral-alpha.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        499,
+        1057
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            240,
+            1015
+          ],
+          "wrist": [
+            180,
+            1130
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1408
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              261,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            758,
+            1098
+          ],
+          "wrist": [
+            851,
+            1192
+          ],
+          "cutBoundary": [
+            [
+              766,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1407
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "35240bd926290d4d947aa00af54e5fe6ba38583ea9617699b74b4bbca52069e0",
+      "visualIds": [
+        "alpha-bone-shuriken"
+      ],
+      "itemIds": [
+        "shuriken"
+      ]
+    },
+    {
+      "id": "feral-reference-shield-folded-v3",
+      "family": "feral",
+      "mode": "wrist-shield",
+      "states": [
+        "folded"
+      ],
+      "src": "/game/assets/fps/field-v3/feral-shield-folded.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        516,
+        981
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            267,
+            950
+          ],
+          "wrist": [
+            217,
+            1054
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1448
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              249,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            765,
+            1011
+          ],
+          "wrist": [
+            816,
+            1124
+          ],
+          "cutBoundary": [
+            [
+              738,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1436
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "d7bf0c696f6eee4f7ef5bec3d1d4cf045810901e1c9418feb6b53f96c5bf4f5e",
+      "visualIds": [
+        "feral-wrist-shield-folded"
+      ],
+      "itemIds": [
+        "wrist-shield"
+      ]
+    },
+    {
+      "id": "feral-reference-shield-v3",
+      "family": "feral",
+      "mode": "wrist-shield",
+      "states": [
+        "default",
+        "extended",
+        "deployed"
+      ],
+      "src": "/game/assets/fps/field-v3/feral-shield.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        589,
+        1016
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            385,
+            966
+          ],
+          "wrist": [
+            311,
+            1058
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1462
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              377,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            793,
+            1065
+          ],
+          "wrist": [
+            841,
+            1174
+          ],
+          "cutBoundary": [
+            [
+              787,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1405
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "97d6d3168daeb9305ca672beef889bb1777b1a425ec933a1594c012fc2802fc3",
+      "visualIds": [
+        "feral-wrist-shield"
+      ],
+      "itemIds": [
+        "wrist-shield"
+      ]
+    },
+    {
+      "id": "feral-reference-jungle-v3",
+      "family": "feral",
+      "mode": "wrist-gauntlet",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/feral-jungle.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        512,
+        600
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            414,
+            774
+          ],
+          "wrist": [
+            295,
+            860
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1430
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              263,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            568,
+            1267
+          ],
+          "wrist": [
+            707,
+            1348
+          ],
+          "cutBoundary": [
+            [
+              700,
+              1535
+            ],
+            [
+              1012,
+              1535
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "95e83c39baa6588a9031dc07f6bb0150faf1b8946a14dca32b59e75ebd960da1",
+      "visualIds": [
+        "jungle-wrist-gauntlet"
+      ],
+      "itemIds": [
+        "wrist-gauntlet"
+      ],
+      "rotationRadians": -0.2
+    },
+    {
+      "id": "feral-reference-jungle-open-v3",
+      "family": "feral",
+      "mode": "wrist-gauntlet",
+      "states": [
+        "deployed"
+      ],
+      "src": "/game/assets/fps/field-v3/feral-jungle-open.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        512,
+        600
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            414,
+            774
+          ],
+          "wrist": [
+            295,
+            860
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1428
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              265,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            571,
+            1213
+          ],
+          "wrist": [
+            682,
+            1322
+          ],
+          "cutBoundary": [
+            [
+              716,
+              1535
+            ],
+            [
+              1017,
+              1535
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "47f59d30e055a228d0c0361dc7caea37433a7eb40fc41979550eafadca9e8173",
+      "visualIds": [
+        "jungle-wrist-gauntlet-open"
+      ],
+      "itemIds": [
+        "wrist-gauntlet"
+      ],
+      "rotationRadians": -0.2
+    },
+    {
+      "id": "feral-reference-rest-v3",
+      "family": "feral",
+      "mode": "wrist-rest",
+      "states": [
+        "folded"
+      ],
+      "src": "/game/assets/fps/field-v3/feral-rest.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        450,
+        720
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            261,
+            1096
+          ],
+          "wrist": [
+            198,
+            1188
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1487
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              239,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            568,
+            997
+          ],
+          "wrist": [
+            637,
+            1058
+          ],
+          "cutBoundary": [
+            [
+              703,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1490
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "78430a7ba3041430509312b5d1b0ba26597e5fd6d666548e2c10a67c751aae73",
+      "visualIds": [
+        "legacy-blades-folded"
+      ],
+      "itemIds": [
+        "wristblades"
+      ],
+      "rotationRadians": 0
+    },
+    {
+      "id": "feral-reference-spear-v3",
+      "family": "feral",
+      "mode": "polearm",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/feral-spear.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        502,
+        1002
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            356,
+            942
+          ],
+          "wrist": [
+            292,
+            1042
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1398
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              226,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            648,
+            1063
+          ],
+          "wrist": [
+            680,
+            1153
+          ],
+          "cutBoundary": [
+            [
+              723,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1484
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "0b9f90b584fefd0958ba1203d2e7d1d8fc9372bf765eff0098eb89ab54258b9a",
+      "visualIds": [
+        "ahab-spear-r2"
+      ],
+      "itemIds": [
+        "polearm"
+      ]
+    },
+    {
+      "id": "feral-reference-city-net-v3",
+      "family": "feral",
+      "mode": "netgun",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/feral-city-net.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        382,
+        578
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            291,
+            1038
+          ],
+          "wrist": [
+            239,
+            1120
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1377
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              255,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            677,
+            1064
+          ],
+          "wrist": [
+            780,
+            1191
+          ],
+          "cutBoundary": [
+            [
+              719,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1384
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "93f71e86cf014e58e377baaa1154da217db1414233e3e384d664837f85644d81",
+      "visualIds": [
+        "city-net-launcher-r2"
+      ],
+      "itemIds": [
+        "netgun"
+      ],
+      "rotationRadians": 0.16,
+      "sourceBore": {
+        "rear": [
+          826,
+          1038
+        ],
+        "muzzle": [
+          493,
+          693
+        ],
+        "uncertaintyPx": 15
+      }
+    },
+    {
+      "id": "feral-reference-wolf-star-v3",
+      "family": "feral",
+      "mode": "shuriken",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/field-v3/feral-wolf-star.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        469,
+        1050
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            232,
+            1099
+          ],
+          "wrist": [
+            190,
+            1185
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1360
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              209,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            650,
+            994
+          ],
+          "wrist": [
+            758,
+            1142
+          ],
+          "cutBoundary": [
+            [
+              744,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1439
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "33a6c31f5cce62fbb83d7a6807a9a408f557191dfed09e51c93a4bf4bebdfa3e",
+      "visualIds": [
+        "wolf-shuriken-avpr"
+      ],
+      "itemIds": [
+        "shuriken"
+      ]
     }
   ]
 }
