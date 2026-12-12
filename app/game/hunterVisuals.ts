@@ -1,5 +1,5 @@
 import { findBiomaskEdition } from "./biomaskEditions.ts";
-import { hunterDreadTextureV264 } from "./hunterDreadStylesV264";
+import { hunterDreadTextureV264 } from "./hunterDreadStylesV264.ts";
 /**
  * Stable public paths for the layered Yautja hunter artwork.
  *

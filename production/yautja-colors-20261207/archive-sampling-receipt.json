@@ -3,7 +3,7 @@
   "method": "opaque-pixel-weighted-clusters-v2",
   "sourceCatalogueSha256": "dbdb6d2dc993a93481d2d96a4dbe99bd75f0e37f3a1b70a7e4124feae79af7d7",
   "sourceRegistrySha256": "484ddfaa44463173e9093642e0182a9696f20cbc0324031a73ee23bb6f43f1bd",
-  "samplerSha256": "89e834d50f8377b213867ac9b000933f8a9bd1f7683accdeb10dab4f582b00a3",
+  "samplerSha256": "f91a330020e40553935be9949745da0904b7a4ba67d0e00ca9ceee6d360237aa",
   "archiveSamplerSha256": "8a20881eb9828dff2cf92514778037b114c84eec33a5a76bb0c9e794c7697e8d",
   "sourceFighterCount": 193,
   "sourceAppearanceCount": 411,

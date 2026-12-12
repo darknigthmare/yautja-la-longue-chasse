@@ -42,8 +42,12 @@ test("every integrated modular fighter uses the exact selected parts in THE PIT"
     assert.equal(plan.variantId, variant.id);
     assert.deepEqual(plan.layers.map(layer => layer.part?.id), expected.map(layer => layer.part.id), variant.id);
     assert.equal(plan.layers.filter(layer => layer.body).length, m.USER_HUNTER_BODY_SLOTS.length, variant.id);
-    assert.ok(plan.layers.every(layer => layer.src.startsWith("/assets/user-variants/")), variant.id);
-    assert.ok(plan.requiredSources.length > 14);
+    // The comics series keeps its own published folder; every other variant is under the shared one.
+    const comics = variant.id.startsWith("spiderman-"), assetRoot = comics ? "/assets/comics/spiderman-skinner/" : "/assets/user-variants/";
+    assert.ok(plan.layers.every(layer => layer.src.startsWith(assetRoot)), variant.id);
+    assert.ok(plan.layers.every(layer => plan.requiredSources.includes(layer.src)), variant.id);
+    // The comics series draws its parts from shared sheets, so it needs fewer files than a variant with one file per part.
+    if (!comics) assert.ok(plan.requiredSources.length > 14, variant.id);
   }
 });
 
