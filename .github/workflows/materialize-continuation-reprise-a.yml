@@ -1,0 +1,44 @@
+name: Materialize reviewed continuation blobs reprise-a
+on:
+  push:
+    branches: ['codex/materialize-continuation-reprise-a-20261212']
+permissions:
+  contents: write
+jobs:
+  store:
+    if: github.repository == 'darknigthmare/yautja-la-longue-chasse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Hash and read back only the declared Git blobs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,base64,hashlib
+          api="https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs"
+          def gh(url,body=None):
+              req=urllib.request.Request(url,data=json.dumps(body).encode() if body else None,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Content-Type":"application/json","Accept":"application/vnd.github+json"})
+              with urllib.request.urlopen(req,timeout=60) as f:return json.load(f)
+          def oid(b):
+              return hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()
+          def read(sha):
+              b=base64.b64decode(gh(api+"/"+sha)["content"])
+              assert oid(b)==sha
+              return b.decode()
+          def write(path,s,expected):
+              b=s.encode()
+              assert oid(b)==expected,path
+              got=gh(api,{"encoding":"base64","content":base64.b64encode(b).decode()})["sha"]
+              assert got==expected and read(got)==s,path
+              print("BLOB",got,len(b),path,flush=True)
+          for part in ["6fb435a83edc18edf30c133285d89ae19c3c72b4","c2e55953f0359375f0a71548242573483c855949","f101b95eda15a95ef87a5760f6ac138955386f6b"]:
+              for path,before,after,ops in json.loads(read(part)):
+                  s=read(before)
+                  for old,new in ops:
+                      assert old and s.count(old)==1,path
+                      s=s.replace(old,new,1)
+                  write(path,s,after)
+          
+          PY
