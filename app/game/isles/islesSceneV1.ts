@@ -706,8 +706,13 @@ function buildPrey(uniforms: Uniforms, coat = "#5a4334"): Group {
 /** Simple silhouette of an animal without a model, `length` metres long (a bird: its wingspan), facing +z. */
 function buildCreature(uniforms: Uniforms, shape: NonNullable<IslesAnimalLookV1["shape"]>): Group {
   const group = new Group(), L = shape.length, hide = lambert(shape.color, uniforms, true);
-  const add = (w: number, h: number, l: number, x: number, y: number, z: number, roll = 0) => {
-    const mesh = new Mesh(new BoxGeometry(w, h, l), hide); mesh.position.set(x, y, z); mesh.rotation.z = roll; mesh.castShadow = true; group.add(mesh);
+  const marked = shape.mark ? lambert(shape.mark, uniforms, true) : hide;
+  const add = (w: number, h: number, l: number, x: number, y: number, z: number, roll = 0, material = hide, pitch = 0) => {
+    const mesh = new Mesh(new BoxGeometry(w, h, l), material); mesh.position.set(x, y, z); mesh.rotation.z = roll; mesh.rotation.x = pitch; mesh.castShadow = true; group.add(mesh);
+  };
+  /** Four legs under a body `wide` across, between `front` and `back` along it, `tall` high. */
+  const legs = (wide: number, front: number, back: number, tall: number, thick: number) => {
+    for (const x of [-wide, wide]) for (const z of [front, back]) add(thick, tall, thick, x, tall / 2, z);
   };
   if (shape.kind === "bird") {
     const body = L * 0.3;
@@ -723,6 +728,28 @@ function buildCreature(uniforms: Uniforms, shape: NonNullable<IslesAnimalLookV1[
     }
   } else if (shape.kind === "seal") {
     add(L * 0.3, L * 0.24, L * 0.6, 0, L * 0.12, 0); add(L * 0.18, L * 0.18, L * 0.2, 0, L * 0.2, L * 0.38); add(L * 0.34, L * 0.05, L * 0.2, 0, L * 0.04, -L * 0.38);
+  } else if (shape.kind === "horse") {
+    // A horse, a pony or a zebra: `length` from nose to tail; long legs, a raised neck, no horns. `mark`: mane, tail and stripes.
+    const tall = L * 0.42, deep = L * 0.24, wide = L * 0.2, trunk = L * 0.56;
+    legs(wide * 0.36, trunk * 0.38, -trunk * 0.38, tall, L * 0.055);
+    add(wide, deep, trunk, 0, tall + deep / 2, 0);
+    add(wide * 0.6, L * 0.3, L * 0.13, 0, tall + deep + L * 0.07, trunk * 0.5, 0, hide, 0.6);
+    add(wide * 0.55, L * 0.11, L * 0.25, 0, tall + deep + L * 0.2, trunk * 0.5 + L * 0.17, 0, hide, 0.35);
+    add(L * 0.03, L * 0.26, L * 0.05, 0, tall + deep + L * 0.12, trunk * 0.5 - L * 0.05, 0, marked, 0.6);
+    add(L * 0.04, L * 0.24, L * 0.04, 0, tall + deep * 0.45, -trunk * 0.5 - L * 0.03, 0, marked, -0.25);
+    // Stripes: thin bands round the trunk, when the second colour is far from the coat (a zebra, not a pony's mane).
+    if (shape.mark && shape.detail === "stripes") for (let i = 0; i < 5; i++) add(wide * 1.03, deep * 1.03, trunk * 0.07, 0, tall + deep / 2, (i - 2) * trunk * 0.19, 0, marked);
+  } else if (shape.kind === "cattle") {
+    // A cow or a wildebeest: a heavy trunk on short legs, the head carried low. `mark`: patches of the coat. `detail`: short or curved horns.
+    const tall = L * 0.3, deep = L * 0.3, wide = L * 0.27, trunk = L * 0.62, horn = lambert("#d8d0bc", uniforms, true);
+    legs(wide * 0.36, trunk * 0.38, -trunk * 0.38, tall, L * 0.065);
+    add(wide, deep, trunk, 0, tall + deep / 2, 0);
+    add(wide * 0.62, L * 0.17, L * 0.24, 0, tall + deep * 0.62, trunk * 0.5 + L * 0.1, 0, hide, 0.3);
+    add(L * 0.03, L * 0.2, L * 0.03, 0, tall + deep * 0.5, -trunk * 0.5 - L * 0.02, 0, hide, -0.2);
+    if (shape.mark) { add(wide * 1.03, deep * 0.6, trunk * 0.3, 0, tall + deep * 0.68, trunk * 0.12, 0, marked); add(wide * 1.03, deep * 0.45, trunk * 0.2, 0, tall + deep * 0.4, -trunk * 0.3, 0, marked); }
+    const hx = wide * 0.38, hy = tall + deep * 0.62 + L * 0.1, hz = trunk * 0.5 + L * 0.06;
+    if (shape.detail === "curved") for (const side of [-1, 1]) { add(L * 0.12, L * 0.03, L * 0.03, side * (hx + L * 0.04), hy, hz, 0, horn); add(L * 0.03, L * 0.1, L * 0.03, side * (hx + L * 0.1), hy + L * 0.04, hz, 0, horn); }
+    else if (shape.detail === "short") for (const side of [-1, 1]) add(L * 0.07, L * 0.025, L * 0.025, side * (hx + L * 0.02), hy, hz, side * 0.5, horn);
   } else if (shape.kind === "flat") {
     add(L * 0.75, L * 0.16, L * 0.8, 0, L * 0.09, 0); add(L * 0.16, L * 0.1, L * 0.2, 0, L * 0.08, L * 0.48);
   } else {

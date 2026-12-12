@@ -96,3 +96,17 @@ Tests : `tests/isles-places-v1.test.mjs`, sept tests de pose (15 au total, tous 
 Non vérifié à l'image : le sens exact de l'ouverture des abribus et des feux (trop petits sur ces cadrages), les
 passages piétons, les rues de Calder (cachées par les tours). Sur une route oblique, un lampadaire sur deux peut manquer.
 La règle du mur n'a pas été vue à l'image (test seulement).
+
+## Sixième passe : silhouettes propres aux équidés et aux bovins
+
+Zèbres et poneys étaient dessinés avec le modèle du cerf (bois sur la tête), vaches et gnous avec celui du buffle.
+Deux silhouettes en volumes simples les remplacent (`buildCreature`, formes `horse` et `cattle`) : le zèbre a ses rayures,
+le poney sa crinière, la vache ses taches et de courtes cornes, le gnou des cornes courbes. Le renne garde le modèle à bois,
+qui convient à l'espèce.
+
+| Fichier | Ce qu'on y voit |
+|---|---|
+| `zebre-14.1-silhouette.png` | savane de Tallgrass (14.1) : zèbres rayés, sans bois |
+| `vache-7.1-silhouette.png` | lande de Highland Isle (7.1) : vaches brunes, blanche et noire, avec leurs taches |
+
+Le gnou a été vu au lodge (14.2) : silhouette lisible, mais le troupeau traverse le camp entre voitures et tente (défaut d’habitat, à corriger). Le poney n’a pas été relu.

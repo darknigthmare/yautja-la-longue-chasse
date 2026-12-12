@@ -5,12 +5,16 @@
  */
 
 /** Simple silhouettes of a species that has no model of its own. */
-export type IslesAnimalShapeV1 = "bird" | "serpent" | "seal" | "flat" | "small";
+export type IslesAnimalShapeV1 = "bird" | "serpent" | "seal" | "flat" | "small" | "horse" | "cattle";
 
 /** One species in the look data: size against its model, coat(s), or a simple silhouette with its length in metres. */
 export interface IslesAnimalLookSpecV1 {
   scale?: number; tint?: string; tints?: string[];
   shape?: string; length?: number; color?: string; colors?: string[];
+  /** Second colour of a silhouette: the stripes of a zebra, the patches of a cow, the mane of a pony. */
+  mark?: string;
+  /** Detail of a silhouette: `stripes` (a zebra), `short` or `curved` horns (a cow, a wildebeest). */
+  detail?: string;
 }
 
 /** One type of person in the look data. Missing lists fall back to the shared ones. */
@@ -28,12 +32,12 @@ export interface IslesLivingLookRulesV1 {
 }
 
 /** Look of one animal: `tint` recolours a borrowed model; `shape` replaces the model by a simple silhouette. */
-export interface IslesAnimalLookV1 { scale: number; tint?: string; shape?: {kind: IslesAnimalShapeV1; length: number; color: string} }
+export interface IslesAnimalLookV1 { scale: number; tint?: string; shape?: {kind: IslesAnimalShapeV1; length: number; color: string; mark?: string; detail?: string} }
 
 /** Look of one person: clothes, skin, hair, optional hat, height (uniform scale) and build (width only). */
 export interface IslesPersonLookV1 { coat: string; legs: string; skin: string; hair: string; hat?: string; scale: number; build: number; hunter?: true }
 
-const SHAPES: readonly string[] = ["bird", "serpent", "seal", "flat", "small"];
+const SHAPES: readonly string[] = ["bird", "serpent", "seal", "flat", "small", "horse", "cattle"];
 
 /** 0–1 hash of an id on one channel (FNV-1a, then an avalanche): stable across clients and sessions. */
 export function islesLookHashV1(id: string, channel = 0): number {
@@ -54,7 +58,8 @@ export function islesAnimalLookV1(species: string, id: string, rules: IslesLivin
   const scale = (spec.scale ?? 1) * (1 + (islesLookHashV1(id, 1) * 2 - 1) * vary);
   if (spec.shape && SHAPES.includes(spec.shape)) {
     const color = pick(spec.colors, id, 2) ?? spec.color ?? "#5a4334";
-    return {scale, shape: {kind: spec.shape as IslesAnimalShapeV1, length: Math.max(0.1, spec.length ?? 1), color}};
+    return {scale, shape: {kind: spec.shape as IslesAnimalShapeV1, length: Math.max(0.1, spec.length ?? 1), color,
+      ...(spec.mark ? {mark: spec.mark} : {}), ...(spec.detail ? {detail: spec.detail} : {})}};
   }
   const tint = pick(spec.tints, id, 2) ?? spec.tint;
   return tint ? {scale, tint} : {scale};
