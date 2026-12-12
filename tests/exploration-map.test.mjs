@@ -96,7 +96,7 @@ const contact = Object.freeze({ id: "contact:secret", kind: "contact", label: "A
 test("a remote contact leaves discovery at 1/6 and hides both journal and pin names", () => {
   const props = { journal: [contact], elapsed: 16, fieldPin: contact };
   const unseen = render(props);
-  assert.match(unseen, /data-sector-reading="contact"> · Contact relevé il y a 3 s/);
+  assert.match(unseen, /data-sector-reading="contact"[^>]*> · Contact relevé il y a 3 s<\/span>/);
   assert.match(unseen, /value="1" max="6"/);
   assert.match(unseen, /Secteur non parcouru/);
   assert.ok(!unseen.includes(layout.screens[1].label));

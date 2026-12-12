@@ -176,7 +176,9 @@ concurrency:
 jobs:
   weapon-runtime:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # Native and PHG suites run serially after the hunt, UI and audio typechecks.
+    # Leave time for the register comparison and native package on this same SHA.
+    timeout-minutes: 35
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NODE_OPTIONS: '--max-old-space-size=4096'

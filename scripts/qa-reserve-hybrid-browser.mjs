@@ -89,6 +89,17 @@ const resourceTimer=setInterval(async()=>{
 const observePage=page=>{page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)missing.push({url:r.url(),status:r.status()});});};
 observePage(page);
 const check=(name,value)=>{assert.ok(value,name);checks.push(name);console.log('PASS '+name);};
+// Network idle does not cover the fixture's React effect. Wait for the
+// campaign and the rendered command panel to agree before inspecting either.
+// Leave the expected world and checkpoint contents to the scenario assertions.
+async function waitForReserveMount(phase) {
+ await page.waitForFunction(expected=>{
+  const view=window.__reserveQa?.view;
+  const panel=document.querySelector('[data-reserve-command-v1]')?.dataset;
+  return !!view?.state?.draft&&typeof window.__pilot==='function'&&view.phase===expected&&
+   panel?.reserveCommandV1===expected&&panel.reserveCommandRevision===String(view.state.revision);
+ },phase);
+}
 const field=()=>page.locator('[data-reserve-managed-field]');
 const getState=()=>field().evaluate(n=>({...n.dataset}));
 const pulse=async(code,ms=90)=>{await page.keyboard.down(code);await page.waitForTimeout(ms);await page.keyboard.up(code);};
@@ -201,6 +212,7 @@ async function navigate(goal,stop,timeout=60000) {
 }
 try {
  await page.goto(`http://127.0.0.1:${address.port}/?crew=1&terrain=legacy`,{waitUntil:'networkidle'});
+ await waitForReserveMount('planning');
  check('Legacy map campaign retains its original Vharuun sector IDs',await page.evaluate(()=>window.__reserveQa.view.state.draft.worldId==='vharuun'));
  await page.getByRole('heading',{name:/Réserve.*Vharuun/i}).waitFor();
  check('Planning describes all three physical play modes',await page.getByText('Traque isométrique',{exact:true}).isVisible()&&await page.getByText('Forêt et corniches en 2D',{exact:true}).isVisible()&&await page.getByText('Combat en profondeur',{exact:true}).isVisible());
@@ -296,6 +308,7 @@ try {
  await page.getByRole('button',{name:'Mettre la chasse en pause',exact:true}).click();
  const checkpoint=await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active));
  await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ await waitForReserveMount('field');
  check('Reload restores exact scene actors and elevation',checkpoint===await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active)));
  await page.setViewportSize({width:390,height:844});
  await page.getByRole('tab',{name:'Territoire',exact:true}).click();
@@ -368,6 +381,7 @@ try {
  await apply();await page.close();
  page=await browser.newPage({viewport:{width:1440,height:900}});observePage(page);
  await page.goto(`http://127.0.0.1:${address.port}/`,{waitUntil:'networkidle'});
+ await waitForReserveMount('planning');
  check('Fresh encounter uses the current expanded terrain',await page.evaluate(()=>window.__reserveQa.view.state.draft.worldId==='vharuun-expanse-v3'));
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
  await page.getByRole('button',{name:'Marché des caissons →',exact:true}).click();
@@ -406,12 +420,14 @@ try {
  await page.getByRole('button',{name:'Mettre la chasse en pause',exact:true}).click();
  const encounterCheckpoint=await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active));
  await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ await waitForReserveMount('field');
  check('Encounter memory and attack feedback survive an exact reload',encounterCheckpoint===await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active)));
  // Independent canopy campaign keeps the intended captive in the far sector,
  // so a nearby stunned captive cannot take priority over the shared E action.
  await apply();await page.close();
  page=await browser.newPage({viewport:{width:1440,height:900}});observePage(page);
  await page.goto(`http://127.0.0.1:${address.port}/?terrain=legacy`,{waitUntil:'networkidle'});
+ await waitForReserveMount('planning');
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
  await page.getByRole('button',{name:'Marché des caissons →',exact:true}).click();
  await page.getByRole('button',{name:/Acquérir ·/}).first().click();
@@ -444,6 +460,7 @@ try {
  check('The climb gains height over time while keeping its ground plane',climbingState.canopyMode==='climb'&&Number(climbingState.fieldZ)>0&&Number(climbingState.fieldZ)<132&&Math.abs(Number(climbingState.fieldY)-115)<18);
  const canopyCheckpoint=await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active));
  await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ await waitForReserveMount('field');
  check('Reload preserves the exact in-progress tree climb',canopyCheckpoint===await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active))&&(await getState()).canopyMode==='climb');
  await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('[data-reserve-managed-field]')?.dataset.canopyMode==='perch');
@@ -504,6 +521,7 @@ try {
  await apply();await page.close();
  page=await browser.newPage({viewport:{width:1440,height:900}});observePage(page);
  await page.goto(`http://127.0.0.1:${address.port}/?canopy=1&terrain=legacy`,{waitUntil:'networkidle'});
+ await waitForReserveMount('planning');
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
  await page.getByRole('button',{name:'Marché des caissons →',exact:true}).click();
  const canopyOfferName=await page.evaluate(()=>window.__reserveQa.view.offers.find(offer=>offer.definitionId==='ghost-amber')?.name);
@@ -566,6 +584,7 @@ try {
   marks:window.__reserveQa.save.profile.clanMarks,energy:window.__reserveQa.view.state.active.player.energy,point:window.__reserveQa.view.state.active.hybrid.canopy.dive.landing}));
  check('A brief touch commits a moving aerial strike with a locked landing point',divingState.divePhase==='dive'&&Number(divingState.fieldZ)>0&&Number(divingState.fieldZ)<144);
  await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ await waitForReserveMount('field');
  check('Reload in flight preserves the exact action energy and paid balance',await page.evaluate(expected=>JSON.stringify(window.__reserveQa.view.state.active)===expected.field
   &&window.__reserveQa.view.state.active.player.energy===expected.energy&&window.__reserveQa.save.profile.clanMarks===expected.marks,diveCheckpoint));
  check('The restored overlay keeps the committed point instead of retargeting',await page.locator('[data-reserve-dive-marker]').evaluate((node,point)=>node.dataset.diveLocked==='true'
@@ -613,7 +632,9 @@ try {
   const active=window.__reserveQa?.view.state.active;
   return active?{tick:active.tick,prey:active.prey.map(prey=>({id:prey.id,x:prey.x,y:prey.y,status:prey.status,scene:active.hybrid?.actors[prey.id]?.sceneId,z:active.hybrid?.actors[prey.id]?.z}))}:null;
  }).catch(()=>null);
- await fs.writeFile(out+'/failure.json',JSON.stringify({error:error.message,checks,errors,missing,sourceHashes,assetHashes,changedAssets,resourceSamples,aerialMetrics,deploymentTransitions,state:await getState().catch(()=>null),checkpointActors},null,2));
+ // A failed planning mount has no field. Read the DOM without waiting for one.
+ const failedState=await field().evaluateAll(nodes=>nodes[0]?{...nodes[0].dataset}:null).catch(()=>null);
+ await fs.writeFile(out+'/failure.json',JSON.stringify({error:error.message,checks,errors,missing,sourceHashes,assetHashes,changedAssets,resourceSamples,aerialMetrics,deploymentTransitions,state:failedState,checkpointActors},null,2));
  await page.screenshot({path:out+'/failure.png'}).catch(()=>{});console.error(error);process.exitCode=1;
 }
 finally{clearInterval(resourceTimer);await browser.close();await new Promise(resolve=>server.close(resolve));}

@@ -61,17 +61,30 @@ function refusal(owner: string, completed: number, storage?: ActiveHuntStorage):
 const occupied = new Set<string>();
 type Release = () => void;
 
-function claim(owner: string): Promise<Release | null> {
+// Returning from the lock callback starts the release. A new request in this
+// same realm must wait for its completion, or ifAvailable can reject our own
+// immediate re-entry. Never wait for another tab's active reservation.
+const releasing = new Map<string, Promise<void>>();
+
+async function claim(owner: string): Promise<Release | null> {
+  const prior = releasing.get(owner);
+  if (prior) await prior;
   if (typeof navigator === "undefined" || !navigator.locks) {
-    if (occupied.has(owner)) return Promise.resolve(null);
+    if (occupied.has(owner)) return null;
     occupied.add(owner);
-    return Promise.resolve(() => occupied.delete(owner));
+    return () => { occupied.delete(owner); };
   }
   return new Promise<Release | null>(resolve => {
-    void navigator.locks.request("pit-career:" + owner, { ifAvailable: true }, lock => {
+    const finished: Promise<void> = navigator.locks.request("pit-career:" + owner, { ifAvailable: true }, lock => {
       if (!lock) return resolve(null);
-      return new Promise<void>(unlock => resolve(unlock));
+      return new Promise<void>(unlock => resolve(() => {
+        releasing.set(owner, finished);
+        unlock();
+      }));
     }).catch(() => resolve(null));
+    void finished.then(() => {
+      if (releasing.get(owner) === finished) releasing.delete(owner);
+    });
   });
 }
 

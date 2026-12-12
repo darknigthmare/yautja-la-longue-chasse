@@ -293,6 +293,15 @@ test("registration reads the real primary, rejects a competing entry and release
     assert.match((await reserve()).reason, /déjà inscrit/);
     assert.equal(disk.getItem(pit.SAVE_STORAGE_KEY), primary);
   } finally { next.ticket.release(); }
+  // Re-entry without a timer must not race the previous Web Lock release.
+  for (let turn = 0; turn < 4; turn++) {
+    const current = await reserve();
+    assert.equal(current.attempt?.phase, "registered", current.reason);
+    try {
+      assert.match((await reserve()).reason, /déjà inscrit/);
+    } finally { current.ticket.release(); }
+  }
+  assert.equal(disk.getItem(pit.SAVE_STORAGE_KEY), primary);
 });
 
 test("a real injury needs stabilization, while a stabilized condition does not bar the hunter", () => {
