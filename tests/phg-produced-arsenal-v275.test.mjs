@@ -154,6 +154,12 @@ with tempfile.TemporaryDirectory(prefix='phg-v275-mixed-native-') as name:
     directory=fixture/'public/assets/produced-arsenal';directory.mkdir(parents=True)
     for asset in source['assets']:
         shutil.copyfile(root/'public'/asset['src'].lstrip('/'),fixture/'public'/asset['src'].lstrip('/'))
+    # The complete catalogue also carries the separately published supplemental
+    # atlas: its pinned source and native PNGs belong to every full installation.
+    data=fixture/'app/game/data';data.mkdir(parents=True)
+    shutil.copyfile(root/builder.SUPPLEMENTAL_ARSENAL_V1,fixture/builder.SUPPLEMENTAL_ARSENAL_V1)
+    for asset in json.loads((root/builder.SUPPLEMENTAL_ARSENAL_V1).read_text())['assets']:
+        shutil.copyfile(root/'public'/asset['src'].lstrip('/'),fixture/'public'/asset['src'].lstrip('/'))
     # A prior model uses an unchanged native PNG in this isolated catalogue.
     # Its separate identity reproduces a complete installation, unlike the
     # manifest-only/PHG-only sparse checkout that concealed the original bug.
