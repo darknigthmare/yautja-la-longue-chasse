@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "AWAITING_OFFSET_AIM_FIX_OR_EXPLICIT_BLOCKED_RESULT",
+  "goalSatisfied": false,
+  "qaSources": {
+    "freeze": "production/fps-grips-20261210/qa-source-freeze.json",
+    "sha256": "65e52f380bf1d4f3c1bfb5a1cb4e9b120fef51fe1c3b9c279ef897a9be3a9ee1",
+    "stable": true
+  },
+  "plannedStaticPresentations": 49,
+  "plannedActualHosts": [
+    "native-mobile",
+    "native-fixed-portrait",
+    "isles"
+  ],
+  "finalQualifiedResults": null,
+  "preservedAttempts": [
+    {
+      "index": "production/fps-grips-20261210/final-attempt-01/attempt-index.json",
+      "reason": "Broken Tusk390x844 source cut visible; source was corrected later, so prior native bundles cannot be recycled."
+    },
+    {
+      "index": "production/fps-grips-20261210/final-attempt-02/attempt-index.json",
+      "reason": "Wolf existing offset aim(.72,.39) is before apparent muzzle; forward and resolved framing guards failed."
+    }
+  ],
+  "pending": "Renderer/root decide the offset pose without weakening targetBeyondMuzzle,8px complete cut or explicit unresolved criteria. Rerun actual final sources after any runtime change.",
+  "artisticLimits": [
+    "No true new rear/dorsal cannon art.",
+    "Other source-plane views and all-model canonical grip mapping remain unqualified.",
+    "Fugitive source-plane pose still visually rejected even when technical presence checks pass."
+  ]
+}

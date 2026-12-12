@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  drawFpsBiomaskHudV1, fpsBiomaskHudFamilyV1, fpsBiomaskHudReadoutBottomV1, FPS_BIOMASK_HUD_PROVENANCE_V1,
+  drawFpsBiomaskHudV1, fpsBiomaskHudFamilyV1, fpsBiomaskHudReadoutBottomV1, fpsBiomaskHudChargeBarV1, FPS_BIOMASK_HUD_PROVENANCE_V1,
 } from "../app/game/fps/fpsBiomaskHudV1.ts";
 import { resolveFpsTargetingPresentationV1 } from "../app/game/fps/fpsTargetingPresentationV1.ts";
 
@@ -39,6 +39,72 @@ function recorder() {
 }
 const paint = frame => { const r = recorder(); drawFpsBiomaskHudV1(r.ctx, frame); return r; };
 const labels = r => r.calls.filter(call => call.kind === "text").map(call => call.text);
+
+test("La barre du canon reprend la charge native connue, sans timer, et conserve le Canvas", () => {
+  const barRects = r => r.calls.filter(c => c.kind === "rect" && c.ink === "#b3a0ff");
+  for (const [width, height] of [[1280, 720], [390, 608], [390, 844], [780, 1688]]) {
+    const make = charge => base({ width, height, chargeWeapon: "plasma-caster", charge, reticle: { x: width * .52, y: height * .44 } });
+    const empty = make(0), full = make(1), middle = Object.freeze(make(.375));
+    const geometry = fpsBiomaskHudChargeBarV1(middle);
+    assert.ok(geometry);
+    assert.equal(geometry.ratio, .375);
+    assert.ok(geometry.x >= 0 && geometry.x + geometry.width <= width);
+    assert.ok(geometry.y > height * .9 && geometry.y + geometry.height + 2 * geometry.scale < height);
+    const r = paint(middle), repeated = paint(middle);
+    assert.deepEqual(r.calls, repeated.calls, "a repeated frame cannot advance the native charge");
+    assert.deepEqual(r.state(), r.initial);
+    assert.deepEqual(barRects(r).map(c => [c.width, c.alpha]), [[geometry.width, .24], [geometry.width * .375, 1]]);
+    assert.equal(barRects(paint(empty)).length, 1, "known zero leaves only the empty charge rail");
+    assert.equal(barRects(paint(full))[1].width, geometry.width);
+    assert.equal(barRects(paint(make(0))).length, 1, "a host release/cancel immediately clears fill without a HUD fade timer");
+    assert.equal(middle.charge, .375);
+  }
+});
+
+test("Une charge complète ne fabrique ni verrou ni aptitude de canon ; les canaux inconnus disparaissent", () => {
+  const cannon = base({ chargeWeapon: "plasma-caster", charge: 1, plasmaLock: null, laser: { active: false } });
+  const r = paint(cannon);
+  assert.ok(fpsBiomaskHudChargeBarV1(cannon));
+  assert.equal(labels(r).some(text => /PRÊT|VERROUILLÉ|ACQUISITION/.test(text)), false);
+  for (const patch of [{ chargeWeapon: undefined }, { chargeWeapon: "rifle" }, { charge: null }, { charge: undefined }, { charge: NaN }, { charge: Infinity }, { worn: false }, { jammed: true }, { width: 0 }, { height: NaN }]) {
+    const frame = { ...cannon, ...patch };
+    assert.equal(fpsBiomaskHudChargeBarV1(frame), null, JSON.stringify(patch));
+    assert.equal(paint(frame).calls.some(c => c.kind === "rect" && c.ink === "#b3a0ff"), false);
+  }
+  assert.equal(fpsBiomaskHudChargeBarV1({ ...cannon, charge: -2 }).ratio, 0);
+  assert.equal(fpsBiomaskHudChargeBarV1({ ...cannon, charge: 8 }).ratio, 1);
+});
+
+test("La réserve basse dégage le rail du footer sans déplacer les autres informations ni modifier la charge", () => {
+  for (const [width, height, insetBottom] of [[1278, 640, 72], [390, 844, 86], [780, 1688, 172], [390, 320, 36]]) {
+    const original = base({ width, height, chargeWeapon: "plasma-caster", charge: .625 });
+    const frame = Object.freeze({ ...original, insetBottom });
+    const before = fpsBiomaskHudChargeBarV1(original), after = fpsBiomaskHudChargeBarV1(frame);
+    assert.ok(before && after);
+    assert.equal(after.y, before.y - insetBottom);
+    for (const key of ["x", "width", "height", "scale", "ratio", "ticks"]) assert.equal(after[key], before[key], key);
+    assert.ok(after.y + after.height + 6 * after.scale < height - insetBottom, "ticks and shadow stay above the reserved bottom UI");
+    const withoutRail = r => r.calls.filter(c => c.ink !== "#b3a0ff");
+    const painted = paint(frame);
+    assert.deepEqual(withoutRail(painted), withoutRail(paint(original)), "reticle and all upper readouts retain their positions and values");
+    assert.deepEqual(painted.state(), painted.initial);
+    assert.equal(frame.charge, .625);
+  }
+});
+
+test("Réserve basse invalide ou saturée : géométrie bornée et aucune barre dans les informations hautes", () => {
+  const original = base({ width: 390, height: 608, chargeWeapon: "plasma-caster", charge: .4 });
+  const baseline = fpsBiomaskHudChargeBarV1(original);
+  for (const insetBottom of [undefined, 0, -30, NaN, Infinity, -Infinity, "80"]) {
+    assert.deepEqual(fpsBiomaskHudChargeBarV1({ ...original, insetBottom }), baseline);
+  }
+  for (const insetBottom of [original.height * .5, original.height, original.height * 2, Number.MAX_VALUE]) {
+    const frame = { ...original, insetBottom };
+    assert.equal(fpsBiomaskHudChargeBarV1(frame), null);
+    assert.equal(paint(frame).calls.some(c => c.ink === "#b3a0ff"), false);
+    assert.deepEqual(labels(paint(frame)), labels(paint(original)), "saturation hides only the rail");
+  }
+});
 
 test("Le HUD est déterministe, ne modifie pas le frame gelé et restaure le Canvas", () => {
   const frame = Object.freeze({ ...base(), reticle: Object.freeze(base().reticle) });

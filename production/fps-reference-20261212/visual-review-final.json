@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-12T09:14:01.013268+00:00",
+  "reviewer": "reference_contracts",
+  "status": "BOUNDED_COMPOSITION_REVIEW_NOT_CANONICAL_CERTIFICATION",
+  "rawCapturesActuallyViewed": [
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-avp-reference-4x3-rest-idle-default.png",
+      "sha256": "16850ed72338dd669cc1bd26fb8a7e9b67d4a8835616517668ae2982c1abfa46",
+      "reportShaMatches": true,
+      "family": "avp",
+      "mode": "rifle",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Les doigts de soutien entourent la poignée verte ; la main principale ferme la prise proche, partiellement masquée par la garde et le cadre.",
+        "La masse arrière occupe le bas droit et le canon nervuré diminue vers la zone de visée centrale.",
+        "Peau dorée mouchetée, griffes sombres et plaques froides patinées ; raccords main-poignet continus dans les pixels visibles."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-avp-reference-4x3-rest-charge-default.png",
+      "sha256": "c8bacad180562225628fd55bccfb3e94250c418c8d2e9b5994325d3905d9d7d3",
+      "reportShaMatches": true,
+      "family": "avp",
+      "mode": "wrist-computer",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Le terminal ouvert est porté par l’avant-bras gauche ; l’index droit vient au contact d’une commande.",
+        "Aucun tube de canon frontal ; les avant-bras continuent au bord inférieur sans tranche opaque interne visible.",
+        "Le rail violet est lisible sur le bas du geste ; cette vue de galerie affiche une charge illustrative de 75 %."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-idle-extended.png",
+      "sha256": "adbbf3682a0a2c5371c2fd714136e1126c01b8a841ec736c0a32fe9c08ee7a87",
+      "reportShaMatches": true,
+      "family": "avp",
+      "mode": "wristblades",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Deux lames dentées sortent des logements dorsaux du boîtier droit au-dessus d’un poing fermé et s’éloignent vers le haut et le centre.",
+        "La main gauche libre est distincte ; continuité visible des doigts, poignets et manchettes.",
+        "Boîtier lourd et métal patiné cohérents avec la famille d’étude AvP ; aucune certification de topologie filmique."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-heal-extended.png",
+      "sha256": "fd340337966d4440921faf10976980914f68e1509ab2c8d6b0ae60883d7757ba",
+      "reportShaMatches": true,
+      "family": "avp",
+      "mode": "medicomp",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Chaque main serre sa propre poignée annelée, les pouces opposés aux autres doigts.",
+        "Les deux extrémités bleues se rapprochent sous le réticule ; les poignets se poursuivent jusqu’au bord inférieur.",
+        "Le libellé ARSENAL reste celui des lames équipées ; la galerie illustre l’action médicale et ne prouve aucun changement d’inventaire."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-feral-reference-4x3-rest-idle-default.png",
+      "sha256": "ce2db961def397c3460fee7c8952a052e6a3a840c10f3cbcc121906739c15a67",
+      "reportShaMatches": true,
+      "family": "feral",
+      "mode": "rifle",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Les deux mains entourent les zones de prise verte, avec une main principale partiellement occultée par l’arme et le cadre.",
+        "Le corps arrière domine le bas droit ; le canon se rétrécit vers la zone de visée.",
+        "Peau pâle plissée et mouchetée, manchette brunie en plaques ; aucune tranche opaque interne visible."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-feral-reference-4x3-rest-charge-default.png",
+      "sha256": "8090988b1d51aa83fd48da52ac7909d8b8beb7171f8547c595d5542bb58a3f14",
+      "reportShaMatches": true,
+      "family": "feral",
+      "mode": "wrist-computer",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Le terminal suit l’avant-bras gauche et le doigt droit est posé sur une commande.",
+        "Peau claire et manchette brunie distinguent la famille Feral de la vue AvP ; le centre de visée reste dégagé.",
+        "Canon d’épaule hors champ intentionnel et rail violet lisible ; l’appareil est le geste commun de cette adaptation."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-idle-extended.png",
+      "sha256": "50775214e4839dad1924c1927209e3b96556872515ace9f3429531821a31e402",
+      "reportShaMatches": true,
+      "family": "feral",
+      "mode": "wristblades",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Le boîtier droit reste solidaire de l’avant-bras et du poing ; deux lames émergent de logements distincts.",
+        "La main gauche libre possède son raccord de poignet et sort naturellement du bas du cadre.",
+        "Peau pâle, griffes sombres et construction brunie restent cohérentes avec la DA de la famille ; le détail caché du mécanisme n’est pas observé."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-heal-extended.png",
+      "sha256": "94b11ebdde1385b253c3adbf741806b1e19dcd37c56ef213676f90021122a03a",
+      "reportShaMatches": true,
+      "family": "feral",
+      "mode": "medicomp",
+      "format": "reference-4x3",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_COMPOSITION_WITH_LIMITS",
+      "observations": [
+        "Les deux mains enveloppent des poignées distinctes ; pouces et griffes se distribuent autour des manches.",
+        "Les deux extrémités bleutées convergent sous le réticule et restent visuellement distinctes des wristblades.",
+        "Les poignets et avant-bras continuent au bord inférieur sans coupure interne apparente."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-avp-portrait-tall-rest-idle-default.png",
+      "sha256": "f91ce4e3bc1eb60acc663065f71888724ecb80fc7cd89ef7938f5fe0c5a1b69c",
+      "reportShaMatches": true,
+      "family": "avp",
+      "mode": "rifle",
+      "format": "portrait-tall",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_CROP_WITH_LIMITS",
+      "observations": [
+        "Le corps proche du fusil quitte le bord droit ; les deux zones de prise restent visibles.",
+        "Le soutien gauche, le poignet et l’avant-bras restent continus et quittent naturellement les bords gauche et inférieur.",
+        "La vue conserve la profondeur apparente du canon ; le boîtier arrière complet et tous les doigts cachés ne sont pas qualifiés."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-feral-portrait-tall-rest-heal-extended.png",
+      "sha256": "cb2ca25600b4bcdb0e20e6e12347ba0af3d844d1a9adcd54030bc8c29283927a",
+      "reportShaMatches": true,
+      "family": "feral",
+      "mode": "medicomp",
+      "format": "portrait-tall",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_BOUNDED_CROP_WITH_LIMITS",
+      "observations": [
+        "Les deux mains et leurs poignées restent distinctes et proportionnées dans ce format étroit.",
+        "Les avant-bras longs et leurs manchettes se prolongent naturellement hors du bord inférieur.",
+        "Les extrémités bleues convergent sans masquer la visée ; la vue ne prouve pas une guérison native."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/native-mobile/native-computer-charging-viewport.png",
+      "sha256": "3a5fe540630860c560a559e7b64c66df18847edacdb1c2b84885cba2c7e60c55",
+      "reportShaMatches": true,
+      "family": "classic",
+      "mode": "wrist-computer",
+      "host": "native-mobile",
+      "format": "actual-viewport",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_VISIBLE_CHARGE_RAIL_WITH_HOST_LIMITS",
+      "observations": [
+        "Le terminal gauche et la main droite manipulatrice sont visibles au premier plan du passage natif.",
+        "Le rail violet se trouve au-dessus de l’annonce Intégrité maximale. et reste lisible sur toute sa largeur.",
+        "Le canon demeure hors champ ; la vue réelle contient le décor et l’acteur natifs, sans certifier une scène 3D complète."
+      ]
+    },
+    {
+      "file": "production/fps-reference-20261212/final/isles/isles-computer-charging-viewport.png",
+      "sha256": "c2f5441a099a76ad561e2e7a7e3f602ec66ce702712e003019156b0fea2e149d",
+      "reportShaMatches": true,
+      "family": "classic",
+      "mode": "wrist-computer",
+      "host": "isles",
+      "format": "actual-viewport",
+      "actuallyViewed": true,
+      "decision": "ACCEPTED_VISIBLE_CHARGE_RAIL_WITH_HOST_LIMITS",
+      "observations": [
+        "Le terminal gauche reste attaché à son avant-bras ; la main droite est partiellement recouverte par les commandes tactiles du bas.",
+        "Le rail violet est visiblement au-dessus du sélecteur d’objet et du footer tactile, sans recouvrement par ces contrôles.",
+        "Le canon reste hors champ ; le cadrage portrait ne prétend pas afficher la main droite et le terminal en entier."
+      ]
+    }
+  ],
+  "currentReportIdentityValidated": [
+    {
+      "id": "gallery-core",
+      "file": "production/fps-reference-20261212/final/gallery-core/browser-report.json",
+      "sha256": "95b47213239dbba4692af6242ee2187599d34eb2c4b948c3daf8a95546d179b9",
+      "matchesQualification": true,
+      "checks": 45,
+      "pass": true
+    },
+    {
+      "id": "gallery-folded",
+      "file": "production/fps-reference-20261212/final/gallery-folded/browser-report.json",
+      "sha256": "1827c860342da06edfbe7c9b000604bee1cf53e20132782d855fd212258f3143",
+      "matchesQualification": true,
+      "checks": 3,
+      "pass": true
+    },
+    {
+      "id": "gallery-legacy",
+      "file": "production/fps-reference-20261212/final/gallery-legacy/browser-report.json",
+      "sha256": "d65f58499d1ecd2fd4968238d6a74e2cb1d5a1e3dd0bb3185980d3da1986114d",
+      "matchesQualification": true,
+      "checks": 4,
+      "pass": true
+    },
+    {
+      "id": "native-mobile",
+      "file": "production/fps-reference-20261212/final/native-mobile/browser-report.json",
+      "sha256": "b1157e625e0b77d31334118ab0d4590b1d8ce3abd4a0847a0776fe2f21e242d7",
+      "matchesQualification": true,
+      "checks": 7,
+      "pass": true
+    },
+    {
+      "id": "native-fixed-portrait",
+      "file": "production/fps-reference-20261212/final/native-fixed-portrait/browser-report.json",
+      "sha256": "79fa4c4ff1e152bffec0139e6c36b1ec44a1ff7dd907875815c6d5a54c512474",
+      "matchesQualification": true,
+      "checks": 5,
+      "pass": true
+    },
+    {
+      "id": "isles",
+      "file": "production/fps-reference-20261212/final/isles/browser-report.json",
+      "sha256": "cdd1d6d46601f4a116a59692518a54c161f65d114ba50f321fa407c4f74eff4b",
+      "matchesQualification": true,
+      "checks": 3,
+      "pass": true
+    }
+  ],
+  "chargeRailMaterialVisibility": [
+    {
+      "host": "native-mobile",
+      "report": "production/fps-reference-20261212/final/native-mobile/browser-report.json",
+      "label": "native-computer-charge-with-announcement",
+      "inkColumns": 87,
+      "columns": 87,
+      "graduationColumns": 28,
+      "inkCoverage": 1,
+      "collisions": [],
+      "insetBottom": 63,
+      "beforeElapsed": 1.949999999999998,
+      "afterElapsed": 1.949999999999998,
+      "source": "Actual backing-store pixels plus actual visible interactive DOM rectangles in the same synchronous task.",
+      "interpretation": "Synchronous pixel/DOM probe belongs to its measured frame; its charge ratio is not assigned to a later viewport screenshot."
+    },
+    {
+      "host": "native-fixed-portrait",
+      "report": "production/fps-reference-20261212/final/native-fixed-portrait/browser-report.json",
+      "label": "native-computer-charge-with-announcement",
+      "inkColumns": 58,
+      "columns": 58,
+      "graduationColumns": 20,
+      "inkCoverage": 1,
+      "collisions": [],
+      "insetBottom": 63.034018153300245,
+      "beforeElapsed": 1.5499999999999994,
+      "afterElapsed": 1.5499999999999994,
+      "source": "Actual backing-store pixels plus actual visible interactive DOM rectangles in the same synchronous task.",
+      "interpretation": "Synchronous pixel/DOM probe belongs to its measured frame; its charge ratio is not assigned to a later viewport screenshot."
+    },
+    {
+      "host": "isles",
+      "report": "production/fps-reference-20261212/final/isles/browser-report.json",
+      "label": "isles-computer-charge-above-touch-footer",
+      "inkColumns": 83,
+      "columns": 83,
+      "graduationColumns": 31,
+      "inkCoverage": 1,
+      "collisions": [],
+      "insetBottom": 116.5,
+      "beforeElapsed": 1.9333333333333313,
+      "afterElapsed": 1.9333333333333313,
+      "source": "Actual backing-store pixels plus actual visible interactive DOM rectangles in the same synchronous task.",
+      "interpretation": "Synchronous pixel/DOM probe belongs to its measured frame; its charge ratio is not assigned to a later viewport screenshot."
+    }
+  ],
+  "decision": "ACCEPTED_FOR_THESE_TWELVE_OBSERVED_VIEWS_WITH_EXPLICIT_LIMITS",
+  "scope": {
+    "galleryViews": 10,
+    "actualChargedViewports": 2,
+    "rawViewsActuallyViewed": 12,
+    "technicalGalleryCoverage": 52,
+    "actualInputChecks": 15,
+    "freshCorrectedFinalReports": true,
+    "filmOrFranchise1to1Certification": false,
+    "all235ModelPovsQualified": false,
+    "humanArtApprovalClaimed": false,
+    "positiveMedicalGuiWitness": "native-mobile only: actual hostile damage then H treatment; health152→160(max160),medicomps3→2",
+    "medicalPositiveGuiOnNativeFixedOrIsles": false
+  },
+  "limits": [
+    "Les douze composites sont des études originales ; generated-unvalidated et original-viewmodel-study-not-certified-1to1 sont conservés.",
+    "Le nouveau fusil est exclusivement Broken Tusk broken-tusk-rifle-neca ; les autres modèles restent sur leur source et leur repli.",
+    "Les gantelets et terminaux sont des adaptations communes par famille, sans attribution filmique universelle.",
+    "Les deux outils médicaux sont une adaptation visuelle de la référence utilisateur, sans nouvel équipement ni traitement autonome.",
+    "Les parties masquées par l’arme, hors champ ou sous les contrôles ne sont pas certifiées ; la relecture borne continuité et proportions aux pixels visibles.",
+    "Les galeries illustrent des états, les quinze contrôles hôtes portent séparément sur les entrées réellement jouées ; aucun parcours complet ou victoire n’est attesté.",
+    "Le canon d’épaule hors champ est intentionnel et conserve son identité et sa simulation natives.",
+    "Les anciennes tentatives et leur revue demeurent archivées sans réécriture ; cette revue porte sur les nouveaux bruts de final/."
+  ],
+  "sourceOrAppEditsByReviewer": false
+}

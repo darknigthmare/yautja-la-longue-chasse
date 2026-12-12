@@ -1,3 +1,6 @@
+import type { FpsGripRoleV1 } from "./fpsGripProfilesV1";
+import { FPS_GRIP_HAND_ART_V1 } from "./fpsGripHandArtRegistrationsV1";
+
 /** Closed original-art registry for the new first-person arm rig.
  * No image path or cosmetic choice grants gameplay equipment.
  */
@@ -22,11 +25,19 @@ export interface FpsHandArtV1 {
   readonly crop: readonly [number, number, number, number];
   readonly grip: FpsHandUvV1;
   readonly wrist: FpsHandUvV1;
-  /** Complete opaque lower-forearm cut, to place wholly outside the viewport. */
+  /** Extremes of the complete visible source-edge forearm cut, to place wholly
+   * outside the viewport. A long arm may leave through adjacent crop edges. */
   readonly exit: readonly [FpsHandUvV1, FpsHandUvV1];
+  /** Actual visible corner between adjacent source-edge cuts. Test it with
+   * exit after every transform; the endpoint chord alone omits this vertex. */
+  readonly cutCorners?: readonly FpsHandUvV1[];
   /** Redraw the same source cell above a held object, never a separate hand. */
   readonly foregroundPolygons?: readonly (readonly FpsHandUvV1[])[];
   readonly bladeSlots?: readonly FpsHandBladeSlotV1[];
+  /** A control fingertip is not the palm anchor used to fit the forearm. */
+  readonly interactionTip?: FpsHandUvV1;
+  /** Working handle corridor; the palm may be opaque beneath the weapon. */
+  readonly gripChannel?: {readonly axis:readonly[FpsHandUvV1,FpsHandUvV1];readonly widthPx:number;readonly uncertaintyPx:number};
   /** Opaque witness inside the folded knuckle mass, only for the true fist pose. */
   readonly fistCore?: FpsHandUvV1;
   readonly status: "generated-unvalidated";
@@ -148,4 +159,25 @@ export function fpsHandArtV1(
 
 export function fpsHandArtPathsV1(family?: FpsHandFamilyV1): readonly string[] {
   return [...new Set(FPS_HAND_ART_V1.filter((entry) => !family || entry.family === family).map((entry) => entry.src))];
+}
+
+/** Weapon-contact art is a separate registry. A legacy grip fallback is never
+ * reported as a newly authored pistol/shaft/disc pose.
+ */
+export interface FpsGripHandArtV1 extends FpsHandArtV1 {
+  readonly role: FpsGripRoleV1;
+  readonly sourceCellId: string;
+  readonly sourceSha256: string;
+  /** Optional exact-profile binding; unbound cells can serve the measured role. */
+  readonly profileIds?: readonly string[];
+}
+export function fpsGripHandArtV1(family: FpsHandFamilyV1, side: FpsHandSideV1,
+  role: FpsGripRoleV1, profileId?: string): FpsGripHandArtV1 | null {
+  const entries = FPS_GRIP_HAND_ART_V1.filter(entry => entry.family === family && entry.side === side && entry.role === role);
+  return entries.find(entry => profileId !== undefined && entry.profileIds?.includes(profileId)) ??
+    entries.find(entry => !entry.profileIds?.length) ?? null;
+}
+export function fpsGripHandArtPathsV1(family?: FpsHandFamilyV1, roles?: readonly FpsGripRoleV1[]): readonly string[] {
+  return [...new Set(FPS_GRIP_HAND_ART_V1.filter(entry => (!family || entry.family === family) &&
+    (!roles || roles.includes(entry.role))).map(entry => entry.src))];
 }

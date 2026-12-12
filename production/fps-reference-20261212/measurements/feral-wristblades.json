@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "status": "generated-unvalidated",
+  "depiction": "original-viewmodel-study-not-certified-1to1",
+  "src": "/game/assets/fps/reference-v1/feral-wristblades.png",
+  "width": 1024,
+  "height": 1536,
+  "crop": [
+    0,
+    0,
+    1024,
+    1536
+  ],
+  "bytes": 1655829,
+  "sha256": "462fd0a81ed0bca3dbb42436b9e8738af553df568d14f4502a37b690bee5bf3c",
+  "originalGenerationPath": "/workspace/generated_images/exec-62ffd700-3f61-4c4d-91f7-f31efb2f3e0e.png",
+  "byteIdenticalToGeneration": true,
+  "alphaAudit": {
+    "thresholdForCompleteVisibleCuts": 16,
+    "transparentPixels": 1206530,
+    "alphaGe200Pixels": 344311,
+    "maxAlpha": 254,
+    "edgeRanges": {
+      "16": {
+        "left": [
+          [
+            1487,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1488,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            239
+          ],
+          [
+            702,
+            1023
+          ]
+        ]
+      },
+      "200": {
+        "left": [
+          [
+            1488,
+            1535
+          ]
+        ],
+        "right": [
+          [
+            1489,
+            1535
+          ]
+        ],
+        "top": [],
+        "bottom": [
+          [
+            0,
+            238
+          ],
+          [
+            703,
+            1023
+          ]
+        ]
+      }
+    },
+    "actualBorderPixelsAtThreshold": 657,
+    "unrepresentedBorderPixels": 0
+  },
+  "family": "feral",
+  "mode": "wristblades",
+  "sourceAim": [
+    450,
+    720
+  ],
+  "sourceAimMeaning": "Declared melee layout anchor in transparent space; the blades may extend above this point. It is not a firearm bore.",
+  "hands": {
+    "left": {
+      "grip": [
+        286,
+        1064
+      ],
+      "wrist": [
+        199,
+        1186
+      ],
+      "cutBoundary": [
+        [
+          0,
+          1487
+        ],
+        [
+          0,
+          1535
+        ],
+        [
+          239,
+          1535
+        ]
+      ],
+      "contactMeaning": "Free curved left palm, not a held object; landmarks were inspected on the pale scaled Feral-family source.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        140,
+        243,
+        31
+      ]
+    },
+    "right": {
+      "grip": [
+        546,
+        1011
+      ],
+      "wrist": [
+        651,
+        1137
+      ],
+      "cutBoundary": [
+        [
+          702,
+          1535
+        ],
+        [
+          1023,
+          1535
+        ],
+        [
+          1023,
+          1488
+        ]
+      ],
+      "contactMeaning": "Closed right fist beyond a mounted two-blade housing; wrist location is estimated beneath attached gauntlet hardware.",
+      "alphaWitnesses": {
+        "grip": 253,
+        "wrist": 253
+      },
+      "cutBoundaryAlpha": [
+        78,
+        242,
+        140
+      ]
+    }
+  },
+  "landmarkUncertaintyPx": 22,
+  "limits": [
+    "Landmarks are inspected 2D estimates from the generated study, not certified anatomy or franchise dimensions.",
+    "Both actual L-shaped boundary paths include their opaque corner; two endpoints alone are insufficient after rotation.",
+    "Technical alpha identity does not establish a correct in-game composition; the complete foreground still needs viewport review."
+  ]
+}

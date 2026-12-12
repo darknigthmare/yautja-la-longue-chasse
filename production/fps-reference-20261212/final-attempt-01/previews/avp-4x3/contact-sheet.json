@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "derived-technical-contact-sheet",
+  "file": "production/fps-reference-20261212/final/previews/avp-4x3/reference-compositions.png",
+  "sha256": "15097eb73e0db92a4f82401c5200ffa22eceedc718967cf642ecd9fe0c9bb556",
+  "sourceReport": "production/fps-reference-20261212/final/preview-selections/avp-4x3/browser-report.json",
+  "sourceReportSha256": "94784d31d1759f5869cb087e966863ae75e998ecb6897debf51d3aa08cc4ca4a",
+  "generator": "scripts/qa-fps-reference-contact-sheet-20261212.mjs",
+  "generatorSha256": "cb10796244502c76b8f429c4ef3d4982464f00d317a4ad86920db128a5b8185d",
+  "sources": [
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-rifle-avp-reference-4x3-rest-idle-default.png",
+      "sha256": "16850ed72338dd669cc1bd26fb8a7e9b67d4a8835616517668ae2982c1abfa46",
+      "selected": "weapon:rifle",
+      "family": "avp",
+      "requestedState": "default",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-avp-reference-4x3-rest-idle-default.png",
+      "sha256": "edf485fffd2bdeb4883204491245e4dc33a040616f33b6b3ad6ceee9dabfcd11",
+      "selected": "weapon:plasma-caster",
+      "family": "avp",
+      "requestedState": "default",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-plasma-caster-avp-reference-4x3-rest-charge-default.png",
+      "sha256": "c8bacad180562225628fd55bccfb3e94250c418c8d2e9b5994325d3905d9d7d3",
+      "selected": "weapon:plasma-caster",
+      "family": "avp",
+      "requestedState": "default",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-idle-extended.png",
+      "sha256": "adbbf3682a0a2c5371c2fd714136e1126c01b8a841ec736c0a32fe9c08ee7a87",
+      "selected": "weapon:wristblades",
+      "family": "avp",
+      "requestedState": "extended",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "production/fps-reference-20261212/final/gallery-core/reference-weapon-wristblades-avp-reference-4x3-rest-heal-extended.png",
+      "sha256": "fd340337966d4440921faf10976980914f68e1509ab2c8d6b0ae60883d7757ba",
+      "selected": "weapon:wristblades",
+      "family": "avp",
+      "requestedState": "extended",
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    }
+  ],
+  "scope": "Unmodified raw captures resized without aspect-ratio distortion in a labelled comparison sheet. Not new game art, played attacks, ownership, or artistic certification."
+}

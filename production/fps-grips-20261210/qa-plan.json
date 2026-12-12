@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "baseCommit": "304340431fb143bdad4a5c0a8c1d98c317162744",
+  "status": "ITERATIVE_ART_REVIEW_AND_LIVE_HAND_RECEIPTS_IN_PROGRESS",
+  "scope": "Weapon-specific first-person grip art and true POV cannon framing. Geometry, authored art review, static catalogue observations and actual host inputs are separate evidence.",
+  "initialReview": [
+    "legacy plasma-caster, Jungle and City: real rear/dorsal POV, no housing-to-mouth diagonal or side illustration masquerading as a 3D front",
+    "rifle or energy-rifle: right trigger hand with index placement and measured support under the fore-end",
+    "combistick or polearm: two hands on the actual shaft, no finger penetration or support contact invented from an arbitrary extension",
+    "sword: fingers encircle actual hilt with the useful blade visible",
+    "smart-disc: actual aperture/rim grip appropriate to the inspected native source",
+    "netgun: trigger grip distinct from palm sensor and bow string pinch"
+  ],
+  "captureOrder": {
+    "first": "Only a few desktop and portrait raw PNGs for art iteration, before a catalogue sweep.",
+    "second": "Approved poses with aim centre/offset, held/released and the actual authored visual states relevant to the source.",
+    "final": "Actual HuntCanvas and IslesModeV1 input paths on frozen runtime/art; static galleries never grant campaign items."
+  },
+  "technicalGates": [
+    "Record every decoded/drawn image path, its exact bytes/hash/dimensions, source crop, hand role and artSource classification.",
+    "A legacy generic grip fallback is not counted as a completed specialized sprite; a missing profile/contact remains null.",
+    "Record measured source contacts and projected grip/wrist/complete forearm exit. A pivot coincidence alone does not prove anatomical holding.",
+    "Identical renderer/frame/images/background must produce zero pixel difference before any masked-object delta is used.",
+    "Require visible pixels for relevant hand and item sources; alpha, quad intersection and successful load alone do not prove visibility.",
+    "Record cannon pixel extent and actual POV presentation identity. Mathematical bore convergence alone is not sufficient for acceptance.",
+    "New generated uncommitted art requires a closed path/hash/dimensions attestation for final qualification. Historical served assets must match the base commit Git identity.",
+    "Record and reject source/art drift in final runs. Old qualified scripts/reports/captures remain immutable."
+  ],
+  "manualReviewRequired": [
+    "Palm, knuckles and fingers belong to the same continuous arm and extend out of the viewport without a visible sprite cut.",
+    "Fingers/thumb visibly wrap the actual handle and the handle passes behind the appropriate foreground fingers rather than through the palm.",
+    "Trigger weapons place the index at the real trigger or trigger guard; no generic closed fist is substituted.",
+    "Two-handed weapons have both hands on the source's real grip/shaft positions and keep their relative orientation.",
+    "Circular/palm tools, bow string and blade hilts preserve their distinct handling shapes and source identity.",
+    "Cannon is seen from the rear/dorsal side with its exit facing forward into the world; a front aperture facing the viewer is not accepted as correct POV.",
+    "Cannon support/mount does not appear as a giant machine directly in front of the face. Central sight picture remains usable in the reviewed idle/aim states.",
+    "Review classic, AVP and Feral separately when new art for those families is actually present. Do not recolour one family and claim all are faithful.",
+    "Separate canonical source evidence, licensed/game/figure sources and original generated interpretation. No successful test or image generation certifies franchise1:1."
+  ],
+  "gameplayGates": [
+    "Use only real pause/mode/weapon/gear/aim/fire inputs in live components; no injected target, clock, health, lock progress, death or victory.",
+    "Maintain one authoritative fire point shared with targeting/HUD; mask or laser removal does not redirect a valid manual shot.",
+    "Only accepted native actions drive weapon/tool gestures; stock, ammo, energy and thrown-last-item possession remain native.",
+    "Positive lock must come from native acquisition. Do not manufacture a lock on an empty Isles fixture.",
+    "Technical loadout/level fixture declarations stay explicit and are not campaign progression, rewards or equipment grants."
+  ],
+  "limits": [
+    "No full GameClient victory, multiplayer, physical gamepad or performance certification is implied by these scoped checks.",
+    "A source without the needed POV/hand art remains explicitly incomplete instead of silently inheriting generic art under a specialized label."
+  ],
+  "knownBlockedCriteria": [
+    {
+      "id": "rear-dorsal-cannon-pov",
+      "status": "BLOCKED",
+      "reason": "No new rear/dorsal cannon source was produced. Existing source-plane and rigid 2D studies cannot establish the requested canon POV."
+    },
+    {
+      "id": "all-models-canonical-grip-mapping",
+      "status": "NOT_ESTABLISHED",
+      "reason": "A filled specialized hand registry does not establish every native weapon handle or every licensed-source stance."
+    }
+  ]
+}

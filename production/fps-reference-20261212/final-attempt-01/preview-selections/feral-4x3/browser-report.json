@@ -1,0 +1,1446 @@
+{
+  "schema": 1,
+  "kind": "derived-capture-selection-only",
+  "sourceReport": "production/fps-reference-20261212/final/gallery-core/browser-report.json",
+  "sourceReportSha256": "180008331d60024b76556245a32af5c0153dc90936340aec934f08366373cbd4",
+  "captures": [
+    {
+      "file": "../../gallery-core/reference-weapon-rifle-feral-reference-4x3-rest-idle-default.png",
+      "sha256": "ce2db961def397c3460fee7c8952a052e6a3a840c10f3cbcc121906739c15a67",
+      "observation": {
+        "selected": "weapon:rifle",
+        "requestedState": "default",
+        "width": 640,
+        "height": 480,
+        "format": "reference-4x3",
+        "family": "feral",
+        "action": "idle",
+        "aim": "rest",
+        "context": "native",
+        "resolved": {
+          "id": "rifle",
+          "modelId": "broken-tusk-rifle-neca",
+          "source": "produced",
+          "resolvedState": "default",
+          "visualIds": [
+            "broken-tusk-rifle-neca"
+          ]
+        },
+        "actionValues": {
+          "attack": 0,
+          "charge": 0,
+          "held": true,
+          "medicalAction": null
+        },
+        "aimPixels": {
+          "x": 320,
+          "y": 211.2
+        },
+        "foreground": {
+          "id": "feral-reference-rifle-v1",
+          "mode": "rifle",
+          "src": "/game/assets/fps/reference-v1/feral-rifle.png",
+          "width": 1024,
+          "height": 1536,
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sourceVisualIds": [
+            "broken-tusk-rifle-neca"
+          ],
+          "presentation": "authored-viewmodel-study",
+          "status": "generated-unvalidated",
+          "sourceAim": [
+            364,
+            524
+          ],
+          "sourceBore": {
+            "rear": [
+              544,
+              608
+            ],
+            "muzzle": [
+              454,
+              566
+            ],
+            "uncertaintyPx": 14
+          },
+          "framingStatus": "ready",
+          "aimPixels": {
+            "x": 320,
+            "y": 211.2
+          },
+          "anchorPixels": {
+            "x": 320,
+            "y": 211.2
+          },
+          "transform": {
+            "scale": 0.4886737522871428,
+            "rotationRadians": 0.3,
+            "translateX": 225.73977184234323,
+            "translateY": -85.99460267180177
+          },
+          "quad": [
+            {
+              "x": 225.73977184234323,
+              "y": -85.99460267180174,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 703.7919874842863,
+              "y": 61.884276832447796,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 481.97366822791207,
+              "y": 778.9626002953626,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 3.92145258596895,
+              "y": 631.083720791113,
+              "scale": 461.03571047307986
+            }
+          ],
+          "hands": [
+            {
+              "side": "left",
+              "grip": {
+                "x": 341.95393823162556,
+                "y": 353.5439576183235,
+                "scale": 461.03571047307986
+              },
+              "wrist": {
+                "x": 258.79883281558654,
+                "y": 389.20347311337616,
+                "scale": 461.03571047307986
+              },
+              "cutBoundary": [
+                {
+                  "x": 33.81493701700373,
+                  "y": 534.446212355681,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 4.06586555423479,
+                  "y": 630.6168729242751,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 129.18109386677457,
+                  "y": 669.3195484195279,
+                  "scale": 461.03571047307986
+                }
+              ]
+            },
+            {
+              "side": "right",
+              "grip": {
+                "x": 411.0085697282765,
+                "y": 472.60538461538476,
+                "scale": 461.03571047307986
+              },
+              "wrist": {
+                "x": 450.59086720844294,
+                "y": 551.3472283375369,
+                "scale": 461.03571047307986
+              },
+              "cutBoundary": [
+                {
+                  "x": 353.73491781577326,
+                  "y": 738.7821861554106,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 481.65123332934013,
+                  "y": 778.3513394602587,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 519.3430180467318,
+                  "y": 656.5040462155838,
+                  "scale": 461.03571047307986
+                }
+              ]
+            }
+          ],
+          "boreRear": {
+            "x": 391.9019266964774,
+            "y": 276.40955510223455,
+            "scale": 461.03571047307986
+          },
+          "muzzle": {
+            "x": 355.9509633482387,
+            "y": 243.80477755111733,
+            "scale": 461.03571047307986
+          }
+        },
+        "paintReceipt": {
+          "foregroundDrawn": true,
+          "foregroundId": "feral-reference-rifle-v1",
+          "foregroundSrc": "/game/assets/fps/reference-v1/feral-rifle.png"
+        },
+        "itemLayouts": [
+          {
+            "id": "broken-tusk-rifle-neca",
+            "sourceVisualId": "broken-tusk-rifle-neca",
+            "mount": "hand-grip",
+            "presentation": "source-plane",
+            "coveredByForeground": true,
+            "offscreenByReference": false,
+            "src": "/assets/produced-arsenal/broken-tusk-rifle-neca.png"
+          }
+        ],
+        "assetPaths": [
+          "/game/assets/fps/hands-v1/feral-arms.png",
+          "/game/assets/fps/grips-v2/feral-a.png",
+          "/game/assets/fps/grips-v2/feral-b.png",
+          "/game/assets/fps/grips-v2/feral-c.png",
+          "/game/assets/fps/grips-v2/feral-d.png",
+          "/game/assets/fps/reference-v1/feral-rifle.png",
+          "/game/assets/fps/reference-v1/feral-computer.png",
+          "/game/assets/fps/reference-v1/feral-wristblades.png",
+          "/game/assets/fps/reference-v1/feral-medicomp.png",
+          "/assets/produced-arsenal/broken-tusk-rifle-neca.png"
+        ],
+        "legacyHandSources": [
+          "/game/assets/fps/grips-v2/feral-b.png"
+        ],
+        "assets": [
+          {
+            "src": "/game/assets/fps/hands-v1/feral-arms.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-a.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-b.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-c.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-d.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-rifle.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-computer.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-wristblades.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-medicomp.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/assets/produced-arsenal/broken-tusk-rifle-neca.png",
+            "ready": true,
+            "width": 1536,
+            "height": 1024
+          }
+        ],
+        "draws": [
+          {
+            "src": "/game/assets/fps/reference-v1/feral-rifle.png",
+            "crop": [
+              0,
+              0,
+              1024,
+              1536
+            ]
+          }
+        ],
+        "sameFrameControl": {
+          "differentPixels": 0
+        },
+        "foregroundPixelDifference": {
+          "pixels": 62086,
+          "bounds": {
+            "x": 100,
+            "y": 226,
+            "width": 475,
+            "height": 254
+          },
+          "scope": "Same background and HUD with the foreground painter omitted only in the numerical control. Complete foreground includes hands and equipment, not isolated weapon pixels or an alternative game state."
+        },
+        "hud": {
+          "charge": null,
+          "bar": null
+        },
+        "scope": "Static illustrative renderer inputs, including medical/charge values; no accepted native treatment, resource or attack."
+      },
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "../../gallery-core/reference-weapon-plasma-caster-feral-reference-4x3-rest-idle-default.png",
+      "sha256": "5ec6135355522dce2b0cf7fca5fceb1ae2644ae83cfb229271c0e3efd724f498",
+      "observation": {
+        "selected": "weapon:plasma-caster",
+        "requestedState": "default",
+        "width": 640,
+        "height": 480,
+        "format": "reference-4x3",
+        "family": "feral",
+        "action": "idle",
+        "aim": "rest",
+        "context": "native",
+        "resolved": {
+          "id": "plasma-caster",
+          "modelId": null,
+          "source": "legacy",
+          "resolvedState": "default",
+          "visualIds": [
+            "legacy-caster"
+          ]
+        },
+        "actionValues": {
+          "attack": 0,
+          "charge": 0,
+          "held": true,
+          "medicalAction": null
+        },
+        "aimPixels": {
+          "x": 320,
+          "y": 211.2
+        },
+        "foreground": {
+          "id": "feral-reference-computer-v1",
+          "mode": "wrist-computer",
+          "src": "/game/assets/fps/reference-v1/feral-computer.png",
+          "width": 1024,
+          "height": 1536,
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sourceVisualIds": [
+            "legacy-caster"
+          ],
+          "presentation": "authored-viewmodel-study",
+          "status": "generated-unvalidated",
+          "sourceAim": [
+            512,
+            600
+          ],
+          "sourceBore": null,
+          "framingStatus": "ready",
+          "aimPixels": {
+            "x": 320,
+            "y": 211.2
+          },
+          "anchorPixels": {
+            "x": 320,
+            "y": 211.2
+          },
+          "transform": {
+            "scale": 0.3907404852247902,
+            "rotationRadians": 0,
+            "translateX": 119.94087156490741,
+            "translateY": -23.244291134874146
+          },
+          "quad": [
+            {
+              "x": 119.94087156490741,
+              "y": -23.244291134874146,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 520.0591284350926,
+              "y": -23.244291134874146,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 520.0591284350926,
+              "y": 576.9330941704036,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 119.94087156490741,
+              "y": 576.9330941704036,
+              "scale": 461.03571047307986
+            }
+          ],
+          "hands": [
+            {
+              "side": "left",
+              "grip": {
+                "x": 285.2240968149937,
+                "y": 280.3610658847879,
+                "scale": 461.03571047307986
+              },
+              "wrist": {
+                "x": 235.6000551914453,
+                "y": 319.43511440726684,
+                "scale": 461.03571047307986
+              },
+              "cutBoundary": [
+                {
+                  "x": 119.94087156490741,
+                  "y": 535.123862251351,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 119.94087156490741,
+                  "y": 576.5423536851788,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 223.09635966425202,
+                  "y": 576.5423536851788,
+                  "scale": 461.03571047307986
+                }
+              ]
+            },
+            {
+              "side": "right",
+              "grip": {
+                "x": 341.88146717258826,
+                "y": 472.60538461538465,
+                "scale": 461.03571047307986
+              },
+              "wrist": {
+                "x": 418.4666022766471,
+                "y": 505.8183258594918,
+                "scale": 461.03571047307986
+              },
+              "cutBoundary": [
+                {
+                  "x": 393.84995170748533,
+                  "y": 576.5423536851788,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 514.9795021271702,
+                  "y": 576.5423536851788,
+                  "scale": 461.03571047307986
+                }
+              ]
+            }
+          ],
+          "boreRear": null,
+          "muzzle": null
+        },
+        "paintReceipt": {
+          "foregroundDrawn": true,
+          "foregroundId": "feral-reference-computer-v1",
+          "foregroundSrc": "/game/assets/fps/reference-v1/feral-computer.png"
+        },
+        "itemLayouts": [
+          {
+            "id": "legacy-caster",
+            "sourceVisualId": "legacy-caster",
+            "mount": "shoulder-cannon",
+            "presentation": "offscreen-native-mount",
+            "coveredByForeground": true,
+            "offscreenByReference": true,
+            "src": "/game/assets/v2/actors/yautja/hunter/equipment/plasma-caster.webp"
+          }
+        ],
+        "assetPaths": [
+          "/game/assets/fps/hands-v1/feral-arms.png",
+          "/game/assets/fps/grips-v2/feral-a.png",
+          "/game/assets/fps/grips-v2/feral-b.png",
+          "/game/assets/fps/grips-v2/feral-c.png",
+          "/game/assets/fps/grips-v2/feral-d.png",
+          "/game/assets/fps/reference-v1/feral-rifle.png",
+          "/game/assets/fps/reference-v1/feral-computer.png",
+          "/game/assets/fps/reference-v1/feral-wristblades.png",
+          "/game/assets/fps/reference-v1/feral-medicomp.png"
+        ],
+        "legacyHandSources": [
+          "/game/assets/fps/grips-v2/feral-d.png"
+        ],
+        "assets": [
+          {
+            "src": "/game/assets/fps/hands-v1/feral-arms.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-a.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-b.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-c.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-d.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-rifle.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-computer.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-wristblades.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-medicomp.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          }
+        ],
+        "draws": [
+          {
+            "src": "/game/assets/fps/reference-v1/feral-computer.png",
+            "crop": [
+              0,
+              0,
+              1024,
+              1536
+            ]
+          }
+        ],
+        "sameFrameControl": {
+          "differentPixels": 0
+        },
+        "foregroundPixelDifference": {
+          "pixels": 38394,
+          "bounds": {
+            "x": 131,
+            "y": 230,
+            "width": 282,
+            "height": 250
+          },
+          "scope": "Same background and HUD with the foreground painter omitted only in the numerical control. Complete foreground includes hands and equipment, not isolated weapon pixels or an alternative game state."
+        },
+        "hud": {
+          "charge": 0,
+          "chargeWeapon": "plasma-caster",
+          "bar": {
+            "x": 233.23076923076923,
+            "y": 461.53846153846155,
+            "width": 173.53846153846155,
+            "height": 2.769230769230769,
+            "scale": 0.9230769230769231,
+            "ratio": 0,
+            "ticks": 8
+          }
+        },
+        "scope": "Static illustrative renderer inputs, including medical/charge values; no accepted native treatment, resource or attack."
+      },
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "../../gallery-core/reference-weapon-plasma-caster-feral-reference-4x3-rest-charge-default.png",
+      "sha256": "8090988b1d51aa83fd48da52ac7909d8b8beb7171f8547c595d5542bb58a3f14",
+      "observation": {
+        "selected": "weapon:plasma-caster",
+        "requestedState": "default",
+        "width": 640,
+        "height": 480,
+        "format": "reference-4x3",
+        "family": "feral",
+        "action": "charge",
+        "aim": "rest",
+        "context": "native",
+        "resolved": {
+          "id": "plasma-caster",
+          "modelId": null,
+          "source": "legacy",
+          "resolvedState": "default",
+          "visualIds": [
+            "legacy-caster"
+          ]
+        },
+        "actionValues": {
+          "attack": 0,
+          "charge": 0.75,
+          "held": true,
+          "medicalAction": null
+        },
+        "aimPixels": {
+          "x": 320,
+          "y": 211.2
+        },
+        "foreground": {
+          "id": "feral-reference-computer-v1",
+          "mode": "wrist-computer",
+          "src": "/game/assets/fps/reference-v1/feral-computer.png",
+          "width": 1024,
+          "height": 1536,
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sourceVisualIds": [
+            "legacy-caster"
+          ],
+          "presentation": "authored-viewmodel-study",
+          "status": "generated-unvalidated",
+          "sourceAim": [
+            512,
+            600
+          ],
+          "sourceBore": null,
+          "framingStatus": "ready",
+          "aimPixels": {
+            "x": 320,
+            "y": 211.2
+          },
+          "anchorPixels": {
+            "x": 320,
+            "y": 211.2
+          },
+          "transform": {
+            "scale": 0.3907404852247902,
+            "rotationRadians": 0,
+            "translateX": 119.94087156490741,
+            "translateY": -23.244291134874146
+          },
+          "quad": [
+            {
+              "x": 119.94087156490741,
+              "y": -23.244291134874146,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 520.0591284350926,
+              "y": -23.244291134874146,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 520.0591284350926,
+              "y": 576.9330941704036,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 119.94087156490741,
+              "y": 576.9330941704036,
+              "scale": 461.03571047307986
+            }
+          ],
+          "hands": [
+            {
+              "side": "left",
+              "grip": {
+                "x": 285.2240968149937,
+                "y": 280.3610658847879,
+                "scale": 461.03571047307986
+              },
+              "wrist": {
+                "x": 235.6000551914453,
+                "y": 319.43511440726684,
+                "scale": 461.03571047307986
+              },
+              "cutBoundary": [
+                {
+                  "x": 119.94087156490741,
+                  "y": 535.123862251351,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 119.94087156490741,
+                  "y": 576.5423536851788,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 223.09635966425202,
+                  "y": 576.5423536851788,
+                  "scale": 461.03571047307986
+                }
+              ]
+            },
+            {
+              "side": "right",
+              "grip": {
+                "x": 341.88146717258826,
+                "y": 472.60538461538465,
+                "scale": 461.03571047307986
+              },
+              "wrist": {
+                "x": 418.4666022766471,
+                "y": 505.8183258594918,
+                "scale": 461.03571047307986
+              },
+              "cutBoundary": [
+                {
+                  "x": 393.84995170748533,
+                  "y": 576.5423536851788,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 514.9795021271702,
+                  "y": 576.5423536851788,
+                  "scale": 461.03571047307986
+                }
+              ]
+            }
+          ],
+          "boreRear": null,
+          "muzzle": null
+        },
+        "paintReceipt": {
+          "foregroundDrawn": true,
+          "foregroundId": "feral-reference-computer-v1",
+          "foregroundSrc": "/game/assets/fps/reference-v1/feral-computer.png"
+        },
+        "itemLayouts": [
+          {
+            "id": "legacy-caster",
+            "sourceVisualId": "legacy-caster",
+            "mount": "shoulder-cannon",
+            "presentation": "offscreen-native-mount",
+            "coveredByForeground": true,
+            "offscreenByReference": true,
+            "src": "/game/assets/v2/actors/yautja/hunter/equipment/plasma-caster.webp"
+          }
+        ],
+        "assetPaths": [
+          "/game/assets/fps/hands-v1/feral-arms.png",
+          "/game/assets/fps/grips-v2/feral-a.png",
+          "/game/assets/fps/grips-v2/feral-b.png",
+          "/game/assets/fps/grips-v2/feral-c.png",
+          "/game/assets/fps/grips-v2/feral-d.png",
+          "/game/assets/fps/reference-v1/feral-rifle.png",
+          "/game/assets/fps/reference-v1/feral-computer.png",
+          "/game/assets/fps/reference-v1/feral-wristblades.png",
+          "/game/assets/fps/reference-v1/feral-medicomp.png"
+        ],
+        "legacyHandSources": [
+          "/game/assets/fps/grips-v2/feral-d.png"
+        ],
+        "assets": [
+          {
+            "src": "/game/assets/fps/hands-v1/feral-arms.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-a.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-b.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-c.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-d.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-rifle.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-computer.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-wristblades.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-medicomp.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          }
+        ],
+        "draws": [
+          {
+            "src": "/game/assets/fps/reference-v1/feral-computer.png",
+            "crop": [
+              0,
+              0,
+              1024,
+              1536
+            ]
+          }
+        ],
+        "sameFrameControl": {
+          "differentPixels": 0
+        },
+        "foregroundPixelDifference": {
+          "pixels": 38172,
+          "bounds": {
+            "x": 131,
+            "y": 230,
+            "width": 282,
+            "height": 250
+          },
+          "scope": "Same background and HUD with the foreground painter omitted only in the numerical control. Complete foreground includes hands and equipment, not isolated weapon pixels or an alternative game state."
+        },
+        "hud": {
+          "charge": 0.75,
+          "chargeWeapon": "plasma-caster",
+          "bar": {
+            "x": 233.23076923076923,
+            "y": 461.53846153846155,
+            "width": 173.53846153846155,
+            "height": 2.769230769230769,
+            "scale": 0.9230769230769231,
+            "ratio": 0.75,
+            "ticks": 8
+          }
+        },
+        "scope": "Static illustrative renderer inputs, including medical/charge values; no accepted native treatment, resource or attack."
+      },
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "../../gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-idle-extended.png",
+      "sha256": "50775214e4839dad1924c1927209e3b96556872515ace9f3429531821a31e402",
+      "observation": {
+        "selected": "weapon:wristblades",
+        "requestedState": "extended",
+        "width": 640,
+        "height": 480,
+        "format": "reference-4x3",
+        "family": "feral",
+        "action": "idle",
+        "aim": "rest",
+        "context": "native",
+        "resolved": {
+          "id": "wristblades",
+          "modelId": null,
+          "source": "legacy",
+          "resolvedState": "extended",
+          "visualIds": [
+            "legacy-blades"
+          ]
+        },
+        "actionValues": {
+          "attack": 0,
+          "charge": 0,
+          "held": true,
+          "medicalAction": null
+        },
+        "aimPixels": {
+          "x": 320,
+          "y": 211.2
+        },
+        "foreground": {
+          "id": "feral-reference-wristblades-v1",
+          "mode": "wristblades",
+          "src": "/game/assets/fps/reference-v1/feral-wristblades.png",
+          "width": 1024,
+          "height": 1536,
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sourceVisualIds": [
+            "legacy-blades"
+          ],
+          "presentation": "authored-viewmodel-study",
+          "status": "generated-unvalidated",
+          "sourceAim": [
+            450,
+            720
+          ],
+          "sourceBore": null,
+          "framingStatus": "ready",
+          "aimPixels": {
+            "x": 320,
+            "y": 211.2
+          },
+          "anchorPixels": {
+            "x": 320,
+            "y": 211.2
+          },
+          "transform": {
+            "scale": 0.625,
+            "rotationRadians": 0,
+            "translateX": 38.75,
+            "translateY": -238.8
+          },
+          "quad": [
+            {
+              "x": 38.75,
+              "y": -238.79999999999998,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 678.75,
+              "y": -238.79999999999998,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 678.75,
+              "y": 721.1999999999999,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 38.75,
+              "y": 721.1999999999999,
+              "scale": 461.03571047307986
+            }
+          ],
+          "hands": [
+            {
+              "side": "left",
+              "grip": {
+                "x": 217.5,
+                "y": 426.19999999999993,
+                "scale": 461.03571047307986
+              },
+              "wrist": {
+                "x": 163.125,
+                "y": 502.44999999999993,
+                "scale": 461.03571047307986
+              },
+              "cutBoundary": [
+                {
+                  "x": 38.75,
+                  "y": 690.5749999999999,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 38.75,
+                  "y": 720.5749999999999,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 188.125,
+                  "y": 720.5749999999999,
+                  "scale": 461.03571047307986
+                }
+              ]
+            },
+            {
+              "side": "right",
+              "grip": {
+                "x": 380,
+                "y": 393.07499999999993,
+                "scale": 461.03571047307986
+              },
+              "wrist": {
+                "x": 445.625,
+                "y": 471.82499999999993,
+                "scale": 461.03571047307986
+              },
+              "cutBoundary": [
+                {
+                  "x": 477.5,
+                  "y": 720.5749999999999,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 678.125,
+                  "y": 720.5749999999999,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 678.125,
+                  "y": 691.1999999999999,
+                  "scale": 461.03571047307986
+                }
+              ]
+            }
+          ],
+          "boreRear": null,
+          "muzzle": null
+        },
+        "paintReceipt": {
+          "foregroundDrawn": true,
+          "foregroundId": "feral-reference-wristblades-v1",
+          "foregroundSrc": "/game/assets/fps/reference-v1/feral-wristblades.png"
+        },
+        "itemLayouts": [
+          {
+            "id": "legacy-blades",
+            "sourceVisualId": "legacy-blades",
+            "mount": "wrist-blades",
+            "presentation": "source-plane",
+            "coveredByForeground": true,
+            "offscreenByReference": false,
+            "src": "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-extended.webp"
+          }
+        ],
+        "assetPaths": [
+          "/game/assets/fps/hands-v1/feral-arms.png",
+          "/game/assets/fps/grips-v2/feral-a.png",
+          "/game/assets/fps/grips-v2/feral-b.png",
+          "/game/assets/fps/grips-v2/feral-c.png",
+          "/game/assets/fps/grips-v2/feral-d.png",
+          "/game/assets/fps/reference-v1/feral-rifle.png",
+          "/game/assets/fps/reference-v1/feral-computer.png",
+          "/game/assets/fps/reference-v1/feral-wristblades.png",
+          "/game/assets/fps/reference-v1/feral-medicomp.png",
+          "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-extended.webp",
+          "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-retracted.webp"
+        ],
+        "legacyHandSources": [
+          "/game/assets/fps/grips-v2/feral-d.png",
+          "/game/assets/fps/grips-v2/feral-a.png"
+        ],
+        "assets": [
+          {
+            "src": "/game/assets/fps/hands-v1/feral-arms.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-a.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-b.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-c.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-d.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-rifle.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-computer.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-wristblades.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-medicomp.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-extended.webp",
+            "ready": true,
+            "width": 357,
+            "height": 290
+          },
+          {
+            "src": "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-retracted.webp",
+            "ready": true,
+            "width": 250,
+            "height": 194
+          }
+        ],
+        "draws": [
+          {
+            "src": "/game/assets/fps/reference-v1/feral-wristblades.png",
+            "crop": [
+              0,
+              0,
+              1024,
+              1536
+            ]
+          }
+        ],
+        "sameFrameControl": {
+          "differentPixels": 0
+        },
+        "foregroundPixelDifference": {
+          "pixels": 56398,
+          "bounds": {
+            "x": 81,
+            "y": 1,
+            "width": 559,
+            "height": 479
+          },
+          "scope": "Same background and HUD with the foreground painter omitted only in the numerical control. Complete foreground includes hands and equipment, not isolated weapon pixels or an alternative game state."
+        },
+        "hud": {
+          "charge": null,
+          "bar": null
+        },
+        "scope": "Static illustrative renderer inputs, including medical/charge values; no accepted native treatment, resource or attack."
+      },
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    },
+    {
+      "file": "../../gallery-core/reference-weapon-wristblades-feral-reference-4x3-rest-heal-extended.png",
+      "sha256": "94b11ebdde1385b253c3adbf741806b1e19dcd37c56ef213676f90021122a03a",
+      "observation": {
+        "selected": "weapon:wristblades",
+        "requestedState": "extended",
+        "width": 640,
+        "height": 480,
+        "format": "reference-4x3",
+        "family": "feral",
+        "action": "heal",
+        "aim": "rest",
+        "context": "native",
+        "resolved": {
+          "id": "wristblades",
+          "modelId": null,
+          "source": "legacy",
+          "resolvedState": "extended",
+          "visualIds": [
+            "legacy-blades"
+          ]
+        },
+        "actionValues": {
+          "attack": 0,
+          "charge": 0,
+          "held": true,
+          "medicalAction": {
+            "kind": "medicomp",
+            "phase": "apply",
+            "progress": 0.5
+          }
+        },
+        "aimPixels": {
+          "x": 320,
+          "y": 211.2
+        },
+        "foreground": {
+          "id": "feral-reference-medicomp-v1",
+          "mode": "medicomp",
+          "src": "/game/assets/fps/reference-v1/feral-medicomp.png",
+          "width": 1024,
+          "height": 1536,
+          "crop": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sourceVisualIds": [
+            "legacy-blades"
+          ],
+          "presentation": "authored-viewmodel-study",
+          "status": "generated-unvalidated",
+          "sourceAim": [
+            512,
+            600
+          ],
+          "sourceBore": null,
+          "framingStatus": "ready",
+          "aimPixels": {
+            "x": 320,
+            "y": 211.2
+          },
+          "anchorPixels": {
+            "x": 320,
+            "y": 211.2
+          },
+          "transform": {
+            "scale": 0.625,
+            "rotationRadians": 0,
+            "translateX": 0,
+            "translateY": -163.8
+          },
+          "quad": [
+            {
+              "x": 0,
+              "y": -163.80000000000004,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 640,
+              "y": -163.80000000000004,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 640,
+              "y": 796.1999999999999,
+              "scale": 461.03571047307986
+            },
+            {
+              "x": 0,
+              "y": 796.1999999999999,
+              "scale": 461.03571047307986
+            }
+          ],
+          "hands": [
+            {
+              "side": "left",
+              "grip": {
+                "x": 232.5,
+                "y": 425.57499999999993,
+                "scale": 461.03571047307986
+              },
+              "wrist": {
+                "x": 155.625,
+                "y": 516.1999999999999,
+                "scale": 461.03571047307986
+              },
+              "cutBoundary": [
+                {
+                  "x": 0,
+                  "y": 789.3249999999999,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 0,
+                  "y": 795.5749999999999,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 160,
+                  "y": 795.5749999999999,
+                  "scale": 461.03571047307986
+                }
+              ]
+            },
+            {
+              "side": "right",
+              "grip": {
+                "x": 406.25,
+                "y": 426.19999999999993,
+                "scale": 461.03571047307986
+              },
+              "wrist": {
+                "x": 492.5,
+                "y": 514.9499999999999,
+                "scale": 461.03571047307986
+              },
+              "cutBoundary": [
+                {
+                  "x": 479.375,
+                  "y": 795.5749999999999,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 639.375,
+                  "y": 795.5749999999999,
+                  "scale": 461.03571047307986
+                },
+                {
+                  "x": 639.375,
+                  "y": 779.3249999999999,
+                  "scale": 461.03571047307986
+                }
+              ]
+            }
+          ],
+          "boreRear": null,
+          "muzzle": null
+        },
+        "paintReceipt": {
+          "foregroundDrawn": true,
+          "foregroundId": "feral-reference-medicomp-v1",
+          "foregroundSrc": "/game/assets/fps/reference-v1/feral-medicomp.png"
+        },
+        "itemLayouts": [
+          {
+            "id": "legacy-blades",
+            "sourceVisualId": "legacy-blades",
+            "mount": "wrist-blades",
+            "presentation": "source-plane",
+            "coveredByForeground": true,
+            "offscreenByReference": false,
+            "src": "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-extended.webp"
+          }
+        ],
+        "assetPaths": [
+          "/game/assets/fps/hands-v1/feral-arms.png",
+          "/game/assets/fps/grips-v2/feral-a.png",
+          "/game/assets/fps/grips-v2/feral-b.png",
+          "/game/assets/fps/grips-v2/feral-c.png",
+          "/game/assets/fps/grips-v2/feral-d.png",
+          "/game/assets/fps/reference-v1/feral-rifle.png",
+          "/game/assets/fps/reference-v1/feral-computer.png",
+          "/game/assets/fps/reference-v1/feral-wristblades.png",
+          "/game/assets/fps/reference-v1/feral-medicomp.png",
+          "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-extended.webp",
+          "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-retracted.webp"
+        ],
+        "legacyHandSources": [
+          "/game/assets/fps/grips-v2/feral-d.png",
+          "/game/assets/fps/grips-v2/feral-a.png"
+        ],
+        "assets": [
+          {
+            "src": "/game/assets/fps/hands-v1/feral-arms.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-a.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-b.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-c.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/grips-v2/feral-d.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-rifle.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-computer.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-wristblades.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/fps/reference-v1/feral-medicomp.png",
+            "ready": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-extended.webp",
+            "ready": true,
+            "width": 357,
+            "height": 290
+          },
+          {
+            "src": "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-retracted.webp",
+            "ready": true,
+            "width": 250,
+            "height": 194
+          }
+        ],
+        "draws": [
+          {
+            "src": "/game/assets/fps/reference-v1/feral-medicomp.png",
+            "crop": [
+              0,
+              0,
+              1024,
+              1536
+            ]
+          }
+        ],
+        "sameFrameControl": {
+          "differentPixels": 0
+        },
+        "foregroundPixelDifference": {
+          "pixels": 56665,
+          "bounds": {
+            "x": 0,
+            "y": 106,
+            "width": 573,
+            "height": 374
+          },
+          "scope": "Same background and HUD with the foreground painter omitted only in the numerical control. Complete foreground includes hands and equipment, not isolated weapon pixels or an alternative game state."
+        },
+        "hud": {
+          "charge": null,
+          "bar": null
+        },
+        "scope": "Static illustrative renderer inputs, including medical/charge values; no accepted native treatment, resource or attack."
+      },
+      "scope": "Static shared renderer and HUD only. Charge/heal/attack inputs are not accepted native actions."
+    }
+  ],
+  "scope": "Unmodified raw captures selected from the closed technical report. This selection is not a new qualified run or native game action."
+}

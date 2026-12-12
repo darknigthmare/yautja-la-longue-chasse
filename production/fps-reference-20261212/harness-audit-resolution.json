@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-12T08:33:21.026062+00:00",
+  "status": "CODE_REPAIRS_IMPLEMENTED_ACTUAL_HOST_BROWSER_RUNS_PENDING",
+  "audit": "production/fps-reference-20261212/harness-audit.json",
+  "resolutions": [
+    {
+      "id": "isles-charge-input",
+      "repair": "KeyK aims; KeyF is held to charge, then released to fire. Debit now also requires sequence increment or native accepted fired receipt."
+    },
+    {
+      "id": "native-pause-charge-wording",
+      "repair": "Pause witness now asserts native charge0 and HUD0 after an actually charged state, with time frozen. It does not claim charge was preserved."
+    },
+    {
+      "id": "identity-equality-scope",
+      "repair": "Report explicitly limits identifier equality to API lineage, not independent artistic identity certification."
+    }
+  ],
+  "sourceSha256": {
+    "scripts/qa-fps-reference-20261212.mjs": "58b5d4e865d7d167437e2c544b5ecbacd3336b999332a0c5351e4f505e860f90",
+    "scripts/qa-fps-reference-harness-20261212.mjs": "c2f51fcf27af1df9173f152375796fe33f61ebf8268eec09d85bebe9868af500",
+    "tests/browser/fps-reference-20261212.fixture.tsx": "0214a58d373b7d4c7a67a958f6019a104472d99c882d3270698bf193af100d11"
+  }
+}

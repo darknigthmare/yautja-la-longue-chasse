@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "derived-technical-contact-sheet",
+  "file": "production/fps-grips-20261210/previews/cannon-rigid-preflight-02/grips.png",
+  "sha256": "2d328be28577432632e19d180bd81890b72f1c5e009339cd3a3a0e44c974e255",
+  "sourceReport": "production/fps-grips-20261210/cannon-rigid-preflight-02/browser-report.json",
+  "sourceReportSha256": "92b8e9e58a69afdb36314ad14b5fd370bf8698cfb08be800e4ddeecfb286f516",
+  "generator": "scripts/qa-fps-grips-contact-sheet-20261210.mjs",
+  "generatorSha256": "d36c65219ca1c28d5bf950dd0f9514d0a8bd5f6a019079cb229771c7d4160cda",
+  "sources": [
+    {
+      "file": "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-weapon-plasma-caster-classic-desktop-rest-idle-default.png",
+      "sha256": "aced74456be3606e7c1f33c014182211e3e3bf9ed4ad1410fceb7ab0ae2c7440",
+      "selected": "weapon:plasma-caster",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-model-jungle-plasmacaster-classic-desktop-rest-idle-default.png",
+      "sha256": "9a1fac10ecde049101d8bedb0d8414aa6bcc221d33e9117ff57870437362e65c",
+      "selected": "model:jungle-plasmacaster",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-model-city-plasma-caster-classic-desktop-rest-idle-default.png",
+      "sha256": "23d6aa3edaaee387fa60fce15f6ead03f9fc3d7cb5220c26f0e0c91ad9bcf07f",
+      "selected": "model:city-plasma-caster",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-weapon-plasma-caster-classic-portrait-short-rest-idle-default.png",
+      "sha256": "a613986a7d676f6ecb40060f0ef08e5b16e2cd29c722d34466e882f1d5ea4d4b",
+      "selected": "weapon:plasma-caster",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-model-jungle-plasmacaster-classic-portrait-short-rest-idle-default.png",
+      "sha256": "44facac3b1b3631b8e82fc47410c2eb69315167f804d33c855967b5b7f1ad2fd",
+      "selected": "model:jungle-plasmacaster",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-model-city-plasma-caster-classic-portrait-short-rest-idle-default.png",
+      "sha256": "72353bee0003b12cefeb01c037ad521a2272f570fe1e450951f33f004b2b1db7",
+      "selected": "model:city-plasma-caster",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-weapon-plasma-caster-classic-portrait-tall-rest-idle-default.png",
+      "sha256": "b9075f69c03b7f47009025ac4b6ea966ae7e17441a9b352b2befbc783584aa3d",
+      "selected": "weapon:plasma-caster",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-model-jungle-plasmacaster-classic-portrait-tall-rest-idle-default.png",
+      "sha256": "fb16cf3b4cbb9db2149c328f91ee468384f6087be431502ce6a375b4ea41f891",
+      "selected": "model:jungle-plasmacaster",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/cannon-rigid-preflight-02/grip-model-city-plasma-caster-classic-portrait-tall-rest-idle-default.png",
+      "sha256": "0ec7768758a9b217da7fb4e701ad5a254a1a9dd0ac9e71781279c967ea863dec",
+      "selected": "model:city-plasma-caster",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    }
+  ],
+  "scope": "Unmodified raw captures resized without aspect-ratio distortion in a labelled comparison sheet. Not new game art, played attacks, ownership, or artistic certification."
+}

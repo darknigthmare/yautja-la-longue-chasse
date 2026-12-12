@@ -1,0 +1,979 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "classic-reference-rifle-v1",
+      "family": "classic",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/reference-v1/classic-rifle.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        366,
+        681
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            493,
+            946
+          ],
+          "wrist": [
+            351,
+            1067
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1445
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              321,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            700,
+            1140
+          ],
+          "wrist": [
+            828,
+            1275
+          ],
+          "cutBoundary": [
+            [
+              756,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1393
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "42564e9193f08574677f19e51291b727ccc15ba98aa0ae9ccf0544026c274dda",
+      "measurementFile": "production/fps-reference-20261212/measurements/classic-rifle.json",
+      "visualIds": [
+        "broken-tusk-rifle-neca"
+      ],
+      "rotationRadians": 0.3,
+      "sourceBore": {
+        "rear": [
+          542,
+          767
+        ],
+        "muzzle": [
+          454,
+          724
+        ],
+        "uncertaintyPx": 14
+      }
+    },
+    {
+      "id": "classic-reference-computer-v1",
+      "family": "classic",
+      "mode": "wrist-computer",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/reference-v1/classic-computer.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        512,
+        600
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            426,
+            780
+          ],
+          "wrist": [
+            295,
+            874
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1339
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              254,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            567,
+            1270
+          ],
+          "wrist": [
+            766,
+            1350
+          ],
+          "cutBoundary": [
+            [
+              684,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1533
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "a34e10663b8e006bfc70ed6e886a240431691f34070e2bf6955fd81b73e2f822",
+      "measurementFile": "production/fps-reference-20261212/measurements/classic-computer.json",
+      "mount": "shoulder-cannon",
+      "itemIds": [
+        "plasma-caster"
+      ]
+    },
+    {
+      "id": "classic-reference-wristblades-v1",
+      "family": "classic",
+      "mode": "wristblades",
+      "states": [
+        "default",
+        "extended"
+      ],
+      "src": "/game/assets/fps/reference-v1/classic-wristblades.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        450,
+        720
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            280,
+            1060
+          ],
+          "wrist": [
+            169,
+            1195
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1492
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              233,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            545,
+            1010
+          ],
+          "wrist": [
+            660,
+            1140
+          ],
+          "cutBoundary": [
+            [
+              703,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1494
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "4c9acd2148165c3f688af63e6d23812c90c5e87a4f8dae2236b6fa6bc4384e49",
+      "measurementFile": "production/fps-reference-20261212/measurements/classic-wristblades.json",
+      "visualIds": [
+        "legacy-blades",
+        "jungle-wrist-blades"
+      ]
+    },
+    {
+      "id": "classic-reference-medicomp-v1",
+      "family": "classic",
+      "mode": "medicomp",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/reference-v1/classic-medicomp.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        512,
+        600
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            372,
+            942
+          ],
+          "wrist": [
+            254,
+            1088
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1535
+            ],
+            [
+              241,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            649,
+            944
+          ],
+          "wrist": [
+            789,
+            1090
+          ],
+          "cutBoundary": [
+            [
+              784,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1528
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "88eb5cb42639e2b7e2ef42e3032ead4d6d6167651dd8a2fc8f91b6d019dd10f2",
+      "measurementFile": "production/fps-reference-20261212/measurements/classic-medicomp.json",
+      "medicalPhases": [
+        "prepare",
+        "apply"
+      ]
+    },
+    {
+      "id": "avp-reference-rifle-v1",
+      "family": "avp",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/reference-v1/avp-rifle.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        364,
+        681
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            491,
+            946
+          ],
+          "wrist": [
+            352,
+            1065
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1461
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              305,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            700,
+            1137
+          ],
+          "wrist": [
+            825,
+            1270
+          ],
+          "cutBoundary": [
+            [
+              762,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1413
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "ba1906ac8db41a2a8f8de8c80ef608e8501f7b965012dbd8fc955d3dff1f64d7",
+      "measurementFile": "production/fps-reference-20261212/measurements/avp-rifle.json",
+      "visualIds": [
+        "broken-tusk-rifle-neca"
+      ],
+      "rotationRadians": 0.3,
+      "sourceBore": {
+        "rear": [
+          542,
+          765
+        ],
+        "muzzle": [
+          453,
+          723
+        ],
+        "uncertaintyPx": 14
+      }
+    },
+    {
+      "id": "avp-reference-computer-v1",
+      "family": "avp",
+      "mode": "wrist-computer",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/reference-v1/avp-computer.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        512,
+        600
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            423,
+            777
+          ],
+          "wrist": [
+            296,
+            877
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1376
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              250,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            567,
+            1267
+          ],
+          "wrist": [
+            762,
+            1350
+          ],
+          "cutBoundary": [
+            [
+              690,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1526
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "953d8b160cfe7c73d0ba9c8ada4fd2b435d0c136ed2bd6eff8f88e1a4142c578",
+      "measurementFile": "production/fps-reference-20261212/measurements/avp-computer.json",
+      "mount": "shoulder-cannon",
+      "itemIds": [
+        "plasma-caster"
+      ]
+    },
+    {
+      "id": "avp-reference-wristblades-v1",
+      "family": "avp",
+      "mode": "wristblades",
+      "states": [
+        "default",
+        "extended"
+      ],
+      "src": "/game/assets/fps/reference-v1/avp-wristblades.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        450,
+        720
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            286,
+            1065
+          ],
+          "wrist": [
+            198,
+            1192
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1490
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              239,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            545,
+            1009
+          ],
+          "wrist": [
+            647,
+            1130
+          ],
+          "cutBoundary": [
+            [
+              703,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1499
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "103ad330416c925b417b8f022a8eb6f14034fb010f66c788c1041c239931d34b",
+      "measurementFile": "production/fps-reference-20261212/measurements/avp-wristblades.json",
+      "visualIds": [
+        "legacy-blades"
+      ]
+    },
+    {
+      "id": "avp-reference-medicomp-v1",
+      "family": "avp",
+      "mode": "medicomp",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/reference-v1/avp-medicomp.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        512,
+        600
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            373,
+            943
+          ],
+          "wrist": [
+            248,
+            1083
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1525
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              246,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            648,
+            944
+          ],
+          "wrist": [
+            785,
+            1083
+          ],
+          "cutBoundary": [
+            [
+              779,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1488
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "cd58272ba33140c11f87c2eb44cdbe57309d8c39d5ea50234fe49a122b865954",
+      "measurementFile": "production/fps-reference-20261212/measurements/avp-medicomp.json",
+      "medicalPhases": [
+        "prepare",
+        "apply"
+      ]
+    },
+    {
+      "id": "feral-reference-rifle-v1",
+      "family": "feral",
+      "mode": "rifle",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/reference-v1/feral-rifle.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        364,
+        524
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            493,
+            789
+          ],
+          "wrist": [
+            352,
+            909
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1329
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              268,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            700,
+            980
+          ],
+          "wrist": [
+            825,
+            1110
+          ],
+          "cutBoundary": [
+            [
+              749,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1274
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "0ce49f301b46f45dc396ef645f6b4935f34a8f57fea27f216e6eba5d53902257",
+      "measurementFile": "production/fps-reference-20261212/measurements/feral-rifle.json",
+      "visualIds": [
+        "broken-tusk-rifle-neca"
+      ],
+      "rotationRadians": 0.3,
+      "sourceBore": {
+        "rear": [
+          544,
+          608
+        ],
+        "muzzle": [
+          454,
+          566
+        ],
+        "uncertaintyPx": 14
+      }
+    },
+    {
+      "id": "feral-reference-computer-v1",
+      "family": "feral",
+      "mode": "wrist-computer",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/reference-v1/feral-computer.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        512,
+        600
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            423,
+            777
+          ],
+          "wrist": [
+            296,
+            877
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1429
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              264,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            568,
+            1269
+          ],
+          "wrist": [
+            764,
+            1354
+          ],
+          "cutBoundary": [
+            [
+              701,
+              1535
+            ],
+            [
+              1011,
+              1535
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "21c2891053d2e982bf01288882493057f1f149702fdcf201ce6563e162b3d749",
+      "measurementFile": "production/fps-reference-20261212/measurements/feral-computer.json",
+      "mount": "shoulder-cannon",
+      "itemIds": [
+        "plasma-caster"
+      ]
+    },
+    {
+      "id": "feral-reference-wristblades-v1",
+      "family": "feral",
+      "mode": "wristblades",
+      "states": [
+        "default",
+        "extended"
+      ],
+      "src": "/game/assets/fps/reference-v1/feral-wristblades.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        450,
+        720
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            286,
+            1064
+          ],
+          "wrist": [
+            199,
+            1186
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1487
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              239,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            546,
+            1011
+          ],
+          "wrist": [
+            651,
+            1137
+          ],
+          "cutBoundary": [
+            [
+              702,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1488
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "462fd0a81ed0bca3dbb42436b9e8738af553df568d14f4502a37b690bee5bf3c",
+      "measurementFile": "production/fps-reference-20261212/measurements/feral-wristblades.json",
+      "visualIds": [
+        "legacy-blades"
+      ]
+    },
+    {
+      "id": "feral-reference-medicomp-v1",
+      "family": "feral",
+      "mode": "medicomp",
+      "states": [
+        "default"
+      ],
+      "src": "/game/assets/fps/reference-v1/feral-medicomp.png",
+      "width": 1024,
+      "height": 1536,
+      "crop": [
+        0,
+        0,
+        1024,
+        1536
+      ],
+      "sourceAim": [
+        512,
+        600
+      ],
+      "hands": {
+        "left": {
+          "grip": [
+            372,
+            943
+          ],
+          "wrist": [
+            249,
+            1088
+          ],
+          "cutBoundary": [
+            [
+              0,
+              1525
+            ],
+            [
+              0,
+              1535
+            ],
+            [
+              256,
+              1535
+            ]
+          ]
+        },
+        "right": {
+          "grip": [
+            650,
+            944
+          ],
+          "wrist": [
+            788,
+            1086
+          ],
+          "cutBoundary": [
+            [
+              767,
+              1535
+            ],
+            [
+              1023,
+              1535
+            ],
+            [
+              1023,
+              1509
+            ]
+          ]
+        }
+      },
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1",
+      "sourceSha256": "c011145f104eea28afcf0c63ff681188a89b74abd75fdce97bc10d479d909ae4",
+      "measurementFile": "production/fps-reference-20261212/measurements/feral-medicomp.json",
+      "medicalPhases": [
+        "prepare",
+        "apply"
+      ]
+    }
+  ]
+}

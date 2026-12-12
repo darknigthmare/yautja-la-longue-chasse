@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-12-12T08:39:58.310319+00:00",
+  "owner": "reference_hosts",
+  "sourceSha256AfterChecks": {
+    "app/game/HuntCanvas.tsx": "843d26e1f981bdcc20febb1ea617f4bd2f22f6a250ba89cbf881bb9a27f6708e",
+    "app/game/IslesModeV1.tsx": "7e46f0ad8641fb507ddc6658fb16d679d4961139d75b6956e766d456de4fca9b",
+    "app/game/fps/fpsHandsDiagnosticsV1.ts": "de89a8751148e81ed2a0976f7ce1188b9022d3f08760ad6d5feb73ca49bc6743",
+    "tests/hunt-medicomp-runtime.test.mjs": "6a15e9efeccebeb0317936019eadd7da23114e64b995fceeec0dade1dcf8c346"
+  },
+  "correction": "The Hunt clamp helper requires min/max. A one-argument call published NaN and failed native medical admission browser preflight02. Corrected to clamp(value,0,1). Initial39owner/host tests did not cover this FPS projection; their proofs are retained separately.",
+  "newBehavioralTest": "Starts healing through real stepGame input, projects the actual nativeHuntFpsFrame during preparation and paid application, asserts finite bounded progress, validates no early HP change and removal on native movement interruption.",
+  "additionalDiagnostic": "Isles firedReceipt is a read-only copy of the receipt written from actual arsenal.fired. No energy/ammo/timer mutation.",
+  "checks": {
+    "lint": {
+      "exitCode": 0,
+      "command": "node_modules/.bin/eslint app/game/HuntCanvas.tsx app/game/IslesModeV1.tsx app/game/fps/fpsHandsDiagnosticsV1.ts tests/hunt-medicomp-runtime.test.mjs",
+      "log": "hosts-fix-lint.log",
+      "sha256": "1420533e51456aa46ff74a64a63271d0615b32b2d429d0ac772f4a97b3cb5548"
+    },
+    "tests": {
+      "exitCode": 0,
+      "command": "node --experimental-strip-types --test --test-reporter=tap --test-concurrency=1 tests/hunt-medicomp-runtime.test.mjs",
+      "counts": {
+        "tests": 7,
+        "suites": 0,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "hosts-fix-tests.log",
+      "sha256": "02ae81f0cdae9c2f9a9f076f1a4ae414f5e812da129a9b160ed5fe926882b327"
+    },
+    "diffCheck": {
+      "exitCode": 0
+    }
+  },
+  "scope": "Targeted correction only; final root global and actual browser requalification required."
+}

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "status": "PREPARATION_ONLY_NOT_A_RESULT",
+  "request": "Five user-supplied FPS composition references, preserving La Longue Chasse art direction",
+  "historicalEvidencePolicy": "Read-only old proofs and scripts. All new scripts, captures and attestations use fps-reference-20261212 paths.",
+  "referenceCompositions": [
+    {
+      "id": "rifle",
+      "observable": "Held weapon starts lower-right and recedes toward the sight picture; hands surround its real grip, arms leave the viewport."
+    },
+    {
+      "id": "wrist-computer",
+      "observable": "Left forearm computer is open and manipulated by the right hand; the shoulder cannon body stays offscreen in this composition."
+    },
+    {
+      "id": "wristblades",
+      "observable": "Right wrist assembly and fist remain continuous; blades emerge from their housing toward the sight picture, with a free left hand."
+    },
+    {
+      "id": "medicomp",
+      "observable": "Both hands hold the healing tools during an accepted treatment. Reference appearance does not grant health or invent a medical action."
+    }
+  ],
+  "formats": [
+    {
+      "id": "reference-4x3",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "id": "desktop",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "portrait-tall",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "technicalPresentations": {
+    "plannedScope": "Four reference compositions in three formats; selected action/charge/folded variants and a few unaffected arsenal representatives after the authored asset registry is frozen.",
+    "notAClaim": "Static charge, attack and medical frames are renderer inputs, not accepted native actions, inventory ownership or completed missions.",
+    "guards": [
+      "Exact source and crop drawn, not merely preloaded",
+      "Repeated identical frame has zero differing pixels",
+      "New sources match closed SHA/bytes/dimensions manifests",
+      "No source/asset drift during run",
+      "Authored foreground is not falsely split into independent weapon and hand pixels",
+      "Complete measured arm cuts, including opaque corners, stay outside the tested viewport",
+      "No old lateral shoulder-cannon master is painted in wrist-computer mode",
+      "Closed native identity and possession are retained"
+    ]
+  },
+  "actualInputWitnesses": {
+    "nativeMobile": [
+      "Select owned cannon through actual controls",
+      "Hold fire and sample native charge increasing with the HUD rail",
+      "Pause cancels the real native weapon charge and freezes time; rail follows owner zero without an independent timer",
+      "Release emits the real paid projectile and clears the charge",
+      "Accept treatment only after naturally incurred damage; sample both the real treatment owner and foreground mode",
+      "Finish or interrupt treatment and check pose return"
+    ],
+    "nativeFixed": [
+      "Enter the existing fixed view through pause controls",
+      "Charge and release use the same native resources and HUD ratio",
+      "The reference foreground stays continuous in portrait"
+    ],
+    "isles": [
+      "Use the real Isles component if its frame/HUD plumbing changes",
+      "Sample equipment.chargeSeconds and HUD ratio from read-only getters",
+      "Reject healing at full health without consuming a medicomp or showing a treatment pose",
+      "Never call existing QA state setters to arrange damage, charge, targets or outcomes"
+    ]
+  },
+  "attestation": {
+    "oldArtManifest": "production/fps-grips-20261210/generated-assets.json",
+    "newArtManifest": "production/fps-reference-20261212/generated-assets.json (awaited from Root)",
+    "sourceChecks": "Source build/type/lint and targeted behavior tests remain Root-owned and distinct from browser presentation review. Named node test cases must run; file-level witnesses do not qualify them.",
+    "artisticStatus": "Generated study and bounded composition review; no automatic franchise 1:1 certification."
+  },
+  "awaiting": [
+    "Authored foreground registry/API and real source assets",
+    "Native charge/healing diagnostics from both hosts",
+    "Final source freeze before qualification"
+  ],
+  "finalMatrix": {
+    "staticPresentations": 52,
+    "groups": {
+      "gallery-core": 45,
+      "gallery-folded": 3,
+      "gallery-legacy": 4
+    },
+    "actualInputChecksExpected": 15,
+    "actualHosts": [
+      "native-mobile",
+      "native-fixed-portrait",
+      "isles"
+    ],
+    "runner": "scripts/qa-fps-reference-run-final-20261212.mjs",
+    "status": "FROZEN_PENDING_EXECUTION"
+  }
+}

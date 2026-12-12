@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "src": "/game/assets/fps/reference-v1/classic-rifle.png",
+      "family": "classic",
+      "mode": "rifle",
+      "sha256": "42564e9193f08574677f19e51291b727ccc15ba98aa0ae9ccf0544026c274dda",
+      "bytes": 1761579,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-dc689944-6e85-4370-9e76-cd15e930cf73.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/broken-tusk-rifle-neca.png",
+        "/game/assets/fps/hands-v1/classic-arms.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/reference-v1/classic-computer.png",
+      "family": "classic",
+      "mode": "computer",
+      "sha256": "a34e10663b8e006bfc70ed6e886a240431691f34070e2bf6955fd81b73e2f822",
+      "bytes": 1819690,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-d3ff9a06-a87b-4356-b218-f0384b9b249a.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/jungle-wrist-computer-open-r2.png",
+        "/game/assets/fps/hands-v1/classic-arms.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/reference-v1/classic-wristblades.png",
+      "family": "classic",
+      "mode": "wristblades",
+      "sha256": "4c9acd2148165c3f688af63e6d23812c90c5e87a4f8dae2236b6fa6bc4384e49",
+      "bytes": 1610574,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-21c0dec8-f13b-4936-8886-c02af00fa445.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/assets/produced-arsenal/jungle-wrist-blades.png",
+        "/game/assets/fps/hands-v1/classic-arms.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/reference-v1/classic-medicomp.png",
+      "family": "classic",
+      "mode": "medicomp",
+      "sha256": "88eb5cb42639e2b7e2ef42e3032ead4d6d6167651dd8a2fc8f91b6d019dd10f2",
+      "bytes": 1512102,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-322015e6-14b5-4fbf-9a90-ed22860b5cee.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/workspace/generated_images/exec-5e352ec2-e548-4391-944b-77ba85541e9c.png",
+        "/game/assets/fps/hands-v1/classic-arms.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/reference-v1/avp-rifle.png",
+      "family": "avp",
+      "mode": "rifle",
+      "sha256": "ba1906ac8db41a2a8f8de8c80ef608e8501f7b965012dbd8fc955d3dff1f64d7",
+      "bytes": 1752121,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-38c7a263-0f89-442d-8206-b846455a6ef3.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-rifle.png",
+        "/game/assets/fps/hands-v1/avp-arms.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/reference-v1/avp-computer.png",
+      "family": "avp",
+      "mode": "computer",
+      "sha256": "953d8b160cfe7c73d0ba9c8ada4fd2b435d0c136ed2bd6eff8f88e1a4142c578",
+      "bytes": 1704902,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-fbd492d0-357e-4f02-8dc7-88ee428e5e16.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-computer.png",
+        "/game/assets/fps/hands-v1/avp-arms.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/reference-v1/avp-wristblades.png",
+      "family": "avp",
+      "mode": "wristblades",
+      "sha256": "103ad330416c925b417b8f022a8eb6f14034fb010f66c788c1041c239931d34b",
+      "bytes": 1644414,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-0c5fc3e2-bb15-4ebc-9bdc-a9fda9cbff0f.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-wristblades.png",
+        "/game/assets/fps/hands-v1/avp-arms.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/reference-v1/avp-medicomp.png",
+      "family": "avp",
+      "mode": "medicomp",
+      "sha256": "cd58272ba33140c11f87c2eb44cdbe57309d8c39d5ea50234fe49a122b865954",
+      "bytes": 1645162,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-2c74190e-efb1-4fee-a205-824084c45599.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-medicomp.png",
+        "/game/assets/fps/hands-v1/avp-arms.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/reference-v1/feral-rifle.png",
+      "family": "feral",
+      "mode": "rifle",
+      "sha256": "0ce49f301b46f45dc396ef645f6b4935f34a8f57fea27f216e6eba5d53902257",
+      "bytes": 2003724,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-3b245a68-f0a5-4463-aede-83eb0f20e2c0.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-rifle.png",
+        "/game/assets/fps/hands-v1/feral-arms.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/reference-v1/feral-computer.png",
+      "family": "feral",
+      "mode": "computer",
+      "sha256": "21c2891053d2e982bf01288882493057f1f149702fdcf201ce6563e162b3d749",
+      "bytes": 1724071,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-9d1f4713-233e-455c-909c-0200e441c4ea.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-computer.png",
+        "/game/assets/fps/hands-v1/feral-arms.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/reference-v1/feral-wristblades.png",
+      "family": "feral",
+      "mode": "wristblades",
+      "sha256": "462fd0a81ed0bca3dbb42436b9e8738af553df568d14f4502a37b690bee5bf3c",
+      "bytes": 1655829,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-62ffd700-3f61-4c4d-91f7-f31efb2f3e0e.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-wristblades.png",
+        "/game/assets/fps/hands-v1/feral-arms.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    },
+    {
+      "src": "/game/assets/fps/reference-v1/feral-medicomp.png",
+      "family": "feral",
+      "mode": "medicomp",
+      "sha256": "c011145f104eea28afcf0c63ff681188a89b74abd75fdce97bc10d479d909ae4",
+      "bytes": 1600748,
+      "width": 1024,
+      "height": 1536,
+      "originalGenerationPath": "/workspace/generated_images/exec-81f43438-a44e-488f-9645-8e48ab7df27d.png",
+      "byteIdenticalToGeneration": true,
+      "referenceSources": [
+        "/game/assets/fps/reference-v1/classic-medicomp.png",
+        "/game/assets/fps/hands-v1/feral-arms.png"
+      ],
+      "status": "generated-unvalidated",
+      "depiction": "original-viewmodel-study-not-certified-1to1"
+    }
+  ]
+}

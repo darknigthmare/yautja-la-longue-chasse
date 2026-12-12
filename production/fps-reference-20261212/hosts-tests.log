@@ -1,0 +1,244 @@
+TAP version 13
+# Subtest: the Isles FPS ray acquires only its real visible body with the unchanged native acquisition clock
+ok 1 - the Isles FPS ray acquires only its real visible body with the unchanged native acquisition clock
+  ---
+  duration_ms: 5.756828
+  type: 'test'
+  ...
+# Subtest: Isles targeting resets on actual ray loss, range, body state, disabled optics or a true 3D obstruction
+ok 2 - Isles targeting resets on actual ray loss, range, body state, disabled optics or a true 3D obstruction
+  ---
+  duration_ms: 2.087454
+  type: 'test'
+  ...
+# Subtest: manual FPS netgun uses its supplied ray body while the original gear path retains nearest facing selection
+ok 3 - manual FPS netgun uses its supplied ray body while the original gear path retains nearest facing selection
+  ---
+  duration_ms: 2.633306
+  type: 'test'
+  ...
+# Subtest: manual netgun never falls back to another body on a missed, blocked, dead or out-of-range ray receipt
+ok 4 - manual netgun never falls back to another body on a missed, blocked, dead or out-of-range ray receipt
+  ---
+  duration_ms: 1.271478
+  type: 'test'
+  ...
+# Subtest: Wolf tools can enter the Isles loadout but refuse unsupported chemistry without spending charges
+ok 5 - Wolf tools can enter the Isles loadout but refuse unsupported chemistry without spending charges
+  ---
+  duration_ms: 1.667498
+  type: 'test'
+  ...
+# Subtest: the actual Hunt host shares its native acquisition and firing centre with HUD and the visible caster bore
+ok 6 - the actual Hunt host shares its native acquisition and firing centre with HUD and the visible caster bore
+  ---
+  duration_ms: 3982.355203
+  type: 'test'
+  ...
+# Subtest: native manual shots keep their real bore direction while the laser and acquisition remain off
+ok 7 - native manual shots keep their real bore direction while the laser and acquisition remain off
+  ---
+  duration_ms: 20.070957
+  type: 'test'
+  ...
+# Subtest: native gear uses the real manual net ray and advances its successful gesture only on simulation time
+ok 8 - native gear uses the real manual net ray and advances its successful gesture only on simulation time
+  ---
+  duration_ms: 90.773848
+  type: 'test'
+  ...
+# Subtest: the actual native primary action uses held FPS gear while the classic primary keeps its weapon
+ok 9 - the actual native primary action uses held FPS gear while the classic primary keeps its weapon
+  ---
+  duration_ms: 19.833265
+  type: 'test'
+  ...
+# Subtest: the classic no-aim path retains its existing nearest-target rule
+ok 10 - the classic no-aim path retains its existing nearest-target rule
+  ---
+  duration_ms: 2937.378997
+  type: 'test'
+  ...
+# Subtest: manual FPS input owns the native aim ahead of nearer hidden or rear targets without granting charge or lock
+ok 11 - manual FPS input owns the native aim ahead of nearer hidden or rear targets without granting charge or lock
+  ---
+  duration_ms: 27.41621
+  type: 'test'
+  ...
+# Subtest: a real native plasma shot follows the displayed FPS point from its actual registered muzzle
+ok 12 - a real native plasma shot follows the displayed FPS point from its actual registered muzzle
+  ---
+  duration_ms: 27.526688
+  type: 'test'
+  ...
+# Subtest: native optical zoom changes the displayed ray without moving the post or manufacturing charge
+ok 13 - native optical zoom changes the displayed ray without moving the post or manufacturing charge
+  ---
+  duration_ms: 5.512582
+  type: 'test'
+  ...
+# Subtest: the native FPS HUD reports a genuinely acquired plasma lock, measured range and native suppression
+ok 14 - the native FPS HUD reports a genuinely acquired plasma lock, measured range and native suppression
+  ---
+  duration_ms: 34.362605
+  type: 'test'
+  ...
+# Subtest: movement preserves preparation and performs the command without consuming a charge
+ok 15 - movement preserves preparation and performs the command without consuming a charge
+  ---
+  duration_ms: 101.407531
+  type: 'test'
+  ...
+# Subtest: a hit interrupts the paid application and a reload preserves its exact progress
+ok 16 - a hit interrupts the paid application and a reload preserves its exact progress
+  ---
+  duration_ms: 276.885453
+  type: 'test'
+  ...
+# Subtest: pause freezes a treatment, and Second Wind still spends a separate available charge
+ok 17 - pause freezes a treatment, and Second Wind still spends a separate available charge
+  ---
+  duration_ms: 114.199209
+  type: 'test'
+  ...
+# Subtest: legacy checkpoints load without a treatment and an invalid treatment is rejected
+ok 18 - legacy checkpoints load without a treatment and an invalid treatment is rejected
+  ---
+  duration_ms: 30.586505
+  type: 'test'
+  ...
+# Subtest: latched aim interrupts treatment exactly like physical aim
+ok 19 - latched aim interrupts treatment exactly like physical aim
+  ---
+  duration_ms: 20.48915
+  type: 'test'
+  ...
+# Subtest: a Wristcomp field survey interrupts a paid treatment without losing the dose
+ok 20 - a Wristcomp field survey interrupts a paid treatment without losing the dose
+  ---
+  duration_ms: 91.052732
+  type: 'test'
+  ...
+# Subtest: without the option the legacy state and attack remain unchanged, while selections are frozen and family checked
+ok 21 - without the option the legacy state and attack remain unchanged, while selections are frozen and family checked
+  ---
+  duration_ms: 8.029672
+  type: 'test'
+  ...
+# Subtest: selected melee identities control real startup, range, impact and one hit per swing through cover
+ok 22 - selected melee identities control real startup, range, impact and one hit per swing through cover
+  ---
+  duration_ms: 13.363493
+  type: 'test'
+  ...
+# Subtest: selected casters use their own charge, damage and heat without the historical global heat gate
+ok 23 - selected casters use their own charge, damage and heat without the historical global heat gate
+  ---
+  duration_ms: 8.002025
+  type: 'test'
+  ...
+# Subtest: energy magazines fire immediately and cannot refill through switching or interrupted reloads
+ok 24 - energy magazines fire immediately and cannot refill through switching or interrupted reloads
+  ---
+  duration_ms: 11.820876
+  type: 'test'
+  ...
+# Subtest: spear-gun magazines preserve finite reserves, model identity and physical recovery
+ok 25 - spear-gun magazines preserve finite reserves, model identity and physical recovery
+  ---
+  duration_ms: 9.180727
+  type: 'test'
+  ...
+# Subtest: PHG crossbolts turn in three dimensions only toward a visible aim point while the NECA model stays ballistic
+ok 26 - PHG crossbolts turn in three dimensions only toward a visible aim point while the NECA model stays ballistic
+  ---
+  duration_ms: 2.481588
+  type: 'test'
+  ...
+# Subtest: crossbolt penetration is model specific and stops at cover, while an exhausted reserve never refills on reload
+ok 27 - crossbolt penetration is model specific and stops at cover, while an exhausted reserve never refills on reload
+  ---
+  duration_ms: 27.626495
+  type: 'test'
+  ...
+# Subtest: the sonic model spends energy only on grounded cone attacks and cannot hit through walls or behind the hunter
+ok 28 - the sonic model spends energy only on grounded cone attacks and cannot hit through walls or behind the hunter
+  ---
+  duration_ms: 1.619195
+  type: 'test'
+  ...
+# Subtest: the real sonic and targeting cones follow vertical FPS aim instead of striking ground targets beneath a skyward reticle
+ok 29 - the real sonic and targeting cones follow vertical FPS aim instead of striking ground targets beneath a skyward reticle
+  ---
+  duration_ms: 3.061312
+  type: 'test'
+  ...
+# Subtest: all medical stages fit the existing saved two-phase duration, with no new gameplay timer
+ok 30 - all medical stages fit the existing saved two-phase duration, with no new gameplay timer
+  ---
+  duration_ms: 2.244494
+  type: 'test'
+  ...
+# Subtest: the paid-phase transition is continuous and restoration reproduces the exact frame
+ok 31 - the paid-phase transition is continuous and restoration reproduces the exact frame
+  ---
+  duration_ms: 2.609579
+  type: 'test'
+  ...
+# Subtest: interruption releases presentation, invalid snapshots never create a pose, and input is immutable
+ok 32 - interruption releases presentation, invalid snapshots never create a pose, and input is immutable
+  ---
+  duration_ms: 0.215035
+  type: 'test'
+  ...
+# Subtest: the painful clamp emits exactly once across ordinary steps, pauses, interruption and checkpoint resume
+ok 33 - the painful clamp emits exactly once across ordinary steps, pauses, interruption and checkpoint resume
+  ---
+  duration_ms: 0.260668
+  type: 'test'
+  ...
+# Subtest: feet remain planted and limb lengths stay unchanged throughout treatment in both facings and at three scales
+ok 34 - feet remain planted and limb lengths stay unchanged throughout treatment in both facings and at three scales
+  ---
+  duration_ms: 21.778303
+  type: 'test'
+  ...
+# Subtest: the real grip reaches the injured thigh with the 23-unit tool throughout the clamp, without stretching
+ok 35 - the real grip reaches the injured thigh with the 23-unit tool throughout the clamp, without stretching
+  ---
+  duration_ms: 1.925886
+  type: 'test'
+  ...
+# Subtest: medical anchors mirror with the same skeleton, and reduced motion removes tremor while preserving the action
+ok 36 - medical anchors mirror with the same skeleton, and reduced motion removes tremor while preserving the action
+  ---
+  duration_ms: 0.248394
+  type: 'test'
+  ...
+# Subtest: the clamp returns to the open tray before the drawer closes and the hands release it
+ok 37 - the clamp returns to the open tray before the drawer closes and the hands release it
+  ---
+  duration_ms: 2.588236
+  type: 'test'
+  ...
+# Subtest: the revised return, tray closure and standing transition have no discontinuous pose boundary
+ok 38 - the revised return, tray closure and standing transition have no discontinuous pose boundary
+  ---
+  duration_ms: 1.272238
+  type: 'test'
+  ...
+# Subtest: kit and clamp use balanced canvas transforms and blood opt-out excludes luminous residue
+ok 39 - kit and clamp use balanced canvas transforms and blood opt-out excludes luminous residue
+  ---
+  duration_ms: 0.903662
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11850.615537

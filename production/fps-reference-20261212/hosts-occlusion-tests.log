@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: La barre du canon reprend la charge native connue, sans timer, et conserve le Canvas
+ok 1 - La barre du canon reprend la charge native connue, sans timer, et conserve le Canvas
+  ---
+  duration_ms: 13.277442
+  type: 'test'
+  ...
+# Subtest: Une charge complète ne fabrique ni verrou ni aptitude de canon ; les canaux inconnus disparaissent
+ok 2 - Une charge complète ne fabrique ni verrou ni aptitude de canon ; les canaux inconnus disparaissent
+  ---
+  duration_ms: 4.13206
+  type: 'test'
+  ...
+# Subtest: La réserve basse dégage le rail du footer sans déplacer les autres informations ni modifier la charge
+ok 3 - La réserve basse dégage le rail du footer sans déplacer les autres informations ni modifier la charge
+  ---
+  duration_ms: 1.228745
+  type: 'test'
+  ...
+# Subtest: Réserve basse invalide ou saturée : géométrie bornée et aucune barre dans les informations hautes
+ok 4 - Réserve basse invalide ou saturée : géométrie bornée et aucune barre dans les informations hautes
+  ---
+  duration_ms: 1.362809
+  type: 'test'
+  ...
+# Subtest: Le HUD est déterministe, ne modifie pas le frame gelé et restaure le Canvas
+ok 5 - Le HUD est déterministe, ne modifie pas le frame gelé et restaure le Canvas
+  ---
+  duration_ms: 0.792039
+  type: 'test'
+  ...
+# Subtest: Masque retiré : aucun dessin ; brouillage : alerte seule et aucune télémétrie
+ok 6 - Masque retiré : aucun dessin ; brouillage : alerte seule et aucune télémétrie
+  ---
+  duration_ms: 0.315125
+  type: 'test'
+  ...
+# Subtest: Les valeurs lisibles proviennent du frame ; aucune analyse de cible n'est fabriquée
+ok 7 - Les valeurs lisibles proviennent du frame ; aucune analyse de cible n'est fabriquée
+  ---
+  duration_ms: 0.654767
+  type: 'test'
+  ...
+# Subtest: Les limites et entrées invalides ne produisent ni NaN ni jauge négative ou débordante
+ok 8 - Les limites et entrées invalides ne produisent ni NaN ni jauge négative ou débordante
+  ---
+  duration_ms: 1.012292
+  type: 'test'
+  ...
+# Subtest: Les familles suivent les identités attestées et ne reconnaissent pas un faux nom ressemblant
+ok 9 - Les familles suivent les identités attestées et ne reconnaissent pas un faux nom ressemblant
+  ---
+  duration_ms: 0.752916
+  type: 'test'
+  ...
+# Subtest: Bureau, portrait 390 et densité double : aucune surface de panneau ni texte sur les mains
+ok 10 - Bureau, portrait 390 et densité double : aucune surface de panneau ni texte sur les mains
+  ---
+  duration_ms: 1.300583
+  type: 'test'
+  ...
+# Subtest: Le réticule suit le point réel fourni dans les deux modes, sans recentrage ni acquisition fictive
+ok 11 - Le réticule suit le point réel fourni dans les deux modes, sans recentrage ni acquisition fictive
+  ---
+  duration_ms: 0.815869
+  type: 'test'
+  ...
+# Subtest: Le Canvas est restauré même si le contexte refuse une mesure de texte
+ok 12 - Le Canvas est restauré même si le contexte refuse une mesure de texte
+  ---
+  duration_ms: 0.632136
+  type: 'test'
+  ...
+# Subtest: La réserve haute laisse commandes et mains libres sans déplacer le réticule ni les ancres X
+ok 13 - La réserve haute laisse commandes et mains libres sans déplacer le réticule ni les ancres X
+  ---
+  duration_ms: 3.823212
+  type: 'test'
+  ...
+# Subtest: Réserve saturée ou invalide : pas de débordement ; masque, brouillage et exceptions restent sûrs
+ok 14 - Réserve saturée ou invalide : pas de débordement ; masque, brouillage et exceptions restent sûrs
+  ---
+  duration_ms: 0.843513
+  type: 'test'
+  ...
+# Subtest: Le tri-point exige le laser natif actif et respecte ses trois couleurs, intensité et vrai point
+ok 15 - Le tri-point exige le laser natif actif et respecte ses trois couleurs, intensité et vrai point
+  ---
+  duration_ms: 0.888845
+  type: 'test'
+  ...
+# Subtest: Le triangle et les glyphes reflètent uniquement une acquisition native valide, sans timer
+ok 16 - Le triangle et les glyphes reflètent uniquement une acquisition native valide, sans timer
+  ---
+  duration_ms: 5.792598
+  type: 'test'
+  ...
+# Subtest: Retrait et brouillage suppriment aussi laser, verrouillage et distance ; Canvas restauré
+ok 17 - Retrait et brouillage suppriment aussi laser, verrouillage et distance ; Canvas restauré
+  ---
+  duration_ms: 0.414796
+  type: 'test'
+  ...
+# Subtest: La distance de visée nouvelle prime sur la lecture héritée et null efface une mesure périmée
+ok 18 - La distance de visée nouvelle prime sur la lecture héritée et null efface une mesure périmée
+  ---
+  duration_ms: 1.994908
+  type: 'test'
+  ...
+# Subtest: Les nouvelles lectures respectent insetTop et les mains, sans déplacer réticule ou point verrouillé
+ok 19 - Les nouvelles lectures respectent insetTop et les mains, sans déplacer réticule ou point verrouillé
+  ---
+  duration_ms: 3.126315
+  type: 'test'
+  ...
+# Subtest: Le HUD consomme la même pose figée que le canon sans recalculer centre ou animation
+ok 20 - Le HUD consomme la même pose figée que le canon sans recalculer centre ou animation
+  ---
+  duration_ms: 1.851043
+  type: 'test'
+  ...
+# Subtest: La frontière de lecture partagée contient les valeurs réelles et laisse empiler les alertes
+ok 21 - La frontière de lecture partagée contient les valeurs réelles et laisse empiler les alertes
+  ---
+  duration_ms: 1.336372
+  type: 'test'
+  ...
+# Subtest: the actual footer rectangle reserves backing-store space at both display scales
+ok 22 - the actual footer rectangle reserves backing-store space at both display scales
+  ---
+  duration_ms: 1.439505
+  type: 'test'
+  ...
+# Subtest: wrapped announcements and removal update the reservation from their real rectangles
+ok 23 - wrapped announcements and removal update the reservation from their real rectangles
+  ---
+  duration_ms: 0.481959
+  type: 'test'
+  ...
+# Subtest: hidden and non-overlapping elements do not reserve space and QA snapshots are independent
+ok 24 - hidden and non-overlapping elements do not reserve space and QA snapshots are independent
+  ---
+  duration_ms: 0.257261
+  type: 'test'
+  ...
+# Subtest: the actual FPS frame presents finite native healing progress and clears the tools on interruption
+ok 25 - the actual FPS frame presents finite native healing progress and clears the tools on interruption
+  ---
+  duration_ms: 74.521342
+  type: 'test'
+  ...
+# Subtest: movement preserves preparation and performs the command without consuming a charge
+ok 26 - movement preserves preparation and performs the command without consuming a charge
+  ---
+  duration_ms: 51.324368
+  type: 'test'
+  ...
+# Subtest: a hit interrupts the paid application and a reload preserves its exact progress
+ok 27 - a hit interrupts the paid application and a reload preserves its exact progress
+  ---
+  duration_ms: 181.979791
+  type: 'test'
+  ...
+# Subtest: pause freezes a treatment, and Second Wind still spends a separate available charge
+ok 28 - pause freezes a treatment, and Second Wind still spends a separate available charge
+  ---
+  duration_ms: 66.283377
+  type: 'test'
+  ...
+# Subtest: legacy checkpoints load without a treatment and an invalid treatment is rejected
+ok 29 - legacy checkpoints load without a treatment and an invalid treatment is rejected
+  ---
+  duration_ms: 23.521459
+  type: 'test'
+  ...
+# Subtest: latched aim interrupts treatment exactly like physical aim
+ok 30 - latched aim interrupts treatment exactly like physical aim
+  ---
+  duration_ms: 20.624771
+  type: 'test'
+  ...
+# Subtest: a Wristcomp field survey interrupts a paid treatment without losing the dose
+ok 31 - a Wristcomp field survey interrupts a paid treatment without losing the dose
+  ---
+  duration_ms: 60.77915
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5651.879242

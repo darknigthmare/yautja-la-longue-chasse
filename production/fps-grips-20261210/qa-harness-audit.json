@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "READ_ONLY_AUDIT_FINDINGS_FIXED_BEFORE_FINAL_RUNS",
+  "scope": "Independent review of QA harness; no production runtime or art changes. This is not an artistic or gameplay acceptance.",
+  "findings": [
+    {
+      "id": "released-worn-cannon-excluded",
+      "status": "FIXED",
+      "change": "Collect non-POV cannon presentations independently of the held/released hand-item guard."
+    },
+    {
+      "id": "hands-only-could-pass-object-presentation",
+      "status": "FIXED",
+      "change": "When item layouts exist, require a distinct native-source draw and visible masked-item pixels after the identical-frame control."
+    },
+    {
+      "id": "primary-metadata-did-not-cover-secondary-arm-cut",
+      "status": "FIXED_BEFORE_FINAL_RUNS",
+      "change": "Inspect the actual two projected cut endpoints for each hand, with the existing8px viewport margin, rather than trusting the primary-only coupledPose armExitOutside flag."
+    },
+    {
+      "id": "coupled-attack-could-turn-barrel-away",
+      "status": "FIXED_BEFORE_FINAL_RUNS",
+      "change": "Require targetBeyondMuzzle=true for inspected coupled studies in every selected state, including the central attack phase."
+    },
+    {
+      "id": "l-shaped-cut-had-opaque-corner-between-endpoints",
+      "status": "FIXED_BEFORE_FINAL_RUNS",
+      "change": "Use every actual port.cutBoundary vertex when available, including opaque source corners, rather than only the two exit endpoints."
+    }
+  ],
+  "negativeWitness": {
+    "report": "production/fps-grips-20261210/negative-pov-held-false-01/browser-report.json",
+    "sha256": "8742184b8e660ccd3a9898746a668b9cdabe47458b7c003414bdbf98240effa9",
+    "command": "FPS_GRIPS_HOST=gallery FPS_GRIPS_CASES=weapon:plasma-caster FPS_GRIPS_ACTIONS=released FPS_GRIPS_REQUIRE_NEW_POV=1 FPS_GRIPS_OUTPUT=production/fps-grips-20261210/negative-pov-held-false-01 node scripts/qa-fps-grips-20261210.mjs --preflight",
+    "expectedExitCode": 1,
+    "reportedStatus": "FAIL",
+    "cannonPovCoverageComplete": false,
+    "goalSatisfied": false,
+    "failureCriterion": "lateral/rigid native source cannot pass the unchanged rear/dorsal POV criterion even when hand-item possession is released",
+    "changedInputs": []
+  },
+  "validation": "Targeted ESLint passed after both changes."
+}

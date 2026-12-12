@@ -1,0 +1,47 @@
+{
+  "observedAt": "2026-12-12T08:32:32.096744+00:00",
+  "status": "BOUNDED_COMPOSITION_REVIEW_NOT_CANONICAL_CERTIFICATION",
+  "rawCapturesActuallyViewed": [
+    {
+      "file": "production/fps-reference-20261212/classic-preflight-01/reference-weapon-rifle-classic-reference-4x3-rest-idle-default.png",
+      "sha256": "50126b76f56f3265725e202356c3fb87796dab556210b21559c229d2945457e0"
+    },
+    {
+      "file": "production/fps-reference-20261212/classic-preflight-01/reference-weapon-plasma-caster-classic-reference-4x3-rest-charge-default.png",
+      "sha256": "50c5a79fb101368fc026330d6bb83e5d17550862ff95a1669a5212dc86ca8018"
+    },
+    {
+      "file": "production/fps-reference-20261212/classic-preflight-01/reference-weapon-wristblades-classic-reference-4x3-rest-idle-extended.png",
+      "sha256": "5df86c91f36a91ba7fe88a2862600ff8a6a1303d9f925309a4397b396447df9f"
+    },
+    {
+      "file": "production/fps-reference-20261212/classic-preflight-01/reference-weapon-wristblades-classic-reference-4x3-rest-heal-extended.png",
+      "sha256": "6d50d6fa41e80ec1a0433db0dbe259a33cdaa014dfee5d2fe535373761849f32"
+    },
+    {
+      "file": "production/fps-reference-20261212/classic-preflight-01/reference-weapon-rifle-classic-portrait-tall-rest-idle-default.png",
+      "sha256": "e10f677bb69c2cf1ea5fbb79593e0f6607c5c7e248e6d841b436910a1b88c3dd"
+    },
+    {
+      "file": "production/fps-reference-20261212/classic-preflight-01/reference-weapon-plasma-caster-classic-portrait-tall-rest-charge-default.png",
+      "sha256": "e7638fd82873375ba723be88e9e7e5dcb7e65c6b02966490e007dbf1e6e988c9"
+    }
+  ],
+  "acceptedObservations": [
+    "4:3 rifle has a near rear body, receding barrel and two connected hands around its grips.",
+    "Computer source shows left worn terminal with right manipulating finger; no frontal shoulder-cannon body is painted.",
+    "Wrist blades emerge from their dorsal housing along the fist/forearm, free hand opposite.",
+    "Healing presentation has two held blue tools and continuous forearms; it is only a static input in this gallery.",
+    "Reviewed portrait rifle/computer views contain no internal forearm cut."
+  ],
+  "limits": [
+    "Rifle rear housing and portions of the right fist are cropped by the portrait viewport; full silhouette and all finger details are not qualified.",
+    "The 15 technical checks are not 15 native actions.",
+    "Fixture-only technical labels overlap top HUD readouts in this exploratory capture; the fixture watermark is being moved for later captures.",
+    "New art remains generated-unvalidated; no franchise1:1 certification."
+  ],
+  "technicalReport": "production/fps-reference-20261212/classic-preflight-01/browser-report.json",
+  "technicalChecks": 15,
+  "changedInputs": [],
+  "changedAssets": []
+}

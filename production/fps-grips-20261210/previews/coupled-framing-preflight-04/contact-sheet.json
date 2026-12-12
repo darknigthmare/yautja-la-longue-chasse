@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "kind": "derived-technical-contact-sheet",
+  "file": "production/fps-grips-20261210/previews/coupled-framing-preflight-04/grips.png",
+  "sha256": "36f39decf5d22e70faaead07b600f8ebc184bff7bba4115f1b1944a0f51e63a5",
+  "sourceReport": "production/fps-grips-20261210/coupled-framing-preflight-04/browser-report.json",
+  "sourceReportSha256": "cf9035ba952b5a3bc2561cf3cf417a6f6a149d4239707591adf0c748e534fcfb",
+  "generator": "scripts/qa-fps-grips-contact-sheet-20261210.mjs",
+  "generatorSha256": "d36c65219ca1c28d5bf950dd0f9514d0a8bd5f6a019079cb229771c7d4160cda",
+  "sources": [
+    {
+      "file": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-weapon-rifle-classic-desktop-rest-idle-default.png",
+      "sha256": "41ce073a7a4b0d16763781379d6cbe0d9a56e38449c77f5e7a7c01f339815e91",
+      "selected": "weapon:rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-emissary-neca-rifle-classic-desktop-rest-idle-default.png",
+      "sha256": "4a541ef5108927f6eddc9ba6ace2e4b8f4fcb56805e6c3c9abd5346fbce1154a",
+      "selected": "model:emissary-neca-rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-idle-default.png",
+      "sha256": "85a3d0d8a7aa462a8cee6ff663685fd8efa93ca6971e377a5bf0da4d073f2e49",
+      "selected": "model:wolf-plasma-pistol-avpr",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-weapon-rifle-classic-desktop-rest-attack-default.png",
+      "sha256": "19f2ddf410bc797d79c54b970270d129bce2bb1a5d6e431a3906d47c4d373c8e",
+      "selected": "weapon:rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-emissary-neca-rifle-classic-desktop-rest-attack-default.png",
+      "sha256": "c3d1e01f5a7a15f48c135cb7ca6feee1c7d94346d322347cb87277cd506a0a49",
+      "selected": "model:emissary-neca-rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-wolf-plasma-pistol-avpr-classic-desktop-rest-attack-default.png",
+      "sha256": "f6e95b529b0fbfbcb45439af5ef166eb2608757bdc873fa7bce8b366d0abbeb2",
+      "selected": "model:wolf-plasma-pistol-avpr",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-weapon-rifle-classic-portrait-short-rest-idle-default.png",
+      "sha256": "1c627335212df3894adfecfe4bc9d4d5ff7c39dc051dfee911b8348bb0349003",
+      "selected": "weapon:rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-emissary-neca-rifle-classic-portrait-short-rest-idle-default.png",
+      "sha256": "7fc1c5e81d30c1965f239844d8e7d808671726bac58efbee3303000ddf07ab0c",
+      "selected": "model:emissary-neca-rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-wolf-plasma-pistol-avpr-classic-portrait-short-rest-idle-default.png",
+      "sha256": "6ea6927a37bfb09feb9dafcc0bf37e3f3ce9d68a229a540783de8779b60107ba",
+      "selected": "model:wolf-plasma-pistol-avpr",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-weapon-rifle-classic-portrait-short-rest-attack-default.png",
+      "sha256": "e0e784479f03f752d794b6a3e429383b2015ed110e559dfad47373e004b0a558",
+      "selected": "weapon:rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-emissary-neca-rifle-classic-portrait-short-rest-attack-default.png",
+      "sha256": "76298bc99172c3ad332cf14897c461fceaf758182a60d3e0a82d06bcf8bd9f8c",
+      "selected": "model:emissary-neca-rifle",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    },
+    {
+      "file": "production/fps-grips-20261210/coupled-framing-preflight-04/grip-model-wolf-plasma-pistol-avpr-classic-portrait-short-rest-attack-default.png",
+      "sha256": "1201d5f7f3b8aa86bd7a35fb653093368cc4675d1db1826af24088a5e2b102ad",
+      "selected": "model:wolf-plasma-pistol-avpr",
+      "family": "classic",
+      "requestedState": "default",
+      "scope": "Raw static shared-renderer presentation. A specialized role, a source contact or a loaded image is not anatomical/artistic1:1 certification."
+    }
+  ],
+  "scope": "Unmodified raw captures resized without aspect-ratio distortion in a labelled comparison sheet. Not new game art, played attacks, ownership, or artistic certification."
+}

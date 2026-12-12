@@ -1,0 +1,14 @@
+npm run typecheck
+
+> yautja-la-longue-chasse@1.0.0 typecheck
+> tsc --noEmit
+
+app/game/fps/fpsHandsV1.ts(179,15): error TS2352: Conversion of type '({ x: number; y: number; scale: number; } | null)[]' to type '[{ x: number; y: number; }, { x: number; y: number; }]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Target requires 2 element(s) but source may have fewer.
+app/game/fps/fpsHandsV1.ts(287,23): error TS2352: Conversion of type '{ x: number; y: number; scale: number; }[]' to type '[{ x: number; y: number; }, { x: number; y: number; }]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Target requires 2 element(s) but source may have fewer.
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

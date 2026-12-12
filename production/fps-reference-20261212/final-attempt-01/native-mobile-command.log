@@ -1,0 +1,9 @@
+{"executable":"/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","args":["scripts/qa-fps-reference-20261212.mjs"],"envOverrides":{"FPS_REFERENCE_MODE":"mobile","FPS_REFERENCE_HOST":"native","FPS_REFERENCE_OUTPUT":"production/fps-reference-20261212/final/native-mobile"}}
+Technical local route (only while this process runs): http://127.0.0.1:42611/
+PASS native mobile selects the owned cannon and actually paints the offscreen-cannon wrist-computer composition
+PASS actual H input at full native health admits no treatment, spends no charge and paints no false healing pose
+PASS real native aim hold advances the native charge and matching HUD rail
+PASS actual pause cancels the real active native charge and freezes time; the HUD rail follows its zero owner
+PASS primary click emits a paid real projectile; releasing native aim clears both charge owner and rail
+PASS native movement entered the real stationary hostile reach, incurred actual damage and retreated
+PASS actual H treatment owns both healing-tool poses, consumes at the native application phase and completes real healing
