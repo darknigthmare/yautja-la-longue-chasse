@@ -3,16 +3,16 @@
   "asOf": "2026-12-12",
   "mainCommit": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
   "integrationBase": "b4d823e22afa80134b1e4e5758f94f4acac0135e",
-  "scope": "Dix lots de suivi sur la composition #328, complétée par les reprises #317, #322 et #329 et les travaux du 12 décembre. Le registre R7 compte 246 exigences dont 18 partielles et 228 non implémentées. Qualification commune en attente.",
+  "scope": "Dix lots de suivi sur la composition #328, les reprises #317, #322, #323 et #329 et les travaux du 12 décembre. Le registre R7 compte 246 exigences dont 18 partielles et 228 non implémentées. Qualification commune en attente.",
   "lots": [
     {
       "id": "SYS06-R1-01/02/04/05/06",
       "priority": "P0",
       "title": "Rappel du pack et responsabilité",
       "state": "partially-implemented",
-      "delivered": "Sur les six sorties, rappeler le jeune à portée au premier tour d’alerte. Le tribunal distingue sa désobéissance des ordres du meneur. Quatre sources de campagne, copies et réfutations ciblées sont prises en compte.",
-      "verification": "Au Pantanal, comparer un rappel à temps et deux tours sans intervenir. Vérifier le verdict, une écriture refusée et la lecture d’un dossier antérieur.",
-      "remaining": "La transmission aux autorités et les autres compagnons restent ouverts. Les contradictions ciblées utilisent des cas préparés. Le dossier historique sans origine garde son interprétation.",
+      "delivered": "Sur les six sorties, rappeler le jeune au premier tour d’alerte. Le tribunal distingue sa désobéissance des ordres du meneur. En chasse, chaque constat conserve l’état des capteurs du masque au moment des faits.",
+      "verification": "Au Pantanal, comparer un rappel et deux tours sans intervenir. En chasse, comparer les relevés avant et après déconnexion des capteurs. Vérifier la reprise et un ancien rapport.",
+      "remaining": "Les autres compagnons et la transmission aux autorités restent ouverts. Le ciblage des contradictions utilise des cas préparés. Seuls les rapports anciens sans état des capteurs consultent la tenue au règlement.",
       "evidence": "docs/campagne/approfondissement-systemique-20261207/SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md"
     },
     {
@@ -51,8 +51,8 @@
       "title": "Les dix tenues de guet",
       "state": "implemented-ci-pending",
       "delivered": "Dans chacun des dix villages, la veilleuse de l’ouest change de tenue après confirmation du rapport du trajet courant. Les dix images existantes conservent leurs pixels et leurs pivots de semelle.",
-      "verification": "Comparer le poste avant et après le rapport au pisteur. Recharger le trajet, puis en commencer un autre. Simuler un chargement d’image impossible.",
-      "remaining": "Une vérification visuelle de chaque pose et des variantes en situation reste nécessaire.",
+      "verification": "Ouvrir /dev?lieu=dev-regional-watch et choisir un clan. Revoir l’attente, puis confirmer le rapport. Comparer les tenues au même poste et répéter pour les dix clans.",
+      "remaining": "L’essai isolé ne modifie pas la campagne. Vérifier séparément le trajet naturel, le rechargement du rapport et la revue visuelle des poses.",
       "evidence": "docs/campagne/VEILLE_REGIONALE_20261212.md"
     },
     {
@@ -98,11 +98,11 @@
     {
       "id": "DEV-CATALOGUE",
       "priority": "P1",
-      "title": "Accès de test et retour à la fiche",
+      "title": "Vue à la première personne et essais sur /dev",
       "state": "implemented-ci-pending",
-      "delivered": "La page /dev réunit 48 fiches et 23 jalons. Le retour après un essai restitue le focus à la fiche choisie.",
-      "verification": "Chercher un chantier, ouvrir son accès et revenir au clavier. Vérifier les filtres, le focus et les documents associés.",
-      "remaining": "Les fiches de campagne conservent leurs conditions de progression. Un lien de référence ne lance pas une scène jouable.",
+      "delivered": "Les 48 fiches et les 23 jalons restent accessibles. La fiche FPS ouvre la chasse sur Vey et la parure. Les vues Classic, AvP et Feral disposent chacune de treize poses de référence.",
+      "verification": "Chercher FPS et ouvrir les deux accès de la fiche. Comparer les cadrages en mouvement et à l’affût. Contrôler le sol au demi-tour puis vérifier le focus et le filtre au retour sur /dev.",
+      "remaining": "Les autres modèles utilisent le rendu par couches. Le cadrage en portrait et les surfaces interprétées demandent encore une revue artistique.",
       "evidence": "app/dev/recent-additions.ts"
     }
   ],
@@ -201,15 +201,16 @@
     },
     {
       "id": "#323",
-      "title": "FPS fixe et mobile · prises en main, ordinateur de poignet et charge du canon",
-      "head": "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8",
+      "title": "FPS fixe et mobile · Burner patiné, 39 vues, prises en main et sol en perspective",
+      "head": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
       "state": "open",
       "draft": true,
       "base": "main",
       "baseHead": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/323",
-      "composition": "La composition initiale intègre 30434043. Les évolutions FPS postérieures restent distinctes.",
-      "initialCompositionHead": "304340431fb143bdad4a5c0a8c1d98c317162744"
+      "composition": "La reprise complète de 0332dcdf et son complément f8f9f64e sont inclus. Les poses et la projection au sol demandent une nouvelle vérification commune.",
+      "initialCompositionHead": "304340431fb143bdad4a5c0a8c1d98c317162744",
+      "integratedHead": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe"
     },
     {
       "id": "#322",
@@ -333,21 +334,26 @@
     }
   ],
   "limits": [
-    "La source applicative examinée est f6c2a6e512cf5d361515c3fd6f7f1b3d8bd53aa0. Les colonnes de vérification décrivent les contrôles à reproduire sur cette composition. Aucun résultat de branche n’est transféré.",
-    "Les cinq guides du 12 décembre dans /dev renvoient à 639efbb9c38437f2fcedf45879dbd5f39a8c9b42. Le catalogue de 48 fiches et les 23 jalons relèvent de la source applicative. Le classeur et le CSV révisé sont publiés séparément de cette source.",
+    "La source examinée est db2f62e9cf5d7e3929460803052d20fdfab2b028. Les colonnes de vérification décrivent les contrôles à reproduire sur cette composition. Aucun résultat de branche n’est transféré.",
+    "Cinq guides de /dev sont épinglés à 639efbb9. La fiche FPS renvoie à f8f9f64e. Les précisions sur les capteurs du masque figurent dans le chapitre SYS06 de la source examinée.",
+    "La reprise FPS de 0332dcdf, issue de #323, comprend 26 PNG. Douze planches et deux images isolées fournissent 98 cellules de prise et 158 liaisons. Douze autres images représentent des poses de référence.",
+    "La suite f8f9f64e fournit 30 poses nouvelles. Avec les neuf conservées, 39 vues restent actives, soit treize par famille Classic, AvP et Feral. Une image de sol s’ajoute à ces poses. Voir docs/MODE_FPS_YAUTJA.md.",
+    "Les vues classic-rifle.png, avp-rifle.png et feral-rifle.png sont conservées dans le dossier historique reference-v1. Les trois poses du Burner les remplacent dans le registre actif. Les 14 images de prises, les 39 poses et le sol représentent 54 PNG distincts dans ce périmètre.",
+    "Le catalogue /dev conserve 48 fiches et 23 jalons. Vingt jalons concernent des versions intégrées. Les évolutions de #319, #330 et #331 restent à rapprocher de la composition.",
+    "Le tribunal traite les copies comme l’original qu’elles citent. Une réfutation ciblée écarte cet original et ses copies sans effacer les autres observations. La déconnexion du masque interrompt le relevé même si la coque est encore portée.",
     "Le registre R7 contient 139 P0, 79 P1 et 28 P2. Ses 18 exigences partielles comprennent 17 P0 et une P1. Pour les lots sans identifiant R7, la priorité sert de repère de suivi.",
     "Depuis b4d823e2, douze statuts passent à partiel. Cinq concernent le tribunal, cinq la carrière et deux le service physique déjà documenté sur af42bd38. Les cinq lignes radio et l’ajournement SYS06-R1-07 étaient déjà partiels.",
     "La feuille Bible R7 reprend les 246 lignes du CSV source, sans modification de l’ordre, des priorités ni des critères. Un lot peut concerner plusieurs lignes et une même ligne peut demander plusieurs livraisons.",
-    "La feuille Branches et PR décrit les têtes observées au 2026-12-12T10:41:01Z. Le contenu de chaque tête peut évoluer après ce relevé. La présence d’une ligne ne signifie ni fusion ni qualification.",
+    "La feuille Branches et PR décrit les têtes observées au 2026-12-12T11:03:09Z. Une entrée du suivi ne signifie ni fusion dans main ni qualification commune.",
     "Les archives production/historique-bible-continuation/b4d823e2/ et af42bd38/ conservent les huit lots d’origine et la composition intermédiaire de dix lots avec leurs propres CSV, JSON et classeurs.",
     "Le classeur historique d’af42bd38 précède son contrôle ciblé du 11 décembre, exécution GitHub Actions 48721690295. Ce contrôle concerne uniquement cette source.",
-    "Les nouveaux tests Node, les recettes navigateur, le typage, le lint et le contrôle du paquet commun restent à confirmer. L’inventaire d’exécution demande une revue séparée.",
+    "Les 4 963 entrées déclarées pour les ressources de qualification sont distinctes de l’inventaire d’exécution, encore en attente. Les suites Node, les essais navigateur, le typage, le lint et le paquet commun restent à confirmer.",
     "Le contrôle des fichiers et des pivots des dix tenues et du schéma clinique reste distinct de l’examen artistique humain. La fidélité visuelle 1:1 reste à valider."
   ],
-  "reviewedAtUtc": "2026-12-12T10:47:09Z",
-  "codeCheckpoint": "f6c2a6e512cf5d361515c3fd6f7f1b3d8bd53aa0",
-  "devCheckpoint": "f6c2a6e512cf5d361515c3fd6f7f1b3d8bd53aa0",
-  "sourcePRsAsOfUtc": "2026-12-12T10:41:01Z",
+  "reviewedAtUtc": "2026-12-12T11:11:31Z",
+  "codeCheckpoint": "db2f62e9cf5d7e3929460803052d20fdfab2b028",
+  "devCheckpoint": "db2f62e9cf5d7e3929460803052d20fdfab2b028",
+  "sourcePRsAsOfUtc": "2026-12-12T11:03:09Z",
   "bibleRegistry": {
     "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv",
     "tasks": 246,
@@ -362,7 +368,7 @@
     }
   },
   "qualification": {
-    "sourceCommit": "f6c2a6e512cf5d361515c3fd6f7f1b3d8bd53aa0",
+    "sourceCommit": "db2f62e9cf5d7e3929460803052d20fdfab2b028",
     "targetedRunId": null,
     "targetedJobId": null,
     "testsPassed": null,
@@ -374,7 +380,8 @@
     "freshPublishingWorkbookNodeCheck": "PENDING_EXACT_PUBLISHING_HEAD_CI",
     "runtimeInventory": "pending",
     "allBiblePointsClosed": false,
-    "artworkCertified": false
+    "artworkCertified": false,
+    "declaredSourceInputCount": 4963
   },
   "archives": [
     {
@@ -392,6 +399,51 @@
       "registryBlob": "af17068cf0459e26101f760f3ecfe476eaf8045e"
     }
   ],
-  "codeTree": "164d975a018015b6ec8bc969003b2f4c185d29c0",
-  "devGuidesCheckpoint": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42"
+  "codeTree": "5812c8e29ccc95d55b77f19df8696ebcd683f33c",
+  "devGuidesCheckpoint": "639efbb9c38437f2fcedf45879dbd5f39a8c9b42",
+  "fps": {
+    "checkpoint": "0332dcdfbfc5d1f993d9569f13a147b2b9fed5b8",
+    "originalPng": 26,
+    "gripImages": 14,
+    "gripSheets": 12,
+    "individualGripImages": 2,
+    "gripCells": 98,
+    "gripBindings": 158,
+    "initialReferencePoses": 12,
+    "latestHead": "f8f9f64e534a2c87f97cf7a6aa39db0001e721fe",
+    "latestIncluded": true,
+    "activeReferencePoses": 39,
+    "newPoses": 30,
+    "retainedPoses": 9,
+    "historicalOnly": [
+      "/game/assets/fps/reference-v1/classic-rifle.png",
+      "/game/assets/fps/reference-v1/avp-rifle.png",
+      "/game/assets/fps/reference-v1/feral-rifle.png"
+    ],
+    "referencePosesByFamily": {
+      "classic": 13,
+      "avp": 13,
+      "feral": 13
+    },
+    "groundTexture": "/game/assets/fps/terrain-v1/surface.png",
+    "registeredGripsPosesAndGroundFiles": 54,
+    "registeredGripsPosesAndGroundBytes": 98188016,
+    "referenceRegister": "app/game/data/fpsReferenceViewmodelsV1.json",
+    "gripRegister": "app/game/data/fpsGripHandArtV1.json"
+  },
+  "devCatalogue": {
+    "entries": 48,
+    "milestones": 23,
+    "regionalWatch": "/dev?lieu=dev-regional-watch",
+    "clans": 10,
+    "fpsAccess": [
+      "Vey",
+      "Parure"
+    ],
+    "branchMilestones": [
+      319,
+      330,
+      331
+    ]
+  }
 }
