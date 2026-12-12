@@ -51,3 +51,18 @@ et reçoit les objets du lieu.
 
 Défaut vu et laissé : la cour du centre commercial (6.1) reste vide sur la capture ; l'aéroport (4.16), la marina (4.12),
 l'église (7.3) et le ranch (14.3) ont été capturés mais pas regardés.
+
+## Quatrième passe : espacement des objets
+
+Vu à l'aéroport (4.16) et au ranch (14.3) : un car posé sur une voiture et deux fourgons, une charrette dans une voiture
+(un objet par tuile de 2 m, mais un car fait 10 m). Règle ajoutée dans `islesPropsV1.ts` : jamais deux objets tirés sur
+des tuiles voisines, rien à moins de deux tuiles d'un objet long (car, camion, conteneur, barque…).
+
+| Fichier | Ce qu'on y voit |
+|---|---|
+| `airport-4.16-spaced.png` | même cadrage après la règle : plus aucun chevauchement ; moins d'objets qu'avant |
+| `ranch-14.3-spaced.png` | même cadrage après la règle : plus aucun chevauchement |
+
+Test : `tests/isles-places-v1.test.mjs`, « two drawn props never stand on neighbouring tiles » (cinq lieux).
+Les captures des passes précédentes datent d'avant cette règle : les lieux y sont un peu plus chargés qu'ils ne le sont maintenant.
+Lampadaires et feux gardent leur pas fixe et peuvent encore toucher un objet voisin (non corrigé).

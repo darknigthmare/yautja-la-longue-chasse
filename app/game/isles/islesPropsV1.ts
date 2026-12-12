@@ -82,9 +82,37 @@ export function islesPropsAllowedV1(rules: IslesPropRulesV1, islandId: string, s
     ...(place?.walk ?? []), ...(stamp && !set?.ownOnly ? [...(rules.walk?.props ?? []), "traffic-light" as const] : []), "lamp"]);
 }
 
+/** Props set at a steady step, not drawn: they keep their place whatever stands beside them. */
+const FIXED_PROPS: ReadonlySet<IslesPropKindV1> = new Set<IslesPropKindV1>(["lamp", "traffic-light"]);
+/** Props longer than two tiles: they need two clear tiles around them, the others one. */
+const LONG_PROPS: ReadonlySet<IslesPropKindV1> = new Set<IslesPropKindV1>(["bus", "school-bus", "truck", "container", "boat", "pipe-stack", "canoe", "fallen-log"]);
+
+/** Share of the tiles able to hold a long prop that do hold one when the draw gives it: the neighbours of such a tile stay empty. */
+const LONG_SLOT_SHARE = 0.5;
+/** No tile within `reach` has a lower draw than this one. */
+function lowestAroundV1(tx: number, tz: number, seed: number, reach: number): boolean {
+  const own = hash(tx, tz, seed + 811);
+  for (let dz = -reach; dz <= reach; dz++) for (let dx = -reach; dx <= reach; dx++) if ((dx || dz) && hash(tx + dx, tz + dz, seed + 811) < own) return false;
+  return true;
+}
+/** A tile where a long prop may stand: the lowest draw two tiles around, one time in two. */
+const longSlotV1 = (tx: number, tz: number, seed: number): boolean => hash(tx, tz, seed + 977) < LONG_SLOT_SHARE && lowestAroundV1(tx, tz, seed, 2);
+
 /** Prop standing on a tile of open ground, or null. Never on a road itself, so that roads stay clear; in a town grid the
- * carriageway takes parked vehicles only, the pavement its furniture, and the corners of the junctions their signals. */
+ * carriageway takes parked vehicles only, the pavement its furniture, and the corners of the junctions their signals.
+ * Drawn props keep their distance (a bus is 10 m long, a tile 2 m): never two on neighbouring tiles, and nothing within
+ * two tiles of a long one. A long prop stands only on a long slot, and a small one gives way to any slot two tiles away. */
 export function islesPropAtV1(rules: IslesPropRulesV1, ctx: IslesPropContextV1): IslesPropKindV1 | null {
+  const prop = propDrawV1(rules, ctx);
+  if (!prop || FIXED_PROPS.has(prop)) return prop;
+  const {tx, tz, seed} = ctx;
+  if (LONG_PROPS.has(prop)) return longSlotV1(tx, tz, seed) ? prop : null;
+  if (!lowestAroundV1(tx, tz, seed, 1)) return null;
+  for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) if (Math.max(Math.abs(dx), Math.abs(dz)) === 2 && longSlotV1(tx + dx, tz + dz, seed)) return null;
+  return prop;
+}
+
+function propDrawV1(rules: IslesPropRulesV1, ctx: IslesPropContextV1): IslesPropKindV1 | null {
   const set = rules.islands[ctx.islandId];
   if (!set || ctx.roadEdge <= 0) return null;
   const {tx, tz, seed} = ctx, r = hash(tx, tz, seed + 811), choice = hash(tz, tx, seed + 823);

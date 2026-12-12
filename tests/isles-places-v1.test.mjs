@@ -118,3 +118,21 @@ test('places carry their own props: a school, a farm, a harbour, warehouses, a s
   const ashgrove = counts(around('1N.4'));
   for (const prop of ['car', 'taxi', 'traffic-light', 'street-tree', 'bus-stop']) assert.equal(ashgrove[prop] ?? 0, 0, prop + ' dans la ville abandonnée');
 });
+
+test('two drawn props never stand on neighbouring tiles, and a long one keeps two tiles clear', () => {
+  const FIXED = new Set(['lamp', 'traffic-light']), LONG = new Set(['bus', 'school-bus', 'truck', 'container', 'boat', 'pipe-stack', 'canoe', 'fallen-log']);
+  for (const id of ['4.16', '14.3', '5.2', '6.6', '2.5']) {
+    const tiles = around(id, 60), at = new Map(tiles.map(t => [t.x + ':' + t.z, t]));
+    let drawn = 0;
+    for (const t of tiles) {
+      if (!t.prop || FIXED.has(t.prop)) continue;
+      drawn++;
+      const reach = LONG.has(t.prop) ? 2 : 1;
+      for (let dz = -reach; dz <= reach; dz++) for (let dx = -reach; dx <= reach; dx++) {
+        const other = (dx || dz) && at.get((t.x + dx) + ':' + (t.z + dz));
+        if (other && other.prop && !FIXED.has(other.prop)) assert.fail(id + ' : ' + t.prop + ' contre ' + other.prop + ' en ' + t.x + ',' + t.z);
+      }
+    }
+    assert.ok(drawn > 20, id + ' reste meublé : ' + drawn);
+  }
+});
