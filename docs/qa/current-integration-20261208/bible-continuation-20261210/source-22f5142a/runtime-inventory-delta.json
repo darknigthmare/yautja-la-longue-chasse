@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "22f5142a64cd33698c63605ebce2a42d374b4e1a",
+  "base": {
+    "sha256": "078f0977195955ffed154eb1868c9e8dc0d9c71878bfd8a4c82688a4a3174b51",
+    "bytes": 1739019,
+    "files": 8993
+  },
+  "candidate": {
+    "sha256": "4dd857f7916f4fdd3adfa8933baf45d36991df50afcb3a20086a604893c03e56",
+    "gitBlob": "11af827047d085f7e4a925be8da10616cea3d993",
+    "bytes": 1739019,
+    "files": 8993,
+    "entryBytes": 3613762082
+  },
+  "unchangedCount": 8991,
+  "added": [],
+  "changed": [
+    {
+      "before": {
+        "path": "production/modular-weapons-20261207/gameplay/model-register.md",
+        "bytes": 21574,
+        "sha256": "7934eb9bdd740582113d3bc440934c228ab32d4a73b8e911ffa4b7fe14dc8570"
+      },
+      "after": {
+        "path": "production/modular-weapons-20261207/gameplay/model-register.md",
+        "bytes": 21574,
+        "sha256": "138e3a5c0569c69a6fdc55724ddc950f4239c80a8b84f384842dffc09e128c1b"
+      }
+    },
+    {
+      "before": {
+        "path": "production/modular-weapons-20261207/gameplay/profiles.json",
+        "bytes": 759118,
+        "sha256": "4f83e62eb40e2d5b144acf5997e6810b05f4187ffb994aedc4957f8a02302041"
+      },
+      "after": {
+        "path": "production/modular-weapons-20261207/gameplay/profiles.json",
+        "bytes": 782734,
+        "sha256": "fdf11f9748d4ddd3095a28f43b372387e569af1f2197ac66b7c971e606ef039e"
+      }
+    }
+  ],
+  "removed": []
+}

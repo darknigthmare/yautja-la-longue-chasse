@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 8993,
-  "bytes": 3613738466,
+  "bytes": 3613762082,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -23211,12 +23211,12 @@
     {
       "path": "production/modular-weapons-20261207/gameplay/model-register.md",
       "bytes": 21574,
-      "sha256": "7934eb9bdd740582113d3bc440934c228ab32d4a73b8e911ffa4b7fe14dc8570"
+      "sha256": "138e3a5c0569c69a6fdc55724ddc950f4239c80a8b84f384842dffc09e128c1b"
     },
     {
       "path": "production/modular-weapons-20261207/gameplay/profiles.json",
-      "bytes": 759118,
-      "sha256": "4f83e62eb40e2d5b144acf5997e6810b05f4187ffb994aedc4957f8a02302041"
+      "bytes": 782734,
+      "sha256": "fdf11f9748d4ddd3095a28f43b372387e569af1f2197ac66b7c971e606ef039e"
     },
     {
       "path": "production/modular-weapons-20261207/next-wave-gameplay.md",

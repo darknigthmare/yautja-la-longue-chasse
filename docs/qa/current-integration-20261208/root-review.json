@@ -1,25 +1,25 @@
 {
   "schemaVersion": 2,
   "status": "INCREMENTAL_BYTE_REVIEW_PASS",
-  "reviewedAtUtc": "2026-12-12T23:30:00Z",
-  "sourceCommit": "0668d36bbf18090078a652e3e6099b0c916fc602",
-  "sourceTree": "11c78f0d22368ad4e64ee24e93eabed5c14ea076",
-  "workflowRunId": 49030522503,
-  "jobId": 150813161416,
-  "artifactId": 16642010238,
+  "reviewedAtUtc": "2026-12-12T23:15:00Z",
+  "sourceCommit": "22f5142a64cd33698c63605ebce2a42d374b4e1a",
+  "sourceTree": "40e7290bde0a4e92ac71684353851b78ac85460e",
+  "workflowRunId": 49037089937,
+  "jobId": 150834419004,
+  "artifactId": 16643921496,
   "candidate": {
     "files": 8993,
-    "entryBytes": 3613738466,
+    "entryBytes": 3613762082,
     "bytes": 1739019,
-    "sha256": "078f0977195955ffed154eb1868c9e8dc0d9c71878bfd8a4c82688a4a3174b51",
-    "gitBlob": "e8d44238d1a545fdabcdeb5077560a8c234880c0"
+    "sha256": "4dd857f7916f4fdd3adfa8933baf45d36991df50afcb3a20086a604893c03e56",
+    "gitBlob": "11af827047d085f7e4a925be8da10616cea3d993"
   },
   "officialProducer": {
     "name": "scripts/snapshot-runtime-v113.mjs",
     "exitCode": 0,
     "reproducedByOfficialProgram": true,
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0668d36b/generator-receipt.json"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-22f5142a/generator-receipt.json"
   },
   "checks": [
     {
@@ -31,11 +31,11 @@
       "result": "PASS"
     },
     {
-      "name": "Every changed path is in git diff 5901a495..0668d36b (tests/hunt-face-actor-lifecycle-v283.test.mjs, tests/phg-produced-arsenal-v275.test.mjs)",
+      "name": "Every changed path is in git diff 0668d36b..22f5142a (production/modular-weapons-20261207/gameplay/model-register.md, production/modular-weapons-20261207/gameplay/profiles.json)",
       "result": "PASS"
     },
     {
-      "name": "Bytes and SHA-256 of the 2 changed files recomputed from a checkout of 0668d36b",
+      "name": "Bytes and SHA-256 of the 2 changed files recomputed from a checkout of 22f5142a",
       "result": "PASS"
     }
   ],
@@ -45,5 +45,5 @@
     "The QA files of the previous admission are in the git diff and outside the inventory scope.",
     "The value the committed-inventory gate reports in the other jobs of this head was not read for this review."
   ],
-  "previousReview": "bible-continuation-20261210/previous-current-5901a495/root-review.json"
+  "previousReview": "bible-continuation-20261210/previous-current-0668d36b/root-review.json"
 }

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "status": "INCREMENTAL_BYTE_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-12T23:30:00Z",
+  "sourceCommit": "0668d36bbf18090078a652e3e6099b0c916fc602",
+  "sourceTree": "11c78f0d22368ad4e64ee24e93eabed5c14ea076",
+  "workflowRunId": 49030522503,
+  "jobId": 150813161416,
+  "artifactId": 16642010238,
+  "candidate": {
+    "files": 8993,
+    "entryBytes": 3613738466,
+    "bytes": 1739019,
+    "sha256": "078f0977195955ffed154eb1868c9e8dc0d9c71878bfd8a4c82688a4a3174b51",
+    "gitBlob": "e8d44238d1a545fdabcdeb5077560a8c234880c0"
+  },
+  "officialProducer": {
+    "name": "scripts/snapshot-runtime-v113.mjs",
+    "exitCode": 0,
+    "reproducedByOfficialProgram": true,
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0668d36b/generator-receipt.json"
+  },
+  "checks": [
+    {
+      "name": "Candidate bytes, SHA-256 and git blob recomputed from the downloaded artifact equal the values of the generator receipt and of its reproduction log",
+      "result": "PASS"
+    },
+    {
+      "name": "Row comparison against the previously admitted inventory: 2 changed, 0 added, 0 removed, 8991 identical",
+      "result": "PASS"
+    },
+    {
+      "name": "Every changed path is in git diff 5901a495..0668d36b (tests/hunt-face-actor-lifecycle-v283.test.mjs, tests/phg-produced-arsenal-v275.test.mjs)",
+      "result": "PASS"
+    },
+    {
+      "name": "Bytes and SHA-256 of the 2 changed files recomputed from a checkout of 0668d36b",
+      "result": "PASS"
+    }
+  ],
+  "notCovered": [
+    "The 8991 unchanged rows were not re-hashed locally; they rely on the previous reviews and on the official generator run.",
+    "No independent reconstruction of the whole inventory outside the official generator.",
+    "The QA files of the previous admission are in the git diff and outside the inventory scope.",
+    "The value the committed-inventory gate reports in the other jobs of this head was not read for this review."
+  ],
+  "previousReview": "bible-continuation-20261210/previous-current-5901a495/root-review.json"
+}
