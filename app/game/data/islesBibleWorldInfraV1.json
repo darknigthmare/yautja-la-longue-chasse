@@ -1,0 +1,156 @@
+{
+ "version": 1,
+ "source": "docs/campagne/ISLES_MONDE_VIVANT_20261128.md, sections 3 (routes), 4.2 (hauteurs bâties), 10 (état) et 13 (souterrains) ; ISLES_ARCHIPEL_ZONES_20261128.md, sections 1.4 et 19.3 ; réponses du propriétaire du 13 décembre 2026 : 36 (tracé par type), 37 (détail lointain et lumières de nuit), 38 (souterrains : aligner la Bible et compléter), 40 (cheminées de Steelwater visibles de loin, grimpables).",
+ "note": "Données additionnelles lues par app/game/isles/islesBibleWorldInfraV1.ts. Distances en mètres, heures de 0 à 24, angles en degrés.",
+ "routes": {
+  "note": "Tracé propre à chaque type de route de `roadTypes` (islesLivingWorldV1.json). `trace` : straight (droit), meander (courbes douces), grid (rues à angle droit), elbow (tronçons à 45°, pontons), switchback (lacets dès que la pente dépasse `maxGradePct`). `meander` = écart latéral maximal ; `wave` = longueur d’une courbe ; `segment` = pas d’échantillonnage ; `lampEvery` = un lampadaire tous les n mètres (0 : aucun).",
+  "types": {
+   "highway": {"trace": "meander", "meander": 40, "wave": 1600, "segment": 80, "maxGradePct": 5, "lampEvery": 60},
+   "road": {"trace": "meander", "meander": 70, "wave": 700, "segment": 40, "maxGradePct": 9, "lampEvery": 0},
+   "street": {"trace": "grid", "meander": 0, "wave": 0, "segment": 20, "maxGradePct": 12, "lampEvery": 28},
+   "track": {"trace": "meander", "meander": 110, "wave": 380, "segment": 24, "maxGradePct": 14, "lampEvery": 0},
+   "trail": {"trace": "switchback", "meander": 26, "wave": 120, "segment": 10, "maxGradePct": 22, "lampEvery": 0},
+   "rail": {"trace": "meander", "meander": 30, "wave": 2400, "segment": 80, "maxGradePct": 3, "lampEvery": 0},
+   "metro": {"trace": "grid", "meander": 0, "wave": 0, "segment": 40, "maxGradePct": 4, "lampEvery": 0},
+   "boardwalk": {"trace": "elbow", "meander": 0, "wave": 0, "segment": 6, "maxGradePct": 0, "lampEvery": 18},
+   "bridge": {"trace": "straight", "meander": 0, "wave": 0, "segment": 40, "maxGradePct": 4, "lampEvery": 40},
+   "ford": {"trace": "straight", "meander": 0, "wave": 0, "segment": 20, "maxGradePct": 0, "lampEvery": 0}
+  }
+ },
+ "far": {
+  "note": "Détail lointain : au-delà des 3 zones chargées (192 m), le monde est échantillonné de plus en plus large. `step` = une tuile sur n ; `minHeight` = hauteur minimale d’un bâti gardé ; au-delà du dernier anneau, seuls les repères restent (sommets, tours, cheminées, phares), jusqu’à l’horizon géométrique. `horizonFactor` : mètres d’horizon par racine de mètre de hauteur.",
+  "rings": [
+   {"id": "proche", "to": 192, "step": 1, "minHeight": 0, "keeps": "tout : tuiles, objets, gens, faune"},
+   {"id": "moyen", "to": 900, "step": 4, "minHeight": 6, "keeps": "relief, eau, routes larges, bâtiments, bosquets en masses"},
+   {"id": "loin", "to": 3500, "step": 16, "minHeight": 20, "keeps": "relief, côtes, grands bâtiments, lumières"},
+   {"id": "horizon", "to": 14000, "step": 64, "minHeight": 40, "keeps": "silhouettes des îles, repères, lumières des repères"}
+  ],
+  "landmarkMinHeight": 30, "horizonFactor": 3570, "eyeHeight": 2, "nightLitFactor": 1, "nightUnlitFactor": 0.25
+ },
+ "lights": {
+  "note": "Lumières de nuit (notes, « à la tombée de la nuit, déclencher l’allumage des lumières »). `from`/`to` : heures d’allumage et d’extinction (`dusk`/`dawn` = crépuscule et aube) ; `late` = part qui reste allumée après `to` ; `blink` = période d’un clignotement en secondes ; `turn` = période d’un tour de faisceau et `beam` = sa largeur ; `range` = portée de vue par temps clair.",
+  "dusk": 19, "dawn": 6.5, "fade": 0.75,
+  "kinds": {
+   "windows": {"color": "#ffd9a0", "from": "dusk", "to": 23.5, "late": 0.15, "range": 1500},
+   "lamps": {"color": "#ffe2b0", "from": "dusk", "to": "dawn", "range": 900},
+   "neon": {"color": "#ff4fa0", "from": "dusk", "to": 3, "late": 0, "blink": 1.6, "range": 1200},
+   "marquee": {"color": "#fff0c0", "from": "dusk", "to": 0.5, "late": 0, "range": 1000},
+   "screen": {"color": "#b8d8ff", "from": "dusk", "to": 2, "late": 0, "range": 2000},
+   "lanterns": {"color": "#ffb060", "from": "dusk", "to": 1, "late": 0.2, "range": 500},
+   "campfire": {"color": "#ff8a30", "from": "dusk", "to": "dawn", "blink": 0.37, "range": 700},
+   "searchlight": {"color": "#f4f8ff", "from": "dusk", "to": "dawn", "turn": 14, "beam": 12, "range": 1800},
+   "beacon-red": {"color": "#ff2a20", "from": "dusk", "to": "dawn", "blink": 2, "range": 20000},
+   "nav-green": {"color": "#30ff70", "from": "dusk", "to": "dawn", "blink": 4, "range": 9000},
+   "nav-red": {"color": "#ff3030", "from": "dusk", "to": "dawn", "blink": 4, "range": 9000},
+   "nav-white": {"color": "#ffffff", "from": "dusk", "to": "dawn", "blink": 6, "range": 9000},
+   "lighthouse": {"color": "#fff6d8", "from": "dusk", "to": "dawn", "turn": 10, "beam": 6, "range": 33000},
+   "tower-top": {"color": "#ffffff", "from": "dusk", "to": "dawn", "blink": 1.5, "range": 40000},
+   "floodlit": {"color": "#fff0d0", "from": "dusk", "to": 0, "late": 0, "range": 4000},
+   "helipad": {"color": "#40ff80", "from": "dusk", "to": "dawn", "range": 1500},
+   "pool": {"color": "#60d8ff", "from": "dusk", "to": 23, "late": 0, "range": 400},
+   "stack": {"color": "#ff2a20", "from": "dusk", "to": "dawn", "blink": 3, "range": 30000},
+   "flare": {"color": "#ffa040", "from": 0, "to": 24, "blink": 0.5, "range": 15000},
+   "glow": {"color": "#ff5a20", "from": 0, "to": 24, "range": 6000}
+  }
+ },
+ "stacks": {
+  "note": "Cheminées de Steelwater (`relief.built.steelwaterStack` = 120 m). Un palier de grille tous les `ringEvery` mètres, sous la hauteur d’escalade du chasseur : on monte palier par palier à la main ou au grappin, chaque palier est un point d’ancrage. Feux rouges d’aviation tous les `lightEvery` mètres. `smoke` : panache visible de jour.",
+  "height": 120, "ringEvery": 10, "ringWidth": 1.5, "lightEvery": 40, "ladderSide": "nord",
+  "list": [
+   {"place": "5.3-cheminee-grande", "zone": "5.3", "smoke": true, "bands": ["#b8b0a4", "#c8402e"]},
+   {"place": "5.3-cheminee-jumelle", "zone": "5.3", "smoke": true, "bands": ["#b8b0a4", "#c8402e"]},
+   {"place": "5.4-cheminee-vieille", "zone": "5.4", "smoke": false, "bands": ["#8a5a48", "#6a463a"]}
+  ]
+ },
+ "underground": {
+  "note": "Alignement de la Bible (fiche des zones) sur la section 13 de la fiche du monde vivant. `done` : le lieu existe déjà (clé du lieu) ; `new` : le lieu est décrit ci-dessous dans `places`, au format de islesUndergroundInteriorsV1.json, prêt à y être ajouté ; `todo` : à produire, avec le générateur indiqué.",
+  "align": [
+   {"zone": "3.1", "bible": "grottes et tunnels de lave, repaire", "status": "done", "place": "ember-lava-tubes"},
+   {"zone": "9.8", "bible": "grottes de Verdant", "status": "done", "place": "verdant-caves"},
+   {"zone": "1S.6", "bible": "grotte cachée, repaire de Redmesa", "status": "done", "place": "redmesa-underground"},
+   {"zone": "1S.6", "bible": "vieux bunker souterrain", "status": "new", "place": "redmesa-bunker"},
+   {"zone": "1S.6", "bible": "installation souterraine d’ARGOS", "status": "todo", "generator": "interior", "spec": "ascenseur, couloirs, salle froide, laboratoire relié à 1S.5 ; entrée par la grille d’aération (1S.6-aeration)"},
+   {"zone": "4.1", "bible": "métro, station Downtown", "status": "done", "place": "calder-metro-downtown"},
+   {"zone": "4.3", "bible": "métro, station Lumen Square", "status": "done", "place": "calder-metro-midtown"},
+   {"zone": "4.8", "bible": "métro, station Riverside", "status": "done", "place": "calder-metro-riverside"},
+   {"zone": "4.17", "bible": "métro, station des Stades", "status": "done", "place": "calder-metro-stades"},
+   {"zone": "4.3", "bible": "tunnel de service", "status": "done", "place": "calder-metro-service"},
+   {"zone": "4.10", "bible": "égouts, parkings, tunnels de contrebande, tunnels routiers, dépôt", "status": "todo", "generator": "metro", "spec": "collecteur de 4.10 à 4.2 (cave de contrebande), parking sur trois niveaux, trémie routière ; entrées 4.10-egout, 4.10-parking, 4.10-tremie, 4.2-cave"},
+   {"zone": "4.1", "bible": "appartement de Hale", "status": "done", "place": "hale-penthouse"},
+   {"zone": "4.1", "bible": "banque, salle des coffres au sous-sol", "status": "todo", "generator": "interior", "spec": "hall, guichets, escalier, salle des coffres à −4 m ; entrée 4.1-banque"},
+   {"zone": "4.6", "bible": "ring de boxe en sous-sol", "status": "todo", "generator": "interior", "spec": "salle, ring, vestiaires, cage du jeune Yautja ; entrée 4.6-ring"},
+   {"zone": "B.1", "bible": "prison de Blackrock", "status": "done", "place": "blackrock-prison"},
+   {"zone": "14.2", "bible": "lodge Halcyon ; repaire dans la cave", "status": "done", "place": "halcyon-lodge", "gap": "le lodge existe, sa cave (repaire) n’a pas de palier à −4 m : à ajouter au plan du lodge"},
+   {"zone": "8.1", "bible": "manoir de Halcyon Cay", "status": "done", "place": "halcyon-manor"},
+   {"zone": "7.3", "bible": "crypte de la vieille église, repaire de Highland Isle", "status": "new", "place": "highland-crypt"},
+   {"zone": "11.4", "bible": "citerne antique, repaire de Solana", "status": "new", "place": "solana-cistern"},
+   {"zone": "1N.5", "bible": "cave de la station-service, repaire de Grayhaven", "status": "new", "place": "grayhaven-cellar"},
+   {"zone": "1N.4", "bible": "métro noyé d’Ashgrove (ruine de 2003, pas un transport)", "status": "todo", "generator": "metro", "spec": "une station au plan des stations de Calder, voies en eau profonde, rames à demi noyées ; entrée 1N.4-metro"},
+   {"zone": "1N.3", "bible": "base de recherche d’ARGOS dans un parking souterrain", "status": "todo", "generator": "interior", "spec": "trois niveaux à 0, −4 et −8 m, tentes et capteurs"},
+   {"zone": "2.1", "bible": "vieille mine, repaire de Hollowpine", "status": "todo", "generator": "cave", "spec": "galeries sur deux niveaux, wagonnets, puits ; le repaire de `lairs` est en 2.2 : à accorder"},
+   {"zone": "2.1", "bible": "égouts cachés jusqu’à Maple Hollow", "status": "todo", "generator": "metro", "spec": "collecteur de 2.1 à 2.4"},
+   {"zone": "2.4", "bible": "cellules du commissariat au sous-sol", "status": "todo", "generator": "interior", "spec": "accueil, bureaux, armurerie, cellules à −4 m ; entrée 2.4-commissariat"},
+   {"zone": "6.9", "bible": "égouts d’Eastbank", "status": "todo", "generator": "metro", "spec": "collecteur central sous la boucle, sorties vers la mer ; entrée 6.9-bouche"},
+   {"zone": "7.2", "bible": "grotte marine des falaises", "status": "todo", "generator": "cave", "spec": "porche sur la mer, plage de galets, cache ; entrée 7.2-grotte"},
+   {"zone": "11.5", "bible": "grottes marines des calanques", "status": "todo", "generator": "cave", "spec": "deux salles en eau, quai de pierre des contrebandiers ; entrée 11.5-grotte"},
+   {"zone": "13.3", "bible": "grotte bleue du glacier", "status": "todo", "generator": "cave", "spec": "galerie de glace, rivière sous-glaciaire ; entrée 13.3-grotte"},
+   {"zone": "9.2", "bible": "grotte du repaire derrière les chutes", "status": "todo", "generator": "cave", "spec": "salle des trophées, établi, aire du vaisseau ; jouable sur la carte à part de Verdant, à reprendre dans l’archipel"},
+   {"zone": "10.3", "bible": "cabine du commandant dans l’épave, repaire de The Shallows", "status": "todo", "generator": "interior", "spec": "pont incliné, cales, salle des machines, cabine"},
+   {"zone": "12.1", "bible": "cabane de chasse sur pilotis, repaire de Saltmarsh", "status": "todo", "generator": "interior", "spec": "une pièce, peaux, ponton"},
+   {"zone": "13.1", "bible": "baleinière échouée, repaire de Frost Isle", "status": "todo", "generator": "interior", "spec": "coque couchée, cale"},
+   {"zone": "15.5", "bible": "poudrière de Kurojō, repaire de Nihon", "status": "todo", "generator": "interior", "spec": "salle voûtée, barils vides, râtelier des trophées"}
+  ],
+  "places": [
+   {"id": "highland-crypt", "kind": "interior", "label": "Crypte de la vieille église", "island": "highland", "zone": "7.3", "size": [40, 32], "spawn": [20, 27], "entrances": [{"zone": "7.3", "offset": [14, -10], "label": "Escalier de la crypte"}],
+    "layout": {"wall": 8, "levels": [0, -4], "rooms": ["palier", "escalier", "nef basse", "chapelle des tombeaux", "niche du repaire"], "ops": [
+     {"n": "palier de l’escalier", "k": "road", "r": [18, 25, 22, 28], "h": 0},
+     {"n": "escalier de la crypte", "k": "road", "r": [18, 17, 22, 24], "h": -3.5, "to": -0.5, "dir": "s"},
+     {"n": "nef basse", "k": "road", "r": [5, 6, 34, 16], "h": -4},
+     {"n": "piliers de la nef", "k": "pillar", "r": [8, 8, 32, 14], "h": -1, "every": [6, 6]},
+     {"n": "chapelle des tombeaux", "k": "road", "r": [5, 17, 14, 26], "h": -4},
+     {"n": "tombeaux", "k": "crate", "r": [7, 19, 12, 25], "h": -3, "every": [5, 3]},
+     {"n": "niche du repaire", "k": "road", "r": [26, 17, 34, 26], "h": -4},
+     {"n": "établi et râtelier des trophées", "k": "crate", "r": [28, 25, 33, 25], "h": -3},
+     {"n": "dalle du fragment de l’autel", "k": "road", "r": [19, 8, 21, 9], "h": -3.5}
+    ]}},
+   {"id": "solana-cistern", "kind": "interior", "label": "Citerne antique", "island": "solana", "zone": "11.4", "size": [48, 36], "spawn": [24, 31], "entrances": [{"zone": "11.4", "offset": [60, 40], "label": "Margelle de la citerne"}],
+    "layout": {"wall": 9, "levels": [0, -4, -5], "rooms": ["margelle", "escalier", "quai de pierre", "bassin", "salle des jarres", "repaire"], "ops": [
+     {"n": "margelle", "k": "road", "r": [22, 29, 26, 32], "h": 0},
+     {"n": "escalier", "k": "road", "r": [22, 21, 26, 28], "h": -3.5, "to": -0.5, "dir": "s"},
+     {"n": "quai de pierre", "k": "road", "r": [5, 16, 42, 20], "h": -4},
+     {"n": "bassin", "k": "ford", "r": [5, 5, 42, 15], "h": -4.35},
+     {"n": "colonnes du bassin", "k": "pillar", "r": [8, 7, 40, 13], "h": 0, "every": [8, 6]},
+     {"n": "salle des jarres", "k": "road", "r": [5, 21, 16, 31], "h": -4},
+     {"n": "jarres", "k": "crate", "r": [7, 23, 14, 29], "h": -3, "every": [3, 3]},
+     {"n": "repaire", "k": "road", "r": [32, 21, 42, 31], "h": -4},
+     {"n": "établi et râtelier des trophées", "k": "crate", "r": [34, 30, 40, 30], "h": -3}
+    ]}},
+   {"id": "grayhaven-cellar", "kind": "interior", "label": "Cave de la station-service", "island": "grayhaven", "zone": "1N.5", "size": [30, 28], "spawn": [15, 23], "entrances": [{"zone": "1N.5", "offset": [-40, 92], "label": "Trappe de la boutique"}],
+    "layout": {"wall": 6, "levels": [0, -4], "rooms": ["boutique", "escalier", "cave", "réserve", "repaire"], "ops": [
+     {"n": "arrière-boutique", "k": "road", "r": [13, 21, 17, 24], "h": 0},
+     {"n": "escalier", "k": "road", "r": [13, 13, 17, 20], "h": -3.5, "to": -0.5, "dir": "s"},
+     {"n": "cave", "k": "road", "r": [4, 4, 25, 12], "h": -4},
+     {"n": "étagères de 2003", "k": "crate", "r": [6, 5, 23, 5], "h": -2.5, "every": [3, 1]},
+     {"n": "réserve", "k": "road", "r": [4, 13, 11, 22], "h": -4},
+     {"n": "fûts", "k": "crate", "r": [5, 15, 9, 21], "h": -3, "every": [2, 3]},
+     {"n": "repaire", "k": "road", "r": [19, 13, 25, 22], "h": -4},
+     {"n": "établi et râtelier des trophées", "k": "crate", "r": [20, 22, 24, 22], "h": -3}
+    ]}},
+   {"id": "redmesa-bunker", "kind": "interior", "label": "Vieux bunker souterrain", "island": "redmesa", "zone": "1S.6", "size": [50, 34], "spawn": [25, 29], "entrances": [{"zone": "1S.6", "offset": [150, -90], "label": "Dalle blindée du bunker"}],
+    "layout": {"wall": 8, "levels": [0, -4], "rooms": ["sas", "puits d’accès", "couloir", "dortoir", "salle des cartes", "réserve"], "ops": [
+     {"n": "sas", "k": "road", "r": [23, 27, 27, 30], "h": 0},
+     {"n": "puits d’accès", "k": "road", "r": [23, 19, 27, 26], "h": -3.5, "to": -0.5, "dir": "s"},
+     {"n": "couloir", "k": "road", "r": [5, 15, 44, 18], "h": -4},
+     {"n": "dortoir", "k": "road", "r": [5, 4, 20, 14], "h": -4},
+     {"n": "couchettes", "k": "crate", "r": [6, 5, 19, 12], "h": -3, "every": [4, 3]},
+     {"n": "salle des cartes", "k": "road", "r": [24, 4, 44, 14], "h": -4},
+     {"n": "table des cartes et fragment de l’autel", "k": "crate", "r": [32, 8, 36, 10], "h": -3},
+     {"n": "réserve", "k": "road", "r": [5, 19, 18, 29], "h": -4},
+     {"n": "rayonnages", "k": "crate", "r": [7, 21, 16, 27], "h": -2.5, "every": [3, 2]},
+     {"n": "poste de l’ermite", "k": "road", "r": [32, 19, 44, 29], "h": -4},
+     {"n": "grille de l’armurerie", "k": "pillar", "r": [32, 24, 44, 24], "h": -1, "every": [2, 1]},
+     {"n": "porte de la grille", "k": "road", "r": [37, 24, 38, 24], "h": -4}
+    ]}}
+  ]
+ }
+}

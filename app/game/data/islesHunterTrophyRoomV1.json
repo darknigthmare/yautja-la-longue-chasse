@@ -1,0 +1,11 @@
+{
+ "note": "salle des trophées dans le vaisseau du chasseur (islesHunterTrophyRoomV1.ts ; décision du 13 décembre 2026, réponse 31 : la salle est dans le vaisseau, et non plus dans un repaire principal comme l'écrivait MODE_THE_ISLES_20261121.md, 14.3 ; elle garde la provenance de chaque trophée et reste visible des chasseurs qui montent à bord en ligne). `room` : la soute, en mètres ; les râteliers alternent sur les deux parois, tous les `spacingMeters` ; un emplacement sur `pedestalEvery` est un socle dans l'axe, pour une proie nommée. Le nombre d'emplacements vient de la réputation (islesHunterReputationV1) plus `bonusSlotsMax` au plus, gagnés par l'amélioration du repaire. `reliquaries` : prises qui ne sont pas des mises à mort (islesBossSpoilsV1), exposées à part, sans prendre d'emplacement. `visit.maxShown` : trophées envoyés à un visiteur. Valeurs de départ, à valider en jeu.",
+ "room": {"lengthMeters": 14, "widthMeters": 6, "wallHeightMeters": 1.8, "pedestalHeightMeters": 0.9, "spacingMeters": 1.6, "firstMeters": 2},
+ "pedestalEvery": 4,
+ "bonusSlotsMax": 6,
+ "reliquaries": [
+  {"kind": "kost", "label": "Reliquaire : l’arme reprise", "x": -1.2, "z": 13},
+  {"kind": "hale-mask", "label": "Reliquaire : le masque repris", "x": 1.2, "z": 13}
+ ],
+ "visit": {"maxShown": 24}
+}

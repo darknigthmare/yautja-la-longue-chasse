@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-BIBLE-B",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "téléphérique du mont Hollow : la cabine roule sur son câble",
+      "a": {
+        "t": 0,
+        "direction": 1,
+        "dwell": 21.90000000000046,
+        "stop": 0,
+        "stopUsed": false,
+        "seconds": 8.099999999999982
+      },
+      "b": {
+        "t": 0,
+        "direction": 1,
+        "dwell": 18.183333333334005,
+        "stop": 0,
+        "stopUsed": false,
+        "seconds": 11.816666666666833
+      },
+      "pose": {
+        "x": 19001,
+        "z": 17501,
+        "y": 14,
+        "heading": -1.2924966677897853,
+        "docked": true,
+        "stopped": false
+      }
+    },
+    {
+      "step": "Grayhaven : contamination par zone au point zéro",
+      "contam": {
+        "gauge": 0.07735,
+        "area": "point-zero",
+        "shelter": null,
+        "tiers": [],
+        "decon": 0,
+        "waterDay": null
+      },
+      "hud": {
+        "gauge": "Contamination 8 %",
+        "near": null,
+        "tiers": [],
+        "mission": null
+      },
+      "gray": {
+        "phase": "idle",
+        "mission": null,
+        "traces": []
+      },
+      "cordon": {
+        "open": false,
+        "height": 19.5
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "03-telepherique-mont-hollow-1920x1080.png",
+      "sha256": "66b5b0a45b90772fc39ccdf7e762ea26d672e880dc5b7cce1a3f5b9c323a5ba2"
+    },
+    {
+      "file": "05-grayhaven-point-zero-1920x1080.png",
+      "sha256": "ef29b666994c3bdc00c07dbfca32362a1ae786cef9a5bf07f73d7072453265c6"
+    }
+  ],
+  "errors": []
+}

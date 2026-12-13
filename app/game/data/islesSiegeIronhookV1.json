@@ -17,8 +17,8 @@
    {"kind": "reach", "zone": "I.2", "radius": 80, "text": "Entrer par le chantier naval, entre les abris de sous-marins."},
    {"kind": "hold", "zone": "I.4", "radius": 14, "seconds": 8, "text": "Piste d'Ironhook : couper l'alimentation des radars (maintenir G)."},
    {"kind": "clue", "zone": "I.3", "radius": 14, "text": "Laboratoire d'ARGOS : prendre les archives (G).",
-    "read": "Des dossiers sous scellés : « Visiteurs, 1997–2026 ». Des relevés de signatures thermiques, des plans de pièges, un nom en tête de chaque page : Commandante Ilse Varenne. Une alarme retentit dans la base."},
-   {"kind": "boss", "zone": "I.1", "boss": "varenne", "offset": [0, 0], "text": "Base d'Ironhook : la commandante Varenne vous attend sur la place d'armes."},
+    "read": "Des dossiers sous scellés : « Visiteurs, 1997–2026 ». Des relevés de signatures thermiques, des plans de pièges, un nom en tête de chaque page : Major Iwan Petrov. Une alarme retentit dans la base."},
+   {"kind": "boss", "zone": "I.1", "boss": "varenne", "offset": [0, 0], "text": "Base d'Ironhook : le major Petrov vous attend sur la place d'armes."},
    {"kind": "leave", "zone": "I.1", "meters": 900, "text": "Quitter Ironhook vivant, avec les archives."}
   ],
   "objectives": [
@@ -27,14 +27,14 @@
   "reward": {"honor": 8000, "codex": "Le siège d’Ironhook"}
  },
  "boss": {
-  "id": "varenne", "label": "Commandante Ilse Varenne", "mission": "I-SG-01", "health": 700, "leash": 60,
+  "id": "varenne", "label": "Major Iwan Petrov", "mission": "I-SG-01", "health": 700, "leash": 60,
   "parts": [
    {"id": "jammer", "label": "le brouilleur dorsal", "health": 120, "damageTaken": {"blade": 1, "plasma": 1}}
   ],
   "phases": [
    {"id": "jammer", "label": "Le brouilleur",
-    "text": "Varenne porte un brouilleur dorsal et une optique à balayage : elle voit le camouflage de près. Détruisez le brouilleur.",
-    "line": {"speaker": "Varenne", "text": "Trente ans de dossiers sur vous. Ce soir, j'en ferme un."},
+    "text": "Petrov porte un brouilleur dorsal et une optique à balayage : il voit le camouflage de près. Détruisez le brouilleur.",
+    "line": {"speaker": "Petrov", "text": "Trente ans de dossiers sur vous. Ce soir, j'en ferme un."},
     "until": {"part": "jammer"},
     "sight": {"range": 55, "cloakedRange": 22, "cloakedMovingRange": 32},
     "speed": 3, "keepRange": 22, "damageTaken": {"blade": 0.3, "plasma": 0.3}, "holdHealth": 0.75,
@@ -42,7 +42,7 @@
      {"id": "carabine", "label": "carabine à impulsions", "range": 45, "damage": 16, "cadence": 1.3, "accuracy": 0.55, "cloakedFactor": 0.8, "movingFactor": 0.8}
     ]},
    {"id": "nets", "label": "Les filets",
-    "text": "Le brouilleur grille. Varenne recule et sort le lance-filet de l'unité.",
+    "text": "Le brouilleur grille. Petrov recule et sort le lance-filet de l'unité.",
     "until": {"health": 0.35},
     "sight": {"range": 45, "cloakedRange": 14, "cloakedMovingRange": 22},
     "speed": 3.4, "keepRange": 14, "damageTaken": {"blade": 1, "plasma": 1},
@@ -51,8 +51,8 @@
      {"id": "carabine", "label": "carabine à impulsions", "range": 40, "damage": 12, "cadence": 1.1, "accuracy": 0.45, "cloakedFactor": 0.8, "movingFactor": 0.8}
     ]},
    {"id": "last-stand", "label": "Le dernier carré",
-    "text": "Seule sur la place d'armes, Varenne lâche la carabine vide et dégaine la machette de l'unité.",
-    "line": {"speaker": "Varenne", "text": "Viens. Personne ne regarde."},
+    "text": "Seul sur la place d'armes, Petrov lâche la carabine vide et dégaine la machette de l'unité.",
+    "line": {"speaker": "Petrov", "text": "Viens. Personne ne regarde."},
     "until": {"health": 0},
     "sight": {"range": 35, "cloakedRange": 10, "cloakedMovingRange": 16},
     "speed": 4.6, "keepRange": 1.4, "damageTaken": {"blade": 1, "plasma": 1},
@@ -60,7 +60,7 @@
      {"id": "machette", "label": "machette", "range": 2.2, "damage": 24, "cadence": 1.1, "accuracy": 0.7, "cloakedFactor": 1, "movingFactor": 0.9}
     ]}
   ],
-  "defeat": {"honor": 1500, "trophy": {"kind": "varenne", "label": "L'insigne de Varenne", "honor": 1500}, "text": "Ilse Varenne tombe. Sa radio crache encore des ordres que personne n'exécute."}
+  "defeat": {"honor": 1500, "trophy": {"kind": "varenne", "label": "L'insigne de Petrov", "honor": 1500}, "text": "Le major Petrov tombe. Sa radio crache encore des ordres que personne n'exécute."}
  },
  "coop": {
   "minHunters": 2, "maxHunters": 4,

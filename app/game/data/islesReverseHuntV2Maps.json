@@ -1,0 +1,143 @@
+{
+ "version": 2,
+ "source": "docs/campagne/ISLES_FICHES_MISSIONS_20261122.md, section 5 (Frost Isle — La station, Gull Pier — De nuit, Ashgrove — Les ruines) ; docs/campagne/ISLES_EXTENSION_METROPOLE_QUARANTAINE_20261122.md, sections 6, 10 et 12 ; décision du 13 décembre 2026 (chantier 1, réponse 23). Même format que islesReverseHuntMapsV1.json ; `hazards` : particularité de l’île jouée par islesReverseHuntV2Maps.ts par-dessus le moteur (froid, miroirs, contamination). Valeurs de départ, à valider en jeu.",
+ "order": ["frostisle", "gullpier", "ashgrove"],
+ "maps": {
+  "frostisle": {
+   "id": "frostisle",
+   "island": "Frost Isle",
+   "title": "Frost Isle — La station",
+   "mapData": "islesReverseHuntV2MapFrostIsle",
+   "summary": "L’équipe part de la station ou de l’épave de la baleinière. Elle cherche le carburant, la balise et la carte, prépare l’avion de la station et décolle de la piste de neige.",
+   "particularity": "Toundra et glacier : le froid use tout le monde, vous aussi. La jauge de chaleur baisse dehors, plus vite dans le blizzard, et remonte près d’un abri chauffé : station, hangar, épave. Le blizzard raccourcit la vue des humains. Ours polaires.",
+   "source": "fiches 5, « Frost Isle — La station » ; zones 16 (13.1 à 13.3) ; extension 11, Frost Isle",
+   "view": {
+    "extraction": {"kind": "vehicle", "model": "avion", "size": [10, 2, 2.6], "color": "#d8dde2", "facing": 1.5707963267948966},
+    "beast": {"kind": "animal", "model": "ours-brun", "color": "#f2f2ee", "scale": 1.15}
+   },
+   "overrides": {
+    "pieces": [
+     {"id": "fuel", "name": "carburant de l’avion", "marker": "piece:fuel"},
+     {"id": "beacon", "name": "balise de détresse", "marker": "piece:beacon"},
+     {"id": "chart", "name": "carte des glaces", "marker": "piece:chart"}
+    ],
+    "team": {"required": ["tracker", "medic"]},
+    "wildlife": {"count": 2, "health": 150, "damage": 24, "attackSeconds": 1.5, "aggroRange": 10, "speed": 4.2, "fleeRange": 14},
+    "weather": {"nightChance": 0.5, "rainChance": 0, "fogChance": 0.6},
+    "fog": {"rangeFactor": 0.5},
+    "labels": {
+     "island": "Frost Isle",
+     "arrival": "L’équipe sort de la station",
+     "arrivals": ["L’équipe sort de la station", "L’équipe quitte l’épave de la baleinière"],
+     "vehicle": "avion de la station",
+     "call": "prépare l’avion de la station.",
+     "inbound": "L’avion de la station sera en bout de piste dans",
+     "landed": "L’avion de la station est en bout de piste, hélices lancées.",
+     "board": "embarque dans l’avion de la station.",
+     "repelled": "L’avion de la station est touché et s’arrête : il faut le préparer de nouveau.",
+     "beast": "ours polaire",
+     "beastWithArticle": "un ours polaire",
+     "hud": {"none": "Avion de la station pas prêt", "calling": "Préparation de l’avion en cours", "inbound": "Avion prêt dans", "landed": "Avion en bout de piste", "gone": "Avion reparti"}
+    }
+   },
+   "hazards": {
+    "cold": {
+     "note": "jauge de chaleur de chaque humain et du chasseur : elle part de `max`, perd `lossPerSecond` dehors (× `blizzardFactor` dans le blizzard, × `hunterLossFactor` pour le chasseur), regagne `gainPerSecond` à moins de `warmRadius` m d’un repère `marker` ; à zéro, le froid ôte `damagePerSecond` de vie sans descendre sous `floorHealth` (le froid affaiblit, il n’achève pas) ; alerte sous `warnBelow`",
+     "marker": "heat", "warmRadius": 9, "max": 100, "lossPerSecond": 0.25, "blizzardFactor": 2, "hunterLossFactor": 1.3, "gainPerSecond": 6,
+     "damagePerSecond": 0.8, "floorHealth": 40, "hunterFloorHealth": 80, "warnBelow": 30
+    }
+   }
+  },
+  "gullpier": {
+   "id": "gullpier",
+   "island": "Eastbank",
+   "title": "Gull Pier — De nuit",
+   "mapData": "islesReverseHuntV2MapGullPier",
+   "summary": "De nuit, parc fermé. L’équipe arrive par la plage ou par le terminus du métro aérien. Elle cherche le jeton, le fusible et la radio du gardien, appelle le bateau et descend au débarcadère sous le ponton.",
+   "particularity": "Fête foraine sur pilotis : grande roue et montagnes russes à escalader, rails en hauteur d’où les lames ne portent pas en bas. Dans la maison des miroirs, votre camouflage se reflète partout : il ne cache plus rien. Le ponton est étroit : la mer le borde des deux côtés.",
+   "source": "fiches 5, « Gull Pier — De nuit » ; extension 6 ; zones 8 (6.4 Gull Pier)",
+   "view": {
+    "extraction": {"kind": "vehicle", "model": "bateau", "scale": 0.3, "size": [9, 3, 2.4], "color": "#d9d6cc", "facing": 1.5707963267948966},
+    "beast": {"kind": "prey", "color": "#6b5a48"}
+   },
+   "overrides": {
+    "pieces": [
+     {"id": "token", "name": "jeton du portillon", "marker": "piece:token"},
+     {"id": "fuse", "name": "fusible des manèges", "marker": "piece:fuse"},
+     {"id": "radio", "name": "radio du gardien", "marker": "piece:radio"}
+    ],
+    "team": {"required": ["demolition", "radio"]},
+    "wildlife": {"count": 0},
+    "weather": {"nightChance": 1, "rainChance": 0.2},
+    "perception": {"nightFactor": 0.8},
+    "yautja": {"strikeHeight": 1.5},
+    "labels": {
+     "island": "Gull Pier",
+     "arrival": "L’équipe arrive par la plage",
+     "arrivals": ["L’équipe arrive par la plage", "L’équipe descend du terminus du métro aérien"],
+     "vehicle": "bateau",
+     "call": "appelle le bateau avec la radio du gardien.",
+     "inbound": "Le bateau sera sous le ponton dans",
+     "landed": "Le bateau attend sous le ponton, feux éteints.",
+     "board": "saute dans le bateau.",
+     "repelled": "Le bateau est touché et s’écarte du ponton : il faut le rappeler.",
+     "beast": "chien errant",
+     "beastWithArticle": "un chien errant",
+     "hud": {"none": "Bateau pas appelé", "calling": "Appel du bateau en cours", "inbound": "Bateau sous le ponton dans", "landed": "Bateau sous le ponton", "gone": "Bateau reparti"}
+    }
+   },
+   "hazards": {
+    "mirrors": {
+     "note": "dans le rectangle du repère `zone` (deux coins), le camouflage du chasseur est révélé `revealSeconds` secondes à chaque instant passé dedans",
+     "zone": "zone:mirrors", "revealSeconds": 1.5
+    }
+   }
+  },
+  "ashgrove": {
+   "id": "ashgrove",
+   "island": "Grayhaven",
+   "title": "Ashgrove — Les ruines",
+   "mapData": "islesReverseHuntV2MapAshgrove",
+   "summary": "L’équipe entre par le trou du mur ou par le port effondré. Elle cherche le code du mur, la batterie et les fusées, appelle l’hélicoptère au pied du mur et traverse la ville en ruine jusqu’à l’aire, de l’autre côté.",
+   "particularity": "Ville brûlée en 2003 : rues encombrées, immeubles éventrés à escalader. Autour du point zéro, la contamination monte pour tous, vous compris ; elle retombe dès qu’on s’éloigne. Les charognards attaquent les deux camps. Cendres en suspension certains jours.",
+   "source": "fiches 5, « Ashgrove — Les ruines » ; extension 10.3, 10.4 et 10.8 ; fiches de Grayhaven",
+   "view": {
+    "extraction": {"kind": "vehicle", "model": "helicoptere", "size": [10, 3, 3.2], "color": "#5a6068", "facing": 0},
+    "beast": {"kind": "prey", "color": "#6f6a60"}
+   },
+   "overrides": {
+    "pieces": [
+     {"id": "wallCode", "name": "code de la porte du mur", "marker": "piece:wallCode"},
+     {"id": "battery", "name": "batterie", "marker": "piece:battery"},
+     {"id": "flares", "name": "fusées éclairantes", "marker": "piece:flares"}
+    ],
+    "team": {"required": ["medic", "demolition"]},
+    "wildlife": {"count": 3, "health": 60, "damage": 10, "attackSeconds": 1.6, "aggroRange": 8, "speed": 3.4, "fleeRange": 14},
+    "weather": {"nightChance": 0.5, "rainChance": 0.3, "fogChance": 0.4},
+    "fog": {"rangeFactor": 0.7},
+    "yautja": {"strikeHeight": 1.5},
+    "labels": {
+     "island": "Ashgrove",
+     "arrival": "L’équipe passe par le trou du mur",
+     "arrivals": ["L’équipe passe par le trou du mur", "L’équipe débarque au port effondré"],
+     "vehicle": "hélicoptère",
+     "call": "tire les fusées et appelle l’hélicoptère.",
+     "inbound": "L’hélicoptère sera posé au-delà du mur dans",
+     "landed": "L’hélicoptère est posé au-delà du mur, rotor lancé.",
+     "board": "monte dans l’hélicoptère.",
+     "repelled": "L’hélicoptère est touché et reprend de l’altitude : il faut le rappeler.",
+     "beast": "charognard",
+     "beastWithArticle": "un charognard",
+     "hud": {"none": "Hélicoptère pas appelé", "calling": "Appel de l’hélicoptère en cours", "inbound": "Hélicoptère posé dans", "landed": "Hélicoptère posé au-delà du mur", "gone": "Hélicoptère reparti"}
+    }
+   },
+   "hazards": {
+    "contamination": {
+     "note": "jauge d’exposition de chacun : à moins de `radius` m du repère `marker`, elle gagne `gainPerSecond` (× `coreFactor` à moins de `coreRadius` m) jusqu’à `max` ; ailleurs elle perd `decayPerSecond` ; au-dessus de `damageFrom`, elle ôte `damagePerSecond` de vie sans descendre sous `floorHealth` (humains) ou `hunterFloorHealth` (chasseur)",
+     "marker": "groundZero", "radius": 44, "coreRadius": 14, "gainPerSecond": 1.2, "coreFactor": 3, "decayPerSecond": 0.8, "max": 100,
+     "damageFrom": 60, "damagePerSecond": 2, "floorHealth": 25, "hunterFloorHealth": 80
+    }
+   }
+  }
+ }
+}

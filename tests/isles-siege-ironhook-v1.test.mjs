@@ -56,7 +56,7 @@ test('solo: the mission plays to the end with the rules of the missions (reach, 
   assert.equal(state.step, 2);
   go(zoneAt('I.3'), {interact: true});
   assert.equal(state.step, 3);
-  assert.ok(events.some(e => e.type === 'read' && /Varenne/.test(e.text)));
+  assert.ok(events.some(e => e.type === 'read' && /Petrov/.test(e.text)));
   go(zoneAt('I.1'), {});
   assert.equal(state.step, 3);
   go(zoneAt('I.1'), {bossDefeated: ['varenne']});

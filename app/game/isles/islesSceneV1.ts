@@ -60,6 +60,8 @@ export interface IslesViewEntityV1 {
   id: string;
   kind: "yautja" | "human" | "prey" | "plane" | "piece" | "beacon" | "npc" | "animal" | "decor" | "marker" | "vehicle" | "projectile" | "equipment-effect" | "biomask" | "infestation";
   weaponEffectV284?: IslesWeaponEffectV284;
+  /** Rise of a simple decor volume along its facing, in radians (a span of cable climbing to its upper station). */
+  pitch?: number;
   /** Mode « Infestation » (islesInfestationPlayV1): a body of the mesh kit (islesInfestationDnaMeshV1), a standard kind or the form
    * inherited from a host (`dna`: DNA id of the host); `host`: a taken host drawn lying down with what it carries. */
   infestation?: {mesh: IslesInfestationStandardKindV1; dna?: string; host?: {person: boolean}; progress?: number; structure?: "coeur" | "nid"; cocoon?: boolean};
@@ -1592,7 +1594,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       // A simple volume: `size` (length along the facing, width, height) and `color` when given (the props of the cordon).
       const [length, width, height] = entity.size ?? [1.2, 2, 1];
       const stand = new Group(); const block = new Mesh(new BoxGeometry(width, height, length), lambert(entity.color ?? "#9a9078", uniforms)); block.position.y = height / 2;
-      block.castShadow = !!entity.size; stand.add(block);
+      block.castShadow = !!entity.size; if (entity.pitch) block.rotation.x = -entity.pitch; stand.add(block);
       return withModel(entity, stand);
     }
     if (entity.kind === "vehicle") {

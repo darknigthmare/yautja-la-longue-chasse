@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "admittedAtUtc": "2026-12-13T16:06:00Z",
+  "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
+  "sourceCommit": "76967adc35311928fde1d0ccd94e5d341101deae",
+  "sourceTree": "16f62caf1471a8835b5d2350490ab954bab17059",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "files": 9068,
+    "entryBytes": 3615740793,
+    "bytes": 1752116,
+    "sha256": "4ca582b2c451e2fb42475cf5ebf24c6394c44496aee2d39f40e718c0ed3ea6a6",
+    "gitBlob": "5cedc1a3fef403a1d69661d059f70e3ee45045ca"
+  },
+  "officialProduction": {
+    "workflowRunId": 49131204421,
+    "jobId": 151134489725,
+    "artifactId": 16682679586,
+    "exitCode": 0,
+    "reproduction": "PASS",
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-76967adc/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 621cdfc6"
+  },
+  "independentReview": "root-review.json",
+  "incrementalBase": {
+    "admittedSource": "621cdfc66e406e4d2be3f36899ddb391e585ead3",
+    "inventoryGitBlob": "ef2b0cbe483dbd73258053d5ec5417fe0faa5af4",
+    "changedRows": 6,
+    "unchangedRows": 9029,
+    "added": 33,
+    "removed": 0
+  },
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-621cdfc6/",
+  "sourceChanges": "Merge of main (#334 living world) into the Infestation branch: save, scene and HUD fields of both sides kept; the DNA test counts 63 people types and checks child types are never hosts. 33 inventory rows are new, 6 change, 0 are removed.",
+  "targetedGameplayEvidence": {
+    "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
+    "note": "Merged branch checked locally: tsc (3 expected missing-module errors only), ESLint at 4 GB on the merged files, isles tests 1373/1378 with the missing partial-clone files."
+  },
+  "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "fullCampaignQualified": false,
+    "artworkCertified": false
+  }
+}

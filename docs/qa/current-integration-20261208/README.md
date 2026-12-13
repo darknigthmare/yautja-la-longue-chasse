@@ -1,11 +1,11 @@
-# Inventaire du jeu · 76967adc
+# Inventaire du jeu · a5917b29
 
-Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49131204421) a produit puis reproduit **9068 fichiers** pour la source `76967adc35311928fde1d0ccd94e5d341101deae`. Les entrées représentent 3615740793 octets. L’inventaire pèse 1752116 octets. Son empreinte SHA-256 est `4ca582b2c451e2fb42475cf5ebf24c6394c44496aee2d39f40e718c0ed3ea6a6`.
+Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49134475020) a produit puis reproduit **9134 fichiers** pour la source `a5917b299f5143305ab73d1ec54c27f63664bfd6`. Les entrées représentent 3616761312 octets. L’inventaire pèse 1763635 octets. Son empreinte SHA-256 est `e7192c34987b8bde51f20aa63f58dcc19bafa75d4add0fd113404be3ee964a95`.
 
-La [revue des octets](root-review.json) est incrémentale : elle compare le résultat à l’inventaire précédent (`621cdfc6`) ligne par ligne. Sur les 9068 entrées, 9029 sont identiques, 6 ont changé, 33 sont nouvelles et 0 ont disparu. Les 39 fichiers nouveaux ou modifiés ont été hachés depuis les objets git de la source. Les 9029 lignes identiques n’ont pas été hachées de nouveau.
+La [revue des octets](root-review.json) est incrémentale : elle compare le résultat à l’inventaire précédent (`76967adc`) ligne par ligne. Sur les 9134 entrées, 9058 sont identiques, 10 ont changé, 66 sont nouvelles et 0 ont disparu. Les 76 fichiers nouveaux ou modifiés ont été hachés depuis les objets git de la source. Les 9058 lignes identiques n’ont pas été hachées de nouveau.
 
-Fusion de main (#334, monde vivant) dans la branche de l'Infestation : champs de profil, de scène et de HUD des deux côtés conservés ; le test d'ADN compte 63 types de gens et vérifie que les enfants ne sont jamais des hôtes.
+Fusion de la branche Infestation (#333, qui porte main et #334) dans les points de la Bible, puis boucle de jeu d'IslesPlayV1 déplacée telle quelle dans runIslesPlayEffectV1 pour qu'ESLint tienne dans la mémoire de la CI. Générateur : la piste pavée n'est gardée que pour les zones industrielles ; le marquage des rues, trottoirs et passages des villes reste intact.
 
-Le [reçu du producteur](bible-continuation-20261210/source-76967adc/generator-receipt.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-76967adc/) comprennent le contrôle de source, la reproduction et le détail des lignes. Les tests concernés et les recettes navigateur ont été rejoués en local ; la CI de la tête publiée reste le juge.
+Le [reçu du producteur](bible-continuation-20261210/source-a5917b29/generator-receipt.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-a5917b29/) comprennent le contrôle de source, la reproduction et le détail des lignes. Les tests concernés et les recettes navigateur ont été rejoués en local ; la CI de la tête publiée reste le juge.
 
-Les [quatre fichiers précédents](bible-continuation-20261210/previous-current-621cdfc6/) sont conservés sans changement.
+Les [quatre fichiers précédents](bible-continuation-20261210/previous-current-76967adc/) sont conservés sans changement.

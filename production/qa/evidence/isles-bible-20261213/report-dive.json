@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-BIBLE-B",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "Plongée : B maintenu dans l’eau, le chasseur passe sous la surface et retient son souffle",
+      "water": {
+        "x": 44747.01486164414,
+        "z": 27002.644951198185,
+        "r": 470
+      },
+      "under": {
+        "swim": {
+          "endurance": 100,
+          "breath": 57.20000000000016,
+          "submerged": true,
+          "tired": false,
+          "exhausted": false,
+          "gasping": false
+        },
+        "actor": {
+          "x": 44747.01486164414,
+          "y": -1.1,
+          "z": 27002.644951198185,
+          "vx": 0,
+          "vy": 0,
+          "vz": 0,
+          "facing": 0,
+          "grounded": true,
+          "climbing": false,
+          "climbTop": 0,
+          "climbX": 0,
+          "climbZ": 0,
+          "swimming": true,
+          "wading": false,
+          "running": false,
+          "cloaked": false,
+          "cloakEnergy": 100,
+          "revealSeconds": 2.5
+        },
+        "hud": "Nage · endurance 100 % · souffle 95 % · sous l’eau",
+        "log": [
+          "Saison : L’ouragan (Saltmarsh).",
+          "Scène I-SC-01 · Arrivée aux Îles",
+          "Scène I-SC-13 · Ouverture de saison — L'ouragan",
+          "Le chasseur plonge : sous l’eau, les humains le voient à peine."
+        ]
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "16-nihon-plongee.png",
+      "sha256": "e4c1ff37119a8e3befc916e3962e3b567b0223dae2c408895a95f1528c383ea6"
+    }
+  ],
+  "errors": []
+}
