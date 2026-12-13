@@ -3,7 +3,8 @@
   "source": "docs/campagne/MODE_THE_ISLES_20261121.md, section 18 ; docs/campagne/ISLES_PRODUCTION_COMPLETE_20261121.md, section 21 ; docs/campagne/ISLES_FICHES_MISSIONS_20261122.md, I-SC-13 ; docs/campagne/ISLES_ACCUEIL_ECONOMIE_SUCCES_20261122.md, sections 3.2, 4 et 8 ; docs/campagne/ISLES_EXTENSION_METROPOLE_QUARANTAINE_20261122.md, section 10.8 (« Les cendres »)",
   "note": "saisons de 8 semaines sur la date réelle (islesSeasonsV1.ts) ; `calendar.epoch` : début de la première saison (UTC), les saisons se suivent dans l'ordre de `list` et le cycle recommence ; contrats : `target` (type de islesLivingWorldV1.json, légendaire de la saison ou `externalTargets`), `condition` (any, blade, night, dawnDusk, unseen), `count`, `island` (île où la prise compte), `reward` en honneur (50 à 200, barème de l'autel) ; récompenses : `kind` contracts (contrats terminés), honor (honneur de saison) ou reverseWins (victoires en Chasse inversée) ; les cosmétiques restent acquis après la saison ; rien ne s'achète",
   "calendar": {"epoch": "2026-11-23T00:00:00Z", "weeks": 8, "dayHours": 24},
-  "honor": {"legendary": 500, "floor": 0},
+  "honor": {"legendary": 4, "floor": 0},
+  "honorNote": "honneur des légendaires de saison : multiplicateur de l'honneur de l'espèce ou du type (×4), même échelle que les légendaires de islesLivingWorldV1.json et islesLegendaryV1.json (décision d'intégration du 13 décembre 2026 ; l'ancien 500 était une valeur absolue hors barème).",
   "leaderboard": {"table": "yautja_isles_leaderboard", "reverseWinPoints": 250, "top": 50, "nameMaxLength": 24, "maxHonor": 10000000, "maxReverseWins": 100000, "cacheKey": "yautja-isles-leaderboard-v1", "cacheBoards": 3},
   "pendingWorldEvents": ["marche-noir", "ete-polaire", "invasion"],
   "externalTargets": ["xenomorphe", "xenomorphe-guerrier", "jeune-reine", "xenomorphe-lion", "equipe-wy", "chef-equipe-wy"],
@@ -14,8 +15,8 @@
       "radio": "« Alerte ouragan sur tout l’archipel. Les ferries sont suspendus. »",
       "image": "/game/interface/v211/saisons/ouragan.webp", "music": "MUS-118",
       "legendaries": [
-        {"id": "mere-bayou-enragee", "name": "Mère-Bayou enragée", "species": "alligator", "island": "saltmarsh", "zone": "12.1", "honor": 500},
-        {"id": "rodeur-des-crues", "name": "Rôdeur-des-Crues", "species": "requin", "island": "saltmarsh", "zone": "12.2", "honor": 500}
+        {"id": "mere-bayou-enragee", "name": "Mère-Bayou enragée", "species": "alligator", "island": "saltmarsh", "zone": "12.1", "honor": 4},
+        {"id": "rodeur-des-crues", "name": "Rôdeur-des-Crues", "species": "requin", "island": "saltmarsh", "zone": "12.2", "honor": 4}
       ],
       "contracts": [
         {"id": "ouragan-alligator-lame", "target": "alligator", "condition": "blade", "island": "saltmarsh", "reward": 150, "text": "Abattre un alligator à la lame dans les bayous en crue."},
@@ -43,8 +44,8 @@
       "radio": "« Évacuation des villages d’Ember. Les vols sont annulés. »",
       "image": "/game/interface/v211/saisons/eruption.webp", "music": "MUS-119",
       "legendaries": [
-        {"id": "bete-des-cendres", "name": "Bête-des-Cendres", "species": "puma", "island": "ember", "zone": "3.1", "honor": 500},
-        {"id": "pilleur-de-l-eruption", "name": "Le Pilleur de l’éruption", "type": "contrebandier", "island": "ember", "zone": "3.3", "honor": 500}
+        {"id": "bete-des-cendres", "name": "Bête-des-Cendres", "species": "puma", "island": "ember", "zone": "3.1", "honor": 4},
+        {"id": "pilleur-de-l-eruption", "name": "Le Pilleur de l’éruption", "type": "contrebandier", "island": "ember", "zone": "3.3", "honor": 4}
       ],
       "contracts": [
         {"id": "eruption-contrebandiers", "target": "contrebandier", "condition": "any", "count": 3, "island": "ember", "reward": 150, "text": "Tuer trois pilleurs armés dans les villages évacués."},
@@ -72,8 +73,8 @@
       "radio": "« Dustwater accueille cette semaine une “foire agricole”. La police reste prudente. »",
       "image": "/game/interface/v211/saisons/marche-noir.webp", "music": "MUS-120",
       "legendaries": [
-        {"id": "le-courtier", "name": "Le Courtier", "type": "cartel", "island": "redmesa", "zone": "1S.3", "honor": 500},
-        {"id": "l-armuriere", "name": "L’Armurière", "type": "contrebandier", "island": "redmesa", "zone": "1S.3", "honor": 500}
+        {"id": "le-courtier", "name": "Le Courtier", "type": "cartel", "island": "redmesa", "zone": "1S.3", "honor": 4},
+        {"id": "l-armuriere", "name": "L’Armurière", "type": "contrebandier", "island": "redmesa", "zone": "1S.3", "honor": 4}
       ],
       "contracts": [
         {"id": "marche-cartel", "target": "cartel", "condition": "any", "count": 3, "island": "redmesa", "reward": 180, "text": "Tuer trois hommes du cartel venus acheter."},
@@ -101,8 +102,8 @@
       "radio": "« Record de chaleur sur Frost Isle. Les ours s’approchent de la station. »",
       "image": "/game/interface/v211/saisons/ete-polaire.webp", "music": "MUS-121",
       "legendaries": [
-        {"id": "l-affame", "name": "L’Affamé", "species": "ours-polaire", "island": "frost-isle", "zone": "13.3", "honor": 500},
-        {"id": "chasseur-des-glaces", "name": "Le Chasseur des glaces", "type": "chasseur", "island": "frost-isle", "zone": "13.2", "honor": 500}
+        {"id": "l-affame", "name": "L’Affamé", "species": "ours-polaire", "island": "frost-isle", "zone": "13.3", "honor": 4},
+        {"id": "chasseur-des-glaces", "name": "Le Chasseur des glaces", "type": "chasseur", "island": "frost-isle", "zone": "13.2", "honor": 4}
       ],
       "contracts": [
         {"id": "polaire-ours-lame", "target": "ours-polaire", "condition": "blade", "island": "frost-isle", "reward": 180, "text": "Abattre un ours polaire à la lame."},
@@ -130,8 +131,8 @@
       "radio": "« Mutinerie à la prison de Blackrock. Des détenus auraient atteint Calder. »",
       "image": "/game/interface/v211/saisons/mutinerie.webp", "music": "MUS-122",
       "legendaries": [
-        {"id": "kaz-lenk", "name": "Kazimir « Kaz » Lenk", "type": "mutin", "island": "blackrock", "zone": "B.1", "honor": 500},
-        {"id": "chef-des-gardiens", "name": "Le chef des gardiens corrompu", "type": "gardien-prison", "island": "blackrock", "zone": "B.1", "honor": 500}
+        {"id": "kaz-lenk", "name": "Kazimir « Kaz » Lenk", "type": "mutin", "island": "blackrock", "zone": "B.1", "honor": 4},
+        {"id": "chef-des-gardiens", "name": "Le chef des gardiens corrompu", "type": "gardien-prison", "island": "blackrock", "zone": "B.1", "honor": 4}
       ],
       "contracts": [
         {"id": "mutinerie-mutins", "target": "mutin", "condition": "any", "count": 3, "reward": 120, "text": "Tuer trois mutins armés."},
@@ -159,8 +160,8 @@
       "radio": "« Ironhook est bouclée. Aucune information n’est donnée sur les raisons. »",
       "image": "/game/interface/v211/saisons/invasion.webp", "music": "MUS-123",
       "legendaries": [
-        {"id": "jeune-reine", "name": "La jeune reine", "type": "jeune-reine", "island": "ironhook", "zone": "I.3", "honor": 500},
-        {"id": "xenomorphe-lion", "name": "Le Xénomorphe né d’un lion de Hale", "type": "xenomorphe-lion", "island": "ironhook", "zone": "I.1", "honor": 500}
+        {"id": "jeune-reine", "name": "La jeune reine", "type": "jeune-reine", "island": "ironhook", "zone": "I.3", "honor": 4},
+        {"id": "xenomorphe-lion", "name": "Le Xénomorphe né d’un lion de Hale", "type": "xenomorphe-lion", "island": "ironhook", "zone": "I.1", "honor": 4}
       ],
       "contracts": [
         {"id": "invasion-xenomorphes", "target": "xenomorphe", "condition": "any", "count": 5, "island": "ironhook", "reward": 150, "text": "Abattre cinq xénomorphes de la ruche."},
@@ -188,9 +189,9 @@
       "radio": "« Incendie dans la zone de quarantaine de Grayhaven. Le mur reste fermé. Restez loin des fumées. »",
       "image": null, "music": null,
       "legendaries": [
-        {"id": "mara-la-grise", "name": "Mara la Grise", "type": "charognard", "island": "grayhaven", "zone": "1N.4", "honor": 500, "onlyIf": {"none": ["mara-spared", "mara-killed"]}},
-        {"id": "lieutenant-de-mara", "name": "Le lieutenant de Mara", "type": "charognard", "island": "grayhaven", "zone": "1N.4", "honor": 500, "onlyIf": {"all": ["mara-killed"]}},
-        {"id": "chef-equipe-wy", "name": "Le chef de l’équipe de Weyland-Yutani", "type": "chef-equipe-wy", "island": "grayhaven", "zone": "1N.3", "honor": 500}
+        {"id": "mara-la-grise", "name": "Mara la Grise", "type": "charognard", "island": "grayhaven", "zone": "1N.4", "honor": 4, "onlyIf": {"none": ["mara-spared", "mara-killed"]}},
+        {"id": "lieutenant-de-mara", "name": "Le lieutenant de Mara", "type": "charognard", "island": "grayhaven", "zone": "1N.4", "honor": 4, "onlyIf": {"all": ["mara-killed"]}},
+        {"id": "chef-equipe-wy", "name": "Le chef de l’équipe de Weyland-Yutani", "type": "chef-equipe-wy", "island": "grayhaven", "zone": "1N.3", "honor": 4}
       ],
       "allies": [{"id": "mara-la-grise", "name": "Mara la Grise", "onlyIf": {"all": ["mara-spared"]}, "text": "Épargnée, Mara la Grise chasse l’équipe de Weyland-Yutani aux côtés du chasseur : ses charognards ne sont plus des proies."}],
       "contracts": [
