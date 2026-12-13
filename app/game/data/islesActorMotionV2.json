@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "source": "Story ISLES-IA-ANIM-2 (13 décembre 2026) : deuxième passe sur l'IA et les animations des Isles. Couvert et dégâts, recherche en équipe, sens de la faune (bruit des pas, odeur portée par le vent, traces), télégraphe des boss (anneau et signal synthétisé). Valeurs de réglage seulement ; les règles restent dans app/game/isles/.",
+  "people": {
+    "coverDamage": {"hide": 0.35, "peek": 0.65, "cover": 0.85},
+    "teamSearch": {"meters": 25, "max": 6}
+  },
+  "fauna": {
+    "stepsMeters": 9,
+    "stepsCloakedFactor": 0.5,
+    "smellMeters": 22,
+    "smellUpwindFactor": 2,
+    "smellDownwindFactor": 0.25,
+    "smellCloaked": true,
+    "trailEveryMeters": 3,
+    "trailSeconds": 40,
+    "trailPoints": 24,
+    "trackMeters": 2.5,
+    "trackFollowSeconds": 6,
+    "sniffSeconds": 1.2
+  },
+  "telegraph": {
+    "ringColor": "#ff5a2a",
+    "ringRadius": 1.4,
+    "ringGrow": 1.2,
+    "ringOpacity": 0.75,
+    "sound": {"frequency": 92, "endFrequency": 182, "duration": 0.42, "gain": 0.16, "filterFrequency": 900, "noiseGain": 0.05, "maxMeters": 70}
+  }
+}

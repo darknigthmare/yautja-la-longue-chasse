@@ -109,7 +109,7 @@ export function islesPersonPoseV1(p: IslesPersonPoseInputV1, tuning: IslesPoseTu
 /** What the pose of an animal is read from (islesFaunaV1 gives it with its view). */
 export interface IslesAnimalPoseInputV1 {
   state: string; dead: boolean; airborne: boolean;
-  /** Act under way: stalk, pounce, threat, flinch, return. */
+  /** Act under way: stalk, pounce, threat, flinch, return, sniff, track. */
   act?: string;
   /** Seconds since its last bite, since it died. */
   biteAgo?: number; diedAgo?: number;
@@ -138,6 +138,9 @@ export function islesAnimalPoseV1(a: IslesAnimalPoseInputV1, tuning: IslesPoseTu
     case "pounce": pose.lunge = 1; pose.lean = -0.15; pose.stride = tuning.runCadence * 1.2; pose.swing = tuning.swingRun; break;
     case "threat": pose.crouch = 0.25; pose.lean = 0.2; pose.stride = 0; pose.swing = 0; break;
     case "flinch": pose.kick = tuning.flinchKick; pose.tilt = 0.2; pose.stride = 0; break;
+    // Senses (ISLES-IA-ANIM-2): head raised into the wind, still; nose to the ground along a trail.
+    case "sniff": pose.lean = -0.16; pose.crouch = 0.1; pose.stride = 0; pose.swing = 0; break;
+    case "track": pose.lean = 0.32; pose.crouch = 0.2; pose.stride = tuning.walkCadence * 0.8; pose.swing = tuning.swingWalk * 0.8; break;
     default: break;
   }
   const bite = fresh(a.biteAgo, tuning.biteSeconds);
