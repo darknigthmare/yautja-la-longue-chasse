@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "a7d42d7bed54c281c5cd8f2f03c27744c20ab79b",
+  "base": {
+    "sha256": "1eb74210a862b16c90dc47feaa218cc895303008d070b79f87bb6556b88a88b2",
+    "bytes": 1766760,
+    "files": 9152
+  },
+  "candidate": {
+    "sha256": "c216eb18ef86e9600357c99b933e658296bb5e0ba500c958003e2832cf37e863",
+    "gitBlob": "5648de4d88081653a176c11e37c9009568302aba",
+    "bytes": 1767275,
+    "files": 9155,
+    "entryBytes": 3616938639
+  },
+  "unchangedCount": 9147,
+  "added": [
+    {
+      "path": "app/game/StellarAtlasDrawerV1.tsx",
+      "bytes": 2230,
+      "sha256": "1ad6e618babddfcdb1bb040bf6c3ebd6c37efc0ff15a69afc2e3cd0556772c4e"
+    },
+    {
+      "path": "app/game/StellarAtlasHudV1.module.css",
+      "bytes": 15813,
+      "sha256": "f35188088a3a0b5b17433657704f3610db6fda847be76bdcfd0792d425c2cefe"
+    },
+    {
+      "path": "app/game/systems/stellarAtlasHudV1.ts",
+      "bytes": 12642,
+      "sha256": "89fc56816bcab56fd3eaf084516ab6d12c73e2ce3d85e38c76f5c7ccd8b08fb3"
+    }
+  ],
+  "changed": [
+    {
+      "before": {
+        "path": "app/game/GalaxyMapPanel.tsx",
+        "bytes": 94906,
+        "sha256": "32d25d54aabcd6461ef9b41fcfe0b1e5839d2a9627553c99fe6bda9a2dd4ab50"
+      },
+      "after": {
+        "path": "app/game/GalaxyMapPanel.tsx",
+        "bytes": 105208,
+        "sha256": "559c887f15b340830edf983c501d4c42f8f99c901cf8d5d3f85d61dad841a623"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/qa-hunt-campaign-browser-v112.mjs",
+        "bytes": 56211,
+        "sha256": "a8bcafa30a8569b74dde705ad338d37ac9d6edbca6f638c4149c954bb3f04909"
+      },
+      "after": {
+        "path": "scripts/qa-hunt-campaign-browser-v112.mjs",
+        "bytes": 56225,
+        "sha256": "84a6915d67aa45db817f50419106cbf311eb331efbf27a667d6a522a70191a53"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/qa-oseris-trophy-return-20261128.mjs",
+        "bytes": 53684,
+        "sha256": "9df6390cb803892cdd09b6222c17046795cb217eb1629943b9226fcf277a1be7"
+      },
+      "after": {
+        "path": "scripts/qa-oseris-trophy-return-20261128.mjs",
+        "bytes": 53698,
+        "sha256": "88900717facfe8a94292d9eecd3c031ef72f6653343208edb3f54b8edbeb3551"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/qa-phg-hunt-p0p1-20261109.mjs",
+        "bytes": 26613,
+        "sha256": "937bd65899df833502a14eb7b7353534aa8a2f5477d14595f59dcf157efaddb2"
+      },
+      "after": {
+        "path": "scripts/qa-phg-hunt-p0p1-20261109.mjs",
+        "bytes": 26627,
+        "sha256": "095a05f47774302a623c846096e16b596c7f092b32c73187393acc71224e8064"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/qa-skinning-canopy-durable-browser-20261109.mjs",
+        "bytes": 64061,
+        "sha256": "6455226d6c0894b7c1b54a23740f42ce429568379f869975c7cbebf18e29e5e5"
+      },
+      "after": {
+        "path": "scripts/qa-skinning-canopy-durable-browser-20261109.mjs",
+        "bytes": 64075,
+        "sha256": "8bc69340cd6914123a5ac351ce281131c4bdc9cb61878912b6a0ed33360d474d"
+      }
+    }
+  ],
+  "removed": []
+}
