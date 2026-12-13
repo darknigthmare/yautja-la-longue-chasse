@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9152,
-  "bytes": 3616897596,
+  "files": 9154,
+  "bytes": 3616919141,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -3460,8 +3460,8 @@
     },
     {
       "path": "app/game/IslesModeV1.tsx",
-      "bytes": 419035,
-      "sha256": "07225c5451c6dbe4e6ad4d4a02b00b13f526b9394aac735e20d8d2bc3aa03ae1"
+      "bytes": 419267,
+      "sha256": "4796c4e29cd085a5f3bd4880ac4697e03980cdf82e8abdf2e139f770d13fbda8"
     },
     {
       "path": "app/game/IslesProfileAtlas.tsx",
@@ -6709,6 +6709,11 @@
       "sha256": "ea7d5c3a6e58b178ab8398c0add33b347b9859a00939cfbe06366b397c2b5046"
     },
     {
+      "path": "app/game/data/islesLieuxMobilierV1.json",
+      "bytes": 9423,
+      "sha256": "4fb8151c4cad3077d44eae7b98e73b0dbdb39e206d497264b8884deca4697aab"
+    },
+    {
       "path": "app/game/data/islesLivingLookV1.json",
       "bytes": 11214,
       "sha256": "cb484a01572e60520adb9316df149e9c9a0ba4418847e62978910efb41484053"
@@ -8770,13 +8775,13 @@
     },
     {
       "path": "app/game/isles/islesArchipelagoFeaturesV1.ts",
-      "bytes": 36180,
-      "sha256": "04cbee62b9fa1aaf3a7bcc63d1c19bbb431c4f0ea5884e6c07d21c111c7c940d"
+      "bytes": 36316,
+      "sha256": "60c7bce8ce7a3e3eddb5c63bb011afecc3d0500c2b5b6dbcebd6ad5a7f38c795"
     },
     {
       "path": "app/game/isles/islesArchipelagoGenV1.ts",
-      "bytes": 67978,
-      "sha256": "6e59653d8d901a4c9f54a982623288a8e9e83c3212ddd89e9b2e9d2e181a0cba"
+      "bytes": 70546,
+      "sha256": "23faaaa0c211629c85ddd49aa9f3641d61dc0c6deb4f27f1caf35dbd266ac9fa"
     },
     {
       "path": "app/game/isles/islesArchipelagoHuntV1.ts",
@@ -9179,6 +9184,11 @@
       "sha256": "994b8136b94a865644832b4362dae5966567fa797bbb7420892c697b4fa944bb"
     },
     {
+      "path": "app/game/isles/islesLieuxMobilierV1.ts",
+      "bytes": 7050,
+      "sha256": "7f9d15f3b5042ba90b42bbb69e15a1f7a491f27de1e08fdbc746a0be5cae1413"
+    },
+    {
       "path": "app/game/isles/islesLivingLookV1.ts",
       "bytes": 6151,
       "sha256": "777e4cce08309fa41a1fe1d7584b9591a9bd3bd3e6bc01dd1a65f0bc3a33437c"
@@ -9270,8 +9280,8 @@
     },
     {
       "path": "app/game/isles/islesPropsV1.ts",
-      "bytes": 23159,
-      "sha256": "413ab0898a01c32cc3e9cae1689e6df39858abe6fa47f80cc18ed51e3922ca9e"
+      "bytes": 23788,
+      "sha256": "bdfabbaa2e29a8838865d152ddac1d6e5c13be431a169068cd17dea5f508152e"
     },
     {
       "path": "app/game/isles/islesRealtimeV1.ts",
@@ -9350,8 +9360,8 @@
     },
     {
       "path": "app/game/isles/islesSceneV1.ts",
-      "bytes": 183141,
-      "sha256": "97d5ae9550da60587cef5dfb758c30c11d1f90158bf84053ccd128423fda85ff"
+      "bytes": 184648,
+      "sha256": "cb5e40689a4a59f24ab52227ba458dbce8b6441657665a2671464c2d7c8323bf"
     },
     {
       "path": "app/game/isles/islesSeasonEventsV1.ts",
