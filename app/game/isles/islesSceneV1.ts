@@ -6,7 +6,7 @@ import {
   AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DodecahedronGeometry,
   Float32BufferAttribute, Uint8BufferAttribute, Frustum, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   Object3D, OrthographicCamera, PerspectiveCamera, PCFShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
-  BackSide, DoubleSide, SphereGeometry, MeshPhongMaterial, DataTexture, RGBAFormat, Fog, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
+  BackSide, DoubleSide, SphereGeometry, MeshPhongMaterial, DataTexture, RGBAFormat, Fog, Points, PointsMaterial, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
 } from "three";
 import {GLTFLoader, type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -19,7 +19,7 @@ import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from
 import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
-import {islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
+import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
 import type {IslesAnimalLookV1, IslesPersonLookV1} from "./islesLivingLookV1";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
 import {createIslesWeaponEffectMeshV284} from "./islesWeaponEffectMeshV284";
@@ -38,6 +38,10 @@ import undergroundLook from "../data/islesUndergroundLookV1.json";
 import ambientJson from "../data/islesAmbientV1.json";
 import {islesZoneLodV1, type IslesLodRulesV1} from "./islesAmbientV1";
 import terrainLook from "../data/islesTerrainLookV1.json";
+import natureData from "../data/islesTerrainNatureV1.json";
+import archipelagoData from "../data/islesArchipelagoV1.json";
+import {ISLES_VIE_DRAWN_DEPTH_V1, ISLES_VIE_FLOOR_TILE_V1, ISLES_VIE_SCENE_REACH_V1, islesVieSeaCellV1} from "./islesVieSeaV1";
+import type {IslesTerrainSeabedRulesV1} from "./islesTerrainSeabedV1";
 import {islesDoorSidesV1, type IslesDoorRulesV1} from "./islesDoorsV1";
 import {createIslesSurfaceV1, isOpenGroundV1, islesBareShareV1, islesCellHashV1, islesCoverCountV1, islesPatchNoiseV1, islesSteepnessV1, type IslesSurfaceV1, type IslesTerrainLookV1} from "./islesTerrainSurfaceV1";
 
@@ -125,6 +129,10 @@ export interface IslesViewStateV1 {
   underground?: {kind: "cave" | "lava" | "metro" | "interior"; floor: number} | null;
   /** Mode « Infestation »: the resin cells around the hunter (centre, side in metres, density 0..1, owner hive). */
   infestationResin?: {x: number; z: number; size: number; density: number; owner: number; hx?: number; hz?: number; edge?: boolean}[];
+  /** Under the sea (ISLES-VIE-B): how deep the hunter is (metres), the light left (0–1) and how far one sees (metres), as
+   * islesVieSeaV1 reads them. The water turns blue-green then dark with depth and with the hour; shafts of light fall from
+   * the surface near it and specks drift around the hunter. Null or absent: above the water. */
+  underwater?: {depth: number; light: number; visibility: number} | null;
 }
 
 /** Light, fog and cut of one kind of place below or inside (app/game/data/islesUndergroundLookV1.json). */
@@ -214,6 +222,9 @@ export interface IslesSceneV1 {
   standingLift(x: number, y: number, z: number): number;
   /** Turns the cut-away off (browser QA compares both renders). */
   setCutaway(enabled: boolean): void;
+  /** Lowers the sea below its high-water line by `metres` (0 at high water): the tide uncovers the bank of the shore
+   * (islesTerrainTidesV1). Kept above the floor of the water tiles, which are drawn flat. */
+  setSeaDrop(metres: number): void;
   /** Turns the distant level of detail off (browser QA measures both). */
   setLod(enabled: boolean): void;
   dispose(): void;
@@ -318,6 +329,66 @@ const PROP_SHAPES: Record<string, PropShapeV1> = {
     C([0.08, 2.2, 0.08], WOOD, [1.3, 0, 0.8]), C([0.08, 2.2, 0.08], WOOD, [-1.3, 0, 0.8]), C([0.08, 2.2, 0.08], WOOD, [1.3, 0, -0.8]), C([0.08, 2.2, 0.08], WOOD, [-1.3, 0, -0.8])]},
   "cable-reel": {parts: [C([1.6, 0.15, 1.6], WOOD), C([0.8, 0.9, 0.8], ["#2a2a2e", "#e8702a"], [0, 0.15, 0]), C([1.6, 0.15, 1.6], WOOD, [0, 1.05, 0])]},
   "pipe-stack": {align: true, parts: [B([1.8, 0.5, 6], ["#8a8f94", "#6b7078"]), B([1.2, 0.5, 6], ["#8a8f94", "#6b7078"], [0, 0.5, 0])]},
+  // Furniture of the insides of buildings (ISLES-VIE-B): the front (+z) looks where the plan turns it.
+  // A pupil's desk and its chair behind it: the pupil looks at the board ahead (+z).
+  "school-desk": {parts: [B([1.2, 0.06, 0.65], ["#c9a46a"], [0, 0.7, 0.15]), B([1.1, 0.68, 0.06], ["#5a5f66"], [0, 0, 0.42]), B([0.5, 0.06, 0.5], ["#3a6a9a", "#c8302a", "#3a8a5a"], [0, 0.44, -0.55]),
+    B([0.5, 0.5, 0.06], ["#3a6a9a", "#c8302a", "#3a8a5a"], [0, 0.48, -0.8]), B([0.06, 0.44, 0.06], STEEL, [0.2, 0, -0.55]), B([0.06, 0.44, 0.06], STEEL, [-0.2, 0, -0.55])]},
+  // The board on the back wall and the teacher's desk before it: both look into the class (+z).
+  blackboard: {parts: [B([3.4, 1.2, 0.08], ["#1f3a2e"], [0, 0.9, -0.85]), B([3.6, 0.1, 0.16], ["#8a6a3a"], [0, 0.85, -0.8]), B([1.5, 0.76, 0.75], ["#7a5a3a"], [0, 0, 0.2]), B([0.5, 0.9, 0.5], ["#2a2a2e"], [0, 0, 0.85])]},
+  locker: {parts: [B([0.55, 1.9, 0.5], ["#3a6a9a", "#9a3a3a", "#5a7a3a", "#d0a030"], [-0.32, 0, -0.65]), B([0.55, 1.9, 0.5], ["#3a6a9a", "#9a3a3a", "#5a7a3a", "#d0a030"], [0.32, 0, -0.65]),
+    B([0.04, 0.3, 0.02], STEEL, [-0.12, 1, -0.39]), B([0.04, 0.3, 0.02], STEEL, [0.52, 1, -0.39])]},
+  bed: {parts: [B([1.5, 0.35, 2], ["#6b4a2f"], [0, 0.1, 0]), B([1.45, 0.2, 1.95], ["#f2f0ea"], [0, 0.45, 0]), B([1.5, 0.18, 1.3], ["#3a6a9a", "#9a3a5a", "#4a7a5a", "#d0a030"], [0, 0.6, 0.3]),
+    B([1.1, 0.14, 0.4], ["#ffffff"], [0, 0.65, -0.7]), B([1.6, 1, 0.1], ["#6b4a2f"], [0, 0, -1])]},
+  sofa: {parts: [B([2, 0.45, 0.9], ["#7a3a3a", "#3a5a7a", "#5f6b4a", "#8a7a5a"], [0, 0, 0]), B([2, 0.6, 0.25], ["#6a2f2f", "#2f4a6a", "#4f5a3a", "#7a6a4a"], [0, 0.45, -0.35]),
+    B([0.22, 0.3, 0.9], ["#6a2f2f", "#2f4a6a", "#4f5a3a", "#7a6a4a"], [1, 0.45, 0]), B([0.22, 0.3, 0.9], ["#6a2f2f", "#2f4a6a", "#4f5a3a", "#7a6a4a"], [-1, 0.45, 0]), B([1, 0.4, 0.5], ["#8a6a4a"], [0, 0, 0.95])]},
+  "dining-table": {parts: [B([1.4, 0.06, 0.9], ["#9a7a4a"], [0, 0.74, 0]), C([0.12, 0.74, 0.12], ["#6b4a2f"], [0, 0, 0]), B([0.42, 0.9, 0.42], ["#7a5a3a"], [0.4, 0, 0.75]),
+    B([0.42, 0.9, 0.42], ["#7a5a3a"], [-0.4, 0, 0.75]), B([0.42, 0.9, 0.42], ["#7a5a3a"], [0.4, 0, -0.75]), B([0.42, 0.9, 0.42], ["#7a5a3a"], [-0.4, 0, -0.75])]},
+  // Units along the back wall, a cooker in their middle and cupboards above.
+  "kitchen-counter": {parts: [B([2, 0.88, 0.62], ["#e8e4dc", "#c8d8c0", "#d8c8a8"], [0, 0, -0.65]), B([2, 0.05, 0.66], ["#4a4a4a"], [0, 0.88, -0.65]), B([0.6, 0.06, 0.5], ["#1c1c1e"], [0.5, 0.93, -0.65]),
+    B([0.5, 0.2, 0.05], ["#9aa0a6"], [-0.5, 0.95, -0.4]), B([2, 0.7, 0.35], ["#e8e4dc", "#c8d8c0", "#d8c8a8"], [0, 1.55, -0.82])]},
+  bathtub: {parts: [B([0.8, 0.55, 1.7], ["#f4f4f2"], [0.45, 0, -0.1]), B([0.62, 0.05, 1.5], ["#8ac0d8"], [0.45, 0.5, -0.1]), C([0.45, 0.8, 0.45], ["#f4f4f2"], [-0.55, 0, -0.6]),
+    B([0.55, 0.12, 0.4], ["#f4f4f2"], [-0.55, 0.8, -0.6]), B([0.5, 0.6, 0.04], ["#c8dce4"], [-0.55, 1.2, -0.85])]},
+  // The counter of a reception or a police desk, high on the side of the public (+z), with a screen.
+  "reception-desk": {parts: [B([2, 1.1, 0.25], ["#3a4a6a", "#5a3a2f", "#e8e4dc"], [0, 0, 0.3]), B([2, 0.75, 0.6], ["#8a8578"], [0, 0, -0.15]), B([2.1, 0.05, 0.4], ["#c9a46a"], [0, 1.1, 0.3]),
+    B([0.5, 0.35, 0.04], ["#1c1c1e"], [0.4, 0.78, -0.2]), B([0.5, 0.9, 0.5], ["#2a2a2e"], [0, 0, -0.8])]},
+  "office-desk": {parts: [B([1.5, 0.05, 0.8], ["#c9b48a", "#9a9a94"], [0, 0.73, 0]), B([0.06, 0.73, 0.75], STEEL, [0.7, 0, 0]), B([0.06, 0.73, 0.75], STEEL, [-0.7, 0, 0]), B([0.55, 0.35, 0.04], ["#1c1c1e"], [0, 0.8, 0.25]),
+    B([0.4, 0.6, 0.6], ["#7a7a74"], [0.45, 0, 0.05]), B([0.5, 0.45, 0.5], ["#2a2a2e"], [0, 0, -0.6]), B([0.5, 0.55, 0.06], ["#2a2a2e"], [0, 0.45, -0.85]), B([0.3, 0.04, 0.22], ["#f2f2f2"], [-0.35, 0.78, -0.05])]},
+  // The bars of a cell, across its tile, one walks between them only at the door.
+  "cell-bars": {parts: [B([2, 0.1, 0.12], ["#2e3033"], [0, 2.3, 0]), B([2, 0.08, 0.1], ["#2e3033"], [0, 1.1, 0]), ...[-0.85, -0.5, -0.17, 0.17, 0.5, 0.85].map(x => C([0.06, 2.4, 0.06], ["#3a3d40"], [x, 0, 0]))]},
+  "cell-bunk": {parts: [B([0.9, 0.45, 1.9], ["#6b6f74"], [0.4, 0, -0.1]), B([0.85, 0.12, 1.85], ["#8a7a5a"], [0.4, 0.45, -0.1]), C([0.45, 0.45, 0.45], ["#d8d8d4"], [-0.6, 0, -0.65]), B([0.4, 0.3, 0.05], ["#d8d8d4"], [-0.6, 0.6, -0.85])]},
+  // A hospital bed with its rails, a drip on its pole, and the curtain hung on its side.
+  "hospital-bed": {parts: [B([1, 0.6, 2], ["#d8dce0"], [0, 0.05, 0]), B([0.95, 0.15, 1.9], ["#f4f6f8"], [0, 0.65, 0]), B([0.95, 0.12, 1.1], ["#7ab0c8", "#a8c8a0"], [0, 0.78, 0.35]),
+    B([1, 0.6, 0.06], ["#9aa0a6"], [0, 0.4, -1]), C([0.04, 1.9, 0.04], STEEL, [0.65, 0, -0.7]), B([0.18, 0.28, 0.08], ["#c8e4f0"], [0.65, 1.6, -0.7]), B([0.04, 2.1, 1.9], ["#a8d0c8", "#c8b8d8", "#d8d0b0"], [-0.85, 0.15, 0])]},
+  curtain: {parts: [B([0.05, 0.05, 2], STEEL, [0, 2.3, 0]), B([0.04, 2, 1.8], ["#a8d0c8", "#c8b8d8", "#d8d0b0"], [0, 0.2, 0.05])]},
+  trolley: {parts: [B([0.6, 0.04, 0.9], ["#c9ccd0"], [0, 0.85, 0]), B([0.6, 0.04, 0.9], ["#c9ccd0"], [0, 0.45, 0]), B([0.6, 0.04, 0.9], ["#c9ccd0"], [0, 0.15, 0]),
+    C([0.04, 0.85, 0.04], STEEL, [0.27, 0, 0.42]), C([0.04, 0.85, 0.04], STEEL, [-0.27, 0, 0.42]), C([0.04, 0.85, 0.04], STEEL, [0.27, 0, -0.42]), C([0.04, 0.85, 0.04], STEEL, [-0.27, 0, -0.42]),
+    B([0.2, 0.15, 0.2], ["#e8e8e8"], [0.1, 0.89, 0.2]), B([0.15, 0.2, 0.15], ["#c84a4a"], [-0.12, 0.89, -0.2])]},
+  // A stall of the covered market: its counter heaped with goods of four colours under a striped awning.
+  "indoor-stall": {parts: [B([1.9, 0.8, 1], ["#7a5a3a", "#6b4a2f"]), B([0.42, 0.22, 0.8], ["#c8302a", "#e8702a"], [-0.7, 0.8, 0]), B([0.42, 0.22, 0.8], ["#e0b02a", "#e8d84a"], [-0.23, 0.8, 0]),
+    B([0.42, 0.22, 0.8], ["#4f8a42", "#7ab04a"], [0.23, 0.8, 0]), B([0.42, 0.22, 0.8], ["#7a3a8a", "#f2e8d8", "#c8a07a"], [0.7, 0.8, 0]), C([0.06, 2.1, 0.06], WOOD, [0.9, 0, -0.45]),
+    C([0.06, 2.1, 0.06], WOOD, [-0.9, 0, -0.45]), B([2.1, 0.06, 1.4], ["#c8302a", "#2f6aaa", "#2f8a4a", "#e0a020"], [0, 2.1, 0.1]), B([2.1, 0.25, 0.04], ["#f2f2f2"], [0, 1.85, 0.8])]},
+  "station-bench": {parts: [B([1.8, 0.06, 0.45], ["#8a5a2f"], [0, 0.45, 0]), B([1.8, 0.4, 0.06], ["#8a5a2f"], [0, 0.55, -0.22]), B([0.08, 0.45, 0.4], STEEL, [0.75, 0, 0]), B([0.08, 0.45, 0.4], STEEL, [-0.75, 0, 0])]},
+  // A ticket window: counter, glass and the clerk's lamp.
+  "ticket-counter": {parts: [B([2, 1.05, 0.7], ["#5a3a2f", "#3a4a6a"], [0, 0, 0]), B([1.9, 0.9, 0.04], ["#8ab0c0"], [0, 1.05, 0]), B([2, 0.1, 0.8], ["#c9a46a"], [0, 1.95, 0]), B([1.2, 0.25, 0.05], ["#1f3a6a"], [0, 2.05, 0.35])]},
+  "departure-board": {parts: [C([0.1, 2.6, 0.1], STEEL, [0, 0, 0]), B([2, 1, 0.12], ["#141a24"], [0, 2.4, 0]), B([1.8, 0.08, 0.02], ["#e0b02a"], [0, 3, 0.07]), B([1.8, 0.08, 0.02], ["#e0b02a"], [0, 2.75, 0.07]), B([1.8, 0.08, 0.02], ["#e0b02a"], [0, 2.5, 0.07])]},
+  // The edge of a platform: the white line, the yellow safety strip, the drop and two rails below.
+  "platform-edge": {parts: [B([2, 0.02, 0.15], ["#f2f2f2"], [0, 0, -0.6]), B([2, 0.02, 0.4], ["#e0c020"], [0, 0, -0.2]), B([2, 0.02, 0.9], ["#3a3530"], [0, 0, 0.55]),
+    B([2, 0.08, 0.08], ["#9aa0a6"], [0, 0.02, 0.3]), B([2, 0.08, 0.08], ["#9aa0a6"], [0, 0.02, 0.8])]},
+  "fire-truck": {parts: [B([2.4, 2, 6.2], ["#c8202a"], [0, 0.5, -0.6]), B([2.3, 1.2, 1.6], ["#c8202a"], [0, 0.5, 3.1]), B([2.2, 0.6, 0.1], GLASS, [0, 1.3, 3.92]), B([1.6, 0.3, 5], ["#c9ccd0"], [0, 2.5, -0.8]),
+    B([1.2, 0.18, 0.3], ["#3a8ad6"], [0, 1.7, 3.2]), B([2.42, 0.15, 6.2], ["#f2f2f2"], [0, 1.4, -0.6]), ...axles(2.5, 2.6, -1.4, -3)]},
+  // A machine of a works: frame, drum, hopper and its control panel on the front.
+  machine: {parts: [B([1.8, 1.2, 1.6], ["#4a6a8a", "#6a7a4a", "#8a5a2a"], [0, 0, 0]), C([0.9, 0.9, 0.9], ["#8a8f94"], [0, 1.2, -0.2]), K([0.9, 0.6, 0.9], ["#6b7078"], [0, 2.1, -0.2]),
+    B([0.6, 0.7, 0.2], ["#2a2a2e"], [0.5, 0.7, 0.85]), B([0.12, 0.12, 0.04], ["#3ac25a"], [0.4, 1.15, 0.96]), B([0.12, 0.12, 0.04], ["#d8342c"], [0.6, 1.15, 0.96])]},
+  // A belt across its tile (east–west), joined to the next one, with crates riding on it.
+  conveyor: {parts: [B([2, 0.08, 0.8], ["#2a2a2e"], [0, 0.8, 0]), B([2, 0.12, 0.08], ["#e0a820"], [0, 0.78, 0.44]), B([2, 0.12, 0.08], ["#e0a820"], [0, 0.78, -0.44]),
+    B([0.08, 0.8, 0.8], STEEL, [0.9, 0, 0]), B([0.08, 0.8, 0.8], STEEL, [-0.9, 0, 0]), B([0.5, 0.4, 0.5], ["#a07a4a", "#c8a07a"], [0.3, 0.88, 0])]},
+  // Shelves of a shop: frame and four boards of goods.
+  shelf: {parts: [B([2, 2, 0.08], ["#c9ccd0"], [0, 0, -0.35]), ...[0.15, 0.65, 1.15, 1.65].map((y, i) => B([1.9, 0.3, 0.55], [["#c8302a", "#3a8ad6", "#e0b02a"], ["#4f8a42", "#e8702a", "#f2f2f2"], ["#7a3a8a", "#2a6a6a", "#e8d84a"], ["#d85a8a", "#5a8ac8", "#a8c84a"]][i], [0, y, -0.05]))]},
+  checkout: {parts: [B([0.9, 0.85, 2], ["#e8e4dc", "#3a4a6a"], [0, 0, 0]), B([0.7, 0.03, 1.2], ["#2a2a2e"], [0, 0.86, 0.3]), B([0.35, 0.25, 0.3], ["#1c1c1e"], [0.1, 0.86, -0.6]), B([0.5, 0.9, 0.5], ["#2a2a2e"], [-0.75, 0, -0.5])]},
+  "filing-cabinet": {parts: [B([0.55, 1.3, 0.6], ["#8a8f94", "#5a6a7a"], [-0.4, 0, -0.6]), B([0.55, 1.3, 0.6], ["#8a8f94", "#5a6a7a"], [0.4, 0, -0.6]), B([0.3, 0.04, 0.02], STEEL, [-0.4, 1, -0.29]), B([0.3, 0.04, 0.02], STEEL, [0.4, 1, -0.29])]},
+  wardrobe: {parts: [B([1.6, 2, 0.6], ["#6b4a2f", "#e8e4dc", "#8a6a4a"], [0, 0, -0.65]), B([0.03, 1.8, 0.02], ["#2a2a2e"], [0, 0.1, -0.34])]},
+  "locker-bench": {parts: [B([0.55, 1.9, 0.5], ["#c8202a", "#8a8f94"], [-0.6, 0, -0.65]), B([0.55, 1.9, 0.5], ["#c8202a", "#8a8f94"], [0, 0, -0.65]), B([0.55, 1.9, 0.5], ["#c8202a", "#8a8f94"], [0.6, 0, -0.65]),
+    B([1.8, 0.06, 0.4], ["#8a5a2f"], [0, 0.45, 0.1]), B([0.06, 0.45, 0.35], STEEL, [0.75, 0, 0.1]), B([0.06, 0.45, 0.35], STEEL, [-0.75, 0, 0.1]), B([0.5, 0.5, 0.4], ["#f2d020"], [0.6, 1.92, -0.65])]},
 };
 
 const KIND_COLORS: Record<IslesTileKindV1, string> = {
@@ -462,9 +533,40 @@ if (uIslesVision > 0.5) {
 }
 
 /** Trees, bushes and crates are instanced; their tile shows the ground they stand on. */
+/** The foreshore under a water tile one or two tiles from the land (islesTerrainLookV1 `foreshore`): wet sand, or rock
+ * beside rocky ground, as a shelf the low tide uncovers. Null for open water. */
+function foreshoreOfV1(map: IslesMapV1, tx: number, tz: number, rules: NonNullable<IslesTerrainLookV1["foreshore"]>): {kind: IslesTileKindV1; top: number} | null {
+  for (const ring of [1, 2]) for (const [dx, dz] of [[ring, 0], [-ring, 0], [0, ring], [0, -ring]]) {
+    const x = tx + dx, z = tz + dz;
+    if (x < 0 || z < 0 || x >= map.width || z >= map.depth) continue;
+    const land = (map.sample!(x, z) as {kind: IslesTileKindV1}).kind;
+    if (land === "water" || land === "ford") continue;
+    return {kind: rules.rocky.includes(land) ? "rock" : "mud", top: ring === 1 ? rules.near : rules.far};
+  }
+  return null;
+}
+
+/** The sea bed under open water (islesVieSeaV1, ISLES-VIE-B): its depth, capped to what the scene draws, and the
+ * tile kind of its floor (sand, rock, mud, seagrass, kelp, reef). One reading per block of 4 × 4 tiles, kept. */
+const SEABED = natureData.seabed as unknown as IslesTerrainSeabedRulesV1, SEA_SCALE = (archipelagoData as {scale: number}).scale;
+const seaBeds = new Map<number, {kind: IslesTileKindV1; top: number}>();
+function seaBedOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKindV1; top: number} {
+  const bx = tx >> 2, bz = tz >> 2, key = bz * 1048576 + bx;
+  let bed = seaBeds.get(key);
+  if (!bed) {
+    if (seaBeds.size > 60000) seaBeds.clear();
+    const cell = islesVieSeaCellV1(SEABED, (x, z) => map.sample!(x, z) as {kind: string}, bx * 4 + 2, bz * 4 + 2, map.tileMeters, SEA_SCALE, ISLES_VIE_SCENE_REACH_V1);
+    bed = {kind: (ISLES_VIE_FLOOR_TILE_V1[cell.floor] ?? "sand") as IslesTileKindV1, top: -Math.min(ISLES_VIE_DRAWN_DEPTH_V1, Math.max(1.2, cell.depth))};
+    seaBeds.set(key, bed);
+  }
+  return bed;
+}
+
 function groundOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKindV1; top: number; grounded?: boolean} {
   if (map.sample && tx >= 0 && tz >= 0 && tx < map.width && tz < map.depth) {
     const t = map.sample(tx, tz) as {kind: IslesTileKindV1; height: number; base?: number; ground?: IslesTileKindV1};
+    if (t.kind === "water" && LOOK.foreshore) { const shore = foreshoreOfV1(map, tx, tz, LOOK.foreshore); if (shore) return shore; }
+    if (t.kind === "water" && map.id === "isles-archipelago-v1") return seaBedOfV1(map, tx, tz);
     return isTreeKindV1(t.kind) || isShrubKindV1(t.kind) || t.kind === "crate" ? {kind: t.ground ?? "grass", top: t.base ?? 0, grounded: true} : {kind: t.kind, top: t.height};
   }
   const kind = kindAtV1(map, tx, tz);
@@ -480,7 +582,7 @@ function groundOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKi
 const SEA_BED_V1 = -1.2;
 const LOOK = terrainLook as IslesTerrainLookV1;
 const rgbOf = (hex: string): [number, number, number] => { const c = new Color(hex); return [c.r, c.g, c.b]; };
-const PAVEMENT_RGB = rgbOf("#b3afa5"), CROSSING_RGB = rgbOf("#e2dfd4"), ASPHALT_RGB = rgbOf("#5a5b5e");
+const PAVEMENT_RGB = rgbOf("#b3afa5"), CROSSING_RGB = rgbOf("#e2dfd4"), ASPHALT_RGB = rgbOf("#5a5b5e"), CAR_PARK_RGB = rgbOf("#67686a");
 const KIND_RGB = Object.fromEntries(Object.entries(KIND_COLORS).map(([kind, hex]) => [kind, rgbOf(hex)])) as Record<IslesTileKindV1, [number, number, number]>;
 const BARE_RGB = Object.fromEntries(Object.entries(LOOK.bare).map(([kind, hex]) => [kind, rgbOf(hex)])) as Record<string, [number, number, number]>;
 /** Grounds that dry out in patches (the warm tint of islesTerrainLookV1 `dryTint`). */
@@ -539,7 +641,7 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step: number
     // Pavements and pedestrian crossings of the town grids are paint on the street (near zones only).
     const paint = (px: number, pz: number, kind: IslesTileKindV1): readonly number[] => {
       const mark = step === 1 && kind === "road" && map.sample ? (map.sample(px, pz) as {mark?: number}).mark ?? 0 : 0;
-      return mark === 1 ? PAVEMENT_RGB : mark === 2 ? CROSSING_RGB : mark === 3 ? ASPHALT_RGB : KIND_RGB[kind];
+      return mark === 1 ? PAVEMENT_RGB : mark === 2 ? CROSSING_RGB : mark === 3 ? ASPHALT_RGB : mark === 5 ? CAR_PARK_RGB : KIND_RGB[kind];
     };
     const own = paint(ix, iz, cell.kind);
     spectral = islesTerrainVisionColorsV268(cell.kind, true);
@@ -739,7 +841,15 @@ function buildCreature(uniforms: Uniforms, shape: NonNullable<IslesAnimalLookV1[
   const legs = (wide: number, front: number, back: number, tall: number, thick: number) => {
     for (const x of [-wide, wide]) for (const z of [front, back]) add(thick, tall, thick, x, tall / 2, z);
   };
-  if (shape.kind === "bird") {
+  if (shape.parts?.length) {
+    // A species of the ecosystem: its own boxes, one material per colour.
+    const paints = new Map<string, MeshLambertMaterial>();
+    for (const part of shape.parts) {
+      let paint = paints.get(part.color);
+      if (!paint) { paint = lambert(part.color, uniforms, true); paints.set(part.color, paint); }
+      add(part.size[0], part.size[1], part.size[2], part.at[0], part.at[1], part.at[2], 0, paint);
+    }
+  } else if (shape.kind === "bird") {
     const body = L * 0.3;
     add(L * 0.09, L * 0.08, body, 0, L * 0.08, 0); add(L * 0.06, L * 0.06, L * 0.08, 0, L * 0.11, body * 0.6);
     add(L * 0.46, L * 0.015, L * 0.16, -L * 0.26, L * 0.12, 0, -0.22); add(L * 0.46, L * 0.015, L * 0.16, L * 0.26, L * 0.12, 0, 0.22);
@@ -838,10 +948,37 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const t = map.tileMeters, width = map.width * t, depth = map.depth * t;
   const skyColor = new Color();
   const surfaces = createIslesFpsSurfacesV1(scene, sharedResources, t, skyColor);
+  // The water tiles are drawn flat at -1.5 m: a low tide never lowers the sea down to them.
+  const SEA_DROP_MAX = 1.2;
   const sea = new Mesh(new PlaneGeometry(Math.min(width, 1200) + 400, Math.min(depth, 1200) + 400), withCutaway(new MeshLambertMaterial({color: "#2a6f86", transparent: true, opacity: 0.72}), uniforms, false, false, false, false, {material: "water"}));
   surfaces.finish(sea.material, "water");
   sea.rotation.x = -Math.PI / 2; sea.position.set(width / 2, -0.06, depth / 2); sea.receiveShadow = true;
   scene.add(sea); sharedResources.tree(scene);
+  // Under the sea (state.underwater): specks drifting around the hunter (a few pixels whatever the zoom: the camera is orthographic) and shafts of light from the surface, both additive
+  // and shown only while he dives; the fog and the clear colour take the tint of the water at his depth.
+  const WATER_SPECKS = 420, SPECK_BOX = 26, waterBox = new Group(); waterBox.visible = false;
+  const speckSeeds = new Float32Array(WATER_SPECKS * 3);
+  for (let i = 0; i < speckSeeds.length; i++) speckSeeds[i] = islesCellHashV1(i, 977, 31);
+  // The attribute keeps its own copy of the array: the specks are moved in that copy.
+  const speckGeometry = new BufferGeometry(); speckGeometry.setAttribute("position", new Float32BufferAttribute(new Float32Array(WATER_SPECKS * 3), 3));
+  const speckPositions = speckGeometry.getAttribute("position").array as Float32Array;
+  const speckMaterial = new PointsMaterial({color: "#d8efe6", size: 2.5, sizeAttenuation: false, transparent: true, opacity: 0.6, depthWrite: false, fog: false});
+  const specks = new Points(speckGeometry, speckMaterial); specks.frustumCulled = false; waterBox.add(specks);
+  // A shaft: a soft vertical band, brightest at the top, fading to nothing at its foot and along its two edges.
+  const shaftPixels = new Uint8Array(16 * 64 * 4);
+  for (let v = 0; v < 64; v++) for (let u = 0; u < 16; u++) {
+    const across = Math.sin((u + 0.5) / 16 * Math.PI), down = Math.pow((v + 0.5) / 64, 1.6), i = (v * 16 + u) * 4;
+    shaftPixels[i] = 255; shaftPixels[i + 1] = 255; shaftPixels[i + 2] = 255; shaftPixels[i + 3] = Math.round(255 * across * across * down);
+  }
+  const shaftTexture = new DataTexture(shaftPixels, 16, 64, RGBAFormat); shaftTexture.magFilter = LinearFilter; shaftTexture.minFilter = LinearFilter; shaftTexture.needsUpdate = true;
+  const shaftMaterial = new MeshBasicMaterial({color: "#cdeedd", map: shaftTexture, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, side: DoubleSide, fog: false});
+  const shaftGeometry = new PlaneGeometry(1, 1); shaftGeometry.translate(0, -0.5, 0);
+  const shafts = Array.from({length: 7}, (_, i) => { const shaft = new Mesh(shaftGeometry, shaftMaterial); shaft.userData.seed = islesCellHashV1(i, 41, 7); waterBox.add(shaft); return shaft; });
+  sharedResources.own(speckGeometry, "geometry"); sharedResources.own(speckMaterial, "material"); sharedResources.own(shaftGeometry, "geometry");
+  sharedResources.own(shaftMaterial, "material"); sharedResources.own(shaftTexture, "texture");
+  scene.add(waterBox);
+  const SHALLOW_WATER = new Color("#3f9a9c"), DEEP_WATER = new Color("#0d3140"), waterTint = new Color();
+  let waterReady = false, waterShown = false;
 
   // Terrain and props are streamed by 32 × 32 zones around the camera target (ISLES_MONDE_LEVEL_DESIGN §11).
   const terrain = withCutaway(new MeshLambertMaterial({vertexColors: true}), uniforms, false, true, false, true);
@@ -868,7 +1005,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   interface ZoneV1 { objects: Mesh[]; triangles: number; instances: number; lod: 0 | 1; loadedTriangles: number; lights: Mesh[]; beams: Mesh[]; resources: IslesResourceScopeV270 }
   // Night: lit windows, lamp heads and lighthouse beams, shown when the night factor passes `lightsOn`.
   const doorMaterial = lambert(DOORS.color, uniforms), doorFrameMaterial = lambert(DOORS.frameColor, uniforms);
-  // Shared by every zone that has doors: the scene keeps them, or the last zone dropped would release them for good.
+  // Held by the scene: a far travel releases every zone with doors at once, and the next town must find them alive (QA ISLES-VIE-B).
   sharedResources.material(doorMaterial); sharedResources.material(doorFrameMaterial);
   const windowMaterial = new MeshBasicMaterial({color: NIGHT.windowColor}), lampMaterial = new MeshBasicMaterial({color: NIGHT.lampColor});
   // Soft-edged pool: a radial alpha falloff (generated, no file) on the disc, bright under the lamp and fading to nothing.
@@ -932,7 +1069,9 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     const cells: Record<"tree" | "bush" | "crate", [number, number][]> = {tree: [], bush: [], crate: []};
     for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
       const kind = kindAtV1(map, tx, tz);
-      if (isTreeKindV1(kind)) cells.tree.push([tx, tz]); else if (isShrubKindV1(kind)) cells.bush.push([tx, tz]); else if (kind === "crate") cells.crate.push([tx, tz]);
+      // A block that carries a drawn piece of furniture (the inside of a building) shows the piece, not a crate.
+      if (isTreeKindV1(kind)) cells.tree.push([tx, tz]); else if (isShrubKindV1(kind)) cells.bush.push([tx, tz]);
+      else if (kind === "crate" && !PROP_SHAPES[(map.sample?.(tx, tz) as {prop?: string} | undefined)?.prop ?? ""]) cells.crate.push([tx, tz]);
     }
     const instance = (shape: BufferGeometry, material: MeshLambertMaterial, list: [number, number][],
       place: (tx: number, tz: number) => [number, number, number, number, number, number, number], tint?: (tx: number, tz: number) => Color) => {
@@ -1063,6 +1202,53 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       zone.beams.push(beam); zone.lights.push(lantern); zone.objects.push(beam, lantern);
     }
     if (map.sample && !far) {
+      // Paint of the town streets (ISLES-VIE-B): the zebra of a crossing, the dashed middle line of a carriageway two
+      // tiles wide or more, and the kerb stone where a pavement meets the carriageway.
+      const markOf = (tx: number, tz: number) => { const t = map.sample!(tx, tz) as {kind: string; mark?: number}; return t.kind === "road" ? t.mark ?? 0 : 0; };
+      const lane = (tx: number, tz: number) => { const mark = markOf(tx, tz); return mark === 3 || mark === 4; };
+      const paint: [number, number, number, number, number, number, number, string][] = [];
+      const run = (tx: number, tz: number, dx: number, dz: number) => { let k = 0; while (k < 12 && lane(tx + dx * (k + 1), tz + dz * (k + 1))) k++; return k; };
+      for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
+        const mark = markOf(tx, tz);
+        if (!mark) continue;
+        const cx = (tx + .5) * t, cz = (tz + .5) * t, y = base(tx, tz) + 0.03;
+        if (mark === 2) {
+          // The bars run with the traffic, side by side across the way the walkers go.
+          const alongX = lane(tx - 1, tz) || lane(tx + 1, tz) || markOf(tx - 1, tz) === 2 || markOf(tx + 1, tz) === 2;
+          for (const o of [-0.65, 0, 0.65]) paint.push(alongX ? [cx, y, cz + o * t / 2, t * 0.92, 0.02, t * 0.16, 0, "#f2f0e8"] : [cx + o * t / 2, y, cz, t * 0.16, 0.02, t * 0.92, 0, "#f2f0e8"]);
+          continue;
+        }
+        if (mark === 5) {
+          // A car park (CAR_PARK_ROWS of the generator): bays two tiles deep centred on row 1, where the cars stand, from the
+          // middle of row 0 to the middle of row 2, then the aisle; a white line between two bays, one per tile, and their ends.
+          const row = ((tz % CAR_PARK_ROWS) + CAR_PARK_ROWS) % CAR_PARK_ROWS, x0 = tx * t + 0.07;
+          if (row === 1) paint.push([x0, y, cz, 0.12, 0.02, t, 0, "#f2f0e8"]);
+          else if (row === 0 || row === 2) {
+            const mid = tz * t + t / 2, from = row === 0 ? mid : tz * t, to = row === 0 ? (tz + 1) * t : mid;
+            paint.push([x0, y, (from + to) / 2, 0.12, 0.02, to - from, 0, "#f2f0e8"], [cx, y, mid, t, 0.02, 0.12, 0, "#f2f0e8"]);
+          }
+          continue;
+        }
+        if (mark >= 3) {
+          const ex = run(tx, tz, 1, 0) + run(tx, tz, -1, 0), ez = run(tx, tz, 0, 1) + run(tx, tz, 0, -1);
+          // The road runs along its longer stretch; its width is the other one.
+          const alongX = ex >= ez, before = alongX ? run(tx, tz, 0, -1) : run(tx, tz, -1, 0), width = (alongX ? ez : ex) + 1, along = alongX ? tx : tz;
+          if (width < 2 || width > 8 || Math.floor(along / 2) % 2) continue;
+          const middle = width / 2;
+          if (width % 2 === 1 && before === Math.floor(middle)) paint.push(alongX ? [cx, y, cz, t * 0.9, 0.02, 0.14, 0, "#f2f0e8"] : [cx, y, cz, 0.14, 0.02, t * 0.9, 0, "#f2f0e8"]);
+          else if (width % 2 === 0 && before === middle - 1) paint.push(alongX ? [cx, y, cz + t / 2, t * 0.9, 0.02, 0.14, 0, "#f2f0e8"] : [cx + t / 2, y, cz, 0.14, 0.02, t * 0.9, 0, "#f2f0e8"]);
+          continue;
+        }
+        // Pavement: a kerb stone on each side that meets the carriageway.
+        for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) if (lane(tx + dx, tz + dz))
+          paint.push(dx ? [cx + dx * t * 0.46, y + 0.06, cz, 0.16, 0.14, t, 0, "#d8d4ca"] : [cx, y + 0.06, cz + dz * t * 0.46, t, 0.14, 0.16, 0, "#d8d4ca"]);
+      }
+      if (paint.length) {
+        const tints = new Map<string, Color>();
+        let k = 0, c = 0;
+        instance(unitBox, propMaterialFor("road-paint"), paint.map(() => [0, 0] as [number, number]), () => { const [x, y, z, sx, sy, sz, r] = paint[k++]; return [x, y + sy / 2, z, sx, sy, sz, r]; },
+          () => { const hex = paint[c++][7]; let color = tints.get(hex); if (!color) { color = new Color(hex); tints.set(hex, color); } return color; });
+      }
       const props = new Map<string, [number, number][]>();
       for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
         const prop = (map.sample(tx, tz) as {prop?: string}).prop;
@@ -1075,6 +1261,8 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
         const turns = new Map<number, number>();
         const turnOf = (tx: number, tz: number): number => {
           const key = tz * map.width + tx; let angle = turns.get(key);
+          const facing = (map.sample!(tx, tz) as {facing?: number}).facing;
+          if (angle === undefined && typeof facing === "number") { angle = facing; turns.set(key, angle); }
           if (angle === undefined) { angle = islesPropFacingV1(options.propFacing, (x, z) => map.sample!(x, z), tx, tz, prop as IslesPropKindV1, hash(tx, tz), !!shape.align); turns.set(key, angle); }
           return angle;
         };
@@ -1618,6 +1806,47 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     slot.painter=undefined;slot.cloak=undefined;slot.mixer=undefined;slot.walk=undefined;slot.run=undefined;
   };
 
+  /** Tint, fog, shafts and specks under the sea (state.underwater), or back to clear water. Runs after applyUnderground;
+   * `fogOffset` is the distance from the camera to the hunter, so the fog starts past him and he stays readable; `facing`
+   * turns the shafts to the camera like the other billboards. */
+  function applyUnderwater(state: IslesViewStateV1, fogOffset: number, facing: number) {
+    const under = state.underground ? null : state.underwater ?? null;
+    if (!under || under.depth < 0.3) {
+      if (waterShown) { waterBox.visible = false; sea.material.opacity = 0.72; waterShown = false; }
+      if (waterReady && !scene.fog) scene.fog = fog;
+      return;
+    }
+    if (!waterReady) waterReady = true;
+    waterShown = true; waterBox.visible = true; scene.fog = fog;
+    const deep = Math.min(1, under.depth / ISLES_VIE_DRAWN_DEPTH_V1), light = Math.max(0.05, Math.min(1, under.light));
+    // Blue-green near the surface, dark blue below; the hour and the depth both take its light.
+    waterTint.copy(SHALLOW_WATER).lerp(DEEP_WATER, deep).multiplyScalar(0.3 + 0.7 * light);
+    fog.color.copy(waterTint); renderer.setClearColor(waterTint);
+    const seeing = Math.max(4, under.visibility);
+    fog.near = fogOffset + 1.5; fog.far = fogOffset + 1.5 + seeing * 1.6;
+    hemi.color.lerp(waterTint, 0.35); ambient.color.lerp(waterTint, 0.25);
+    // Seen from above, the surface is thinned so the hunter and the bed under him stay readable through it.
+    sea.material.opacity = 0.42;
+    const {x, y, z} = state.feet, seconds = state.seconds ?? 0;
+    for (let i = 0; i < WATER_SPECKS; i++) {
+      const k = i * 3, drift = seconds * (0.12 + speckSeeds[k + 2] * 0.18);
+      const wrap = (value: number, size: number) => ((value % size) + size) % size - size / 2;
+      speckPositions[k] = x + wrap(speckSeeds[k] * SPECK_BOX - x + Math.sin(drift + i) * 0.6, SPECK_BOX);
+      speckPositions[k + 1] = Math.min(-0.2, y + 1 + wrap(speckSeeds[k + 1] * 10 + drift * 0.25, 10));
+      speckPositions[k + 2] = z + wrap(speckSeeds[k + 2] * SPECK_BOX - z + Math.cos(drift * 0.7 + i) * 0.6, SPECK_BOX);
+    }
+    (speckGeometry.getAttribute("position") as Float32BufferAttribute).needsUpdate = true;
+    speckMaterial.opacity = 0.25 + 0.45 * light;
+    // Shafts from the surface down past the hunter, strongest in shallow water at midday, gone in the dark.
+    shaftMaterial.opacity = 0.24 * light * (1 - deep * 0.5);
+    for (const shaft of shafts) {
+      const seed = shaft.userData.seed as number, angle = seed * Math.PI * 2, reach = 3 + seed * 9, sway = Math.sin(seconds * 0.35 + seed * 9) * 0.8;
+      shaft.position.set(x + Math.cos(angle) * reach + sway, -0.1, z + Math.sin(angle) * reach);
+      shaft.scale.set(1.2 + seed * 1.6, under.depth + 4, 1);
+      shaft.rotation.set(0, facing, 0, "YXZ"); shaft.rotateZ(0.08 * Math.sin(seed * 20));
+    }
+  }
+
   /** Light, fog and cut plane below or inside (state.underground), or back to the surface. Runs after the surface lighting. */
   function applyUnderground(state: IslesViewStateV1, horizon: Color) {
     const under = state.underground ?? null, settings = ISLES_UNDERGROUND_LOOK_V1;
@@ -1759,6 +1988,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     const plainSight = vision === "normal" && !state.underground;
     const horizon = surfaces.enable(!!firstPerson && plainSight, nightFactor, plainSight);
     applyUnderground(state, horizon);
+    applyUnderwater(state, firstPerson ? 0 : camera.distance, billboardYaw);
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
     streamedOnce = true;
     sea.position.x = state.target.x; sea.position.z = state.target.z;
@@ -1910,6 +2140,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         visible: Math.abs(v.x) <= 1.1 && Math.abs(v.y) <= 1.1 && v.z < 1 && (activeView !== firstPersonView || v.z >= -1)};
     },
     setCutaway(enabled) { cutEnabled = enabled; },
+    setSeaDrop(metres) { sea.position.y = -0.06 - Math.max(0, Math.min(SEA_DROP_MAX, metres)); },
     setLod(enabled) { lodEnabled = enabled; },
     modelDimensions(id){return modelDimensions.get(id)??null;},
     stats() {

@@ -1,11 +1,11 @@
-# Inventaire du jeu · 788568d7
+# Inventaire du jeu · 621cdfc6
 
-Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49082653519) a produit puis reproduit **9031 fichiers** pour la source `788568d78eea744756a6aba449b3b7590bda5454`. Les entrées représentent 3614683732 octets. L’inventaire pèse 1745696 octets. Son empreinte SHA-256 est `799261f241b2e506481dc6f5f5e83ac581a76f0a2dd2bf97f4e25a6a9939e9a4`.
+Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49108179350) a produit puis reproduit **9035 fichiers** pour la source `621cdfc66e406e4d2be3f36899ddb391e585ead3`. Les entrées représentent 3614989214 octets. L’inventaire pèse 1746295 octets. Son empreinte SHA-256 est `59945798c33f45f156c99a992f1c8656ec04185b7254d580f6c83eb9506cfd11`.
 
-La [revue des octets](root-review.json) est incrémentale : elle compare le résultat à l’inventaire précédent (`0997c9aa`) ligne par ligne. Sur les 9031 entrées, 8986 sont identiques, 12 ont changé, 33 sont nouvelles et aucune n’a disparu. Les 45 fichiers nouveaux ou modifiés ont été hachés depuis les objets git de la source. Les 8986 lignes identiques n’ont pas été hachées de nouveau.
+La [revue des octets](root-review.json) est incrémentale : elle compare le résultat à l’inventaire précédent (`eba112df`) ligne par ligne. Sur les 9035 entrées, 9032 sont identiques, 3 ont changé, 0 sont nouvelles et 0 ont disparu. Les 3 fichiers nouveaux ou modifiés ont été hachés depuis les objets git de la source. Les 9032 lignes identiques n’ont pas été hachées de nouveau.
 
-La source ajoute à `main` le mode Infestation de The Isles : le véhicule moissonneur largue des œufs, les parasites s’attachent aux hôtes, les créatures prennent les traits de leur ADN et la ruche étend sa résine. Le mode se joue seul, en coopération, en rivalité ou côté créatures ; il apparaît aussi en événement rare de la chasse libre. Elle relève aussi le tas Node du contrôle des types à 6 Go, et le plafond du tas de la compilation Next suit désormais la mémoire mesurée.
+Admission de l'inventaire après la recette multijoueur rendue robuste aux images lentes (relance du flash d'optique après un raté prouvé, horloge rejouée après la prochaine horloge vivante).
 
-Le [reçu du producteur](bible-continuation-20261210/source-788568d7/generator-receipt.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-788568d7/) comprennent le contrôle de source, la reproduction et le détail des lignes. Les tests concernés et les recettes navigateur ont été rejoués en local ; la CI de la tête publiée reste le juge.
+Le [reçu du producteur](bible-continuation-20261210/source-621cdfc6/generator-receipt.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-621cdfc6/) comprennent le contrôle de source, la reproduction et le détail des lignes. Les tests concernés et les recettes navigateur ont été rejoués en local ; la CI de la tête publiée reste le juge.
 
-Les [quatre fichiers précédents](bible-continuation-20261210/previous-current-0997c9aa/) sont conservés sans changement.
+Les [quatre fichiers précédents](bible-continuation-20261210/previous-current-eba112df/) sont conservés sans changement.

@@ -109,6 +109,7 @@
       "villageois": {"coats": ["#8a7a5a", "#6a8a7a", "#a86a4a", "#c8bca0", "#5a5a6a"]},
       "chercheur": {"coats": ["#e8e8ea", "#d8e0e4"]},
       "lyceen": {"coats": ["#4a6aa8", "#c84a4a", "#3a3a3a", "#e8e2d0"], "height": [0.84, 0.94]},
+      "enfant": {"coats": ["#e0b040", "#4aa86a", "#d06a8a", "#5a8ad0", "#e8e2d0"], "height": [0.55, 0.78]},
       "forain": {"coats": ["#c8302a", "#e0b02a", "#6a2a8a"]},
       "randonneur": {"coats": ["#2a8a6a", "#e0602a", "#3a6ac8"], "hat": "#5a6a4a"},
       "sans-abri": {"coats": ["#5a5248", "#4a4a44", "#6a5a4a"], "hat": "#3a3632"},

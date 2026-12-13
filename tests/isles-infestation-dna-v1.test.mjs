@@ -23,9 +23,11 @@ const ids = list => list.map(item => item.id);
 /** A context with one more species, written like the living world writes them. */
 const withSpecies = (id, species) => ({rules, look, living: {...living, species: {...living.species, [id]: species}}});
 
-test('les données couvrent 77 animaux et 62 types de gens', () => {
+test('les données couvrent 77 animaux et 63 types de gens', () => {
   assert.equal(SPECIES.length, 77);
-  assert.equal(PEOPLE.length, 62);
+  assert.equal(PEOPLE.length, 63);
+  // The children of the living world (« enfant », added by the populated islands) are never hosts.
+  for (const id of PEOPLE.filter(type => living.people.types[type].child)) assert.equal(F.islesInfestationDnaEligibilityV1(id, CONTEXT).eligible, false, id + ' : jamais un hôte');
 });
 
 test('chaque hôte éligible donne une forme valide', () => {
