@@ -85,7 +85,8 @@ function fixture(team = 'solo', method = 'pod', missionId = 'jungle-vey', encoun
     encounterRun, save.exploration, r.testPlan(method, team), runId, 'wolf-ship');
   const controls = { keyboardHeld: new Set(), touchHeld: new Set(), gamepadHeld: new Set(), pressed: new Set(),
     previousGamepadButtons: [], activeGamepadIndex: null, gamepadNeedsNeutral: true, gamepadDialogActions: [], pointerScreen: null };
-  const environment = { ...r, input: controls, activeBindings: r.DEFAULT_CONTROL_BINDINGS, Element: class Element {} };
+  const environment = { ...r, input: controls, activeBindings: r.DEFAULT_CONTROL_BINDINGS, Element: class Element {},
+    game: state, frozenNativeBoardingV13: false };
   environment.isInteractiveControl = handler('isInteractiveControl', environment);
   const onKeyDown = handler('onKeyDown', environment);
   const press = (repeat = false) => onKeyDown({ code: 'KeyX', key: 'x', repeat, defaultPrevented: false,
@@ -314,6 +315,36 @@ test('archive validation rejects future versions, impossible phases, malformed t
   const restored = r.restoreHuntPodRecovery(original, solo), clone = r.cloneHuntPodRecovery(original);
   original.alertedIds.push('other');
   assert.deepEqual(plain(restored.alertedIds), ['guard']); assert.deepEqual(plain(clone.alertedIds), ['guard']);
+});
+
+test('the keyboard holds Interact only on a native return and releases it across phase changes', () => {
+  const f = fixture();
+  const environment = { ...r, input: f.controls, activeBindings: r.DEFAULT_CONTROL_BINDINGS,
+    Element: class Element {}, game: f.state, frozenNativeBoardingV13: false };
+  environment.isInteractiveControl = handler('isInteractiveControl', environment);
+  const down = handler('onKeyDown', environment);
+  const up = handler('onKeyUp', environment);
+  const event = { code: 'KeyE', key: 'e', repeat: false, target: null, preventDefault() {} };
+  f.state.paused = false;
+  for (const [native, phase, held] of [[false, undefined, false], [true, 'hunt', false], [true, 'return', true]]) {
+    environment.frozenNativeBoardingV13 = native;
+    f.state.boardingReturnV13 = phase && { phase };
+    down(event);
+    assert.equal(f.controls.pressed.has('interact'), true);
+    assert.equal(f.controls.keyboardHeld.has('interact'), held);
+    f.controls.pressed.clear();
+    down({ ...event, repeat: true });
+    assert.equal(f.controls.pressed.has('interact'), false);
+    assert.equal(f.controls.keyboardHeld.has('interact'), held);
+    f.state.boardingReturnV13 = undefined;
+    up(event);
+    assert.equal(f.controls.keyboardHeld.has('interact'), false);
+  }
+  f.state.boardingReturnV13 = { phase: 'return' };
+  f.state.paused = true;
+  down(event);
+  assert.equal(f.controls.keyboardHeld.has('interact'), false);
+  assert.equal(f.controls.pressed.has('interact'), false);
 });
 
 test('real keyboard X arms once, ignores auto-repeat, and a fresh press cancels', () => {
