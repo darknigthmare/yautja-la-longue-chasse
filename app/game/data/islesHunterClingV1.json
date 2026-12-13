@@ -1,0 +1,18 @@
+{
+ "note": "trajets en passager à la façon d'un Yautja (islesHunterClingV1.ts ; décision du 13 décembre 2026, réponse 33 : le chasseur s'agrippe au véhicule, il ne s'assoit pas). MODE_THE_ISLES_20261121.md, 9.3 et 10 : le Yautja ne conduit pas ; il monte sur un véhicule en marche, camouflé, avec le risque d'être vu. `anchors` : les trois prises (toit, flanc, dessous) ; `gripDrain` part de la prise perdue par seconde, `speedDrain` par m/s du véhicule, `joltDrain` par m/s² d'accélération ou de freinage au-delà de `grip.joltFree`, `turnDrain` par rad/s de virage ; `exposure` et `cloakedExposure` multiplient la portée de vue des humains sur le chasseur (1 : comme debout à découvert). `classes` : prises permises par famille de transport (islesTransportV1) ; le dessous demande un véhicule d'au moins `underMinHeight` m de haut. `grab` : portée de la prise, écart de vitesse toléré, coût, bruit du choc ; un petit véhicule (longueur sous `smallLength`) sent le poids : son conducteur le remarque avec la chance `noticeChance`. `grip` : la prise revient à l'arrêt (`regenStopped`) ; la pluie et les blessures (vie sous `woundedBelow`) l'usent plus vite. `fall` : dégâts d'une chute selon la vitesse au-delà de `safeSpeed` et la hauteur au-delà de `safeHeight` ; `underDamage` s'ajoute quand on lâche sous un véhicule qui roule ; `releaseFactor` : part de ces dégâts quand le chasseur saute de lui-même. `cloak.shimmerSpeed` : au-delà, le vent trouble le voile (`shimmerFactor`). `stopFactor` : à un arrêt, on monte et on descend près de lui. Valeurs de départ, à valider en jeu.",
+ "anchors": {
+  "toit": {"label": "le toit", "pose": "accroupi, griffes plantées dans le toit", "gripDrain": 0.01, "speedDrain": 0.0012, "joltDrain": 0.03, "turnDrain": 0.12, "exposure": 1, "cloakedExposure": 0.3},
+  "flanc": {"label": "le flanc", "pose": "plaqué contre le flanc, une main et les deux pieds en prise", "gripDrain": 0.025, "speedDrain": 0.002, "joltDrain": 0.04, "turnDrain": 0.18, "exposure": 0.8, "cloakedExposure": 0.2},
+  "dessous": {"label": "le dessous", "pose": "suspendu sous le châssis, dos au sol", "gripDrain": 0.045, "speedDrain": 0.003, "joltDrain": 0.05, "turnDrain": 0.1, "exposure": 0.15, "cloakedExposure": 0.05}
+ },
+ "classes": {"rail": ["toit", "flanc", "dessous"], "route": ["toit", "flanc", "dessous"], "mer": ["toit", "flanc"], "air": ["dessous"], "câble": ["toit", "dessous"]},
+ "underMinHeight": 2.5,
+ "underClearance": 0.35,
+ "flankHeightShare": 0.55,
+ "grab": {"reachMeters": 2.5, "maxRelativeSpeed": 9, "gripCost": 0.15, "noiseMeters": 6, "smallLength": 8, "noticeChance": 0.35},
+ "shift": {"seconds": 1.2, "gripCost": 0.1},
+ "grip": {"regenStopped": 0.2, "joltFree": 2, "rainFactor": 1.4, "woundedBelow": 0.4, "woundedFactor": 1.3, "warnAt": 0.25},
+ "fall": {"safeSpeed": 6, "damagePerSpeed": 2.5, "safeHeight": 3, "damagePerMeter": 4, "underDamage": 25, "releaseFactor": 0.4, "revealSeconds": 3, "noiseMeters": 12},
+ "cloak": {"shimmerSpeed": 15, "shimmerFactor": 2},
+ "stopFactor": 1.5
+}

@@ -1,0 +1,261 @@
+{
+ "id": "isles-frost-isle-reverse-v2",
+ "name": "Frost Isle · La station · Chasse inversée",
+ "seed": 1326,
+ "legend": {
+  "~": {
+   "kind": "water",
+   "height": -1.2
+  },
+  "f": {
+   "kind": "ford",
+   "height": -0.35
+  },
+  ".": {
+   "kind": "sand",
+   "height": 0
+  },
+  ",": {
+   "kind": "grass",
+   "height": 0
+  },
+  "n": {
+   "kind": "snow",
+   "height": 0
+  },
+  "=": {
+   "kind": "road",
+   "height": 0
+  },
+  "b": {
+   "kind": "bush",
+   "height": 0,
+   "ground": "snow"
+  },
+  "c": {
+   "kind": "crate",
+   "height": 1,
+   "ground": "snow"
+  },
+  "r": {
+   "kind": "rock",
+   "height": 3
+  },
+  "R": {
+   "kind": "rock",
+   "height": 6
+  },
+  "H": {
+   "kind": "roof",
+   "height": 3.5
+  },
+  "h": {
+   "kind": "roof",
+   "height": 6
+  },
+  "P": {
+   "kind": "pillar",
+   "height": 12
+  },
+  "p": {
+   "kind": "ruin",
+   "height": 2
+  },
+  "q": {
+   "kind": "ruin",
+   "height": 4
+  }
+ },
+ "rows": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.......nnnnrnnnnnn..........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....nrnnnnnnnnnnnrnnnnnnn........~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....rnRrnnnnnnnnnnnnnnnnnnnnnnf.......~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....nnnnnnnnnnnrnnnnnnnnnnnnnnnnnnffn.....~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~.....nnnnnnnnRnnnnnnnnnnrnrnrnnRnnnnnnfffn....~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~.....nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnrnnfffn....~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~....nnnRnnnnnnnnnnrnnnnrnnnnnnnnnnnnnnnnnnnnnnfffn...~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~....nnnnnnnnnnrnnnnnnnnnnnnRnnRnnnnnnnnnRnnnnnnrnnffn....~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~....nnnnnRnnnnnnnnnrnnnnnnnnnnnrnnnnrnnnnnnnnnnnnnnnnfffn...~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~....nnnnnnnnnnnrnnrnnnnRnnnnrRnnnnrnnnnnnnnnnnnRnnnnnnnnnffn...~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~...nnnnnnnnnnnRnnnnnnnnnnnnnnRnnnnnnnnnrnnnnnnnnrnnnnnnnnnnnnn...~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~...nnnnnnnnnnnRnnnnnnnnnnrnnnnnnnnnrnnnnnnnnnnnnnnnnnnnnnnnnnnnn...~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~...nnnnnnnRnnRRnfffnnnnnnnnnnrnnnnnnnnnnnnnnfffnnnnnnnnnnnnnnnrnnnn...~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~...nnnnrnnnnnnnnnnfffffnnnnnrnnnRnnnnnnnnnnffffnnnnnrnnnrnrnnnnrnnnnn...~~~~~~~~~~~~~",
+  "~~~~~~~~~~~..nnnnrnnnnRnnnnnnnnnnffffnnnnnnrnnnnnnnffffnnnnnnnnRnrnnnnnnnnnnnnnnn...~~~~~~~~~~~~",
+  "~~~~~~~~~~..nnrnnnnnnnnnnnnnnnRnnnnnffffnnnnnnnnffffnnrnnnnnrnnnnnnrnnnnnnnnnnnnnn...~~~~~~~~~~~",
+  "~~~~~~~~~...nnnnnnnnnnRnnnnnnnnnnnnnnnnfffffnffffnnnnnnnnnnnnnnnnnnnnrnnRnnnnnnnnnr...~~~~~~~~~~",
+  "~~~~~~~~~..nnnnnnnnnnnnrnnnnnnnnnnnnnnnnnnfffffnnnnnnnnnnnnnrnnnnnnnnnnnnnnnrnnnnnnn...~~~~~~~~~",
+  "~~~~~~~~..nnnnnnnnnnnnnnnnnnnnnnnnnnrnnnnnnnnnnnnnnnrnnnnnnnnnnnnnnnnrnnnnnrnnrnnnnnn...~~~~~~~~",
+  "~~~~~~~~..nnrnnnnnrrnnnnnnnnnnnnnnnrnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnrnnnnnnnnnnnrnnnnrnn..~~~~~~~~",
+  "~~~~~~~...nnnnnnnnnnnnnnnnnrnnnnnnnnnnnn=nnnrnnnnrnnnnnnnnnrnnnnnnnnnnnnnnnnnnnnnnnnnnn..~~~~~~~",
+  "~~~~~~~..nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn...~~~~~~",
+  "~~~~~~~..nnnnnnnnbnnnnnnnnnnnnnnnnnnnnn==nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnbnnbnnnbnnnn..~~~~~~",
+  "~~~~~~~..nnbnnnnnnnnnnnnnnnnnbnnnnnnnnn=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnbnnnnnbnnnnnn..~~~~~",
+  "~~~~~~...nnnnnnnnnbnnb,b,,,,,,,,,nnnnn==nnnnnnnnnnnnnnnnnnnnnr,,,,b,,,,,,,,,nnnnnnnnnnnnn..~~~~~",
+  "~~~~~~..nnnnnnnnnnnnnn,,,,,,,,,b,nnnnn==nnnnnnnnnnnnnnnnnnnnnrn,,,b,,,,,,,,nnnnnnnnnnnnnnn..~~~~",
+  "~~~~~~..nnnbnnnnnnnnnnn,,,,,,,,,nnnnnn=rbnnnnnnnnnnnnnnnnnnnnnnn,,,,,,,,,,bnnnnnnnnnnnnnnn..~~~~",
+  "~~~~~~..nnnnbnnnnnnnnnnn,b,,,,,,nnbnn==nnnnnnbrnnnbnnnnnnnnnnnnnnn,,r,,,,nnrnnnnnbnnnnnnnn..~~~~",
+  "~~~~~~..nnnnnnnnnnnnnnnnn,,,,,,bnnnnn==nnnnnrnnnnnnnnnnrnnnnnrnnnnnn,,,nnnnnnnnnnnnnnnnnnnn..~~~",
+  "~~~~~~..nrnnnnnnnnnnnnnnnn,b,r,nnnnnn==nnnnnnnnnnnnrnbnnnnnnnnnnnnnnnnnnnnnnnnnnbnnnnbnnnnn..~~~",
+  "~~~~~~..nnnnnnnnnnnnnnnnnnn,,,bnnnnnb=nnnnnnnnnbnnnnbnnnnnnnrbnnnnnnnnnnnnnnnnnnnnnrnnnnnnn..~~~",
+  "~~~~~~..nnnnnbnnrnnnnnnbnnnn,,,nnnnn==nnnnnnnnnnnnnnnnnnnnnnnnnnnnrnnnnnnnnnbnnbnnrnnbnnnnn..~~~",
+  "~~~~~~..nnnnnnnnnnnnbnbnnnnn,,,nnnnn==bnnnnnnnnnbnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..~~~",
+  "~~~~~~..nnnnnnnnbnnnnnnnnnnn,,,,nncn=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..~~~",
+  "~~~~~~..nnnnnnnnnnnnbnnnnnn,,,,,,nc==nnnnnnnnnnnnnnbnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn..~~~",
+  "~~~~~~..nnnnnnnnnnnnnnbnnnn,,,,,,,n==nnnbnnnnnnnnnnnnnbnnnnnnnnnnnnnbnnnnnnnnnnnnnnnnnnnnnb..~~~",
+  "~~~~~~..nrnnnnnnnnnnnnnnnn,,,,,,,,,=bnnnnnnnnnnnnnrnnnnnnnnnnnnnnnnnnnnnrnnnnnnnnnnnnnnnnn...~~~",
+  "~~~~~~..nrnnnnnnnnnnnnnnnn,bb,,,,,,=nnnnrnnnbnnnnnbnnnnnnnnnnnnnnnnnnnrnnnnnnnnnnnnnnnnnnn..~~~~",
+  "~~~~~~..nnnqqqqqnnnnnbnnn,,,,,,,,,,=,nnnnnnnnnnnnnnnrnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnrnnnbnn..~~~~",
+  "~~~~~~..nqqqqpqqqqnnnnnnn,,,,,,,,,,==,nnnnnnnnnnnnnnnnnnnnnnnnnnrnnnnnnnnnnnnnnnnnnnnnnnnn..~~~~",
+  "~~~~~~..qqpppppppqqnnnnn,,b,,,,,,,,==,,,nnnnnnnnnnnnnnnnnnnnnbnnnnnnnnnnnnnnnnnnnnnnnnnnn..~~~~~",
+  "~~~~~~...qqqqpqqqqnnnnnn,,,,,,,,,,,==,,,,nnnnnnnnbnnnnnnnnnnnnbnnnnn,,,,nnnnnnnbnnnnnnnnn..~~~~~",
+  "~~~~~~~..nnqqqqqnnnrnn===,,,b,,,,,,==,,,b,nnnnnnnnnnnnnnnnnbnnnnnn,,,,,,,,nnnnnnnnnnnnnnn..~~~~~",
+  "~~~~~~~..nnnnnnnnnbnnbn====,,,,,,,,==,,,,,,nbnnnnnnnnnnnnnnnnnnn,,b,,,,,,,,nnnnnnnnnnnnn..~~~~~~",
+  "~~~~~~~..nnnnnnnnnnnnnn,,====,,,,,b==,,,,,,nnnnnnbnnnbnnnnnnnn,,,,,,,,,,,,,bnnnrbnnnnnbn..~~~~~~",
+  "~~~~~~~..nnnnnnnnnnnnnn,,,b=====b,b==,,,,,,,nnnnnnnnnnnnnnnnn,,,,,,,,,,,,,,nnnnnnnnnnnn...~~~~~~",
+  "~~~~~~~~..nnnbnnnnnnnnn,,,,,,,====,,=,,,,,,,,rnnnrnnnrnnnnn,,,,,,,,,,,,,,b,nnnnnbnnnnnn..~~~~~~~",
+  "~~~~~~~~..nnnnnnnnnnnnn,,,,,,,,,=====,,,,,,,,nnnnnnnnnnnnn,,,,,b,,,,,,,,,,,nrnnnnnbnnnn..~~~~~~~",
+  "~~~~~~~~..nnnnnnnnnnnrn,b,,,,b,,,,====,,,,,,,nnnnnnnnnnnn,r,,,,,,,b,,,,,,,nnnnnnnnnnnn..~~~~~~~~",
+  "~~~~~~~~~..nnnnbnbnnnnnn,,,,,,,,,,,,==,,bb,,,nnnnnnnnnnnn,,,,,,,,,,,,,,r,nnnnnnnnnnnbn..~~~~~~~~",
+  "~~~~~~~~~..nnnnnbbnnnnnnn,r,,,,,,,,,,==,,,,nnnnnnbnnnnnnn,,,,,,,,,,,,,,,nnnnnnbnnnnnn...~~~~~~~~",
+  "~~~~~~~~~...nnnnnnnnbnnnnr,,,,,,b,,r,,==,,nnnnnnnnnnnnnnn,,,,,,,,,,,,,,nnnnnnnnnnnnnn..~~~~~~~~~",
+  "~~~~~~~~~~..nnnnnnnnnnnnnnn,,,,,,,,,,,,==nnnnnnnnnnnnnnrnn,,,,,,,,,,,,nnnnnnbnrnnnnnn..~~~~~~~~~",
+  "~~~~~~~~~~...nnnnnnnnnnnbrnnn,,,,,,,nnnn==nnnnnnnnnnnnnnnnn,r,,b,r,,,nnnbnnnnnnnnbnn..~~~~~~~~~~",
+  "~~~~~~~~~~~..bnnnnnnnnnnnrnnnnnnnnnnnnnn===nnnnnnbrnrnnrnnnn,,b,,,,,nnnnnnnbnnnbnrnn..~~~~~~~~~~",
+  "~~~~~~~~~~~...nnnnnnnnnnnnnnnnnnnnnnnnnnnHHHHnnnHHHHHnnnnnnnn,,,,,,nnnnnnnnnnbnnnnn...~~~~~~~~~~",
+  "~~~~~~~~~~~~..bnnnnnnnnnnnnnnnnnnnnnnnnnnHHHHnbnHHHHHnnbnnnnbnn,,nnnnnccnnnnnnnnnnn..~~~~~~~~~~~",
+  "~~~~~~~~~~~~~..nnnnnnnnnnnnnnnnnnnnnnnnnnHHHHnnnHHHHHnnnbnnnnnnnnnnnnnccnnnnnnnnnn...~~~~~~~~~~~",
+  "~~~~~~~~~~~~~..bnnnnnnnbnnnnnnnnnnnnnnnnnnnn==nnnnnnnnbnnnnnnnnnnnnn==bnnnnnnnnnnn..~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~..nnnnnnnnnnnnnnnnnnnnnnnnnnnbn=cnnnnnnnnnnnnnnnnnn====nnnnnnnnnnnn...~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~...nnnnnnnnnnnnnnnnnnnHHHnnnnnb=====nnnnnPnnnnnnn====nnnnnnnnnbnnnn..~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~..nnnnnnnnnnnnnnnnnnnHHHnbnnnnn========nbnnnnhhhhhhhnnbnnnbnnnnnn...~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~...nnnnnnnnnnnnnbnnnnHHHnnnnnnn=nnnn=======b=hhhhhhhnnnnnnnnnnnn...~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~..nnnnnnnnnbnnnnnnnnnnnnnnnHHHHHnnnnncb=====hhhhhhhnnnnnnnnnnnn..~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~..nnnnnnnnnnnnnnnnnnnnnnnnHHHHHnnnnnnnnnn==hhhhhhhnnnnnnnnnnn..~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~...nnnnnnnnnnnnnnnnbnnnnnnHHHHHnnnnnnnnnnn=hhhhhhhnnnnnnnnnn...~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~..bnnnnnnbnnnnnnnbnnnnnbnnnn=nnnnnnnnnnnnnhhhhhhh,,nnnnnnn...~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~...nnnbnnnnnnbnnnbbnnnnnnnnn=nnnbnnbnbnnnnn==,,b,,,bnnnnb...~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~...nnnnnnnnnbnnnnnnnnnnnnnn=nnnnnnnnnnccnn===,b,,,,,,nn...~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~...nnnnnnnnnnnnnnnnnnnbnnn=nnnnnnnnnnnnnn,===,,,b,,,....~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~...,,,,,,,nnnnnnnnnnnnnnn=nnnnnnnnnnnnn,,,===,,,,,...~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~...,,,,,,,,nnnnnnnnnnnnn=nnnnnnnnnnnnn,,,,===,,,...~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~...=================================================~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~..=================================================~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~.=================================================~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~......,,,,nnnnnnnnnnnnnnnnnnnnnn,,,,,....~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.........nbnnnnnnnnnnnnnnnnnn,,,....~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~............nnnnnnnnnnnnnn......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~........................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "markers": {
+  "humanArrival": [
+   [
+    46,
+    70
+   ],
+   [
+    20,
+    52
+   ]
+  ],
+  "yautjaDrop": [
+   [
+    70,
+    14
+   ]
+  ],
+  "piece:fuel": [
+   [
+    63,
+    78
+   ],
+   [
+    35,
+    45
+   ],
+   [
+    70,
+    69
+   ]
+  ],
+  "piece:beacon": [
+   [
+    46,
+    68
+   ],
+   [
+    40,
+    17
+   ],
+   [
+    45,
+    29
+   ]
+  ],
+  "piece:chart": [
+   [
+    45,
+    77
+   ],
+   [
+    50,
+    69
+   ],
+   [
+    16,
+    54
+   ]
+  ],
+  "extraction": [
+   [
+    66,
+    83
+   ]
+  ],
+  "radioMast": [
+   [
+    55,
+    72
+   ]
+  ],
+  "heat": [
+   [
+    43,
+    68
+   ],
+   [
+    50,
+    68
+   ],
+   [
+    45,
+    76
+   ],
+   [
+    63,
+    77
+   ],
+   [
+    15,
+    53
+   ]
+  ]
+ }
+}

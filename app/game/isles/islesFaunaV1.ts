@@ -100,6 +100,8 @@ export interface IslesFaunaRulesV1 {
   /** Behaviour of Story ISLES-IA-ANIM (stalk, pounce, threat, territory, herd flight, pack flanking); off when absent
    * (islesFaunaWithBehaviourV1 of islesFaunaTacticsV1 switches it on). */
   behaviourV1?: IslesFaunaBehaviourV1;
+  /** Whether a group of a cell shows up (the populations of islesVieFaunaV1); every group when absent. */
+  presentV1?: (group: IslesFaunaGroupV1) => boolean;
 }
 
 /** Who hunts whom, and how long a chase and a meal last. */
@@ -773,7 +775,10 @@ function populate(state: IslesFaunaStateV1, rules: IslesFaunaRulesV1, world: Isl
     if (state.cells[key]) cells[key] = state.cells[key]; else missing.push({key, cx, cz, gap});
   }
   missing.sort((a, b) => a.gap - b.gap || (a.key < b.key ? -1 : 1));
-  for (const {key, cx, cz} of missing.slice(0, Math.max(1, t.cellsPerScan))) cells[key] = islesFaunaCellV1(rules, world, cx, cz, state.seed, clock);
+  for (const {key, cx, cz} of missing.slice(0, Math.max(1, t.cellsPerScan))) {
+    const groups = islesFaunaCellV1(rules, world, cx, cz, state.seed, clock);
+    cells[key] = rules.presentV1 ? groups.filter(rules.presentV1) : groups;
+  }
   state.cells = cells;
   const expired = (id: string) => state.minutes - (state.killed[id] ?? -Infinity) >= t.respawnMinutes;
   state.animals = state.animals.filter(a => Math.hypot(a.x - player.x, a.z - player.z) <= t.despawnRadius && !(a.dead && expired(a.id)));

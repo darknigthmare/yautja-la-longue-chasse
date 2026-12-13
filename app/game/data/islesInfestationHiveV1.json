@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "note": "Mode Infestation · la ruche (réponses 25 à 32, 37 à 40 et 49 du chantier 3). Toutes les valeurs de jeu de islesInfestationHiveV1.ts, islesInfestationResinV1.ts et islesInfestationCastesV1.ts. Durées en secondes, distances en mètres, cadences par minute.",
+  "grid": {"cellMeters": 16},
+  "load": {
+    "tickSeconds": 1,
+    "maxTicksPerStep": 900,
+    "individualRadiusMeters": 140,
+    "maxIndividuals": 96,
+    "spawnRingMeters": 14
+  },
+  "site": {
+    "maxDistanceMeters": 900,
+    "openAir": {"kind": "plein-air", "label": "Nid à ciel ouvert"},
+    "kinds": {
+      "egouts": {"label": "Égouts", "preference": 1.3},
+      "metro": {"label": "Métro", "preference": 1.2},
+      "grotte": {"label": "Grotte", "preference": 1.1},
+      "tunnel-de-lave": {"label": "Tunnel de lave", "preference": 1},
+      "sous-sol": {"label": "Sous-sol d'usine", "preference": 1},
+      "epave": {"label": "Épave", "preference": 0.9}
+    },
+    "fromUnderground": {"cave": "grotte", "lava": "tunnel-de-lave", "metro": "metro", "interior": "sous-sol"}
+  },
+  "enrol": {"rangeMeters": 600, "defaultSpecies": "inconnu"},
+  "resin": {
+    "growth": {
+      "cellsPerMinute": 4,
+      "perBuilder": 0.6,
+      "hostBoost": 2,
+      "hostBoostSeconds": 240,
+      "maxCellsPerMinute": 60,
+      "terrain": {"blocked": 0, "open": 1, "street": 1.7, "wall": 2.2, "tunnel": 3.2},
+      "jitter": 0.35,
+      "startDensity": 0.25,
+      "thickenPerMinute": 0.2,
+      "witherPerMinute": 0.5
+    },
+    "fire": {"densityPerSecond": 0.5, "scorchSeconds": 180},
+    "coverage": {"warn": 0.4, "defeat": 0.6},
+    "effects": {
+      "minDensity": 0.2,
+      "creatureSpeed": 1.3,
+      "creatureStealth": 0.6,
+      "senseRadiusMeters": 24,
+      "hunterSpeed": 0.7,
+      "cloakScramble": 0.6,
+      "thermalScramble": 0.7
+    },
+    "places": {"radiusMeters": 48, "noCivilians": 0.2, "lightsOut": 0.4, "doorsSealed": 0.65}
+  },
+  "castes": {
+    "affinityBonus": 0.75,
+    "orders": {
+      "hostRangeMeters": 120,
+      "guardRadiusMeters": 45,
+      "spitRangeMeters": 28,
+      "huntRangeMeters": 160,
+      "ambushRangeMeters": 90,
+      "escortRadiusMeters": 12,
+      "scoutRingMeters": 260,
+      "sightMeters": 60,
+      "prowlRadiusMeters": 70
+    },
+    "list": [
+      {"id": "ravisseur", "duty": "abduct", "role": "Ravisseur", "name": "Traîne-proie", "form": "Dos large et bas, deux bras de portage en crochet repliés sous le thorax, queue courte à massue qui assomme sans tuer.",
+        "share": 0.22, "fromSize": 0, "strength": 1, "abduct": 1, "build": 0, "scout": 0.2, "carry": 0, "speed": 1, "stealth": 0.3, "telegraphSeconds": 0.9, "affinity": ["fort", "humain", "grand"]},
+      {"id": "batisseur", "duty": "build", "role": "Bâtisseur", "name": "Fileuse de résine", "form": "Abdomen gonflé de glandes, mâchoires en filière, six doigts fins qui tirent les filaments le long des murs.",
+        "share": 0.16, "fromSize": 0, "strength": 0.4, "abduct": 0, "build": 1, "scout": 0, "carry": 0.2, "speed": 0.8, "stealth": 0.2, "telegraphSeconds": 1.2, "affinity": ["petit", "fouisseur", "grimpeur"]},
+      {"id": "garde", "duty": "guard", "role": "Garde", "name": "Veille-seuil", "form": "Crête frontale en bouclier, avant-bras épais à lames courtes ; il ne quitte pas le nid et barre les passages.",
+        "share": 0.16, "fromSize": 0, "strength": 2, "abduct": 0, "build": 0, "scout": 0, "carry": 0, "speed": 0.9, "stealth": 0.1, "telegraphSeconds": 0.8, "affinity": ["grand", "fort", "cuirasse"]},
+      {"id": "eclaireur", "duty": "scout", "role": "Éclaireur", "name": "Flaire-loin", "form": "Corps léger, longues antennes de crâne, pattes grêles ; il repère les hôtes et revient marquer la piste.",
+        "share": 0.1, "fromSize": 0, "strength": 0.5, "abduct": 0, "build": 0, "scout": 1, "carry": 0, "speed": 1.3, "stealth": 0.5, "telegraphSeconds": 0.6, "affinity": ["volant", "rapide", "petit"]},
+      {"id": "porteur", "duty": "carry", "role": "Porteur d'œufs", "name": "Porte-couvain", "form": "Ventre en berceau bordé de palpes souples, démarche prudente ; il déplace les œufs vers les nids et les hôtes collés.",
+        "share": 0.05, "fromSize": 4, "strength": 0.3, "abduct": 0, "build": 0, "scout": 0, "carry": 1, "speed": 0.8, "stealth": 0.3, "telegraphSeconds": 1.2, "affinity": ["marin", "petit"]},
+      {"id": "coureur", "duty": "run", "role": "Coureur", "name": "Fend-l'herbe", "form": "Quadrupède effilé au crâne en étrave, griffes de traction ; il rabat la proie vers les ravisseurs.",
+        "share": 0.12, "fromSize": 6, "strength": 1.2, "abduct": 0.2, "build": 0, "scout": 0.4, "carry": 0, "speed": 1.6, "stealth": 0.2, "telegraphSeconds": 0.5, "affinity": ["rapide", "quadrupede"]},
+      {"id": "furtif", "duty": "ambush", "role": "Furtif", "name": "Ombre-creuse", "form": "Carapace mate qui boit la lumière, corps plat ; il attend immobile dans la résine et frappe de dos.",
+        "share": 0.08, "fromSize": 8, "strength": 1.4, "abduct": 0.3, "build": 0, "scout": 0.2, "carry": 0, "speed": 1.1, "stealth": 1, "telegraphSeconds": 0.7, "affinity": ["nocturne", "grimpeur", "yautja"]},
+      {"id": "cracheur", "duty": "spit", "role": "Cracheur d'acide", "name": "Crache-brûlure", "form": "Gorge en soufflet, col plissé qui se gonfle avant le jet ; il tient la distance derrière les gardes.",
+        "share": 0.08, "fromSize": 10, "strength": 1.3, "abduct": 0, "build": 0, "scout": 0, "carry": 0, "speed": 0.9, "stealth": 0.2, "telegraphSeconds": 1.1, "affinity": ["venimeux", "marin", "reptile"]},
+      {"id": "garde-royale", "duty": "escort", "role": "Garde royale", "name": "Lame de la couvée", "form": "Le plus grand des combattants, crête en couronne basse, double rang de lames d'avant-bras ; il ne s'éloigne jamais de la reine.",
+        "share": 0.08, "fromSize": 0, "needsQueen": true, "strength": 3, "abduct": 0, "build": 0, "scout": 0, "carry": 0, "speed": 1, "stealth": 0.1, "telegraphSeconds": 0.9, "affinity": ["grand", "fort", "yautja"]}
+    ]
+  },
+  "queen": {
+    "name": "Mère-souche",
+    "moultSize": 12,
+    "moultSeconds": 150,
+    "moultHealth": 400,
+    "health": 4000,
+    "moultCooldownSeconds": 300,
+    "layIntervalSeconds": 30,
+    "eggCap": 6,
+    "eggCapPerSize": 0.2,
+    "detachRadiusMeters": 30,
+    "reattachSeconds": 90,
+    "strength": 12,
+    "moultCaste": "garde"
+  },
+  "cocoon": {
+    "ringMeters": 9,
+    "openSeconds": 20,
+    "gestationSeconds": {"small": 40, "medium": 90, "large": 180},
+    "growSeconds": 90,
+    "defaultSize": "medium"
+  },
+  "abduction": {
+    "perMinute": 0.5,
+    "rangeMeters": 220,
+    "rangePerScout": 30,
+    "maxRangeMeters": 700,
+    "saturation": 6,
+    "larder": {"base": 6, "perSize": 0.25},
+    "weights": {"civil": 1, "faune": 0.8, "arme": 0.35, "argos": 0.25, "bad-blood": 0.05},
+    "resist": {"civil": 0, "faune": 0.1, "arme": 0.4, "argos": 0.5, "bad-blood": 0.8},
+    "badBloodMinStrength": 25,
+    "eggCarryPerMinute": 0.5,
+    "eggCarryRangeMeters": 500
+  },
+  "nests": {
+    "sizePerNest": 16,
+    "max": 5,
+    "needsQueen": true,
+    "minDistanceMeters": 110,
+    "checkSeconds": 10,
+    "label": "Nid secondaire"
+  },
+  "rivals": {
+    "minSeconds": 2400,
+    "minDistanceMeters": 220,
+    "minSize": 30,
+    "max": 3,
+    "share": 0.35,
+    "cooldownSeconds": 1200,
+    "checkSeconds": 15
+  },
+  "war": {
+    "tickSeconds": 5,
+    "front": {"cellsPerTick": 0.5, "lossesPerTick": 0.25},
+    "raid": {"rangeMeters": 700, "intervalSeconds": 180, "eggs": 2, "cocoons": 2, "lossChance": 0.35},
+    "duel": {"ratio": 0.45, "minCells": 6, "afterFrontSeconds": 300, "seconds": 40, "exponent": 1.5, "winnerHealthLoss": 0.35},
+    "absorb": {"share": 0.5}
+  },
+  "humans": {
+    "heat": {"abductionCivil": 6, "abductionOther": 1.5, "perCreaturePerMinute": 0.05, "perCoveragePerMinute": 20, "sighting": 2, "decayPerMinute": 0.5},
+    "levels": [
+      {"level": 1, "label": "Rumeurs", "heat": 0, "armedKillsPerMinute": 0, "capturesPerMinute": 0, "evacuationPerMinute": 0, "hunterShot": false,
+        "text": "Des bêtes disparaissent. Les habitants parlent d'ombres dans les caves."},
+      {"level": 2, "label": "Patrouilles renforcées", "heat": 30, "armedKillsPerMinute": 0.05, "capturesPerMinute": 0, "evacuationPerMinute": 0, "hunterShot": false,
+        "text": "La police double ses rondes et tire sur ce qui rampe."},
+      {"level": 3, "label": "Couvre-feu", "heat": 120, "armedKillsPerMinute": 0.12, "capturesPerMinute": 0, "evacuationPerMinute": 0, "hunterShot": true,
+        "text": "Couvre-feu sur l'île. Les hommes armés tirent à vue, sur les créatures comme sur toi."},
+      {"level": 4, "label": "Quarantaine ARGOS", "heat": 300, "armedKillsPerMinute": 0.2, "capturesPerMinute": 0.05, "evacuationPerMinute": 0.008, "hunterShot": true,
+        "text": "ARGOS boucle l'île et capture des spécimens vivants. Les premiers convois quittent les ports."},
+      {"level": 5, "label": "Évacuation générale", "heat": 600, "armedKillsPerMinute": 0.3, "capturesPerMinute": 0.08, "evacuationPerMinute": 0.02, "hunterShot": true,
+        "text": "Évacuation générale par les ports et les aéroports. Chaque départ prive la ruche d'un hôte."}
+    ],
+    "evacuation": {"steps": 4, "exitClosedDensity": 0.2},
+    "argos": {"breachChancePerMinutePerSpecimen": 0.004, "maxSpecimens": 8},
+    "stance": {
+      "creature": {"chasseur": "attaque", "civil": "enleve", "arme": "enleve", "argos": "enleve", "faune": "enleve", "bad-blood": "enleve", "enfant": "ignore"},
+      "civil": {"creature": "fuit", "chasseur": "fuit"},
+      "arme": {"creature": "attaque", "chasseur": "attaque"},
+      "argos": {"creature": "capture", "chasseur": "attaque"},
+      "faune": {"creature": "fuit", "chasseur": "ignore"},
+      "bad-blood": {"creature": "attaque", "chasseur": "attaque"}
+    },
+    "hunterShotStances": ["arme"]
+  },
+  "fauna": {
+    "fleeRadiusMeters": 60,
+    "defendSizes": ["large"],
+    "perAbduction": 0.01,
+    "coverageWeight": 1.5,
+    "minDensity": 0.1,
+    "recoveryPerMinute": 0.002
+  },
+  "text": {
+    "hive-founded": "Une ruche prend racine : {site}.",
+    "nest-founded": "La résine a porté la ruche plus loin : un nid secondaire s'ouvre ({site}).",
+    "queen-moult-started": "Une créature s'enferme dans la résine et mue. Tant qu'elle mue, elle peut être tuée.",
+    "queen-risen": "La Mère-souche est née. La ruche pond.",
+    "queen-detached": "La Mère-souche s'arrache de son berceau et vient au combat.",
+    "queen-settled": "La Mère-souche regagne son berceau et pond de nouveau.",
+    "queen-killed": "La Mère-souche est morte.",
+    "moult-killed": "La mue est brisée : cette ruche n'aura pas de reine avant longtemps.",
+    "rival-formed": "Un nid éloigné s'est donné sa propre reine : une ruche rivale est née ({site}).",
+    "war-front": "Deux ruches se touchent : leurs résines se disputent le terrain.",
+    "war-raid": "Une ruche pille l'autre : œufs et hôtes changent de nid.",
+    "war-duel": "Deux reines se cherchent. Le duel décidera de la ruche.",
+    "hive-absorbed": "Une ruche a dévoré l'autre et prend ses nids.",
+    "hive-dead": "Une ruche est éteinte. Sa résine sèche et tombe.",
+    "alert": "Alerte {level}/5 — {label}. {text}",
+    "evacuation": "Évacuation : {percent} % des habitants ont quitté l'île.",
+    "evacuation-complete": "L'île est vide de ses habitants. La ruche n'a plus que la faune et toi.",
+    "exits-lost": "La résine a pris les ports et les pistes : plus personne ne quitte l'île.",
+    "argos-capture": "ARGOS a capturé un spécimen vivant.",
+    "argos-breach": "Un caisson d'ARGOS a cédé : des spécimens sont libres.",
+    "yautja-born": "Un Bad Blood a servi d'hôte. Ce qui en sort porte sa force.",
+    "resin-warn": "La résine couvre {percent} % de l'île.",
+    "resin-defeat": "La résine a submergé l'île. La chasse est perdue.",
+    "cocoon-freed": "Hôte délivré.",
+    "cocoon-finished": "Hôte achevé. Rien ne naîtra de lui."
+  }
+}

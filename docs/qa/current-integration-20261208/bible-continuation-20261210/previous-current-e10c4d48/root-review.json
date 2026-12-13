@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "status": "INCREMENTAL_BYTE_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-13T09:09:00Z",
+  "sourceCommit": "e10c4d483b9729fa98116f2f92fbb67b6c227dd6",
+  "sourceTree": "6e6f019d30f31b8d8f7572fd8ab3dd0e6018335b",
+  "workflowRunId": 49089301081,
+  "jobId": 151001930832,
+  "artifactId": 16665638897,
+  "candidate": {
+    "files": 9035,
+    "entryBytes": 3614981116,
+    "bytes": 1746294,
+    "sha256": "c9eadc7c00819f6af0e78759ceed084ea052cc6f7b472309dab36257de76270e",
+    "gitBlob": "1a37aea9f6b0534ce1bf7d170cb826eaefc324e2"
+  },
+  "officialProducer": {
+    "name": "scripts/snapshot-runtime-v113.mjs",
+    "exitCode": 0,
+    "reproducedByOfficialProgram": true,
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-e10c4d48/generator-receipt.json"
+  },
+  "checks": [
+    {
+      "name": "Candidate bytes, SHA-256 and git blob recomputed from the downloaded artifact equal the values of the generator receipt and delta",
+      "result": "PASS"
+    },
+    {
+      "name": "Row comparison against the previously admitted inventory: 29 changed, 37 added, 0 removed, 8969 identical (generator delta)",
+      "result": "PASS"
+    },
+    {
+      "name": "Every changed or added path is in git diff a76b61f3..e10c4d48",
+      "result": "PASS"
+    },
+    {
+      "name": "Bytes and SHA-256 of the 66 changed or added files recomputed from the git objects of e10c4d48",
+      "result": "PASS"
+    }
+  ],
+  "notCovered": [
+    "The 8969 unchanged rows were not re-hashed locally; they rely on the previous reviews and on the official generator run.",
+    "No independent reconstruction of the whole inventory outside the official generator.",
+    "The value the committed-inventory gate reports in the other jobs of this head was not read for this review."
+  ],
+  "previousReview": "bible-continuation-20261210/previous-current-0997c9aa/root-review.json"
+}

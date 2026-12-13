@@ -2,8 +2,11 @@
  * writes the campaign slots (decision of 21 November 2026: no effect on the campaign). */
 
 import {altarCodexEntry, altarFragments} from "./islesAltarFragmentsV211.ts";
+import {migrateIslesViePopulationV1, type IslesViePopulationSaveV1} from "./islesVieFaunaV1";
+import {migrateIslesVieResidentsV1, type IslesVieResidentsSaveV1} from "./islesVieResidentsV1";
 import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "./islesFieldcraftV268";
 import {ISLES_BIOMASK_UNAVAILABLE_V1, normalizeIslesBiomasksV1} from "./islesBiomaskV1";
+import {normalizeIslesBibleSaveV1, type IslesBibleSaveV1} from "./islesBibleSaveV1";
 
 export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
 export const ISLES_PROFILE_VERSION_V1 = 1;
@@ -74,6 +77,20 @@ export interface IslesProfileV1 {
   /** The cordon of ARGOS (islesCordonV1.ts): the stage reached, the sabotages done and the flags of the world (end of the Hale
    * arc). Absent from the profiles written before it: the stage is then derived from the missions and lairs already held. */
   cordon?: IslesCordonProfileV1;
+  /** The systems of the Bible (islesBibleSaveV1.ts): season, standing, reputation rewards, trophy room, ship, scenes, side
+   * missions, tribunal, Grayhaven. Absent from the profiles written before it, and from those that never met them. */
+  bibleV1?: IslesBibleSaveV1;
+  /** The game of the « Infestation » mode under way (islesInfestationPlayV1.islesInfestationSessionSaveV1): a game without
+   * a time limit, played over several sessions. Kept opaque here; absent from older profiles and once the game is over. */
+  infestationV1?: unknown;
+  /** The nights of the rare infestation event of the free hunt (islesInfestationKitChronologyV1.infestationFreeHuntRollV1):
+   * the last night drawn and the last night it happened. Absent from older profiles: never drawn. */
+  infestationFreeHuntV1?: {lastRollNight: number | null; lastEventNight: number | null};
+  /** Populations of the ecosystem of the archipelago (islesVieFaunaV1): absent from the profiles written before them,
+   * the balance of every island is then used. */
+  ecosystemV1?: IslesViePopulationSaveV1;
+  /** What each island knows of the hunter and the residents dead by him (islesVieResidentsV1): absent from older profiles. */
+  residentsV1?: IslesVieResidentsSaveV1;
 }
 
 /** What the profile keeps of the cordon. */
@@ -152,10 +169,13 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   }
   const archipelagoHunt = migrateArchipelagoHunt(value.archipelagoHunt);
   const cordon = migrateCordon(value.cordon);
+  const bible = normalizeIslesBibleSaveV1(value.bibleV1);
   const missions: Record<string, "done"> = {};
   if (value.missions && typeof value.missions === "object") {
     for (const [key, state] of Object.entries(value.missions as Record<string, unknown>)) if (state === "done" && key.length <= 40) missions[key] = "done";
   }
+  const ecosystem = migrateIslesViePopulationV1(value.ecosystemV1);
+  const residents = migrateIslesVieResidentsV1(value.residentsV1);
   const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
   const biomasks=normalizeIslesBiomasksV1(value.biomasksV1);
   return {
@@ -176,7 +196,24 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     contracts: {day: Number.isSafeInteger(contracts.day) ? contracts.day as number : -1, accepted: strings(contracts.accepted, 10), done: strings(contracts.done, 10), progress},
     ...(archipelagoHunt ? {archipelagoHunt} : {}),
     ...(cordon ? {cordon} : {}),
+    ...(bible ? {bibleV1: bible} : {}),
+    ...(isInfestationSave(value.infestationV1) ? {infestationV1: value.infestationV1} : {}),
+    ...(isFreeHuntNights(value.infestationFreeHuntV1) ? {infestationFreeHuntV1: {...(value.infestationFreeHuntV1 as {lastRollNight: number | null; lastEventNight: number | null})}} : {}),
+    ...(ecosystem ? {ecosystemV1: ecosystem} : {}),
+    ...(residents ? {residentsV1: residents} : {}),
   };
+}
+
+/** A stored game of the « Infestation » mode: an object of version 1 that names its island (the mode checks the rest when it resumes). */
+function isFreeHuntNights(raw: unknown): boolean {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
+  const value = raw as Record<string, unknown>, night = (item: unknown) => item === null || (typeof item === "number" && Number.isInteger(item) && Math.abs(item) < 1e7);
+  return night(value.lastRollNight) && night(value.lastEventNight);
+}
+function isInfestationSave(raw: unknown): boolean {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
+  const value = raw as Record<string, unknown>;
+  return value.version === 1 && typeof value.islandId === "string" && value.islandId.length <= 40 && !!value.game && typeof value.game === "object";
 }
 
 /** Reputation level 1 to 10 from the honor thresholds, less the levels lost to grave faults. */

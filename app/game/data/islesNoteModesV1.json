@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "source": "docs/campagne/ISLES_MODES_NOTES_20261213.md ; notes de la Bible : ISLES_ARCHIPEL_ZONES_20261128.md section 19.1",
+  "menu": [
+    {"id": "infection-control", "label": "Contrôle de l'infection", "tagline": "Trouver la ruche cachée et abattre sa reine avant l'essaimage.", "players": "1 à 4", "minutes": "15 à 25", "start": "Ouvrir le contrat"},
+    {"id": "xeno-invasion", "label": "Invasion", "tagline": "Les humains viennent brûler les foyers : prendre les trophées avant eux.", "players": "1 à 4", "minutes": "20", "start": "Devancer les escouades"},
+    {"id": "battle-royale", "label": "Bataille royale", "tagline": "Le vaisseau largue les équipes : la dernière debout garde l'île.", "players": "1 à 8", "minutes": "15", "start": "Monter à bord"},
+    {"id": "reserve-hunt", "label": "Chasse de la Réserve", "tagline": "Le clan lâche un lot de proies sur l'île fermée : rapporter la pièce maîtresse.", "players": "1 à 8", "minutes": "30", "start": "Ouvrir la Réserve"}
+  ],
+  "common": {
+    "defaultDifficulty": "chasseur",
+    "difficulties": {
+      "initie": {"label": "Initié", "lives": -1, "enemyHealth": 0.8, "enemyDamage": 0.7},
+      "chasseur": {"label": "Chasseur", "lives": 3, "enemyHealth": 1, "enemyDamage": 1},
+      "ancien": {"label": "Ancien", "lives": 1, "enemyHealth": 1.25, "enemyDamage": 1.35}
+    },
+    "hunter": {
+      "health": 100,
+      "respawnSeconds": 12,
+      "cloakSightFactor": 0.35,
+      "groupHealthPerHunter": 0.5,
+      "bot": {"speed": 7, "damage": 34, "reach": 2.6, "period": 0.6, "sight": 60}
+    },
+    "logLines": 60
+  },
+  "infectionControl": {
+    "durationSeconds": 1500,
+    "candidateShelters": 5,
+    "searchRadius": 8,
+    "searchSeconds": 4,
+    "hiveDepthMeters": 60,
+    "clue": {"nearMeters": 250, "farMeters": 600},
+    "nests": {"count": 4, "ringMeters": 26, "health": 140, "guards": 3, "guardLeash": 45, "honor": 40},
+    "queen": {"wakesAfterNests": 3, "chamberRadius": 9, "leash": 80, "rageBelow": 0.5, "rageDamage": 1.5},
+    "raids": {"firstAtSeconds": 120, "everySeconds": 150, "size": 2, "hostSeconds": 6, "arriveMeters": 4, "fallbackMeters": 220},
+    "swarmAtBrood": 6,
+    "castes": {
+      "guard": {"label": "une garde de ruche", "health": 70, "speed": 5.5, "damage": 11, "reach": 2.4, "sight": 30, "period": 1.1, "honor": 15},
+      "raider": {"label": "un ravisseur", "health": 55, "speed": 6.5, "damage": 9, "reach": 2.2, "sight": 20, "period": 1.2, "honor": 20},
+      "queen": {"label": "la reine de la ruche", "health": 620, "speed": 4.6, "damage": 26, "reach": 4.2, "sight": 60, "period": 1.6, "honor": 400}
+    },
+    "score": {"hostSaved": 60, "minuteLeft": 12, "hunterDown": 40, "purgeBonus": 120}
+  },
+  "xenoInvasion": {
+    "durationSeconds": 1200,
+    "foci": {"count": 5, "defenders": 4, "defenderLeash": 40, "coreHealth": 160, "trophySeconds": 5, "trophyRadius": 5, "honor": 120},
+    "squads": {"firstAtSeconds": 30, "everySeconds": 80, "size": 4, "maxActive": 3, "burnSeconds": 18, "burnRadius": 12, "arriveSpread": 6},
+    "units": {
+      "defender": {"label": "une créature de foyer", "health": 60, "speed": 5.6, "damage": 10, "reach": 2.3, "sight": 30, "period": 1.1, "honor": 15},
+      "soldier": {"label": "un soldat de l'escouade de purge", "health": 55, "speed": 4.4, "damage": 8, "reach": 22, "sight": 34, "period": 1.3, "honor": 25}
+    },
+    "score": {"minuteLeft": 8, "hunterDown": 40, "focusLost": 30}
+  },
+  "battleRoyale": {
+    "teams": {"count": 6, "size": 2, "names": ["Lance de Cendre", "Croc de Sel", "Ombre Rouge", "Marche Froide", "Éclat de Basalte", "Veille Longue", "Griffe d'Orage", "Dent de Brume"]},
+    "ship": {"speed": 55, "margin": 0.12, "dropSpread": 14},
+    "ring": {
+      "damagePerSecond": 6,
+      "stages": [
+        {"waitSeconds": 180, "shrinkSeconds": 90, "radiusFactor": 0.6, "damageFactor": 1},
+        {"waitSeconds": 150, "shrinkSeconds": 80, "radiusFactor": 0.32, "damageFactor": 1.5},
+        {"waitSeconds": 120, "shrinkSeconds": 70, "radiusFactor": 0.12, "damageFactor": 2.5},
+        {"waitSeconds": 90, "shrinkSeconds": 60, "radiusFactor": 0, "damageFactor": 4}
+      ]
+    },
+    "survivors": {"groups": 6, "size": 3, "leash": 60, "spread": 5},
+    "hordes": {"perStage": 2, "size": 5, "spread": 6},
+    "units": {
+      "survivor": {"label": "un survivant armé", "health": 50, "speed": 4.2, "damage": 7, "reach": 20, "sight": 32, "period": 1.4, "honor": 25},
+      "horde": {"label": "une créature de la horde", "health": 40, "speed": 6, "damage": 8, "reach": 2.2, "sight": 38, "period": 1, "honor": 10}
+    },
+    "score": {"hunterKill": 150, "win": 500, "placeStep": 60}
+  },
+  "reserveHunt": {
+    "durationSeconds": 1800,
+    "headStartOptions": [0, 15, 30, 60],
+    "defaultHeadStart": 15,
+    "defaultLot": "lot-cotier",
+    "quotaShare": 0.6,
+    "minDropMeters": 120,
+    "dropSpread": 220,
+    "exitRadius": 10,
+    "escapeAfterSeconds": 240,
+    "fleeHealthShare": 0.3,
+    "cleanKillMeters": 4,
+    "cleanKillFactor": 1.5,
+    "trophySeconds": 4,
+    "trophyRadius": 4,
+    "alpha": {"health": 2.2, "damage": 1.4, "honor": 3},
+    "prey": {
+      "braconnier": {"label": "un braconnier armé", "behaviour": "fuit", "armed": true, "health": 55, "speed": 5.2, "damage": 9, "reach": 18, "sight": 40, "period": 1.5, "honor": 40},
+      "mercenaire": {"label": "un mercenaire", "behaviour": "embusque", "armed": true, "health": 80, "speed": 4.6, "damage": 12, "reach": 22, "sight": 36, "period": 1.2, "honor": 60},
+      "sanglier-de-lave": {"label": "un sanglier de lave", "behaviour": "embusque", "armed": true, "health": 110, "speed": 6.4, "damage": 16, "reach": 2.6, "sight": 26, "period": 1.4, "honor": 70},
+      "rodeur-des-recifs": {"label": "un rôdeur des récifs", "behaviour": "traque", "armed": true, "health": 95, "speed": 6.8, "damage": 14, "reach": 2.4, "sight": 70, "period": 1.1, "honor": 90},
+      "veneur-dechu": {"label": "un veneur déchu", "behaviour": "traque", "armed": true, "health": 130, "speed": 6.2, "damage": 18, "reach": 2.8, "sight": 80, "period": 1, "honor": 140}
+    },
+    "lots": {
+      "lot-cotier": {"label": "Lot côtier", "prey": [{"kind": "braconnier", "count": 3}, {"kind": "mercenaire", "count": 2}], "alpha": "rodeur-des-recifs"},
+      "lot-des-cendres": {"label": "Lot des cendres", "prey": [{"kind": "sanglier-de-lave", "count": 3}, {"kind": "mercenaire", "count": 2}, {"kind": "rodeur-des-recifs", "count": 1}], "alpha": "sanglier-de-lave"},
+      "lot-du-jugement": {"label": "Lot du jugement", "prey": [{"kind": "mercenaire", "count": 3}, {"kind": "rodeur-des-recifs", "count": 2}], "alpha": "veneur-dechu"}
+    },
+    "score": {"minuteLeft": 6, "hunterDown": 40, "escaped": 25}
+  }
+}

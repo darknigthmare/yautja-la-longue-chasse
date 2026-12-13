@@ -329,7 +329,7 @@ try {
     const boss = await hook(solo, isles => isles.boss());
     await solo.waitForTimeout(1500);
     await shot(solo, '05-siege-commandante-varenne');
-    step('siège : la commandante Varenne à la base (I.1)', {boss: boss && {boss: boss.boss, health: boss.health, phase: boss.phase, status: boss.status}, hud: await hud(solo),
+    step('siège : le major Petrov à la base (I.1)', {boss: boss && {boss: boss.boss, health: boss.health, phase: boss.phase, status: boss.status}, hud: await hud(solo),
       alert: await hook(solo, isles => isles.alert().level)});
   }
   report.solo = {mission: await hook(solo, isles => isles.mission()), siege: await hook(solo, isles => isles.siege())};

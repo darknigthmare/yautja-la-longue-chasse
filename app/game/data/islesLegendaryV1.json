@@ -1,0 +1,31 @@
+{
+ "note": "Les cinq légendaires qui manquaient au monde de l’archipel (islesLegendaryV1.ts ; décision du 13 décembre 2026, chantier 1, réponse 10) : les quatre de la Bible absents de islesLivingWorldV1.json — Roi-de-Verdant, La Faucheuse des Passes, Le Boucher de Calder, Le Caporal (ISLES_PRODUCTION_COMPLETE 6.1, I-PNJ-21, 22, 28, 29) — et Cendre (I-PNJ-30, extension 10.6). `kind` : `animal` (`species` de islesLivingWorldV1.json) ou `human` (`base` : type de personne dont il reprend les règles) ; `health`, `damage`, `honor` : facteurs sur l’espèce ou le type de base, comme les légendaires existants ; `chance` : probabilité d’un jour donné ; `condition` : ce qu’il faut en plus ce jour-là (`night`, `moonMax` part éclairée de la lune, `alertMax`, `tide`, `crimesMin`, `flag`) ; `silhouette` : forme simple propre, en mètres (`length` du museau à la queue pour un animal, `height` pour un humain), couleurs `body`, `mark`, `detail`. `zone` vide : à fixer à l’intégration. Valeurs de départ, à valider en jeu.",
+ "nightHours": [20, 6],
+ "legendaries": [
+  {"id": "roi-de-verdant", "bible": "I-PNJ-21", "name": "Roi-de-Verdant", "kind": "animal", "species": "jaguar", "island": "verdant", "zone": "",
+   "chance": 0.34, "health": 2.5, "damage": 1.6, "honor": 4,
+   "condition": {"night": true, "moonMax": 0.1, "alertMax": 0}, "conditionText": "nuit sans lune, alerte à 0",
+   "trophy": "Crâne du Roi-de-Verdant",
+   "silhouette": {"shape": "great-cat", "length": 3, "colors": {"body": "#b8862e", "mark": "#1c1712", "detail": "#7a2a22"}}},
+  {"id": "faucheuse-des-passes", "bible": "I-PNJ-22", "name": "La Faucheuse des Passes", "kind": "animal", "species": "crocodile-marin", "island": "shallows", "zone": "",
+   "chance": 0.34, "health": 2, "damage": 1.5, "honor": 4,
+   "condition": {"night": true, "tide": "high"}, "conditionText": "marée haute de nuit",
+   "trophy": "Mâchoire de la Faucheuse",
+   "silhouette": {"shape": "sea-crocodile", "length": 6.5, "colors": {"body": "#5b6150", "mark": "#c9c5b0", "detail": "#2e3329"}}},
+  {"id": "boucher-de-calder", "bible": "I-PNJ-28", "name": "Le Boucher de Calder", "kind": "human", "base": "gangster-docks", "island": "calder", "zone": "",
+   "chance": 1, "health": 3, "damage": 2, "honor": 6,
+   "condition": {"night": true, "crimesMin": 3}, "conditionText": "la nuit, après 3 crimes signalés à la radio",
+   "trophy": "Masque du Boucher",
+   "silhouette": {"shape": "butcher", "height": 2.05, "colors": {"body": "#2b2a2e", "mark": "#d9d2c2", "detail": "#7d1f1c"}}},
+  {"id": "le-caporal", "bible": "I-PNJ-29", "name": "Le Caporal", "kind": "human", "base": "militaire", "island": "ironhook", "zone": "",
+   "chance": 1, "health": 3.5, "damage": 2, "honor": 6,
+   "condition": {"flag": "siege-ironhook-done"}, "conditionText": "après le siège d’Ironhook",
+   "trophy": "Casque du Caporal",
+   "silhouette": {"shape": "corporal", "height": 1.95, "colors": {"body": "#4a5340", "mark": "#23261f", "detail": "#7fd08a"}}},
+  {"id": "cendre", "bible": "I-PNJ-30", "name": "Cendre", "kind": "animal", "species": "lion", "island": "grayhaven", "zone": "1N.4",
+   "chance": 0.34, "health": 2.5, "damage": 1.5, "honor": 4,
+   "condition": {"night": true}, "conditionText": "la nuit, autour de la place du marché d’Ashgrove",
+   "trophy": "Crinière de Cendre",
+   "silhouette": {"shape": "ash-lion", "length": 2.9, "colors": {"body": "#8d8474", "mark": "#5d5b58", "detail": "#3a3531"}}}
+ ]
+}

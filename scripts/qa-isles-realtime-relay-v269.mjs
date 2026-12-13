@@ -11,7 +11,7 @@ function encode(opcode,payload){
   return Buffer.concat([header,body]);
 }
 export function attachIslesRealtimeRelayV269(server,{dropPresentation}={}){
-  const clients=new Set(),messages=[];
+  const clients=new Set(),messages=[];let pendingClock=null;
   const send=(client,message)=>{if(!client.socket.destroyed)client.socket.write(encode(1,JSON.stringify(message)));};
   const members=topic=>[...clients].filter(client=>client.topic===topic&&client.meta);
   const presence=topic=>Object.fromEntries(members(topic).map(client=>[client.id,{metas:[client.meta]}]));
@@ -45,18 +45,26 @@ export function attachIslesRealtimeRelayV269(server,{dropPresentation}={}){
         }else if(value.event==='broadcast'&&client.meta&&value.topic===client.topic){
           messages.push({from:client.id,event:value.payload?.event,bytes:frame.payload.length,payload:value.payload?.payload});
           // Loss is confined to this local test relay. Never alter, delay or
-          // replay any packet and keep presence, biomask and voice traffic live.
+          // replay any live packet (replayClock is explicit) and keep presence, biomask and voice traffic live.
           if(value.payload?.event==='presentation'&&dropPresentation?.(client.id))continue;
           for(const peer of members(client.topic))if(peer!==client)send(peer,{topic:client.topic,event:'broadcast',payload:value.payload});
+          // A deferred replay follows the live clock it was queued behind on the same ordered
+          // sockets, so no newer regular clock can supersede it in the receiver's batch.
+          if(value.payload?.event==='clock'&&pendingClock?.from===client.id){const replay=pendingClock;pendingClock=null;replay.deliver();}
         }else if(value.event==='heartbeat')send(client,{topic:'phoenix',event:'phx_reply',ref:value.ref,payload:{status:'ok',response:{}}});
       }
     };
     socket.on('data',receive);socket.on('error',()=>drop(client));socket.on('close',()=>drop(client));if(head.length)receive(head);
   });
-  return {messages,peers:()=>clients.size,replayClock(from){
+  return {messages,peers:()=>clients.size,
+  /** Sends the sender's earliest real clock packet to its peers again. With afterNextLive,
+   * it is sent right after the sender's next live clock is forwarded, never before. */
+  replayClock(from,{afterNextLive=false}={}){
     const sender=[...clients].find(client=>client.id===from),packet=messages.find(message=>message.from===from&&message.event==='clock');
-    if(!sender||!packet)return null;
-    for(const peer of members(sender.topic))if(peer!==sender)send(peer,{topic:sender.topic,event:'broadcast',payload:{type:'broadcast',event:'clock',payload:packet.payload}});
-    return {from,seconds:packet.payload.seconds};
-  },close(){for(const client of clients){client.socket.destroy();drop(client);}}};
+    if(!sender||!packet||pendingClock)return null;
+    const result={from,seconds:packet.payload.seconds,afterNextLive,deliveredAt:null};
+    const deliver=()=>{for(const peer of members(sender.topic))if(peer!==sender)send(peer,{topic:sender.topic,event:'broadcast',payload:{type:'broadcast',event:'clock',payload:packet.payload}});result.deliveredAt=new Date().toISOString();};
+    if(afterNextLive)pendingClock={from,deliver};else deliver();
+    return result;
+  },close(){pendingClock=null;for(const client of clients){client.socket.destroy();drop(client);}}};
 }

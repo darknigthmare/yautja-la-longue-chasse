@@ -1,0 +1,15 @@
+{
+ "note": "longue nage et grappin (islesHunterSwimGrappleV1.ts ; décision du 13 décembre 2026, réponse 34). MODE_THE_ISLES_20261121.md, section 10 : la nage révèle le camouflage ; le grappin traverse une rue ou un ravin et monte à un toit. `swim` : l'endurance de nage (`max`) s'use à `drainPerSecond` en nageant, `sprintDrainPerSecond` en forçant (vitesse × `sprintSpeedFactor`) ; immobile en surface, elle revient à `restRegenPerSecond` jusqu'à `restCap` du maximum ; à terre, à `landRegenPerSecond`. Sous `tiredAt`, le chasseur ralentit (`tiredSpeedFactor`) et ne peut plus forcer ; à zéro il est épuisé (`exhaustedSpeedFactor`) et boit la tasse. `coldFactor` par climat et `weatherFactor` par météo multiplient l'usure ; chaque trophée porté ajoute `loadPerTrophy`. `breath` : secondes de souffle sous l'eau, avec biomasque (`max`) ou sans (`noMaskMax`) ; il revient en surface à `recoverPerSecond` ; épuisé, il se perd même en surface (`exhaustedSurfaceDrain`) ; à zéro, la noyade coûte `drownDamagePerSecond`. Sous l'eau, la portée de vue des humains est multipliée par `diveExposure`. `grapple` : portée, vitesse du crochet et du treuil, attente entre deux tirs, sortes de tuiles où le crochet tient, bruit du tir et de l'impact, temps pendant lequel le câble trahit le camouflage. Valeurs de départ, à valider en jeu.",
+ "swim": {
+  "max": 100, "drainPerSecond": 0.4, "sprintDrainPerSecond": 1.6, "sprintSpeedFactor": 1.5, "restRegenPerSecond": 0.3, "restCap": 0.5, "landRegenPerSecond": 4,
+  "tiredAt": 0.25, "tiredSpeedFactor": 0.7, "exhaustedSpeedFactor": 0.35, "loadPerTrophy": 0.05,
+  "coldFactor": {"polaire": 2.2, "tempéré froid": 1.4, "océanique frais": 1.3},
+  "weatherFactor": {"orage": 1.3, "tempete": 1.6, "blizzard": 1.5}
+ },
+ "breath": {"max": 60, "noMaskMax": 25, "sprintFactor": 1.6, "recoverPerSecond": 12, "exhaustedSurfaceDrain": 0.5, "drownDamagePerSecond": 12, "gaspAt": 0.2, "diveSpeedFactor": 0.8, "diveExposure": 0.15},
+ "grapple": {
+  "minMeters": 4, "maxMeters": 32, "hookSpeed": 60, "reelSpeed": 14, "cooldownSeconds": 2.5,
+  "anchorKinds": ["roof", "building", "wall", "pillar", "ruin", "crate", "rock", "tree", "pine", "palm", "deadtree"],
+  "noiseFireMeters": 8, "noiseHitMeters": 14, "revealSeconds": 1.5
+ }
+}

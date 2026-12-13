@@ -32,7 +32,9 @@ export interface IslesLivingLookRulesV1 {
 }
 
 /** Look of one animal: `tint` recolours a borrowed model; `shape` replaces the model by a simple silhouette. */
-export interface IslesAnimalLookV1 { scale: number; tint?: string; shape?: {kind: IslesAnimalShapeV1; length: number; color: string; mark?: string; detail?: string} }
+export interface IslesAnimalLookV1 { scale: number; tint?: string; shape?: {kind: IslesAnimalShapeV1; length: number; color: string; mark?: string; detail?: string;
+  /** Dedicated shape of a species of the ecosystem (islesEcosystemFormV1): boxes in metres, drawn in place of the silhouette. */
+  parts?: readonly {size: readonly [number, number, number]; at: readonly [number, number, number]; color: string}[]} }
 
 /** Look of one person: clothes, skin, hair, optional hat, height (uniform scale) and build (width only). */
 export interface IslesPersonLookV1 { coat: string; legs: string; skin: string; hair: string; hat?: string; scale: number; build: number; hunter?: true }

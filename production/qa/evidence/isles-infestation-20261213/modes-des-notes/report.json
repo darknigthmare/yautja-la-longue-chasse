@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-INFESTATION-B",
+  "island": "halcyon-cay",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "carte du menu des modes des notes"
+    },
+    {
+      "step": "partie solo : infection-control",
+      "title": "Contrôle de l'infection · Halcyon Cay",
+      "objective": "Fouiller les abris pour trouver la ruche",
+      "lines": [
+        "Reste 24 min 13 s",
+        "Couvée 0 / 6",
+        "Nids détruits 0 / 4"
+      ],
+      "hunter": "Vie 100 / 100 · vies illimitées · honneur 0 · prises 0"
+    },
+    {
+      "step": "fin : infection-control",
+      "outcome": {
+        "won": false,
+        "text": "Le délai du contrat est passé : la reine vit encore.",
+        "honor": 0,
+        "time": 1500.2
+      }
+    },
+    {
+      "step": "partie solo : xeno-invasion",
+      "title": "Invasion · Halcyon Cay",
+      "objective": "Tuer le cœur d'un foyer avant les escouades",
+      "lines": [
+        "Reste 19 min 13 s",
+        "Clan 0 · humains 0",
+        "Foyers actifs 5 · escouades 1"
+      ],
+      "hunter": "Vie 100 / 100 · vies illimitées · honneur 0 · prises 0"
+    },
+    {
+      "step": "fin : xeno-invasion",
+      "outcome": {
+        "won": false,
+        "text": "Le temps est écoulé sans avance du clan.",
+        "honor": 0,
+        "time": 1200.2
+      }
+    },
+    {
+      "step": "partie solo : battle-royale",
+      "title": "Bataille royale · Halcyon Cay",
+      "objective": "Rester dans l'anneau ; être la dernière équipe debout",
+      "lines": [
+        "Équipes en lice 5",
+        "Anneau 667 m · étape 1 / 4"
+      ],
+      "hunter": "Vie 100 / 100 · vies 1 · honneur 0 · prises 0"
+    },
+    {
+      "step": "fin : battle-royale",
+      "outcome": {
+        "won": false,
+        "text": "Ton équipe est éliminée au rang 5 sur 6.",
+        "honor": 60,
+        "time": 483.8
+      }
+    },
+    {
+      "step": "partie solo : reserve-hunt",
+      "title": "Chasse de la Réserve · Halcyon Cay",
+      "objective": "Rapporter la pièce maîtresse et le quota",
+      "lines": [
+        "Reste 28 min 48 s",
+        "Quota 0 / 306 · proies libres 6",
+        "Pièce maîtresse : libre"
+      ],
+      "hunter": "Vie 100 / 100 · vies illimitées · honneur 0 · prises 0"
+    },
+    {
+      "step": "fin : reserve-hunt",
+      "outcome": {
+        "won": false,
+        "text": "Le temps de la Réserve est écoulé : le lot n'est pas rapporté.",
+        "honor": 0,
+        "time": 1800.1
+      }
+    },
+    {
+      "step": "événement de chasse libre forcé",
+      "event": {
+        "eggs": 3,
+        "capped": true,
+        "island": "verdant",
+        "seeder": {
+          "phase": "retreating",
+          "x": 30554.989777167113,
+          "z": 42137.01463009607,
+          "heading": 2.1894126166242827,
+          "timer": 29.983333333333334,
+          "reserve": 0,
+          "lays": 1,
+          "interval": 0,
+          "targetX": 30553.54575029839,
+          "targetZ": 42139.04326451874
+        },
+        "eggsOnIsland": 3,
+        "outcome": null
+      },
+      "lives": "aucune"
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-menu-modes-des-notes.png",
+      "sha256": "cdbc8c45ca2fdccf4377bef29d853d778d7908315abaf2d8afe2f78a0d4219d4"
+    },
+    {
+      "file": "02-infection-control.png",
+      "sha256": "0b9c8342dfd9f87bf015cba9d040cb65937fdd610e45b93e037c6fc120829c87"
+    },
+    {
+      "file": "03-xeno-invasion.png",
+      "sha256": "2dee7cdaba437ae179c3793beb595de537d4d4448728711720077d6a73eaff9c"
+    },
+    {
+      "file": "04-battle-royale.png",
+      "sha256": "2942391d7fdac53b9411b3e8b23e7cdbf4286beab821175c267670450ed32a1e"
+    },
+    {
+      "file": "05-reserve-hunt.png",
+      "sha256": "fca5a4497c0981458b1990663025bdb38f631048d0de6860bc893cbe420626dd"
+    },
+    {
+      "file": "06-fin-de-partie.png",
+      "sha256": "4d73814194625a483ad1cce7866c3c4f1a391e627bdd999a4138ea483e51945d"
+    },
+    {
+      "file": "07-evenement-chasse-libre.png",
+      "sha256": "821f3c3f7f8c5e8030d9c4a18d1334ee2997f67dbdad0553387aa1304277ca6e"
+    }
+  ],
+  "errors": []
+}

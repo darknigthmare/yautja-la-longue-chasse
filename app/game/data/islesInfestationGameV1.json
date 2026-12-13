@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "note": "Mode Infestation · composition du cœur, de la ruche, des formes par ADN et des récompenses (étape B). Distances en mètres, durées en secondes. La taille du parasite vient du cœur (islesInfestationV1.json, parasite.sizeMeters) ; l'honneur vient des récompenses (islesInfestationKitV1.json, rewards).",
+  "grid": {"maxCells": 20000},
+  "hive": {"stepSeconds": 1, "hostRangeMeters": 320, "dematerialiseMeters": 200, "nestEggMeters": 40, "eggRingMeters": 6, "eggTries": 8},
+  "terrain": {
+    "water": ["water"],
+    "wall": ["wall", "building", "roof"],
+    "street": ["road", "street", "asphalt", "pavement", "sidewalk", "crossing", "plaza"],
+    "obstacle": ["tree", "pine", "palm", "cactus", "deadtree", "pillar", "crate", "ruin", "lava"]
+  },
+  "traffic": {"siteSpreadMeters": 160, "stamps": {"default": 1, "city": 3, "town": 2.5, "village": 2, "industrial": 1.5, "camp": 1.2, "ruins": 0.6, "none": 0.3}, "beingRadiusMeters": 24, "perBeing": 0.6},
+  "census": {"wanderMeters": 14, "wanderSeconds": 90, "armedKind": "arme", "argosWords": ["argos"], "badBloodWords": ["bad-blood"]},
+  "exits": {"port": ["port", "harbor", "marina", "docks", "embarcadere", "quai", "ferry"], "aeroport": ["airport", "airfield", "aeroport", "aerodrome", "heliport", "piste"]},
+  "sizeClasses": {"petit": "small", "humain": "medium", "gros": "large"},
+  "traits": {"grandMeters": 2, "petitMeters": 0.9, "rapideSpeed": 7, "fortHealth": 150},
+  "castes": {
+    "note": "table de correspondance des identifiants de caste : ruche (islesInfestationHiveV1.json) → récompenses (rewards.honor.kill.caste) et maillage standard (islesInfestationDnaV1.json, standard). `fromDna` : caste standard donnée par l'ADN → caste de ruche.",
+    "hive": {
+      "ravisseur": {"reward": "abductor", "mesh": "guerrier"},
+      "batisseur": {"reward": "builder", "mesh": "ouvrier"},
+      "garde": {"reward": "guard", "mesh": "guerrier"},
+      "eclaireur": {"reward": "scout", "mesh": "ouvrier"},
+      "porteur": {"reward": "default", "mesh": "ouvrier"},
+      "coureur": {"reward": "default", "mesh": "guerrier"},
+      "furtif": {"reward": "default", "mesh": "guerrier"},
+      "cracheur": {"reward": "default", "mesh": "guerrier"},
+      "garde-royale": {"reward": "guard", "mesh": "guerrier"}
+    },
+    "fromDna": {"guerrier": "garde", "ouvrier": "batisseur"},
+    "stages": {"larve": {"reward": "larva", "mesh": "larve"}, "reine": {"reward": "default", "mesh": "reine"}},
+    "parasite": {"reward": "parasite", "mesh": "parasite"},
+    "default": {"reward": "default", "mesh": "guerrier"}
+  },
+  "hostKinds": {"animal": "animal", "humain": "human", "yautja": "yautja"},
+  "texts": {
+    "form-born": "Une forme inconnue est née : {name}.",
+    "boss-born": "Une forme est née d'un Yautja. Elle n'a pas d'égale.",
+    "hive-eggs": "La ruche garde {count} œufs près de sa reine."
+  }
+}

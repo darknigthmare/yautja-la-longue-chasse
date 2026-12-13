@@ -1,0 +1,254 @@
+{
+ "id": "isles-ashgrove-reverse-v2",
+ "name": "Ashgrove · Les ruines · Chasse inversée",
+ "seed": 2003,
+ "legend": {
+  "~": {
+   "kind": "water",
+   "height": -1.2
+  },
+  "f": {
+   "kind": "ford",
+   "height": -0.35
+  },
+  "=": {
+   "kind": "road",
+   "height": 0
+  },
+  ",": {
+   "kind": "grass",
+   "height": 0
+  },
+  "m": {
+   "kind": "mud",
+   "height": 0
+  },
+  "D": {
+   "kind": "road",
+   "height": 0.5
+  },
+  "c": {
+   "kind": "crate",
+   "height": 1,
+   "ground": "road"
+  },
+  "p": {
+   "kind": "ruin",
+   "height": 2
+  },
+  "q": {
+   "kind": "ruin",
+   "height": 4
+  },
+  "^": {
+   "kind": "ruin",
+   "height": 6.5
+  },
+  "B": {
+   "kind": "building",
+   "height": 9
+  },
+  "W": {
+   "kind": "wall",
+   "height": 6
+  },
+  "x": {
+   "kind": "roof",
+   "height": 3.5
+  },
+  "P": {
+   "kind": "pillar",
+   "height": 14
+  },
+  "r": {
+   "kind": "rock",
+   "height": 2
+  },
+  "d": {
+   "kind": "deadtree",
+   "height": 5,
+   "ground": "mud"
+  },
+  "b": {
+   "kind": "bush",
+   "height": 0,
+   "ground": "mud"
+  }
+ },
+ "rows": [
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,=============,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,=============,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,=============,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,=============,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,=============,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,=============,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,=============,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,====,,,,,,,,,,,,,,,,,,,,,,,,,",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,====,,,,,,,,,,,,,,,,,,,,,,,,,",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW====WWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW====WWWWWWWWWWWWWWWWWWWWWWWWW",
+  "WW====================c=====xxxxc=================================c===========================WW",
+  "WW======m===================xxxx====m============m============P===============================WW",
+  "WW=====================================================================================m======WW",
+  "WW==================================================c==================c==========c===========WW",
+  "WW===qBpqpq^^q^====qqp^^qq^BB====^B^q^p^^^p====pqqqqB^qpB====qp^q^^^q^^====B^BBq^q^^B=========WW",
+  "WW===ppp^===pp^====pqppB^^^qq====q^^q^Bq^^q====pqq^pBqqpp====qqB^B^p^pq====pqBqpmmm^^=========WW",
+  "WW===qq^q===^^p====^q===^q^^^====qp===^qBq^====Bp^d==B^Bq====qmmmmmmq^B====^^qB^mmm^q=========WW",
+  "WW===^^BB===^qB===dqB===^qqBq==m=pp===qBp^B====qp^mmmqB^^====pmmmcmmqqq====^qqB^mmm^^=========WW",
+  "WW===Bp===ppqB^====qq===pmmmB====qp===qBq^q====qBpmmm^ppq====^mbmmmm^Bq====q^qqB^^q^^========dWW",
+  "WW===^B===^pB^p====p^^^q^mbm^====qp^pmmmpqp====^p^mmmp^q^====q^qq^q^pqB====qqB===qp^B=========WW",
+  "WW===^^===^qBqp====^p^Bpqmmmq====^qqqmmmqqp====^pq^qBB^^q====qp^Bq^Bp^^====^^^===q^^q=========WW",
+  "WW===^^qqqBq^^p====pqqpqB^^p^====qq^^mmmq^B====qqBppq^q^^====qBBqq^p^^p====qB^===BB^p=========WW",
+  "WW===^^Bpq^q^q^====pB^B^^B^^B====^qp^q^q^^^====qBBqp^qqpq====qqppBq^^B^====^qBq^qq^^p=========WW",
+  "WW=================================c======mm=mmm==mm=mm==================m====================WW",
+  "WW====================m============m==mm=m===m===m=mm=m==m====m=========mmm==================cWW",
+  "WWm==================m=================mm==mmm=mm==m=m==mm=m============mmm===================WW",
+  "WW==================================mmmm====m====mm=mm=m=mm==m=========================m======WW",
+  "WW=====d====c=====================mm=mcmmmmm=m=m=mmmmm=cmc=mmmm================c==============WW",
+  "WW===^q^qqppB^P===cBqBBqpppqB====Bp^^pqpBp^m==mqq^q^qpqqBmmm=qBppq^q^pB====BqpqqpqqBB=========WW",
+  "WW===q^B^===^qq====q^p^BBppqB====^^B^mmmq^q===mqq^q^qqppp=mm=^Bq^^^^^p^====^^mmmp^qpp=========WW",
+  "WW===q======^q^====p^^qqpBq^q==m=qq^qmmmBBB=mmm^qpq^Bmmmpmm=mBqB===B^q^====BqmmmqB^Bq=========WW",
+  "WW===q======^^q====qqqqqpBq^^=m==qB^^mmm^p^=mmm^^p^qqmmm^==mm^ppm=mmmp^====^^mmmBqqq^=========WW",
+  "WW===p===B^pppq====p^===q^ppq==mmqBpBBqmmmqmmmm^mmm^qmmcB=mm=qq^mm=mm^q====Bqqqq^mmmq=========WW",
+  "WW===^qq^ppBpqq====pq===p^qq^m=m=^^^B^pmmmB====Bmmmq^qq^qmm==pqqpqmmmqq====qB^^qqmmm^=========WW",
+  "WW===^B^pq^^q^B====Bp===q^B^qmm==qBq^p^mmm^=m==^mmm^q^^Bpm=m=qpq^BBB^qq====^q^pqpcmmB=========WW",
+  "WW===^^p^qB^qqq=m==B^===^pqpqm=mmppqq^p^^q^=m=m^^Bqp^B^qq=m=b^qqB^p^^qp====^qBBq^Bp^^=========WW",
+  "WW===p^qpq^qqpp====pB^B^^p^B^m=m=pq^q^q^Bp^=mmr^m^^qqp^qp==m=^B^p^B^qqq====qq^qpqpp^q=========WW",
+  "WWc===================d====m=m=m==mm=cc=mmm=mmmmmmmmmm==mrmmmmmmm==mm=m=======================WW",
+  "WW========================mmmm=mm===m=m=m=mmmmmmmmmmmmmm=m=m=mm==mm=m=========================WW",
+  "WW========================m=mm==m==m===m=mmmmmmmmmmmmmmm=mm==m===m==mm========================WW",
+  "WW================d======m=cm=m===mm=m=mrcmmmmmcmmmcmmmmmmmm==m===m=mm=m======================WW",
+  "WW===============m=c=====m====mm=mm====cmmmmmmmrmmrmmmmmmm=mmmm=mmmm===m======================WW",
+  "WW===q^pq^qB^pB====q^^^pqB^^qmm=mpqq^p^mmmmmmmmmmmmmmmmmmmmm=^^pq^Bp^^Bm===q^^^^pBq^^=========WW",
+  "WW===pqq^p^BpqB====q^^q^^^qpq==mbqBqqpqmmmmmmmmmmmmmmmmmmm=mmqpmmmqBq^Bm===qp^^p===^B=========WW",
+  "WW===Bq^pp^BBq^c===BB^pBq^BBq=m=mBqqq^mmrmmmmmmmmmmmmmmmmr==mpqmmmq^^^Bm===B^^q^===q^=========WW",
+  "WW===q^B===Bqqq====qqmmmmmqqq=mmm^q^qBmmrmcmmmmmmbmmmmmmmm===qqmmm^^qB^=m==pB^p^===pq=====d===WW",
+  "WW==dpmmc==^qp^====^qmmmmmp^^b==m^qBBqmmrmmmmmmmmmmmmmcmmmm=mqqqp^qBp^^====qq^p===q^p=========WW",
+  "WW===qmmc==q^^q====qqmmmmm^qBmmm=pq=mmBmcmmmmmmmmmmmmdmmmc=mmqqmm=^B^p^m===qq^^===^^p======d==WW",
+  "WW===^mdmqq^q^^====q^^pqppqqBmmmmqB=m=qmrmmmmmmmmmmmmrmmmm=mmpBm==^qq^p====^pqq===^pB=========WW",
+  "WW===^^^qqppq^B====qqqpBq^ppq==m=^^mm=^mmmmrmmmmmmmmmmmmdm==m^pdmmqpqpp====^B^^q^Bqpq=========WW",
+  "WW==c^pB^Bq^q^^====q^q^^^qp^^===mqpp^pqmmmmmmmmmmmdmmbmmmm=m=q^^qBBqqBp====qpBp^^B^^^=========WW",
+  "WW===========c============c====mmm==m=mmmmmmmmmmdmrcmmmmr=mmm===m====mm=======================WW",
+  "WW=======================mmmmm=m==mmm==mmmmmmmmmmmmmmmmmm=mmm=m==m=m==m=============m=========WW",
+  "WW========================m==m=====m=mmmmmmmmmmmmmmmmmmmmm=mm=m==m=m=m===================cc===WW",
+  "WW========c=c==c==========mm====m=m=m==mmmmrmmmmmmcmmmrmmm==mm=mmm==m=m==================c====WW",
+  "WW=================fffffffffffffffffffffff==mmmmmmmmm===mm=m=m==mm=mmm========================WW",
+  "WW===^BqqpqqBqB====fffffffffffffffffffffffqmm==pm^qqq^^qBm=m=^^q^q^qqq^d===PBBBBBBBBB=======d=WW",
+  "WW===^BBqqc==pB====qpB^pqq^^pmbb=qpBBpq^qq^m=mbppq^Bmmmqq=mm=pBq^qBqqqp====BBBBBBBBBB======c==WW",
+  "WW===q^B^^===p^====^^qmmm^qpBm===B^qBpBmmmq=m=mpq^^^mmmpBm==mpqpqBpqqBB=m==BBBBBBBBBB=========WW",
+  "WW===^^B^q===pq====^^===m^qqq=m=mq^pq^=m=mq==m=^q^Bmmmm^qmm=mq^pBpqqqBB====BBBBBBBBBB=========WW",
+  "WW===^pq===qpBB====p^===m^^^^mmm=p^BpBm=mmq=mm=^pq^mmmpBpm===Bqqmmm^^qq====BBBBBBBBBB======c==WW",
+  "WW===qq^===^^qq====B^===q^^^q=mmmp^Bqqm=mq^m===qBp^mmmq^Bmm==q^===mqqqqc===BBBBBBBBBB=========WW",
+  "WW===qp^===^qB^====^^q^p^pqq^==mmq^qq^Bq^^^=m=mq^B^qBq^qq===mpBm==mqpp^====BBBBBBBBBB=========WW",
+  "WW===qqB^qqpp^^====q^pqBqBqB^===mp^qBq^qBq^mmmmpq^qB^pq^p==mm^B=m=qBqB^====BBBBBBBBBB=========WW",
+  "WW===^^^qq^q^p^====BBBqqpq^qB===c^qq^BqqqBpm=mmp^qqBqBq^^=mm=qqqp^Bp^B^====BBBBBBBBBB=========WW",
+  "WW=====d=============d=========m=====mmm===m====mmcmm===m==m=m===========================~~~~~~~",
+  "WW=====m===============m=========m=====mmmm=m==m=mm=m====mmm=======m=====================~~~~~~~",
+  "WW======================================m====m==mmm=mm=m=m===============================~~~~~~~",
+  "WW======================c===c===========m==m=mmm=m==m==d=m===c===========================~~~~~~~",
+  "WW========================================m==mmm==m=m=m================c==============mm=~~~q~~~",
+  "WW===qp^^q^BB^p==m=^Bqqpq^^Bp====BBBBBBBBBB====^pqp^q^pqp====Bq^^pq^^qq====qqq^B^p^^B====~~qqq~~",
+  "WW===B^pq^ppq^^====^qBqp===^^====BBBBBBBBBB====Bq^B^p^^BB====qBpmmm==cq====B^pp^q^qqq====~~qqq~~",
+  "WW===p^===^^^qp====qq^qq===q^====BBBBBBBBBB====^qqqq===^^====qq^mmm===q====^B^^===B^q====~~qqq~~",
+  "WW===q^===B^pBq====^q^q^===qB====BBBBBBBBBB====Bq^^^===Bq====qBqmmm===^====^^=====pqq====~~qqq~~",
+  "WW===Bp====^qpq====^B^^Bq^Bp^====BBBBBBBBBB====pp^qq====^====q^^q^pq^^^====BB==c==p^q====~qqqqq~",
+  "WW===qpq=d=qpBp====^q===B^qBq====BBBBBBBBBB==m=^^qq^q===B=m==^^^q^^^pp^====Bq===^^q^q====~~qqq~~",
+  "WW===^qq===q^pq====^^==c^qp^q====BBBBBBBBBB====^B^qBp===p====^qBqq^qq^^====q^q^pqp^^^====~~qqq~~",
+  "WW===qq^p^Bppqq====q^===qq^pp====BBBBBBBBBB====BppqpqqBqB====qqqq^qB^B^==m=BqB^B^^pp^d===~~qqq~~",
+  "WW===qpqp^^^^B^====^q^^^pqpq^====BBBBBBBBBB====BqBBp^^qpB====^B^pBBB^^^====pq^^^^q^^^==m=~~qqq~~",
+  "WW======================================================c===============m====c===========~~~q~~~",
+  "WW=======================================================================================~~~~~~~",
+  "WW==========================================================DDDDDDDDDDDDDDDDDDDDDDDDDDDDD~~~~~~~",
+  "============================================================DDDDDDDDDDDDDDDDDDDDDDDDDDDDD~~~~~~~",
+  "============================================================~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "============================================================~~~~P~~~~~~~~~~~~~~~P~~~~~~~~~~~~~~~",
+  "WW==========================================================~~~~~~~~~~~~q~~~~~~~~~~~~~~~~~~~~~~~",
+  "WW==========================================================~~~~~~~qqqqqqqqqqq~~~~~~~~~~~~~~~~~~",
+  "WW==========================================================~~~~~~qqqqqqqqqqqqq~~~~~~~~~~~~~~~~~",
+  "WW==========================================================~~~~~~~qqqqqqqqqqq~~~~~~~~~~~~~~~~~~",
+  "WW==========================================================~~~~~~~~~~~~q~~~~~~~~~~~~~~~~~~~~~~~",
+  "WW==========================================================~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "WW==========================================================~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "markers": {
+  "humanArrival": [
+   [
+    3,
+    87
+   ],
+   [
+    80,
+    83
+   ]
+  ],
+  "yautjaDrop": [
+   [
+    45,
+    24
+   ]
+  ],
+  "piece:wallCode": [
+   [
+    61,
+    16
+   ],
+   [
+    32,
+    17
+   ],
+   [
+    73,
+    30
+   ]
+  ],
+  "piece:battery": [
+   [
+    17,
+    31
+   ],
+   [
+    30,
+    60
+   ],
+   [
+    59,
+    73
+   ]
+  ],
+  "piece:flares": [
+   [
+    31,
+    45
+   ],
+   [
+    73,
+    58
+   ],
+   [
+    45,
+    73
+   ]
+  ],
+  "extraction": [
+   [
+    69,
+    6
+   ]
+  ],
+  "radioMast": [
+   [
+    58,
+    16
+   ]
+  ],
+  "groundZero": [
+   [
+    48,
+    50
+   ]
+  ]
+ }
+}

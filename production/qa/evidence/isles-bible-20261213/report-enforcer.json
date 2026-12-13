@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-BIBLE-B",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "Bad Blood : un Enforcer du clan vient de derrière, tire de loin puis vient aux lames ; il tombe sans trophée et repart si le chasseur est racheté",
+      "came": {
+        "x": 32051,
+        "z": 43269.13393992822,
+        "health": 432,
+        "meters": 50.13393992822239
+      },
+      "shot1": {
+        "boss": {
+          "boss": "enforcer",
+          "status": "fighting",
+          "phase": 0,
+          "health": 432,
+          "parts": {},
+          "x": 32051,
+          "y": 129,
+          "z": 43235.95393992836,
+          "origin": {
+            "x": 32051,
+            "z": 43270.46393992822,
+            "y": 123
+          },
+          "seconds": 16.51666666666701,
+          "phaseSeconds": 16.51666666666701,
+          "cooldowns": {
+            "plasma": 2.1500000000000017
+          },
+          "sees": true,
+          "doorsClosed": false,
+          "gas": false,
+          "rng": 567954425,
+          "choice": null,
+          "defeated": []
+        },
+        "health": 85
+      },
+      "fight": {
+        "boss": {
+          "boss": "enforcer",
+          "status": "fighting",
+          "phase": 1,
+          "health": 192,
+          "parts": {},
+          "x": 32051,
+          "y": 129,
+          "z": 43221,
+          "origin": {
+            "x": 32051,
+            "z": 43270.46393992822,
+            "y": 123
+          },
+          "seconds": 19.466666666666843,
+          "phaseSeconds": 2.8499999999999948,
+          "cooldowns": {
+            "lames": 1.0333333333333345
+          },
+          "sees": true,
+          "doorsClosed": false,
+          "gas": false,
+          "rng": -1895447058,
+          "choice": null,
+          "defeated": []
+        },
+        "health": 135,
+        "log": [
+          "Scène I-SC-13 · Ouverture de saison — L'ouragan",
+          "Un Enforcer du clan a pris ta piste : armure lourde, il vient seul.",
+          "Enforcer du clan · La traque : Un Enforcer du clan a pris ta piste : armure lourde, il vient seul.",
+          "Enforcer du clan · Aux lames : L'Enforcer coupe son canon et vient au contact."
+        ],
+        "next": 1993.6024498877453
+      },
+      "fallen": [
+        "Un Enforcer du clan a pris ta piste : armure lourde, il vient seul.",
+        "Enforcer du clan · La traque : Un Enforcer du clan a pris ta piste : armure lourde, il vient seul.",
+        "Enforcer du clan · Aux lames : L'Enforcer coupe son canon et vient au contact.",
+        "L'Enforcer tombe. Le clan en enverra un autre. · honneur + 0"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "15-bad-blood-enforcer-du-clan.png",
+      "sha256": "8115014bcd388d37857a1d83a499385253cfa7db94718e0dfe4ecb4e86bdfe1f"
+    }
+  ],
+  "errors": []
+}

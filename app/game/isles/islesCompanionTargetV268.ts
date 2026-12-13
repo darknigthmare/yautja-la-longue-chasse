@@ -7,13 +7,17 @@ export interface IslesCompanionTargetV268 {id:string;x:number;y:number;z:number;
   aimHeight?:number}
 export function visibleIslesCompanionTargetV268(enemy:{x:number;y:number;z:number;facing:number},hunter:{x:number;y:number;z:number;cloaked?:boolean},
   companions:readonly IslesCompanionTargetV268[]|undefined,clear:(a:{x:number;y:number;z:number},b:{x:number;y:number;z:number})=>boolean):IslesCompanionTargetV268|null {
+  // No companion in the field (the usual case): nothing to look for, and no line of sight to trace (ISLES-VIE-PERF).
+  if(!companions?.length)return null;
   const self={...enemy,y:enemy.y+1},player={...hunter,y:hunter.y+1};
   const distance=(p:{x:number;y:number;z:number})=>Math.hypot(p.x-self.x,p.y-self.y,p.z-self.z);
   const aim=(member:IslesCompanionTargetV268)=>({...member,y:member.y+(member.aimHeight??1)});
-  const playerDistance=!hunter.cloaked&&clear(self,player)?distance(player):Infinity;
-  return (companions??[]).filter(member=>{
+  // The hunter's own distance is traced only for a companion already within reach: the same answer, fewer sight lines.
+  let seenPlayer:number|null=null;
+  const playerDistance=()=>seenPlayer??=(!hunter.cloaked&&clear(self,player)?distance(player):Infinity);
+  return companions.filter(member=>{
     const center=aim(member),range=distance(center);
-    return member.health>0&&!member.cloaked&&range<Math.min(460/40,playerDistance)&&
+    return member.health>0&&!member.cloaked&&range<460/40&&range<playerDistance()&&
       ((center.x-self.x)*Math.sin(enemy.facing)+(center.z-self.z)*Math.cos(enemy.facing)>=0||range<=145/40)&&clear(self,center);
   }).sort((a,b)=>distance(aim(a))-distance(aim(b)))[0]??null;
 }

@@ -57,7 +57,10 @@ test('a street of a town grid: nothing on a crossing, a signal at the corners of
   assert.deepEqual(draws({street: true, pave: 'crossing'}), {});
   assert.deepEqual(Object.keys(draws({street: true, pave: 'corner'})), ['traffic-light']);
   assert.deepEqual(draws({street: true, pave: 'corner', stamp: 'industrial', islandId: 'steelwater'}), {}, 'ni feu ni lampadaire au coin des entrepôts, qui ne sont pas éclairés');
-  assert.deepEqual(Object.keys(draws({street: true, pave: 'corner', stamp: 'port', islandId: 'steelwater'})), ['lamp'], 'un lampadaire au coin d’un lieu éclairé sans feux');
+  // ISLES-VIE-B : plus de lampadaire dans le virage d'un carrefour ; ceux du trottoir partent à pas fixe du coin.
+  assert.deepEqual(draws({street: true, pave: 'corner', stamp: 'port', islandId: 'steelwater'}), {}, 'pas de lampadaire au coin d’un lieu éclairé sans feux');
+  assert.deepEqual(draws({street: true, pave: 'walk', kerbside: true, kerbAlong: 4 + 14, kerbSide: 1, stamp: 'port', islandId: 'steelwater'}, 50).lamp, 50, 'lampadaire au pas du trottoir');
+  assert.equal(draws({street: true, pave: 'walk', kerbside: true, kerbAlong: 4 + 7, kerbSide: 1, stamp: 'port', islandId: 'steelwater'}, 50).lamp, undefined, 'pas entre deux pas');
   const walk = draws({street: true, pave: 'walk'}), furniture = new Set([...RULES.stamps.city.walk, 'lamp']);
   for (const prop of Object.keys(walk)) assert.ok(furniture.has(prop), prop + ' sur un trottoir');
   for (const prop of ['street-tree', 'hydrant', 'bench', 'lamp']) assert.ok(walk[prop] > 0, prop + ' sur les trottoirs');
@@ -130,6 +133,8 @@ test('two drawn props never stand on neighbouring tiles, and a long one keeps tw
       const reach = LONG.has(t.prop) ? 2 : 1;
       for (let dz = -reach; dz <= reach; dz++) for (let dx = -reach; dx <= reach; dx++) {
         const other = (dx || dz) && at.get((t.x + dx) + ':' + (t.z + dz));
+        // Cars side by side in the bays of a car park (mark 5) are the car park itself.
+        if (other && t.mark === 5 && other.mark === 5) continue;
         if (other && other.prop && !FIXED.has(other.prop)) assert.fail(id + ' : ' + t.prop + ' contre ' + other.prop + ' en ' + t.x + ',' + t.z);
       }
     }
@@ -137,14 +142,15 @@ test('two drawn props never stand on neighbouring tiles, and a long one keeps tw
   }
 });
 
-// Rules of the street (islesPropFacingV1): directions are read back from the turn, front = (sin, cos), right = (cos, -sin).
+// Rules of the street (islesPropFacingV1): directions are read back from the turn, front = (sin, cos), right = (-cos, sin) (y up).
 const FACING = RULES.facing, sampleAt = (x, z) => map.sample(x, z);
-const lane = (x, z) => { const t = map.sample(x, z); return t.kind === 'road' && (t.mark ?? 0) >= 2; };
+// A carriageway: marks 2 to 4 (the car park of a town, mark 5, is a yard beside it).
+const lane = (x, z) => { const t = map.sample(x, z); return t.kind === 'road' && (t.mark ?? 0) >= 2 && t.mark <= 4; };
 // Where a road of the network or the square of a named place cuts the grid, the street is still a street: any road tile but a pavement.
 const street = (x, z) => { const t = map.sample(x, z); return t.kind === 'road' && t.mark !== 1; };
 const turnOf = t => A.islesPropFacingV1(FACING, sampleAt, t.x, t.z, t.prop, 0.37, true);
 const front = angle => [Math.round(Math.sin(angle)), Math.round(Math.cos(angle))];
-const right = angle => [Math.round(Math.cos(angle)), Math.round(-Math.sin(angle))];
+const right = angle => [Math.round(-Math.cos(angle)), Math.round(Math.sin(angle))];
 const VEHICLES = new Set(['car', 'taxi', 'van', 'truck', 'bus', 'school-bus', 'motorbike']);
 
 test('the data of the facing rules: known props, each in one rule only', () => {
@@ -188,8 +194,9 @@ test('bus shelters, benches and lamp posts of a pavement face the carriageway; s
       assert.ok(Array.from({length: FACING.roadReach}, (_, k) => k + 1).some(k => street(t.x + fx * k, t.z + fz * k)), where + ' tourne le dos à la chaussée');
     }
     for (const t of tiles.filter(item => ['bus-stop', 'hydrant', 'lamp', 'street-tree'].includes(item.prop)))
-      // At the kerb: the next tile is the street (or the pond that took its place at the edge of the town).
-      assert.ok([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => street(t.x + dx, t.z + dz) || map.sample(t.x + dx, t.z + dz).kind === 'water'), t.prop + ' loin de la bordure en ' + t.x + ',' + t.z);
+      // At the kerb: the next tile is the street (or the pond, or the railway, that took its place at the edge of the town:
+      // since the park of Maple Hollow moved on land at step B, the line of Hollowpine runs along a pavement of 2.4).
+      assert.ok([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => street(t.x + dx, t.z + dz) || ['water', 'rail'].includes(map.sample(t.x + dx, t.z + dz).kind)), t.prop + ' loin de la bordure en ' + t.x + ',' + t.z);
     assert.ok(tiles.some(t => t.prop === 'bus-stop'), id + ' a des abribus');
     assert.ok(lost < facing.length / 10, id + ' : ' + lost + ' objets sans chaussée autour');
   }
@@ -207,9 +214,9 @@ test('traffic lights: one per corner, each facing the drivers who reach the junc
     assert.ok(side, where + ' : pas de chaussée à côté');
     // A road of the network that runs against the corner puts carriageway on both sides: no single lane to check.
     if (sides.length > 1) { odd++; continue; }
-    // That driver moves along (bx, bz); the light must be on his right: right of a heading (hx, hz) is (hz, -hx)... in the scene's
-    // frame the right of the front (sin, cos) is (cos, -sin), so the right of heading (bx, bz) is (bz, -bx).
-    assert.deepEqual([-side[0], -side[1]], [bz, -bx], where + ' : du mauvais côté de sa voie');
+    // That driver moves along (bx, bz); the light must be on his right: with y up the right of the front (sin, cos) is
+    // (-cos, sin), so the right of heading (bx, bz) is (-bz, bx).
+    assert.deepEqual([-side[0], -side[1]], [-bz, bx], where + ' : du mauvais côté de sa voie');
     seen.add(fx + ':' + fz);
   }
   assert.equal(seen.size, 4, 'les quatre approches d’un carrefour ont leur feu');

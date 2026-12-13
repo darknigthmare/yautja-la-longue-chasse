@@ -53,8 +53,9 @@ export function islesPeopleWithReactionsV1<T extends object>(rules: T, reactions
 
 /** Whether a people type is a minor (a pupil, a child): never a target, never wounded, never armed. Children are protected by the
  * code of the clan in every behaviour of the game. */
-export function islesPeopleMinorV1(rules: {types: Record<string, {minor?: boolean} | undefined>}, type: string): boolean {
-  return rules.types[type]?.minor === true;
+export function islesPeopleMinorV1(rules: {types: Record<string, {minor?: boolean; child?: boolean} | undefined>}, type: string): boolean {
+  // Either mark protects: `minor` (ISLES-IA-ANIM) or `child` (the owner's limit, answer 12).
+  return rules.types[type]?.minor === true || rules.types[type]?.child === true;
 }
 
 /** Where an armed person can take cover from the hunter: the nearest of `tries` places around it (between 2 m and `meters`, on

@@ -1,0 +1,72 @@
+{
+ "note": "récompenses de la réputation des Îles (islesHunterReputationV1.ts ; décisions du 13 décembre 2026, réponse 30 : cosmétiques existants ET nouveaux). MODE_THE_ISLES_20261121.md, 14.2 : chaque niveau donne une teinte de camouflage, une gravure de masque, un emplacement de trophée et un repaire plus grand. `source` « new » : cosmétique créé pour le mode (à produire : la teinte ne change que la couleur du voile, la gravure que le dessin du masque) ; « existing » : identifiant du catalogue du créateur de chasseur (`existing` reprend les unions de app/game/types.ts : ArmorTintId, DreadTintId, LaserColorId, TrophyAdornmentId), offert comme marque de rang. `free` : valeurs de départ du créateur, jamais des récompenses. Règle de la Bible (ISLES_ACCUEIL_ECONOMIE_SUCCES_20261122.md, 4) : aucun cosmétique ne donne d'avantage en jeu ; une récompense ne porte donc que `id`, `slot`, `source`, `label` et, au besoin, `ref`, `color`, `detail`. `keepOnLoss` : un cosmétique gagné reste quand une faute fait perdre un niveau ; les emplacements de trophée et la taille du repaire suivent le niveau courant. `special` : hors niveaux (`when` : « redemption », après une chasse de rachat). Les teintes et les lieux des gravures sont des propositions, à valider avec la direction artistique.",
+ "keepOnLoss": true,
+ "trophySlotsPerLevel": 1,
+ "lairTierPerLevel": 1,
+ "slots": {"camouflage": "Teinte de camouflage", "maskEngraving": "Gravure de masque", "armorTint": "Teinte d’armure", "dreadTint": "Teinte des tresses", "laserColor": "Couleur de visée", "trophyAdornment": "Ornement de trophée", "emote": "Geste", "ornament": "Ornement", "cape": "Cape"},
+ "existing": {"armorTint": ["gunmetal", "bronze", "obsidian", "crimson", "rust", "bone", "jade"], "dreadTint": ["obsidian", "umber", "ashen", "copper", "bone", "moss", "blue-black"], "laserColor": ["crimson", "electric", "amber", "violet", "cyan"], "trophyAdornment": ["none", "skull-spine"]},
+ "free": {"armorTint": "bronze", "dreadTint": "obsidian", "laserColor": "crimson", "trophyAdornment": "none"},
+ "levels": [
+  {"level": 1, "rewards": [
+   {"id": "camo-jungle", "slot": "camouflage", "source": "new", "label": "Teinte de camouflage : jungle de Verdant", "color": "#3f6b3a"},
+   {"id": "mask-engraving-chutes", "slot": "maskEngraving", "source": "new", "label": "Gravure de masque : Les chutes", "detail": "Gravée par Sœur-de-Pierre : la grotte derrière les chutes de Verdant."},
+   {"id": "armorTint-gunmetal", "slot": "armorTint", "source": "existing", "ref": "gunmetal", "label": "Teinte d’armure : acier bruni"}
+  ]},
+  {"level": 2, "rewards": [
+   {"id": "camo-mangrove", "slot": "camouflage", "source": "new", "label": "Teinte de camouflage : mangrove des Shallows", "color": "#4e6f5c"},
+   {"id": "mask-engraving-recif", "slot": "maskEngraving", "source": "new", "label": "Gravure de masque : Le récif", "detail": "Gravée par Sœur-de-Pierre : les passes des Shallows à marée basse."},
+   {"id": "dreadTint-umber", "slot": "dreadTint", "source": "existing", "ref": "umber", "label": "Teinte des tresses : terre d’ombre"}
+  ]},
+  {"level": 3, "rewards": [
+   {"id": "camo-savane", "slot": "camouflage", "source": "new", "label": "Teinte de camouflage : herbes de Tallgrass", "color": "#b59a4c"},
+   {"id": "mask-engraving-criniere", "slot": "maskEngraving", "source": "new", "label": "Gravure de masque : La crinière", "detail": "Gravée par Sœur-de-Pierre : la savane de Tallgrass."},
+   {"id": "laserColor-amber", "slot": "laserColor", "source": "existing", "ref": "amber", "label": "Visée : ambre"},
+   {"id": "armorTint-rust", "slot": "armorTint", "source": "existing", "ref": "rust", "label": "Teinte d’armure : rouille"}
+  ]},
+  {"level": 4, "rewards": [
+   {"id": "camo-sable", "slot": "camouflage", "source": "new", "label": "Teinte de camouflage : sable de Redmesa", "color": "#c98f5a"},
+   {"id": "mask-engraving-canyon", "slot": "maskEngraving", "source": "new", "label": "Gravure de masque : Le canyon", "detail": "Gravée par Sœur-de-Pierre : les parois de Redmesa."},
+   {"id": "dreadTint-copper", "slot": "dreadTint", "source": "existing", "ref": "copper", "label": "Teinte des tresses : cuivre"},
+   {"id": "emote-salut-autel", "slot": "emote", "source": "new", "label": "Geste : le salut à l’autel", "detail": "Poing fermé contre la poitrine, tête baissée vers la pyramide de Verdant : coutume du clan des Îles, faite devant l’autel ou un repaire."}
+  ]},
+  {"level": 5, "rewards": [
+   {"id": "camo-brume", "slot": "camouflage", "source": "new", "label": "Teinte de camouflage : brume de Hollowpine", "color": "#7d8f8a"},
+   {"id": "mask-engraving-barrage", "slot": "maskEngraving", "source": "new", "label": "Gravure de masque : Le barrage", "detail": "Gravée par Sœur-de-Pierre : le relais du barrage de Hollowpine."},
+   {"id": "armorTint-obsidian", "slot": "armorTint", "source": "existing", "ref": "obsidian", "label": "Teinte d’armure : obsidienne"},
+   {"id": "laserColor-electric", "slot": "laserColor", "source": "existing", "ref": "electric", "label": "Visée : bleu électrique"}
+  ]},
+  {"level": 6, "rewards": [
+   {"id": "camo-beton", "slot": "camouflage", "source": "new", "label": "Teinte de camouflage : béton de Steelwater", "color": "#8a8d90"},
+   {"id": "mask-engraving-grue", "slot": "maskEngraving", "source": "new", "label": "Gravure de masque : La grue", "detail": "Gravée par Sœur-de-Pierre : les quais de Steelwater."},
+   {"id": "dreadTint-ashen", "slot": "dreadTint", "source": "existing", "ref": "ashen", "label": "Teinte des tresses : cendre"}
+  ]},
+  {"level": 7, "rewards": [
+   {"id": "camo-lave", "slot": "camouflage", "source": "new", "label": "Teinte de camouflage : lave d’Ember", "color": "#a8412a"},
+   {"id": "mask-engraving-cratere", "slot": "maskEngraving", "source": "new", "label": "Gravure de masque : Le cratère", "detail": "Gravée par Sœur-de-Pierre : le radar d’Ember."},
+   {"id": "armorTint-crimson", "slot": "armorTint", "source": "existing", "ref": "crimson", "label": "Teinte d’armure : cramoisi"},
+   {"id": "dreadTint-moss", "slot": "dreadTint", "source": "existing", "ref": "moss", "label": "Teinte des tresses : mousse"},
+   {"id": "ornament-plaque-cordon", "slot": "ornament", "source": "new", "label": "Ornement : plaque de bouée d’ARGOS", "detail": "Une plaque arrachée à une bouée sonar du cordon, portée à la ceinture."}
+  ]},
+  {"level": 8, "rewards": [
+   {"id": "camo-neon", "slot": "camouflage", "source": "new", "label": "Teinte de camouflage : néon de Calder", "color": "#d43fb5"},
+   {"id": "mask-engraving-toits", "slot": "maskEngraving", "source": "new", "label": "Gravure de masque : Les toits", "detail": "Gravée par Sœur-de-Pierre : les toits de Calder, de nuit."},
+   {"id": "laserColor-violet", "slot": "laserColor", "source": "existing", "ref": "violet", "label": "Visée : violet"},
+   {"id": "dreadTint-blue-black", "slot": "dreadTint", "source": "existing", "ref": "blue-black", "label": "Teinte des tresses : bleu-noir"}
+  ]},
+  {"level": 9, "rewards": [
+   {"id": "camo-neige", "slot": "camouflage", "source": "new", "label": "Teinte de camouflage : neige de Frost Isle", "color": "#e6eef2"},
+   {"id": "mask-engraving-glacier", "slot": "maskEngraving", "source": "new", "label": "Gravure de masque : Le glacier", "detail": "Gravée par Sœur-de-Pierre : le glacier de Frost Isle."},
+   {"id": "armorTint-bone", "slot": "armorTint", "source": "existing", "ref": "bone", "label": "Teinte d’armure : os"},
+   {"id": "dreadTint-bone", "slot": "dreadTint", "source": "existing", "ref": "bone", "label": "Teinte des tresses : os"},
+   {"id": "laserColor-cyan", "slot": "laserColor", "source": "existing", "ref": "cyan", "label": "Visée : cyan"}
+  ]},
+  {"level": 10, "rewards": [
+   {"id": "camo-cendre", "slot": "camouflage", "source": "new", "label": "Teinte de camouflage : cendre de Grayhaven", "color": "#5b5a57"},
+   {"id": "mask-engraving-crochet", "slot": "maskEngraving", "source": "new", "label": "Gravure de masque : Le crochet", "detail": "Gravée par Sœur-de-Pierre : Ironhook vu du large."},
+   {"id": "armorTint-jade", "slot": "armorTint", "source": "existing", "ref": "jade", "label": "Teinte d’armure : jade"},
+   {"id": "trophyAdornment-skull-spine", "slot": "trophyAdornment", "source": "existing", "ref": "skull-spine", "label": "Ornement : crâne et colonne"},
+   {"id": "cape-doyen-des-iles", "slot": "cape", "source": "new", "label": "Cape : la peau du doyen des Îles", "detail": "Cape de cuir gravée des dix marques de la réputation des Îles."}
+  ]}
+ ],
+ "special": [{"id": "mask-engraving-rachat", "slot": "maskEngraving", "source": "new", "when": "redemption", "label": "Gravure de masque : la rayure regravée", "detail": "La rayure du Bad Blood, recouverte par la gravure de Sœur-de-Pierre après une chasse de rachat."}]
+}
