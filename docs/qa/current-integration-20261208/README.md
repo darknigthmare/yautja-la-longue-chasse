@@ -1,11 +1,11 @@
-# Inventaire du jeu · 621cdfc6
+# Inventaire du jeu · 76967adc
 
-Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49108179350) a produit puis reproduit **9035 fichiers** pour la source `621cdfc66e406e4d2be3f36899ddb391e585ead3`. Les entrées représentent 3614989214 octets. L’inventaire pèse 1746295 octets. Son empreinte SHA-256 est `59945798c33f45f156c99a992f1c8656ec04185b7254d580f6c83eb9506cfd11`.
+Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49131204421) a produit puis reproduit **9068 fichiers** pour la source `76967adc35311928fde1d0ccd94e5d341101deae`. Les entrées représentent 3615740793 octets. L’inventaire pèse 1752116 octets. Son empreinte SHA-256 est `4ca582b2c451e2fb42475cf5ebf24c6394c44496aee2d39f40e718c0ed3ea6a6`.
 
-La [revue des octets](root-review.json) est incrémentale : elle compare le résultat à l’inventaire précédent (`eba112df`) ligne par ligne. Sur les 9035 entrées, 9032 sont identiques, 3 ont changé, 0 sont nouvelles et 0 ont disparu. Les 3 fichiers nouveaux ou modifiés ont été hachés depuis les objets git de la source. Les 9032 lignes identiques n’ont pas été hachées de nouveau.
+La [revue des octets](root-review.json) est incrémentale : elle compare le résultat à l’inventaire précédent (`621cdfc6`) ligne par ligne. Sur les 9068 entrées, 9029 sont identiques, 6 ont changé, 33 sont nouvelles et 0 ont disparu. Les 39 fichiers nouveaux ou modifiés ont été hachés depuis les objets git de la source. Les 9029 lignes identiques n’ont pas été hachées de nouveau.
 
-Admission de l'inventaire après la recette multijoueur rendue robuste aux images lentes (relance du flash d'optique après un raté prouvé, horloge rejouée après la prochaine horloge vivante).
+Fusion de main (#334, monde vivant) dans la branche de l'Infestation : champs de profil, de scène et de HUD des deux côtés conservés ; le test d'ADN compte 63 types de gens et vérifie que les enfants ne sont jamais des hôtes.
 
-Le [reçu du producteur](bible-continuation-20261210/source-621cdfc6/generator-receipt.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-621cdfc6/) comprennent le contrôle de source, la reproduction et le détail des lignes. Les tests concernés et les recettes navigateur ont été rejoués en local ; la CI de la tête publiée reste le juge.
+Le [reçu du producteur](bible-continuation-20261210/source-76967adc/generator-receipt.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-76967adc/) comprennent le contrôle de source, la reproduction et le détail des lignes. Les tests concernés et les recettes navigateur ont été rejoués en local ; la CI de la tête publiée reste le juge.
 
-Les [quatre fichiers précédents](bible-continuation-20261210/previous-current-eba112df/) sont conservés sans changement.
+Les [quatre fichiers précédents](bible-continuation-20261210/previous-current-621cdfc6/) sont conservés sans changement.
