@@ -1,42 +1,42 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-13T16:53:00Z",
+  "admittedAtUtc": "2026-12-13T18:17:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "a5917b299f5143305ab73d1ec54c27f63664bfd6",
-  "sourceTree": "f6ce57c0f3808bb30db7fd73cdc56e4bcb19f636",
+  "sourceCommit": "c8a248346645e9b45e5c13370ac7ae375fc0e9d5",
+  "sourceTree": "bb5a8e33bb6595338b517971857f550bfd8c3a42",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9134,
-    "entryBytes": 3616761312,
-    "bytes": 1763635,
-    "sha256": "e7192c34987b8bde51f20aa63f58dcc19bafa75d4add0fd113404be3ee964a95",
-    "gitBlob": "ededf6c5878cb63c6a78ce5e9e62b26d51e4d5aa"
+    "files": 9141,
+    "entryBytes": 3616825971,
+    "bytes": 1764832,
+    "sha256": "c6ad03ea7dbf0a35349eeb14e3896195bda04a84a14e36b0f203da9683668af0",
+    "gitBlob": "4da0b356c642f14d8551b192cc81f7072b98fda4"
   },
   "officialProduction": {
-    "workflowRunId": 49134475020,
-    "jobId": 151144936044,
-    "artifactId": 16685108547,
+    "workflowRunId": 49143728525,
+    "jobId": 151174395280,
+    "artifactId": 16689368204,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-a5917b29/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 76967adc"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-c8a24834/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described a5917b29"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "76967adc35311928fde1d0ccd94e5d341101deae",
-    "inventoryGitBlob": "5cedc1a3fef403a1d69661d059f70e3ee45045ca",
-    "changedRows": 10,
-    "unchangedRows": 9058,
-    "added": 66,
+    "admittedSource": "a5917b299f5143305ab73d1ec54c27f63664bfd6",
+    "inventoryGitBlob": "ededf6c5878cb63c6a78ce5e9e62b26d51e4d5aa",
+    "changedRows": 7,
+    "unchangedRows": 9127,
+    "added": 7,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-76967adc/",
-  "sourceChanges": "Merge of the Infestation branch (#333, which carries main and #334) into the Bible points branch, then the play loop of IslesPlayV1 moved verbatim to the module function runIslesPlayEffectV1 so that ESLint's React Compiler pass fits the CI memory. Generator: the paved track inside a zone is kept for industrial estates only, so the town streets, pavements and crossings read by islesTrafficMapV1 stay intact. 66 inventory rows are new, 10 change, 0 are removed.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-a5917b29/",
+  "sourceChanges": "Merge of main into the AI and animation work (#337): conflicts resolved, minor and child marks both protect, play loop hoisted again for the React Compiler. 7 inventory rows are new, 7 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
-    "note": "Merged branch checked locally: tsc (3 expected missing-module errors only), ESLint at 4 GB on IslesModeV1, save, scene and generator (exit 0), isles tests 1645/1648 with the missing partial-clone files."
+    "note": "Runtime candidate built by the official asset raccords workflow for the merge commit."
   },
   "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
   "globalQualification": {
