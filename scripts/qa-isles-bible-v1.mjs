@@ -49,7 +49,7 @@ const browser = await chromium.launch({executablePath: option('--chromium', '/op
 const step = (name, data = {}) => { report.steps.push({step: name, ...data}); process.stdout.write('✓ ' + name + '\n'); };
 const page = await (await browser.newContext({viewport: {width: 1280, height: 720}, deviceScaleFactor: 1})).newPage();
 const errors = [];
-page.on('pageerror', error => errors.push(String(error)));
+page.on('pageerror', error => errors.push(String(error) + (process.env.QA_STACK ? ' ' + error.stack : '')));
 page.on('console', message => { if (message.type() === 'error' && !/Failed to load resource/.test(message.text())) errors.push(message.text()); });
 const shot = async name => { const buffer = await page.screenshot(); await writeFile(path.join(out, name + '.png'), buffer);
   report.captures.push({file: name + '.png', sha256: createHash('sha256').update(buffer).digest('hex')}); };
@@ -94,8 +94,9 @@ try {
     assert.ok(gauges.some(text => /Chaleur/.test(text)), 'jauge de froid');
     await shot('07-chasse-inversee-frost-isle');
     step('chasse inversée v2 sur Frost Isle', {gauges, maps: await hook(isles => isles.match?.()?.log?.slice(-3) ?? null)});
-    await page.getByRole('button', {name: 'Quitter'}).first().click();
-    await page.locator('[data-isles-hub-v1]').waitFor({timeout: 60000});
+    // A fresh page for the archipelago, so each scene of the recipe starts from the same state.
+    await page.goto(base + '/');
+    await openHub();
   }
   await enterWorld();
   await page.waitForTimeout(2500);

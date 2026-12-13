@@ -851,6 +851,8 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   interface ZoneV1 { objects: Mesh[]; triangles: number; instances: number; lod: 0 | 1; loadedTriangles: number; lights: Mesh[]; beams: Mesh[]; resources: IslesResourceScopeV270 }
   // Night: lit windows, lamp heads and lighthouse beams, shown when the night factor passes `lightsOn`.
   const doorMaterial = lambert(DOORS.color, uniforms), doorFrameMaterial = lambert(DOORS.frameColor, uniforms);
+  // Shared by every zone that has doors: the scene keeps them, or the last zone dropped would release them for good.
+  sharedResources.material(doorMaterial); sharedResources.material(doorFrameMaterial);
   const windowMaterial = new MeshBasicMaterial({color: NIGHT.windowColor}), lampMaterial = new MeshBasicMaterial({color: NIGHT.lampColor});
   // Soft-edged pool: a radial alpha falloff (generated, no file) on the disc, bright under the lamp and fading to nothing.
   const poolSize = 64, poolPixels = new Uint8Array(poolSize * poolSize * 4);

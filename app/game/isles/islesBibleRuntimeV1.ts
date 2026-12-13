@@ -496,7 +496,7 @@ export function islesBibleViewV1(rt: IslesBibleRuntimeV1, input: {nowMs: number;
   const annexes = Object.keys(rt.annexes.active).flatMap(id => { const view = islesStoryAnnexViewV2(R.annexes, rt.annexes, id); return view ? [{id, ...view}] : []; });
   const t = rt.tribunal;
   const tribunal = t.status === "summoned" ? "Convoqué à l’autel de Verdant (" + R.tribunal.charge + ")" : t.status === "hearing" ? "Audience à l’autel"
-    : t.status === "blamed" ? "Blâmé : l’autel est fermé " + R.tribunal.blame.altarClosedDays + " jours" : t.status === "reparation" ? "Épreuve de réparation en cours"
+    : t.status === "blamed" ? "Blâmé : l’autel est fermé " + R.tribunal.blame.altarClosedDays + (R.tribunal.blame.altarClosedDays > 1 ? " jours" : " jour") : t.status === "reparation" ? "Épreuve de réparation en cours"
       : t.status === "exiled" ? "Exilé par le clan" : null;
   const b = rt.badBlood, effects = islesHunterBadBloodEffectsV1(b, R.badBlood);
   const redemption = b.redemption ? (b.redemption.trophy ? "Rapporte " + b.redemption.trophy.label + " à l’autel (G)." : "Chasse de rachat : une proie d’honneur " + b.redemption.minHonor + " au moins, à la lame.")
