@@ -26,20 +26,54 @@
     },
     {
       "step": "cultures et parcelles",
-      "x": 9601,
-      "z": 17701,
-      "kinds": {
-        "mud": 348,
-        "wall": 17,
-        "crop": 76
+      "clotures-enclos": {
+        "x": 12972.523196492642,
+        "z": 42417,
+        "kinds": {
+          "savanna": 125,
+          "mud": 17,
+          "fence": 17,
+          "grass": 136,
+          "bush": 8,
+          "palm": 2,
+          "tree": 1
+        },
+        "score": 12
+      },
+      "haies-bocage": {
+        "x": 6968.382684269797,
+        "z": 21888.382684269796,
+        "kinds": {
+          "grass": 62,
+          "bush": 30,
+          "crop": 112,
+          "mud": 84,
+          "tree": 1
+        },
+        "score": 10.233333333333334
+      },
+      "murets-terrasses": {
+        "x": 26847.364439661877,
+        "z": 23613.42331416492,
+        "kinds": {
+          "road": 33,
+          "savanna": 68,
+          "wall": 45,
+          "mud": 63,
+          "grass": 38,
+          "bush": 24,
+          "tree": 2,
+          "crop": 16
+        },
+        "score": 12
       }
     },
     {
       "step": "plongée",
-      "bed": 5.264867818177506,
-      "floor": "sand",
-      "depth": 3.564867818177506,
-      "line": "Plongée · 4.3 m sous la surface · fond à 5.3 m (petits fonds, sable) · lumière 86 % · visibilité 11 m"
+      "bed": 14,
+      "floor": "reef",
+      "depth": 10.400000000000023,
+      "line": "Plongée · 13.4 m sous la surface · fond à 14.0 m (plateau, récif de corail) · lumière 0 % · visibilité 9 m · chalutier des Brisants"
     }
   ],
   "captures": [
@@ -52,57 +86,113 @@
       "sha256": "2c4d0dfdf8f2742577c64bc7a7a6806c1055ed643641fb001082374c03152a63"
     },
     {
-      "file": "nature-02-parcelles-harvest-flats.png",
-      "sha256": "f89a3814136a88aac4ce78943005df5e5e35f4ee91bfb5bb05ba1d9dc392f5a0"
+      "file": "nature-02-parcelles-clotures-enclos.png",
+      "sha256": "a97d61a7c4c965d8e77031e163952ff8809d80565373123f4c7da20fecac1779"
+    },
+    {
+      "file": "nature-02-parcelles-haies-bocage.png",
+      "sha256": "559cd144889f372dd76c18033547913f792447d43d045663e2203185bad87f48"
+    },
+    {
+      "file": "nature-02-parcelles-murets-terrasses.png",
+      "sha256": "10ce35c012b671cccacbd472b497516438493f553fb162b6503e86d2598ee1a0"
     },
     {
       "file": "nature-03-nage-surface.png",
-      "sha256": "61a66d5a2902f3c32a2f5699840f03f8c10d0a4b6f9b351e75dd9254cafd88d8"
+      "sha256": "44400ceefeed03c1d14e4152f8314227aa521d01058b56cd7e680b2ce80b1fe5"
     },
     {
       "file": "nature-04-plongee-hud.png",
-      "sha256": "5fdda4ddc07cea3e57c46694b874472d054c9537ad893d551f641e04b57d390b"
+      "sha256": "664f771fc0987562c8d49771ce17cb132e320e4ec624b871736e8ef88b373b71"
     },
     {
-      "file": "nature-05-plongee.png",
-      "sha256": "8cf452c592031aec33babca38646bf9688bf01bffed152d4d256130486343343"
+      "file": "nature-05-plongee-epave-midi.png",
+      "sha256": "817e55b52240698591610c25a3f2fe1f6f584155307ec2038c3e5b32134046d4"
+    },
+    {
+      "file": "nature-06-plongee-epave-soir.png",
+      "sha256": "5c3ba415fca3ad2b23d2cb32297ca089e005e1e15f788300ea2d558374a3a9fa"
     }
   ],
   "metrics": {
     "dive": {
+      "wreck": {
+        "id": "chalutier-des-brisants",
+        "kind": "chalutier",
+        "x": 32640,
+        "z": 39600,
+        "depth": 14,
+        "drawn": 2
+      },
       "sea": {
-        "x": 32289,
-        "z": 27301,
-        "depth": 5.264867818177506,
-        "floor": "sand",
-        "zone": "petits-fonds",
+        "x": 32646,
+        "z": 39600,
+        "depth": 14,
+        "floor": "reef",
+        "zone": "plateau",
         "kind": "water"
       },
       "dive": {
-        "depth": 3.564867818177506,
-        "y": -4.664867818177506,
+        "depth": 10.400000000000023,
+        "y": -11.500000000000018,
         "swimming": true,
         "reading": {
-          "light": 0.8465361085079477,
-          "visibilityMeters": 10.710903311466762,
-          "pressureBar": 1.4664867818177507,
+          "light": 0.6631763835015957,
+          "visibilityMeters": 22.926704053533506,
+          "pressureBar": 2.150000000000002,
           "cold": false,
-          "thermalContrast": 1.046648678181775,
-          "depth": 4.664867818177506,
-          "bed": 5.264867818177506,
-          "zone": "petits fonds",
-          "floor": "sable",
-          "region": "mer intérieure",
-          "wreck": null
+          "thermalContrast": 1.1150000000000002,
+          "depth": 11.500000000000018,
+          "bed": 14,
+          "zone": "plateau",
+          "floor": "récif de corail",
+          "region": "mers du Sud",
+          "wreck": "chalutier des Brisants"
+        }
+      },
+      "dusk": {
+        "depth": 12.3,
+        "y": -13.4,
+        "swimming": true,
+        "reading": {
+          "light": 0,
+          "visibilityMeters": 9,
+          "pressureBar": 2.34,
+          "cold": false,
+          "thermalContrast": 1.134,
+          "depth": 13.4,
+          "bed": 14,
+          "zone": "plateau",
+          "floor": "récif de corail",
+          "region": "mers du Sud",
+          "wreck": "chalutier des Brisants"
         }
       },
       "back": {
-        "depth": 0,
-        "y": -1.1,
+        "depth": 0.020000000000085352,
+        "y": -1.1200000000000854,
         "swimming": true,
         "reading": null
       },
-      "line": "Plongée · 4.3 m sous la surface · fond à 5.3 m (petits fonds, sable) · lumière 86 % · visibilité 11 m"
+      "line": "Plongée · 13.4 m sous la surface · fond à 14.0 m (plateau, récif de corail) · lumière 0 % · visibilité 9 m · chalutier des Brisants",
+      "far": [
+        {
+          "r": 200,
+          "depth": 23.70367918971252
+        },
+        {
+          "r": 250,
+          "depth": 22.764033526799807
+        },
+        {
+          "r": 300,
+          "depth": 29.900533494276385
+        },
+        {
+          "r": 350,
+          "depth": 30.774180699008458
+        }
+      ]
     }
   },
   "errors": []

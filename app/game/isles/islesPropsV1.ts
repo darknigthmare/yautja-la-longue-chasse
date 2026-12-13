@@ -4,6 +4,9 @@
  * (docs/campagne/ISLES_MONDE_VIVANT_20261128.md, section 9; data in app/game/data/islesLivingWorldV1.json, key `props`). */
 
 /** Every prop the scene can draw. The order is the storage index: append only. */
+/** Rows of a car park (mark 5, ISLES-VIE-B): the bays span from the middle of row 0 to the middle of row 2, where the cars
+ * stand on row 1; the last row is the aisle. Shared by the generator (where cars park) and the scene (the painted bays). */
+export const ISLES_CAR_PARK_ROWS_V1 = 4;
 export const ISLES_PROP_KINDS_V1 = ["car", "wreck-car", "barrel", "lamp", "bench", "sign", "tent", "boat", "logs", "hay", "fence", "rock-pile",
   "termite", "grave", "bin", "container", "pallet", "trap", "umbrella", "post",
   // Street furniture and vehicles of the towns.

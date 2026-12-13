@@ -9,9 +9,16 @@ import {islesTerrainDiveV1, islesTerrainSeabedAtV1, type IslesTerrainDiveV1, typ
 /** A tile of the world as this module needs it. */
 export type IslesVieSeaSampleV1 = (tx: number, tz: number) => {kind: string};
 
-/** Furthest the shore is looked for (tiles); beyond it, the bed is the one of that distance. */
+/** Furthest the shore is looked for tile by tile, then by fours (tiles): 192 m, the foreshore and the shallows. */
 export const ISLES_VIE_SHORE_REACH_V1 = 96;
-/** Deepest bed the scene draws (metres): the water is opaque beyond, and the camera stays above. */
+/** Furthest the shore is looked for at all, by steps of 16 tiles beyond the fine reach (tiles): 960 m, out over the edge of
+ * the shelf, so the bed read by a diver keeps descending past 192 m. Only the cell under the hunter looks that far; the
+ * scene stops at `ISLES_VIE_SCENE_REACH_V1`, where the drawn bed has reached its deepest. Beyond it the bed is that of the reach. */
+export const ISLES_VIE_FAR_REACH_V1 = 480;
+/** How far the scene looks for the shore (tiles): far enough for the drawn bed to reach `ISLES_VIE_DRAWN_DEPTH_V1`. */
+export const ISLES_VIE_SCENE_REACH_V1 = 128;
+/** Deepest bed the scene draws (metres), and the deepest a hunter dives holding his breath: the bed below it is read
+ * (depth, floor) but not reached, and the water is opaque beyond it. */
 export const ISLES_VIE_DRAWN_DEPTH_V1 = 14;
 /** Room left between the hunter's feet and the bed at the bottom of a dive (metres). */
 export const ISLES_VIE_DIVE_CLEARANCE_V1 = 0.6;
@@ -34,12 +41,12 @@ function smoothNoise(tx: number, tz: number, cell: number, seed: number): number
 }
 
 /** Distance from a water tile to the nearest land along eight directions (metres), at most the reach. One tile at a
- * time over the first 16, then every fourth tile. */
+ * time over the first 16, then every fourth tile up to the fine reach (192 m), then every sixteenth. */
 export function islesVieShoreMetersV1(sample: IslesVieSeaSampleV1, tx: number, tz: number, tileMeters: number, reach = ISLES_VIE_SHORE_REACH_V1): number {
   if (!WET.has(sample(tx, tz).kind)) return 0;
   let best = reach;
   for (const [dx, dz] of DIRECTIONS) {
-    for (let k = 1; k < best; k += k < 16 ? 1 : 4) {
+    for (let k = 1; k < best; k += k < 16 ? 1 : k < ISLES_VIE_SHORE_REACH_V1 ? 4 : 16) {
       if (!WET.has(sample(Math.round(tx + dx * k), Math.round(tz + dz * k)).kind)) { best = k; break; }
     }
   }
@@ -47,8 +54,8 @@ export function islesVieShoreMetersV1(sample: IslesVieSeaSampleV1, tx: number, t
 }
 
 /** The sea bed at a tile: depth, zone, floor, wreck. `scale` is the archipelago's (world metres per plan metre). */
-export function islesVieSeaCellV1(rules: IslesTerrainSeabedRulesV1, sample: IslesVieSeaSampleV1, tx: number, tz: number, tileMeters: number, scale: number): IslesTerrainSeaCellV1 {
-  const shoreMeters = islesVieShoreMetersV1(sample, tx, tz, tileMeters);
+export function islesVieSeaCellV1(rules: IslesTerrainSeabedRulesV1, sample: IslesVieSeaSampleV1, tx: number, tz: number, tileMeters: number, scale: number, reach = ISLES_VIE_SHORE_REACH_V1): IslesTerrainSeaCellV1 {
+  const shoreMeters = islesVieShoreMetersV1(sample, tx, tz, tileMeters, reach);
   const xKm = (tx + 0.5) * tileMeters / 1000 / scale, zKm = (tz + 0.5) * tileMeters / 1000 / scale;
   return islesTerrainSeabedAtV1(rules, {xKm, zKm, shoreMeters, noise: smoothNoise(tx, tz, 40, 401), roll: smoothNoise(tx, tz, 24, 409)}, scale);
 }

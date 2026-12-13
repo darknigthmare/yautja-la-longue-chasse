@@ -12,7 +12,8 @@ export {islesBuiltInteriorV1, islesBuiltInteriorIssuesV1} from "./app/game/isles
 export {islesBuiltBuildingV1} from "./app/game/isles/islesBuiltVolumesV1";
 export {createArchipelagoWorldV1} from "./app/game/isles/islesArchipelagoGenV1";
 export {tileAtV1} from "./app/game/isles/islesMapV1";
-export * from "./app/game/isles/islesVieTrafficV1";`, resolveDir: process.cwd(), loader: 'ts', sourcefile: 'entry.ts'},
+export * from "./app/game/isles/islesVieTrafficV1";
+export {ISLES_CAR_PARK_ROWS_V1} from "./app/game/isles/islesPropsV1";`, resolveDir: process.cwd(), loader: 'ts', sourcefile: 'entry.ts'},
 bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent', loader: {'.json': 'json'}});
 const V = await import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].text).toString('base64'));
 const json = name => readFile('app/game/data/' + name, 'utf8').then(JSON.parse);
@@ -143,4 +144,19 @@ test('the open yard of a town is a marked car park (mark 5): no traffic lane, ve
   assert.ok(living.props.carParkStamps.includes('town'));
   // A parked car never stands on bare sand, grass or mud.
   for (const t of tiles.filter(item => ['car', 'taxi', 'van', 'truck', 'bus', 'school-bus', 'motorbike'].includes(item.prop))) assert.equal(t.kind, 'road', t.prop + ' sur ' + t.kind);
+});
+
+test('a car park keeps its vehicles in the bays (row 1, along the bay) and nothing else lies on it', () => {
+  const {ISLES_CAR_PARK_ROWS_V1} = V;
+  const tiles = around('1N.4').filter(t => t.kind === 'road' && t.mark === 5 && t.prop);
+  let parked = 0;
+  for (const t of tiles) {
+    const row = ((t.z % ISLES_CAR_PARK_ROWS_V1) + ISLES_CAR_PARK_ROWS_V1) % ISLES_CAR_PARK_ROWS_V1;
+    if (t.prop === 'lamp') { assert.equal(row, ISLES_CAR_PARK_ROWS_V1 - 1, 'lampadaire hors de l\'allée en ' + t.x + ',' + t.z); continue; }
+    assert.ok(['car', 'wreck-car', 'taxi', 'van', 'motorbike'].includes(t.prop), t.prop + ' sur le parking en ' + t.x + ',' + t.z);
+    assert.equal(row, 1, t.prop + ' hors des places en ' + t.x + ',' + t.z);
+    assert.ok(Math.abs(Math.sin(t.facing)) < 0.05, t.prop + ' de travers en ' + t.x + ',' + t.z);
+    parked++;
+  }
+  assert.ok(parked > 3, 'voitures garées : ' + parked);
 });

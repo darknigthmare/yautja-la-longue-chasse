@@ -6,7 +6,7 @@ import {
   AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DodecahedronGeometry,
   Float32BufferAttribute, Uint8BufferAttribute, Frustum, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   Object3D, OrthographicCamera, PerspectiveCamera, PCFShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
-  BackSide, DoubleSide, DataTexture, RGBAFormat, Fog, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
+  BackSide, DoubleSide, DataTexture, RGBAFormat, Fog, Points, PointsMaterial, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
 } from "three";
 import {GLTFLoader, type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -19,7 +19,7 @@ import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from
 import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesFpsPatrolsV1, islesPatrolTypeV1, islesPatrolStateV1, type IslesFpsPatrolV1} from "./islesFpsPatrolV1";
 import {createIslesFpsSurfacesV1, ISLES_FINISH_V1} from "./islesFpsSurfaceV1";
-import {islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
+import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, islesPropFacingV1, type IslesPropFacingRulesV1, type IslesPropKindV1} from "./islesPropsV1";
 import type {IslesAnimalLookV1, IslesPersonLookV1} from "./islesLivingLookV1";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
 import {createIslesWeaponEffectMeshV284} from "./islesWeaponEffectMeshV284";
@@ -37,7 +37,7 @@ import {islesZoneLodV1, type IslesLodRulesV1} from "./islesAmbientV1";
 import terrainLook from "../data/islesTerrainLookV1.json";
 import natureData from "../data/islesTerrainNatureV1.json";
 import archipelagoData from "../data/islesArchipelagoV1.json";
-import {ISLES_VIE_DRAWN_DEPTH_V1, ISLES_VIE_FLOOR_TILE_V1, islesVieSeaCellV1} from "./islesVieSeaV1";
+import {ISLES_VIE_DRAWN_DEPTH_V1, ISLES_VIE_FLOOR_TILE_V1, ISLES_VIE_SCENE_REACH_V1, islesVieSeaCellV1} from "./islesVieSeaV1";
 import type {IslesTerrainSeabedRulesV1} from "./islesTerrainSeabedV1";
 import {islesDoorSidesV1, type IslesDoorRulesV1} from "./islesDoorsV1";
 import {createIslesSurfaceV1, isOpenGroundV1, islesBareShareV1, islesCellHashV1, islesCoverCountV1, islesPatchNoiseV1, islesSteepnessV1, type IslesSurfaceV1, type IslesTerrainLookV1} from "./islesTerrainSurfaceV1";
@@ -119,6 +119,10 @@ export interface IslesViewStateV1 {
    * low light, a lamp over the hunter, and every wall above the floor + capAboveFloor (islesUndergroundLookV1.json) cut at
    * that plane with a dark top, like a cut model. Absent or null on the surface. */
   underground?: {kind: "cave" | "lava" | "metro" | "interior"; floor: number} | null;
+  /** Under the sea (ISLES-VIE-B): how deep the hunter is (metres), the light left (0–1) and how far one sees (metres), as
+   * islesVieSeaV1 reads them. The water turns blue-green then dark with depth and with the hour; shafts of light fall from
+   * the surface near it and specks drift around the hunter. Null or absent: above the water. */
+  underwater?: {depth: number; light: number; visibility: number} | null;
 }
 
 /** Light, fog and cut of one kind of place below or inside (app/game/data/islesUndergroundLookV1.json). */
@@ -534,7 +538,7 @@ function seaBedOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKi
   let bed = seaBeds.get(key);
   if (!bed) {
     if (seaBeds.size > 60000) seaBeds.clear();
-    const cell = islesVieSeaCellV1(SEABED, (x, z) => map.sample!(x, z) as {kind: string}, bx * 4 + 2, bz * 4 + 2, map.tileMeters, SEA_SCALE);
+    const cell = islesVieSeaCellV1(SEABED, (x, z) => map.sample!(x, z) as {kind: string}, bx * 4 + 2, bz * 4 + 2, map.tileMeters, SEA_SCALE, ISLES_VIE_SCENE_REACH_V1);
     bed = {kind: (ISLES_VIE_FLOOR_TILE_V1[cell.floor] ?? "sand") as IslesTileKindV1, top: -Math.min(ISLES_VIE_DRAWN_DEPTH_V1, Math.max(1.2, cell.depth))};
     seaBeds.set(key, bed);
   }
@@ -933,6 +937,31 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   surfaces.finish(sea.material, "water");
   sea.rotation.x = -Math.PI / 2; sea.position.set(width / 2, -0.06, depth / 2); sea.receiveShadow = true;
   scene.add(sea); sharedResources.tree(scene);
+  // Under the sea (state.underwater): specks drifting around the hunter (a few pixels whatever the zoom: the camera is orthographic) and shafts of light from the surface, both additive
+  // and shown only while he dives; the fog and the clear colour take the tint of the water at his depth.
+  const WATER_SPECKS = 420, SPECK_BOX = 26, waterBox = new Group(); waterBox.visible = false;
+  const speckSeeds = new Float32Array(WATER_SPECKS * 3);
+  for (let i = 0; i < speckSeeds.length; i++) speckSeeds[i] = islesCellHashV1(i, 977, 31);
+  // The attribute keeps its own copy of the array: the specks are moved in that copy.
+  const speckGeometry = new BufferGeometry(); speckGeometry.setAttribute("position", new Float32BufferAttribute(new Float32Array(WATER_SPECKS * 3), 3));
+  const speckPositions = speckGeometry.getAttribute("position").array as Float32Array;
+  const speckMaterial = new PointsMaterial({color: "#d8efe6", size: 2.5, sizeAttenuation: false, transparent: true, opacity: 0.6, depthWrite: false, fog: false});
+  const specks = new Points(speckGeometry, speckMaterial); specks.frustumCulled = false; waterBox.add(specks);
+  // A shaft: a soft vertical band, brightest at the top, fading to nothing at its foot and along its two edges.
+  const shaftPixels = new Uint8Array(16 * 64 * 4);
+  for (let v = 0; v < 64; v++) for (let u = 0; u < 16; u++) {
+    const across = Math.sin((u + 0.5) / 16 * Math.PI), down = Math.pow((v + 0.5) / 64, 1.6), i = (v * 16 + u) * 4;
+    shaftPixels[i] = 255; shaftPixels[i + 1] = 255; shaftPixels[i + 2] = 255; shaftPixels[i + 3] = Math.round(255 * across * across * down);
+  }
+  const shaftTexture = new DataTexture(shaftPixels, 16, 64, RGBAFormat); shaftTexture.magFilter = LinearFilter; shaftTexture.minFilter = LinearFilter; shaftTexture.needsUpdate = true;
+  const shaftMaterial = new MeshBasicMaterial({color: "#cdeedd", map: shaftTexture, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, side: DoubleSide, fog: false});
+  const shaftGeometry = new PlaneGeometry(1, 1); shaftGeometry.translate(0, -0.5, 0);
+  const shafts = Array.from({length: 7}, (_, i) => { const shaft = new Mesh(shaftGeometry, shaftMaterial); shaft.userData.seed = islesCellHashV1(i, 41, 7); waterBox.add(shaft); return shaft; });
+  sharedResources.own(speckGeometry, "geometry"); sharedResources.own(speckMaterial, "material"); sharedResources.own(shaftGeometry, "geometry");
+  sharedResources.own(shaftMaterial, "material"); sharedResources.own(shaftTexture, "texture");
+  scene.add(waterBox);
+  const SHALLOW_WATER = new Color("#3f9a9c"), DEEP_WATER = new Color("#0d3140"), waterTint = new Color();
+  let waterReady = false, waterShown = false;
 
   // Terrain and props are streamed by 32 × 32 zones around the camera target (ISLES_MONDE_LEVEL_DESIGN §11).
   const terrain = withCutaway(new MeshLambertMaterial({vertexColors: true}), uniforms, false, true, false, true);
@@ -1173,10 +1202,14 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
           continue;
         }
         if (mark === 5) {
-          // A car park: rows of bays two tiles deep, then a tile of aisle; a white line between two bays, one per tile.
-          const row = ((tz % 3) + 3) % 3;
-          if (row < 2) paint.push([tx * t + 0.07, y, cz, 0.12, 0.02, t * 0.96, 0, "#f2f0e8"]);
-          if (row === 1) paint.push([cx, y, (tz + 1) * t - 0.07, t, 0.02, 0.12, 0, "#f2f0e8"]);
+          // A car park (CAR_PARK_ROWS of the generator): bays two tiles deep centred on row 1, where the cars stand, from the
+          // middle of row 0 to the middle of row 2, then the aisle; a white line between two bays, one per tile, and their ends.
+          const row = ((tz % CAR_PARK_ROWS) + CAR_PARK_ROWS) % CAR_PARK_ROWS, x0 = tx * t + 0.07;
+          if (row === 1) paint.push([x0, y, cz, 0.12, 0.02, t, 0, "#f2f0e8"]);
+          else if (row === 0 || row === 2) {
+            const mid = tz * t + t / 2, from = row === 0 ? mid : tz * t, to = row === 0 ? (tz + 1) * t : mid;
+            paint.push([x0, y, (from + to) / 2, 0.12, 0.02, to - from, 0, "#f2f0e8"], [cx, y, mid, t, 0.02, 0.12, 0, "#f2f0e8"]);
+          }
           continue;
         }
         if (mark >= 3) {
@@ -1583,6 +1616,47 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     slot.painter=undefined;slot.cloak=undefined;slot.mixer=undefined;slot.walk=undefined;slot.run=undefined;
   };
 
+  /** Tint, fog, shafts and specks under the sea (state.underwater), or back to clear water. Runs after applyUnderground;
+   * `fogOffset` is the distance from the camera to the hunter, so the fog starts past him and he stays readable; `facing`
+   * turns the shafts to the camera like the other billboards. */
+  function applyUnderwater(state: IslesViewStateV1, fogOffset: number, facing: number) {
+    const under = state.underground ? null : state.underwater ?? null;
+    if (!under || under.depth < 0.3) {
+      if (waterShown) { waterBox.visible = false; sea.material.opacity = 0.72; waterShown = false; }
+      if (waterReady && !scene.fog) scene.fog = fog;
+      return;
+    }
+    if (!waterReady) waterReady = true;
+    waterShown = true; waterBox.visible = true; scene.fog = fog;
+    const deep = Math.min(1, under.depth / ISLES_VIE_DRAWN_DEPTH_V1), light = Math.max(0.05, Math.min(1, under.light));
+    // Blue-green near the surface, dark blue below; the hour and the depth both take its light.
+    waterTint.copy(SHALLOW_WATER).lerp(DEEP_WATER, deep).multiplyScalar(0.3 + 0.7 * light);
+    fog.color.copy(waterTint); renderer.setClearColor(waterTint);
+    const seeing = Math.max(4, under.visibility);
+    fog.near = fogOffset + 1.5; fog.far = fogOffset + 1.5 + seeing * 1.6;
+    hemi.color.lerp(waterTint, 0.35); ambient.color.lerp(waterTint, 0.25);
+    // Seen from above, the surface is thinned so the hunter and the bed under him stay readable through it.
+    sea.material.opacity = 0.42;
+    const {x, y, z} = state.feet, seconds = state.seconds ?? 0;
+    for (let i = 0; i < WATER_SPECKS; i++) {
+      const k = i * 3, drift = seconds * (0.12 + speckSeeds[k + 2] * 0.18);
+      const wrap = (value: number, size: number) => ((value % size) + size) % size - size / 2;
+      speckPositions[k] = x + wrap(speckSeeds[k] * SPECK_BOX - x + Math.sin(drift + i) * 0.6, SPECK_BOX);
+      speckPositions[k + 1] = Math.min(-0.2, y + 1 + wrap(speckSeeds[k + 1] * 10 + drift * 0.25, 10));
+      speckPositions[k + 2] = z + wrap(speckSeeds[k + 2] * SPECK_BOX - z + Math.cos(drift * 0.7 + i) * 0.6, SPECK_BOX);
+    }
+    (speckGeometry.getAttribute("position") as Float32BufferAttribute).needsUpdate = true;
+    speckMaterial.opacity = 0.25 + 0.45 * light;
+    // Shafts from the surface down past the hunter, strongest in shallow water at midday, gone in the dark.
+    shaftMaterial.opacity = 0.24 * light * (1 - deep * 0.5);
+    for (const shaft of shafts) {
+      const seed = shaft.userData.seed as number, angle = seed * Math.PI * 2, reach = 3 + seed * 9, sway = Math.sin(seconds * 0.35 + seed * 9) * 0.8;
+      shaft.position.set(x + Math.cos(angle) * reach + sway, -0.1, z + Math.sin(angle) * reach);
+      shaft.scale.set(1.2 + seed * 1.6, under.depth + 4, 1);
+      shaft.rotation.set(0, facing, 0, "YXZ"); shaft.rotateZ(0.08 * Math.sin(seed * 20));
+    }
+  }
+
   /** Light, fog and cut plane below or inside (state.underground), or back to the surface. Runs after the surface lighting. */
   function applyUnderground(state: IslesViewStateV1, horizon: Color) {
     const under = state.underground ?? null, settings = ISLES_UNDERGROUND_LOOK_V1;
@@ -1724,6 +1798,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     const plainSight = vision === "normal" && !state.underground;
     const horizon = surfaces.enable(!!firstPerson && plainSight, nightFactor, plainSight);
     applyUnderground(state, horizon);
+    applyUnderwater(state, firstPerson ? 0 : camera.distance, billboardYaw);
     stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);
     streamedOnce = true;
     sea.position.x = state.target.x; sea.position.z = state.target.z;

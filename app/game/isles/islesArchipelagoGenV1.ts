@@ -10,7 +10,7 @@ export type {IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
 import {islesUndergroundAtV1, islesUndergroundBandTilesV1, islesUndergroundTileV1, type IslesUndergroundPlaceV1, type IslesUndergroundRegistryV1} from "./islesUndergroundV1";
 import {islesTerrainStratumMixV1, type IslesTerrainBeltV1, type IslesTerrainFloraRulesV1} from "./islesTerrainFloraV1";
 import {islesTerrainFarmPatternV1, islesTerrainParcelAtV1, islesTerrainParcelsV1, type IslesTerrainFarmPlanV1, type IslesTerrainFarmRulesV1} from "./islesTerrainFarmlandV1";
-import {ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
+import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
 
 /** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place, 4 carriageway left in the colour of the road (a village lane); the corner of a junction is pavement.
  * 5 is the marked car park of a town (props `carParkStamps`, ISLES-VIE-B). Any other road tile of a place without a mark is its paved yard: a fairground, a quay. */
@@ -101,6 +101,11 @@ const BUILT_KINDS = new Set<IslesTileKindV1>(["building", "pillar", "wall", "roo
 const ROAD_ENDS_AT = new Set<string>(["observatory"]);
 const TREE_HEIGHT: Record<string, number> = {tree: 7, pine: 9, palm: 6, cactus: 4, deadtree: 7};
 type TreeKind = "tree" | "pine" | "palm" | "cactus" | "deadtree";
+
+/** What may stand parked in a bay: anything longer than a bay, or not a vehicle, is left out. */
+const CAR_PARK_VEHICLES: ReadonlySet<string> = new Set(["car", "wreck-car", "taxi", "van", "motorbike"]);
+/** Share of the bays of a car park with a vehicle in them. */
+const CAR_PARK_TAKEN = 0.55;
 
 function hash2(x: number, z: number, seed: number): number {
   let h = Math.imul(x | 0, 374761393) ^ Math.imul(z | 0, 668265263) ^ Math.imul(seed | 0, 2246822519);
@@ -336,6 +341,14 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     }
     return null;
   };
+  /** While a wall of the fields looks at its neighbours: they answer without looking at theirs. */
+  let farmProbe = false;
+  /** Whether a tile has a neighbour lower by a terrace step (the probe keeps what the tile being computed has learnt). */
+  const stepsDown = (tx: number, tz: number, height: number): boolean => {
+    const saved = {...last}; farmProbe = true;
+    try { return ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).some(([dx, dz]) => compute(tx + dx, tz + dz).base < height - 0.5); }
+    finally { farmProbe = false; Object.assign(last, saved); }
+  };
   const terrace = (metres: number) => metres < step ? 0 : Math.floor(metres / step) * step;
   const shallow = (base: number): IslesWorldTileV1 => ({kind: "ford", height: base - 0.35, base: base - 0.35, ground: "ford"});
   /** Lifts a built tile onto the terrace of its zone; open water does not exist in altitude, a mountain lake is waded. */
@@ -537,6 +550,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     return best;
   };
   /** A tile and the prop on it. Props stand only on open, flat ground: never on a road, in water or on a building. */
+  /** While a bay of a car park looks at its column and its neighbours: they answer with the island's own props. */
+  let carParkProbe = false;
   function computeTile(tx: number, tz: number): IslesWorldTileV1 & {prop?: IslesPropKindV1; mark?: IslesTileMarkV1} {
     if (underground && tz >= surfaceDepth) return tx < 0 || tx >= width || tz >= depth ? water : islesUndergroundTileV1(underground, tx, tz, seed);
     last.shape = null; last.edge = 99; last.pave = undefined; last.asphalt = false; last.lane = false; last.spot = undefined; last.kerbside = undefined; last.kerbAlong = undefined; last.kerbSide = undefined;
@@ -544,12 +559,50 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     const shape = last.shape as Shape | null, pave = t.kind === "road" ? last.pave as IslesPaveV1 | undefined : undefined;
     // A road of the network is a carriageway too (mark 4): what stands beside it turns to it.
     const marked = pave ? {...t, mark: PAVE_MARK[pave]} : t.kind === "road" && (last.lane || last.edge <= 0) ? {...t, mark: (last.lane && last.asphalt ? 3 : 4) as IslesTileMarkV1} : t;
-    if (!living?.props || !shape || !ISLES_PROP_GROUND_V1.has(t.kind) || t.height !== t.base) return marked;
+    // A prop the ground itself carries (the fences of the fields) is kept as it is.
+    if (!living?.props || !shape || !ISLES_PROP_GROUND_V1.has(t.kind) || t.height !== t.base || (t as {prop?: string}).prop) return marked;
     const stamp = zoneStampAt(shape, tx, tz);
     // The open yard of a town is its car park: painted bays (ISLES-VIE-B).
     const parked = marked === t && t.kind === "road" && stamp !== null && living.props.carParkStamps?.includes(stamp) ? {...t, mark: 5 as IslesTileMarkV1} : marked;
-    const prop = islesPropAtV1(living.props, {tx, tz, seed, islandId: baseId(shape.id), stamp, roadEdge: last.edge, street: t.kind === "road" && (last.lane || !!pave), pave, spot: last.spot, kerbside: last.kerbside, roadAlong: last.along, roadSide: last.side, kerbAlong: last.kerbAlong, kerbSide: last.kerbSide, ground: t.kind});
+    const context = {tx, tz, seed, islandId: baseId(shape.id), stamp, roadEdge: last.edge, street: t.kind === "road" && (last.lane || !!pave), pave, spot: last.spot, kerbside: last.kerbside, roadAlong: last.along, roadSide: last.side, kerbAlong: last.kerbAlong, kerbSide: last.kerbSide, ground: t.kind};
+    const prop = islesPropAtV1(living.props, context);
+    if (parked !== marked) {
+      if (carParkProbe) return prop ? {...parked, prop} : parked;
+      // What the island parks: the vehicles of its own lists (wrecks at Grayhaven, cars elsewhere).
+      const own = living.props.islands[context.islandId];
+      return carParkTile(parked, tx, tz, prop, [...own?.zone ?? [], ...own?.road ?? []].filter(kind => CAR_PARK_VEHICLES.has(kind)));
+    }
     return prop ? {...parked, prop} : parked;
+  }
+  /** A tile of a car park (mark 5, ISLES-VIE-B): bays two tiles deep across rows of four tiles (`CAR_PARK_ROWS`), the car on
+   * row 1, nose or tail to the aisle; lamps stand in the aisle; nothing else is left lying on the bays. A bay takes the first
+   * vehicle the island's own rules leave in its column of four, else most often one of the island's `fleet`, and is left
+   * empty where the yard does not run whole around it. */
+  function carParkTile(tile: IslesWorldTileV1 & {mark?: IslesTileMarkV1}, tx: number, tz: number, prop: IslesPropKindV1 | null | undefined,
+    fleet: IslesPropKindV1[]): IslesWorldTileV1 & {prop?: IslesPropKindV1; mark?: IslesTileMarkV1; facing?: number} {
+    const row = ((tz % CAR_PARK_ROWS) + CAR_PARK_ROWS) % CAR_PARK_ROWS;
+    if (row === CAR_PARK_ROWS - 1) return prop === "lamp" ? {...tile, prop} : tile;
+    if (row !== 1 || carParkProbe) return tile;
+    carParkProbe = true;
+    try {
+      let vehicle = prop && CAR_PARK_VEHICLES.has(prop) ? prop : null;
+      for (const dz of [-1, 1, 2]) {
+        if (vehicle) break;
+        const other = (computeTile(tx, tz + dz) as {prop?: IslesPropKindV1}).prop;
+        if (other && CAR_PARK_VEHICLES.has(other)) vehicle = other;
+      }
+      // Most bays of a car park are taken, by one of the vehicles the island has (none on an island without any).
+      const pick = hash2(tx, tz, seed ^ 0x5a17);
+      if (!vehicle && fleet.length && pick < CAR_PARK_TAKEN) vehicle = fleet[Math.floor(pick / CAR_PARK_TAKEN * fleet.length) % fleet.length];
+      if (!vehicle) return tile;
+      // The bay and the bays beside it are the same flat yard: a car never stands against a kerb, a cone or a wall.
+      for (const dx of [-1, 0, 1]) for (const dz of [-1, 0, 1]) {
+        if (!dx && !dz) continue;
+        const near = computeTile(tx + dx, tz + dz);
+        if (near.kind !== "road" || near.height !== tile.height || near.mark !== 5) return tile;
+      }
+      return {...tile, prop: vehicle, facing: hash2(tz, tx, seed ^ 0x2b) < 0.5 ? 0 : Math.PI};
+    } finally { carParkProbe = false; }
   }
 
   function compute(tx: number, tz: number): IslesWorldTileV1 {
@@ -694,8 +747,15 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     if (farmSpot) {
       const spot = islesTerrainParcelAtV1(farmSpot.plan, farmSpot.lx, farmSpot.lz);
       if (spot.kind === "lane") return ground("mud", height);
-      if (spot.kind === "boundary") return spot.boundary === "hedge" ? {kind: "bush", height, base: height, ground: top}
-        : {kind: "wall", height: height + (spot.boundary === "wall" ? 0.9 : 0.6), base: height, ground: top};
+      if (spot.kind === "boundary") {
+        if (spot.boundary === "hedge") return {kind: "bush", height, base: height, ground: top};
+        // A fence is posts and rails on open ground (prop `fence`, turned along its line), not a block of wall.
+        if (spot.boundary !== "wall") return {...ground(top, height), prop: "fence", facing: spot.alongX ? Math.PI / 2 : 0} as IslesWorldTileV1;
+        // A dry-stone wall stays knee-high: where the field below is a terrace lower, the step itself is the boundary
+        // and the wall would read as a three-metre rampart from below (ISLES-VIE-B).
+        if (!farmProbe && stepsDown(tx, tz, height)) return ground(top, height);
+        return {kind: "wall", height: height + 0.9, base: height, ground: top};
+      }
       if (spot.kind === "gate") return ground(top, height);
       if (spot.kind === "field" && spot.field) {
         const f = spot.field, rowsAlongX = f.width >= f.depth, row = rowsAlongX ? tz : tx;

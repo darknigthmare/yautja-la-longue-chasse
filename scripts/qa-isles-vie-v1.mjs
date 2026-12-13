@@ -350,49 +350,73 @@ async function nature() {
   }
   assert.ok(belts.collineen.tree > belts.collineen.pine && belts.subalpin.pine > belts.subalpin.tree, 'feuillus en bas, pins en haut : ' + JSON.stringify(belts));
   step('flore par étages', belts);
-  // Harvest Flats: fields, lanes and fences of the sections.
-  const flats = site('2.7');
-  const field = await hook((isles, at) => {
-    for (let r = 0; r < 1200; r += 20) for (let a = 0; a < 24; a++) {
+  // Field systems: the fences of the paddocks (posts and rails), the hedges and crop rows of the bocage, the dry-stone walls of the terraces.
+  const fieldNear = (id, need) => hook((isles, at) => {
+    let best = null;
+    for (let r = 0; r < 1400; r += 24) for (let a = 0; a < 24; a++) {
       const px = at.x + r * Math.cos(a / 24 * 2 * Math.PI), pz = at.z + r * Math.sin(a / 24 * 2 * Math.PI), kinds = {};
-      for (let dz = -30; dz <= 30; dz += 3) for (let dx = -30; dx <= 30; dx += 3) { const k = isles.ground(px + dx, pz + dz)?.kind; kinds[k] = (kinds[k] ?? 0) + 1; }
-      if ((kinds.crop ?? 0) > 60 && (kinds.wall ?? 0) > 3 && (kinds.mud ?? 0) > 40) return {x: px, z: pz, kinds};
+      for (let dz = -24; dz <= 24; dz += 3) for (let dx = -24; dx <= 24; dx += 3) {
+        const g = isles.ground(px + dx, pz + dz); if (!g) continue;
+        kinds[g.kind] = (kinds[g.kind] ?? 0) + 1; if (g.prop === 'fence') kinds.fence = (kinds.fence ?? 0) + 1;
+      }
+      if (!Object.entries(at.need).every(([k, n]) => (kinds[k] ?? 0) >= n)) continue;
+      // The richest view: every wanted kind counts, up to four times what is needed.
+      const score = Object.entries(at.need).reduce((sum, [k, n]) => sum + Math.min(kinds[k], n * 4) / n, 0);
+      if (!best || score > best.score) best = {x: px, z: pz, kinds, score};
     }
-    return null;
-  }, {x: flats.x, z: flats.z});
-  assert.ok(field, 'des champs clos près de Harvest Flats');
-  await travel(field.x, field.z, 4000);
-  await hook((isles, at) => { isles.place(at.x, at.z); isles.setHour(11); isles.calm(); }, field);
-  await page.waitForTimeout(2500);
-  await cleanShot('nature-02-parcelles-harvest-flats');
-  step('cultures et parcelles', field);
-  // A dive off Calder: out to sea until the bed lies 5 m down or more, then Space held.
-  const calder = site('4.13');
+    return best;
+  }, {...site(id), need});
+  const parcels = {};
+  for (const [name, id, need] of [['clotures-enclos', '14.3', {fence: 4, grass: 30, savanna: 10}], ['haies-bocage', '1N.5', {bush: 12, crop: 30, mud: 10}], ['murets-terrasses', '11.2', {wall: 8, mud: 10, crop: 3}]]) {
+    const field = await fieldNear(id, need);
+    assert.ok(field, 'un parcellaire près de ' + id + ' : ' + JSON.stringify(need));
+    await travel(field.x, field.z, 4000);
+    await hook((isles, at) => { isles.place(at.x, at.z); isles.setHour(11); isles.calm(); }, field);
+    await page.waitForTimeout(2500);
+    await cleanShot('nature-02-parcelles-' + name);
+    parcels[name] = field;
+  }
+  step('cultures et parcelles', parcels);
+  // A dive onto the wreck of the trawler of the Brisants (14 m, the deepest a breath reaches): Space held down to the bed.
+  const wrecks = await hook(isles => isles.wrecks()), wreck = wrecks.find(item => item.id === 'chalutier-des-brisants');
+  assert.ok(wreck && wreck.drawn > 0, 'l’épave du chalutier des Brisants : ' + JSON.stringify(wrecks));
   const sea = await hook((isles, at) => {
-    for (let r = 200; r < 6000; r += 20) for (let a = 0; a < 32; a++) {
+    for (let r = 6; r < 120; r += 2) for (let a = 0; a < 32; a++) {
       const px = at.x + r * Math.cos(a / 32 * 2 * Math.PI), pz = at.z + r * Math.sin(a / 32 * 2 * Math.PI), bed = isles.seabed(px, pz);
-      if (bed?.kind === 'water' && bed.depth > 5 && bed.depth < 9) return {x: px, z: pz, ...bed};
+      if (bed?.kind === 'water' && bed.depth > 6) return {x: px, z: pz, ...bed};
     }
     return null;
-  }, {x: calder.x, z: calder.z});
-  assert.ok(sea, 'une eau de 5 à 9 m au large de Calder');
+  }, wreck);
+  assert.ok(sea, 'une eau de plus de 6 m près du chalutier');
   await travel(sea.x, sea.z, 4000);
   await hook((isles, at) => { isles.place(at.x, at.z, 0); isles.setHour(12); isles.calm(); }, sea);
   await page.waitForTimeout(1500);
   await cleanShot('nature-03-nage-surface');
   await page.keyboard.down('Space');
-  await page.waitForTimeout(6000);
+  await page.waitForTimeout(7000);
   const dive = await hook(isles => isles.dive());
   await shot('nature-04-plongee-hud');
-  await cleanShot('nature-05-plongee');
+  await cleanShot('nature-05-plongee-epave-midi');
+  await hook(isles => isles.setHour(18.6));
+  await page.waitForTimeout(800);
+  await cleanShot('nature-06-plongee-epave-soir');
+  const dusk = await hook(isles => isles.dive());
+  await hook(isles => isles.setHour(12));
   await page.keyboard.up('Space');
   assert.ok(dive.swimming && dive.depth > 2 && dive.reading, 'en plongée : ' + JSON.stringify(dive));
+  assert.ok(dusk.reading.light < dive.reading.light, 'moins de lumière le soir : ' + dusk.reading.light + ' / ' + dive.reading.light);
   const line = await page.locator('[data-isles-dive]').first().textContent().catch(() => '');
   assert.ok(/Plongée/.test(line ?? ''), 'la plongée sur l’interface : ' + line);
   await page.waitForTimeout(5000);
   const back = await hook(isles => isles.dive());
   assert.ok(back.depth < 0.3, 'remonté : ' + JSON.stringify(back));
-  report.metrics.dive = {sea, dive, back, line};
+  // Far out: the bed read keeps descending past 192 m from the shore, and the dive stops at the drawn depth.
+  const far = await hook((isles, at) => {
+    const out = [];
+    for (let r = 200; r < 3000 && out.length < 4; r += 50) { const bed = isles.seabed(at.x - r, at.z); if (bed?.kind === 'water') out.push({r, depth: bed.depth}); }
+    return out;
+  }, sea);
+  report.metrics.dive = {wreck, sea, dive, dusk, back, line, far};
   step('plongée', {bed: sea.depth, floor: sea.floor, depth: dive.depth, line});
 }
 

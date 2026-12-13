@@ -113,13 +113,14 @@ export function islesTerrainParcelsV1(rules: IslesTerrainFarmRulesV1, patternId:
 }
 
 /** What stands at a point of a farm plan: a lane, a field boundary (hedge, wall, fence), a gate gap, or a field. */
-export function islesTerrainParcelAtV1(plan: IslesTerrainFarmPlanV1, x: number, z: number, gateMeters = 3): {kind: "lane" | "boundary" | "gate" | "field" | "outside"; field: IslesTerrainFieldPlotV1 | null; boundary: string | null} {
+export function islesTerrainParcelAtV1(plan: IslesTerrainFarmPlanV1, x: number, z: number, gateMeters = 3): {kind: "lane" | "boundary" | "gate" | "field" | "outside"; field: IslesTerrainFieldPlotV1 | null; boundary: string | null; alongX?: boolean} {
   if (x < 0 || z < 0 || x > plan.width || z > plan.depth) return {kind: "outside", field: null, boundary: null};
   const near = (s: IslesTerrainSegmentV1, half: number) => x >= Math.min(s.x1, s.x2) - half && x <= Math.max(s.x1, s.x2) + half && z >= Math.min(s.z1, s.z2) - half && z <= Math.max(s.z1, s.z2) + half;
   const field = plan.fields.find(item => x >= item.x && x <= item.x + item.width && z >= item.z && z <= item.z + item.depth) ?? null;
   if (plan.lanes.some(lane => near(lane, lane.width / 2))) return {kind: "lane", field: null, boundary: null};
   if (plan.gates.some(gate => Math.hypot(gate.x - x, gate.z - z) <= gateMeters / 2)) return {kind: "gate", field, boundary: null};
   const edge = plan.boundaries.find(item => near(item, item.width / 2));
-  if (edge) return {kind: "boundary", field, boundary: edge.kind};
+  // `alongX`: the boundary runs east-west (a fence turns its rails that way).
+  if (edge) return {kind: "boundary", field, boundary: edge.kind, alongX: Math.abs(edge.x2 - edge.x1) >= Math.abs(edge.z2 - edge.z1)};
   return {kind: field ? "field" : "lane", field, boundary: null};
 }

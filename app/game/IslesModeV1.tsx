@@ -81,8 +81,9 @@ import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchi
 import livingJson from "./data/islesLivingWorldV1.json";
 import natureJson from "./data/islesTerrainNatureV1.json";
 import builtInteriorsJson from "./data/islesBuiltInteriorsV1.json";
-import {ISLES_VIE_DIVE_CLEARANCE_V1, islesVieDiveReadingV1, islesVieSeaCellV1} from "./isles/islesVieSeaV1";
-import type {IslesTerrainSeaCellV1, IslesTerrainSeabedRulesV1} from "./isles/islesTerrainSeabedV1";
+import {ISLES_VIE_DIVE_CLEARANCE_V1, ISLES_VIE_DRAWN_DEPTH_V1, ISLES_VIE_FAR_REACH_V1, ISLES_VIE_SHORE_REACH_V1, islesVieDiveReadingV1, islesVieSeaCellV1, islesVieShoreMetersV1} from "./isles/islesVieSeaV1";
+import {islesTerrainWrecksV1, type IslesTerrainSeaCellV1, type IslesTerrainSeabedRulesV1} from "./isles/islesTerrainSeabedV1";
+import {islesCellHashV1} from "./isles/islesTerrainSurfaceV1";
 import {islesTerrainTideBoundsV1, islesTerrainTideStateV1, type IslesTerrainTideRulesV1} from "./isles/islesTerrainTidesV1";
 import type {IslesPropFacingRulesV1} from "./isles/islesPropsV1";
 import livingLookJson from "./data/islesLivingLookV1.json";
@@ -585,10 +586,25 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       return parts.map(([ahead, right, up, length, width, height, color], index) => ({id: "facade:" + item.place.id + ":" + index,
         x: item.x + fx * ahead + rx * right, z: item.z + fz * ahead + rz * right, up, yaw, size: [length, width, height] as [number, number, number], color, roof: null as number | null}))
         // The sign on its roof, seen from the high camera even when the next tower hides the door; up counts from the roof.
-        .concat((facadeRules.roofs?.[type ?? ""] ?? []).flatMap(([ahead, right, up, length, width, height, color], index) => {
-          const along = Math.min(ahead + map.tileMeters, inner / 2), x = item.x + fx * along + rx * right, z = item.z + fz * along + rz * right, tile = archipelago.tileAt(...tileAtV1(map, x, z));
-          return ["building", "roof"].includes(tile.kind) ? [{id: "toit:" + item.place.id + ":" + index, x, z, up, yaw, size: [length, width, height] as [number, number, number], color, roof: tile.height}] : [];
-        }));
+        .concat((() => {
+          // The roof it stands on: from the middle of the building's depth, how far the same flat roof runs each way, so that
+          // no slab, bar or mast overhangs into the street or onto a lower wing (ISLES-VIE-B: the hospital slab).
+          const cx = item.x + fx * inner / 2, cz = item.z + fz * inner / 2, top = archipelago.tileAt(...tileAtV1(map, cx, cz));
+          if (!["building", "roof"].includes(top.kind)) return [];
+          const sameRoof = (x: number, z: number) => { const tile = archipelago.tileAt(...tileAtV1(map, x, z)); return ["building", "roof"].includes(tile.kind) && Math.abs(tile.height - top.height) < 0.3; };
+          const reach = (dx: number, dz: number) => { let d = 0; while (d < 40 && sameRoof(cx + dx * (d + 0.5), cz + dz * (d + 0.5))) d += 0.5; return d; };
+          const ahead0 = -reach(-fx, -fz), ahead1 = reach(fx, fz), right0 = -reach(-rx, -rz), right1 = reach(rx, rz), edge = 0.4;
+          /** A span [from, to] of the part, shrunk to the roof and slid back onto it. */
+          const fit = (centre: number, size: number, from: number, to: number): [number, number] => {
+            const room = Math.max(0.2, to - from - 2 * edge), kept = Math.min(size, room);
+            return [Math.min(Math.max(centre, from + edge + kept / 2), to - edge - kept / 2), kept];
+          };
+          return (facadeRules.roofs?.[type ?? ""] ?? []).map(([ahead, right, up, length, width, height, color], index) => {
+            const along = Math.min(ahead + map.tileMeters, inner / 2) - inner / 2;
+            const [a, l] = fit(along, length, ahead0, ahead1), [r, w] = fit(right, width, right0, right1);
+            return {id: "toit:" + item.place.id + ":" + index, x: cx + fx * a + rx * r, z: cz + fz * a + rz * r, up, yaw, size: [l, w, height] as [number, number, number], color, roof: top.height};
+          });
+        })());
     });
     /** G at a doorway: in (to the place) or out (back to the entrance used). */
     const passDoorway = (): boolean => {
@@ -1143,13 +1159,36 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const once = (code: string) => pressed.has(code);
     // The sea bed under the hunter (islesVieSeaV1), kept per tile: the dive goes down to it and the HUD reads it.
     const seabedRules = natureJson.seabed as unknown as IslesTerrainSeabedRulesV1, seaCells = new Map<number, IslesTerrainSeaCellV1>();
+    // The wrecks the HUD names, lying on the drawn bed (at most ISLES_VIE_DRAWN_DEPTH_V1 down): a hull and its deckhouse, a
+    // fuselage and its wings, the legs and deck of a platform jacket. Volumes in the length, bearing and depth of the data.
+    // A wreck whose place on the plan the generated world has made land (a quay, a town) is not drawn.
+    const wreckParts = archipelago ? islesTerrainWrecksV1(seabedRules, (archipelagoJson as {scale: number}).scale).filter(wreck => archipelago.tileAt(...tileAtV1(map, wreck.x, wreck.z)).kind === "water").flatMap(wreck => {
+      const yaw = islesCellHashV1(Math.round(wreck.x), Math.round(wreck.z), 5) * Math.PI * 2, fx = Math.sin(yaw), fz = Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
+      const bed = -Math.min(wreck.depth, ISLES_VIE_DRAWN_DEPTH_V1), L = wreck.lengthMeters, beam = Math.max(2.4, L / 6.5);
+      const part = (n: number, ahead: number, right: number, up: number, size: [number, number, number], color: string) =>
+        ({id: "epave:" + wreck.id + ":" + n, x: wreck.x + fx * ahead + rx * right, z: wreck.z + fz * ahead + rz * right, y: bed + up, yaw, size, color});
+      if (wreck.kind === "avion") return [part(0, 0, 0, 0, [L, 1.6, 1.6], "#7d8378"), part(1, L * 0.08, 0, 0.5, [1.8, L * 1.05, 0.25], "#6e756c"), part(2, -L * 0.42, 0, 0.5, [0.9, L * 0.35, 1.6], "#6e756c")];
+      if (wreck.kind === "structure de plateforme") return [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, r], n) => part(n, a * L / 3, r * L / 3, 0, [1.2, 1.2, 9], "#5c5348"))
+        .concat([part(4, 0, 0, 7, [L * 0.8, L * 0.8, 0.6], "#4f483f")]);
+      const rust = wreck.kind === "baleinière en bois" || wreck.kind === "navire antique" ? "#5a4632" : wreck.kind === "sous-marin" ? "#3a4146" : "#6a4a36";
+      const hull = Math.max(1.6, Math.min(5, L / 12));
+      return [part(0, 0, 0, 0, [L, beam, hull], rust), part(1, wreck.kind === "barge" ? 0 : -L * 0.28, 0, hull, [Math.max(2, L * (wreck.kind === "sous-marin" ? 0.12 : 0.18)), beam * 0.7, Math.max(1.2, hull * 0.8)], "#4e4136")];
+    }) : [];
     const seaCellUnder = (x: number, z: number): IslesTerrainSeaCellV1 | null => {
       if (!archipelago) return null;
       const [tx, tz] = tileAtV1(map, x, z), key = tz * map.width + tx;
       let cell = seaCells.get(key);
       if (!cell) {
         if (seaCells.size > 4096) seaCells.clear();
-        cell = islesVieSeaCellV1(seabedRules, (a, b) => archipelago.tileAt(a, b), tx, tz, map.tileMeters, (archipelagoJson as {scale: number}).scale);
+        const sample = (a: number, b: number) => archipelago.tileAt(a, b), scale = (archipelagoJson as {scale: number}).scale;
+        // Within 192 m of the shore, the bed of the tile; further out, that of its block of 8 × 8 tiles, read out to 960 m
+        // from the shore so it keeps descending over the shelf (one long look per block, not per stroke).
+        if (islesVieShoreMetersV1(sample, tx, tz, map.tileMeters) < ISLES_VIE_SHORE_REACH_V1 * map.tileMeters) cell = islesVieSeaCellV1(seabedRules, sample, tx, tz, map.tileMeters, scale);
+        else {
+          const block = -1 - ((tz >> 3) * map.width + (tx >> 3));
+          cell = seaCells.get(block) ?? islesVieSeaCellV1(seabedRules, sample, (tx & ~7) + 4, (tz & ~7) + 4, map.tileMeters, scale, ISLES_VIE_FAR_REACH_V1);
+          seaCells.set(block, cell);
+        }
         seaCells.set(key, cell);
       }
       return cell;
@@ -1169,7 +1208,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       // Space held while swimming dives towards the sea bed (ISLES-VIE-B); on land it is the jump alone.
       const bed=actor.swimming?seaCellUnder(actor.x,actor.z):null;
       return {moveX:fixed?0:move.x,moveZ:fixed?0:move.z,run:!fixed&&held("ShiftLeft", "ShiftRight")&&equipment.stamina>0,jump:!fixed&&once("Space"),cloak:once("KeyC"),
-        ...(bed?{dive:!fixed&&held("Space"),diveFloor:-bed.depth+ISLES_VIE_DIVE_CLEARANCE_V1}:{})} as IslesMoveInputV1;
+        ...(bed?{dive:!fixed&&held("Space"),diveFloor:-Math.min(bed.depth,ISLES_VIE_DRAWN_DEPTH_V1)+ISLES_VIE_DIVE_CLEARANCE_V1}:{})} as IslesMoveInputV1;
     };
 
     const health=()=>match?match.yautja.health:free?free.player.health:living?living.health:armor.maxHealth;
@@ -2260,6 +2299,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           list.push({id: "panneau-face:" + sign.id, kind: "decor", x: sign.x, y: y + 1.9, z: sign.z, facing: sign.yaw, size: [0.06, 0.75, 0.7],
             color: sign.kind === "cedez" ? "#c8202a" : sign.kind === "priorite-a-droite" ? "#e8e4dc" : "#f2f2ee"});
         }
+        for (const part of wreckParts) if (Math.abs(part.x - actor.x) < 200 && Math.abs(part.z - actor.z) < 200)
+          list.push({id: part.id, kind: "decor", x: part.x, y: part.y, z: part.z, facing: part.yaw, size: part.size, color: part.color});
         for (const part of facades) if (Math.abs(part.x - actor.x) < 160 && Math.abs(part.z - actor.z) < 160)
           list.push({id: part.id, kind: "decor", x: part.x, y: (part.roof ?? standY(part.x, part.z)) + part.up, z: part.z, facing: part.yaw, size: part.size, color: part.color});
         if (living.sea) for (const boat of islesVieBoatsV1(living.sea, {weatherAt: () => living.weather?.type ?? "clair"}, worldHour(), actor, 420)) list.push({id: "mer:" + boat.id, kind: "vehicle",
@@ -2565,7 +2606,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         yaw, zoomHalfHeight: zoomShown, entities: list, thermal, vision, night, nightFactor, seconds,
         firstPerson:fpsControl.mode==="isometric"?undefined:islesFpsViewV1(fpsControl,movement.bodyHeight*.85),
         // Below or inside: dark background, a lamp on the hunter, walls cut 4 m above his floor (islesSceneV1).
-        underground: inside ? {kind: inside.kind, floor: heightAtV1(map, ...tileAtV1(map, actor.x, actor.z))} : null});
+        underground: inside ? {kind: inside.kind, floor: heightAtV1(map, ...tileAtV1(map, actor.x, actor.z))} : null,
+        underwater: inside ? null : (() => { const reading = diveReading(); return reading ? {depth: reading.depth, light: reading.light, visibility: reading.visibilityMeters} : null; })()});
       const overlay=fpsOverlayRef.current,overlayContext=overlay?.getContext("2d");
       if(overlay&&overlayContext){
         if(overlay.width!==canvas.width||overlay.height!==canvas.height){overlay.width=canvas.width;overlay.height=canvas.height;}
@@ -2709,6 +2751,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         archipelago: () => archipelago && {sites: archipelago.sites, cached: archipelago.cachedZones(), width: map.width, depth: archipelago.surfaceDepth},
         travel: (x: number, z: number) => travelRef.current(x, z),
         // The sea bed under a point and the dive under way (ISLES-VIE-B recipe).
+        wrecks: () => islesTerrainWrecksV1(seabedRules, (archipelagoJson as {scale: number}).scale).map(item => ({id: item.id, kind: item.kind, x: item.x, z: item.z, depth: item.depth, drawn: wreckParts.filter(part => part.id.startsWith("epave:" + item.id + ":")).length})),
         seabed: (x: number, z: number) => { const cell = seaCellUnder(x, z); return cell ? {depth: cell.depth, floor: cell.floor, zone: cell.zone, kind: archipelago?.tileAt(...tileAtV1(map, x, z)).kind ?? null} : null; },
         dive: () => ({depth: actor.diveDepth ?? 0, y: actor.y, swimming: actor.swimming, reading: diveReading()}),
         // The faces and roof signs of the visited buildings (ISLES-VIE-B recipe).
@@ -2916,7 +2959,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       {hud.notice&&<p className={styles.motion} role="status">{hud.notice}</p>}
       <label>Camouflage{hud.actor.cloaked ? " actif" : ""}<meter min={0} max={cloak.capacity} value={hud.actor.cloakEnergy} /></label>
       <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau (camouflage impossible)" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m</p>
-      {hud.dive ? <p className={styles.motion} data-isles-dive>Plongée · {hud.dive.depth.toFixed(1)} m sous la surface · fond à {hud.dive.bed.toFixed(1)} m ({hud.dive.zone}, {hud.dive.floor}) · lumière {Math.round(hud.dive.light * 100)} % · visibilité {Math.round(hud.dive.visibilityMeters)} m{hud.dive.wreck ? " · " + hud.dive.wreck : ""}</p> : null}
+      {hud.dive ? <p className={styles.motion} data-isles-dive>Plongée · {hud.dive.depth.toFixed(1)} m sous la surface · fond à {hud.dive.bed.toFixed(1)} m ({hud.dive.zone}, {hud.dive.floor}) · lumière {Math.round(hud.dive.light * 100)} % · visibilité {Math.round(hud.dive.visibilityMeters)} m{hud.dive.bed > ISLES_VIE_DRAWN_DEPTH_V1 ? " · fond hors d’atteinte en apnée (" + ISLES_VIE_DRAWN_DEPTH_V1 + " m)" : ""}{hud.dive.wreck ? " · " + hud.dive.wreck : ""}</p> : null}
       {f ? <p className={styles.motion} data-isles-carried={f.carried.length}>Trophées portés : {f.carried.length ? f.carried.join(", ") : "aucun"}{f.lair ? "" : " · repaire à découvrir derrière les chutes"}</p> : null}
       {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather}{w.tide ? " · " + w.tide : ""} · altitude {Math.round(w.altitude)} m</p> : null}
       {w?.events.length ? <p className={styles.motion} data-isles-events>En cours : {w.events.join(" · ")}</p> : null}

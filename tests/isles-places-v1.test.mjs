@@ -133,6 +133,8 @@ test('two drawn props never stand on neighbouring tiles, and a long one keeps tw
       const reach = LONG.has(t.prop) ? 2 : 1;
       for (let dz = -reach; dz <= reach; dz++) for (let dx = -reach; dx <= reach; dx++) {
         const other = (dx || dz) && at.get((t.x + dx) + ':' + (t.z + dz));
+        // Cars side by side in the bays of a car park (mark 5) are the car park itself.
+        if (other && t.mark === 5 && other.mark === 5) continue;
         if (other && other.prop && !FIXED.has(other.prop)) assert.fail(id + ' : ' + t.prop + ' contre ' + other.prop + ' en ' + t.x + ',' + t.z);
       }
     }
