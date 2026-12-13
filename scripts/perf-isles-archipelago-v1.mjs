@@ -59,6 +59,8 @@ const hook = (body, arg) => page.evaluate(([source, value]) => new Function('isl
 
 /** Measures one place: `seconds` of real frames, then one simulated minute run as fast as the browser can. */
 async function measure(id, label, setup) {
+  // --only 4.3,4.1 measures those places alone.
+  if (option('--only', '') && !option('--only', '').split(',').includes(id)) return;
   const site = size.sites.find(item => item.id === id);
   await hook((isles, at) => isles.travel(at.x, at.z), {x: site.x, z: site.z});
   if (setup) await setup(site);
@@ -101,7 +103,7 @@ async function measure(id, label, setup) {
   const memory = await page.evaluate(() => performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) : null);
   await shot(id.replace(/[^\w.]/g, '_') + '-' + label.toLowerCase().replace(/[^a-z]+/g, '-'));
   const place = {id, label, fps: Math.round(count / 10 * 10) / 10, frameMs: {median: Math.round(gaps[Math.floor(count / 2)] ?? 0), p95: Math.round(gaps[Math.floor(count * 0.95)] ?? 0)},
-    perFrameMs: {render: perFrame('render'), simulate: perFrame('simulate'), people: perFrame('people'), fauna: perFrame('fauna'), vehicles: perFrame('vehicles'), hunt: perFrame('hunt'), support: perFrame('support')},
+    perFrameMs: {render: perFrame('render'), simulate: perFrame('simulate'), people: perFrame('people'), fauna: perFrame('fauna'), vehicles: perFrame('vehicles'), hunt: perFrame('hunt'), support: perFrame('support'), road: perFrame('road'), residents: perFrame('residents')},
     simulatedMinute: {wallMs: Math.round(wall), perStepMs: Math.round(wall / (sim.steps || 1) * 1000) / 1000,
       shares: Object.fromEntries(['people', 'fauna', 'vehicles'].map(part => [part, Math.round((sim[part] ?? 0) / (sim.simulate || 1) * 100) + ' %']))},
     scene: stats, living, heapMb: memory};

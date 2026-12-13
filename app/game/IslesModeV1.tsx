@@ -629,7 +629,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       return {mission: createIslesMissionStateV1(), events: [] as IslesActiveEventV1[], eventsKey: "", forcedEvents: {} as Record<string, number>, eventPeopleRules: peopleRules, network, vehicles: [] as IslesVehicleV1[], delays: {} as Record<string, IslesVehicleDelayV1>, reacting: {} as Record<string, string>, riding: null as string | null, weather: null as IslesWeatherV1 | null,
         bossDefeated: [] as string[], bossChoice: null as string | null, boss: null as IslesBossStateV1 | null,
         heat: createIslesHeatV1((bossesJson as unknown as IslesBossesRulesV1).heat), fauna: createIslesFaunaV1(seed), vie: createIslesVieFaunaV1(vieRules), trackText: null as string | null,
-        road: createIslesVieRoadV1(), sea: null as IslesSeaV1 | null, residents: createIslesVieResidentsV1(), bindAt: -99, childSeen: new Set<string>(),
+        road: createIslesVieRoadV1(), roadDt: 0, sea: null as IslesSeaV1 | null, residents: createIslesVieResidentsV1(), bindAt: -99, childSeen: new Set<string>(),
         vieLines: [] as string[], people: createIslesPeopleV1(seed), trophies: createIslesTrophyStateV1(), honor: 0, health: armor.maxHealth, hurtAt: -99, plasmaAt: -99, deadFor: 0, log: [] as string[]};
     })() : null;
     // The room of the hunt with others: the same world (its seed comes from the code), the other hunters, the shared deaths and clock.
@@ -1118,8 +1118,18 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const health=()=>match?match.yautja.health:free?free.player.health:living?living.health:armor.maxHealth;
     const setHealth=(value:number)=>{if(match)match.yautja.health=value;else if(free)free.player.health=value;else if(living)living.health=value;};
     const subjectMass={beast:new Map<string,Map<string,number>>(),other:new Map<string,Map<string,number>>()};
+    // The free world's subjects are collected again only when one of the states they are read from changes (those states
+    // are replaced, never changed in place): the list was rebuilt several times per step (ISLES-VIE-B, measured).
+    let subjectsMemo:{key:unknown[];entries:ReturnType<typeof collectIslesSubjectsV268>}|null=null;
+    const collectSubjects=()=>{
+      // The reverse and free hunts change their bodies in place: their lists are always collected afresh.
+      if(match||free)return collectIslesSubjectsV268({map,match,reverseRules:rules,free,freeRules,people:living?.people,peopleRules,fauna:living?.fauna,faunaModels:livingJson.speciesModels.models,boss:living?.boss,bossRules});
+      const key=[living?.people,peopleRules,living?.fauna,living?.boss];
+      if(!subjectsMemo||subjectsMemo.key.some((item,i)=>item!==key[i]))subjectsMemo={key,entries:collectIslesSubjectsV268({map,match,reverseRules:rules,free,freeRules,people:living?.people,peopleRules,fauna:living?.fauna,faunaModels:livingJson.speciesModels.models,boss:living?.boss,bossRules})};
+      return subjectsMemo.entries.map(entry=>({...entry}));
+    };
     const subjects=()=>{
-      const entries=collectIslesSubjectsV268({map,match,reverseRules:rules,free,freeRules,people:living?.people,peopleRules,fauna:living?.fauna,faunaModels:livingJson.speciesModels.models,boss:living?.boss,bossRules});
+      const entries=collectSubjects();
       // Calder and Dustwater keep their authored police/civilian simulation in a reverse hunt.
       if(match?.city)entries.push(...collectIslesSubjectsV268({map,reverseRules:rules,freeRules,people:match.city.people,peopleRules:reversePeople})
         .filter(subject=>!match.city!.people.people.find(person=>"person:"+person.id===subject.id)?.aboard));
@@ -1236,8 +1246,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(result.accepted&&(command.type==="scan"||command.type==="tracks")){audio.playSfx("scan");flashMask("scan");
         if(command.type==="scan")for(const entry of fieldcraft.wristcomp.journal)if(entry.observedAt===seconds&&entry.id.startsWith("contact:"))equipment.marks[entry.id.slice(8)]=3;}
     };
-    const nativeTarget=(id:string)=>match?match.humans.find(t=>t.id===id)??match.wildlife.find(t=>t.id===id)??match.city?.people.people.find(t=>"person:"+t.id===id):free?free.npcs.find(t=>t.id===id):
-      id.startsWith("person:")?living?.people.people.find(t=>t.id===id.slice(7)):id.startsWith("animal:")?living?.fauna.animals.find(t=>t.id===id.slice(7)):undefined;
+    // A body reached here may be changed in place (a push, a wound): the memo of the subjects is dropped.
+    const nativeTarget=(id:string)=>(subjectsMemo=null,match?match.humans.find(t=>t.id===id)??match.wildlife.find(t=>t.id===id)??match.city?.people.people.find(t=>"person:"+t.id===id):free?free.npcs.find(t=>t.id===id):
+      id.startsWith("person:")?living?.people.people.find(t=>t.id===id.slice(7)):id.startsWith("animal:")?living?.fauna.animals.find(t=>t.id===id.slice(7)):undefined);
     const liveBossIdentityV284=()=>`${living?.boss?.boss}:${bossStatusIncarnation}`;
     const statusTargets=()=>subjects().map(target=>({id:target.id,health:target.health,
       dead:target.dead||target.health<=0||target.id==="boss"&&living?.boss?.status!=="fighting",active:target.active,
@@ -1503,14 +1514,19 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           .map(v => v.cls === "air" && !v.stopped ? {...v, y: Math.max(v.y, Math.min(v.y + AIR_CLEARANCE, archipelago.tileAt(Math.floor(v.x / map.tileMeters), Math.floor(v.z / map.tileMeters)).height + AIR_CLEARANCE * Math.min(1, v.speed / 20)))} : v);
         // The streets around the hunter: cars on their lanes, keeping to their side, stopping at the lights and the crossings.
         {
-          const hour = worldHour() % 24;
-          const stepped = stepIslesVieRoadV1(living.road, vieRoadRules, map, actor, {seed, hour, dt, weather: w.type,
+          // The cars step at 30 Hz at most (measured: the road was the largest part of the simulation in Calder).
+          const roadFrom = nowMs(), hour = worldHour() % 24;
+          living.roadDt += dt;
+          const roadDt = living.roadDt >= 1 / 30 ? living.roadDt : 0;
+          if (roadDt) living.roadDt = 0;
+          const stepped = !roadDt ? {road: living.road, events: []} : stepIslesVieRoadV1(living.road, vieRoadRules, map, actor, {seed, hour, dt: roadDt, weather: w.type,
             pedestrians: living.people.people.filter(person => !person.dead && Math.hypot(person.x - actor.x, person.z - actor.z) < 160).map(person => ({x: person.x, z: person.z})),
             obstacles: living.vehicles.filter(v => v.cls === "route").map(v => ({id: v.id, x: v.x, z: v.z, yaw: v.yaw, length: v.length, speed: v.speed}))});
           living.road = stepped.road;
           for (const event of stepped.events) if (event.type === "accident" || event.type === "secours-sur-place" || event.type === "bouchon") { living.log.push(event.text); if (living.log.length > 4) living.log.shift(); }
           // The sea is built once, the first time the hunter is in the world; the boats are a function of the clock.
           if (!living.sea) living.sea = createIslesVieSeaV1(vieSeaRules, id => zoneAt(id), seed, (x, z) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)).kind === "water");
+          spent("road", roadFrom);
         }
         spent("vehicles", vehiclesFrom);
         const mine = living.riding ? living.vehicles.find(v => v.id === living.riding) : undefined;
@@ -1629,6 +1645,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         }
         // The residents of the zone: the people near get a name, a home and clothes of their own (every 2 s of play).
         if (seconds - living.bindAt > 2) {
+          const residentsFrom = nowMs();
           living.bindAt = seconds;
           const zone = archipelago.sites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < 260), sites = islesVieSitesV1(archipelago), hour = worldHour();
           if (zone) living.residents = islesVieBindV1(living.residents, vieResidents, sites, zone.id, seed, {hour: hour % 24, day: hour / 24},
@@ -1641,6 +1658,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           living.vieLines = [card ? "Scan : " + card.split("\n").join(" · ") : services ?? "",
             islandId ? islandNames.get(islandId) + " te connaît : " + islesVieNotorietyTextV1(living.residents, vieResidents, islandId, islandNames.get(islandId) ?? islandId, hour / 24) : ""].filter(Boolean);
           if (worldProfile) worldProfile.residentsV1 = exportIslesVieResidentsV1(living.residents);
+          spent("residents", residentsFrom);
         }
         // Restricted zones raise the alert at once, the first time the hunter crosses into them.
         const restricted = living.deadFor <= 0 ? restrictedSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.restricted.radiusMeters) : undefined;
