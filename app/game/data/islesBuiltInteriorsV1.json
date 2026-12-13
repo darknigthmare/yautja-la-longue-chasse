@@ -1,0 +1,1687 @@
+{
+ "note": "Intérieurs de TOUS les bâtiments de The Isles (islesBuiltInteriorsV1.ts ; réponse 33 du chantier « vie »). Un type par type de volume de islesBuiltVolumesV1.json. `plan` : `corridor` (pièces des deux côtés d'une bande ouverte), `hall` (grande salle et pièces de service au fond), `row` (pièces d'un seul côté d'une coursive). `ground`, `upper`, `basement` : pièces du rez-de-chaussée, des étages et du sous-sol ; `repeat` : pièce qui remplit le reste d'un niveau. `hall` : nom du mobilier de la bande ouverte (`halls`), `hallName` son nom affiché. `levels` force le nombre de niveaux visités (phare, tour de guet). Mobilier : `at` vaut `centre` (à une tuile des murs, une tuile sur `every`) ou `back` (le long du mur opposé à la porte). Hauteurs en mètres au-dessus du plancher, tailles en tuiles.",
+ "tileMeters": 2,
+ "scale": 1.4,
+ "minTiles": [11, 10],
+ "maxTiles": [64, 40],
+ "levelMeters": 3,
+ "stepRise": 0.5,
+ "stepLimit": 0.6,
+ "partitionMeters": 3,
+ "wallMeters": 5,
+ "stripTiles": 2,
+ "stairWidthTiles": 2,
+ "marginTiles": 2,
+ "maxRowTiles": 380,
+ "roomTiles": [4, 6],
+ "roomDepthTiles": 3,
+ "hallBackTiles": 3,
+ "corridorTiles": 2,
+ "lobby": "entrée",
+ "walkable": [
+  "road",
+  "grass",
+  "ford",
+  "sand",
+  "mud"
+ ],
+ "furniture": {
+  "*": [
+   {
+    "n": "tables",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [3, 2]
+   },
+   {
+    "n": "rangements",
+    "k": "crate",
+    "h": 1.8,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "séjour": [
+   {
+    "n": "table et canapé",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [3, 2]
+   },
+   {
+    "n": "bibliothèque",
+    "k": "crate",
+    "h": 1.8,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "cuisine": [
+   {
+    "n": "plan de travail",
+    "k": "crate",
+    "h": 0.9,
+    "at": "back",
+    "every": [1, 1]
+   },
+   {
+    "n": "table",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [3, 3]
+   }
+  ],
+  "chambre": [
+   {
+    "n": "lit",
+    "k": "crate",
+    "h": 0.6,
+    "at": "centre",
+    "every": [3, 2]
+   },
+   {
+    "n": "armoire",
+    "k": "crate",
+    "h": 2,
+    "at": "back",
+    "every": [3, 1]
+   }
+  ],
+  "salle de bains": [
+   {
+    "n": "baignoire et lavabo",
+    "k": "crate",
+    "h": 0.8,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "sanitaires": [
+   {
+    "n": "cabines",
+    "k": "wall",
+    "h": 2,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "bureau": [
+   {
+    "n": "bureaux",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [2, 2]
+   },
+   {
+    "n": "classeurs",
+    "k": "crate",
+    "h": 1.4,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "salle de réunion": [
+   {
+    "n": "grande table",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [1, 2]
+   }
+  ],
+  "classe": [
+   {
+    "n": "pupitres",
+    "k": "crate",
+    "h": 0.7,
+    "at": "centre",
+    "every": [2, 2]
+   },
+   {
+    "n": "tableau et bureau du maître",
+    "k": "crate",
+    "h": 1.2,
+    "at": "back",
+    "every": [3, 1]
+   }
+  ],
+  "bibliothèque": [
+   {
+    "n": "rayonnages",
+    "k": "crate",
+    "h": 2,
+    "at": "centre",
+    "every": [1, 2]
+   },
+   {
+    "n": "rayonnages du fond",
+    "k": "crate",
+    "h": 2,
+    "at": "back",
+    "every": [1, 1]
+   }
+  ],
+  "cantine": [
+   {
+    "n": "tables longues",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [1, 2]
+   },
+   {
+    "n": "comptoir de service",
+    "k": "crate",
+    "h": 1,
+    "at": "back",
+    "every": [1, 1]
+   }
+  ],
+  "salle des maîtres": [
+   {
+    "n": "table commune",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [2, 3]
+   },
+   {
+    "n": "casiers",
+    "k": "crate",
+    "h": 1.8,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "secrétariat": [
+   {
+    "n": "bureaux",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [3, 2]
+   },
+   {
+    "n": "guichet",
+    "k": "crate",
+    "h": 1.1,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "chambre de soins": [
+   {
+    "n": "lits",
+    "k": "crate",
+    "h": 0.7,
+    "at": "centre",
+    "every": [3, 2]
+   },
+   {
+    "n": "moniteurs",
+    "k": "crate",
+    "h": 1.5,
+    "at": "back",
+    "every": [3, 1]
+   }
+  ],
+  "bloc opératoire": [
+   {
+    "n": "table d'opération",
+    "k": "crate",
+    "h": 0.9,
+    "at": "centre",
+    "every": [4, 4]
+   },
+   {
+    "n": "armoires stériles",
+    "k": "crate",
+    "h": 1.9,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "salle d'attente": [
+   {
+    "n": "rangées de sièges",
+    "k": "crate",
+    "h": 0.5,
+    "at": "centre",
+    "every": [1, 2]
+   }
+  ],
+  "pharmacie": [
+   {
+    "n": "rayonnages",
+    "k": "crate",
+    "h": 1.9,
+    "at": "centre",
+    "every": [1, 2]
+   },
+   {
+    "n": "comptoir",
+    "k": "crate",
+    "h": 1.1,
+    "at": "back",
+    "every": [1, 1]
+   }
+  ],
+  "laboratoire": [
+   {
+    "n": "paillasses",
+    "k": "crate",
+    "h": 0.9,
+    "at": "centre",
+    "every": [1, 2]
+   },
+   {
+    "n": "hottes",
+    "k": "crate",
+    "h": 2,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "réserve": [
+   {
+    "n": "caisses",
+    "k": "crate",
+    "h": 1.2,
+    "at": "centre",
+    "every": [2, 2]
+   },
+   {
+    "n": "étagères",
+    "k": "crate",
+    "h": 2,
+    "at": "back",
+    "every": [1, 1]
+   }
+  ],
+  "chaufferie": [
+   {
+    "n": "chaudière",
+    "k": "crate",
+    "h": 2,
+    "at": "centre",
+    "every": [4, 4]
+   },
+   {
+    "n": "tuyaux et cuves",
+    "k": "pillar",
+    "h": 1.6,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "local technique": [
+   {
+    "n": "armoires électriques",
+    "k": "crate",
+    "h": 1.8,
+    "at": "back",
+    "every": [2, 1]
+   },
+   {
+    "n": "pompe",
+    "k": "crate",
+    "h": 1.2,
+    "at": "centre",
+    "every": [4, 4]
+   }
+  ],
+  "cave": [
+   {
+    "n": "tonneaux et caisses",
+    "k": "crate",
+    "h": 1,
+    "at": "centre",
+    "every": [2, 2]
+   },
+   {
+    "n": "casiers à bouteilles",
+    "k": "crate",
+    "h": 1.8,
+    "at": "back",
+    "every": [1, 1]
+   }
+  ],
+  "parking": [
+   {
+    "n": "piliers",
+    "k": "pillar",
+    "h": 2.6,
+    "at": "centre",
+    "every": [4, 3]
+   }
+  ],
+  "boutique": [
+   {
+    "n": "présentoirs",
+    "k": "crate",
+    "h": 1.4,
+    "at": "centre",
+    "every": [2, 2]
+   },
+   {
+    "n": "comptoir et caisse",
+    "k": "crate",
+    "h": 1.1,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "étal": [
+   {
+    "n": "étals",
+    "k": "crate",
+    "h": 1,
+    "at": "centre",
+    "every": [2, 2]
+   }
+  ],
+  "salle de restaurant": [
+   {
+    "n": "tables",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [2, 2]
+   },
+   {
+    "n": "bar",
+    "k": "crate",
+    "h": 1.1,
+    "at": "back",
+    "every": [1, 1]
+   }
+  ],
+  "atelier": [
+   {
+    "n": "établis et machines",
+    "k": "crate",
+    "h": 1.1,
+    "at": "centre",
+    "every": [3, 2]
+   },
+   {
+    "n": "râteliers d'outils",
+    "k": "crate",
+    "h": 1.9,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "ligne de production": [
+   {
+    "n": "machines",
+    "k": "crate",
+    "h": 2.2,
+    "at": "centre",
+    "every": [3, 2]
+   },
+   {
+    "n": "armoires de commande",
+    "k": "crate",
+    "h": 1.9,
+    "at": "back",
+    "every": [3, 1]
+   }
+  ],
+  "stockage": [
+   {
+    "n": "rayonnages à palettes",
+    "k": "crate",
+    "h": 3,
+    "at": "centre",
+    "every": [1, 3]
+   },
+   {
+    "n": "palettes",
+    "k": "crate",
+    "h": 1.4,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "vestiaire": [
+   {
+    "n": "bancs",
+    "k": "crate",
+    "h": 0.5,
+    "at": "centre",
+    "every": [1, 2]
+   },
+   {
+    "n": "casiers",
+    "k": "crate",
+    "h": 1.9,
+    "at": "back",
+    "every": [1, 1]
+   }
+  ],
+  "chambre de motel": [
+   {
+    "n": "lit",
+    "k": "crate",
+    "h": 0.6,
+    "at": "centre",
+    "every": [3, 2]
+   },
+   {
+    "n": "commode et télévision",
+    "k": "crate",
+    "h": 1,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "chambre d'hôtel": [
+   {
+    "n": "lit",
+    "k": "crate",
+    "h": 0.6,
+    "at": "centre",
+    "every": [3, 2]
+   },
+   {
+    "n": "penderie",
+    "k": "crate",
+    "h": 2,
+    "at": "back",
+    "every": [3, 1]
+   }
+  ],
+  "réception": [
+   {
+    "n": "comptoir d'accueil",
+    "k": "crate",
+    "h": 1.1,
+    "at": "back",
+    "every": [1, 1]
+   },
+   {
+    "n": "fauteuils",
+    "k": "crate",
+    "h": 0.6,
+    "at": "centre",
+    "every": [3, 3]
+   }
+  ],
+  "cellule": [
+   {
+    "n": "couchette",
+    "k": "crate",
+    "h": 0.6,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "dortoir": [
+   {
+    "n": "lits superposés",
+    "k": "crate",
+    "h": 1.7,
+    "at": "centre",
+    "every": [2, 2]
+   },
+   {
+    "n": "cantines",
+    "k": "crate",
+    "h": 0.6,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "armurerie": [
+   {
+    "n": "râteliers",
+    "k": "crate",
+    "h": 1.9,
+    "at": "back",
+    "every": [1, 1]
+   },
+   {
+    "n": "établi",
+    "k": "crate",
+    "h": 0.9,
+    "at": "centre",
+    "every": [4, 4]
+   }
+  ],
+  "stalle": [
+   {
+    "n": "mangeoires",
+    "k": "crate",
+    "h": 0.8,
+    "at": "back",
+    "every": [2, 1]
+   },
+   {
+    "n": "bottes de paille",
+    "k": "crate",
+    "h": 0.9,
+    "at": "centre",
+    "every": [3, 3]
+   }
+  ],
+  "sacristie": [
+   {
+    "n": "armoire aux ornements",
+    "k": "crate",
+    "h": 2,
+    "at": "back",
+    "every": [2, 1]
+   },
+   {
+    "n": "table",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [4, 4]
+   }
+  ],
+  "salle des machines": [
+   {
+    "n": "groupe électrogène",
+    "k": "crate",
+    "h": 1.8,
+    "at": "centre",
+    "every": [3, 3]
+   },
+   {
+    "n": "tableaux électriques",
+    "k": "crate",
+    "h": 1.9,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "salle de contrôle": [
+   {
+    "n": "pupitres",
+    "k": "crate",
+    "h": 1.1,
+    "at": "back",
+    "every": [1, 1]
+   },
+   {
+    "n": "table des cartes",
+    "k": "crate",
+    "h": 0.9,
+    "at": "centre",
+    "every": [4, 4]
+   }
+  ],
+  "guichet": [
+   {
+    "n": "guichets",
+    "k": "crate",
+    "h": 1.2,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "garage": [
+   {
+    "n": "pont élévateur",
+    "k": "crate",
+    "h": 0.4,
+    "at": "centre",
+    "every": [4, 4]
+   },
+   {
+    "n": "établi et pneus",
+    "k": "crate",
+    "h": 1,
+    "at": "back",
+    "every": [2, 1]
+   }
+  ],
+  "salle d'exposition": [
+   {
+    "n": "vitrines",
+    "k": "crate",
+    "h": 1.3,
+    "at": "centre",
+    "every": [3, 3]
+   },
+   {
+    "n": "cimaises",
+    "k": "crate",
+    "h": 2.2,
+    "at": "back",
+    "every": [3, 1]
+   }
+  ],
+  "salle du conseil": [
+   {
+    "n": "table du conseil",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [1, 3]
+   },
+   {
+    "n": "estrade",
+    "k": "crate",
+    "h": 0.5,
+    "at": "back",
+    "every": [1, 1]
+   }
+  ],
+  "archives": [
+   {
+    "n": "rayonnages",
+    "k": "crate",
+    "h": 2.1,
+    "at": "centre",
+    "every": [1, 2]
+   }
+  ],
+  "serre de culture": [
+   {
+    "n": "tables de culture",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [1, 2]
+   }
+  ]
+ },
+ "halls": {
+  "couloir": [],
+  "nef": [
+   {
+    "n": "autel",
+    "k": "crate",
+    "h": 1,
+    "at": "centre",
+    "every": [3, 1],
+    "band": [0, 0.12]
+   },
+   {
+    "n": "bancs",
+    "k": "crate",
+    "h": 0.6,
+    "at": "centre",
+    "every": [1, 2],
+    "band": [0.25, 1]
+   },
+   {
+    "n": "piliers de la nef",
+    "k": "pillar",
+    "h": 6,
+    "at": "centre",
+    "every": [6, 4],
+    "band": [0, 1]
+   }
+  ],
+  "halle": [
+   {
+    "n": "étals",
+    "k": "crate",
+    "h": 1,
+    "at": "centre",
+    "every": [2, 2],
+    "band": [0, 1]
+   }
+  ],
+  "galerie": [
+   {
+    "n": "bacs et bancs",
+    "k": "crate",
+    "h": 0.6,
+    "at": "centre",
+    "every": [5, 3],
+    "band": [0, 1]
+   },
+   {
+    "n": "piliers",
+    "k": "pillar",
+    "h": 5,
+    "at": "centre",
+    "every": [8, 6],
+    "band": [0, 1]
+   }
+  ],
+  "salle de sport": [
+   {
+    "n": "agrès",
+    "k": "crate",
+    "h": 1.2,
+    "at": "centre",
+    "every": [6, 5],
+    "band": [0, 1]
+   }
+  ],
+  "atelier": [
+   {
+    "n": "machines",
+    "k": "crate",
+    "h": 2,
+    "at": "centre",
+    "every": [4, 3],
+    "band": [0, 1]
+   }
+  ],
+  "entrepôt": [
+   {
+    "n": "rayonnages à palettes",
+    "k": "crate",
+    "h": 4,
+    "at": "centre",
+    "every": [1, 3],
+    "band": [0, 0.7]
+   },
+   {
+    "n": "palettes en attente",
+    "k": "crate",
+    "h": 1.2,
+    "at": "centre",
+    "every": [3, 2],
+    "band": [0.75, 1]
+   }
+  ],
+  "hangar": [
+   {
+    "n": "appareil en révision",
+    "k": "crate",
+    "h": 3,
+    "at": "centre",
+    "every": [10, 8],
+    "band": [0.2, 0.8]
+   },
+   {
+    "n": "chariots d'outils",
+    "k": "crate",
+    "h": 1,
+    "at": "centre",
+    "every": [5, 4],
+    "band": [0, 0.15]
+   }
+  ],
+  "grange": [
+   {
+    "n": "bottes de foin",
+    "k": "crate",
+    "h": 1.4,
+    "at": "centre",
+    "every": [2, 2],
+    "band": [0, 0.5]
+   },
+   {
+    "n": "outils et charrette",
+    "k": "crate",
+    "h": 1.2,
+    "at": "centre",
+    "every": [5, 3],
+    "band": [0.6, 1]
+   }
+  ],
+  "étable": [
+   {
+    "n": "stalles",
+    "k": "wall",
+    "h": 1.3,
+    "at": "centre",
+    "every": [2, 3],
+    "band": [0, 1]
+   }
+  ],
+  "serre": [
+   {
+    "n": "tables de culture",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [1, 2],
+    "band": [0, 1]
+   }
+  ],
+  "salle des pas perdus": [
+   {
+    "n": "bancs",
+    "k": "crate",
+    "h": 0.5,
+    "at": "centre",
+    "every": [4, 3],
+    "band": [0.3, 1]
+   },
+   {
+    "n": "panneau des départs",
+    "k": "crate",
+    "h": 2.4,
+    "at": "centre",
+    "every": [8, 1],
+    "band": [0, 0.1]
+   }
+  ],
+  "salle commune": [
+   {
+    "n": "tables",
+    "k": "crate",
+    "h": 0.8,
+    "at": "centre",
+    "every": [3, 2],
+    "band": [0, 1]
+   }
+  ],
+  "cour couverte": [
+   {
+    "n": "piliers",
+    "k": "pillar",
+    "h": 4,
+    "at": "centre",
+    "every": [6, 5],
+    "band": [0, 1]
+   }
+  ],
+  "salle d'exposition": [
+   {
+    "n": "vitrines et socles",
+    "k": "crate",
+    "h": 1.3,
+    "at": "centre",
+    "every": [4, 3],
+    "band": [0, 1]
+   }
+  ],
+  "pièce unique": [
+   {
+    "n": "lit et table",
+    "k": "crate",
+    "h": 0.7,
+    "at": "centre",
+    "every": [3, 2],
+    "band": [0, 1]
+   }
+  ],
+  "cuve": [
+   {
+    "n": "trémie",
+    "k": "pillar",
+    "h": 3,
+    "at": "centre",
+    "every": [4, 4],
+    "band": [0, 1]
+   }
+  ],
+  "coupole": [
+   {
+    "n": "télescope",
+    "k": "pillar",
+    "h": 4,
+    "at": "centre",
+    "every": [8, 8],
+    "band": [0.3, 0.7]
+   }
+  ],
+  "gradins": [
+   {
+    "n": "rangées de sièges",
+    "k": "crate",
+    "h": 0.5,
+    "at": "centre",
+    "every": [1, 2],
+    "band": [0, 1]
+   }
+  ],
+  "remise des véhicules": [
+   {
+    "n": "véhicules au garage",
+    "k": "crate",
+    "h": 2.6,
+    "at": "centre",
+    "every": [4, 6],
+    "band": [0.2, 1]
+   }
+  ],
+  "salle de la lanterne": [
+   {
+    "n": "escalier à vis",
+    "k": "pillar",
+    "h": 3,
+    "at": "centre",
+    "every": [6, 6],
+    "band": [0.4, 0.6]
+   }
+  ]
+ },
+ "types": {
+  "house": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "séjour",
+    "cuisine",
+    "salle de bains",
+    "bureau"
+   ],
+   "upper": [
+    "chambre",
+    "chambre",
+    "salle de bains"
+   ],
+   "basement": [
+    "cave",
+    "chaufferie"
+   ],
+   "lobby": "entrée"
+  },
+  "cottage": {
+   "plan": "hall",
+   "hall": "pièce unique",
+   "ground": [
+    "cuisine",
+    "chambre"
+   ],
+   "upper": [],
+   "basement": [
+    "cave"
+   ]
+  },
+  "cabin": {
+   "plan": "hall",
+   "hall": "pièce unique",
+   "ground": [
+    "réserve"
+   ],
+   "upper": [],
+   "basement": []
+  },
+  "stilt-house": {
+   "plan": "hall",
+   "hall": "pièce unique",
+   "ground": [
+    "chambre",
+    "cuisine"
+   ],
+   "upper": [],
+   "basement": []
+  },
+  "apartment": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "séjour",
+    "chambre",
+    "cuisine",
+    "local technique"
+   ],
+   "upper": [
+    "séjour",
+    "chambre",
+    "cuisine",
+    "salle de bains",
+    "chambre"
+   ],
+   "basement": [
+    "cave",
+    "parking",
+    "chaufferie"
+   ],
+   "lobby": "hall de l'immeuble"
+  },
+  "tower": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "réception",
+    "boutique",
+    "salle d'attente"
+   ],
+   "upper": [
+    "bureau",
+    "bureau",
+    "salle de réunion",
+    "sanitaires",
+    "archives"
+   ],
+   "basement": [
+    "parking",
+    "local technique",
+    "archives"
+   ],
+   "lobby": "hall d'accueil",
+   "open": 3
+  },
+  "shop": {
+   "plan": "hall",
+   "hall": "halle",
+   "ground": [
+    "réserve",
+    "bureau"
+   ],
+   "upper": [
+    "séjour",
+    "chambre",
+    "cuisine"
+   ],
+   "basement": [
+    "réserve"
+   ],
+   "hallName": "salle de vente",
+   "hallFurniture": "salle commune"
+  },
+  "restaurant": {
+   "plan": "hall",
+   "hall": "salle commune",
+   "ground": [
+    "cuisine",
+    "réserve",
+    "sanitaires"
+   ],
+   "upper": [
+    "salle de restaurant",
+    "bureau"
+   ],
+   "basement": [
+    "cave"
+   ]
+  },
+  "market-hall": {
+   "plan": "hall",
+   "hall": "halle",
+   "ground": [
+    "réserve",
+    "bureau",
+    "sanitaires"
+   ],
+   "upper": [],
+   "basement": [
+    "réserve"
+   ]
+  },
+  "mall-hall": {
+   "plan": "corridor",
+   "hall": "galerie",
+   "ground": [
+    "boutique",
+    "boutique",
+    "salle de restaurant",
+    "boutique",
+    "sanitaires"
+   ],
+   "upper": [
+    "boutique",
+    "boutique",
+    "salle de restaurant",
+    "bureau"
+   ],
+   "basement": [
+    "parking",
+    "stockage",
+    "local technique"
+   ],
+   "lobby": "entrée de la galerie",
+   "open": 6
+  },
+  "school": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "classe",
+    "classe",
+    "secrétariat",
+    "cantine",
+    "sanitaires"
+   ],
+   "upper": [
+    "classe",
+    "classe",
+    "bibliothèque",
+    "salle des maîtres",
+    "sanitaires"
+   ],
+   "basement": [
+    "chaufferie",
+    "réserve"
+   ],
+   "lobby": "hall d'entrée",
+   "open": 3
+  },
+  "gym": {
+   "plan": "hall",
+   "hall": "salle de sport",
+   "ground": [
+    "vestiaire",
+    "vestiaire",
+    "réserve",
+    "sanitaires"
+   ],
+   "upper": [],
+   "basement": []
+  },
+  "hospital": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "salle d'attente",
+    "chambre de soins",
+    "bloc opératoire",
+    "pharmacie",
+    "secrétariat",
+    "sanitaires"
+   ],
+   "upper": [
+    "chambre de soins",
+    "chambre de soins",
+    "laboratoire",
+    "bureau",
+    "sanitaires"
+   ],
+   "basement": [
+    "réserve",
+    "local technique",
+    "archives",
+    "parking"
+   ],
+   "lobby": "accueil des urgences",
+   "open": 3
+  },
+  "clinic": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "salle d'attente",
+    "chambre de soins",
+    "pharmacie",
+    "bureau"
+   ],
+   "upper": [
+    "chambre de soins",
+    "laboratoire",
+    "bureau"
+   ],
+   "basement": [
+    "réserve"
+   ],
+   "lobby": "accueil"
+  },
+  "church": {
+   "plan": "hall",
+   "hall": "nef",
+   "ground": [
+    "sacristie",
+    "réserve"
+   ],
+   "upper": [],
+   "basement": [
+    "cave"
+   ]
+  },
+  "chapel": {
+   "plan": "hall",
+   "hall": "nef",
+   "ground": [
+    "sacristie"
+   ],
+   "upper": [],
+   "basement": [
+    "cave"
+   ]
+  },
+  "town-hall": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "guichet",
+    "bureau",
+    "salle d'attente",
+    "archives"
+   ],
+   "upper": [
+    "salle du conseil",
+    "bureau",
+    "bureau",
+    "salle de réunion"
+   ],
+   "basement": [
+    "archives",
+    "chaufferie"
+   ],
+   "lobby": "hall d'honneur",
+   "open": 3
+  },
+  "museum": {
+   "plan": "hall",
+   "hall": "salle d'exposition",
+   "ground": [
+    "guichet",
+    "boutique",
+    "sanitaires",
+    "réserve"
+   ],
+   "upper": [
+    "salle d'exposition",
+    "bureau"
+   ],
+   "basement": [
+    "archives",
+    "réserve",
+    "local technique"
+   ],
+   "upperPlan": "hall"
+  },
+  "warehouse": {
+   "plan": "hall",
+   "hall": "entrepôt",
+   "ground": [
+    "bureau",
+    "vestiaire",
+    "local technique"
+   ],
+   "upper": [],
+   "basement": []
+  },
+  "factory": {
+   "plan": "hall",
+   "hall": "atelier",
+   "ground": [
+    "ligne de production",
+    "vestiaire",
+    "bureau",
+    "stockage",
+    "local technique"
+   ],
+   "upper": [
+    "bureau",
+    "salle de réunion",
+    "salle de contrôle"
+   ],
+   "basement": [
+    "salle des machines",
+    "stockage"
+   ],
+   "hallName": "hall de production"
+  },
+  "workshop": {
+   "plan": "hall",
+   "hall": "atelier",
+   "ground": [
+    "bureau",
+    "réserve"
+   ],
+   "upper": [],
+   "basement": []
+  },
+  "garage": {
+   "plan": "hall",
+   "hall": "remise des véhicules",
+   "ground": [
+    "boutique",
+    "garage",
+    "réserve"
+   ],
+   "upper": [],
+   "basement": [],
+   "hallName": "atelier de mécanique"
+  },
+  "silo": {
+   "plan": "hall",
+   "hall": "cuve",
+   "ground": [],
+   "upper": [],
+   "basement": []
+  },
+  "barn": {
+   "plan": "hall",
+   "hall": "grange",
+   "ground": [
+    "réserve",
+    "atelier"
+   ],
+   "upper": [],
+   "basement": []
+  },
+  "farmhouse": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "séjour",
+    "cuisine",
+    "réserve",
+    "bureau"
+   ],
+   "upper": [
+    "chambre",
+    "chambre",
+    "salle de bains"
+   ],
+   "basement": [
+    "cave"
+   ],
+   "lobby": "entrée"
+  },
+  "stable": {
+   "plan": "hall",
+   "hall": "étable",
+   "ground": [
+    "stalle",
+    "réserve"
+   ],
+   "upper": [],
+   "basement": []
+  },
+  "greenhouse": {
+   "plan": "hall",
+   "hall": "serre",
+   "ground": [
+    "réserve"
+   ],
+   "upper": [],
+   "basement": []
+  },
+  "motel": {
+   "plan": "row",
+   "hall": "couloir",
+   "ground": [
+    "réception",
+    "chambre de motel"
+   ],
+   "upper": [
+    "chambre de motel"
+   ],
+   "basement": [],
+   "hallName": "coursive",
+   "repeat": "chambre de motel",
+   "roomTiles": [3, 4]
+  },
+  "hotel": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "réception",
+    "salle de restaurant",
+    "cuisine",
+    "bureau"
+   ],
+   "upper": [
+    "chambre d'hôtel"
+   ],
+   "basement": [
+    "réserve",
+    "chaufferie",
+    "parking"
+   ],
+   "lobby": "hall de l'hôtel",
+   "open": 3,
+   "roomTiles": [3, 5]
+  },
+  "station": {
+   "plan": "hall",
+   "hall": "salle des pas perdus",
+   "ground": [
+    "guichet",
+    "boutique",
+    "sanitaires",
+    "bureau"
+   ],
+   "upper": [
+    "bureau",
+    "salle de contrôle"
+   ],
+   "basement": [
+    "local technique"
+   ]
+  },
+  "fire-station": {
+   "plan": "hall",
+   "hall": "remise des véhicules",
+   "ground": [
+    "vestiaire",
+    "salle de contrôle",
+    "atelier"
+   ],
+   "upper": [
+    "dortoir",
+    "cuisine",
+    "salle de réunion"
+   ],
+   "basement": [
+    "réserve"
+   ]
+  },
+  "police-station": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "guichet",
+    "bureau",
+    "cellule",
+    "cellule",
+    "armurerie"
+   ],
+   "upper": [
+    "bureau",
+    "salle de réunion",
+    "archives",
+    "vestiaire"
+   ],
+   "basement": [
+    "cellule",
+    "archives",
+    "parking"
+   ],
+   "lobby": "accueil du poste"
+  },
+  "hangar": {
+   "plan": "hall",
+   "hall": "hangar",
+   "ground": [
+    "atelier",
+    "bureau",
+    "stockage"
+   ],
+   "upper": [],
+   "basement": []
+  },
+  "terminal": {
+   "plan": "hall",
+   "hall": "salle des pas perdus",
+   "ground": [
+    "guichet",
+    "boutique",
+    "salle de restaurant",
+    "sanitaires",
+    "bureau"
+   ],
+   "upper": [
+    "salle d'attente",
+    "boutique",
+    "salle de contrôle",
+    "bureau"
+   ],
+   "basement": [
+    "stockage",
+    "local technique"
+   ],
+   "hallName": "hall des départs",
+   "upperPlan": "hall"
+  },
+  "harbour-office": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "guichet",
+    "bureau",
+    "réserve"
+   ],
+   "upper": [
+    "salle de contrôle",
+    "bureau"
+   ],
+   "basement": [
+    "archives"
+   ],
+   "lobby": "accueil de la capitainerie"
+  },
+  "boathouse": {
+   "plan": "hall",
+   "hall": "hangar",
+   "ground": [
+    "atelier",
+    "réserve"
+   ],
+   "upper": [],
+   "basement": [],
+   "hallName": "cale couverte",
+   "hallFurniture": "atelier"
+  },
+  "lighthouse": {
+   "plan": "hall",
+   "hall": "salle de la lanterne",
+   "ground": [
+    "réserve"
+   ],
+   "upper": [
+    "chambre"
+   ],
+   "basement": [
+    "cave"
+   ],
+   "levels": 5,
+   "hallName": "cage du phare"
+  },
+  "observatory": {
+   "plan": "hall",
+   "hall": "coupole",
+   "ground": [
+    "bureau",
+    "laboratoire"
+   ],
+   "upper": [
+    "salle de contrôle"
+   ],
+   "basement": [
+    "archives",
+    "local technique"
+   ]
+  },
+  "cell-block": {
+   "plan": "corridor",
+   "hall": "cour couverte",
+   "ground": [
+    "cellule"
+   ],
+   "upper": [
+    "cellule"
+   ],
+   "basement": [
+    "cellule",
+    "local technique"
+   ],
+   "hallName": "coursive centrale",
+   "open": 4,
+   "roomTiles": [3, 3],
+   "lobby": "sas de garde"
+  },
+  "barracks": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "dortoir",
+    "dortoir",
+    "vestiaire",
+    "armurerie",
+    "cantine"
+   ],
+   "upper": [
+    "dortoir",
+    "bureau",
+    "salle de réunion"
+   ],
+   "basement": [
+    "réserve"
+   ],
+   "lobby": "poste de garde"
+  },
+  "bunker": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "salle de contrôle",
+    "dortoir",
+    "armurerie"
+   ],
+   "upper": [],
+   "basement": [
+    "salle des machines",
+    "réserve",
+    "dortoir"
+   ],
+   "lobby": "sas"
+  },
+  "watchtower": {
+   "plan": "hall",
+   "hall": "pièce unique",
+   "ground": [],
+   "upper": [],
+   "basement": [],
+   "levels": 4,
+   "hallName": "palier de la tour",
+   "hallFurniture": "couloir"
+  },
+  "stand": {
+   "plan": "hall",
+   "hall": "gradins",
+   "ground": [
+    "vestiaire",
+    "vestiaire",
+    "boutique",
+    "sanitaires",
+    "local technique"
+   ],
+   "upper": [],
+   "basement": [
+    "réserve"
+   ]
+  },
+  "pavilion": {
+   "plan": "hall",
+   "hall": "salle commune",
+   "ground": [],
+   "upper": [],
+   "basement": []
+  },
+  "pump-house": {
+   "plan": "hall",
+   "hall": "atelier",
+   "ground": [],
+   "upper": [],
+   "basement": [
+    "salle des machines"
+   ],
+   "hallName": "salle des pompes"
+  },
+  "manor": {
+   "plan": "corridor",
+   "hall": "couloir",
+   "ground": [
+    "séjour",
+    "bibliothèque",
+    "cuisine",
+    "salle de réunion",
+    "bureau"
+   ],
+   "upper": [
+    "chambre",
+    "chambre",
+    "salle de bains",
+    "bureau"
+   ],
+   "basement": [
+    "cave",
+    "chaufferie",
+    "réserve"
+   ],
+   "lobby": "vestibule",
+   "open": 3
+  }
+ }
+}

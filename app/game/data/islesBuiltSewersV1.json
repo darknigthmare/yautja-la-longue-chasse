@@ -1,0 +1,12 @@
+{
+  "note": "Souterrain bâti de The Isles (islesBuiltSewersV1.ts ; réponse 3 du chantier « vie » : souterrain, métro, égout). Les égouts suivent les rues : un collecteur sous chaque route, un regard (plaque d'égout) tous les `manholeEvery` mètres et à chaque carrefour, un branchement vers chaque sous-sol à moins de `basementReach` mètres, un exutoire. Longueurs en mètres sauf `gallery` et `place`, en tuiles. `collectorWidth` : largeur de chaussée à partir de laquelle la galerie est un collecteur principal. `metro` : gabarit des stations créées pour une ligne (lues par islesUndergroundMetroV1.ts).",
+  "tileMeters": 2,
+  "manholeEvery": 50,
+  "mergeMeters": 4,
+  "collectorWidth": 9,
+  "depthMeters": {"collector": 6, "branch": 4},
+  "basementReach": 40,
+  "gallery": {"collectorHalf": 2.5, "branchHalf": 1.5, "channelHalf": 0.6, "channelDrop": 0.5, "shaftHalf": 1.2, "wallRise": 4},
+  "place": {"maxTiles": 380, "marginTiles": 4, "entrances": 4},
+  "metro": {"platform": 80, "hall": 40, "extraTiles": 120, "depthTiles": 48, "spawnRow": 3}
+}

@@ -1,0 +1,1032 @@
+{
+ "note": "Cahier de règles par objet de The Isles (islesBuiltRulebookV1.ts ; réponse 32 du chantier « vie » : un cahier de règles par objet, avec ses tests). Une entrée par objet posé. Longueurs en mètres. `radius` : demi-encombrement ; `clearance` : vide à garder autour (sauf avec les objets `near`, qui peuvent le toucher sans le chevaucher) ; `support` : sols admis ; `facing` : `toRoad` (face à la chaussée), `along` (parallèle à la chaussée), `oncoming` (face aux conducteurs de la voie proche), `fixed` (`fixedDeg`) ; `kerb` : distance au bord de la chaussée [mini, maxi], négative sur la chaussée (`kerbOptional` : seul le minimum vaut, l'objet peut être loin de toute route) ; `size` : emprise [largeur, longueur] d'un objet qui n'est pas rond ; `facingReach` : distance à la chaussée jusqu'où l'orientation la suit ; `rhythm` : pas régulier le long d'une route éclairée ; `align` : écart admis à la ligne des objets du même type ; `sameMin` : distance à un objet du même type ; `away` : distance à d'autres objets ; `junction` : distance à un carrefour ; `needs` : compagnon exigé ; `doorClear` : distance à une porte ; `flush` : objet au ras du sol, que l'on peut recouvrir ; `priority` : qui reste quand deux objets se gênent. `places` : limites par type de lieu.",
+ "defaults": {
+  "radius": 0.5,
+  "clearance": 0.4,
+  "facingToleranceDeg": 25,
+  "roadReach": 10,
+  "doorClear": 0,
+  "priority": 1,
+  "buildingClear": 0.2,
+  "junctionMergeMeters": 3
+ },
+ "supports": ["walk", "verge", "quay", "square", "carriageway", "parking", "yard", "grass", "sand", "mud", "snow", "savanna", "rock", "jungle"],
+ "objects": {
+  "lamp": {
+   "label": "lampadaire",
+   "radius": 0.25,
+   "clearance": 1,
+   "support": ["walk", "verge", "quay", "square"],
+   "why": "un mât tous les 25 à 35 m, en ligne à moins d'un mètre de la bordure, la crosse au-dessus de la chaussée, jamais contre un autre mobilier ni devant une porte",
+   "facing": "toRoad",
+   "kerb": [0.3, 2],
+   "rhythm": {
+    "step": 28,
+    "tolerance": 0.3
+   },
+   "align": 0.6,
+   "sameMin": 14,
+   "doorClear": 1.5,
+   "priority": 9
+  },
+  "traffic-light": {
+   "label": "feu tricolore",
+   "radius": 0.25,
+   "clearance": 0.8,
+   "support": ["walk", "verge", "quay", "square"],
+   "why": "au coin du carrefour, sur le trottoir, tourné vers les conducteurs qu'il arrête, avant le passage piéton",
+   "facing": "oncoming",
+   "kerb": [0.2, 1.5],
+   "junction": {
+    "max": 12
+   },
+   "sameMin": 4,
+   "doorClear": 1.5,
+   "priority": 10
+  },
+  "bus-stop": {
+   "label": "arrêt de bus",
+   "radius": 1.6,
+   "clearance": 0.5,
+   "support": ["walk", "verge", "quay", "square"],
+   "why": "abri ouvert sur la chaussée, à plus de 15 m d'un carrefour, avec son banc sous l'abri et son poteau ; un seul par tronçon",
+   "facing": "toRoad",
+   "facingRequired": true,
+   "kerb": [0.8, 3],
+   "junction": {
+    "min": 15
+   },
+   "sameMin": 150,
+   "needs": [
+    {
+     "kind": "bench",
+     "within": 3
+    }
+   ],
+   "near": ["bench", "sign", "bin"],
+   "doorClear": 2,
+   "priority": 8,
+   "size": [4.2, 1.6]
+  },
+  "bench": {
+   "label": "banc",
+   "radius": 0.9,
+   "clearance": 0.5,
+   "support": ["walk", "verge", "quay", "square", "grass", "yard", "sand"],
+   "why": "le banc regarde ce qu'il y a à voir : la chaussée à un arrêt de bus ou sur un trottoir, sinon dos au mur ; jamais dos à la rue, jamais en travers d'une porte",
+   "facing": "toRoad",
+   "kerb": [0.8, 6],
+   "kerbOptional": true,
+   "sameMin": 3,
+   "near": ["bus-stop", "bin", "picnic-table"],
+   "doorClear": 1.5,
+   "priority": 5,
+   "size": [1.8, 0.6]
+  },
+  "bin": {
+   "label": "poubelle",
+   "radius": 0.35,
+   "clearance": 0.4,
+   "support": ["walk", "verge", "quay", "square", "grass", "yard", "sand"],
+   "why": "à portée d'un banc ou d'un arrêt, en bord de trottoir, sans gêner le passage",
+   "kerb": [0.3, 6],
+   "kerbOptional": true,
+   "sameMin": 12,
+   "near": ["bench", "bus-stop", "picnic-table", "lamp"],
+   "doorClear": 1.2,
+   "priority": 4
+  },
+  "sign": {
+   "label": "panneau",
+   "radius": 0.2,
+   "clearance": 0.6,
+   "support": ["walk", "verge", "quay", "square", "grass"],
+   "why": "en bord de chaussée, face aux conducteurs de la voie proche, à 0,5 m au moins de la bordure",
+   "facing": "oncoming",
+   "kerb": [0.3, 2.5],
+   "sameMin": 8,
+   "near": ["bus-stop"],
+   "doorClear": 1,
+   "priority": 6
+  },
+  "hydrant": {
+   "label": "bouche d'incendie",
+   "radius": 0.3,
+   "clearance": 1,
+   "support": ["walk", "verge", "quay", "square"],
+   "why": "en bord de trottoir, tous les 100 à 150 m, dégagée d'un mètre de tous côtés et jamais derrière un obstacle",
+   "facing": "toRoad",
+   "kerb": [0.3, 1.2],
+   "sameMin": 60,
+   "doorClear": 1.5,
+   "priority": 8
+  },
+  "mailbox": {
+   "label": "boîte aux lettres",
+   "radius": 0.35,
+   "clearance": 0.5,
+   "support": ["walk", "verge", "quay", "square"],
+   "why": "en bord de trottoir, la fente côté piétons, accessible depuis la rue",
+   "facing": "toRoad",
+   "kerb": [0.4, 3],
+   "sameMin": 80,
+   "doorClear": 1.2,
+   "priority": 5
+  },
+  "street-tree": {
+   "label": "arbre d'alignement",
+   "radius": 0.6,
+   "clearance": 0.8,
+   "support": ["walk", "verge", "quay", "square", "grass"],
+   "why": "en ligne dans la bande plantée, tous les 8 à 12 m, à distance des mâts et des façades",
+   "kerb": [0.6, 3],
+   "rhythmOptional": true,
+   "rhythm": {
+    "step": 10,
+    "tolerance": 0.5
+   },
+   "align": 0.8,
+   "sameMin": 6,
+   "away": {
+    "lamp": 3,
+    "traffic-light": 4
+   },
+   "doorClear": 2,
+   "priority": 4
+  },
+  "bollard": {
+   "label": "potelet",
+   "radius": 0.12,
+   "clearance": 0.2,
+   "support": ["walk", "verge", "quay", "square"],
+   "why": "en file au bord du trottoir, tous les 1,5 à 3 m, pour empêcher le stationnement",
+   "kerb": [0.1, 0.8],
+   "align": 0.3,
+   "sameMin": 1.2,
+   "priority": 3
+  },
+  "planter": {
+   "label": "jardinière",
+   "radius": 0.6,
+   "clearance": 0.4,
+   "support": ["walk", "verge", "quay", "square", "yard"],
+   "why": "contre une façade ou en bord de place, jamais dans le passage ni devant une porte",
+   "sameMin": 2,
+   "doorClear": 1.2,
+   "priority": 2
+  },
+  "bike": {
+   "label": "vélo à l'arceau",
+   "radius": 0.9,
+   "clearance": 0.3,
+   "support": ["walk", "verge", "quay", "square", "yard"],
+   "why": "rangé à un arceau, parallèle à la bordure, hors du passage",
+   "facing": "along",
+   "kerb": [0.3, 4],
+   "kerbOptional": true,
+   "sameMin": 0.8,
+   "doorClear": 1,
+   "priority": 2,
+   "size": [0.6, 1.8]
+  },
+  "kiosk": {
+   "label": "kiosque",
+   "radius": 1.6,
+   "clearance": 1,
+   "support": ["walk", "square", "quay"],
+   "why": "sur une place ou un trottoir large, le comptoir vers les passants, loin des carrefours",
+   "facing": "toRoad",
+   "kerb": [1.5, 12],
+   "kerbOptional": true,
+   "junction": {
+    "min": 6
+   },
+   "sameMin": 60,
+   "doorClear": 3,
+   "priority": 6,
+   "facingReach": 6
+  },
+  "fountain": {
+   "label": "fontaine",
+   "radius": 2.4,
+   "clearance": 2,
+   "support": ["square", "grass", "yard"],
+   "why": "au centre d'une place ou d'un parc, dégagée de deux mètres, une seule par place",
+   "sameMin": 80,
+   "priority": 7
+  },
+  "statue": {
+   "label": "statue",
+   "radius": 1.2,
+   "clearance": 1.5,
+   "support": ["square", "grass", "yard"],
+   "why": "sur un socle au milieu d'une place ou face à une entrée, dégagée",
+   "sameMin": 60,
+   "priority": 7
+  },
+  "post": {
+   "label": "poteau",
+   "radius": 0.15,
+   "clearance": 0.4,
+   "support": ["walk", "verge", "quay", "square", "grass", "sand", "mud", "snow", "savanna", "rock", "yard", "square", "verge"],
+   "why": "en file le long de la route, tous les 30 à 50 m",
+   "kerb": [0.5, 4],
+   "kerbOptional": true,
+   "sameMin": 20,
+   "priority": 3
+  },
+  "cone": {
+   "label": "cône de chantier",
+   "radius": 0.2,
+   "clearance": 0.1,
+   "support": ["carriageway", "parking", "yard", "walk", "verge", "quay", "square"],
+   "why": "en file autour d'un chantier ou d'un accident",
+   "sameMin": 1,
+   "priority": 1
+  },
+  "barrier": {
+   "label": "barrière",
+   "radius": 1,
+   "clearance": 0.1,
+   "support": ["carriageway", "parking", "yard", "walk", "verge", "quay", "square", "yard"],
+   "why": "en ligne, bout à bout, le long de ce qu'elle ferme",
+   "facing": "along",
+   "sameMin": 1.8,
+   "priority": 2,
+   "size": [0.1, 2],
+   "facingReach": 3
+  },
+  "fence": {
+   "label": "clôture",
+   "radius": 1,
+   "clearance": 0,
+   "support": ["grass", "sand", "mud", "snow", "savanna", "rock", "yard", "square", "verge", "walk"],
+   "why": "continue le long d'une limite de parcelle ou d'une route, bout à bout, jamais en travers d'une porte ni de la chaussée",
+   "facing": "along",
+   "kerb": [0.5, 40],
+   "kerbOptional": true,
+   "sameMin": 1.8,
+   "near": ["fence", "hedge", "post"],
+   "doorClear": 1.5,
+   "priority": 2,
+   "size": [0.15, 2],
+   "facingReach": 3
+  },
+  "hedge": {
+   "label": "haie",
+   "radius": 1,
+   "clearance": 0,
+   "support": ["grass", "sand", "mud", "snow", "savanna", "rock", "yard", "square", "verge"],
+   "why": "continue le long d'une limite, taillée, jamais sur la chaussée",
+   "facing": "along",
+   "sameMin": 1.8,
+   "near": ["fence", "hedge"],
+   "doorClear": 1.5,
+   "priority": 2,
+   "size": [0.8, 2],
+   "facingReach": 3
+  },
+  "flower-bed": {
+   "label": "massif de fleurs",
+   "radius": 1.2,
+   "clearance": 0.3,
+   "support": ["grass", "yard", "square"],
+   "why": "dans une pelouse ou au pied d'un mur",
+   "sameMin": 3,
+   "doorClear": 1.2,
+   "priority": 1
+  },
+  "dumpster": {
+   "label": "benne",
+   "radius": 1.4,
+   "clearance": 0.5,
+   "support": ["yard", "parking", "walk"],
+   "why": "dans une cour ou une ruelle de service, le long du mur, jamais sur la rue principale",
+   "facing": "along",
+   "sameMin": 3,
+   "doorClear": 1.5,
+   "priority": 3,
+   "size": [1.8, 2.8],
+   "facingReach": 3
+  },
+  "market-stall": {
+   "label": "étal de marché",
+   "radius": 1.6,
+   "clearance": 0.6,
+   "support": ["square", "walk", "quay", "yard"],
+   "why": "en rangées face à l'allée, deux mètres de passage entre deux rangées",
+   "facing": "toRoad",
+   "sameMin": 3.4,
+   "doorClear": 2,
+   "priority": 5,
+   "size": [3, 2],
+   "facingReach": 4
+  },
+  "umbrella": {
+   "label": "parasol",
+   "radius": 1.2,
+   "clearance": 0.3,
+   "support": ["sand", "square", "yard", "quay"],
+   "why": "sur le sable ou une terrasse, un par table",
+   "sameMin": 2.6,
+   "priority": 2
+  },
+  "car": {
+   "label": "voiture garée",
+   "radius": 2.2,
+   "clearance": 0.6,
+   "support": ["carriageway", "parking", "yard"],
+   "why": "garé le long du trottoir, dans le sens de la circulation, jamais dans un carrefour ni devant une bouche d'incendie",
+   "facing": "along",
+   "kerb": [-3, 2.5],
+   "kerbOptional": true,
+   "junction": {
+    "min": 5
+   },
+   "away": {
+    "hydrant": 3,
+    "bus-stop": 8
+   },
+   "priority": 3,
+   "size": [1.8, 4.4]
+  },
+  "taxi": {
+   "label": "taxi",
+   "radius": 2.2,
+   "clearance": 0.6,
+   "support": ["carriageway", "parking", "yard"],
+   "why": "garé le long du trottoir, dans le sens de la circulation, jamais dans un carrefour ni devant une bouche d'incendie",
+   "facing": "along",
+   "kerb": [-3, 2.5],
+   "kerbOptional": true,
+   "junction": {
+    "min": 5
+   },
+   "away": {
+    "hydrant": 3,
+    "bus-stop": 8
+   },
+   "priority": 3,
+   "size": [1.8, 4.4]
+  },
+  "van": {
+   "label": "fourgon",
+   "radius": 2.7,
+   "clearance": 0.6,
+   "support": ["carriageway", "parking", "yard"],
+   "why": "garé le long du trottoir, dans le sens de la circulation, jamais dans un carrefour ni devant une bouche d'incendie",
+   "facing": "along",
+   "kerb": [-3, 2.5],
+   "kerbOptional": true,
+   "junction": {
+    "min": 5
+   },
+   "away": {
+    "hydrant": 3,
+    "bus-stop": 8
+   },
+   "priority": 3,
+   "size": [2, 5.4]
+  },
+  "wreck-car": {
+   "label": "épave de voiture",
+   "radius": 2.2,
+   "clearance": 0.6,
+   "support": ["carriageway", "parking", "yard"],
+   "why": "garé le long du trottoir, dans le sens de la circulation, jamais dans un carrefour ni devant une bouche d'incendie",
+   "kerb": [-4, 12],
+   "kerbOptional": true,
+   "away": {
+    "hydrant": 3,
+    "bus-stop": 8
+   },
+   "priority": 3,
+   "size": [1.8, 4.4]
+  },
+  "truck": {
+   "label": "camion",
+   "radius": 4.2,
+   "clearance": 0.6,
+   "support": ["carriageway", "parking", "yard"],
+   "why": "garé le long du trottoir, dans le sens de la circulation, jamais dans un carrefour ni devant une bouche d'incendie",
+   "facing": "along",
+   "kerb": [-3, 2.5],
+   "kerbOptional": true,
+   "junction": {
+    "min": 5
+   },
+   "away": {
+    "hydrant": 3,
+    "bus-stop": 8
+   },
+   "priority": 3,
+   "size": [2.5, 8.5]
+  },
+  "bus": {
+   "label": "autobus",
+   "radius": 5.6,
+   "clearance": 0.6,
+   "support": ["carriageway", "parking", "yard"],
+   "why": "garé le long du trottoir, dans le sens de la circulation, jamais dans un carrefour ni devant une bouche d'incendie",
+   "facing": "along",
+   "kerb": [-3, 2.5],
+   "kerbOptional": true,
+   "junction": {
+    "min": 5
+   },
+   "away": {
+    "hydrant": 3
+   },
+   "priority": 3,
+   "size": [2.6, 11]
+  },
+  "school-bus": {
+   "label": "car scolaire",
+   "radius": 5.6,
+   "clearance": 0.6,
+   "support": ["carriageway", "parking", "yard"],
+   "why": "garé le long du trottoir, dans le sens de la circulation, jamais dans un carrefour ni devant une bouche d'incendie",
+   "facing": "along",
+   "kerb": [-3, 2.5],
+   "kerbOptional": true,
+   "junction": {
+    "min": 5
+   },
+   "away": {
+    "hydrant": 3
+   },
+   "priority": 3,
+   "size": [2.5, 10.5]
+  },
+  "motorbike": {
+   "label": "moto",
+   "radius": 1.1,
+   "clearance": 0.6,
+   "support": ["carriageway", "parking", "yard"],
+   "why": "garé le long du trottoir, dans le sens de la circulation, jamais dans un carrefour ni devant une bouche d'incendie",
+   "facing": "along",
+   "kerb": [-3, 2.5],
+   "kerbOptional": true,
+   "junction": {
+    "min": 5
+   },
+   "away": {
+    "hydrant": 3,
+    "bus-stop": 8
+   },
+   "priority": 3,
+   "size": [0.8, 2.1]
+  },
+  "tractor": {
+   "label": "tracteur",
+   "radius": 2.4,
+   "clearance": 0.6,
+   "support": ["yard", "grass", "mud", "carriageway"],
+   "why": "garé le long du trottoir, dans le sens de la circulation, jamais dans un carrefour ni devant une bouche d'incendie",
+   "kerbOptional": true,
+   "away": {
+    "hydrant": 3,
+    "bus-stop": 8
+   },
+   "priority": 3,
+   "size": [2, 4]
+  },
+  "snowmobile": {
+   "label": "motoneige",
+   "radius": 1.5,
+   "clearance": 0.6,
+   "support": ["snow", "yard"],
+   "why": "garé le long du trottoir, dans le sens de la circulation, jamais dans un carrefour ni devant une bouche d'incendie",
+   "kerbOptional": true,
+   "away": {
+    "hydrant": 3,
+    "bus-stop": 8
+   },
+   "priority": 3,
+   "size": [1.1, 2.8]
+  },
+  "cart": {
+   "label": "charrette",
+   "radius": 1.6,
+   "clearance": 0.6,
+   "support": ["yard", "grass", "square", "carriageway"],
+   "why": "garé le long du trottoir, dans le sens de la circulation, jamais dans un carrefour ni devant une bouche d'incendie",
+   "kerbOptional": true,
+   "away": {
+    "hydrant": 3,
+    "bus-stop": 8
+   },
+   "priority": 3,
+   "size": [1.4, 3]
+  },
+  "forklift": {
+   "label": "chariot élévateur",
+   "radius": 1.5,
+   "clearance": 0.6,
+   "support": ["yard", "quay", "parking"],
+   "why": "garé le long du trottoir, dans le sens de la circulation, jamais dans un carrefour ni devant une bouche d'incendie",
+   "kerbOptional": true,
+   "away": {
+    "hydrant": 3,
+    "bus-stop": 8
+   },
+   "priority": 3,
+   "size": [1.2, 2.6]
+  },
+  "playground": {
+   "label": "aire de jeux",
+   "radius": 6,
+   "clearance": 3,
+   "support": ["grass", "yard", "sand"],
+   "why": "une aire par parc ou par cour d'école, clôturée, à plus de 20 m de la chaussée et loin d'une autre aire",
+   "kerb": [20, 400],
+   "kerbOptional": true,
+   "sameMin": 120,
+   "near": ["bench", "bin", "fence"],
+   "priority": 8
+  },
+  "goal": {
+   "label": "but",
+   "radius": 1.8,
+   "clearance": 1,
+   "support": ["grass", "yard"],
+   "why": "par paires, face à face aux deux bouts d'un terrain",
+   "needs": [
+    {
+     "kind": "goal",
+     "within": 110
+    }
+   ],
+   "sameMin": 20,
+   "priority": 6
+  },
+  "picnic-table": {
+   "label": "table de pique-nique",
+   "radius": 1.2,
+   "clearance": 1,
+   "support": ["grass", "sand", "yard"],
+   "why": "sur l'herbe, à l'ombre, une poubelle à portée",
+   "sameMin": 4,
+   "near": ["bin", "bench"],
+   "priority": 4,
+   "size": [1.8, 1.6]
+  },
+  "flagpole": {
+   "label": "mât de drapeau",
+   "radius": 0.2,
+   "clearance": 1,
+   "support": ["yard", "square", "grass"],
+   "why": "devant l'entrée d'un bâtiment public, un à trois mâts en ligne",
+   "sameMin": 2,
+   "doorClear": 3,
+   "priority": 6
+  },
+  "hay": {
+   "label": "botte de foin",
+   "radius": 1,
+   "clearance": 0.2,
+   "support": ["grass", "mud", "yard", "savanna"],
+   "why": "en rangées dans le champ fauché ou en tas près de la grange",
+   "sameMin": 2,
+   "priority": 1
+  },
+  "scarecrow": {
+   "label": "épouvantail",
+   "radius": 0.5,
+   "clearance": 1,
+   "support": ["grass", "mud", "savanna"],
+   "why": "au milieu d'une parcelle cultivée, un par champ",
+   "sameMin": 40,
+   "priority": 2
+  },
+  "trough": {
+   "label": "abreuvoir",
+   "radius": 1,
+   "clearance": 0.6,
+   "support": ["grass", "mud", "yard", "savanna"],
+   "why": "dans le pré ou la cour, près de la clôture",
+   "sameMin": 15,
+   "priority": 3
+  },
+  "well": {
+   "label": "puits",
+   "radius": 1,
+   "clearance": 1.2,
+   "support": ["yard", "grass", "square"],
+   "why": "dans la cour, à l'écart du fumier et de l'étable",
+   "sameMin": 60,
+   "priority": 6
+  },
+  "beehive": {
+   "label": "ruche",
+   "radius": 0.5,
+   "clearance": 0.4,
+   "support": ["grass", "savanna"],
+   "why": "en rangée à l'écart des chemins et des maisons",
+   "kerb": [15, 400],
+   "kerbOptional": true,
+   "sameMin": 1.5,
+   "priority": 2
+  },
+  "trellis": {
+   "label": "treille",
+   "radius": 1,
+   "clearance": 0.2,
+   "support": ["grass", "yard"],
+   "why": "en rangs parallèles dans la parcelle",
+   "sameMin": 1.8,
+   "priority": 1,
+   "size": [0.3, 2]
+  },
+  "logs": {
+   "label": "tas de rondins",
+   "radius": 1.6,
+   "clearance": 0.4,
+   "support": ["grass", "sand", "mud", "snow", "savanna", "rock", "yard", "square", "verge"],
+   "why": "empilés au bord du chemin forestier",
+   "facing": "along",
+   "sameMin": 4,
+   "priority": 2,
+   "size": [1.4, 3],
+   "facingReach": 3
+  },
+  "stump": {
+   "label": "souche",
+   "radius": 0.5,
+   "clearance": 0.2,
+   "support": ["grass", "sand", "mud", "snow", "savanna", "rock", "yard", "square", "verge"],
+   "why": "là où un arbre a été coupé",
+   "sameMin": 2,
+   "priority": 1
+  },
+  "fallen-log": {
+   "label": "tronc couché",
+   "radius": 3,
+   "clearance": 0.4,
+   "support": ["grass", "sand", "mud", "snow", "savanna", "rock", "yard", "square", "verge"],
+   "why": "en forêt, hors des chemins",
+   "sameMin": 8,
+   "priority": 1,
+   "size": [0.6, 6]
+  },
+  "drying-rack": {
+   "label": "séchoir",
+   "radius": 1.4,
+   "clearance": 0.4,
+   "support": ["sand", "yard", "grass", "quay"],
+   "why": "au soleil et au vent, près des maisons",
+   "sameMin": 3,
+   "priority": 2,
+   "size": [2.6, 0.6]
+  },
+  "boat": {
+   "label": "bateau à sec",
+   "radius": 3.2,
+   "clearance": 0.6,
+   "support": ["sand", "quay", "yard"],
+   "why": "tiré au sec la proue vers l'eau, ou sur ber dans le chantier",
+   "sameMin": 5,
+   "priority": 4,
+   "size": [2.4, 6.5]
+  },
+  "canoe": {
+   "label": "canoë",
+   "radius": 2.6,
+   "clearance": 0.3,
+   "support": ["sand", "grass", "quay"],
+   "why": "retourné sur la rive, près de l'eau",
+   "sameMin": 2,
+   "priority": 2,
+   "size": [0.9, 5]
+  },
+  "buoy": {
+   "label": "bouée",
+   "radius": 0.5,
+   "clearance": 0.3,
+   "support": ["sand", "quay"],
+   "why": "en tas sur le quai ou la grève",
+   "sameMin": 1,
+   "priority": 1
+  },
+  "net-rack": {
+   "label": "séchoir à filets",
+   "radius": 1.6,
+   "clearance": 0.4,
+   "support": ["sand", "quay"],
+   "why": "sur le quai, le long du bord",
+   "sameMin": 4,
+   "priority": 2,
+   "size": [3, 0.6]
+  },
+  "deckchair": {
+   "label": "transat",
+   "radius": 0.9,
+   "clearance": 0.3,
+   "support": ["sand", "yard", "quay"],
+   "why": "face à l'eau, par paires",
+   "sameMin": 1.2,
+   "priority": 1,
+   "size": [0.7, 1.8]
+  },
+  "tent": {
+   "label": "tente",
+   "radius": 1.8,
+   "clearance": 1,
+   "support": ["grass", "sand", "savanna", "snow", "mud"],
+   "why": "sur un sol plat, à trois mètres au moins du feu",
+   "sameMin": 4,
+   "away": {
+    "campfire": 3
+   },
+   "priority": 4
+  },
+  "campfire": {
+   "label": "feu de camp",
+   "radius": 0.8,
+   "clearance": 2,
+   "support": ["grass", "sand", "savanna", "mud", "rock"],
+   "why": "au centre du camp, dégagé, loin des tentes et des arbres",
+   "sameMin": 25,
+   "priority": 6
+  },
+  "barrel": {
+   "label": "fût",
+   "radius": 0.45,
+   "clearance": 0.1,
+   "support": ["yard", "quay", "parking", "grass", "sand", "mud", "snow", "savanna", "rock", "yard", "square", "verge"],
+   "why": "groupés contre un mur ou sur une aire de stockage",
+   "sameMin": 0.9,
+   "priority": 1
+  },
+  "container": {
+   "label": "conteneur",
+   "radius": 3.4,
+   "clearance": 0.3,
+   "support": ["yard", "quay", "parking"],
+   "why": "alignés sur l'aire de stockage, parallèles au quai",
+   "facing": "along",
+   "sameMin": 2.8,
+   "priority": 5,
+   "size": [2.5, 6.1],
+   "facingReach": 3
+  },
+  "pallet": {
+   "label": "palette",
+   "radius": 0.8,
+   "clearance": 0.1,
+   "support": ["yard", "quay", "parking"],
+   "why": "en piles près des quais de chargement",
+   "sameMin": 1.2,
+   "priority": 1
+  },
+  "crate-stack": {
+   "label": "pile de caisses",
+   "radius": 1,
+   "clearance": 0.2,
+   "support": ["yard", "quay", "parking", "grass"],
+   "why": "contre un mur ou sur le quai",
+   "sameMin": 2,
+   "priority": 1
+  },
+  "cable-reel": {
+   "label": "touret de câble",
+   "radius": 1,
+   "clearance": 0.2,
+   "support": ["yard", "verge", "parking"],
+   "why": "sur un chantier ou une aire de stockage",
+   "sameMin": 2,
+   "priority": 1
+  },
+  "pipe-stack": {
+   "label": "pile de tuyaux",
+   "radius": 3,
+   "clearance": 0.3,
+   "support": ["yard", "verge", "parking"],
+   "why": "parallèle à la tranchée ou au mur",
+   "facing": "along",
+   "sameMin": 4,
+   "priority": 2,
+   "size": [1.6, 6],
+   "facingReach": 3
+  },
+  "tire-stack": {
+   "label": "pile de pneus",
+   "radius": 0.7,
+   "clearance": 0.2,
+   "support": ["yard", "parking", "verge"],
+   "why": "derrière le garage ou en bord de piste",
+   "sameMin": 1.5,
+   "priority": 1
+  },
+  "generator": {
+   "label": "groupe électrogène",
+   "radius": 1.2,
+   "clearance": 1,
+   "support": ["yard", "grass", "rock", "snow"],
+   "why": "à l'écart des logements, sur un sol dur",
+   "sameMin": 10,
+   "away": {
+    "tent": 5
+   },
+   "priority": 4
+  },
+  "tank": {
+   "label": "cuve",
+   "radius": 2.2,
+   "clearance": 1.5,
+   "support": ["yard", "grass", "rock"],
+   "why": "dans une cuvette de rétention, à distance des bâtiments",
+   "sameMin": 6,
+   "priority": 5
+  },
+  "antenna": {
+   "label": "antenne",
+   "radius": 0.6,
+   "clearance": 2,
+   "support": ["yard", "grass", "rock", "snow"],
+   "why": "sur un point haut, dégagée, haubanée",
+   "sameMin": 30,
+   "priority": 6
+  },
+  "solar-panel": {
+   "label": "panneau solaire",
+   "radius": 1.6,
+   "clearance": 0.4,
+   "support": ["yard", "grass", "rock", "sand", "savanna"],
+   "why": "en rangées, tous tournés vers le soleil de midi",
+   "facing": "fixed",
+   "fixedDeg": 180,
+   "sameMin": 3,
+   "priority": 3,
+   "size": [3, 1.6]
+  },
+  "sandbags": {
+   "label": "sacs de sable",
+   "radius": 1.2,
+   "clearance": 0,
+   "support": ["yard", "verge", "grass", "carriageway", "walk"],
+   "why": "en muret continu devant ce qu'ils protègent",
+   "facing": "along",
+   "sameMin": 2,
+   "priority": 2,
+   "size": [0.6, 2.4],
+   "facingReach": 3
+  },
+  "trap": {
+   "label": "piège",
+   "radius": 0.5,
+   "clearance": 1,
+   "support": ["grass", "sand", "mud", "snow", "savanna", "rock", "yard", "square", "verge", "jungle"],
+   "why": "sur une coulée d'animaux, loin des chemins des hommes",
+   "kerb": [20, 2000],
+   "kerbOptional": true,
+   "sameMin": 30,
+   "priority": 3
+  },
+  "rock-pile": {
+   "label": "éboulis",
+   "radius": 1.4,
+   "clearance": 0.2,
+   "support": ["grass", "sand", "mud", "snow", "savanna", "rock", "yard", "square", "verge"],
+   "why": "au pied d'une pente",
+   "sameMin": 4,
+   "priority": 1
+  },
+  "boulder": {
+   "label": "bloc rocheux",
+   "radius": 1.6,
+   "clearance": 0.2,
+   "support": ["grass", "sand", "mud", "snow", "savanna", "rock", "yard", "square", "verge"],
+   "why": "dans les éboulis et les landes",
+   "sameMin": 4,
+   "priority": 1
+  },
+  "termite": {
+   "label": "termitière",
+   "radius": 0.9,
+   "clearance": 0.4,
+   "support": ["savanna", "grass", "mud"],
+   "why": "en savane, hors des chemins",
+   "sameMin": 12,
+   "priority": 1
+  },
+  "bones": {
+   "label": "ossements",
+   "radius": 0.8,
+   "clearance": 0.2,
+   "support": ["grass", "sand", "mud", "snow", "savanna", "rock", "yard", "square", "verge"],
+   "why": "là où une bête est morte, loin des maisons",
+   "kerb": [10, 2000],
+   "kerbOptional": true,
+   "sameMin": 20,
+   "priority": 1
+  },
+  "grave": {
+   "label": "tombe",
+   "radius": 0.9,
+   "clearance": 0.2,
+   "support": ["grass", "yard"],
+   "why": "en rangées, toutes tournées du même côté, une allée entre deux rangées",
+   "facing": "fixed",
+   "fixedDeg": 0,
+   "sameMin": 1.6,
+   "priority": 5,
+   "size": [0.9, 1.9]
+  },
+  "amphora": {
+   "label": "amphore",
+   "radius": 0.4,
+   "clearance": 0.2,
+   "support": ["sand", "rock", "yard", "grass"],
+   "why": "dans les ruines et sur les fouilles",
+   "sameMin": 1.5,
+   "priority": 1
+  },
+  "column": {
+   "label": "colonne antique",
+   "radius": 0.6,
+   "clearance": 0.4,
+   "support": ["rock", "yard", "grass", "sand", "square"],
+   "why": "en files régulières, là où se dressait un portique",
+   "sameMin": 3,
+   "priority": 4
+  },
+  "manhole": {
+   "label": "plaque d'égout",
+   "radius": 0.35,
+   "clearance": 0,
+   "support": ["carriageway", "walk"],
+   "why": "dans l'axe de la chaussée, au-dessus du collecteur, tous les 40 à 80 m et à chaque carrefour",
+   "kerb": [-20, -0.5],
+   "sameMin": 20,
+   "flush": true,
+   "priority": 9
+  },
+  "metro-entrance": {
+   "label": "bouche de métro",
+   "radius": 2.4,
+   "clearance": 1,
+   "support": ["walk", "square"],
+   "why": "sur un trottoir large ou une place, l'escalier parallèle à la rue, près d'un carrefour",
+   "facing": "along",
+   "kerb": [1, 8],
+   "sameMin": 40,
+   "doorClear": 3,
+   "priority": 9,
+   "size": [2.4, 5]
+  }
+ },
+ "places": {
+  "park": {
+   "playground": {
+    "perSquareMeters": 20000,
+    "sameMin": 120
+   },
+   "fountain": {
+    "perSquareMeters": 30000
+   },
+   "kiosk": {
+    "perSquareMeters": 30000
+   }
+  },
+  "school": {
+   "playground": {
+    "perSquareMeters": 8000,
+    "sameMin": 60
+   },
+   "flagpole": {
+    "perSquareMeters": 2000
+   }
+  },
+  "beach": {
+   "playground": {
+    "perSquareMeters": 30000,
+    "sameMin": 150
+   }
+  },
+  "suburb": {
+   "playground": {
+    "perSquareMeters": 40000,
+    "sameMin": 200
+   }
+  },
+  "camp": {
+   "campfire": {
+    "perSquareMeters": 4000
+   }
+  },
+  "church": {
+   "well": {
+    "perSquareMeters": 100000
+   }
+  },
+  "farm": {
+   "well": {
+    "perSquareMeters": 20000
+   },
+   "scarecrow": {
+    "perSquareMeters": 5000
+   }
+  }
+ }
+}

@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "source": "Chantier 2 « level design et vie », réponses 9 (circulation routière) et 41 (activité en mer). Règles tirées de la conduite réelle : circulation à droite, feux d’une même rue coordonnés (onde verte), orange dimensionné sur la vitesse d’approche, priorité à droite, cédez-le-passage, piéton engagé prioritaire, pas de stationnement à moins de 5 m d’un passage ni dans un carrefour.",
+  "road": {
+    "note": "islesTrafficRoadV1.ts. Distances en mètres, durées en secondes, vitesses en m/s sauf *Kmh.",
+    "stepSeconds": 0.1,
+    "maxSubsteps": 8,
+    "keepSide": 1,
+    "minGapMeters": 2,
+    "defaultSpeedKmh": 30,
+    "defaultWidthMeters": 7,
+    "types": {
+      "voiture": {"label": "voiture", "model": "pickup", "length": 4.4, "width": 1.8, "height": 1.5, "speedFactor": 1, "accel": 2.4, "brake": 3.2, "share": 62},
+      "utilitaire": {"label": "camionnette de livraison", "model": "pickup", "length": 5.6, "width": 2, "height": 2.3, "speedFactor": 0.9, "accel": 1.8, "brake": 3, "share": 16},
+      "taxi": {"label": "taxi", "model": "pickup", "length": 4.6, "width": 1.8, "height": 1.5, "speedFactor": 1, "accel": 2.4, "brake": 3.2, "share": 10},
+      "moto": {"label": "moto", "model": "pickup", "length": 2.2, "width": 0.8, "height": 1.3, "speedFactor": 1.1, "accel": 3.4, "brake": 3.6, "share": 8},
+      "poids-lourd": {"label": "poids lourd", "model": "camion", "length": 11, "width": 2.5, "height": 3.8, "speedFactor": 0.8, "accel": 1.1, "brake": 2.6, "share": 4},
+      "secours": {"label": "véhicule de secours", "model": "pickup", "length": 6, "width": 2.1, "height": 2.6, "speedFactor": 1.2, "accel": 2.6, "brake": 3.4, "share": 0},
+      "depanneuse": {"label": "dépanneuse", "model": "camion", "length": 7.5, "width": 2.4, "height": 2.8, "speedFactor": 0.9, "accel": 1.5, "brake": 2.8, "share": 0}
+    },
+    "signals": {
+      "note": "Deux phases par carrefour (axe nord-sud, axe est-ouest). Le décalage d’un feu suit sa position : une rue entière passe au vert en cascade à la vitesse de l’onde verte.",
+      "cycleSeconds": 60,
+      "amberSeconds": 3,
+      "allRedSeconds": 2,
+      "amberMarginSeconds": 1,
+      "comfortBrake": 3,
+      "waveSpeed": 8,
+      "walkClearSeconds": 5,
+      "headSetbackMeters": 1
+    },
+    "junction": {
+      "setbackMarginMeters": 1,
+      "deadEndSetbackMeters": 2,
+      "gapAcceptSeconds": 4,
+      "creepSpeed": 1,
+      "deadlockSeconds": 2,
+      "lookMarginMeters": 2,
+      "turnShares": {"tout-droit": 60, "droite": 20, "gauche": 20},
+      "indicatorMeters": 30
+    },
+    "crossings": {
+      "halfDepthMeters": 1.5,
+      "stopBeforeMeters": 1,
+      "kerbMarginMeters": 0.5
+    },
+    "parking": {
+      "note": "Créneau le long du trottoir, épi et bataille dans les parkings. Pendant la manœuvre le véhicule bloque sa voie, comme dans la rue.",
+      "seekChance": 0.12,
+      "initialOccupancy": 0.55,
+      "dwellSeconds": [120, 900],
+      "manoeuvreSeconds": {"créneau": 8, "épi": 4, "bataille": 5, "parking": 3},
+      "noParkingNearCrossingMeters": 5,
+      "noParkingNearJunctionMeters": 5,
+      "noParkingNearBusStopMeters": 15,
+      "placeLengthMeters": 6,
+      "kerbInsetMeters": 1.1,
+      "pullOutGapSeconds": 3
+    },
+    "accidents": {
+      "note": "Accrochage : constat amiable sur place. Accident grave : appel, arrivée des secours par la route, intervention, dépannage. La voie reste coupée tant que les véhicules sont là ; ceux qui arrivent évitent la rue coupée.",
+      "perVehicleHour": 0.02,
+      "seriousShare": 0.3,
+      "rearEndMeters": 12,
+      "constatSeconds": 180,
+      "callSeconds": 20,
+      "maxResponseSeconds": 240,
+      "arrivalMeters": 40,
+      "interventionSeconds": 150,
+      "towSeconds": 90,
+      "jamVehicles": 3,
+      "honkSeconds": 25
+    },
+    "weather": {
+      "note": "Par type de temps (islesLivingWorldV1.json, weatherTypes) : part de la vitesse gardée et part de l’adhérence (freinage, donc distances de sécurité plus longues).",
+      "clair": {"speed": 1, "grip": 1},
+      "canicule": {"speed": 1, "grip": 1},
+      "pluie": {"speed": 0.85, "grip": 0.75},
+      "orage": {"speed": 0.75, "grip": 0.7},
+      "brouillard": {"speed": 0.6, "grip": 0.95},
+      "neige": {"speed": 0.55, "grip": 0.45},
+      "blizzard": {"speed": 0.35, "grip": 0.4},
+      "tempete-de-sable": {"speed": 0.5, "grip": 0.8},
+      "cendres": {"speed": 0.7, "grip": 0.7},
+      "tempete": {"speed": 0.5, "grip": 0.6}
+    },
+    "density": {
+      "note": "Véhicules en circulation par kilomètre de voie, heure par heure (0 h à 23 h) : creux la nuit, pointes de 8 h et de 18 h.",
+      "perLaneKm": [1, 1, 0.5, 0.5, 1, 2, 4, 8, 11, 8, 6, 6, 8, 7, 6, 6, 8, 10, 11, 8, 5, 4, 3, 2],
+      "maxVehicles": 90
+    },
+    "external": {
+      "note": "Véhicules à horaire (bus, camions de islesTransportV1.ts) : retenus par islesVehicleDelaysStepV1 quand un feu rouge, un passage occupé ou une file est dans leur distance d’arrêt.",
+      "brake": 2.5,
+      "marginMeters": 3,
+      "lateralMeters": 4
+    },
+    "map": {
+      "note": "Lecture des marques de tuile (2 passage piéton, 3 chaussée, 4 route du réseau) par islesTrafficMapV1.ts.",
+      "minRunTiles": 12,
+      "maxWidthTiles": 12,
+      "endMinTiles": 4,
+      "gateMarginTiles": 3,
+      "signalMinWidthMeters": 10,
+      "yieldWidthGapMeters": 2,
+      "parkMinWidthMeters": 10,
+      "speedKmhByWidth": [[0, 20], [6, 30], [14, 50]]
+    }
+  },
+  "sea": {
+    "note": "islesTrafficSeaV1.ts. Heures en heures de jeu (0 à 24), distances en mètres, vitesses en m/s. Rien n’est simulé : la place de chaque bateau est une fonction de l’heure, du temps qu’il fait et de la marée.",
+    "tide": {
+      "note": "Marée semi-diurne : une pleine mer toutes les 12 h 25, marnage plus fort en vive-eau (cycle de 14,77 jours).",
+      "periodHours": 12.42,
+      "meanRangeMeters": 3,
+      "springNeapDays": 14.77,
+      "springFactor": 1.4,
+      "neapFactor": 0.6,
+      "slackHours": 0.5
+    },
+    "seaStates": {
+      "note": "État de la mer par type de temps : 0 calme, 1 agitée, 2 forte, 3 tempête ; visibilité en part de la portée par temps clair.",
+      "clair": {"state": 0, "visibility": 1},
+      "canicule": {"state": 0, "visibility": 0.9},
+      "pluie": {"state": 1, "visibility": 0.7},
+      "brouillard": {"state": 0, "visibility": 0.2},
+      "neige": {"state": 1, "visibility": 0.5},
+      "cendres": {"state": 1, "visibility": 0.4},
+      "tempete-de-sable": {"state": 1, "visibility": 0.3},
+      "orage": {"state": 2, "visibility": 0.5},
+      "blizzard": {"state": 2, "visibility": 0.25},
+      "tempete": {"state": 3, "visibility": 0.35}
+    },
+    "weatherBlockHours": 3,
+    "underKeelMeters": 0.3,
+    "tideWaitHours": 7,
+    "forecastMarginHours": 0.25,
+    "roadsteadMeters": 400,
+    "workRadiusMeters": 120,
+    "daylightHours": [7, 19],
+    "chaseStepSeconds": 10,
+    "route": {"cellMeters": 150, "quayReachMeters": 3000, "marginMeters": 20000, "maxCells": 400000},
+    "boats": {
+      "chalutier": {"label": "chalutier", "model": "bateau", "family": "pêche", "length": 16, "width": 5, "height": 3.5, "speed": 5, "workSpeed": 1.5, "draft": 2.2},
+      "caseyeur": {"label": "caseyeur", "model": "bateau", "family": "pêche", "length": 9, "width": 3.2, "height": 2.4, "speed": 6, "workSpeed": 1, "draft": 1.2},
+      "porte-conteneurs": {"label": "porte-conteneurs", "model": "cargo", "family": "fret", "length": 180, "width": 28, "height": 22, "speed": 7, "workSpeed": 0, "draft": 9},
+      "caboteur": {"label": "caboteur", "model": "cargo", "family": "fret", "length": 70, "width": 12, "height": 12, "speed": 6, "workSpeed": 0, "draft": 4.5},
+      "voilier": {"label": "voilier", "model": "bateau", "family": "plaisance", "length": 11, "width": 3.6, "height": 14, "speed": 3.2, "workSpeed": 0, "draft": 1.9},
+      "vedette-promenade": {"label": "vedette de promenade", "model": "bateau", "family": "plaisance", "length": 18, "width": 5, "height": 4, "speed": 5.5, "workSpeed": 0, "draft": 1.4},
+      "patrouilleur": {"label": "patrouilleur des garde-côtes", "model": "bateau", "family": "garde-côtes", "length": 22, "width": 5.5, "height": 5, "speed": 8, "workSpeed": 14, "draft": 1.8},
+      "go-fast": {"label": "vedette rapide sans feux", "model": "bateau", "family": "contrebande", "length": 10, "width": 2.6, "height": 1.6, "speed": 11, "workSpeed": 16, "draft": 0.7}
+    },
+    "families": {
+      "pêche": {
+        "note": "Départ avant l’aube avec la marée, travail sur le lieu de pêche, retour pour la criée. Reste au port par mer forte.",
+        "departHours": [4, 6], "workHours": [4, 6], "sortieChance": 0.9, "maxSeaState": 1, "needsTide": true, "night": true, "restDays": [6],
+        "weatherSpeed": [1, 0.8, 0.6, 0.4]
+      },
+      "fret": {
+        "note": "Jour et nuit, par presque tous les temps ; attend en rade la marée qui porte son tirant d’eau, et la fin de la tempête.",
+        "everyHours": 8, "berthHours": 1.5, "maxSeaState": 2, "needsTide": true, "night": true, "restDays": [],
+        "weatherSpeed": [1, 0.95, 0.8, 0.5], "fogSpeed": 0.6, "fogBelowVisibility": 0.3
+      },
+      "plaisance": {
+        "note": "De jour et par beau temps seulement : sortie vers une crique, mouillage, retour avant le soir ou dès que le temps se gâte.",
+        "departHours": [9, 15], "workHours": [1, 3], "sortieChance": 0.6, "tourEveryHours": 2, "tourHours": [10, 18], "tourStopHours": 0.3, "maxSeaState": 0, "minVisibility": 0.6, "needsTide": true, "night": false, "restDays": [],
+        "weatherSpeed": [1, 0.8, 0.6, 0.4]
+      },
+      "garde-côtes": {
+        "note": "Rondes de jour comme de nuit, sauf en tempête. Détecte au radar (portée réduite par la brume), poursuit, arraisonne et ramène au port.",
+        "patrolEveryHours": 6, "stationHours": 1, "sectors": 3, "maxSeaState": 2, "needsTide": false, "night": true, "restDays": [],
+        "radarMeters": 2500, "catchMeters": 40, "boardingSeconds": 600, "maxChaseSeconds": 1800,
+        "weatherSpeed": [1, 0.9, 0.75, 0.5]
+      },
+      "contrebande": {
+        "note": "De nuit, de préférence par brume ou sous la pluie ; feux éteints, vers une crique jamais vers un port. Fuit vers le large dès qu’elle est repérée et renonce par mer forte.",
+        "departHours": [23, 26], "dropHours": 0.25, "maxSeaState": 1, "needsTide": false, "night": true, "restDays": [],
+        "runChance": 0.6, "badWeatherChance": 0.95, "badWeatherBelowVisibility": 0.75,
+        "weatherSpeed": [1, 0.85, 0.6, 0.4]
+      }
+    },
+    "ports": {
+      "note": "Ports par identifiant de zone (islesArchipelagoV1.json). `depth` : sonde du port au zéro des cartes (plus basse mer) ; un bateau entre ou sort quand la sonde plus la hauteur de marée dépasse son tirant d’eau plus le pied de pilote.",
+      "13.1": {"kind": "port de pêche", "depth": 1.4},
+      "3.3": {"kind": "port de pêche et de cabotage", "depth": 3.2},
+      "4.2": {"kind": "port de pêche et garde-côtes", "depth": 3.5},
+      "7.4": {"kind": "abri de pêche", "depth": 1.2},
+      "11.1": {"kind": "port de pêche et de plaisance", "depth": 2.5},
+      "12.2": {"kind": "ponton de bayou", "depth": 0.8},
+      "5.2": {"kind": "port de commerce", "depth": 8.2},
+      "5.7": {"kind": "terminal à conteneurs", "depth": 8.4},
+      "4.12": {"kind": "marina", "depth": 2},
+      "8.4": {"kind": "embarcadère privé", "depth": 1.8},
+      "6.4": {"kind": "jetée de promenade", "depth": 2},
+      "5.9": {"kind": "station des garde-côtes", "depth": 3},
+      "9.7": {"kind": "comptoir", "depth": 1.5},
+      "5.10": {"kind": "crique", "depth": 1},
+      "5.6": {"kind": "crique", "depth": 1},
+      "9.6": {"kind": "crique", "depth": 1}
+    },
+    "fleet": [
+      {"id": "peche-northwick", "boat": "chalutier", "count": 3, "home": "13.1", "offshoreMeters": 4200, "spreadDegrees": 70},
+      {"id": "peche-vieux-port", "boat": "caseyeur", "count": 2, "home": "3.3", "offshoreMeters": 1800, "spreadDegrees": 80},
+      {"id": "peche-old-harbor", "boat": "chalutier", "count": 3, "home": "4.2", "offshoreMeters": 5000, "spreadDegrees": 60},
+      {"id": "peche-highland", "boat": "caseyeur", "count": 2, "home": "7.4", "offshoreMeters": 1500, "spreadDegrees": 90},
+      {"id": "peche-solana", "boat": "caseyeur", "count": 2, "home": "11.1", "offshoreMeters": 2200, "spreadDegrees": 70},
+      {"id": "fret-conteneurs", "boat": "porte-conteneurs", "count": 2, "home": "5.7", "to": "large", "offshoreMeters": 9000, "spreadDegrees": 30},
+      {"id": "fret-cabotage", "boat": "caboteur", "count": 2, "home": "5.2", "to": "3.3"},
+      {"id": "fret-plateformes", "boat": "caboteur", "count": 1, "home": "5.2", "to": "sea:sable-7"},
+      {"id": "plaisance-richou", "boat": "voilier", "count": 4, "home": "4.12", "offshoreMeters": 2000, "spreadDegrees": 120},
+      {"id": "plaisance-solana", "boat": "voilier", "count": 3, "home": "11.1", "offshoreMeters": 1800, "spreadDegrees": 110},
+      {"id": "plaisance-halcyon", "boat": "voilier", "count": 1, "home": "8.4", "offshoreMeters": 1500, "spreadDegrees": 90},
+      {"id": "promenade-gull-pier", "boat": "vedette-promenade", "count": 1, "home": "6.4", "tour": true, "offshoreMeters": 2500, "spreadDegrees": 60},
+      {"id": "garde-cotes-phare", "boat": "patrouilleur", "count": 1, "home": "5.9", "offshoreMeters": 5000, "spreadDegrees": 140},
+      {"id": "garde-cotes-calder", "boat": "patrouilleur", "count": 1, "home": "4.2", "offshoreMeters": 5000, "spreadDegrees": 140},
+      {"id": "contrebande-hangar", "boat": "go-fast", "count": 1, "home": "large", "to": "5.10", "offshoreMeters": 8000, "spreadDegrees": 40},
+      {"id": "contrebande-barrieres", "boat": "go-fast", "count": 1, "home": "large", "to": "5.6", "offshoreMeters": 8000, "spreadDegrees": 40}
+    ]
+  }
+}
