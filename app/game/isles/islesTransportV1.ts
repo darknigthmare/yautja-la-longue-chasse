@@ -350,10 +350,12 @@ function vehicleOnLine(tuning: IslesTransportTuningV1, line: IslesTransportLineV
   }
   const at = held ? leg.from : leg.to;
   // Traffic keeps to the right: a road vehicle rides to the right of the line of its road, and stops at that kerb.
-  // The side follows the heading, so the turn made at a terminus carries the vehicle over to the other lane.
+  // The side follows the heading, so the turn made at a terminus carries the vehicle over to the other lane. With y up and
+  // the heading (sin yaw, cos yaw), the right of the driver is (-cos yaw, sin yaw) (ISLES-VIE-B: checked on screen; the
+  // sign was the left before).
   const heading = yaw - (leg.reverse && moving ? Math.PI : 0), right = line.cls === "route" ? tuning.keepRightMeters : 0;
   return {id: line.id + "#" + (number + 1), lineId: line.id, kind: line.kind, cls: line.cls,
-    x: point.x + Math.cos(heading) * right, y: floorHeight(tuning, line, leg, done, point.y), z: point.z - Math.sin(heading) * right, yaw: wrapAngle(yaw), speed,
+    x: point.x - Math.cos(heading) * right, y: floorHeight(tuning, line, leg, done, point.y), z: point.z + Math.sin(heading) * right, yaw: wrapAngle(yaw), speed,
     stopped: !moving, stopId: moving ? null : line.stopIds[at], nextStopId: line.stopIds[moving || held ? leg.to : next.to],
     length: spec.length, width: spec.width, height: spec.height, reverse: leg.reverse && moving};
 }
@@ -363,7 +365,7 @@ function vehicleOnLine(tuning: IslesTransportTuningV1, line: IslesTransportLineV
 export function islesVehicleLinePointV1(vehicle: IslesVehicleV1, keepRightMeters: number): {x: number; z: number} {
   if (vehicle.cls !== "route") return {x: vehicle.x, z: vehicle.z};
   const heading = vehicle.yaw - (vehicle.reverse ? Math.PI : 0);
-  return {x: vehicle.x - Math.cos(heading) * keepRightMeters, z: vehicle.z + Math.sin(heading) * keepRightMeters};
+  return {x: vehicle.x + Math.cos(heading) * keepRightMeters, z: vehicle.z - Math.sin(heading) * keepRightMeters};
 }
 
 /** How late a vehicle runs on its timetable (`seconds`, negative when early), and how fast that changes (`rate`, seconds of delay

@@ -1,42 +1,42 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-13T01:20:00Z",
-  "baseCommit": "249ba52f149c2553386f4bc0dd7c98f29aa26395",
-  "sourceCommit": "0997c9aa43817d1c88521ee73ac04290e7580b50",
-  "sourceTree": "e723b53a937b9afd066398e6dea6a21bb634bbd1",
+  "admittedAtUtc": "2026-12-13T12:27:00Z",
+  "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
+  "sourceCommit": "621cdfc66e406e4d2be3f36899ddb391e585ead3",
+  "sourceTree": "249f279962bd4254c4d3090f8959bc5e0e3075e7",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 8998,
-    "entryBytes": 3613926243,
-    "bytes": 1739875,
-    "sha256": "2d90d394fadd8f924b48bc121f625173f1a318e8c8f28e3488b839121dba2fdd",
-    "gitBlob": "5bbaf4906c4537814249e5e33990809992875ed7"
+    "files": 9035,
+    "entryBytes": 3614989214,
+    "bytes": 1746295,
+    "sha256": "59945798c33f45f156c99a992f1c8656ec04185b7254d580f6c83eb9506cfd11",
+    "gitBlob": "ef2b0cbe483dbd73258053d5ec5417fe0faa5af4"
   },
   "officialProduction": {
-    "workflowRunId": 49048972907,
-    "jobId": 150873163352,
-    "artifactId": 16649220513,
+    "workflowRunId": 49108179350,
+    "jobId": 151061560386,
+    "artifactId": 16674037957,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0997c9aa/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described d390021b"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-621cdfc6/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described eba112df"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "d390021ba6923c89ca5cb069a3c6564c1e3045ba",
-    "inventoryGitBlob": "e1cfcf4100086728f765f575c145cc0702db2484",
-    "changedRows": 8,
-    "unchangedRows": 8990,
+    "admittedSource": "eba112df64c1617bda64f6accaaf34cdee9db610",
+    "inventoryGitBlob": "2f6be27498c6d0ff7303a236112593b37a89928a",
+    "changedRows": 3,
+    "unchangedRows": 9032,
     "added": 0,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-d390021b/",
-  "sourceChanges": "On top of d390021b: 249ba52f (admission of the d390021b inventory, QA files only), a250d6c6 (The Isles: the bare tiles of a pedestrian crossing can be walked, first-person aiming tests each target at its drawn height, the native projector test measures the foot in world space, the vocal recipe waits for model downloads before leaving) and 0997c9aa (Reserve capture catalogue aligned on the 77 animals and 62 kinds of people of the archipelago, with its test totals). 8 inventory rows change and none is new.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-eba112df/",
+  "sourceChanges": "Admits the three multiclient QA scripts made robust to slow frames (optics flash retry after a proven miss, clock replay queued after the next live clock). 0 inventory rows are new, 3 change, 0 are removed.",
   "targetedGameplayEvidence": {
-    "status": "NODE_TESTS_RUN_LOCALLY",
-    "note": "Run locally in a sparse checkout of 0997c9aa: every tests/isles-*.mjs file passes except three that read files absent from the sparse checkout; tests/phg-crossbolt-projector-native-v280 and the Reserve capture catalogue, availability and expedition suites pass; the other Reserve suites that fail do so on files absent from the sparse checkout; tsc --noEmit reports only three modules absent from the sparse checkout. No browser run was made for these two commits: first-person aiming on soft ground was not observed. The global CI of the publishing head remains the gate."
+    "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
+    "note": "CI artifact asset-raccords-runtime-621cdfc66e406e4d2be3f36899ddb391e585ead3 from the official runtime candidate job."
   },
   "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
   "globalQualification": {

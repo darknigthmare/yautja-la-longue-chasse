@@ -1,11 +1,12 @@
 /** Observational browser instrumentation, installed before the unchanged fixture.
  * No synthetic input, packet/clock rewrite, retry, extra animation loop or product
- * state mutation. All buffers and the optional telemetry observations are bounded. */
+ * state mutation. All buffers and the optional telemetry observations are bounded.
+ * An optics witness only reports a pulse consumed unrendered; any new public press is the caller's. */
 export function installIslesRuntimeObserverV272({label}) {
   const limits={updates:1200,network:4096,events:256,marks:128,errors:32};
   const trace={label,timeOrigin:performance.timeOrigin,limits,updates:[],network:[],events:[],marks:[],errors:[],dropped:{},overhead:{}};
   let serial=0,lastUpdate=-Infinity,lastRender=-Infinity,lastGame=null,renderGeneration=0,renderIndex=0,phase='loading',opticsArm=null,voicesArm=null;
-  const observations=new Map(),voiceObservations=new Map();
+  const observations=new Map(),voiceObservations=new Map(),missedOptics=[];
   const push=(kind,value)=>{const list=trace[kind];list.push({index:++serial,...value});if(list.length>limits[kind]){list.shift();trace.dropped[kind]=(trace.dropped[kind]??0)+1;}};
   const measure=(kind,start)=>{const ms=performance.now()-start,v=trace.overhead[kind]??{count:0,totalMs:0,maxMs:0};v.count++;v.totalMs+=ms;v.maxMs=Math.max(v.maxMs,ms);trace.overhead[kind]=v;};
   const clock=()=>{const now=performance.now();return{nowMs:now,epochMs:performance.timeOrigin+now,wallMs:Date.now()};};
@@ -39,7 +40,11 @@ export function installIslesRuntimeObserverV272({label}) {
       const start=performance.now();let info=null,before=null,at=null;
       try{info=decode(message.data);if(info){at=clock();before=bridge();}}catch(error){fault(error);}
       measure('beforeReceiveObservation',start);
-      try{return handler.call(this,message);}finally{const afterStart=performance.now();if(info)try{push('network',{direction:'received',socket:this.__traceSocketV272,phase,...at,...info,before,after:bridge()});}catch(error){fault(error);}measure('afterReceiveObservation',afterStart);}
+      try{return handler.call(this,message);}finally{const afterStart=performance.now();if(info)try{const after=bridge();push('network',{direction:'received',socket:this.__traceSocketV272,phase,...at,...info,before,after});
+        // Remember the flash token accepted by the store for an armed optics witness, so a
+        // completed render can tell an unrendered (consumed) pulse from one not yet received.
+        if(opticsArm&&opticsArm.target==='remote'&&info.event==='presentation'){const token=after?.views?.find(item=>item.view?.maskFlashAt!=null&&item.view.maskFlashAt!==opticsArm.previousToken)?.view.maskFlashAt;if(token!=null)opticsArm.receivedToken??=token;}
+      }catch(error){fault(error);}measure('afterReceiveObservation',afterStart);}
     }:handler);}
     send(data){const result=super.send(data),start=performance.now();try{const info=decode(data);if(info)push('network',{direction:'sent',socket:this.__traceSocketV272,phase,...clock(),...info,local:bridge()});}catch(error){fault(error);}measure('send',start);return result;}
   };
@@ -58,8 +63,12 @@ export function installIslesRuntimeObserverV272({label}) {
         if(opticsArm&&!observations.has(opticsArm.name)){
           const v=current.native.find(item=>opticsArm.target==='local'?item.id==='me':item.id.startsWith('remote:'));
           if(v&&v.cloaked>.9&&v.optics>0&&v.opticsTexture&&v.maskFlashAt>=0&&v.maskFlashAt!==opticsArm.previousFlashAt){
-            observations.set(opticsArm.name,{name:opticsArm.name,state:current,visual:v});opticsArm=null;
+            observations.set(opticsArm.name,{name:opticsArm.name,state:current,visual:v,attempt:opticsArm.attempt});opticsArm=null;
           }
+          // The remote pulse lives YAUTJA_MASK_FLASH_DURATION_V267 of observer wall time and is
+          // consumed permanently once expired. A completed render after its receipt that shows
+          // no pulse proves this attempt can no longer be observed (frames slower than the pulse).
+          else if(v&&opticsArm.receivedToken!=null&&v.maskFlashAt<0){missedOptics.push({name:opticsArm.name,attempt:opticsArm.attempt,token:opticsArm.receivedToken,state:current,visual:v});opticsArm=null;}
         }
         if(voicesArm&&!voiceObservations.has(voicesArm.name)){
           const age=value=>Number.isFinite(value)&&value>=0;
@@ -102,12 +111,14 @@ export function installIslesRuntimeObserverV272({label}) {
   for(const name of ['focus','blur','focusin','focusout','visibilitychange','webglcontextlost','webglcontextrestored'])window.addEventListener(name,event=>{try{push('events',{...clock(),phase,event:name,target:element(event.target),hidden:document.hidden,hasFocus:document.hasFocus(),state:state()});}catch(error){fault(error);}},true);
   window.__islesRuntimeTraceV272={
     mark(name,detail={}){phase=name;push('marks',{...clock(),name,detail,state:state()});return{phase,...clock()};},
-    armOptics(name,target){if(observations.size>=2)return false;const v=state()?.native.find(item=>target==='local'?item.id==='me':item.id.startsWith('remote:'));opticsArm={name,target,previousFlashAt:v?.maskFlashAt??-100};return true;},
+    armOptics(name,target){if(observations.size>=2||observations.has(name)||missedOptics.length>=16)return false;const current=state(),v=current?.native.find(item=>target==='local'?item.id==='me':item.id.startsWith('remote:'));
+      opticsArm={name,target,attempt:missedOptics.filter(item=>item.name===name).length+1,previousFlashAt:v?.maskFlashAt??-100,previousToken:current?.views.find(item=>item.view)?.view.maskFlashAt??null,receivedToken:null};return true;},
+    missedOptics:name=>missedOptics.filter(item=>item.name===name).length,
     armVoices(name,localCue,remoteCue){const current=state();if(!current||voiceObservations.size>=2||voiceObservations.has(name))return false;voicesArm={name,localCue,remoteCue,afterIndex:serial,remoteStarted:current.audio.started,armedAt:clock()};return true;},
     observedOptics:()=>[...observations.keys()],
     observedVoices:()=>[...voiceObservations.keys()],
     voiceObservations:()=>[...voiceObservations.values()],
-    report:()=>({...trace,phase,lastUpdate,lastRender,renderGeneration,renderIndex,optics:[...observations.values()],voices:[...voiceObservations.values()]}),
+    report:()=>({...trace,phase,lastUpdate,lastRender,renderGeneration,renderIndex,optics:[...observations.values()],missedOptics,voices:[...voiceObservations.values()]}),
     lastObservedUpdate:()=>trace.updates.at(-1)??null,
     observations:()=>[...observations.values()],
     snapshot:state,

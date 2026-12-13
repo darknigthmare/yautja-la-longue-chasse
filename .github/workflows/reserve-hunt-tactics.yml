@@ -501,6 +501,8 @@ jobs:
         id: dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Typecheck the existing global project
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: |
           mkdir -p outputs/reserve-hunt-typecheck
           npm run typecheck -- --pretty false 2>&1 | tee outputs/reserve-hunt-typecheck/typecheck.log

@@ -1,0 +1,525 @@
+{
+  "schema": 1,
+  "date": "2026-11-28",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "viewport": "1280 × 720",
+  "places": [
+    {
+      "id": "9.1",
+      "label": "Verdant",
+      "fps": 9.9,
+      "frameMs": {
+        "median": 100,
+        "p95": 117
+      },
+      "perFrameMs": {
+        "render": 3.54,
+        "simulate": 1.55,
+        "people": 0.21,
+        "fauna": 0.07,
+        "vehicles": 0.1,
+        "hunt": 0,
+        "support": 0.02,
+        "road": 0.02,
+        "residents": 0.02
+      },
+      "simulatedMinute": {
+        "wallMs": 424,
+        "perStepMs": 0.118,
+        "shares": {
+          "people": "10 %",
+          "fauna": "6 %",
+          "vehicles": "6 %"
+        }
+      },
+      "scene": {
+        "zones": 49,
+        "terrainTriangles": 94310,
+        "instances": 4235,
+        "drawCalls": 38,
+        "modelsReady": 0,
+        "lodZones": 40,
+        "loadedTriangles": 129430,
+        "renderTriangles": 77880,
+        "nightLights": 0,
+        "hunterReady": true,
+        "hunterMissing": 54,
+        "nativeSupportReady": 0,
+        "nativeSupportMissing": 0,
+        "houndReady": false,
+        "nativeRemoteReady": 0,
+        "nativeRemoteMissing": 0,
+        "nativePool": {
+          "slots": 0,
+          "ready": 0,
+          "running": 0,
+          "failed": 0,
+          "maximum": 9,
+          "completedCount": 0,
+          "disposedCount": 0
+        },
+        "resources": {
+          "closed": false,
+          "scopes": 54,
+          "resources": 262,
+          "liveByKind": {
+            "object": 140,
+            "geometry": 85,
+            "material": 32,
+            "texture": 3,
+            "target": 1,
+            "other": 1
+          },
+          "disposedByKind": {}
+        }
+      },
+      "living": {
+        "people": 0,
+        "animals": 6,
+        "vehicles": 0
+      },
+      "heapMb": 166
+    },
+    {
+      "id": "4.3",
+      "label": "Calder Midtown",
+      "fps": 3.4,
+      "frameMs": {
+        "median": 283,
+        "p95": 450
+      },
+      "perFrameMs": {
+        "render": 11.93,
+        "simulate": 18.65,
+        "people": 4.36,
+        "fauna": 0.81,
+        "vehicles": 2.07,
+        "hunt": 0,
+        "support": 0.48,
+        "road": 1.39,
+        "residents": 0.06
+      },
+      "simulatedMinute": {
+        "wallMs": 2677,
+        "perStepMs": 0.737,
+        "shares": {
+          "people": "25 %",
+          "fauna": "4 %",
+          "vehicles": "11 %"
+        }
+      },
+      "scene": {
+        "zones": 49,
+        "terrainTriangles": 89610,
+        "instances": 632,
+        "drawCalls": 583,
+        "modelsReady": 125,
+        "lodZones": 40,
+        "loadedTriangles": 1125802,
+        "renderTriangles": 1345086,
+        "nightLights": 84850,
+        "hunterReady": true,
+        "hunterMissing": 54,
+        "nativeSupportReady": 0,
+        "nativeSupportMissing": 0,
+        "houndReady": false,
+        "nativeRemoteReady": 0,
+        "nativeRemoteMissing": 0,
+        "nativePool": {
+          "slots": 0,
+          "ready": 0,
+          "running": 0,
+          "failed": 0,
+          "maximum": 9,
+          "completedCount": 0,
+          "disposedCount": 0
+        },
+        "resources": {
+          "closed": false,
+          "scopes": 208,
+          "resources": 4405,
+          "liveByKind": {
+            "object": 2459,
+            "geometry": 1211,
+            "material": 708,
+            "texture": 10,
+            "target": 1,
+            "other": 1,
+            "skeleton": 9,
+            "image": 6
+          },
+          "disposedByKind": {
+            "object": 490,
+            "geometry": 311,
+            "material": 171
+          }
+        }
+      },
+      "living": {
+        "people": 38,
+        "animals": 35,
+        "vehicles": 1
+      },
+      "heapMb": 255
+    },
+    {
+      "id": "4.1",
+      "label": "Calder Downtown",
+      "fps": 3.3,
+      "frameMs": {
+        "median": 317,
+        "p95": 333
+      },
+      "perFrameMs": {
+        "render": 8.78,
+        "simulate": 18.95,
+        "people": 2.55,
+        "fauna": 2.43,
+        "vehicles": 1.7,
+        "hunt": 0,
+        "support": 0.46,
+        "road": 1.08,
+        "residents": 0.04
+      },
+      "simulatedMinute": {
+        "wallMs": 3386,
+        "perStepMs": 0.933,
+        "shares": {
+          "people": "15 %",
+          "fauna": "13 %",
+          "vehicles": "9 %"
+        }
+      },
+      "scene": {
+        "zones": 49,
+        "terrainTriangles": 89812,
+        "instances": 743,
+        "drawCalls": 528,
+        "modelsReady": 178,
+        "lodZones": 40,
+        "loadedTriangles": 1161524,
+        "renderTriangles": 1423346,
+        "nightLights": 87702,
+        "hunterReady": true,
+        "hunterMissing": 54,
+        "nativeSupportReady": 0,
+        "nativeSupportMissing": 0,
+        "houndReady": false,
+        "nativeRemoteReady": 0,
+        "nativeRemoteMissing": 0,
+        "nativePool": {
+          "slots": 0,
+          "ready": 0,
+          "running": 0,
+          "failed": 0,
+          "maximum": 9,
+          "completedCount": 0,
+          "disposedCount": 0
+        },
+        "resources": {
+          "closed": false,
+          "scopes": 240,
+          "resources": 4615,
+          "liveByKind": {
+            "object": 2521,
+            "geometry": 1322,
+            "material": 750,
+            "texture": 10,
+            "target": 1,
+            "other": 1,
+            "skeleton": 4,
+            "image": 6
+          },
+          "disposedByKind": {
+            "object": 2060,
+            "geometry": 1036,
+            "material": 602,
+            "skeleton": 7
+          }
+        }
+      },
+      "living": {
+        "people": 42,
+        "animals": 40,
+        "vehicles": 3
+      },
+      "heapMb": 345
+    },
+    {
+      "id": "2.1",
+      "label": "Hollowpine foret",
+      "fps": 6.9,
+      "frameMs": {
+        "median": 150,
+        "p95": 200
+      },
+      "perFrameMs": {
+        "render": 7.72,
+        "simulate": 6.81,
+        "people": 1.29,
+        "fauna": 0.29,
+        "vehicles": 0.11,
+        "hunt": 0,
+        "support": 0.29,
+        "road": 0.05,
+        "residents": 0.04
+      },
+      "simulatedMinute": {
+        "wallMs": 1433,
+        "perStepMs": 0.396,
+        "shares": {
+          "people": "23 %",
+          "fauna": "3 %",
+          "vehicles": "1 %"
+        }
+      },
+      "scene": {
+        "zones": 49,
+        "terrainTriangles": 73074,
+        "instances": 8267,
+        "drawCalls": 425,
+        "modelsReady": 187,
+        "lodZones": 40,
+        "loadedTriangles": 155462,
+        "renderTriangles": 254312,
+        "nightLights": 212,
+        "hunterReady": true,
+        "hunterMissing": 54,
+        "nativeSupportReady": 0,
+        "nativeSupportMissing": 0,
+        "houndReady": false,
+        "nativeRemoteReady": 0,
+        "nativeRemoteMissing": 0,
+        "nativePool": {
+          "slots": 0,
+          "ready": 0,
+          "running": 0,
+          "failed": 0,
+          "maximum": 9,
+          "completedCount": 0,
+          "disposedCount": 0
+        },
+        "resources": {
+          "closed": false,
+          "scopes": 83,
+          "resources": 1356,
+          "liveByKind": {
+            "object": 788,
+            "geometry": 305,
+            "material": 236,
+            "texture": 10,
+            "target": 1,
+            "other": 1,
+            "skeleton": 9,
+            "image": 6
+          },
+          "disposedByKind": {
+            "object": 4502,
+            "geometry": 2338,
+            "material": 1310,
+            "skeleton": 9
+          }
+        }
+      },
+      "living": {
+        "people": 30,
+        "animals": 12,
+        "vehicles": 0
+      },
+      "heapMb": 232
+    },
+    {
+      "id": "14.1",
+      "label": "Tallgrass savane",
+      "fps": 7.6,
+      "frameMs": {
+        "median": 133,
+        "p95": 150
+      },
+      "perFrameMs": {
+        "render": 4.53,
+        "simulate": 3.15,
+        "people": 0.35,
+        "fauna": 0.34,
+        "vehicles": 0.11,
+        "hunt": 0,
+        "support": 0.05,
+        "road": 0.03,
+        "residents": 0.01
+      },
+      "simulatedMinute": {
+        "wallMs": 1008,
+        "perStepMs": 0.279,
+        "shares": {
+          "people": "12 %",
+          "fauna": "14 %",
+          "vehicles": "3 %"
+        }
+      },
+      "scene": {
+        "zones": 49,
+        "terrainTriangles": 64882,
+        "instances": 5836,
+        "drawCalls": 114,
+        "modelsReady": 187,
+        "lodZones": 40,
+        "loadedTriangles": 164162,
+        "renderTriangles": 156018,
+        "nightLights": 0,
+        "hunterReady": true,
+        "hunterMissing": 54,
+        "nativeSupportReady": 0,
+        "nativeSupportMissing": 0,
+        "houndReady": false,
+        "nativeRemoteReady": 0,
+        "nativeRemoteMissing": 0,
+        "nativePool": {
+          "slots": 0,
+          "ready": 0,
+          "running": 0,
+          "failed": 0,
+          "maximum": 9,
+          "completedCount": 0,
+          "disposedCount": 0
+        },
+        "resources": {
+          "closed": false,
+          "scopes": 70,
+          "resources": 740,
+          "liveByKind": {
+            "object": 416,
+            "geometry": 194,
+            "material": 110,
+            "texture": 10,
+            "target": 1,
+            "other": 1,
+            "skeleton": 2,
+            "image": 6
+          },
+          "disposedByKind": {
+            "object": 5213,
+            "geometry": 2625,
+            "material": 1498,
+            "skeleton": 16
+          }
+        }
+      },
+      "living": {
+        "people": 3,
+        "animals": 16,
+        "vehicles": 0
+      },
+      "heapMb": 265
+    },
+    {
+      "id": "10.2",
+      "label": "Shallows mer",
+      "fps": 7.3,
+      "frameMs": {
+        "median": 133,
+        "p95": 167
+      },
+      "perFrameMs": {
+        "render": 3.52,
+        "simulate": 3.62,
+        "people": 0.5,
+        "fauna": 0.42,
+        "vehicles": 0.07,
+        "hunt": 0,
+        "support": 0.05,
+        "road": 0.02,
+        "residents": 0.01
+      },
+      "simulatedMinute": {
+        "wallMs": 502,
+        "perStepMs": 0.139,
+        "shares": {
+          "people": "11 %",
+          "fauna": "21 %",
+          "vehicles": "2 %"
+        }
+      },
+      "scene": {
+        "zones": 49,
+        "terrainTriangles": 56998,
+        "instances": 484,
+        "drawCalls": 22,
+        "modelsReady": 191,
+        "lodZones": 40,
+        "loadedTriangles": 74422,
+        "renderTriangles": 46280,
+        "nightLights": 0,
+        "hunterReady": true,
+        "hunterMissing": 54,
+        "nativeSupportReady": 0,
+        "nativeSupportMissing": 0,
+        "houndReady": false,
+        "nativeRemoteReady": 0,
+        "nativeRemoteMissing": 0,
+        "nativePool": {
+          "slots": 0,
+          "ready": 0,
+          "running": 0,
+          "failed": 0,
+          "maximum": 9,
+          "completedCount": 0,
+          "disposedCount": 0
+        },
+        "resources": {
+          "closed": false,
+          "scopes": 58,
+          "resources": 451,
+          "liveByKind": {
+            "object": 243,
+            "geometry": 109,
+            "material": 73,
+            "texture": 12,
+            "target": 1,
+            "other": 1,
+            "skeleton": 4,
+            "image": 8
+          },
+          "disposedByKind": {
+            "object": 5633,
+            "geometry": 2781,
+            "material": 1545,
+            "skeleton": 19
+          }
+        }
+      },
+      "living": {
+        "people": 0,
+        "animals": 6,
+        "vehicles": 0
+      },
+      "heapMb": 301
+    }
+  ],
+  "captures": [
+    {
+      "file": "9.1-verdant.png",
+      "sha256": "b03ab7f420238409974dab7dc4c8ac594d731c360ce0760c71923d33f30e3d01"
+    },
+    {
+      "file": "4.3-calder-midtown.png",
+      "sha256": "3020e7e2c9237e7adc994dbd76cede3e479d4f933a60b6b095c41482a8347114"
+    },
+    {
+      "file": "4.1-calder-downtown.png",
+      "sha256": "05b0cb44383546114ad0cd8b47135f1c3649d1956de54a23b89c10ae60574a62"
+    },
+    {
+      "file": "2.1-hollowpine-foret.png",
+      "sha256": "c7b73d26ff56c54a9e01409a8de45e6a360aa6038247c2929b18f2c6dd600ff5"
+    },
+    {
+      "file": "14.1-tallgrass-savane.png",
+      "sha256": "021f82ed48503f2fb360c7c5c0ba47a9a569da0a5b2686b5b5ee0360691be642"
+    },
+    {
+      "file": "10.2-shallows-mer.png",
+      "sha256": "a36ebcae8bc9ce2487d2ada280b0ea48068836225a7bdac77aa11586134db32f"
+    }
+  ],
+  "errors": []
+}

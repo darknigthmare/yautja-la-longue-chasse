@@ -1,0 +1,492 @@
+{
+  "version": 1,
+  "source": "Chantier 2 « level design et vie », réponses 1 à 5, 34 à 40, 42 et 43 (13 décembre 2026). Les lieux réels servent de modèle de relief, de côte et de trame ; aucun nom réel n’apparaît en jeu. Les mesures ont été notées de mémoire, sans accès au réseau pendant la rédaction : à vérifier sur carte (OSM) avant de s’en servir comme cotes exactes.",
+  "references": {
+    "grayhaven": {"place": "Pripiat et la zone d’exclusion de Tchernobyl", "country": "Ukraine", "measures": {"zoneKm2": 2600, "townInhabitants1986": 49000, "blockMeters": [250, 400]}, "relief": "plateau boisé à peine vallonné, cuvette humide, forêt roussie puis repousse", "coast": "rive basse de rivière et bras morts", "grid": "microquartiers de barres autour d’une grande place, larges avenues, port fluvial"},
+    "redmesa": {"place": "Monument Valley", "country": "États-Unis (Arizona, Utah)", "measures": {"butteHeightMeters": 300, "floorAltitudeMeters": 1700, "parkKm2": 370}, "relief": "buttes et mesas de grès à sommet plat, éboulis en jupe, canyons secs, dunes rouges", "coast": "falaise basse de grès et grèves", "grid": "une route droite, un motel, des pistes en éventail"},
+    "hollowpine": {"place": "Hauts sommets des Adirondacks et Lake Placid", "country": "États-Unis (New York)", "measures": {"peakMeters": 1629, "sourceLakeAltitudeMeters": 1317, "villageInhabitants": 2300, "lakeKm2": 8.8}, "relief": "chaîne ancienne arrondie, vallées glaciaires en U, lac d’altitude, piémont agricole", "coast": "côte rocheuse boisée, anses de galets", "grid": "bourg en rue principale ; plaine découpée en sections carrées d’un mille (1609 m) et en quarts de quart de 16 hectares"},
+    "ember": {"place": "Stromboli", "country": "Italie (îles Éoliennes)", "measures": {"peakMeters": 924, "areaKm2": 12.6, "scarWidthMeters": 1000}, "relief": "stratovolcan à pentes régulières, cratère sommital, grande cicatrice de coulées jusqu’à la mer", "coast": "basalte noir, plages de sable noir", "grid": "un vieux port serré au pied du cône, sentiers en lacets"},
+    "calder": {"place": "Île de Hong Kong pour le relief, Manhattan pour la trame", "country": "Chine ; États-Unis", "measures": {"peakMeters": 552, "areaKm2": 79, "blockMeters": [80, 274], "avenueWidthMeters": 30}, "relief": "montagne boisée dominant une plaine bâtie, réservoirs de barrage dans les vallons", "coast": "quais, front de mer remblayé, quelques plages", "grid": "damier d’îlots de 80 m sur 274 m, avenues nord-sud, rues est-ouest, un grand parc"},
+    "steelwater": {"place": "Europoort et Maasvlakte, port de Rotterdam", "country": "Pays-Bas", "measures": {"portLengthKm": 42, "groundAboveSeaMeters": 5, "basinDepthMeters": 24}, "relief": "terre-pleins gagnés sur la mer, parfaitement plats, darses creusées", "coast": "quais droits, digues, îles-barrières de sable", "grid": "darses parallèles, voies ferrées, terminaux de conteneurs en bandes"},
+    "eastbank": {"place": "Coney Island", "country": "États-Unis (New York)", "measures": {"lengthKm": 6.4, "widthKm": 0.8, "boardwalkKm": 4.3}, "relief": "presqu’île basse de sable adossée à des hauteurs", "coast": "longue plage, jetée, promenade en planches", "grid": "rues courtes perpendiculaires au front de mer, grands parkings"},
+    "highland": {"place": "Hoy, archipel des Orcades", "country": "Royaume-Uni (Écosse)", "measures": {"areaKm2": 143, "cliffMeters": 335, "seaStackMeters": 137, "peakMeters": 481}, "relief": "plateau de lande tourbeuse, vallons, falaises de grès rouge, aiguille en mer", "coast": "falaises, grèves de galets, une anse abritée", "grid": "fermes dispersées, lanières de culture entre murets de pierre sèche"},
+    "halcyon-cay": {"place": "Moustique, Grenadines", "country": "Saint-Vincent-et-les-Grenadines", "measures": {"areaKm2": 5.7, "lengthKm": 5, "peakMeters": 150}, "relief": "butte centrale, collines douces, salines", "coast": "plages de sable blanc, récif frangeant, lagon", "grid": "villas isolées reliées par une seule route, un embarcadère"},
+    "verdant": {"place": "Pitons de Sainte-Lucie", "country": "Sainte-Lucie", "measures": {"grandPitonMeters": 798, "petitPitonMeters": 743, "reserveKm2": 29}, "relief": "pitons volcaniques abrupts, gorges, chutes, collines sous la forêt humide", "coast": "anses de sable sombre, pointes rocheuses, embouchure du fleuve", "grid": "un village de pêcheurs, des layons, aucune route droite"},
+    "solana": {"place": "Massif des Calanques, de Marseille à Cassis", "country": "France", "measures": {"lengthKm": 20, "peakMeters": 563, "seaCliffMeters": 394, "tidalRangeMeters": 0.3}, "relief": "crête de calcaire blanc, lapiaz, vallons secs, terrasses de culture", "coast": "calanques étroites, falaises blanches, criques de galets", "grid": "village-port en amphithéâtre, restanques (murets) suivant les courbes de niveau"},
+    "saltmarsh": {"place": "Bassin de l’Atchafalaya", "country": "États-Unis (Louisiane)", "measures": {"areaKm2": 5700, "lengthKm": 225, "groundAboveSeaMeters": 3}, "relief": "levées naturelles, chenaux, bayous, bancs de vase, delta qui avance", "coast": "marais maritime, vasières, pas de plage", "grid": "maisons sur pilotis le long des levées, pontons, une digue-route"},
+    "frost-isle": {"place": "Spitzberg, autour de Longyearbyen", "country": "Norvège (Svalbard)", "measures": {"latitudeDegrees": 78.2, "glacierShare": 0.6, "townInhabitants": 2400}, "relief": "calotte glaciaire, langues de glace, moraines, toundra rase", "coast": "front de glace, grève basse, banquise d’hiver", "grid": "une rue de maisons sur pilotis, station isolée, pistes de motoneige"},
+    "tallgrass": {"place": "Kopjes du Serengeti", "country": "Tanzanie", "measures": {"parkKm2": 14763, "altitudeMeters": [920, 1850], "kopjeHeightMeters": 30}, "relief": "plaine d’herbes sans arbres, chaos de granit isolés (kopjes), rivière saisonnière", "coast": "plage longue et dunes basses", "grid": "pistes de terre, un lodge, un ranch à grands enclos"},
+    "shallows": {"place": "Keys de Floride", "country": "États-Unis (Floride)", "measures": {"arcKm": 290, "islandCount": 1700, "highestMeters": 5.5}, "relief": "cayes de calcaire corallien à fleur d’eau", "coast": "mangrove, lagon, barrière de corail, passes", "grid": "une route de pont en pont, pontons, cabanes"},
+    "ironhook": {"place": "Heligoland", "country": "Allemagne", "measures": {"areaKm2": 1.7, "cliffMeters": 61, "seaStackMeters": 47}, "relief": "table de grès rouge, falaises, terre-plein bas", "coast": "falaises et bassins bétonnés", "grid": "base, abri de sous-marins creusé, piste courte"},
+    "blackrock": {"place": "Alcatraz", "country": "États-Unis (Californie)", "measures": {"areaHectares": 9, "heightMeters": 41, "offshoreKm": 2}, "relief": "rocher unique à sommet arasé", "coast": "falaises basses, un seul débarcadère", "grid": "une prison sur le plateau, un chemin de ronde"}
+  },
+  "geology": {
+    "note": "Formes posées sur l’ancre d’une zone (`at`) ; `offsetKm` et `radiusKm` en km du plan (à multiplier par l’échelle). `height` et `level` en part du sommet de l’île. `angle` en degrés, 0 = est, 90 = sud.",
+    "baseShare": 0.12,
+    "coastRampMeters": 900,
+    "roughShare": 0.05,
+    "forms": {
+      "grayhaven": [
+        {"id": "plateau-des-hauts", "label": "plateau boisé", "geology": "plateau", "form": "mesa", "at": "1N.1", "radiusKm": 0.9, "height": 1, "edge": 0.55},
+        {"id": "cuvette-incident", "label": "cuvette de l’incident", "geology": "cuvette", "form": "level", "at": "1N.3", "radiusKm": 0.5, "level": 0.1, "power": 1.5},
+        {"id": "plaine-ashgrove", "label": "plaine alluviale d’Ashgrove", "geology": "plaine alluviale", "form": "level", "at": "1N.4", "radiusKm": 0.7, "level": 0.04, "power": 1}
+      ],
+      "redmesa": [
+        {"id": "table-rouge", "label": "la Table rouge", "geology": "mesa", "form": "mesa", "at": "1S.1", "radiusKm": 0.55, "height": 1, "edge": 0.78},
+        {"id": "butte-mine", "label": "butte de la mine", "geology": "butte", "form": "mesa", "at": "1S.4", "offsetKm": [0.25, -0.2], "radiusKm": 0.22, "height": 0.7, "edge": 0.7},
+        {"id": "grand-canyon-sec", "label": "canyon sec", "geology": "canyon", "form": "trench", "at": "1S.1", "offsetKm": [0.1, 0.75], "radiusKm": 0.16, "lengthKm": 1.6, "angle": 20, "height": 0.33, "floor": 0.3, "power": 0.6},
+        {"id": "dunes-rouges", "label": "champ de dunes", "geology": "dunes", "form": "dunes", "at": "1S.2", "offsetKm": [-0.4, 0.3], "radiusKm": 0.5, "height": 0.07, "waveMeters": 180, "angle": 30}
+      ],
+      "hollowpine": [
+        {"id": "chaine-hollow", "label": "chaîne du mont Hollow", "geology": "chaîne ancienne", "form": "ridge", "at": "2.2", "radiusKm": 1.1, "lengthKm": 3.2, "angle": 8, "height": 1, "power": 1.4},
+        {"id": "vallee-glaciaire", "label": "vallée glaciaire", "geology": "vallée en U", "form": "trench", "at": "2.2", "offsetKm": [0.3, 0.5], "radiusKm": 0.35, "lengthKm": 1.4, "angle": 80, "height": 0.25, "floor": 0.45, "power": 2},
+        {"id": "plaine-harvest", "label": "plaine de Harvest Flats", "geology": "plaine agricole", "form": "level", "at": "2.7", "radiusKm": 0.9, "level": 0.03, "power": 0.8}
+      ],
+      "ember": [
+        {"id": "cone-ember", "label": "stratovolcan de l’Ember", "geology": "volcan", "form": "cone", "at": "3.1", "radiusKm": 0.85, "height": 1, "power": 1.5, "crater": 0.12, "craterDepth": 0.14},
+        {"id": "cicatrice-coulees", "label": "cicatrice des coulées", "geology": "coulée de lave", "form": "trench", "at": "3.1", "offsetKm": [-0.3, 0.1], "radiusKm": 0.14, "lengthKm": 0.7, "angle": 170, "height": 0.08, "floor": 0.5, "power": 1}
+      ],
+      "calder": [
+        {"id": "mont-calder", "label": "mont Calder", "geology": "massif granitique", "form": "ridge", "at": "4.9", "radiusKm": 0.75, "lengthKm": 1.5, "angle": 0, "height": 1, "power": 1.3},
+        {"id": "collines-est", "label": "collines de l’est", "geology": "collines", "form": "dome", "at": "4.6", "radiusKm": 0.5, "height": 0.43},
+        {"id": "plaine-urbaine", "label": "plaine urbaine", "geology": "plaine côtière", "form": "level", "at": "4.1", "radiusKm": 1.1, "level": 0.012, "power": 0.7}
+      ],
+      "steelwater": [
+        {"id": "terre-plein", "label": "terre-pleins", "geology": "polder", "form": "level", "at": "5.1", "radiusKm": 1.2, "level": 0.2, "power": 0.4},
+        {"id": "terril", "label": "terril de la carrière", "geology": "terril", "form": "cone", "at": "5.3", "offsetKm": [0.2, -0.15], "radiusKm": 0.12, "height": 1, "power": 1}
+      ],
+      "eastbank": [
+        {"id": "cretes-nord", "label": "crêtes du nord", "geology": "cuesta", "form": "ridge", "at": "6.8", "radiusKm": 0.4, "lengthKm": 1, "angle": 15, "height": 1, "power": 1.2},
+        {"id": "cuvette-commerciale", "label": "cuvette commerciale", "geology": "cuvette", "form": "level", "at": "6.1", "radiusKm": 0.5, "level": 0.05, "power": 0.8}
+      ],
+      "highland": [
+        {"id": "plateau-lande", "label": "plateau du Ben", "geology": "plateau de grès", "form": "mesa", "at": "7.1", "radiusKm": 0.6, "height": 0.75, "edge": 0.85},
+        {"id": "le-ben", "label": "le Ben", "geology": "sommet", "form": "dome", "at": "7.1", "offsetKm": [0.1, -0.1], "radiusKm": 0.28, "height": 1},
+        {"id": "falaises-ouest", "label": "grandes falaises", "geology": "falaises", "form": "mesa", "at": "7.2", "radiusKm": 0.3, "height": 0.36, "edge": 0.93}
+      ],
+      "halcyon-cay": [
+        {"id": "butte-manoir", "label": "butte du manoir", "geology": "butte", "form": "dome", "at": "8.1", "radiusKm": 0.3, "height": 1},
+        {"id": "dunes-plage", "label": "dunes de la plage", "geology": "dunes", "form": "dunes", "at": "8.2", "radiusKm": 0.25, "height": 0.06, "waveMeters": 60, "angle": 0}
+      ],
+      "verdant": [
+        {"id": "soeur-de-pierre", "label": "la Sœur de pierre", "geology": "piton volcanique", "form": "cone", "at": "9.8", "radiusKm": 0.3, "height": 1, "power": 0.7},
+        {"id": "karst-autel", "label": "tours de karst", "geology": "karst", "form": "karst", "at": "9.1", "radiusKm": 0.4, "height": 0.45, "waveMeters": 260},
+        {"id": "gorge-fleuve", "label": "gorge du fleuve", "geology": "gorge", "form": "trench", "at": "9.3", "radiusKm": 0.12, "lengthKm": 1.1, "angle": 25, "height": 0.25, "floor": 0.25, "power": 0.7},
+        {"id": "gradin-chutes", "label": "gradin des chutes", "geology": "gradin", "form": "steps", "at": "9.2", "radiusKm": 0.25, "step": 0.12}
+      ],
+      "solana": [
+        {"id": "crete-calcaire", "label": "crête du monte Solana", "geology": "crête calcaire", "form": "ridge", "at": "11.3", "radiusKm": 0.75, "lengthKm": 2, "angle": 10, "height": 1, "power": 1.2},
+        {"id": "terrasses", "label": "terrasses de culture", "geology": "restanques", "form": "steps", "at": "11.2", "radiusKm": 0.5, "step": 0.03},
+        {"id": "calanque-nord", "label": "calanque", "geology": "calanque", "form": "trench", "at": "11.5", "radiusKm": 0.1, "lengthKm": 0.6, "angle": 70, "height": 0.3, "floor": 0.3, "power": 0.5},
+        {"id": "calanque-sud", "label": "seconde calanque", "geology": "calanque", "form": "trench", "at": "11.5", "offsetKm": [0.3, 0.1], "radiusKm": 0.08, "lengthKm": 0.5, "angle": 95, "height": 0.3, "floor": 0.3, "power": 0.5}
+      ],
+      "saltmarsh": [
+        {"id": "levee-bayou-cross", "label": "levée de Bayou Cross", "geology": "levée", "form": "ridge", "at": "12.2", "radiusKm": 0.08, "lengthKm": 0.9, "angle": 60, "height": 1, "power": 1},
+        {"id": "delta", "label": "delta", "geology": "delta", "form": "level", "at": "12.4", "radiusKm": 0.5, "level": 0.1, "power": 0.5}
+      ],
+      "frost-isle": [
+        {"id": "dome-glacier", "label": "dôme du glacier", "geology": "calotte glaciaire", "form": "dome", "at": "13.3", "radiusKm": 1.1, "height": 1},
+        {"id": "moraine", "label": "moraine frontale", "geology": "moraine", "form": "ridge", "at": "13.2", "radiusKm": 0.12, "lengthKm": 0.9, "angle": 5, "height": 0.09, "power": 1},
+        {"id": "greve-northwick", "label": "grève de Northwick", "geology": "grève", "form": "level", "at": "13.1", "radiusKm": 0.4, "level": 0.01, "power": 0.8}
+      ],
+      "tallgrass": [
+        {"id": "kopje-lodge", "label": "kopje du lodge", "geology": "kopje de granit", "form": "cone", "at": "14.2", "offsetKm": [0.12, -0.1], "radiusKm": 0.13, "height": 1, "power": 0.6},
+        {"id": "kopjes-savane", "label": "chaos de kopjes", "geology": "kopjes de granit", "form": "karst", "at": "14.1", "radiusKm": 0.55, "height": 0.5, "waveMeters": 900},
+        {"id": "lit-point-eau", "label": "lit du point d’eau", "geology": "cuvette", "form": "level", "at": "14.4", "radiusKm": 0.3, "level": 0.02, "power": 1.2}
+      ],
+      "shallows": [
+        {"id": "dune-coral-key", "label": "dune de Coral Key", "geology": "caye corallienne", "form": "dome", "at": "10.1", "radiusKm": 0.2, "height": 1}
+      ]
+    },
+    "verticality": {"cliffMeters": 12, "canyonDepthMeters": 20, "canyonHalfWidthCells": 3, "viewpointProminenceMeters": 25, "viewpointRadiusCells": 6, "viewpointMax": 24},
+    "transitions": {"bandMeters": 120, "pairs": {"jungle|mangroves et récifs": 200, "forêt de pins|métropole": 160, "désert|quarantaine": 240, "lande|toundra": 300}, "altitudeBandMeters": 40}
+  },
+  "water": {
+    "note": "Seuils en surface drainée (m²), indépendants de la maille. `runoff` : part de la pluie qui ruisselle selon le climat de l’île.",
+    "seaLevel": 0,
+    "epsilon": 0.002,
+    "streamAreaM2": 60000,
+    "riverAreaM2": 600000,
+    "torrentSlope": 0.12,
+    "marshSlope": 0.012,
+    "marshAreaM2": 15000,
+    "marshMaxAboveSea": 2.5,
+    "lakeMinDepth": 0.5,
+    "lakeMinAreaM2": 3000,
+    "estuaryAboveSea": 1.2,
+    "width": {"perSqrtKm2": 7, "min": 1.5, "max": 60},
+    "depth": {"perSqrtKm2": 0.9, "min": 0.2, "max": 6},
+    "climates": {
+      "default": {"runoff": 1, "seasonal": false, "frozen": false},
+      "aride": {"runoff": 0.15, "seasonal": true, "frozen": false},
+      "tropical sec": {"runoff": 0.4, "seasonal": true, "frozen": false},
+      "méditerranéen": {"runoff": 0.45, "seasonal": true, "frozen": false},
+      "polaire": {"runoff": 0.6, "seasonal": false, "frozen": true},
+      "tropical humide": {"runoff": 1.6, "seasonal": false, "frozen": false},
+      "subtropical humide": {"runoff": 1.5, "seasonal": false, "frozen": false},
+      "tropical d’altitude": {"runoff": 1.2, "seasonal": false, "frozen": false},
+      "océanique frais": {"runoff": 1.3, "seasonal": false, "frozen": false}
+    },
+    "labels": {"none": "terre", "sea": "mer", "lake": "lac", "source": "source", "torrent": "torrent", "river": "rivière", "marsh": "marais", "estuary": "estuaire", "wadi": "lit à sec", "ice": "cours d’eau gelé"}
+  },
+  "tides": {
+    "note": "Marée semi-diurne : une pleine mer toutes les 12,42 h, vives-eaux tous les 14,77 jours. `rangeMeters` : marnage de vive-eau ; `lagHours` : retard de la pleine mer sur l’île.",
+    "datumMeters": 0,
+    "periodHours": 12.42,
+    "springCycleHours": 354.37,
+    "neapShare": 0.55,
+    "diurnalShare": 0.12,
+    "slackShare": 0.08,
+    "default": {"rangeMeters": 1.6, "lagHours": 0},
+    "islands": {
+      "highland": {"rangeMeters": 4.2, "lagHours": 0},
+      "frost-isle": {"rangeMeters": 2.8, "lagHours": 0.4},
+      "hollowpine": {"rangeMeters": 3, "lagHours": 0.8},
+      "grayhaven": {"rangeMeters": 3.2, "lagHours": 1.1},
+      "calder": {"rangeMeters": 2.4, "lagHours": 0.6},
+      "solana": {"rangeMeters": 0.4, "lagHours": 1.5},
+      "redmesa": {"rangeMeters": 1.8, "lagHours": 1.6},
+      "ember": {"rangeMeters": 1.2, "lagHours": 1.3},
+      "saltmarsh": {"rangeMeters": 1, "lagHours": 2.1},
+      "tallgrass": {"rangeMeters": 1.6, "lagHours": 1.9},
+      "eastbank": {"rangeMeters": 2, "lagHours": 1},
+      "steelwater": {"rangeMeters": 2.2, "lagHours": 1.2},
+      "halcyon-cay": {"rangeMeters": 0.9, "lagHours": 1.7},
+      "verdant": {"rangeMeters": 1.4, "lagHours": 1.8},
+      "shallows": {"rangeMeters": 0.7, "lagHours": 2}
+    },
+    "labels": {"low": "basse mer", "rising": "marée montante", "high": "pleine mer", "falling": "marée descendante"},
+    "foreshoreLabels": {"land": "terre ferme", "exposed": "estran découvert", "covered": "estran couvert", "sea": "toujours sous l’eau"}
+  },
+  "coasts": {
+    "note": "Secteurs de côte par cap vu du centre de l’île (degrés, 0 = est, 90 = sud, sens horaire). Le premier secteur qui contient le cap l’emporte ; sinon `default`.",
+    "types": {
+      "falaise": {"label": "falaise", "cliffMeters": 60, "foreshoreSlope": 0.35, "shelfSlope": 0.12, "tile": "rock", "landing": false, "climb": true, "floor": "rock"},
+      "plage": {"label": "plage de sable", "cliffMeters": 0, "foreshoreSlope": 0.03, "shelfSlope": 0.02, "tile": "sand", "landing": true, "climb": false, "floor": "sand"},
+      "galets": {"label": "grève de galets", "cliffMeters": 0, "foreshoreSlope": 0.1, "shelfSlope": 0.05, "tile": "sand", "landing": true, "climb": false, "floor": "rock"},
+      "calanque": {"label": "calanque", "cliffMeters": 45, "foreshoreSlope": 0.3, "shelfSlope": 0.15, "tile": "rock", "landing": true, "climb": true, "floor": "rock"},
+      "basalte": {"label": "côte de basalte", "cliffMeters": 8, "foreshoreSlope": 0.2, "shelfSlope": 0.14, "tile": "rock", "landing": false, "climb": true, "floor": "rock"},
+      "mangrove": {"label": "mangrove", "cliffMeters": 0, "foreshoreSlope": 0.008, "shelfSlope": 0.006, "tile": "mud", "landing": false, "climb": false, "floor": "mud"},
+      "vasiere": {"label": "vasière et marais maritime", "cliffMeters": 0, "foreshoreSlope": 0.004, "shelfSlope": 0.005, "tile": "mud", "landing": false, "climb": false, "floor": "mud"},
+      "lagon": {"label": "lagon et récif frangeant", "cliffMeters": 0, "foreshoreSlope": 0.02, "shelfSlope": 0.008, "tile": "sand", "landing": true, "climb": false, "floor": "reef"},
+      "quai": {"label": "quai", "cliffMeters": 3, "foreshoreSlope": 1, "shelfSlope": 0.05, "tile": "road", "landing": true, "climb": true, "floor": "mud"},
+      "glace": {"label": "front de glace", "cliffMeters": 25, "foreshoreSlope": 0.5, "shelfSlope": 0.08, "tile": "snow", "landing": false, "climb": false, "floor": "rock"},
+      "dunes": {"label": "cordon de dunes", "cliffMeters": 0, "foreshoreSlope": 0.025, "shelfSlope": 0.015, "tile": "sand", "landing": true, "climb": false, "floor": "sand"}
+    },
+    "default": "galets",
+    "islands": {
+      "grayhaven": [{"from": 300, "to": 60, "type": "galets"}, {"from": 60, "to": 150, "type": "quai"}, {"from": 150, "to": 300, "type": "vasiere"}],
+      "redmesa": [{"from": 150, "to": 290, "type": "falaise"}, {"from": 290, "to": 150, "type": "dunes"}],
+      "hollowpine": [{"from": 180, "to": 360, "type": "falaise"}, {"from": 0, "to": 180, "type": "galets"}],
+      "ember": [{"from": 60, "to": 130, "type": "plage"}, {"from": 130, "to": 60, "type": "basalte"}],
+      "calder": [{"from": 20, "to": 200, "type": "quai"}, {"from": 200, "to": 260, "type": "plage"}, {"from": 260, "to": 20, "type": "galets"}],
+      "steelwater": [{"from": 100, "to": 200, "type": "dunes"}, {"from": 200, "to": 100, "type": "quai"}],
+      "eastbank": [{"from": 30, "to": 170, "type": "plage"}, {"from": 170, "to": 250, "type": "quai"}, {"from": 250, "to": 30, "type": "galets"}],
+      "highland": [{"from": 120, "to": 330, "type": "falaise"}, {"from": 330, "to": 120, "type": "galets"}],
+      "halcyon-cay": [{"from": 0, "to": 360, "type": "lagon"}],
+      "verdant": [{"from": 200, "to": 320, "type": "falaise"}, {"from": 320, "to": 60, "type": "mangrove"}, {"from": 60, "to": 200, "type": "plage"}],
+      "solana": [{"from": 30, "to": 140, "type": "plage"}, {"from": 140, "to": 30, "type": "calanque"}],
+      "saltmarsh": [{"from": 0, "to": 360, "type": "vasiere"}],
+      "frost-isle": [{"from": 200, "to": 340, "type": "glace"}, {"from": 340, "to": 200, "type": "galets"}],
+      "tallgrass": [{"from": 80, "to": 200, "type": "dunes"}, {"from": 200, "to": 80, "type": "plage"}],
+      "shallows": [{"from": 180, "to": 360, "type": "mangrove"}, {"from": 0, "to": 180, "type": "lagon"}],
+      "ironhook": [{"from": 0, "to": 200, "type": "quai"}, {"from": 200, "to": 360, "type": "falaise"}],
+      "blackrock": [{"from": 0, "to": 360, "type": "falaise"}],
+      "cinder-rocks": [{"from": 0, "to": 360, "type": "basalte"}],
+      "little-ember": [{"from": 0, "to": 360, "type": "basalte"}]
+    }
+  },
+  "seabed": {
+    "note": "Profondeurs en mètres sous le niveau moyen. Régions en km du plan ; la première qui contient le point l’emporte.",
+    "minDepth": 0.3,
+    "shelfMeters": 600,
+    "shelfDepth": 35,
+    "slopeMeters": 2600,
+    "basinDepth": 140,
+    "roughShare": 0.18,
+    "regions": [
+      {"id": "lagon-des-shallows", "label": "lagon des Shallows", "shape": "box", "min": [3.9, 10.55], "max": [8.6, 11.95], "maxDepth": 14, "climate": "tropical"},
+      {"id": "passe-des-jumelles", "label": "passe de Calder", "shape": "circle", "center": [8.6, 7.9], "radiusKm": 0.7, "maxDepth": 28, "climate": "tempéré"},
+      {"id": "fosse-du-guetteur", "label": "fosse du Guetteur", "shape": "box", "min": [11, 0], "max": [12, 12.3], "maxDepth": 380, "extraDepth": 240, "climate": "tempéré"},
+      {"id": "banc-des-cendres", "label": "banc des Cendres", "shape": "circle", "center": [7.3, 9.4], "radiusKm": 0.5, "maxDepth": 22, "climate": "tropical"},
+      {"id": "mers-du-nord", "label": "mers du Nord", "shape": "box", "min": [0, 0], "max": [12, 3.2], "maxDepth": 160, "climate": "froid"},
+      {"id": "mers-du-sud", "label": "mers du Sud", "shape": "box", "min": [0, 7.6], "max": [12, 12.3], "maxDepth": 120, "climate": "tropical"}
+    ],
+    "defaultRegion": {"id": "mer-interieure", "label": "mer intérieure", "maxDepth": 140, "climate": "tempéré"},
+    "zones": [
+      {"id": "estran", "label": "estran", "to": 0},
+      {"id": "petits-fonds", "label": "petits fonds", "to": 10},
+      {"id": "plateau", "label": "plateau", "to": 45},
+      {"id": "tombant", "label": "tombant", "to": 130},
+      {"id": "abysse", "label": "grands fonds", "to": null}
+    ],
+    "floors": {
+      "sand": {"label": "sable", "cover": 0},
+      "rock": {"label": "roche", "cover": 0.3},
+      "mud": {"label": "vase", "cover": 0.1},
+      "reef": {"label": "récif de corail", "cover": 0.6, "harm": 2},
+      "seagrass": {"label": "herbier", "cover": 0.7, "food": ["algues"]},
+      "kelp": {"label": "forêt de laminaires", "cover": 0.85, "food": ["algues"]},
+      "ooze": {"label": "boue des grands fonds", "cover": 0}
+    },
+    "floorRules": [
+      {"floor": "reef", "climates": ["tropical"], "depth": [1, 30], "base": ["rock", "reef", "sand"], "share": 0.45},
+      {"floor": "seagrass", "climates": ["tropical", "tempéré"], "depth": [1.5, 25], "base": ["sand", "mud"], "share": 0.4},
+      {"floor": "kelp", "climates": ["froid", "tempéré"], "depth": [3, 30], "base": ["rock"], "share": 0.55},
+      {"floor": "ooze", "climates": ["tropical", "tempéré", "froid"], "depth": [130, 100000], "base": ["sand", "rock", "mud", "reef"], "share": 1}
+    ],
+    "wrecks": [
+      {"id": "meridian", "label": "épave du Meridian", "kind": "cargo", "at": [5.98, 11.25], "depth": 9, "lengthMeters": 110, "zone": "10.3"},
+      {"id": "sable-4-jacket", "label": "pied effondré de Sable-4", "kind": "structure de plateforme", "at": [11.34, 11.66], "depth": 70, "lengthMeters": 60},
+      {"id": "baleiniere-northwick", "label": "baleinière de Northwick", "kind": "baleinière en bois", "at": [5.4, 1.25], "depth": 18, "lengthMeters": 28},
+      {"id": "chalutier-des-brisants", "label": "chalutier des Brisants", "kind": "chalutier", "at": [8.16, 9.9], "depth": 14, "lengthMeters": 32},
+      {"id": "sous-marin-ironhook", "label": "sous-marin noyé d’Ironhook", "kind": "sous-marin", "at": [11.25, 4.4], "depth": 120, "lengthMeters": 76},
+      {"id": "barge-steelwater", "label": "barge de minerai", "kind": "barge", "at": [9.3, 11.9], "depth": 26, "lengthMeters": 45},
+      {"id": "avion-tallgrass", "label": "avion de brousse englouti", "kind": "avion", "at": [3.2, 11.6], "depth": 12, "lengthMeters": 11},
+      {"id": "galere-solana", "label": "navire antique aux amphores", "kind": "navire antique", "at": [5.5, 6.85], "depth": 38, "lengthMeters": 24},
+      {"id": "navette-engloutie", "label": "coque étrangère envasée", "kind": "épave inconnue", "at": [11.5, 8.6], "depth": 310, "lengthMeters": 40}
+    ],
+    "dive": {"lightDepthMeters": 28, "minLight": 0.02, "clarity": {"tropical": 30, "tempéré": 12, "froid": 16, "vase": 3}, "barPerMeter": 0.1, "coldBelowMeters": 40, "thermalContrastPerMeter": 0.01}
+  },
+  "flora": {
+    "note": "Étages : `upTo` en part de la limite des arbres de l’île (ou de son sommet si l’île n’a pas d’arbres). `alpine` et `nival` nomment l’étage au-dessus des arbres et celui des neiges.",
+    "seasons": ["printemps", "été", "automne", "hiver"],
+    "shoreMeters": 3,
+    "biomes": {
+      "default": {"alpine": null, "nival": null, "belts": [{"id": "littoral", "label": "frange littorale", "upTo": 0.04, "plants": {"oyat": 3, "herbe": 2}}, {"id": "plaine", "label": "plaine", "upTo": 1, "plants": {"herbe": 4, "feuillu": 2, "ronce": 1}}]},
+      "forêt de pins": {"alpine": "pelouse-alpine", "nival": "neiges", "belts": [
+        {"id": "littoral", "label": "grève boisée", "upTo": 0.02, "plants": {"oyat": 2, "saule": 2, "roseau": 1}},
+        {"id": "collineen", "label": "étage collinéen (feuillus)", "upTo": 0.3, "plants": {"feuillu": 5, "noisetier": 2, "ronce": 1, "fougere": 2, "champignon": 1}},
+        {"id": "montagnard", "label": "étage montagnard (forêt mixte)", "upTo": 0.65, "plants": {"pin": 4, "feuillu": 2, "myrtille": 2, "fougere": 2}},
+        {"id": "subalpin", "label": "étage subalpin (résineux clairs)", "upTo": 1, "plants": {"pin": 3, "genevrier": 2, "myrtille": 2, "bruyere": 1}}]},
+      "quarantaine": {"alpine": null, "nival": null, "belts": [
+        {"id": "littoral", "label": "rive envasée", "upTo": 0.03, "plants": {"roseau": 3, "saule": 1}},
+        {"id": "friche", "label": "friche de repousse", "upTo": 0.45, "plants": {"bouleau": 3, "ronce": 3, "ortie": 2, "herbe": 2}},
+        {"id": "brulis", "label": "forêt brûlée", "upTo": 1, "plants": {"arbre-brule": 4, "bouleau": 1, "fougere": 2, "champignon": 1}}]},
+      "désert": {"alpine": null, "nival": null, "belts": [
+        {"id": "littoral", "label": "grève sèche", "upTo": 0.03, "plants": {"oyat": 1, "armoise": 1}},
+        {"id": "bajada", "label": "plaine à armoise", "upTo": 0.35, "plants": {"armoise": 4, "figuier-de-barbarie": 2, "cactus": 2}},
+        {"id": "eboulis", "label": "éboulis à cactus", "upTo": 0.75, "plants": {"cactus": 3, "yucca": 2, "armoise": 1}},
+        {"id": "sommet-de-mesa", "label": "sommet de mesa", "upTo": 1, "plants": {"genevrier": 2, "yucca": 1, "armoise": 1}}]},
+      "volcan": {"alpine": "lande-de-cendres", "nival": null, "belts": [
+        {"id": "littoral", "label": "côte de sable noir", "upTo": 0.03, "plants": {"cocotier": 2, "oyat": 1}},
+        {"id": "foret-basse", "label": "forêt humide de bas de pente", "upTo": 0.45, "plants": {"feuillu-tropical": 4, "bananier": 2, "fougere-arborescente": 2}},
+        {"id": "foret-de-nuages", "label": "forêt de nuages", "upTo": 1, "plants": {"fougere-arborescente": 4, "feuillu-tropical": 2, "mousse": 2}}]},
+      "métropole": {"alpine": null, "nival": null, "belts": [
+        {"id": "littoral", "label": "front de mer", "upTo": 0.02, "plants": {"herbe": 2, "oyat": 1}},
+        {"id": "ville", "label": "arbres de rue et parcs", "upTo": 0.3, "plants": {"feuillu": 3, "herbe": 4, "haie": 2}},
+        {"id": "collines", "label": "collines boisées", "upTo": 1, "plants": {"feuillu": 4, "pin": 2, "ronce": 1, "fougere": 1}}]},
+      "industriel": {"alpine": null, "nival": null, "belts": [
+        {"id": "littoral", "label": "digues et laisses", "upTo": 0.2, "plants": {"oyat": 2, "roseau": 2}},
+        {"id": "friche", "label": "friche industrielle", "upTo": 1, "plants": {"ronce": 3, "ortie": 2, "herbe": 2, "bouleau": 1}}]},
+      "commercial": {"alpine": null, "nival": null, "belts": [
+        {"id": "littoral", "label": "plage et dune", "upTo": 0.05, "plants": {"oyat": 3, "herbe": 1}},
+        {"id": "jardins", "label": "jardins et parcs", "upTo": 0.5, "plants": {"herbe": 4, "haie": 2, "feuillu": 2}},
+        {"id": "hauteurs", "label": "hauteurs boisées", "upTo": 1, "plants": {"feuillu": 4, "ronce": 1, "noisetier": 1}}]},
+      "lande": {"alpine": "lande-rase", "nival": null, "belts": [
+        {"id": "littoral", "label": "pelouse littorale", "upTo": 0.06, "plants": {"herbe": 3, "oyat": 1}},
+        {"id": "pres", "label": "prés enclos", "upTo": 0.4, "plants": {"herbe": 5, "ajonc": 1, "saule": 1}},
+        {"id": "lande", "label": "lande à bruyère", "upTo": 1, "plants": {"bruyere": 5, "ajonc": 2, "tourbe": 1, "myrtille": 1}}]},
+      "tropical": {"alpine": null, "nival": null, "belts": [
+        {"id": "littoral", "label": "plage à cocotiers", "upTo": 0.12, "plants": {"cocotier": 4, "oyat": 1}},
+        {"id": "jardins", "label": "jardins", "upTo": 0.5, "plants": {"bananier": 2, "hibiscus": 3, "herbe": 2}},
+        {"id": "jungle-privee", "label": "jungle de la butte", "upTo": 1, "plants": {"feuillu-tropical": 4, "liane": 2, "fougere-arborescente": 1}}]},
+      "jungle": {"alpine": null, "nival": null, "belts": [
+        {"id": "littoral", "label": "mangrove et arrière-plage", "upTo": 0.03, "plants": {"paletuvier": 4, "cocotier": 1}},
+        {"id": "foret-de-plaine", "label": "forêt de plaine", "upTo": 0.35, "plants": {"fromager": 2, "feuillu-tropical": 4, "liane": 2, "bananier": 1}},
+        {"id": "foret-de-versant", "label": "forêt de versant", "upTo": 0.75, "plants": {"feuillu-tropical": 4, "fougere-arborescente": 2, "liane": 1}},
+        {"id": "foret-de-nuages", "label": "forêt de nuages", "upTo": 1, "plants": {"fougere-arborescente": 3, "mousse": 3, "feuillu-tropical": 1}}]},
+      "méditerranéen": {"alpine": "garrigue-rase", "nival": null, "belts": [
+        {"id": "littoral", "label": "rochers à criste", "upTo": 0.04, "plants": {"oyat": 1, "thym": 1}},
+        {"id": "cultures", "label": "oliviers et vignes en terrasses", "upTo": 0.35, "plants": {"olivier": 4, "vigne": 3, "figuier": 1}},
+        {"id": "garrigue", "label": "garrigue", "upTo": 0.7, "plants": {"chene-kermes": 3, "thym": 3, "ciste": 2, "genevrier": 1}},
+        {"id": "pinede", "label": "pinède et chênes verts", "upTo": 1, "plants": {"pin": 3, "chene-kermes": 2, "ciste": 1}}]},
+      "marais": {"alpine": null, "nival": null, "belts": [
+        {"id": "littoral", "label": "marais salé", "upTo": 0.3, "plants": {"roseau": 4, "spartine": 3}},
+        {"id": "bayou", "label": "cyprière", "upTo": 0.8, "plants": {"cypres-chauve": 4, "nenuphar": 2, "roseau": 2}},
+        {"id": "levee", "label": "bois de levée", "upTo": 1, "plants": {"feuillu": 3, "ronce": 2, "saule": 2}}]},
+      "toundra": {"alpine": null, "nival": null, "belts": [
+        {"id": "littoral", "label": "grève", "upTo": 0.03, "plants": {"lichen": 1}},
+        {"id": "toundra", "label": "toundra rase", "upTo": 0.3, "plants": {"lichen": 4, "saule-nain": 2, "mousse": 2, "camarine": 1}},
+        {"id": "moraine", "label": "moraines", "upTo": 0.5, "plants": {"lichen": 2, "mousse": 1}},
+        {"id": "calotte", "label": "calotte de glace", "upTo": 1, "plants": {}}]},
+      "savane": {"alpine": null, "nival": null, "belts": [
+        {"id": "littoral", "label": "dune à herbes", "upTo": 0.05, "plants": {"oyat": 2, "cocotier": 1}},
+        {"id": "savane", "label": "savane herbeuse", "upTo": 0.6, "plants": {"hautes-herbes": 6, "acacia": 1, "epineux": 1}},
+        {"id": "kopje", "label": "fourrés des kopjes", "upTo": 1, "plants": {"epineux": 3, "acacia": 2, "figuier": 1, "hautes-herbes": 1}}]},
+      "mangroves et récifs": {"alpine": null, "nival": null, "belts": [
+        {"id": "littoral", "label": "mangrove", "upTo": 0.5, "plants": {"paletuvier": 5, "spartine": 1}},
+        {"id": "caye", "label": "fourré de caye", "upTo": 1, "plants": {"cocotier": 3, "hibiscus": 1, "oyat": 2}}]}
+    },
+    "upperBelts": {
+      "pelouse-alpine": {"id": "alpin", "label": "pelouse alpine", "plants": {"herbe": 3, "genevrier": 1, "lichen": 2}},
+      "neiges": {"id": "nival", "label": "étage des neiges", "plants": {"lichen": 1}},
+      "lande-de-cendres": {"id": "alpin", "label": "lande de cendres", "plants": {"mousse": 2, "lichen": 2}},
+      "lande-rase": {"id": "alpin", "label": "lande rase du sommet", "plants": {"bruyere": 2, "lichen": 2, "tourbe": 1}},
+      "garrigue-rase": {"id": "alpin", "label": "garrigue rase de crête", "plants": {"thym": 3, "genevrier": 1}}
+    },
+    "emptyShare": 0.35,
+    "bodyMeters": 2.2,
+    "postures": {"standing": 1, "crouched": 0.6, "prone": 0.3},
+    "plants": {
+      "pin": {"label": "pin et sapin", "layer": "canopée", "flora": "pine", "tile": "pine", "height": 16, "cover": 0.7, "food": ["graines", "écorce"], "forage": {"item": "resine", "label": "résine", "seasons": ["printemps", "été", "automne"], "amount": [1, 2]}, "fire": {"flammability": 0.8, "burnSeconds": 90, "regrowDays": 40}},
+      "feuillu": {"label": "chêne, érable, hêtre", "layer": "canopée", "flora": "tree", "tile": "tree", "height": 14, "cover": 0.75, "food": ["graines", "feuilles"], "forage": {"item": "glands", "label": "glands et faînes", "seasons": ["automne"], "amount": [2, 5]}, "fire": {"flammability": 0.45, "burnSeconds": 120, "regrowDays": 40}},
+      "bouleau": {"label": "bouleau de repousse", "layer": "canopée", "flora": "tree", "tile": "tree", "height": 9, "cover": 0.5, "food": ["feuilles", "écorce"], "forage": {"item": "ecorce-de-bouleau", "label": "écorce à feu", "seasons": ["printemps", "été", "automne", "hiver"], "amount": [1, 2]}, "fire": {"flammability": 0.7, "burnSeconds": 60, "regrowDays": 25}},
+      "arbre-brule": {"label": "arbre brûlé", "layer": "canopée", "flora": "dead-tree", "tile": "deadtree", "height": 9, "cover": 0.35, "food": [], "fire": {"flammability": 0.25, "burnSeconds": 40, "regrowDays": 0}},
+      "saule": {"label": "saule", "layer": "arbustes", "flora": "tree", "tile": "tree", "height": 7, "cover": 0.65, "food": ["feuilles", "écorce"], "forage": {"item": "ecorce-de-saule", "label": "écorce de saule (apaise la douleur)", "seasons": ["printemps", "été"], "amount": [1, 2]}, "fire": {"flammability": 0.3, "burnSeconds": 60, "regrowDays": 20}},
+      "noisetier": {"label": "noisetier", "layer": "arbustes", "flora": "bush", "tile": "bush", "height": 4, "cover": 0.7, "food": ["graines", "feuilles"], "forage": {"item": "noisettes", "label": "noisettes", "seasons": ["automne"], "amount": [2, 6]}, "fire": {"flammability": 0.4, "burnSeconds": 40, "regrowDays": 15}},
+      "ronce": {"label": "roncier", "layer": "arbustes", "flora": "bush", "tile": "bush", "height": 1.5, "cover": 0.85, "food": ["fruits", "feuilles"], "forage": {"item": "mures", "label": "mûres", "seasons": ["été", "automne"], "amount": [2, 5]}, "fire": {"flammability": 0.55, "burnSeconds": 30, "regrowDays": 10}, "harm": {"kind": "épines", "damagePerSecond": 1, "slow": 0.5}},
+      "ortie": {"label": "orties", "layer": "herbacées", "flora": "bush", "tile": "bush", "height": 1.2, "cover": 0.5, "food": ["feuilles"], "forage": {"item": "fibres-d-ortie", "label": "fibres d’ortie", "seasons": ["été", "automne"], "amount": [1, 3]}, "fire": {"flammability": 0.3, "burnSeconds": 15, "regrowDays": 6}, "harm": {"kind": "urticant", "damagePerSecond": 0.3, "slow": 0.9}},
+      "fougere": {"label": "fougères", "layer": "herbacées", "flora": "bush", "tile": "bush", "height": 1.3, "cover": 0.6, "food": ["feuilles"], "fire": {"flammability": 0.6, "burnSeconds": 15, "regrowDays": 6}},
+      "champignon": {"label": "champignons", "layer": "sol", "tile": "grass", "height": 0.1, "cover": 0, "food": ["champignons"], "forage": {"item": "champignons", "label": "champignons (un sur cinq est toxique)", "seasons": ["automne"], "amount": [1, 4], "toxicShare": 0.2}, "fire": {"flammability": 0.05, "burnSeconds": 5, "regrowDays": 4}},
+      "myrtille": {"label": "myrtilles", "layer": "herbacées", "flora": "bush", "tile": "bush", "height": 0.5, "cover": 0.2, "food": ["fruits", "feuilles"], "forage": {"item": "myrtilles", "label": "myrtilles", "seasons": ["été"], "amount": [3, 8]}, "fire": {"flammability": 0.5, "burnSeconds": 15, "regrowDays": 12}},
+      "genevrier": {"label": "genévrier", "layer": "arbustes", "flora": "bush", "tile": "bush", "height": 2, "cover": 0.7, "food": ["fruits"], "forage": {"item": "baies-de-genievre", "label": "baies de genièvre", "seasons": ["automne", "hiver"], "amount": [2, 4]}, "fire": {"flammability": 0.85, "burnSeconds": 35, "regrowDays": 30}, "harm": {"kind": "épines", "damagePerSecond": 0.4, "slow": 0.8}},
+      "bruyere": {"label": "bruyère", "layer": "herbacées", "flora": "bush", "tile": "bush", "height": 0.6, "cover": 0.3, "food": ["feuilles", "nectar"], "fire": {"flammability": 0.75, "burnSeconds": 20, "regrowDays": 14}},
+      "ajonc": {"label": "ajoncs", "layer": "arbustes", "flora": "bush", "tile": "bush", "height": 1.8, "cover": 0.8, "food": ["feuilles"], "fire": {"flammability": 0.9, "burnSeconds": 25, "regrowDays": 14}, "harm": {"kind": "épines", "damagePerSecond": 1.2, "slow": 0.5}},
+      "tourbe": {"label": "tourbière à sphaignes", "layer": "sol", "tile": "mud", "height": 0.2, "cover": 0, "food": [], "forage": {"item": "tourbe", "label": "tourbe (brûle lentement)", "seasons": ["été"], "amount": [1, 2]}, "fire": {"flammability": 0.15, "burnSeconds": 600, "regrowDays": 200}},
+      "herbe": {"label": "herbe et prés", "layer": "herbacées", "tile": "grass", "height": 0.3, "cover": 0.05, "food": ["herbe"], "fire": {"flammability": 0.5, "burnSeconds": 8, "regrowDays": 5}},
+      "hautes-herbes": {"label": "hautes herbes", "layer": "herbacées", "flora": "tall-grass", "tile": "bush", "height": 1.6, "cover": 0.75, "food": ["herbe", "graines"], "fire": {"flammability": 0.95, "burnSeconds": 10, "regrowDays": 8}},
+      "haie": {"label": "haie taillée", "layer": "arbustes", "flora": "bush", "tile": "bush", "height": 1.6, "cover": 0.8, "food": ["fruits", "feuilles"], "fire": {"flammability": 0.4, "burnSeconds": 30, "regrowDays": 20}},
+      "oyat": {"label": "oyats de dune", "layer": "herbacées", "tile": "sand", "height": 0.7, "cover": 0.3, "food": ["herbe", "graines"], "fire": {"flammability": 0.6, "burnSeconds": 8, "regrowDays": 10}},
+      "roseau": {"label": "roseaux", "layer": "herbacées", "flora": "reed", "tile": "bush", "height": 2, "cover": 0.9, "food": ["racines", "feuilles"], "forage": {"item": "roseaux", "label": "tiges de roseau", "seasons": ["été", "automne", "hiver"], "amount": [2, 4]}, "fire": {"flammability": 0.7, "burnSeconds": 15, "regrowDays": 8}},
+      "spartine": {"label": "spartine des vases", "layer": "herbacées", "tile": "mud", "height": 0.8, "cover": 0.4, "food": ["herbe", "racines"], "fire": {"flammability": 0.2, "burnSeconds": 10, "regrowDays": 8}},
+      "nenuphar": {"label": "nénuphars et jacinthes d’eau", "layer": "sol", "tile": "water", "height": 0.1, "cover": 0.2, "food": ["feuilles", "racines"], "forage": {"item": "racines-de-nenuphar", "label": "rhizomes de nénuphar", "seasons": ["été", "automne"], "amount": [1, 2]}, "fire": {"flammability": 0, "burnSeconds": 0, "regrowDays": 0}},
+      "cypres-chauve": {"label": "cyprès chauve et mousse espagnole", "layer": "canopée", "flora": "cypress", "tile": "tree", "height": 18, "cover": 0.8, "food": ["graines"], "forage": {"item": "mousse-espagnole", "label": "mousse espagnole (amadou, bourre)", "seasons": ["printemps", "été", "automne", "hiver"], "amount": [1, 3]}, "fire": {"flammability": 0.2, "burnSeconds": 120, "regrowDays": 60}},
+      "paletuvier": {"label": "palétuvier", "layer": "canopée", "flora": "mangrove", "tile": "tree", "height": 6, "cover": 0.9, "food": ["feuilles", "fruits"], "forage": {"item": "huitres-de-paletuvier", "label": "huîtres de palétuvier", "seasons": ["printemps", "été", "automne", "hiver"], "amount": [1, 4]}, "fire": {"flammability": 0.1, "burnSeconds": 60, "regrowDays": 60}},
+      "cocotier": {"label": "cocotier", "layer": "canopée", "flora": "palm", "tile": "palm", "height": 11, "cover": 0.35, "food": ["fruits"], "forage": {"item": "noix-de-coco", "label": "noix de coco", "seasons": ["printemps", "été", "automne", "hiver"], "amount": [1, 2]}, "fire": {"flammability": 0.4, "burnSeconds": 60, "regrowDays": 50}},
+      "bananier": {"label": "bananier", "layer": "arbustes", "flora": "palm", "tile": "palm", "height": 5, "cover": 0.6, "food": ["fruits", "feuilles"], "forage": {"item": "bananes", "label": "régime de bananes", "seasons": ["printemps", "été", "automne", "hiver"], "amount": [2, 6]}, "fire": {"flammability": 0.1, "burnSeconds": 30, "regrowDays": 15}},
+      "hibiscus": {"label": "hibiscus et bougainvillées", "layer": "arbustes", "flora": "bush", "tile": "bush", "height": 2, "cover": 0.7, "food": ["nectar", "feuilles"], "fire": {"flammability": 0.3, "burnSeconds": 25, "regrowDays": 12}},
+      "feuillu-tropical": {"label": "arbres de forêt humide", "layer": "canopée", "flora": "tree", "tile": "tree", "height": 24, "cover": 0.85, "food": ["fruits", "feuilles", "graines"], "forage": {"item": "fruits-de-foret", "label": "fruits de forêt", "seasons": ["printemps", "été", "automne", "hiver"], "amount": [1, 4]}, "fire": {"flammability": 0.12, "burnSeconds": 150, "regrowDays": 60}},
+      "fromager": {"label": "géant de la canopée (fromager)", "layer": "émergents", "flora": "jungle-giant", "tile": "tree", "height": 40, "cover": 0.9, "food": ["fruits", "nectar"], "forage": {"item": "kapok", "label": "kapok (bourre)", "seasons": ["printemps"], "amount": [1, 3]}, "fire": {"flammability": 0.1, "burnSeconds": 240, "regrowDays": 200}},
+      "liane": {"label": "lianes", "layer": "arbustes", "flora": "bush", "tile": "bush", "height": 3, "cover": 0.7, "food": ["feuilles", "fruits"], "forage": {"item": "lianes", "label": "lianes (cordage)", "seasons": ["printemps", "été", "automne", "hiver"], "amount": [1, 3]}, "fire": {"flammability": 0.15, "burnSeconds": 20, "regrowDays": 10}},
+      "fougere-arborescente": {"label": "fougère arborescente", "layer": "arbustes", "flora": "bush", "tile": "bush", "height": 4, "cover": 0.75, "food": ["feuilles"], "fire": {"flammability": 0.2, "burnSeconds": 25, "regrowDays": 20}},
+      "mousse": {"label": "mousses", "layer": "sol", "tile": "grass", "height": 0.1, "cover": 0, "food": ["feuilles"], "forage": {"item": "mousse", "label": "mousse (pansement)", "seasons": ["printemps", "été", "automne"], "amount": [1, 2]}, "fire": {"flammability": 0.1, "burnSeconds": 6, "regrowDays": 20}},
+      "lichen": {"label": "lichens", "layer": "sol", "flora": "lichen", "tile": "rock", "height": 0.05, "cover": 0, "food": ["lichen"], "fire": {"flammability": 0.3, "burnSeconds": 5, "regrowDays": 300}},
+      "saule-nain": {"label": "saule nain", "layer": "herbacées", "flora": "bush", "tile": "bush", "height": 0.3, "cover": 0.1, "food": ["feuilles", "écorce"], "fire": {"flammability": 0.3, "burnSeconds": 10, "regrowDays": 60}},
+      "camarine": {"label": "camarine noire", "layer": "herbacées", "flora": "bush", "tile": "bush", "height": 0.2, "cover": 0.05, "food": ["fruits"], "forage": {"item": "baies-de-camarine", "label": "baies de camarine", "seasons": ["été", "automne"], "amount": [2, 6]}, "fire": {"flammability": 0.4, "burnSeconds": 8, "regrowDays": 40}},
+      "armoise": {"label": "armoise et buissons secs", "layer": "arbustes", "flora": "bush", "tile": "bush", "height": 1, "cover": 0.45, "food": ["feuilles", "graines"], "fire": {"flammability": 0.9, "burnSeconds": 15, "regrowDays": 30}},
+      "cactus": {"label": "cactus cierge", "layer": "arbustes", "flora": "cactus", "tile": "cactus", "height": 5, "cover": 0.3, "food": ["fruits"], "forage": {"item": "eau-de-cactus", "label": "pulpe de cactus (eau)", "seasons": ["printemps", "été", "automne", "hiver"], "amount": [1, 2]}, "fire": {"flammability": 0.05, "burnSeconds": 20, "regrowDays": 200}, "harm": {"kind": "épines", "damagePerSecond": 2, "slow": 0.4}},
+      "figuier-de-barbarie": {"label": "figuier de Barbarie", "layer": "arbustes", "flora": "cactus", "tile": "cactus", "height": 1.5, "cover": 0.5, "food": ["fruits"], "forage": {"item": "figues-de-barbarie", "label": "figues de Barbarie", "seasons": ["été", "automne"], "amount": [2, 5]}, "fire": {"flammability": 0.05, "burnSeconds": 15, "regrowDays": 60}, "harm": {"kind": "épines", "damagePerSecond": 1.5, "slow": 0.5}},
+      "yucca": {"label": "yucca", "layer": "arbustes", "flora": "cactus", "tile": "cactus", "height": 2.5, "cover": 0.4, "food": ["nectar"], "forage": {"item": "fibres-de-yucca", "label": "fibres de yucca (cordage)", "seasons": ["printemps", "été", "automne", "hiver"], "amount": [1, 3]}, "fire": {"flammability": 0.5, "burnSeconds": 20, "regrowDays": 60}, "harm": {"kind": "épines", "damagePerSecond": 0.8, "slow": 0.7}},
+      "olivier": {"label": "olivier", "layer": "canopée", "flora": "olive", "tile": "tree", "height": 7, "cover": 0.6, "food": ["fruits"], "forage": {"item": "olives", "label": "olives", "seasons": ["automne", "hiver"], "amount": [3, 8]}, "fire": {"flammability": 0.5, "burnSeconds": 90, "regrowDays": 40}},
+      "vigne": {"label": "vigne", "layer": "arbustes", "flora": "crop", "tile": "bush", "height": 1.4, "cover": 0.5, "food": ["fruits", "feuilles"], "forage": {"item": "raisin", "label": "raisin", "seasons": ["été", "automne"], "amount": [2, 6]}, "fire": {"flammability": 0.35, "burnSeconds": 20, "regrowDays": 30}},
+      "figuier": {"label": "figuier", "layer": "arbustes", "flora": "tree", "tile": "tree", "height": 5, "cover": 0.7, "food": ["fruits"], "forage": {"item": "figues", "label": "figues", "seasons": ["été", "automne"], "amount": [2, 5]}, "fire": {"flammability": 0.3, "burnSeconds": 50, "regrowDays": 30}},
+      "chene-kermes": {"label": "chêne kermès et chêne vert", "layer": "arbustes", "flora": "olive", "tile": "bush", "height": 2.5, "cover": 0.8, "food": ["graines", "feuilles"], "fire": {"flammability": 0.8, "burnSeconds": 40, "regrowDays": 25}, "harm": {"kind": "épines", "damagePerSecond": 0.5, "slow": 0.7}},
+      "thym": {"label": "thym et romarin", "layer": "herbacées", "flora": "bush", "tile": "bush", "height": 0.4, "cover": 0.1, "food": ["nectar", "feuilles"], "forage": {"item": "herbes-aromatiques", "label": "thym et romarin (masquent l’odeur)", "seasons": ["printemps", "été", "automne", "hiver"], "amount": [1, 3]}, "fire": {"flammability": 0.85, "burnSeconds": 10, "regrowDays": 15}},
+      "ciste": {"label": "ciste", "layer": "arbustes", "flora": "bush", "tile": "bush", "height": 1.2, "cover": 0.55, "food": ["nectar"], "fire": {"flammability": 0.95, "burnSeconds": 15, "regrowDays": 12}},
+      "acacia": {"label": "acacia parasol", "layer": "canopée", "flora": "acacia", "tile": "tree", "height": 10, "cover": 0.5, "food": ["feuilles", "graines"], "forage": {"item": "gomme-d-acacia", "label": "gomme d’acacia", "seasons": ["hiver", "printemps"], "amount": [1, 2]}, "fire": {"flammability": 0.4, "burnSeconds": 80, "regrowDays": 50}, "harm": {"kind": "épines", "damagePerSecond": 0.5, "slow": 0.8}},
+      "epineux": {"label": "fourré d’épineux", "layer": "arbustes", "flora": "bush", "tile": "bush", "height": 2.2, "cover": 0.85, "food": ["feuilles", "fruits"], "fire": {"flammability": 0.6, "burnSeconds": 25, "regrowDays": 20}, "harm": {"kind": "épines", "damagePerSecond": 1.5, "slow": 0.4}}
+    },
+    "diets": {"herbe": "brouteurs", "feuilles": "mangeurs de feuilles", "fruits": "frugivores", "graines": "granivores", "racines": "fouisseurs", "nectar": "butineurs", "écorce": "rongeurs d’écorce", "lichen": "mangeurs de lichen", "champignons": "mangeurs de champignons", "algues": "brouteurs marins"},
+    "fire": {
+      "note": "Chance d’allumage par seconde = spreadPerSecond × inflammabilité × (1 − humidité) × vent × pente. Le feu ne traverse ni l’eau, ni la roche, ni le sable nu.",
+      "spreadPerSecond": 0.5,
+      "windBoost": 1.5,
+      "slopeBoost": 2,
+      "wetnessStops": 0.85,
+      "damagePerSecond": 6,
+      "smokeMeters": 40,
+      "scorchedTile": "mud",
+      "fireproofTiles": ["water", "ford", "rock", "sand", "road", "snow", "lava", "building", "wall", "roof"]
+    }
+  },
+  "farmland": {
+    "note": "Parcellaires d’après des trames réelles. Tailles en mètres ; `aspect` : rapport longueur sur largeur d’un champ.",
+    "patterns": {
+      "sections": {"label": "sections carrées du cadastre américain", "reference": "quadrillage du Public Land Survey : section d’un mille (1609 m), quarts de quart de 402 m (16 ha)", "fieldMeters": [200, 402], "aspect": [1, 2], "boundary": "fence", "boundaryShare": 1, "laneEvery": 402, "laneWidth": 6, "crops": {"maïs": 4, "blé": 3, "soja": 2, "prairie": 2, "jachère": 1}},
+      "bocage": {"label": "bocage", "reference": "bocage de l’ouest de la France : champs de 1 à 4 ha clos de haies sur talus, chemins creux", "fieldMeters": [80, 200], "aspect": [1, 2.5], "boundary": "hedge", "boundaryShare": 0.9, "laneEvery": 320, "laneWidth": 4, "crops": {"prairie": 5, "blé": 2, "maïs": 2, "verger": 1, "jachère": 1}},
+      "lanieres": {"label": "lanières entre murets", "reference": "crofts des Hébrides et des Orcades : bandes de 20 à 40 m de large montant du rivage à la lande", "fieldMeters": [24, 40], "aspect": [6, 12], "boundary": "wall", "boundaryShare": 1, "laneEvery": 240, "laneWidth": 3, "crops": {"prairie": 5, "avoine": 2, "pommes de terre": 2, "jachère": 1}},
+      "terrasses": {"label": "terrasses de culture", "reference": "restanques de Provence et des Cinque Terre : planches de 4 à 12 m de large tenues par des murets de pierre sèche", "fieldMeters": [8, 16], "aspect": [5, 14], "boundary": "wall", "boundaryShare": 1, "laneEvery": 96, "laneWidth": 2, "crops": {"vigne": 4, "olivier": 4, "potager": 1, "jachère": 1}},
+      "enclos": {"label": "grands enclos de ranch", "reference": "ranchs d’Afrique de l’Est et de l’Ouest américain : enclos de 20 à 60 ha, clôtures de fil et couloirs à bétail", "fieldMeters": [400, 800], "aspect": [1, 1.6], "boundary": "fence", "boundaryShare": 1, "laneEvery": 800, "laneWidth": 8, "crops": {"pâture": 6, "fourrage": 1, "corral": 1}}
+    },
+    "zones": {"2.7": "sections", "7.1": "lanieres", "11.2": "terrasses", "14.3": "enclos", "1N.5": "bocage", "12.2": "bocage"},
+    "byBiome": {"forêt de pins": "sections", "lande": "lanieres", "méditerranéen": "terrasses", "savane": "enclos", "default": "bocage"},
+    "boundaries": {"hedge": {"label": "haie sur talus", "plant": "haie", "blocksSight": true, "width": 2}, "wall": {"label": "muret de pierre sèche", "plant": null, "blocksSight": false, "width": 1}, "fence": {"label": "clôture", "plant": null, "blocksSight": false, "width": 0.5}},
+    "gateEvery": 1,
+    "cropPlants": {"vigne": "vigne", "olivier": "olivier", "verger": "feuillu", "prairie": "herbe", "pâture": "herbe", "jachère": "hautes-herbes"}
+  },
+  "huntingGrounds": {
+    "note": "Un lieu de chasse par zone. Le genre vient du type de lieu (`byStamp`), sinon du biome (les genres tournent d’une zone à l’autre).",
+    "ringMeters": [90, 260],
+    "kinds": {
+      "affut": {"label": "Affût", "use": "poste fixe sous couvert, vue sur une coulée", "cover": 0.8, "prey": "gibier de passage"},
+      "point-d-eau": {"label": "Point d’eau", "use": "le gibier vient boire à l’aube et au crépuscule", "cover": 0.5, "prey": "troupeaux et prédateurs"},
+      "coulee": {"label": "Coulée", "use": "passage régulier des bêtes entre remise et gagnage", "cover": 0.6, "prey": "gibier en file"},
+      "lisiere": {"label": "Lisière", "use": "bord de bois où les bêtes sortent paître", "cover": 0.7, "prey": "herbivores"},
+      "crete": {"label": "Crête", "use": "poste haut, vue lointaine, tir plongeant", "cover": 0.3, "prey": "grand gibier de montagne"},
+      "gue": {"label": "Gué", "use": "traversée d’eau obligée", "cover": 0.5, "prey": "tout ce qui traverse"},
+      "saline": {"label": "Pierre à sel", "use": "affleurement de sel que les bêtes viennent lécher", "cover": 0.4, "prey": "herbivores"},
+      "canopee": {"label": "Poste de canopée", "use": "branches hautes au-dessus d’un layon", "cover": 0.9, "prey": "proies au sol, sans regard vers le haut"},
+      "roseliere": {"label": "Roselière", "use": "affût les pieds dans l’eau, proies au bord", "cover": 0.9, "prey": "oiseaux d’eau et reptiles"},
+      "estran": {"label": "Estran", "use": "chasse à marée basse, sur le fond découvert", "cover": 0.2, "prey": "phoques, oiseaux de mer, coquillages"},
+      "toits": {"label": "Ligne des toits", "use": "poste en hauteur au-dessus des rues", "cover": 0.7, "prey": "proies armées isolées"},
+      "friche": {"label": "Friche", "use": "terrain vague, bêtes errantes et rôdeurs", "cover": 0.6, "prey": "charognards et hommes armés"},
+      "quais": {"label": "Quais", "use": "ombres entre les piles et les grues", "cover": 0.6, "prey": "contrebandiers et gardes"},
+      "tombant": {"label": "Tombant", "use": "chasse sous-marine le long du récif", "cover": 0.5, "prey": "requins et grands poissons"},
+      "banquise": {"label": "Trou de glace", "use": "attente au trou de respiration", "cover": 0.2, "prey": "phoques et ours"},
+      "ruines": {"label": "Ruines", "use": "murs écroulés, vues croisées", "cover": 0.75, "prey": "rôdeurs et bêtes qui s’y abritent"}
+    },
+    "byStamp": {"city": "toits", "town": "toits", "mall": "toits", "parking": "toits", "stadium": "toits", "port": "quais", "marina": "quais", "pier": "quais", "harbor": "quais", "industrial": "friche", "refinery": "friche", "construction": "friche", "ruins": "ruines", "amphitheatre": "ruines", "dig": "ruines", "pyramid": "canopee", "lake": "point-d-eau", "wreck": "tombant", "lighthouse": "estran", "beach": "estran", "fire-tower": "crete", "observatory": "crete", "quarantine-wall": "friche", "polar-station": "banquise", "stilt-village": "roseliere"},
+    "byBiome": {
+      "default": ["affut", "coulee", "lisiere"],
+      "quarantaine": ["friche", "ruines", "lisiere", "coulee"],
+      "désert": ["point-d-eau", "crete", "saline", "coulee"],
+      "forêt de pins": ["affut", "lisiere", "coulee", "saline", "gue"],
+      "volcan": ["crete", "coulee", "affut"],
+      "métropole": ["toits", "friche", "lisiere"],
+      "industriel": ["friche", "quais", "estran"],
+      "commercial": ["toits", "lisiere", "estran"],
+      "lande": ["crete", "coulee", "estran", "affut"],
+      "tropical": ["lisiere", "estran", "canopee"],
+      "jungle": ["canopee", "gue", "coulee", "point-d-eau"],
+      "méditerranéen": ["crete", "affut", "point-d-eau", "coulee"],
+      "marais": ["roseliere", "gue", "affut"],
+      "toundra": ["banquise", "estran", "crete"],
+      "savane": ["point-d-eau", "affut", "coulee", "saline"],
+      "mangroves et récifs": ["tombant", "roseliere", "estran"],
+      "îlot": ["estran", "tombant"],
+      "mer": ["tombant"]
+    }
+  },
+  "landmarks": {
+    "note": "Repères visibles de loin. Portée = horizon géométrique (3,57 km × (√hauteur de l’œil + √hauteur du repère)), bornée par le temps qu’il fait. `top` : hauteur du repère au-dessus de son pied.",
+    "horizonKmPerSqrtMeter": 3.57,
+    "clearKm": 40,
+    "minKm": 0.4,
+    "nightShare": 0.25,
+    "litNightShare": 1,
+    "minApparentDegrees": 0.15,
+    "natural": {
+      "grayhaven": [{"id": "panache-incident", "label": "le halo de la cuvette", "at": "1N.3", "top": 120, "lit": true, "kind": "lueur"}, {"id": "rebord-des-hauts", "label": "le rebord des Hauts", "at": "1N.1", "top": 0, "summit": true, "kind": "plateau"}],
+      "redmesa": [{"id": "table-rouge", "label": "la Table rouge", "at": "1S.1", "top": 0, "summit": true, "kind": "mesa"}],
+      "hollowpine": [{"id": "mont-hollow", "label": "le mont Hollow enneigé", "at": "2.2", "top": 0, "summit": true, "kind": "sommet"}],
+      "ember": [{"id": "panache-ember", "label": "le panache de l’Ember", "at": "3.1", "top": 600, "summit": true, "lit": true, "kind": "panache volcanique"}],
+      "calder": [{"id": "mont-calder", "label": "le mont Calder", "at": "4.9", "top": 0, "summit": true, "kind": "sommet"}, {"id": "tours-downtown", "label": "les tours de Downtown", "at": "4.1", "top": 310, "lit": true, "kind": "gratte-ciel"}],
+      "steelwater": [{"id": "torchere", "label": "la torchère de la raffinerie", "at": "5.8", "top": 120, "lit": true, "kind": "torchère"}],
+      "eastbank": [{"id": "grande-roue", "label": "la grande roue", "at": "6.3", "top": 60, "lit": true, "kind": "manège"}],
+      "highland": [{"id": "aiguille-du-ben", "label": "l’aiguille en mer", "at": "7.2", "top": 110, "kind": "aiguille rocheuse"}, {"id": "le-ben", "label": "le Ben", "at": "7.1", "top": 0, "summit": true, "kind": "sommet"}],
+      "halcyon-cay": [{"id": "manoir", "label": "le manoir sur sa butte", "at": "8.1", "top": 18, "summit": true, "lit": true, "kind": "manoir"}],
+      "verdant": [{"id": "soeur-de-pierre", "label": "la Sœur de pierre", "at": "9.8", "top": 0, "summit": true, "kind": "piton"}, {"id": "brume-des-chutes", "label": "la brume des chutes", "at": "9.2", "top": 70, "kind": "panache d’embruns"}],
+      "solana": [{"id": "monte-solana", "label": "la crête blanche du monte Solana", "at": "11.3", "top": 0, "summit": true, "kind": "crête"}],
+      "saltmarsh": [{"id": "cypres-doyen", "label": "le cyprès doyen", "at": "12.1", "top": 38, "kind": "arbre géant"}],
+      "frost-isle": [{"id": "dome-glacier", "label": "le dôme du glacier", "at": "13.3", "top": 0, "summit": true, "kind": "calotte"}],
+      "tallgrass": [{"id": "kopje-lodge", "label": "le kopje du lodge", "at": "14.2", "top": 0, "summit": true, "kind": "kopje"}, {"id": "baobab-point-eau", "label": "le baobab du point d’eau", "at": "14.4", "top": 22, "kind": "arbre géant"}],
+      "shallows": [{"id": "mats-meridian", "label": "les mâts du Meridian", "at": "10.3", "top": 24, "kind": "épave"}]
+    },
+    "byStamp": {
+      "lighthouse": {"label": "phare", "top": 33, "lit": true},
+      "observatory": {"label": "coupole de l’observatoire", "top": 20, "lit": false},
+      "fire-tower": {"label": "tour de guet", "top": 30, "lit": false},
+      "pyramid": {"label": "pyramide de l’autel", "top": 45, "lit": false},
+      "stadium": {"label": "stade", "top": 45, "lit": true},
+      "airport": {"label": "tour de contrôle", "top": 50, "lit": true},
+      "refinery": {"label": "cheminées de raffinerie", "top": 120, "lit": true},
+      "church": {"label": "clocher", "top": 28, "lit": false},
+      "prison": {"label": "mirador de la prison", "top": 25, "lit": true},
+      "polar-station": {"label": "dôme radar", "top": 22, "lit": true},
+      "quarantine-wall": {"label": "mur de quarantaine", "top": 14, "lit": true},
+      "military-base": {"label": "antenne de la base", "top": 60, "lit": true}
+    },
+    "rigs": {"label": "plateforme", "top": 70, "lit": true}
+  }
+}

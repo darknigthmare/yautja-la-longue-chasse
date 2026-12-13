@@ -386,7 +386,8 @@ function pairAt(ids, armedType) {
       const watch = watchPlace(member, everybody, 22, 12);
       if (!watch) continue;
       const state = warmUp(watch), victim = personOf(state, member.id), fighter = state.people.find(item => item.type === armedType);
-      if (victim && fighter && state.alert.level === 0 && state.people.every(item => !item.seeing)) return {state, victim, fighter, watch: hidden(watch.x, watch.z)};
+      // Children are never wounded (islesPeopleV1): the victim of the code is an adult.
+      if (victim && !rules.types[victim.type]?.child && fighter && state.alert.level === 0 && state.people.every(item => !item.seeing)) return {state, victim, fighter, watch: hidden(watch.x, watch.z)};
     }
   }
   return null;

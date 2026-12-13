@@ -24,7 +24,13 @@ export interface IslesInteriorOpV1 {
   every?: [number, number];
   /** Name of the room or the piece of furniture, for the reader of the data. */
   n?: string;
+  /** A drawn piece of furniture (islesSceneV1.ts PROP_SHAPES) on these tiles, standing on the floor `f`, turned to `y`
+   * radians (0: its front to the south). A block (`k` "crate") keeps its top `h` for the feet, but is not drawn. */
+  p?: string; f?: number; y?: number;
 }
+
+/** A tile of a place: may carry a drawn piece of furniture and its turn. */
+export type IslesInteriorTileV1 = IslesWorldTileV1 & {prop?: string; facing?: number};
 
 /** Height of the walls closing a place when its layout gives none (metres). */
 export const ISLES_INTERIOR_WALL_V1 = 10;
@@ -52,6 +58,7 @@ function painted(ops: IslesInteriorOpV1[], u: number, v: number): IslesWorldTile
     if (u < u0 || u > u1 || v < v0 || v > v1) continue;
     if (op.every && ((u - u0) % op.every[0] !== 0 || (v - v0) % op.every[1] !== 0)) continue;
     const height = opHeight(op, u, v);
+    if (op.p) { const floor = op.f ?? height; const tile: IslesInteriorTileV1 = {kind: op.k, height, base: floor, ground: "road", prop: op.p, facing: op.y ?? 0}; return tile; }
     return {kind: op.k, height, base: height, ground: op.k};
   }
   return null;
