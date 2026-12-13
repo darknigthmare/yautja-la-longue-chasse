@@ -1,42 +1,42 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-13T11:07:00Z",
+  "admittedAtUtc": "2026-12-13T12:27:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "eba112df64c1617bda64f6accaaf34cdee9db610",
-  "sourceTree": "e64019c03fb9d0a5652771d5e8e72e8b6dacae55",
+  "sourceCommit": "621cdfc66e406e4d2be3f36899ddb391e585ead3",
+  "sourceTree": "249f279962bd4254c4d3090f8959bc5e0e3075e7",
   "inventory": {
     "path": "runtime-inputs.json",
     "files": 9035,
-    "entryBytes": 3614985635,
+    "entryBytes": 3614989214,
     "bytes": 1746295,
-    "sha256": "443d258324fcf8cca87417ac013f04ad843c1e04ad2f5a6f7127174751454d3a",
-    "gitBlob": "2f6be27498c6d0ff7303a236112593b37a89928a"
+    "sha256": "59945798c33f45f156c99a992f1c8656ec04185b7254d580f6c83eb9506cfd11",
+    "gitBlob": "ef2b0cbe483dbd73258053d5ec5417fe0faa5af4"
   },
   "officialProduction": {
-    "workflowRunId": 49100750075,
-    "jobId": 151038068116,
-    "artifactId": 16671395645,
+    "workflowRunId": 49108179350,
+    "jobId": 151061560386,
+    "artifactId": 16674037957,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-eba112df/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described e10c4d48"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-621cdfc6/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described eba112df"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "e10c4d483b9729fa98116f2f92fbb67b6c227dd6",
-    "inventoryGitBlob": "1a37aea9f6b0534ce1bf7d170cb826eaefc324e2",
-    "changedRows": 4,
-    "unchangedRows": 9031,
+    "admittedSource": "eba112df64c1617bda64f6accaaf34cdee9db610",
+    "inventoryGitBlob": "2f6be27498c6d0ff7303a236112593b37a89928a",
+    "changedRows": 3,
+    "unchangedRows": 9032,
     "added": 0,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-e10c4d48/",
-  "sourceChanges": "The Isles Vie per-frame cost reduction: sea built in steps and cached, companion sight lines only when needed, animal lookup by map. 0 inventory rows are new, 4 change, 0 are removed.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-eba112df/",
+  "sourceChanges": "Admits the three multiclient QA scripts made robust to slow frames (optics flash retry after a proven miss, clock replay queued after the next live clock). 0 inventory rows are new, 3 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
-    "note": "Every added or changed row was hashed from the source commit's git objects; the delta base equals the previously admitted inventory."
+    "note": "CI artifact asset-raccords-runtime-621cdfc66e406e4d2be3f36899ddb391e585ead3 from the official runtime candidate job."
   },
   "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
   "globalQualification": {
