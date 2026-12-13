@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "a7a4b2051a5d9f1289a535659c181b754aa00efb",
+  "base": {
+    "sha256": "e7192c34987b8bde51f20aa63f58dcc19bafa75d4add0fd113404be3ee964a95",
+    "bytes": 1763635,
+    "files": 9134
+  },
+  "candidate": {
+    "sha256": "f71f3badeb0e9d8d10d20452a4985db9f2cb17f9e00c3303935880bd6b8d59c0",
+    "gitBlob": "89572400b88911186395dbf753fd30027ba91f42",
+    "bytes": 1765563,
+    "files": 9145,
+    "entryBytes": 3616832875
+  },
+  "unchangedCount": 9132,
+  "added": [
+    {
+      "path": "app/game/isles/hud/IslesBiomaskHudV1.module.css",
+      "bytes": 13694,
+      "sha256": "f4826ee73103bf2355b5993e349c1a4e38ec94e7ba4fe1b6e3cea94e2807ab98"
+    },
+    {
+      "path": "app/game/isles/hud/IslesBiomaskHudV1.tsx",
+      "bytes": 11605,
+      "sha256": "9a066e222a457cedbe9cf0b4fcf4f682e9fda8e14810081c897acae82b36d0f2"
+    },
+    {
+      "path": "app/game/isles/hud/IslesHudSettingsV1.module.css",
+      "bytes": 1930,
+      "sha256": "465361793c796c723fcb9e8b2bc67e7384d43fa48c68e5196ecc65baf33376c7"
+    },
+    {
+      "path": "app/game/isles/hud/IslesHudSettingsV1.tsx",
+      "bytes": 1864,
+      "sha256": "7b34b027cbf306cb92c95ad833fa179042eb9008a007290f64a844da6173b98f"
+    },
+    {
+      "path": "app/game/isles/hud/islesHudBannersV1.ts",
+      "bytes": 3915,
+      "sha256": "b756a7d11acc14787adbf27ae720bf9f6253b2b4945e54ec5117ca0e1b201a7d"
+    },
+    {
+      "path": "app/game/isles/hud/islesHudCompassV1.ts",
+      "bytes": 2038,
+      "sha256": "d426177d7e3937474db2aae241b981874f23294d1faa9b75def23b3d1661dd91"
+    },
+    {
+      "path": "app/game/isles/hud/islesHudContextV1.ts",
+      "bytes": 4051,
+      "sha256": "e7caaf434f0166657cf994349b09baff9c0b316e20f9716f71390864fe92d84e"
+    },
+    {
+      "path": "app/game/isles/hud/islesHudFeedV1.ts",
+      "bytes": 8668,
+      "sha256": "89d91df9df38c65be615fd24ed7b7dd097ed7a3a7de8d8eb10551cd6f3692350"
+    },
+    {
+      "path": "app/game/isles/hud/islesHudPrefsV1.ts",
+      "bytes": 2617,
+      "sha256": "16e20842f5e1bf6e6dcd9d6b540ce044d6a236d5ab26eff21b94a88efc5f7f36"
+    },
+    {
+      "path": "app/game/isles/hud/islesHudStateV1.ts",
+      "bytes": 5185,
+      "sha256": "0c35ec69f0dc2028a75ad099a7fb696516214389771a23a32769c4403cbe2563"
+    },
+    {
+      "path": "app/game/isles/hud/islesHudTokensV1.ts",
+      "bytes": 1015,
+      "sha256": "a3280545da467661f089e5436ace239ad686156390b3570984247c0173e5e50c"
+    }
+  ],
+  "changed": [
+    {
+      "before": {
+        "path": "app/game/IslesModeV1.module.css",
+        "bytes": 19782,
+        "sha256": "d5d1b73693769ba80d6657baa466562c3d0da4fb785fd67265d9c4a30265bab4"
+      },
+      "after": {
+        "path": "app/game/IslesModeV1.module.css",
+        "bytes": 32884,
+        "sha256": "979e49a88518ac4ce971dc52e048b259f7c568e4363ff5f3adf5f639ed4645a7"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/IslesModeV1.tsx",
+        "bytes": 415622,
+        "sha256": "b8792fe0ca974a1d45aec2d81ab29458b22f9957071589a672f0c05d51c0c610"
+      },
+      "after": {
+        "path": "app/game/IslesModeV1.tsx",
+        "bytes": 417501,
+        "sha256": "ce2d88218b8a16037a81836f32731707bf733098b21c04e279bf7aa1e22c89c8"
+      }
+    }
+  ],
+  "removed": []
+}

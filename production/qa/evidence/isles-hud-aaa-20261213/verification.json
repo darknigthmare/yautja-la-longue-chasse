@@ -1,0 +1,216 @@
+{
+  "story": "ISLES-HUD-AAA",
+  "startedAt": "2026-12-13T16:21:31.681Z",
+  "viewport": "1280x720@1",
+  "checks": [
+    {
+      "name": "hub menu renders with its start actions",
+      "status": "PASS",
+      "evidence": {
+        "starts": 4
+      }
+    },
+    {
+      "name": "loading screen of the free hunt",
+      "status": "PASS",
+      "evidence": {
+        "loading": null,
+        "observed": false
+      }
+    },
+    {
+      "name": "in-play HUD (isometric) appears with compass, objective and gauges",
+      "status": "PASS",
+      "evidence": {
+        "islesHudV1": "isometric",
+        "islesHudSituation": "calm",
+        "islesHudVitals": "dimmed",
+        "islesHudWeapon": "dimmed",
+        "islesHudNav": "dimmed",
+        "islesHudCritical": "false",
+        "islesHudStyle": "biomask",
+        "islesHudPaused": "false",
+        "text": "ONON315CalmeSanté100 %Énergie100 %Endurance100 %2Combistick1"
+      }
+    },
+    {
+      "name": "calm readouts dim after the contextual delay",
+      "status": "PASS",
+      "evidence": {
+        "islesHudV1": "isometric",
+        "islesHudSituation": "calm",
+        "islesHudVitals": "dimmed",
+        "islesHudWeapon": "dimmed",
+        "islesHudNav": "dimmed",
+        "islesHudCritical": "false",
+        "islesHudStyle": "biomask",
+        "islesHudPaused": "false"
+      }
+    },
+    {
+      "name": "a received hit through the scene's damage entry shows a directional arc and combat state",
+      "status": "PASS",
+      "evidence": {
+        "result": {
+          "id": "n1",
+          "dealt": 18,
+          "before": {
+            "x": 490.2693162754033,
+            "z": 1053.0000000000005
+          },
+          "subjects": [
+            {
+              "id": "n1",
+              "x": 1133,
+              "y": 0,
+              "z": 785,
+              "health": 180,
+              "dead": false,
+              "speciesId": "human"
+            }
+          ]
+        },
+        "hud": {
+          "islesHudV1": "isometric",
+          "islesHudSituation": "combat",
+          "islesHudVitals": "shown",
+          "islesHudWeapon": "shown",
+          "islesHudNav": "shown",
+          "islesHudCritical": "false",
+          "islesHudStyle": "biomask",
+          "islesHudPaused": "false",
+          "arcs": [
+            "--a: 135deg; --life: 0.8958333333333282;",
+            "--a: 135deg; --life: 0.9027777777777729;"
+          ]
+        }
+      }
+    },
+    {
+      "name": "a real blade strike on an adjacent body shows the hit marker (best effort)",
+      "status": "PASS",
+      "evidence": {
+        "hitMarkerObserved": true,
+        "tries": [
+          {
+            "sign": 1,
+            "distance": 1.2,
+            "id": "n1",
+            "health": 180,
+            "facing": 0,
+            "healthAfter": 150,
+            "seen": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "a transition banner (trial medal) is read from the scene log",
+      "status": "PASS",
+      "evidence": {
+        "banner": "Médaille d’orCanopée · 38,4 sHonneur + 150"
+      }
+    },
+    {
+      "name": "pause menu with the HUD settings, focus kept inside",
+      "status": "PASS",
+      "evidence": {
+        "focusInDialog": true
+      }
+    },
+    {
+      "name": "map overlay",
+      "status": "PASS",
+      "evidence": {
+        "open": true
+      }
+    },
+    {
+      "name": "wristcomp and terrain panel (inventory)",
+      "status": "PASS",
+      "evidence": {
+        "open": true
+      }
+    },
+    {
+      "name": "first-person view keeps the canvas gauges and adds compass and combat layer",
+      "status": "PASS",
+      "evidence": {
+        "islesHudV1": "first-person",
+        "islesHudSituation": "combat",
+        "islesHudVitals": "shown",
+        "islesHudWeapon": "shown",
+        "islesHudNav": "shown",
+        "islesHudCritical": "true",
+        "islesHudStyle": "biomask",
+        "islesHudPaused": "false"
+      }
+    },
+    {
+      "name": "archipelago loading screen (best effort)",
+      "status": "PASS",
+      "evidence": {
+        "loading": "Ouverture de l’archipel…",
+        "observed": true,
+        "screenshotKept": false
+      }
+    },
+    {
+      "name": "reverse hunt outcome screen (result forced through the QA match state)",
+      "status": "PASS",
+      "evidence": {
+        "outcome": " Victoire du YautjaAucun humain n’a quitté l’île.Honneur 140 · humains partis 0 · en vie 1 · score humain 2RejouerRetour aux Îles"
+      }
+    }
+  ],
+  "captures": [
+    "01-hub-menu.png",
+    "03-hud-isometric.png",
+    "04-hud-calm-dimmed.png",
+    "05-hud-combat-damage.png",
+    "05b-hit-marker.png",
+    "06-banner-trial-medal.png",
+    "07-pause-settings.png",
+    "08-map.png",
+    "09-panel-wristcomp.png",
+    "10-hud-first-person.png",
+    "11-hud-archipel.png",
+    "12-outcome-reverse.png"
+  ],
+  "errors": [],
+  "missingAssets": [
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+    "/game/assets/fps/terrain-v1/surface.png",
+    "/game/assets/fps/hands-v1/classic-arms.png",
+    "/game/assets/fps/grips-v2/classic-a.png",
+    "/game/assets/fps/grips-v2/classic-d.png",
+    "/game/assets/fps/grips-v2/classic-b.png",
+    "/game/assets/fps/grips-v2/classic-c.png",
+    "/game/assets/fps/grips-v2/classic-emissary-support.png",
+    "/game/assets/fps/grips-v2/classic-broken-tusk-support.png",
+    "/game/assets/fps/materials-v2/classic-combi.png",
+    "/game/assets/fps/reference-v1/classic-medicomp.png"
+  ],
+  "status": "PASS",
+  "finishedAt": "2026-12-13T16:22:55.105Z"
+}
