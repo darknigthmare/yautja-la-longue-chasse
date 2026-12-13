@@ -12,14 +12,20 @@ const WEATHER_LABELS: Record<string, string> = {clair: "Clair", pluie: "Pluie", 
 const SEASON_LABELS: Record<string, string> = {printemps: "Printemps", ete: "Été", automne: "Automne", hiver: "Hiver"};
 const livesText = (lives: number | null) => lives === null ? "vies illimitées" : lives === 1 ? "une seule vie" : lives + " vies";
 
+/** Ce que le panneau demande à la salle : mener une créature ou la reine, la rendre, mordre, bondir. */
+export type IslesInfestationRoomCommandV1 = "creature" | "queen" | "release" | "bite" | "leap";
+
 /** Une partie sauvegardée, vue du menu. */
 export interface IslesInfestationSavedSummaryV1 { islandId: string; islandName: string; difficulty: string; minutes: number }
 
 /** La carte du menu des Îles : choix de l'île et des réglages, nouvelle partie ou reprise. */
-export function IslesInfestationCardV1({islands, saved, onStart}: {
+export function IslesInfestationCardV1({islands, saved, onStart, onRoom, roomCode}: {
   islands: {id: string; name: string}[];
   saved: IslesInfestationSavedSummaryV1 | null;
   onStart: (settings: InfestationSettingsV1, resume: boolean) => void;
+  /** La même partie à plusieurs : rejoint la salle `roomCode` (le code saisi plus bas), ou en crée une. */
+  onRoom?: (settings: InfestationSettingsV1) => void;
+  roomCode?: string | null;
 }) {
   const d = R.settings.defaults;
   const [settings, setSettings] = useState<InfestationSettingsV1>(() => ({islandId: islands.find(item => item.id === "halcyon-cay")?.id ?? islands[0]?.id ?? "",
@@ -47,7 +53,9 @@ export function IslesInfestationCardV1({islands, saved, onStart}: {
     <div className={styles.actions}>
       <button type="button" data-isles-start="infestation" onClick={() => onStart(settings, false)}>{saved ? "Nouvelle partie" : "Lancer le rite"}</button>
       {saved ? <button type="button" data-isles-infestation-resume onClick={() => onStart(settings, true)}>Reprendre la partie</button> : null}
+      {onRoom ? <button type="button" data-isles-infestation-room onClick={() => onRoom(settings)}>{roomCode ? "Rejoindre la salle " + roomCode : "Infestation en salle"}</button> : null}
     </div>
+    {onRoom ? <p className={styles.saved}>En salle : une seule partie, tenue par le premier entré ; chacun voit son classement, la salle son total. Un joueur peut mener une créature ou la reine. Partie en salle non sauvegardée.</p> : null}
   </article>;
 }
 
@@ -57,8 +65,9 @@ const ARROWS = ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"];
 const arrow = (heading: number, cameraYaw: number) => ARROWS[((Math.round(((heading - cameraYaw) / (Math.PI * 2)) * 8) % 8) + 8) % 8];
 
 /** Le panneau de jeu du mode. `captions` : sous-titres des sons. */
-export function IslesInfestationPanelV1({hud, captions, cameraYaw, onQuit, onRestart}: {
+export function IslesInfestationPanelV1({hud, captions, cameraYaw, onQuit, onRestart, onRoom}: {
   hud: IslesInfestationHudV1; captions: string[]; cameraYaw: number; onQuit: () => void; onRestart: () => void;
+  onRoom?: (command: IslesInfestationRoomCommandV1) => void;
 }) {
   const c = hud.count;
   return <>
@@ -74,6 +83,7 @@ export function IslesInfestationPanelV1({hud, captions, cameraYaw, onQuit, onRes
       <p className={styles.line}>Lame {Math.round(hud.wear.blade * 100)} % · armure {Math.round(hud.wear.armor * 100)} %</p>
       <p className={styles.line} data-isles-infestation-tracker={hud.tracker.on ? "on" : "off"}>Pisteur <kbd>,</kbd> : {hud.tracker.on ? hud.tracker.summary || "impulsion…" : "éteint"}</p>
       <p className={styles.keys}><kbd>G</kbd> délivrer un hôte · <kbd>Maj</kbd>+<kbd>G</kbd> extraire au médikit · <kbd>E</kbd> frapper / s’arracher</p>
+      {hud.room ? <IslesInfestationRoomBoardV1 room={hud.room} onRoom={onRoom}/> : null}
       {hud.log.length ? <ul className={styles.log}>{hud.log.map((line, i) => <li key={i + line}>{line}</li>)}</ul> : null}
       {captions.length ? <p className={styles.captions} aria-live="polite">{captions.join(" · ")}</p> : null}
     </aside>
@@ -88,4 +98,24 @@ export function IslesInfestationPanelV1({hud, captions, cameraYaw, onQuit, onRes
       <div className={styles.actions}><button type="button" onClick={onRestart}>Rejouer</button><button type="button" onClick={onQuit}>Quitter</button></div>
     </div> : null}
   </>;
+}
+
+/** La salle dans le panneau : qui tient la partie, le classement des chasseurs (rivalité), celui des créatures, le total
+ * commun (coopération), et les boutons du camp des créatures. */
+function IslesInfestationRoomBoardV1({room, onRoom}: {room: NonNullable<IslesInfestationHudV1["room"]>; onRoom?: (command: IslesInfestationRoomCommandV1) => void}) {
+  return <section className={styles.room} data-isles-infestation-room={room.host ? "host" : "client"} data-isles-infestation-leading={room.leading ?? "none"}>
+    <h4>Salle {room.code} · {room.connected ? room.host ? "vous tenez la partie" : "partie de l’hôte" : "déconnectée"}</h4>
+    <p className={styles.line} data-isles-infestation-room-total={room.total.kills}>Ensemble : {room.total.kills} créatures · {room.total.queens} reines · {room.total.hosts} hôtes délivrés · {room.total.points} pts</p>
+    <ol className={styles.board}>{room.hunters.map(row => <li key={row.id} data-isles-infestation-rank={row.id} data-self={row.self ? "true" : undefined}>
+      {row.rank}. {row.name}{row.self ? " (vous)" : ""} · {row.points} pts · {row.kills} créatures · {row.queens} reines · {row.hosts} hôtes</li>)}</ol>
+    {room.creatures.length ? <ol className={styles.board} aria-label="Camp des créatures">{room.creatures.map(row => <li key={row.id} data-isles-infestation-creature-rank={row.id}>
+      {row.rank}. {row.name} · {row.points} pts · {row.downed} chasseurs à terre</li>)}</ol> : null}
+    {room.notice ? <p className={styles.line} data-isles-infestation-room-notice>{room.notice}</p> : null}
+    {onRoom && !room.host ? <div className={styles.actions}>{room.leading
+      ? <><button type="button" data-isles-infestation-room-command="bite" onClick={() => onRoom("bite")}>Mordre (<kbd>E</kbd>)</button>
+        {room.leading === "creature" ? <button type="button" data-isles-infestation-room-command="leap" onClick={() => onRoom("leap")}>Bondir</button> : null}
+        <button type="button" data-isles-infestation-room-command="release" onClick={() => onRoom("release")}>Rendre la créature</button></>
+      : <><button type="button" data-isles-infestation-room-command="creature" onClick={() => onRoom("creature")}>Mener une créature</button>
+        <button type="button" data-isles-infestation-room-command="queen" onClick={() => onRoom("queen")}>Mener la reine</button></>}</div> : null}
+  </section>;
 }

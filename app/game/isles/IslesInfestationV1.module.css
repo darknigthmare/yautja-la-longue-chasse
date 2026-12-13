@@ -37,3 +37,7 @@
 .noteTop button,.end button{padding:8px 12px;border-radius:8px;border:1px solid rgba(231,239,233,.2);background:#1b2a22;color:#e7efe9;font:inherit;font-weight:600;cursor:pointer}
 .noteError{position:absolute;top:60px;left:12px;margin:0;padding:8px 12px;border-radius:8px;background:rgba(60,10,10,.9);color:#ffd0d0}
 .panel p{margin:0}
+.room{margin-top:4px;padding-top:6px;border-top:1px solid rgba(185,212,58,.25);display:grid;gap:3px}
+.room h4{margin:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#d9c24a}
+.board{margin:0;padding:0 0 0 2px;list-style:none;display:grid;gap:1px;color:#dfe8e2}
+.board li[data-self]{color:#b9d43a;font-weight:600}

@@ -157,6 +157,8 @@
   "score": {"kill": 1, "queen": 20, "hostDelivered": 5},
   "creatureScore": {"hunterDowned": 10, "hostTaken": 3},
   "maxRows": 8,
+  "sync": {"note": "l'hôte de la salle seul simule la partie ; il envoie worldHz fois par seconde ce que les chasseurs voient (corps, cibles, résine, compte) ; un coup d'un autre chasseur ne compte qu'après ses vérifications (cible connue, portée depuis sa dernière position, dégâts bornés, cadence)", "worldHz": 4, "maxBodies": 64, "maxTargets": 48, "maxResin": 48, "maxHunters": 6, "hit": {"maxDamage": 400, "reachMeters": 80, "perSecond": 12}},
+  "creatureDamage": {"bite": 28, "leap": 34, "queen-bite": 60},
   "creatureSide": {
    "maxPlayers": 2, "minHunters": 1, "allowQueen": true,
    "intentHz": 10, "speedTolerance": 1.3, "reachSlackMeters": 0.5, "maxReachSeconds": 1, "claimCooldownSeconds": 5,

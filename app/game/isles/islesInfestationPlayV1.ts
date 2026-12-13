@@ -84,6 +84,8 @@ export interface IslesInfestationStepResultV1 {
   /** Sons à jouer (cues de islesInfestationAudioV1). */
   cues: {cue: InfestationCueIdV1; x: number; z: number}[];
   messages: string[];
+  /** Blows of the creatures on the other hunters of a room (`others` of the input), creature by creature. */
+  othersHurt?: {hunterId: string; creature: string; damage: number}[];
 }
 
 const far = (ax: number, az: number, bx: number, bz: number) => Math.hypot(ax - bx, az - bz);
@@ -95,6 +97,9 @@ function hashText(text: string): number {
 const plain = (text: string) => text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const say = (key: string, values: Record<string, string | number> = {}, rules = ISLES_INFESTATION_PLAY_RULES_V1) =>
   (rules.texts[key] ?? key).replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? ""));
+
+/** Une phrase du mode (fichier islesInfestationPlayV1.json, clé `texts`), pour ce qu'un client de salle affiche du jeu de l'hôte. */
+export function islesInfestationSayV1(key: string, values: Record<string, string | number> = {}, rules = ISLES_INFESTATION_PLAY_RULES_V1): string { return say(key, values, rules); }
 
 /** Les îles qu'on peut choisir au menu (toutes sauf celles que les données excluent). */
 export function islesInfestationIslandsV1(islands: readonly IslesInfestationIslandSourceV1[], rules = ISLES_INFESTATION_PLAY_RULES_V1): {id: string; name: string}[] {
@@ -218,6 +223,8 @@ export interface IslesInfestationStepInputV1 {
   live: readonly IslesInfestationLiveBeingV1[];
   firing?: boolean; raining?: boolean; trackerToggle?: boolean; maskOnline?: boolean; energy?: number; underground?: boolean;
   sightings?: number;
+  /** The other hunters of a room, as the host of the room has them (islesInfestationRoomLinkV1): the creatures hunt them too. */
+  others?: readonly {id: string; x: number; z: number; alive: boolean; cloaked?: boolean}[];
 }
 
 const CUE_BY_EVENT: Record<string, InfestationCueIdV1> = {"egg-open": "egg-open", signal: "leap-warning", hatch: "hiss", attack: "clicks", birth: "hiss", molt: "hiss",
@@ -270,7 +277,8 @@ export function stepIslesInfestationSessionV1(session: IslesInfestationSessionV1
     const near = session.island.beingsNear(egg.x, egg.z, O.nearMeters, game.core.time).some(being => !being.child && !game.gone.includes(being.id));
     if (near) { egg.state = "opening"; egg.timer = ISLES_INFESTATION_RULES_V1.egg.openSeconds; }
   }
-  const events = islesInfestationGameStepV1(game, dt, {island: session.island, hunters: [{id: hunter.id, x: hunter.x, z: hunter.z, alive: hunter.alive, cloaked: hunter.cloaked}],
+  const events = islesInfestationGameStepV1(game, dt, {island: session.island, hunters: [{id: hunter.id, x: hunter.x, z: hunter.z, alive: hunter.alive, cloaked: hunter.cloaked},
+    ...(input.others ?? []).filter(other => other.id !== hunter.id).map(other => ({id: other.id, x: other.x, z: other.z, alive: other.alive, cloaked: other.cloaked}))],
     sightings: input.sightings ?? 0});
   result.events.push(...events);
   // Pisteur.
@@ -289,6 +297,8 @@ export function stepIslesInfestationSessionV1(session: IslesInfestationSessionV1
   for (const id of Object.keys(session.trails)) if (!session.trails[id].length || now - session.trails[id][session.trails[id].length - 1].at > rules.trailSeconds) delete session.trails[id];
   for (const event of result.events) {
     if (event.type === "attack" && event.hunterId === hunter.id) result.hunterDamage += event.damage ?? 0;
+    else if (event.type === "attack" && event.hunterId && input.others?.some(other => other.id === event.hunterId))
+      (result.othersHurt ??= []).push({hunterId: event.hunterId, creature: event.id ?? "", damage: event.damage ?? 0});
     const cue = CUE_BY_EVENT[event.type];
     if (cue && event.x !== undefined && event.z !== undefined) result.cues.push({cue, x: event.x, z: event.z});
     if (event.text && event.type !== "attack" && event.type !== "lay") { session.log.push(event.text); if (session.log.length > 5) session.log.shift(); }
@@ -471,6 +481,12 @@ export interface IslesInfestationHudV1 {
   lives: number | null; deaths: number;
   /** The rare event of the free hunt: no lives are counted, the HUD shows none. */
   event?: boolean;
+  /** A game in a room (islesInfestationRoomLinkV1): its code, whether this hunter is the host, the creature it leads,
+   * the last word of the host, and the board (rivalry by hunter, the side of the creatures, the total of the room). */
+  room?: {code: string; host: boolean; connected: boolean; leading: "creature" | "queen" | null; notice: string | null;
+    hunters: {id: string; name: string; rank: number; points: number; kills: number; queens: number; hosts: number; self: boolean}[];
+    creatures: {id: string; name: string; rank: number; points: number; downed: number; taken: number; self: boolean}[];
+    total: {kills: number; queens: number; hosts: number; points: number}};
   grab: {taps: number; needed: number; remaining: number} | null;
   gestation: {remaining: number; total: number} | null;
   extraction: {remaining: number; total: number; self: boolean} | null;

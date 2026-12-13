@@ -15,6 +15,10 @@ export interface InfestationRoomRulesV1 {
   /** Points of a player of the creatures: hunters brought down, hosts taken. */
   creatureScore: {hunterDowned: number; hostTaken: number};
   maxRows: number;
+  /** The host's simulation, as the others receive it (key `sync`). Optional: an older data file has none. */
+  sync?: InfestationRoomSyncRulesV1;
+  /** Damage of an action of a led creature on a hunter, by action id (`queen-bite` for the queen's bite). */
+  creatureDamage?: Record<string, number>;
   creatureSide: {
     maxPlayers: number; minHunters: number; allowQueen: boolean; intentHz: number; speedTolerance: number; reachSlackMeters: number;
     maxReachSeconds: number; claimCooldownSeconds: number;
@@ -24,6 +28,15 @@ export interface InfestationRoomRulesV1 {
   /** Lines for the player, by reason. */
   reasons: Record<string, string>;
 }
+
+export interface InfestationRoomSyncRulesV1 {
+  /** Snapshots of the world per second; most bodies, targets and resin cells in one. */
+  worldHz: number; maxBodies: number; maxTargets: number; maxResin: number; maxHunters: number;
+  /** A blow of another hunter: highest damage, reach from its last known position, most blows per second. */
+  hit: {maxDamage: number; reachMeters: number; perSecond: number};
+}
+export const ISLES_INFESTATION_ROOM_SYNC_DEFAULT_V1: InfestationRoomSyncRulesV1 = {worldHz: 4, maxBodies: 64, maxTargets: 48, maxResin: 48, maxHunters: 6,
+  hit: {maxDamage: 400, reachMeters: 80, perSecond: 12}};
 
 /** The rules of the data file. */
 export const ISLES_INFESTATION_ROOM_RULES_V1 = (kitJson as unknown as {room: InfestationRoomRulesV1}).room;
@@ -55,7 +68,39 @@ export type InfestationRoomMessageV1 =
   /** Host only: a deed attributed to `by` (each target once per kind of deed). */
   | {type: "inf-deed"; from: string; by: string; deed: InfestationRoomDeedV1; target: string}
   /** Host only: the whole board, for those who joined late. */
-  | {type: "inf-score"; from: string; rows: InfestationScoreRowV1[]};
+  | {type: "inf-score"; from: string; rows: InfestationScoreRowV1[]}
+  /** Host only: what the hunters see of the host's game (bodies, targets, resin, count, seeder, outcome, each hunter's hold). */
+  | InfestationWorldMessageV1
+  /** A hunter's blow on a body of the host's game; it counts only after the host's checks. */
+  | {type: "inf-hit"; from: string; target: string; damage: number; weapon: string; contact: InfestationHitContactV1; distance: number}
+  /** A hunter's gesture: tear off a parasite, free a host (G), extract with the medikit (Shift+G). */
+  | {type: "inf-act"; from: string; act: InfestationRoomActV1}
+  /** Host only: `to` takes `damage` from a creature of the game (`creature`: its id). */
+  | {type: "inf-hurt"; from: string; to: string; damage: number; creature: string};
+
+export type InfestationHitContactV1 = "blade" | "projectile" | "status" | "fire";
+const CONTACTS: readonly InfestationHitContactV1[] = ["blade", "projectile", "status", "fire"];
+export type InfestationRoomActV1 = "struggle" | "free" | "extract";
+const ACTS: readonly InfestationRoomActV1[] = ["struggle", "free", "extract"];
+export type InfestationWireTargetKindV1 = "egg" | "parasite" | "creature" | "queen";
+const TARGET_KINDS: readonly InfestationWireTargetKindV1[] = ["egg", "parasite", "creature", "queen"];
+/** A body as it travels: id, mesh, place and facing; scale, DNA form, structure, cocoon, host (1: a person), progress, speed. */
+export interface InfestationWireBodyV1 { i: string; m: string; x: number; z: number; f: number; s?: number; d?: string; t?: "coeur" | "nid"; c?: 1; h?: 0 | 1; p?: number; v?: number }
+/** A target as it travels: id (`inf:…`), kind, place, health, highest health, height. */
+export interface InfestationWireTargetV1 { i: string; k: InfestationWireTargetKindV1; x: number; z: number; hp: number; mx: number; y: number }
+/** A resin cell: centre, density, owner, edge, heart of its hive. */
+export interface InfestationWireResinV1 { x: number; z: number; d: number; o: number; e?: 1; hx?: number; hz?: number }
+/** What holds a hunter: a parasite (taps, needed, seconds left), a larva inside (seconds left, total), an extraction under way. */
+export interface InfestationWireHunterV1 { i: string; g?: [number, number, number]; ge?: [number, number]; ex?: [number, number] }
+export interface InfestationWireCountV1 { eggs: number; parasites: number; carriers: number; larvae: number; adults: number; queens: number; hives: number; total: number;
+  resinShare: number; alertLevel: number; civilShare: number }
+export interface InfestationWorldMessageV1 {
+  type: "inf-world"; from: string; seq: number; time: number;
+  bodies: InfestationWireBodyV1[]; targets: InfestationWireTargetV1[]; resin: InfestationWireResinV1[];
+  count: InfestationWireCountV1; seeder: {phase: string; reserve: number; x: number; z: number};
+  outcome: {result: "victoire" | "defaite"; reason: string} | null;
+  hunters: InfestationWireHunterV1[];
+}
 
 /** A message as it is sent: the channel adds `from`. */
 export type InfestationRoomOutgoingV1 = InfestationRoomMessageV1 extends infer M ? M extends InfestationRoomMessageV1 ? Omit<M, "from"> : never : never;
@@ -68,7 +113,7 @@ const only = (payload: Record<string, unknown>, keys: readonly string[]) => Obje
 
 /** A message of the channel after checking its type, its numbers, the length of its texts and that it carries nothing
  * else; null when anything is wrong. `maxRows` bounds a board. */
-export function infestationRoomParseV1(event: unknown, payload: unknown, rules: Pick<InfestationRoomRulesV1, "maxRows"> = ISLES_INFESTATION_ROOM_RULES_V1): InfestationRoomMessageV1 | null {
+export function infestationRoomParseV1(event: unknown, payload: unknown, rules: Pick<InfestationRoomRulesV1, "maxRows" | "sync"> = ISLES_INFESTATION_ROOM_RULES_V1): InfestationRoomMessageV1 | null {
   if (!object(payload) || !text(payload.from)) return null;
   const from = payload.from, p = payload;
   const role = (value: unknown): value is InfestationCreatureRoleV1 => value === "creature" || value === "queen";
@@ -97,7 +142,58 @@ export function infestationRoomParseV1(event: unknown, payload: unknown, rules: 
     }
     return {type: "inf-score", from, rows};
   }
+  if (event === "inf-hit" && only(p, ["from", "target", "damage", "weapon", "contact", "distance"]) && text(p.target, 96) && finite(p.damage, 1e5) && (p.damage as number) > 0 &&
+      text(p.weapon, 32) && CONTACTS.includes(p.contact as InfestationHitContactV1) && finite(p.distance, 1e4) && (p.distance as number) >= 0)
+    return {type: "inf-hit", from, target: p.target, damage: p.damage as number, weapon: p.weapon, contact: p.contact as InfestationHitContactV1, distance: p.distance as number};
+  if (event === "inf-act" && only(p, ["from", "act"]) && ACTS.includes(p.act as InfestationRoomActV1)) return {type: "inf-act", from, act: p.act as InfestationRoomActV1};
+  if (event === "inf-hurt" && only(p, ["from", "to", "damage", "creature"]) && text(p.to) && finite(p.damage, 1e4) && (p.damage as number) > 0 && text(p.creature))
+    return {type: "inf-hurt", from, to: p.to, damage: p.damage as number, creature: p.creature};
+  if (event === "inf-world") return parseWorld(from, p, rules.sync ?? ISLES_INFESTATION_ROOM_SYNC_DEFAULT_V1);
   return null;
+}
+
+const COUNT_KEYS = ["eggs", "parasites", "carriers", "larvae", "adults", "queens", "hives", "total", "resinShare", "alertLevel", "civilShare"] as const;
+const triple = (value: unknown, size: number): value is number[] => Array.isArray(value) && value.length === size && value.every(item => finite(item, 1e6));
+
+/** An `inf-world` after checking every body, target, cell and hold; null when anything is wrong or over its bound. */
+function parseWorld(from: string, p: Record<string, unknown>, sync: InfestationRoomSyncRulesV1): InfestationWorldMessageV1 | null {
+  if (!only(p, ["from", "seq", "time", "bodies", "targets", "resin", "count", "seeder", "outcome", "hunters"]) || !whole(p.seq) || !finite(p.time, 1e9)) return null;
+  if (!Array.isArray(p.bodies) || p.bodies.length > sync.maxBodies || !Array.isArray(p.targets) || p.targets.length > sync.maxTargets ||
+      !Array.isArray(p.resin) || p.resin.length > sync.maxResin || !Array.isArray(p.hunters) || p.hunters.length > sync.maxHunters) return null;
+  const bodies: InfestationWireBodyV1[] = [];
+  for (const b of p.bodies) {
+    if (!object(b) || !only(b, ["i", "m", "x", "z", "f", "s", "d", "t", "c", "h", "p", "v"]) || !text(b.i, 80) || !text(b.m, 16) || !finite(b.x, 1e6) || !finite(b.z, 1e6) || !finite(b.f, 100)) return null;
+    if ((b.s !== undefined && !(finite(b.s, 20) && (b.s as number) > 0)) || (b.d !== undefined && !text(b.d, 48)) || (b.t !== undefined && b.t !== "coeur" && b.t !== "nid") ||
+        (b.c !== undefined && b.c !== 1) || (b.h !== undefined && b.h !== 0 && b.h !== 1) || (b.p !== undefined && !finite(b.p, 1)) || (b.v !== undefined && !(finite(b.v, 50) && (b.v as number) >= 0))) return null;
+    bodies.push({i: b.i, m: b.m, x: b.x, z: b.z, f: b.f, ...(b.s !== undefined ? {s: b.s as number} : {}), ...(b.d !== undefined ? {d: b.d as string} : {}),
+      ...(b.t !== undefined ? {t: b.t as "coeur" | "nid"} : {}), ...(b.c === 1 ? {c: 1 as const} : {}), ...(b.h !== undefined ? {h: b.h as 0 | 1} : {}),
+      ...(b.p !== undefined ? {p: b.p as number} : {}), ...(b.v !== undefined ? {v: b.v as number} : {})});
+  }
+  const targets: InfestationWireTargetV1[] = [];
+  for (const t of p.targets) {
+    if (!object(t) || !only(t, ["i", "k", "x", "z", "hp", "mx", "y"]) || !text(t.i, 96) || !(t.i as string).startsWith("inf:") || !TARGET_KINDS.includes(t.k as InfestationWireTargetKindV1) ||
+        !finite(t.x, 1e6) || !finite(t.z, 1e6) || !finite(t.hp, 1e5) || !finite(t.mx, 1e5) || !finite(t.y, 50)) return null;
+    targets.push({i: t.i as string, k: t.k as InfestationWireTargetKindV1, x: t.x, z: t.z, hp: t.hp, mx: t.mx, y: t.y});
+  }
+  const resin: InfestationWireResinV1[] = [];
+  for (const r of p.resin) {
+    if (!object(r) || !only(r, ["x", "z", "d", "o", "e", "hx", "hz"]) || !finite(r.x, 1e6) || !finite(r.z, 1e6) || !finite(r.d, 1) || !(Number.isInteger(r.o) && finite(r.o, 1e4)) ||
+        (r.e !== undefined && r.e !== 1) || (r.hx !== undefined) !== (r.hz !== undefined) || (r.hx !== undefined && (!finite(r.hx, 1e6) || !finite(r.hz, 1e6)))) return null;
+    resin.push({x: r.x, z: r.z, d: r.d, o: r.o as number, ...(r.e === 1 ? {e: 1 as const} : {}), ...(r.hx !== undefined ? {hx: r.hx as number, hz: r.hz as number} : {})});
+  }
+  if (!object(p.count) || !only(p.count, COUNT_KEYS) || !COUNT_KEYS.every(key => finite((p.count as Record<string, unknown>)[key], 1e7))) return null;
+  const count = Object.fromEntries(COUNT_KEYS.map(key => [key, (p.count as Record<string, number>)[key]])) as unknown as InfestationWireCountV1;
+  const sd = p.seeder;
+  if (!object(sd) || !only(sd, ["phase", "reserve", "x", "z"]) || !text(sd.phase, 16) || !whole(sd.reserve, 1e4) || !finite(sd.x, 1e6) || !finite(sd.z, 1e6)) return null;
+  const o = p.outcome;
+  if (o !== null && (!object(o) || !only(o, ["result", "reason"]) || (o.result !== "victoire" && o.result !== "defaite") || !text(o.reason, 32))) return null;
+  const hunters: InfestationWireHunterV1[] = [];
+  for (const h of p.hunters) {
+    if (!object(h) || !only(h, ["i", "g", "ge", "ex"]) || !text(h.i) || (h.g !== undefined && !triple(h.g, 3)) || (h.ge !== undefined && !triple(h.ge, 2)) || (h.ex !== undefined && !triple(h.ex, 2))) return null;
+    hunters.push({i: h.i, ...(h.g ? {g: h.g as [number, number, number]} : {}), ...(h.ge ? {ge: h.ge as [number, number]} : {}), ...(h.ex ? {ex: h.ex as [number, number]} : {})});
+  }
+  return {type: "inf-world", from, seq: p.seq, time: p.time, bodies, targets, resin, count,
+    seeder: {phase: sd.phase, reserve: sd.reserve, x: sd.x, z: sd.z}, outcome: o === null ? null : {result: (o as {result: "victoire" | "defaite"}).result, reason: (o as {reason: string}).reason}, hunters};
 }
 
 /** The host of the room: the eldest present (the earliest `joinedAt`, then the smallest id), as for the clock and the
@@ -191,7 +287,9 @@ export interface InfestationRoomContextV1 {
 }
 interface Controller { creature: string; role: InfestationCreatureRoleV1; epoch: number; lastSeq: number; lastAt: number; cooldowns: Record<string, number> }
 /** What the host keeps: who leads what, when each player last asked, and the board. */
-export interface InfestationRoomHostStateV1 { epoch: number; controllers: Record<string, Controller>; lastClaimAt: Record<string, number>; board: InfestationBoardV1 }
+export interface InfestationRoomHostStateV1 { epoch: number; controllers: Record<string, Controller>; lastClaimAt: Record<string, number>; board: InfestationBoardV1;
+  /** Blows of each hunter in the current second (start of the second, count). */
+  hits?: Record<string, {at: number; count: number}> }
 
 /** An intention the host accepted, for its simulation to apply to the creature. */
 export interface InfestationAcceptedIntentV1 { by: string; creature: string; x: number; z: number; facing: number;
@@ -352,4 +450,64 @@ export function reduceInfestationRoomViewV1(view: InfestationRoomViewV1, rules: 
 export function infestationRoomTakeoverV1(view: InfestationRoomViewV1): InfestationRoomHostStepV1 {
   return {state: createInfestationRoomHostStateV1(view.board),
     out: byId(Object.entries(view.controllers).map(([id, controller]) => ({id, controller}))).map(({id, controller}) => ({type: "inf-revoke" as const, to: id, creature: controller.creature, reason: "host-changed" as const}))};
+}
+
+// ───────────────────────────── The host's game, shared ─────────────────────────────
+
+/** Rounds a number for the channel (a tenth of a metre, a hundredth of a radian, a thousandth of a share). */
+const round = (value: number, step: number) => Number((Math.round(value / step) * step).toFixed(Math.max(0, -Math.floor(Math.log10(step)))));
+
+/** The snapshot of the host's game for the channel: bounded to `sync` and rounded. Bodies, targets and cells come
+ * nearest first (the caller orders them); a body past its bound is left out. */
+export function infestationRoomWorldMessageV1(rules: Pick<InfestationRoomRulesV1, "sync">, input: Omit<InfestationWorldMessageV1, "type" | "from">): Omit<InfestationWorldMessageV1, "from"> {
+  const sync = rules.sync ?? ISLES_INFESTATION_ROOM_SYNC_DEFAULT_V1, m = (v: number) => round(v, 0.1);
+  return {type: "inf-world", seq: input.seq, time: round(input.time, 0.01),
+    bodies: input.bodies.slice(0, sync.maxBodies).map(b => ({...b, x: m(b.x), z: m(b.z), f: round(b.f, 0.01), ...(b.p !== undefined ? {p: round(Math.min(1, Math.max(0, b.p)), 0.01)} : {}),
+      ...(b.v !== undefined ? {v: round(b.v, 0.1)} : {})})),
+    targets: input.targets.slice(0, sync.maxTargets).map(t => ({...t, x: m(t.x), z: m(t.z), hp: Math.max(0, Math.round(t.hp)), mx: Math.max(1, Math.round(t.mx)), y: round(t.y, 0.1)})),
+    resin: input.resin.slice(0, sync.maxResin).map(r => ({...r, x: m(r.x), z: m(r.z), d: round(Math.min(1, Math.max(0, r.d)), 0.01), ...(r.hx !== undefined && r.hz !== undefined ? {hx: m(r.hx), hz: m(r.hz)} : {})})),
+    count: {...input.count, resinShare: round(input.count.resinShare, 0.001), civilShare: round(input.count.civilShare, 0.001)},
+    seeder: {phase: input.seeder.phase, reserve: Math.max(0, Math.round(input.seeder.reserve)), x: m(input.seeder.x), z: m(input.seeder.z)},
+    outcome: input.outcome, hunters: input.hunters.slice(0, sync.maxHunters)};
+}
+
+export interface InfestationRoomHitContextV1 {
+  now: number;
+  /** Ids of the players present, the host included. */
+  players: readonly string[];
+  /** Last known place of each hunter (its realtime state). */
+  hunters: readonly {id: string; x: number; z: number}[];
+  /** Targets of the host's game. */
+  targets: readonly {id: string; x: number; z: number}[];
+}
+export interface InfestationRoomHitStepV1 { state: InfestationRoomHostStateV1; accepted: {by: string; target: string; damage: number; weapon: string; contact: InfestationHitContactV1; distance: number} | null;
+  refused?: "unknown-player" | "leading" | "unknown-target" | "reach" | "rate" }
+
+/** The host checks a blow of another hunter: present, not leading a creature, a target its game knows, within reach of
+ * the hunter's last place, at most `hit.perSecond` blows a second; the damage is capped at `hit.maxDamage`. */
+export function hostInfestationRoomHitV1(state: InfestationRoomHostStateV1, rules: Pick<InfestationRoomRulesV1, "sync">,
+  message: Extract<InfestationRoomMessageV1, {type: "inf-hit"}>, context: InfestationRoomHitContextV1): InfestationRoomHitStepV1 {
+  const hit = (rules.sync ?? ISLES_INFESTATION_ROOM_SYNC_DEFAULT_V1).hit, from = message.from;
+  if (!context.players.includes(from)) return {state, accepted: null, refused: "unknown-player"};
+  if (Object.hasOwn(state.controllers, from)) return {state, accepted: null, refused: "leading"};
+  const target = context.targets.find(item => item.id === message.target), hunter = context.hunters.find(item => item.id === from);
+  if (!target) return {state, accepted: null, refused: "unknown-target"};
+  if (!hunter || Math.hypot(target.x - hunter.x, target.z - hunter.z) > hit.reachMeters) return {state, accepted: null, refused: "reach"};
+  const window = state.hits && Object.hasOwn(state.hits, from) ? state.hits[from] : null;
+  const fresh = !window || context.now - window.at >= 1, count = fresh ? 1 : window.count + 1;
+  const hits = {...(state.hits ?? {}), [from]: {at: fresh ? context.now : window!.at, count}};
+  if (count > hit.perSecond) return {state: {...state, hits}, accepted: null, refused: "rate"};
+  const distance = Math.min(message.distance, Math.hypot(target.x - hunter.x, target.z - hunter.z) + 2);
+  return {state: {...state, hits}, accepted: {by: from, target: target.id, damage: Math.min(message.damage, hit.maxDamage), weapon: message.weapon, contact: message.contact, distance}};
+}
+
+/** The deed a blow's events give its hunter: a queen, a creature, or nothing (eggs and parasites are not on the board).
+ * `fallback`: the target struck, for a queen whose event names no hive. */
+export function infestationRoomDeedOfEventV1(event: {type: string; id?: string; hive?: string}, fallback?: string): {deed: InfestationRoomDeedV1; target: string} | null {
+  if (event.type === "queen-killed" || event.type === "moult-killed") {
+    const target = event.hive || event.id || fallback;
+    return target ? {deed: "queen", target: String(target)} : null;
+  }
+  if (event.type === "creature-dead" && event.id) return {deed: "kill", target: event.id};
+  return null;
 }
