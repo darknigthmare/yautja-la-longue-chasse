@@ -1683,5 +1683,18 @@
    "lobby": "vestibule",
    "open": 3
   }
- }
+ },
+  "sitesNote": "Bâtiments qu’on visite (ISLES-VIE-B) : un par type demandé, placé où la bible du monde le met (docs/campagne/ISLES_MONDE_VIVANT_20261128.md, ISLES_ARCHIPEL_ZONES_20261128.md : commissariat de Downtown, gare centrale de Midtown, hôpital d’Uptown, marché aux poissons d’Old Harbor, caserne de Maple Hollow, usine de viande de Steelwater). `offset` : la porte, en mètres depuis le centre de la zone, sur une tuile praticable contre un mur (calculée sur la carte réelle).",
+  "sites": [
+    {"id": "interieur-lycee-hollowpine", "type": "school", "island": "hollowpine", "zone": "2.5", "offset": [-98, -98], "label": "Le lycée de Hollowpine", "seed": 11},
+    {"id": "interieur-maison-richou", "type": "house", "island": "calder", "zone": "4.11", "offset": [16, 14], "label": "Une maison de Richou", "seed": 12},
+    {"id": "interieur-immeuble-midtown", "type": "apartment", "island": "calder", "zone": "4.3", "offset": [-2, -22], "label": "Un immeuble de Midtown", "seed": 13},
+    {"id": "interieur-gare-centrale", "type": "station", "island": "calder", "zone": "4.3", "offset": [2, 30], "label": "La gare centrale de Calder", "seed": 14},
+    {"id": "interieur-quincaillerie-maple", "type": "shop", "island": "hollowpine", "zone": "2.4", "offset": [4, -6], "label": "La quincaillerie de Maple Hollow", "seed": 15},
+    {"id": "interieur-caserne-maple", "type": "fire-station", "island": "hollowpine", "zone": "2.4", "offset": [-4, -18], "label": "La caserne de pompiers de Maple Hollow", "seed": 16},
+    {"id": "interieur-commissariat-downtown", "type": "police-station", "island": "calder", "zone": "4.1", "offset": [-10, -10], "label": "Le commissariat de Downtown", "seed": 17},
+    {"id": "interieur-hopital-uptown", "type": "hospital", "island": "calder", "zone": "4.5", "offset": [0, -2], "label": "L'hôpital d'Uptown", "seed": 18},
+    {"id": "interieur-marche-old-harbor", "type": "market-hall", "island": "calder", "zone": "4.2", "offset": [0, 0], "label": "Le marché aux poissons d'Old Harbor", "seed": 19},
+    {"id": "interieur-usine-steelwater", "type": "factory", "island": "steelwater", "zone": "5.3", "offset": [16, -6], "label": "L'usine de viande de Steelwater", "seed": 20}
+  ]
 }
