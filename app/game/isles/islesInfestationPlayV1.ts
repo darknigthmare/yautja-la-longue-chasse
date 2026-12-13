@@ -469,6 +469,8 @@ export interface IslesInfestationHudV1 {
   count: ReturnType<typeof islesInfestationGameCountV1>;
   seeder: {phase: string; label: string; reserve: number; distance: number | null; heading: number | null};
   lives: number | null; deaths: number;
+  /** The rare event of the free hunt: no lives are counted, the HUD shows none. */
+  event?: boolean;
   grab: {taps: number; needed: number; remaining: number} | null;
   gestation: {remaining: number; total: number} | null;
   extraction: {remaining: number; total: number; self: boolean} | null;

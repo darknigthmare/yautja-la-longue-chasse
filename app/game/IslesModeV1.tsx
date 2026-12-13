@@ -153,7 +153,7 @@ import {IslesInfestationAudioV1, ISLES_INFESTATION_AUDIO_RULES_V1, type Infestat
 import type {InfestationSettingsV1} from "./isles/islesInfestationCoreV1";
 import {IslesInfestationCardV1, IslesInfestationPanelV1, type IslesInfestationSavedSummaryV1} from "./isles/IslesInfestationPanelsV1";
 import {IslesNoteModePlayV1, IslesNoteModesCardV1} from "./isles/IslesNoteModesV1";
-import {infestationFreeHuntRollV1, ISLES_INFESTATION_CHRONOLOGY_RULES_V1} from "./isles/islesInfestationKitChronologyV1";
+import {infestationCordonStageV1, infestationFreeHuntOngoingV1, infestationFreeHuntRollV1, ISLES_INFESTATION_CHRONOLOGY_RULES_V1} from "./isles/islesInfestationKitChronologyV1";
 import {ISLES_INFESTATION_RULES_V1} from "./isles/islesInfestationCoreV1";
 import type {IslesNoteModeSettingsV1, IslesNoteModeSpecV1} from "./isles/islesNoteModePlayV1";
 import {islesPeopleCellV1} from "./isles/islesPeopleV1";
@@ -880,7 +880,8 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       if (own > (worldProfile.cordon?.stage ?? 1)) { worldProfile.cordon = islesCordonSaveV1(worldProfile.cordon, {stage: own}); worldDirty = true; }
       cordonOwn = own;
       // The rite of Infestation is held on an island the clan chose: ARGOS's cordon does not close it (nothing is saved of it).
-      const next = infestationChoice ? islesCordonLastStageV1(cordonRules) : realtime?.status === "open" && roomCordon.stage !== null ? roomCordon.stage : own;
+      // The free-hunt event (infestationEvent) is not the rite: the cordon keeps closing islands as in the free hunt.
+      const next = infestationCordonStageV1({rite: !!infestationChoice, own, room: realtime?.status === "open" ? roomCordon.stage : null, last: islesCordonLastStageV1(cordonRules)});
       const opened = infestationChoice ? "" : islesCordonOpenedTextV1(cordonRules, cordonStage, next, id => islandNames.get(id) ?? id);
       if (opened && note) note(opened);
       cordonStage = next;
@@ -1957,7 +1958,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
           const memory = worldProfile.infestationFreeHuntV1 ?? {lastRollNight: null, lastEventNight: null};
           const roll = infestationFreeHuntRollV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, {seed, worldDay: Math.floor(hourNow / 24), hour: hourNow % 24, lastEventNight: memory.lastEventNight,
             lastRollNight: memory.lastRollNight, reputation: islesReputationV1(worldProfile, freeRules.reputation), islandId,
-            ongoing: [...(living.mission.id ? ["mission"] : []), ...(room ? ["room"] : []), ...(living.boss ? ["boss"] : [])]});
+            ongoing: infestationFreeHuntOngoingV1({mission: !!living.mission.id, room: !!room, boss: !!living.boss, cordonClosed: !!islandId && !islesCordonOpenV1(cordonRules, cordonStage, islandId)})});
           if (roll.rolled && roll.night !== null) {
             worldProfile.infestationFreeHuntV1 = {lastRollNight: roll.night, lastEventNight: roll.trigger ? roll.night : memory.lastEventNight}; worldDirty = true;
           }
@@ -2451,7 +2452,9 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
             alert: living ? islesPeopleAlertV1(living.people).level : 0, animals: living ? islesFaunaViewV1(living.fauna).filter(a => !a.dead).length : 0,
             honor: Math.round(worldProfile?.honor ?? living?.honor ?? 0), reputation: worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 0, saved: saveNote, health: living ? Math.max(0, living.health) / armor.maxHealth : 1, log: living?.log.slice() ?? []};
         })() : undefined,
+        // The free-hunt event counts no lives (a death there is the free hunt's): its HUD shows none.
         infestation: infestation ? {...islesInfestationHudV1(infestation, {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z}, hunter.loadout.weaponIds[equipment.selected]),
+          ...(infestationEvent ? {lives: null, event: true} : {}),
           captions: infestationCaptions.filter(item => seconds - item.at < 4).map(item => item.text), yaw} : undefined});
       if (archipelago) {
         const names = new Map<string, {x: number; z: number; n: number}>();

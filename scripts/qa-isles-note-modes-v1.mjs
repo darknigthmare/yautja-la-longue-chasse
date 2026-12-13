@@ -89,7 +89,9 @@ try {
   for (let i = 0; i < 40 && !(event?.capped && event.eggsOnIsland > 0); i++) { await scene(isles => isles.advance(3)); event = await scene(isles => isles.infestationEvent()); }
   await settle(1500);
   await shot('07-evenement-chasse-libre');
-  step('événement de chasse libre forcé', {event});
+  const lives = await page.locator('[data-isles-infestation-lives]').getAttribute('data-isles-infestation-lives');
+  step('événement de chasse libre forcé', {event, lives});
+  assert.equal(lives, 'aucune', 'le HUD de l’événement ne compte pas de vies');
   assert.ok(event && event.eggsOnIsland > 0 && event.eggsOnIsland <= event.eggs, 'un foyer de quelques œufs');
   report.errors = errors;
   if (errors.length) step('erreurs de la page', {errors: errors.slice(0, 5)});

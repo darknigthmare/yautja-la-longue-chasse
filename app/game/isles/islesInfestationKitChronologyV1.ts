@@ -108,3 +108,15 @@ export function infestationFreeHuntRollV1(rules: InfestationChronologyRulesV1, i
   if (!(infestationNightDrawV1(input.seed, night) < f.chancePerNight)) return no("chance", true);
   return {trigger: true, reason: "ok", night, rolled: true, scale: {...f.scale}, announce: f.announce};
 }
+
+/** What is going on in the free hunt, as the ids of `blockedBy`: a mission, a room, a boss, or an island ARGOS's cordon
+ * still closes (the hunter stands on it). The roll of the free-hunt event never fires while one of them holds. */
+export function infestationFreeHuntOngoingV1(state: {mission: boolean; room: boolean; boss: boolean; cordonClosed: boolean}): string[] {
+  return [...(state.mission ? ["mission"] : []), ...(state.cordonClosed ? ["cordon"] : []), ...(state.room ? ["room"] : []), ...(state.boss ? ["boss"] : [])];
+}
+
+/** The stage of ARGOS's cordon followed now. Only the rite chosen from the menu opens the whole archipelago; the
+ * free-hunt event keeps the free hunt's cordon (the room's stage when a room gives one, else the hunter's own). */
+export function infestationCordonStageV1(input: {rite: boolean; own: number; room: number | null; last: number}): number {
+  return input.rite ? input.last : input.room ?? input.own;
+}

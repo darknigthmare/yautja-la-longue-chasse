@@ -25,7 +25,7 @@
         "won": false,
         "text": "Le délai du contrat est passé : la reine vit encore.",
         "honor": 0,
-        "time": 1500.1
+        "time": 1500.2
       }
     },
     {
@@ -45,7 +45,7 @@
         "won": false,
         "text": "Le temps est écoulé sans avance du clan.",
         "honor": 0,
-        "time": 1200.1
+        "time": 1200.2
       }
     },
     {
@@ -64,7 +64,7 @@
         "won": false,
         "text": "Ton équipe est éliminée au rang 5 sur 6.",
         "honor": 60,
-        "time": 483.7
+        "time": 483.8
       }
     },
     {
@@ -84,7 +84,7 @@
         "won": false,
         "text": "Le temps de la Réserve est écoulé : le lot n'est pas rapporté.",
         "honor": 0,
-        "time": 1800.2
+        "time": 1800.1
       }
     },
     {
@@ -98,7 +98,7 @@
           "x": 30554.989777167113,
           "z": 42137.01463009607,
           "heading": 2.1894126166242827,
-          "timer": 29.866666666666674,
+          "timer": 29.983333333333334,
           "reserve": 0,
           "lays": 1,
           "interval": 0,
@@ -107,7 +107,8 @@
         },
         "eggsOnIsland": 3,
         "outcome": null
-      }
+      },
+      "lives": "aucune"
     }
   ],
   "captures": [
@@ -125,19 +126,19 @@
     },
     {
       "file": "04-battle-royale.png",
-      "sha256": "30d44aa8c205ae215ca3089ce8ab9175b784ea2de4e8454dbca23e26f946e558"
+      "sha256": "2942391d7fdac53b9411b3e8b23e7cdbf4286beab821175c267670450ed32a1e"
     },
     {
       "file": "05-reserve-hunt.png",
-      "sha256": "d867615c885759ba4b7ed488821a6cfddea551f24656d2c4e0815c268863b0e5"
+      "sha256": "fca5a4497c0981458b1990663025bdb38f631048d0de6860bc893cbe420626dd"
     },
     {
       "file": "06-fin-de-partie.png",
-      "sha256": "690b4e0271cd9b4055982ead11aaab214c0a4b7b6d35f7f8261de219cb144837"
+      "sha256": "4d73814194625a483ad1cce7866c3c4f1a391e627bdd999a4138ea483e51945d"
     },
     {
       "file": "07-evenement-chasse-libre.png",
-      "sha256": "3742ca8a347c0c1e454f5dc44183254cee5fcad2648bd8ca65e6538e0219fa35"
+      "sha256": "821f3c3f7f8c5e8030d9c4a18d1334ee2997f67dbdad0553387aa1304277ca6e"
     }
   ],
   "errors": []

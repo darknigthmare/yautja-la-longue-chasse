@@ -69,7 +69,7 @@ export function IslesInfestationPanelV1({hud, captions, cameraYaw, onQuit, onRes
       <p className={styles.line} data-isles-infestation-resin={Math.round(c.resinShare * 100)}>Ruches {c.hives} · résine {Math.round(c.resinShare * 100)} % de l’île · alerte humaine {c.alertLevel} · civils {Math.round(c.civilShare * 100)} %</p>
       <p className={styles.line} data-isles-infestation-seeder={hud.seeder.phase}>{hud.seeder.label}{hud.seeder.distance !== null && hud.seeder.heading !== null
         ? " · " + arrow(hud.seeder.heading, cameraYaw) + " " + Math.round(hud.seeder.distance) + " m" : ""} · réserve {hud.seeder.reserve} œufs</p>
-      <p className={styles.line}>Temps {clock(hud.time)} · {hud.lives === null ? "vies illimitées" : "vies " + hud.lives} · honneur {hud.honor}</p>
+      <p className={styles.line} data-isles-infestation-lives={hud.event ? "aucune" : hud.lives ?? "illimitées"}>Temps {clock(hud.time)} · {hud.event ? "" : (hud.lives === null ? "vies illimitées" : "vies " + hud.lives) + " · "}honneur {hud.honor}</p>
       <label className={styles.meter}>Lance-braise <kbd>Y</kbd> <meter min={0} max={hud.fire.max} value={hud.fire.fuel} low={hud.fire.max * 0.25}/></label>
       <p className={styles.line}>Lame {Math.round(hud.wear.blade * 100)} % · armure {Math.round(hud.wear.armor * 100)} %</p>
       <p className={styles.line} data-isles-infestation-tracker={hud.tracker.on ? "on" : "off"}>Pisteur <kbd>,</kbd> : {hud.tracker.on ? hud.tracker.summary || "impulsion…" : "éteint"}</p>
