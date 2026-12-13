@@ -385,10 +385,10 @@ test('traffic keeps to the right: a road vehicle rides beside the middle of its 
     if (vehicle.cls !== 'route') { assert.equal(Math.hypot(dx, dz), 0, vehicle.id); continue; }
     road++;
     assert.ok(Math.abs(Math.hypot(dx, dz) - right) < 1e-9, vehicle.id);
-    // To the right of the heading (sin, cos): the cross product of the heading and the offset is negative on this map.
+    // To the right of the heading (sin, cos) for a driver standing with y up: (-cos, sin).
     const heading = vehicle.yaw - (vehicle.reverse ? Math.PI : 0);
-    assert.ok(Math.abs(dx - Math.cos(heading) * right) < 1e-9 && Math.abs(dz + Math.sin(heading) * right) < 1e-9, vehicle.id);
-    if (!vehicle.stopped) { if (Math.cos(heading) * dx - Math.sin(heading) * dz > 0) forth++; else back++; }
+    assert.ok(Math.abs(dx + Math.cos(heading) * right) < 1e-9 && Math.abs(dz - Math.sin(heading) * right) < 1e-9, vehicle.id);
+    if (!vehicle.stopped) { if (-Math.cos(heading) * dx + Math.sin(heading) * dz > 0) forth++; else back++; }
   }
   assert.ok(road > 4, road + ' véhicules routiers observés');
   assert.equal(back, 0, 'aucun véhicule à gauche de son cap');

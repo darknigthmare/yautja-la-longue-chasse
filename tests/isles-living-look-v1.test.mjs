@@ -74,7 +74,8 @@ test("every type of person has clothes, and the data names no unknown type", () 
     for (const field of ["coat", "legs", "skin", "hair"]) assert.match(look[field], HEX, type + " " + field);
     if (look.hat) assert.match(look.hat, HEX);
     // A Yautja (the Bad Blood) stands taller than any human.
-    assert.ok(look.scale >= 0.8 && look.scale <= (look.hunter ? 1.25 : 1.1) && look.build >= 0.85 && look.build <= 1.2, type);
+    // A child (types marked `child`) stands lower than any adult.
+    assert.ok(look.scale >= (living.people.types[type].child ? 0.5 : 0.8) && look.scale <= (look.hunter ? 1.25 : 1.1) && look.build >= 0.85 && look.build <= 1.2, type);
     assert.equal(!!look.hunter, type === "bad-blood", type);
   }
 });

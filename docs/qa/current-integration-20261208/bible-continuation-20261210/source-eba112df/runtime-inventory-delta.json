@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "eba112df64c1617bda64f6accaaf34cdee9db610",
+  "base": {
+    "sha256": "c9eadc7c00819f6af0e78759ceed084ea052cc6f7b472309dab36257de76270e",
+    "bytes": 1746294,
+    "files": 9035
+  },
+  "candidate": {
+    "sha256": "443d258324fcf8cca87417ac013f04ad843c1e04ad2f5a6f7127174751454d3a",
+    "gitBlob": "2f6be27498c6d0ff7303a236112593b37a89928a",
+    "bytes": 1746295,
+    "files": 9035,
+    "entryBytes": 3614985635
+  },
+  "unchangedCount": 9031,
+  "added": [],
+  "changed": [
+    {
+      "before": {
+        "path": "app/game/IslesModeV1.tsx",
+        "bytes": 295487,
+        "sha256": "eba9e3f770f424bed3b5adc43a514ef44d141bfb4eb68c11a18b04a1b7883f7e"
+      },
+      "after": {
+        "path": "app/game/IslesModeV1.tsx",
+        "bytes": 296363,
+        "sha256": "aaea52d26412605723be44db24b35e80820d35e45333d72a379841240b6b0ece"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesCompanionTargetV268.ts",
+        "bytes": 2247,
+        "sha256": "6cdfe0c458000e7bfdf7cef611a977515219f330fc3d3ec776e395c94a1c436e"
+      },
+      "after": {
+        "path": "app/game/isles/islesCompanionTargetV268.ts",
+        "bytes": 2570,
+        "sha256": "0b51fc5201854f1f51779d6cb09a8af0a5b9fe19537cdec336df593a1a9499db"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesTrafficSeaV1.ts",
+        "bytes": 40438,
+        "sha256": "778a8f9eb73175bd82a42a2f179a9adbaced13285120f37c5dc5f02f40621bc5"
+      },
+      "after": {
+        "path": "app/game/isles/islesTrafficSeaV1.ts",
+        "bytes": 41814,
+        "sha256": "9780b4616cd3de25452ca2426ec9b3c6342c0edbdfbe592a556c6ec2b92a3f19"
+      }
+    },
+    {
+      "before": {
+        "path": "app/game/isles/islesVieTrafficV1.ts",
+        "bytes": 8436,
+        "sha256": "3a4fb4fb7b715e5632626732ee7f43a50f71fe233d333e4fe7291d8dffccd381"
+      },
+      "after": {
+        "path": "app/game/isles/islesVieTrafficV1.ts",
+        "bytes": 10380,
+        "sha256": "48339d5a28bd7d3cfe5a7444a785d9b0df5834519b9883f00620d67d43363a59"
+      }
+    }
+  ],
+  "removed": []
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "source": "docs/campagne/ISLES_MODES_NOTES_20261213.md ; parties solo des quatre modes des notes sur une île réelle (vue tactique)",
+  "areaMeters": 900,
+  "hunterId": "chasseur",
+  "move": {"walk": 6, "sprint": 10, "cloakFactor": 0.7},
+  "strikes": {
+    "lame": {"label": "Lames", "key": "Espace", "damage": 34, "reach": 2.8, "period": 0.55},
+    "plasma": {"label": "Canon à plasma", "key": "F", "damage": 26, "reach": 32, "period": 1.8}
+  },
+  "dropKey": "E",
+  "view": {"metersPerCell": 6, "pixelsPerMeter": 2, "minPixelsPerMeter": 0.8, "maxPixelsPerMeter": 9},
+  "sites": {
+    "landingWords": ["port", "quai", "ferry", "marina", "aeroport", "airport", "piste", "heliport", "embarcadere"],
+    "shelterWords": ["egout", "grotte", "cave", "tunnel", "sous-sol", "bunker", "mine", "souterrain", "epave", "metro"]
+  },
+  "texts": {
+    "aboard": "À bord du vaisseau : E pour sauter.",
+    "down": "Hors de combat : retour dans {s} s.",
+    "out": "Plus de vie : la partie continue sans toi.",
+    "keys": "ZQSD / WASD se déplacer · Maj courir · C camouflage · Espace lames · F plasma · E action (fouiller, prendre un trophée, sauter) · molette zoom"
+  }
+}

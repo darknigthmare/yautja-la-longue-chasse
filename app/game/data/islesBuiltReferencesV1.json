@@ -1,0 +1,73 @@
+{
+  "note": "Références d'urbanisme réelles derrière les valeurs du monde bâti de The Isles (story ISLES-VIE-B). Une tuile mesure 2 m (islesArchipelagoV1.json). Chaque entrée nomme la valeur du jeu, le fichier qui la porte et les sources consultées le 13 décembre 2026. Les sources sont des repères de proportion : le jeu les arrondit à la tuile et ne prétend pas appliquer une norme.",
+  "tileMeters": 2,
+  "values": [
+    {
+      "id": "lampadaires-pas",
+      "game": "lampEvery 14 tuiles = 28 m le long d'un trottoir, premier mât à 4 tuiles (8 m) du carrefour, en quinconce sur les avenues et en vis-à-vis dans les rues",
+      "file": "app/game/data/islesLivingWorldV1.json (props.lampEvery) ; app/game/isles/islesPropsV1.ts (LAMP_FROM_CORNER)",
+      "real": "L'espacement se règle d'après la hauteur de feu. Pour les grandes voies : 220 ft (67 m) avec des mâts de 40 ft, 270 ft (82 m) avec des mâts de 50 ft. En rue résidentielle, les mâts sont plus bas et plus serrés (10 à 20 m annoncés pour 4 à 8 m de haut). 28 m pour des mâts d'environ 8 m reste dans cette fourchette urbaine.",
+      "sources": [
+        {"title": "TxDOT Highway Illumination Manual, Section 6: Spacing of Light Poles", "url": "https://www.txdot.gov/manuals/trf/hwi/lighting_design_and_layout/spacing_of_light_poles-i1004652.html"},
+        {"title": "TxDOT Highway Illumination Manual, Section 7: Pole Placement Guidelines", "url": "https://www.txdot.gov/manuals/trf/hwi/lighting_design_and_layout/pole_placement_guidelines-chdcgcic.html"},
+        {"title": "FHWA Lighting Handbook (2012), 7. Lighting Application", "url": "https://highways.dot.gov/safety/other/visibility/fhwa-lighting-handbook-august-2012/7-lighting-application"},
+        {"title": "City of Phoenix, Streetlighting Layout Guidelines (2023)", "url": "https://www.phoenix.gov:443/streetssite/Documents/City%20Of%20Phoenix%20Streetlighting%20Layout%20Guidelines%20Jul%202023.pdf"},
+        {"title": "Hellopro, normes de l'éclairage public (espacement résidentiel 10 à 20 m)", "url": "https://conseils.hellopro.fr/quelles-sont-les-normes-regissant-l-eclairage-public-3117.html"}
+      ]
+    },
+    {
+      "id": "lampadaires-retrait",
+      "game": "Le mât se tient sur la case de trottoir qui touche la bordure, jamais sur la chaussée ni dans l'angle d'un carrefour.",
+      "file": "app/game/isles/islesPropsV1.ts ; app/game/isles/islesArchipelagoGenV1.ts (kerbAlong, kerbSide)",
+      "real": "Un retrait minimal de 2,5 ft (0,76 m) derrière la bordure (Queen Creek, Arizona). Hauteur minimale de 25 ft pour une rue locale et de 30 ft pour une artère (Irvine).",
+      "sources": [
+        {"title": "Town of Queen Creek, Streetlight design standards", "url": "https://queencreekaz.gov/home/showpublisheddocument/35539/637679839446770000"},
+        {"title": "City of Irvine, Street lighting design guidelines", "url": "https://cityofirvine.org/cmis/views/49728b6a-dbef-4e08-93e5-875d0e6ad888%253B1.0"}
+      ]
+    },
+    {
+      "id": "trottoirs",
+      "game": "Trottoir d'une tuile (2 m) le long des rues de ville. Le mobilier reste dans la bande qui touche la bordure.",
+      "file": "app/game/isles/islesArchipelagoGenV1.ts",
+      "real": "La loi française impose un cheminement libre de 1,40 m au minimum. Le Cerema recommande des trottoirs de 2,50 m, qui laissent de la place au mobilier. NACTO découpe le trottoir en bandes (façade, passage libre, mobilier) dont la largeur dépend du type de rue.",
+      "sources": [
+        {"title": "Cerema, Aménagements provisoires pour les piétons (trottoir recommandé de 2,50 m)", "url": "https://www.mobiliseyourcity.net/sites/default/files/2020-06/amenagementspietonsprovisoires-cerema-hdw.pdf"},
+        {"title": "Préfecture de l'Yonne, Trottoirs : réglementation (cheminement de 1,40 m)", "url": "https://www.yonne.gouv.fr/index.php/contenu/telechargement/6024/37362/file/4-0_trottoirs_reglementation_cle5c1b4d.pdf"},
+        {"title": "NACTO Urban Street Design Guide, Sidewalk design", "url": "https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-design/"},
+        {"title": "OpenStreetMap Wiki, Key:sidewalk:width", "url": "https://wiki.openstreetmap.org/Key:sidewalk:width"},
+        {"title": "OpenStreetMap Wiki, Key:width (largeur de chaussée, de bordure à bordure)", "url": "https://wiki.openstreetmap.org/wiki/Key:width"}
+      ]
+    },
+    {
+      "id": "voies",
+      "game": "Une chaussée fait 7 m par défaut (islesTrafficV1.json road.defaultWidthMeters), soit deux voies d'environ 3,5 m. Les rues sont limitées à 30 km/h par défaut. On roule à droite.",
+      "file": "app/game/data/islesTrafficV1.json",
+      "real": "NACTO juge qu'une voie de 10 ft (3,05 m) suffit en ville et freine la vitesse. Les itinéraires de camions et de bus peuvent demander des voies plus larges. Chaque pied de largeur en plus correspond à environ 2,9 mph de vitesse en plus.",
+      "sources": [
+        {"title": "NACTO Urban Street Design Guide, Lane width", "url": "https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/"},
+        {"title": "NACTO Urban Street Design Guide (2012, PDF, NYC DOT)", "url": "https://www.nyc.gov/html/dot/downloads/pdf/2012-nacto-urban-street-design-guide.pdf"}
+      ]
+    },
+    {
+      "id": "arrets-de-bus",
+      "game": "Abribus du mobilier à 150 tuiles (300 m) au moins l'un de l'autre (props.spacingTiles.bus-stop). Les arrêts desservis sont ceux du réseau de lignes.",
+      "file": "app/game/data/islesLivingWorldV1.json",
+      "real": "Une étude de Delft recommande 425 à 450 m entre arrêts en centre-ville, pour un optimum calculé de 600 à 650 m. La FTA et le TCRP préfèrent l'arrêt après le carrefour. Le Cerema décrit l'aménagement d'un arrêt accessible.",
+      "sources": [
+        {"title": "FTA, Stops: Spacing, Location and Design", "url": "https://www.transit.dot.gov/research-innovation/stops-spacing-location-and-design"},
+        {"title": "TRB, TCRP Report 19: Guidelines for the Location and Design of Bus Stops", "url": "https://trb.org/Main/Blurbs/153827.aspx"},
+        {"title": "TU Delft, bus stop spacing thesis (2025)", "url": "https://repository.tudelft.nl/file/File_3c5a87ca-2df1-4690-933d-a3c162f9f7e5"},
+        {"title": "WMATA, Guidelines for the Design and Placement of Transit Stops", "url": "https://www.wmata.com:443/initiatives/plans/upload/WMATA-Guidelines-Design-and-Placement-of-Transit-Stops.pdf"},
+        {"title": "Cerema, Points d'arrêt de bus et de car accessibles à tous", "url": "https://www.aude.gouv.fr/contenu/telechargement/23124/153216/file/cerema-points_arrets_bus_car_accessibles.pdf"},
+        {"title": "Bus Stop Spacing Statistics: Theory and Evidence (arXiv 2208.04394)", "url": "https://ar5iv.labs.arxiv.org/html/2208.04394"}
+      ]
+    },
+    {
+      "id": "egouts",
+      "game": "Un regard tous les 50 m et à chaque carrefour. Le collecteur passe à 6 m sous les rues de 9 m de large ou plus, les branchements à 4 m (islesBuiltSewersV1.json).",
+      "file": "app/game/data/islesBuiltSewersV1.json",
+      "real": "Valeurs reprises du cahier du chantier « vie » (réponse 3). Aucune source web n'a été consultée pour cette ligne : c'est un ordre de grandeur courant pour un réseau unitaire urbain.",
+      "sources": []
+    }
+  ]
+}
