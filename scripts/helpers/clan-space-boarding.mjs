@@ -31,6 +31,23 @@ function observeHunt(canvas) {
   };
 }
 
+// The opening preserves a focus-loss pause. Wait for either a simulation
+// tick or the real pause dialog, and use the same explicit resume as a player.
+async function waitForBoardingInput(page, canvas) {
+  await page.bringToFront();
+  await page.waitForFunction(node => {
+    const state = node.__huntQaState;
+    return (state?.elapsed > 0 && !state.paused) ||
+      document.querySelector('[role="dialog"][aria-labelledby="hunt-pause-title"]') !== null;
+  }, canvas);
+  const pause = page.locator('[role="dialog"][aria-labelledby="hunt-pause-title"]');
+  if (await pause.isVisible()) {
+    await pause.getByRole('button', { name: 'Reprendre', exact: true }).click();
+    await pause.waitFor({ state: 'hidden' });
+  }
+  await page.waitForFunction(node => node.__huntQaState?.elapsed > 0 && !node.__huntQaState.paused, canvas);
+}
+
 async function driveHunt(page, scene, beforeDecision) {
   const hunt = scene.locator('[data-hunt-native-x]');
   const canvas = hunt.locator('canvas.hunt-canvas');
@@ -50,7 +67,10 @@ async function driveHunt(page, scene, beforeDecision) {
     while (Date.now() < deadline) {
       const s = await canvas.evaluate(observeHunt);
       assert.ok(s, 'HuntCanvas observation unavailable');
-      if (phases.at(-1)?.phase !== s.phase) phases.push({ phase: s.phase, x: s.x, elapsed: s.elapsed });
+      if (phases.at(-1)?.phase !== s.phase) {
+        phases.push({ phase: s.phase, x: s.x, elapsed: s.elapsed });
+        console.log('BOARDING', s.phase, Math.round(s.x), Math.round(s.elapsed));
+      }
       if (s.phase === 'decision') {
         await release();
         await beforeDecision();
@@ -68,7 +88,17 @@ async function driveHunt(page, scene, beforeDecision) {
         continue;
       }
       assert.ok(!['dead', 'finished'].includes(s.phase), 'Boarding ended before a safe return');
-      if (s.paused) { await release(); await page.waitForTimeout(100); continue; }
+      if (s.paused) {
+        await release();
+        const pause = page.locator('[role="dialog"][aria-labelledby="hunt-pause-title"]');
+        if (await pause.isVisible()) {
+          await page.bringToFront();
+          await pause.getByRole('button', { name: 'Reprendre', exact: true }).click();
+          await pause.waitFor({ state: 'hidden' });
+          await hunt.focus();
+        } else await page.waitForTimeout(100);
+        continue;
+      }
       if (s.ritual) {
         await release();
         if (s.cue && s.index !== cue && s.cueSeconds >= .25) {
@@ -199,7 +229,7 @@ export async function playClanBoarding({ page, domain, stored, touch = false, on
   await start.waitFor({ timeout: 120_000 });
   await activate(start);
   const canvas = await hunt.locator('canvas.hunt-canvas').elementHandle();
-  await page.waitForFunction(node => node.__huntQaState?.elapsed > 0, canvas);
+  await waitForBoardingInput(page, canvas);
   assert.equal(await hunt.locator('[data-hunt-native-x]').getAttribute('data-hunt-first-person-v1'), 'classic');
   await unchanged();
   const { journey, debrief } = await completeBoardingAttack({ page, scene, canvas, unchanged, touch });
@@ -231,7 +261,7 @@ export async function playBoardingWithdrawal({ page, scene, direction, shot, sta
     .click({ timeout: 120_000 });
   const canvas = await field.locator('canvas.hunt-canvas').elementHandle();
   try {
-    await page.waitForFunction(node => node.__huntQaState?.elapsed > 0, canvas);
+    await waitForBoardingInput(page, canvas);
     await field.focus();
     const reach = (key, offset) => held(key, () => page.waitForFunction(({ node, offset }) => {
       const { player, insertion } = node.__huntQaState;
