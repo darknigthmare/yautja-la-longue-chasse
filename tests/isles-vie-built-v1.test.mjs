@@ -7,6 +7,7 @@ import {build} from 'esbuild';
 
 const bundled = await build({stdin: {contents: `export {islesUndergroundPlacesV1} from "./app/game/isles/islesUndergroundRegistryV1";
 export {islesBuiltSewersTileV1} from "./app/game/isles/islesBuiltSewersV1";
+export {islesUndergroundOriginV1} from "./app/game/isles/islesUndergroundV1";
 export {islesBuiltInteriorV1, islesBuiltInteriorIssuesV1} from "./app/game/isles/islesBuiltInteriorsV1";
 export {islesBuiltBuildingV1} from "./app/game/isles/islesBuiltVolumesV1";
 export {createArchipelagoWorldV1} from "./app/game/isles/islesArchipelagoGenV1";
@@ -101,4 +102,34 @@ test('sewers: galleries under the streets of Downtown and Maple Hollow, entered 
       assert.ok(near.includes('road'), site.id + ' : plaque hors de la rue en ' + door.offset);
     }
   }
+});
+
+test('furniture of the insides: drawn pieces kept by the streamed map with their turn, in every kind of building', () => {
+  const places = V.islesUndergroundPlacesV1(), wanted = {
+    'interieur-lycee-hollowpine': ['school-desk', 'blackboard', 'locker'], 'interieur-maison-richou': ['bed', 'kitchen-counter', 'bathtub'],
+    'interieur-commissariat-downtown': ['reception-desk', 'office-desk', 'cell-bars', 'cell-bunk'], 'interieur-hopital-uptown': ['hospital-bed'],
+    'interieur-marche-old-harbor': ['indoor-stall'], 'interieur-gare-centrale': ['station-bench', 'ticket-counter', 'platform-edge'],
+    'interieur-caserne-maple': ['fire-truck', 'locker-bench'], 'interieur-usine-steelwater': ['machine', 'conveyor'], 'interieur-quincaillerie-maple': ['shelf', 'checkout']};
+  for (const [id, kinds] of Object.entries(wanted)) {
+    const place = places.list.find(item => item.id === id);
+    const seen = new Map();
+    for (let v = 0; v < place.size[1]; v++) for (let u = 0; u < place.size[0]; u++) {
+      const t = places.generators.interior(place, u, v, 1);
+      if (t?.prop) seen.set(t.prop, t);
+    }
+    for (const kind of kinds) assert.ok(seen.has(kind), id + ' : ' + kind + ' (vu : ' + [...seen.keys()].join(', ') + ')');
+    for (const t of seen.values()) { assert.equal(typeof t.facing, 'number', id + ' ' + t.prop + ' tourné'); assert.ok(t.base <= t.height, id + ' ' + t.prop + ' posé au sol'); }
+  }
+  // The streamed map (what the scene reads) keeps the piece and its turn.
+  const registry = world.underground, index = registry.places.findIndex(item => item.id === 'interieur-lycee-hollowpine');
+  const origin = V.islesUndergroundOriginV1(registry, index), place = registry.places[index];
+  let kept = 0;
+  for (let v = 0; v < place.size[1]; v++) for (let u = 0; u < place.size[0]; u++) {
+    const raw = places.generators.interior(place, u, v, 1), streamed = world.map.sample(origin.tx + u, origin.tz + v);
+    if (!raw?.prop) continue;
+    assert.equal(streamed.prop, raw.prop);
+    assert.ok(Math.abs(Math.cos(streamed.facing) - Math.cos(raw.facing)) < 0.05 && Math.abs(Math.sin(streamed.facing) - Math.sin(raw.facing)) < 0.05, 'tour gardé');
+    kept++;
+  }
+  assert.ok(kept > 20, 'pièces gardées : ' + kept);
 });

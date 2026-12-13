@@ -304,6 +304,66 @@ const PROP_SHAPES: Record<string, PropShapeV1> = {
     C([0.08, 2.2, 0.08], WOOD, [1.3, 0, 0.8]), C([0.08, 2.2, 0.08], WOOD, [-1.3, 0, 0.8]), C([0.08, 2.2, 0.08], WOOD, [1.3, 0, -0.8]), C([0.08, 2.2, 0.08], WOOD, [-1.3, 0, -0.8])]},
   "cable-reel": {parts: [C([1.6, 0.15, 1.6], WOOD), C([0.8, 0.9, 0.8], ["#2a2a2e", "#e8702a"], [0, 0.15, 0]), C([1.6, 0.15, 1.6], WOOD, [0, 1.05, 0])]},
   "pipe-stack": {align: true, parts: [B([1.8, 0.5, 6], ["#8a8f94", "#6b7078"]), B([1.2, 0.5, 6], ["#8a8f94", "#6b7078"], [0, 0.5, 0])]},
+  // Furniture of the insides of buildings (ISLES-VIE-B): the front (+z) looks where the plan turns it.
+  // A pupil's desk and its chair behind it: the pupil looks at the board ahead (+z).
+  "school-desk": {parts: [B([1.2, 0.06, 0.65], ["#c9a46a"], [0, 0.7, 0.15]), B([1.1, 0.68, 0.06], ["#5a5f66"], [0, 0, 0.42]), B([0.5, 0.06, 0.5], ["#3a6a9a", "#c8302a", "#3a8a5a"], [0, 0.44, -0.55]),
+    B([0.5, 0.5, 0.06], ["#3a6a9a", "#c8302a", "#3a8a5a"], [0, 0.48, -0.8]), B([0.06, 0.44, 0.06], STEEL, [0.2, 0, -0.55]), B([0.06, 0.44, 0.06], STEEL, [-0.2, 0, -0.55])]},
+  // The board on the back wall and the teacher's desk before it: both look into the class (+z).
+  blackboard: {parts: [B([3.4, 1.2, 0.08], ["#1f3a2e"], [0, 0.9, -0.85]), B([3.6, 0.1, 0.16], ["#8a6a3a"], [0, 0.85, -0.8]), B([1.5, 0.76, 0.75], ["#7a5a3a"], [0, 0, 0.2]), B([0.5, 0.9, 0.5], ["#2a2a2e"], [0, 0, 0.85])]},
+  locker: {parts: [B([0.55, 1.9, 0.5], ["#3a6a9a", "#9a3a3a", "#5a7a3a", "#d0a030"], [-0.32, 0, -0.65]), B([0.55, 1.9, 0.5], ["#3a6a9a", "#9a3a3a", "#5a7a3a", "#d0a030"], [0.32, 0, -0.65]),
+    B([0.04, 0.3, 0.02], STEEL, [-0.12, 1, -0.39]), B([0.04, 0.3, 0.02], STEEL, [0.52, 1, -0.39])]},
+  bed: {parts: [B([1.5, 0.35, 2], ["#6b4a2f"], [0, 0.1, 0]), B([1.45, 0.2, 1.95], ["#f2f0ea"], [0, 0.45, 0]), B([1.5, 0.18, 1.3], ["#3a6a9a", "#9a3a5a", "#4a7a5a", "#d0a030"], [0, 0.6, 0.3]),
+    B([1.1, 0.14, 0.4], ["#ffffff"], [0, 0.65, -0.7]), B([1.6, 1, 0.1], ["#6b4a2f"], [0, 0, -1])]},
+  sofa: {parts: [B([2, 0.45, 0.9], ["#7a3a3a", "#3a5a7a", "#5f6b4a", "#8a7a5a"], [0, 0, 0]), B([2, 0.6, 0.25], ["#6a2f2f", "#2f4a6a", "#4f5a3a", "#7a6a4a"], [0, 0.45, -0.35]),
+    B([0.22, 0.3, 0.9], ["#6a2f2f", "#2f4a6a", "#4f5a3a", "#7a6a4a"], [1, 0.45, 0]), B([0.22, 0.3, 0.9], ["#6a2f2f", "#2f4a6a", "#4f5a3a", "#7a6a4a"], [-1, 0.45, 0]), B([1, 0.4, 0.5], ["#8a6a4a"], [0, 0, 0.95])]},
+  "dining-table": {parts: [B([1.4, 0.06, 0.9], ["#9a7a4a"], [0, 0.74, 0]), C([0.12, 0.74, 0.12], ["#6b4a2f"], [0, 0, 0]), B([0.42, 0.9, 0.42], ["#7a5a3a"], [0.4, 0, 0.75]),
+    B([0.42, 0.9, 0.42], ["#7a5a3a"], [-0.4, 0, 0.75]), B([0.42, 0.9, 0.42], ["#7a5a3a"], [0.4, 0, -0.75]), B([0.42, 0.9, 0.42], ["#7a5a3a"], [-0.4, 0, -0.75])]},
+  // Units along the back wall, a cooker in their middle and cupboards above.
+  "kitchen-counter": {parts: [B([2, 0.88, 0.62], ["#e8e4dc", "#c8d8c0", "#d8c8a8"], [0, 0, -0.65]), B([2, 0.05, 0.66], ["#4a4a4a"], [0, 0.88, -0.65]), B([0.6, 0.06, 0.5], ["#1c1c1e"], [0.5, 0.93, -0.65]),
+    B([0.5, 0.2, 0.05], ["#9aa0a6"], [-0.5, 0.95, -0.4]), B([2, 0.7, 0.35], ["#e8e4dc", "#c8d8c0", "#d8c8a8"], [0, 1.55, -0.82])]},
+  bathtub: {parts: [B([0.8, 0.55, 1.7], ["#f4f4f2"], [0.45, 0, -0.1]), B([0.62, 0.05, 1.5], ["#8ac0d8"], [0.45, 0.5, -0.1]), C([0.45, 0.8, 0.45], ["#f4f4f2"], [-0.55, 0, -0.6]),
+    B([0.55, 0.12, 0.4], ["#f4f4f2"], [-0.55, 0.8, -0.6]), B([0.5, 0.6, 0.04], ["#c8dce4"], [-0.55, 1.2, -0.85])]},
+  // The counter of a reception or a police desk, high on the side of the public (+z), with a screen.
+  "reception-desk": {parts: [B([2, 1.1, 0.25], ["#3a4a6a", "#5a3a2f", "#e8e4dc"], [0, 0, 0.3]), B([2, 0.75, 0.6], ["#8a8578"], [0, 0, -0.15]), B([2.1, 0.05, 0.4], ["#c9a46a"], [0, 1.1, 0.3]),
+    B([0.5, 0.35, 0.04], ["#1c1c1e"], [0.4, 0.78, -0.2]), B([0.5, 0.9, 0.5], ["#2a2a2e"], [0, 0, -0.8])]},
+  "office-desk": {parts: [B([1.5, 0.05, 0.8], ["#c9b48a", "#9a9a94"], [0, 0.73, 0]), B([0.06, 0.73, 0.75], STEEL, [0.7, 0, 0]), B([0.06, 0.73, 0.75], STEEL, [-0.7, 0, 0]), B([0.55, 0.35, 0.04], ["#1c1c1e"], [0, 0.8, 0.25]),
+    B([0.4, 0.6, 0.6], ["#7a7a74"], [0.45, 0, 0.05]), B([0.5, 0.45, 0.5], ["#2a2a2e"], [0, 0, -0.6]), B([0.5, 0.55, 0.06], ["#2a2a2e"], [0, 0.45, -0.85]), B([0.3, 0.04, 0.22], ["#f2f2f2"], [-0.35, 0.78, -0.05])]},
+  // The bars of a cell, across its tile, one walks between them only at the door.
+  "cell-bars": {parts: [B([2, 0.1, 0.12], ["#2e3033"], [0, 2.3, 0]), B([2, 0.08, 0.1], ["#2e3033"], [0, 1.1, 0]), ...[-0.85, -0.5, -0.17, 0.17, 0.5, 0.85].map(x => C([0.06, 2.4, 0.06], ["#3a3d40"], [x, 0, 0]))]},
+  "cell-bunk": {parts: [B([0.9, 0.45, 1.9], ["#6b6f74"], [0.4, 0, -0.1]), B([0.85, 0.12, 1.85], ["#8a7a5a"], [0.4, 0.45, -0.1]), C([0.45, 0.45, 0.45], ["#d8d8d4"], [-0.6, 0, -0.65]), B([0.4, 0.3, 0.05], ["#d8d8d4"], [-0.6, 0.6, -0.85])]},
+  // A hospital bed with its rails, a drip on its pole, and the curtain hung on its side.
+  "hospital-bed": {parts: [B([1, 0.6, 2], ["#d8dce0"], [0, 0.05, 0]), B([0.95, 0.15, 1.9], ["#f4f6f8"], [0, 0.65, 0]), B([0.95, 0.12, 1.1], ["#7ab0c8", "#a8c8a0"], [0, 0.78, 0.35]),
+    B([1, 0.6, 0.06], ["#9aa0a6"], [0, 0.4, -1]), C([0.04, 1.9, 0.04], STEEL, [0.65, 0, -0.7]), B([0.18, 0.28, 0.08], ["#c8e4f0"], [0.65, 1.6, -0.7]), B([0.04, 2.1, 1.9], ["#a8d0c8", "#c8b8d8", "#d8d0b0"], [-0.85, 0.15, 0])]},
+  curtain: {parts: [B([0.05, 0.05, 2], STEEL, [0, 2.3, 0]), B([0.04, 2, 1.8], ["#a8d0c8", "#c8b8d8", "#d8d0b0"], [0, 0.2, 0.05])]},
+  trolley: {parts: [B([0.6, 0.04, 0.9], ["#c9ccd0"], [0, 0.85, 0]), B([0.6, 0.04, 0.9], ["#c9ccd0"], [0, 0.45, 0]), B([0.6, 0.04, 0.9], ["#c9ccd0"], [0, 0.15, 0]),
+    C([0.04, 0.85, 0.04], STEEL, [0.27, 0, 0.42]), C([0.04, 0.85, 0.04], STEEL, [-0.27, 0, 0.42]), C([0.04, 0.85, 0.04], STEEL, [0.27, 0, -0.42]), C([0.04, 0.85, 0.04], STEEL, [-0.27, 0, -0.42]),
+    B([0.2, 0.15, 0.2], ["#e8e8e8"], [0.1, 0.89, 0.2]), B([0.15, 0.2, 0.15], ["#c84a4a"], [-0.12, 0.89, -0.2])]},
+  // A stall of the covered market: its counter heaped with goods of four colours under a striped awning.
+  "indoor-stall": {parts: [B([1.9, 0.8, 1], ["#7a5a3a", "#6b4a2f"]), B([0.42, 0.22, 0.8], ["#c8302a", "#e8702a"], [-0.7, 0.8, 0]), B([0.42, 0.22, 0.8], ["#e0b02a", "#e8d84a"], [-0.23, 0.8, 0]),
+    B([0.42, 0.22, 0.8], ["#4f8a42", "#7ab04a"], [0.23, 0.8, 0]), B([0.42, 0.22, 0.8], ["#7a3a8a", "#f2e8d8", "#c8a07a"], [0.7, 0.8, 0]), C([0.06, 2.1, 0.06], WOOD, [0.9, 0, -0.45]),
+    C([0.06, 2.1, 0.06], WOOD, [-0.9, 0, -0.45]), B([2.1, 0.06, 1.4], ["#c8302a", "#2f6aaa", "#2f8a4a", "#e0a020"], [0, 2.1, 0.1]), B([2.1, 0.25, 0.04], ["#f2f2f2"], [0, 1.85, 0.8])]},
+  "station-bench": {parts: [B([1.8, 0.06, 0.45], ["#8a5a2f"], [0, 0.45, 0]), B([1.8, 0.4, 0.06], ["#8a5a2f"], [0, 0.55, -0.22]), B([0.08, 0.45, 0.4], STEEL, [0.75, 0, 0]), B([0.08, 0.45, 0.4], STEEL, [-0.75, 0, 0])]},
+  // A ticket window: counter, glass and the clerk's lamp.
+  "ticket-counter": {parts: [B([2, 1.05, 0.7], ["#5a3a2f", "#3a4a6a"], [0, 0, 0]), B([1.9, 0.9, 0.04], ["#8ab0c0"], [0, 1.05, 0]), B([2, 0.1, 0.8], ["#c9a46a"], [0, 1.95, 0]), B([1.2, 0.25, 0.05], ["#1f3a6a"], [0, 2.05, 0.35])]},
+  "departure-board": {parts: [C([0.1, 2.6, 0.1], STEEL, [0, 0, 0]), B([2, 1, 0.12], ["#141a24"], [0, 2.4, 0]), B([1.8, 0.08, 0.02], ["#e0b02a"], [0, 3, 0.07]), B([1.8, 0.08, 0.02], ["#e0b02a"], [0, 2.75, 0.07]), B([1.8, 0.08, 0.02], ["#e0b02a"], [0, 2.5, 0.07])]},
+  // The edge of a platform: the white line, the yellow safety strip, the drop and two rails below.
+  "platform-edge": {parts: [B([2, 0.02, 0.15], ["#f2f2f2"], [0, 0, -0.6]), B([2, 0.02, 0.4], ["#e0c020"], [0, 0, -0.2]), B([2, 0.02, 0.9], ["#3a3530"], [0, 0, 0.55]),
+    B([2, 0.08, 0.08], ["#9aa0a6"], [0, 0.02, 0.3]), B([2, 0.08, 0.08], ["#9aa0a6"], [0, 0.02, 0.8])]},
+  "fire-truck": {parts: [B([2.4, 2, 6.2], ["#c8202a"], [0, 0.5, -0.6]), B([2.3, 1.2, 1.6], ["#c8202a"], [0, 0.5, 3.1]), B([2.2, 0.6, 0.1], GLASS, [0, 1.3, 3.92]), B([1.6, 0.3, 5], ["#c9ccd0"], [0, 2.5, -0.8]),
+    B([1.2, 0.18, 0.3], ["#3a8ad6"], [0, 1.7, 3.2]), B([2.42, 0.15, 6.2], ["#f2f2f2"], [0, 1.4, -0.6]), ...axles(2.5, 2.6, -1.4, -3)]},
+  // A machine of a works: frame, drum, hopper and its control panel on the front.
+  machine: {parts: [B([1.8, 1.2, 1.6], ["#4a6a8a", "#6a7a4a", "#8a5a2a"], [0, 0, 0]), C([0.9, 0.9, 0.9], ["#8a8f94"], [0, 1.2, -0.2]), K([0.9, 0.6, 0.9], ["#6b7078"], [0, 2.1, -0.2]),
+    B([0.6, 0.7, 0.2], ["#2a2a2e"], [0.5, 0.7, 0.85]), B([0.12, 0.12, 0.04], ["#3ac25a"], [0.4, 1.15, 0.96]), B([0.12, 0.12, 0.04], ["#d8342c"], [0.6, 1.15, 0.96])]},
+  // A belt across its tile (east–west), joined to the next one, with crates riding on it.
+  conveyor: {parts: [B([2, 0.08, 0.8], ["#2a2a2e"], [0, 0.8, 0]), B([2, 0.12, 0.08], ["#e0a820"], [0, 0.78, 0.44]), B([2, 0.12, 0.08], ["#e0a820"], [0, 0.78, -0.44]),
+    B([0.08, 0.8, 0.8], STEEL, [0.9, 0, 0]), B([0.08, 0.8, 0.8], STEEL, [-0.9, 0, 0]), B([0.5, 0.4, 0.5], ["#a07a4a", "#c8a07a"], [0.3, 0.88, 0])]},
+  // Shelves of a shop: frame and four boards of goods.
+  shelf: {parts: [B([2, 2, 0.08], ["#c9ccd0"], [0, 0, -0.35]), ...[0.15, 0.65, 1.15, 1.65].map((y, i) => B([1.9, 0.3, 0.55], [["#c8302a", "#3a8ad6", "#e0b02a"], ["#4f8a42", "#e8702a", "#f2f2f2"], ["#7a3a8a", "#2a6a6a", "#e8d84a"], ["#d85a8a", "#5a8ac8", "#a8c84a"]][i], [0, y, -0.05]))]},
+  checkout: {parts: [B([0.9, 0.85, 2], ["#e8e4dc", "#3a4a6a"], [0, 0, 0]), B([0.7, 0.03, 1.2], ["#2a2a2e"], [0, 0.86, 0.3]), B([0.35, 0.25, 0.3], ["#1c1c1e"], [0.1, 0.86, -0.6]), B([0.5, 0.9, 0.5], ["#2a2a2e"], [-0.75, 0, -0.5])]},
+  "filing-cabinet": {parts: [B([0.55, 1.3, 0.6], ["#8a8f94", "#5a6a7a"], [-0.4, 0, -0.6]), B([0.55, 1.3, 0.6], ["#8a8f94", "#5a6a7a"], [0.4, 0, -0.6]), B([0.3, 0.04, 0.02], STEEL, [-0.4, 1, -0.29]), B([0.3, 0.04, 0.02], STEEL, [0.4, 1, -0.29])]},
+  wardrobe: {parts: [B([1.6, 2, 0.6], ["#6b4a2f", "#e8e4dc", "#8a6a4a"], [0, 0, -0.65]), B([0.03, 1.8, 0.02], ["#2a2a2e"], [0, 0.1, -0.34])]},
+  "locker-bench": {parts: [B([0.55, 1.9, 0.5], ["#c8202a", "#8a8f94"], [-0.6, 0, -0.65]), B([0.55, 1.9, 0.5], ["#c8202a", "#8a8f94"], [0, 0, -0.65]), B([0.55, 1.9, 0.5], ["#c8202a", "#8a8f94"], [0.6, 0, -0.65]),
+    B([1.8, 0.06, 0.4], ["#8a5a2f"], [0, 0.45, 0.1]), B([0.06, 0.45, 0.35], STEEL, [0.75, 0, 0.1]), B([0.06, 0.45, 0.35], STEEL, [-0.75, 0, 0.1]), B([0.5, 0.5, 0.4], ["#f2d020"], [0.6, 1.92, -0.65])]},
 };
 
 const KIND_COLORS: Record<IslesTileKindV1, string> = {
@@ -928,7 +988,9 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     const cells: Record<"tree" | "bush" | "crate", [number, number][]> = {tree: [], bush: [], crate: []};
     for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
       const kind = kindAtV1(map, tx, tz);
-      if (isTreeKindV1(kind)) cells.tree.push([tx, tz]); else if (isShrubKindV1(kind)) cells.bush.push([tx, tz]); else if (kind === "crate") cells.crate.push([tx, tz]);
+      // A block that carries a drawn piece of furniture (the inside of a building) shows the piece, not a crate.
+      if (isTreeKindV1(kind)) cells.tree.push([tx, tz]); else if (isShrubKindV1(kind)) cells.bush.push([tx, tz]);
+      else if (kind === "crate" && !PROP_SHAPES[(map.sample?.(tx, tz) as {prop?: string} | undefined)?.prop ?? ""]) cells.crate.push([tx, tz]);
     }
     const instance = (shape: BufferGeometry, material: MeshLambertMaterial, list: [number, number][],
       place: (tx: number, tz: number) => [number, number, number, number, number, number, number], tint?: (tx: number, tz: number) => Color) => {
@@ -1059,6 +1121,42 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       zone.beams.push(beam); zone.lights.push(lantern); zone.objects.push(beam, lantern);
     }
     if (map.sample && !far) {
+      // Paint of the town streets (ISLES-VIE-B): the zebra of a crossing, the dashed middle line of a carriageway two
+      // tiles wide or more, and the kerb stone where a pavement meets the carriageway.
+      const markOf = (tx: number, tz: number) => { const t = map.sample!(tx, tz) as {kind: string; mark?: number}; return t.kind === "road" ? t.mark ?? 0 : 0; };
+      const lane = (tx: number, tz: number) => markOf(tx, tz) >= 3;
+      const paint: [number, number, number, number, number, number, number, string][] = [];
+      const run = (tx: number, tz: number, dx: number, dz: number) => { let k = 0; while (k < 12 && lane(tx + dx * (k + 1), tz + dz * (k + 1))) k++; return k; };
+      for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
+        const mark = markOf(tx, tz);
+        if (!mark) continue;
+        const cx = (tx + .5) * t, cz = (tz + .5) * t, y = base(tx, tz) + 0.03;
+        if (mark === 2) {
+          // The bars run with the traffic, side by side across the way the walkers go.
+          const alongX = lane(tx - 1, tz) || lane(tx + 1, tz) || markOf(tx - 1, tz) === 2 || markOf(tx + 1, tz) === 2;
+          for (const o of [-0.65, 0, 0.65]) paint.push(alongX ? [cx, y, cz + o * t / 2, t * 0.92, 0.02, t * 0.16, 0, "#f2f0e8"] : [cx + o * t / 2, y, cz, t * 0.16, 0.02, t * 0.92, 0, "#f2f0e8"]);
+          continue;
+        }
+        if (mark >= 3) {
+          const ex = run(tx, tz, 1, 0) + run(tx, tz, -1, 0), ez = run(tx, tz, 0, 1) + run(tx, tz, 0, -1);
+          // The road runs along its longer stretch; its width is the other one.
+          const alongX = ex >= ez, before = alongX ? run(tx, tz, 0, -1) : run(tx, tz, -1, 0), width = (alongX ? ez : ex) + 1, along = alongX ? tx : tz;
+          if (width < 2 || width > 8 || Math.floor(along / 2) % 2) continue;
+          const middle = width / 2;
+          if (width % 2 === 1 && before === Math.floor(middle)) paint.push(alongX ? [cx, y, cz, t * 0.9, 0.02, 0.14, 0, "#f2f0e8"] : [cx, y, cz, 0.14, 0.02, t * 0.9, 0, "#f2f0e8"]);
+          else if (width % 2 === 0 && before === middle - 1) paint.push(alongX ? [cx, y, cz + t / 2, t * 0.9, 0.02, 0.14, 0, "#f2f0e8"] : [cx + t / 2, y, cz, 0.14, 0.02, t * 0.9, 0, "#f2f0e8"]);
+          continue;
+        }
+        // Pavement: a kerb stone on each side that meets the carriageway.
+        for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) if (lane(tx + dx, tz + dz))
+          paint.push(dx ? [cx + dx * t * 0.46, y + 0.06, cz, 0.16, 0.14, t, 0, "#d8d4ca"] : [cx, y + 0.06, cz + dz * t * 0.46, t, 0.14, 0.16, 0, "#d8d4ca"]);
+      }
+      if (paint.length) {
+        const tints = new Map<string, Color>();
+        let k = 0, c = 0;
+        instance(unitBox, propMaterialFor("road-paint"), paint.map(() => [0, 0] as [number, number]), () => { const [x, y, z, sx, sy, sz, r] = paint[k++]; return [x, y + sy / 2, z, sx, sy, sz, r]; },
+          () => { const hex = paint[c++][7]; let color = tints.get(hex); if (!color) { color = new Color(hex); tints.set(hex, color); } return color; });
+      }
       const props = new Map<string, [number, number][]>();
       for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
         const prop = (map.sample(tx, tz) as {prop?: string}).prop;
@@ -1071,6 +1169,8 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
         const turns = new Map<number, number>();
         const turnOf = (tx: number, tz: number): number => {
           const key = tz * map.width + tx; let angle = turns.get(key);
+          const facing = (map.sample!(tx, tz) as {facing?: number}).facing;
+          if (angle === undefined && typeof facing === "number") { angle = facing; turns.set(key, angle); }
           if (angle === undefined) { angle = islesPropFacingV1(options.propFacing, (x, z) => map.sample!(x, z), tx, tz, prop as IslesPropKindV1, hash(tx, tz), !!shape.align); turns.set(key, angle); }
           return angle;
         };

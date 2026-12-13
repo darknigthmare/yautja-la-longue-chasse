@@ -8,71 +8,77 @@
       "sites": 102
     },
     {
-      "step": "forêt",
-      "site": "2.1",
-      "label": "Forêt de pins",
-      "trees": {
-        "x": 8711,
-        "z": 7845.115427318801,
-        "trees": 28
-      }
+      "step": "fenêtre de rues lue autour du chasseur",
+      "site": "1N.4",
+      "segments": 346,
+      "oblique": 0,
+      "vehicles": 55,
+      "signals": 0
     },
     {
-      "step": "marées sur la côte",
-      "site": "4.13",
-      "shore": {
-        "x": 32385.693399359203,
-        "z": 27286.885531792544,
-        "kind": "sand",
-        "seaward": [
-          -1,
-          0
-        ]
+      "step": "sens de circulation à l’écran",
+      "paires": 10,
+      "adroite": 10
+    },
+    {
+      "step": "Calder",
+      "segments": 182,
+      "oblique": 10,
+      "vehicles": 117,
+      "signals": 27,
+      "lights": {
+        "rouge": 15,
+        "vert": 11,
+        "orange": 1
       },
-      "tides": [
-        {
-          "phase": "low",
-          "level": -0.86,
-          "island": "calder"
-        },
-        {
-          "phase": "high",
-          "level": 0.71,
-          "island": "calder"
-        }
+      "bound": 24,
+      "lines": [
+        "Scan : Milo Kessler, 34 ans, parent au foyer · Foyer : famille · Vit avec Dov · Enfants : Abel, Bram, Zora",
+        "Calder te connaît : Inconnu · « Rien d’inhabituel sur Calder. Les nuits sont calmes. »"
       ]
     }
   ],
   "captures": [
     {
-      "file": "terrain-01-foret-2.1.png",
-      "sha256": "83688bdec595b1f5f725111dc1f69353552b9cbb17d7d9d23c07cc3444c071d2"
+      "file": "ville-01-1N.4-circulation.png",
+      "sha256": "d066686f4779dffd52695b09f081902332bce83c7089380548656677cd5de858"
     },
     {
-      "file": "terrain-02-cote-maree-basse.png",
-      "sha256": "f0bf2afd927d8c7a24afc42e8d4411e24b8b0980b6293ad84ef5ce23417a7508"
-    },
-    {
-      "file": "terrain-03-cote-maree-haute.png",
-      "sha256": "fe91b84ecd1517b108532a669ec45a5b284956e9549a691ad64cf6424c453a2a"
-    },
-    {
-      "file": "terrain-04-cote-hud-maree.png",
-      "sha256": "1fa8c699a20166e75532d55203b11c9dfa5a15eea155ee607d8e32c336f67afa"
+      "file": "ville-02-calder-hud-habitants.png",
+      "sha256": "2b0c5deaae3307dbd9020a9ca2e973652d3dab2be677e4cf57533e8e418ec172"
     }
   ],
   "metrics": {
-    "tides": [
-      {
-        "phase": "low",
-        "level": -0.86,
-        "island": "calder"
+    "road": {
+      "pairs": 10,
+      "keepRight": 10,
+      "segments": 346,
+      "oblique": 0,
+      "vehicles": 55,
+      "signals": 0,
+      "lights": {}
+    },
+    "calder": {
+      "segments": 182,
+      "oblique": 10,
+      "vehicles": 117,
+      "signals": 27,
+      "lights": {
+        "rouge": 15,
+        "vert": 11,
+        "orange": 1
       },
-      {
-        "phase": "high",
-        "level": 0.71,
-        "island": "calder"
-      }
+      "bound": 24,
+      "lines": [
+        "Scan : Milo Kessler, 34 ans, parent au foyer · Foyer : famille · Vit avec Dov · Enfants : Abel, Bram, Zora",
+        "Calder te connaît : Inconnu · « Rien d’inhabituel sur Calder. Les nuits sont calmes. »"
+      ]
+    },
+    "calderLog": [
+      "Envol : corbeaux",
+      "Envol : nuées d’étourneaux",
+      "Envol : nuées d’étourneaux",
+      "Envol : nuées d’étourneaux"
     ]
   },
   "errors": []

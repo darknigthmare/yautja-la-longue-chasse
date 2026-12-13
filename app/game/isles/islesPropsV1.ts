@@ -14,6 +14,15 @@ export const ISLES_PROP_KINDS_V1 = ["car", "wreck-car", "barrel", "lamp", "bench
   "buoy", "net-rack", "canoe", "deckchair", "campfire", "crate-stack", "stump", "fallen-log", "boulder", "bones",
   "antenna", "generator", "sandbags", "tank", "solar-panel", "tire-stack", "amphora", "column", "trellis", "market-stall", "drying-rack", "snowmobile",
   "forklift", "cable-reel", "pipe-stack", "flower-bed", "hedge", "bollard"] as const;
+
+/** Furniture of the insides of buildings (islesBuiltInteriorsV1.json `p`, ISLES-VIE-B): drawn by the scene, never drawn
+ * by lot outdoors, so outside the rulebook of the streets. */
+export const ISLES_INTERIOR_PROP_KINDS_V1 = ["school-desk", "blackboard", "locker", "bed", "sofa", "dining-table", "kitchen-counter", "bathtub", "reception-desk", "office-desk",
+  "cell-bars", "cell-bunk", "hospital-bed", "curtain", "trolley", "indoor-stall", "station-bench", "ticket-counter", "departure-board",
+  "platform-edge", "fire-truck", "machine", "conveyor", "shelf", "checkout", "filing-cabinet", "wardrobe", "locker-bench"] as const;
+
+/** Every prop a tile may carry, in the order of their storage index (world props first, then the furniture of the insides). */
+export const ISLES_STORED_PROP_KINDS_V1: readonly string[] = [...ISLES_PROP_KINDS_V1, ...ISLES_INTERIOR_PROP_KINDS_V1];
 export type IslesPropKindV1 = typeof ISLES_PROP_KINDS_V1[number];
 
 /** Props of one island: those of its zones, those of its wild land, and those along its roads. */
@@ -52,6 +61,9 @@ export interface IslesPropRulesV1 {
   /** Least distance between two props of a kind, in tiles (from islesBuiltRulebookV1: a hydrant every 60 m, a bus
    * shelter every 150 m…): such a prop stands only in the middle window of its cells, so two never come closer. */
   spacingTiles?: Record<string, number>;
+  /** Zones where a fence has a reason to stand (a garden, a field, a works, a car park, a fenced site): elsewhere,
+   * and on any pavement, the fence drawn is left out (ISLES-VIE-B: fences strewn along the façades of Grayhaven). */
+  fenceStamps?: string[];
   /** Share of the open tiles of a zone that carry a prop, by kind of zone (`default` for the others). */
   zoneDensity: Record<string, number>;
   /** Share of the tiles along a road that carry a roadside prop, by kind of zone (`default` for the others). */
@@ -93,6 +105,8 @@ export interface IslesPropContextV1 {
   /** Pavement along a kerb of a town grid: tiles from the corner of the block, and 1 or -1 for the kerb whose lamp posts
    * are moved by half a step (an avenue staggers its two lines, a street sets them face to face). */
   kerbAlong?: number; kerbSide?: number;
+  /** Kind of the tile: a car is parked on a road or a car park, never on sand, grass or mud (ISLES-VIE-B: Calder Beach). */
+  ground?: string;
 }
 
 /** A prop that keeps `least` tiles from any other of its kind stands only in the middle window of cells of 1.5 × `least`
@@ -153,8 +167,13 @@ const longSlotV1 = (tx: number, tz: number, seed: number): boolean => hash(tx, t
  * carriageway takes parked vehicles only, the pavement its furniture, and the corners of the junctions their signals.
  * Drawn props keep their distance (a bus is 10 m long, a tile 2 m): never two on neighbouring tiles, and nothing within
  * two tiles of a long one. A long prop stands only on a long slot, and a small one gives way to any slot two tiles away. */
+/** Vehicles that only stand on a paved tile (a road, a car park, a yard). */
+const PAVED_ONLY = new Set<string>(["car", "taxi", "van", "truck", "bus", "school-bus", "motorbike"]);
+
 export function islesPropAtV1(rules: IslesPropRulesV1, ctx: IslesPropContextV1): IslesPropKindV1 | null {
   const prop = propDrawV1(rules, ctx);
+  if (prop && PAVED_ONLY.has(prop) && ctx.ground !== undefined && ctx.ground !== "road") return null;
+  if (prop === "fence" && rules.fenceStamps && ctx.stamp !== null && (ctx.street || !rules.fenceStamps.includes(ctx.stamp))) return null;
   if (prop && !spacedV1(rules.spacingTiles?.[prop], ctx.tx, ctx.tz)) return null;
   if (!prop || FIXED_PROPS.has(prop)) return prop;
   const {tx, tz, seed} = ctx;
@@ -220,8 +239,8 @@ function propDrawV1(rules: IslesPropRulesV1, ctx: IslesPropContextV1): IslesProp
 }
 
 /** Storage index of a prop (0 for none), for the zone cache of the streamed world. */
-export function islesPropIndexV1(prop: IslesPropKindV1 | null): number {
-  return prop ? ISLES_PROP_KINDS_V1.indexOf(prop) + 1 : 0;
+export function islesPropIndexV1(prop: IslesPropKindV1 | string | null): number {
+  return prop ? ISLES_STORED_PROP_KINDS_V1.indexOf(prop) + 1 : 0;
 }
 
 /** What the facing rules read of a tile. */

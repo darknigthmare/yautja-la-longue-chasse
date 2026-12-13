@@ -22,12 +22,20 @@ export type IslesBuiltPlanV1 = "corridor" | "hall" | "row";
 
 /** A piece of furniture of a room or of a hall. */
 export interface IslesBuiltFurnitureV1 {
-  n: string; k: "crate" | "pillar" | "wall";
+  /** "road": a piece one walks through (bars drawn over a floor), the others are solid up to `h`. */
+  n: string; k: "crate" | "pillar" | "wall" | "road";
   /** Height above the floor, in metres. */
   h: number;
-  at: "centre" | "back"; every: [number, number];
+  at: "centre" | "back" | "front"; every: [number, number];
   /** Hall furniture only: share of the depth of the hall it holds, from the back wall. */
   band?: [number, number];
+  /** The piece drawn on its tiles (a shape of islesSceneV1.ts PROP_SHAPES) instead of a plain block (ISLES-VIE-B). */
+  p?: string;
+  /** Where it looks: toward the back wall, toward the door, or (the default) into the room from its wall; in a hall,
+   * a fixed turn in degrees (0: south). */
+  face?: "back" | "door" | "in" | number;
+  /** First tile kept in the `every` step, from the north-west corner of its rectangle. */
+  off?: [number, number];
 }
 
 /** One type of interior. */
@@ -39,6 +47,8 @@ export interface IslesBuiltInteriorTypeV1 {
   roomTiles?: [number, number];
   /** Levels visited above the ground whatever the floors of the volume (a lighthouse, a watchtower). */
   levels?: number;
+  /** Least size in tiles of a level, above the common `minTiles` (ISLES-VIE-B: a house of one room and a hall). */
+  minTiles?: [number, number];
 }
 
 /** The data file. */
@@ -94,9 +104,22 @@ function roomWidths(available: number, wanted: number): number[] {
 }
 
 /** Size in tiles of a level of the inside of a building: its body, larger than life, within the bounds of the data. */
-export function islesBuiltInteriorTilesV1(rules: IslesBuiltInteriorRulesV1, building: Pick<IslesBuiltBuildingV1, "width" | "depth">): [number, number] {
-  return [clamp(Math.round(building.width / rules.tileMeters * rules.scale), rules.minTiles[0], rules.maxTiles[0]),
-    clamp(Math.round(building.depth / rules.tileMeters * rules.scale), rules.minTiles[1], rules.maxTiles[1])];
+export function islesBuiltInteriorTilesV1(rules: IslesBuiltInteriorRulesV1, building: Pick<IslesBuiltBuildingV1, "width" | "depth"> & {type?: string}): [number, number] {
+  // A type may ask for more room than its volume gives (a house holds a living room, a kitchen and a bathroom).
+  const least = (building.type && rules.types[building.type]?.minTiles) || rules.minTiles;
+  return [clamp(Math.round(building.width / rules.tileMeters * rules.scale), least[0], rules.maxTiles[0]),
+    clamp(Math.round(building.depth / rules.tileMeters * rules.scale), least[1], rules.maxTiles[1])];
+}
+
+/** The painted rectangle of a piece of furniture: a block of its height, or its drawn piece standing on the floor
+ * (`f`) and turned to `y` radians. `toBack` is the turn that looks at the back wall of its room. */
+function furnitureOp(item: IslesBuiltFurnitureV1, r: [number, number, number, number], floor: number, toBack: number): IslesInteriorOpV1 {
+  const [ou, ov] = item.off ?? [0, 0], rect: [number, number, number, number] = [r[0] + ou, r[1] + ov, r[2], r[3]];
+  const op: IslesInteriorOpV1 = {n: item.n, k: item.k, r: rect, h: item.k === "road" ? floor : floor + item.h, every: item.every};
+  if (!item.p) return op;
+  const face = item.face ?? (item.at === "centre" ? "back" : "in");
+  const yaw = typeof face === "number" ? face * Math.PI / 180 : face === "back" ? toBack : toBack + Math.PI;
+  return {...op, p: item.p, f: floor, y: Math.round(yaw * 1000) / 1000};
 }
 
 /** The plan of the inside of a building: its levels (basement, ground floor, upper floors), rooms, doors, stairs and furniture. */
@@ -166,9 +189,16 @@ export function islesBuiltInteriorV1(rules: IslesBuiltInteriorRulesV1, building:
         ops.push({n: "porte · " + kind, k: "road", r: [door[0], wallRow, door[0], wallRow], h: H});
         rooms.push({name: kind + " " + seen, kind, level, r: [r0, b0, r1, b1], door});
         const back = side === "n" ? b0 : b1;
+        // Turn that looks at the back wall: north (+π) for a room of the north band, south (0) for one of the south band.
+        const toBack = side === "n" ? Math.PI : 0, front = side === "n" ? b1 : b0;
         for (const item of rules.furniture[kind] ?? rules.furniture["*"] ?? []) {
-          if (item.at === "back" && b1 - b0 >= 1) ops.push({n: item.n, k: item.k, r: [r0, back, r1, back], h: H + item.h, every: item.every});
-          else if (item.at === "centre" && r1 - r0 >= 2 && b1 - b0 >= 2) ops.push({n: item.n, k: item.k, r: [r0 + 1, b0 + 1, r1 - 1, b1 - 1], h: H + item.h, every: item.every});
+          if (item.at === "back" && b1 - b0 >= 1) ops.push(furnitureOp(item, [r0, back, r1, back], H, toBack));
+          else if (item.at === "centre" && r1 - r0 >= 2 && b1 - b0 >= 2) ops.push(furnitureOp(item, [r0 + 1, b0 + 1, r1 - 1, b1 - 1], H, toBack));
+          // Along the wall of the door (the bars of a cell), its door tile left open.
+          else if (item.at === "front" && b1 - b0 >= 2) {
+            if (door[0] > r0) ops.push(furnitureOp(item, [r0, front, door[0] - 1, front], H, toBack));
+            if (door[0] < r1) ops.push(furnitureOp(item, [door[0] + 1, front, r1, front], H, toBack));
+          }
         }
       });
     };
@@ -179,7 +209,7 @@ export function islesBuiltInteriorV1(rules: IslesBuiltInteriorRulesV1, building:
     const f0 = ov0 + 1, f1 = ov1 - 1;
     for (const item of rules.halls[hallKey] ?? []) {
       const share = item.band ?? [0, 1], b0 = f0 + Math.round((f1 - f0) * share[0]), b1 = f0 + Math.round((f1 - f0) * share[1]);
-      if (f1 >= f0 && a1 - 1 >= a0 + 1 && b1 >= b0) ops.push({n: item.n, k: item.k, r: [a0 + 1, b0, a1 - 1, b1], h: H + item.h, every: item.every});
+      if (f1 >= f0 && a1 - 1 >= a0 + 1 && b1 >= b0) ops.push(furnitureOp(item, [a0 + 1, b0, a1 - 1, b1], H, Math.PI));
     }
   });
 

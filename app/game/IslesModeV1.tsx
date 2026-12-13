@@ -80,6 +80,7 @@ import archipelagoJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingJson from "./data/islesLivingWorldV1.json";
 import natureJson from "./data/islesTerrainNatureV1.json";
+import builtInteriorsJson from "./data/islesBuiltInteriorsV1.json";
 import {islesTerrainTideBoundsV1, islesTerrainTideStateV1, type IslesTerrainTideRulesV1} from "./isles/islesTerrainTidesV1";
 import type {IslesPropFacingRulesV1} from "./isles/islesPropsV1";
 import livingLookJson from "./data/islesLivingLookV1.json";
@@ -559,6 +560,30 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const near = entrances.find(item => Math.hypot(actor.x - item.x, actor.z - item.z) <= ISLES_UNDERGROUND_REACH_V1.entrance);
       return near ? {out: false as const, label: "entrer : " + near.label, entrance: near} : null;
     };
+    // The face of the buildings one walks into (islesBuiltInteriorsV1.json `facades`): a hospital's cross, a station's
+    // clock, a works' chimney, drawn at their door, turned to the wall the door stands against (ISLES-VIE-B).
+    const facadeRules = builtInteriorsJson as unknown as {sites: {id: string; type: string}[]; facades: Record<string, [number, number, number, number, number, number, string][]>; roofs?: Record<string, [number, number, number, number, number, number, string][]>};
+    const facades = entrances.flatMap(item => {
+      const type = facadeRules.sites.find(site => site.id === item.place.id)?.type, parts = type ? facadeRules.facades[type] : undefined;
+      if (!parts || !archipelago) return [];
+      const [tx, tz] = tileAtV1(map, item.x, item.z);
+      // The wall of the building itself: of the built neighbours, the one that runs deepest (a door in an alley has two).
+      const builtAt = (x: number, z: number) => ["building", "roof"].includes(archipelago.tileAt(x, z).kind);
+      const depths = ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).map(([dx, dz]) => {
+        let deep = 0; while (deep < 24 && builtAt(tx + dx * (deep + 1), tz + dz * (deep + 1))) deep++;
+        return {wall: [dx, dz] as const, deep};
+      }).filter(item => item.deep > 0).sort((a, b) => b.deep - a.deep);
+      if (!depths.length) return [];
+      const {wall, deep} = depths[0], inner = deep * map.tileMeters;
+      const yaw = Math.atan2(wall[0], wall[1]), fx = Math.sin(yaw), fz = Math.cos(yaw), rx = -Math.cos(yaw), rz = Math.sin(yaw);
+      return parts.map(([ahead, right, up, length, width, height, color], index) => ({id: "facade:" + item.place.id + ":" + index,
+        x: item.x + fx * ahead + rx * right, z: item.z + fz * ahead + rz * right, up, yaw, size: [length, width, height] as [number, number, number], color, roof: null as number | null}))
+        // The sign on its roof, seen from the high camera even when the next tower hides the door; up counts from the roof.
+        .concat((facadeRules.roofs?.[type ?? ""] ?? []).flatMap(([ahead, right, up, length, width, height, color], index) => {
+          const along = Math.min(ahead + map.tileMeters, inner / 2), x = item.x + fx * along + rx * right, z = item.z + fz * along + rz * right, tile = archipelago.tileAt(...tileAtV1(map, x, z));
+          return ["building", "roof"].includes(tile.kind) ? [{id: "toit:" + item.place.id + ":" + index, x, z, up, yaw, size: [length, width, height] as [number, number, number], color, roof: tile.height}] : [];
+        }));
+    });
     /** G at a doorway: in (to the place) or out (back to the entrance used). */
     const passDoorway = (): boolean => {
       const door = doorway();
@@ -2209,6 +2234,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           list.push({id: "panneau-face:" + sign.id, kind: "decor", x: sign.x, y: y + 1.9, z: sign.z, facing: sign.yaw, size: [0.06, 0.75, 0.7],
             color: sign.kind === "cedez" ? "#c8202a" : sign.kind === "priorite-a-droite" ? "#e8e4dc" : "#f2f2ee"});
         }
+        for (const part of facades) if (Math.abs(part.x - actor.x) < 160 && Math.abs(part.z - actor.z) < 160)
+          list.push({id: part.id, kind: "decor", x: part.x, y: (part.roof ?? standY(part.x, part.z)) + part.up, z: part.z, facing: part.yaw, size: part.size, color: part.color});
         if (living.sea) for (const boat of islesVieBoatsV1(living.sea, {weatherAt: () => living.weather?.type ?? "clair"}, worldHour(), actor, 420)) list.push({id: "mer:" + boat.id, kind: "vehicle",
           model: models[boat.kind] ? boat.kind : undefined, x: boat.x, y: 0, z: boat.z, facing: boat.yaw, moving: !boat.stopped, size: [boat.length, boat.width, boat.height], color: boat.family === "garde-cotes" ? "#d8dde4" : "#7b5a3c"});
       }
@@ -2655,6 +2682,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         timing: (reset = false) => { const copy = {...timing}; if (reset) for (const key of Object.keys(timing)) delete timing[key]; return copy; }, rotation: () => rotation,
         archipelago: () => archipelago && {sites: archipelago.sites, cached: archipelago.cachedZones(), width: map.width, depth: archipelago.surfaceDepth},
         travel: (x: number, z: number) => travelRef.current(x, z),
+        // The faces and roof signs of the visited buildings (ISLES-VIE-B recipe).
+        facades: () => facades.map(part => ({id: part.id, x: part.x, z: part.z, yaw: part.yaw, roof: part.roof})),
         fauna: () => living ? islesFaunaViewV1(living.fauna) : [],
         // The ecosystem (islesVieFaunaV1): the game day of the populations, the tracks, and the family part of every animal near (recipe).
         road: () => living ? {vehicles: islesVieRoadViewV1(living.road, vieRoadRules, actor), signals: islesVieRoadSignalsV1(living.road, vieRoadRules, actor),

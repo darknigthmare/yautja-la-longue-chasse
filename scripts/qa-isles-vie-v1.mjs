@@ -306,6 +306,39 @@ async function terrain() {
   step('marées sur la côte', {site: coast.id, shore, tides});
 }
 
+/** Façades : les six lieux de la Bible et leurs signes à la porte (croix, horloge, cheminée…), vus de la rue. */
+async function facades() {
+  const doors = await hook(isles => isles.entrances());
+  const roofs = {};
+  const wanted = option('--facades', 'interieur-hopital-uptown,interieur-commissariat-downtown,interieur-caserne-maple,interieur-gare-centrale,interieur-marche-old-harbor,interieur-usine-steelwater').split(',');
+  for (const id of wanted) {
+    const door = doors.find(item => item.place === id);
+    assert.ok(door, 'porte de ' + id);
+    // The wall the door stands against, then the hunter a few steps back in the street.
+    const face = (await hook(isles => isles.facades())).find(part => part.id.startsWith('facade:' + id + ':'));
+    assert.ok(face, 'façade de ' + id);
+    const wall = [Math.round(Math.sin(face.yaw) * 2), Math.round(Math.cos(face.yaw) * 2)];
+    // The camera turned to the street side (islesCameraV1: toCamera (sin yaw, cos yaw), yaw = 45° + a quarter per R).
+    const best = [0, 1, 2, 3].map(k => { const yaw = (45 + 90 * k) * Math.PI / 180; return {k, dot: -(Math.sin(yaw) * wall[0] + Math.cos(yaw) * wall[1])}; }).sort((a, b) => b.dot - a.dot)[0].k;
+    for (let turn = 0; turn < 4 && (await hook(isles => isles.rotation())) !== best; turn++) await page.keyboard.press('KeyR');
+    await travel(door.x - wall[0] * 4, door.z - wall[1] * 4, 3500);
+    await hook((isles, at) => { isles.place(at.x, at.z); isles.setHour(11); isles.calm(); }, {x: door.x - wall[0] * 4, z: door.z - wall[1] * 4});
+    await page.waitForTimeout(1800);
+    await cleanShot('facade-' + id.replace('interieur-', ''));
+    // Its roof sign, seen from the high camera: the hunter set on the roof beside it.
+    const signs = (await hook(isles => isles.facades())).filter(part => part.id.startsWith('toit:' + id + ':'));
+    assert.ok(signs.length > 0, 'signe sur le toit de ' + id);
+    roofs[id] = signs.length;
+    const sign = signs[0];
+    await hook((isles, at) => { isles.place(at.x, at.z, at.y); isles.calm(); }, {x: sign.x + wall[1] * 2.5, z: sign.z - wall[0] * 2.5, y: sign.roof});
+    await page.waitForTimeout(1500);
+    await cleanShot('toit-' + id.replace('interieur-', ''));
+  }
+  step('façades des lieux', {places: wanted.length, roofs});
+  // Back to the first view for the next recipes.
+  for (let turn = 0; turn < 4 && (await hook(isles => isles.rotation())) !== 0; turn++) await page.keyboard.press('KeyR');
+}
+
 try {
   await page.goto(base + '/');
   await page.locator('[data-menu-section=modes]').click();
@@ -323,6 +356,7 @@ try {
   if (wants('port')) await harbour();
   if (wants('dedans')) await inside();
   if (wants('terrain')) await terrain();
+  if (wants('facades')) await facades();
   report.errors = errors;
   assert.deepEqual(errors, [], 'aucune erreur de page');
 } finally {
