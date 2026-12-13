@@ -303,16 +303,16 @@
     "Pour SYS19, les renforts et relais (04), le fret (07), les droits de prise (08), les épaves et le remorquage (09) et la qualification des douze scénarios (12) gardent leur état initial.",
     "Trois autres systèmes conditionnent ces travaux. SYS18-R5-06 doit éprouver les gabarits des passages, SYS02-R5-02 doit établir le manifeste du bord et SYS07-R3-05 doit réconcilier la personne portée avec le porteur et l’espace disponible.",
     "Les trois parcours d’intégration restent ouverts. INT02 requiert un hostile identifié, un affrontement piloté et un règlement relié au poste de guerre. Un ordre d’abordage direct ne couvre pas ces huit moments jouables.",
-    "Code examiné au commit 69f5958fbbd2aded7dfe19bf1953553877f8b01d. Consulter docs/ship-boarding-realtime-20261213.md pour le détail des hôtes et des contrôles réalisés.",
+    "Code examiné au commit 0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a. Consulter docs/ship-boarding-realtime-20261213.md pour le détail des hôtes et des contrôles réalisés.",
     "Revue du code et vérifications ciblées sur l’ordre direct, la pause, le guidage, le maintien clavier, le trajet du captif et les données de décor. Les cinq parcours notés « Vérification réelle » pour l’abordage sont à exécuter en jeu.",
     "Le rapport d’incident spaceRouteIncidentBattleReportV1 reconnaît les issues extracted et destroyed en plus de captured. Le sort de la coque ne vaut pas réception d’un bien.",
-    "Les 5 145 sources déclarées se distinguent de l’inventaire des fichiers chargés en jeu. Les essais navigateur sur cette version restent à exécuter, les performances à mesurer et la direction artistique à valider.",
+    "Les 5 147 sources déclarées se distinguent de l’inventaire des fichiers chargés en jeu. Les essais navigateur sur cette version restent à exécuter, les performances à mesurer et la direction artistique à valider.",
     "Les observations du 13 décembre à 21 h 12 UTC suivent l’intégration de la PR #338 dans 21b9dd01. Sur onze PR ouvertes, les têtes de #324, #326 et #327 sont déjà des ancêtres de cette base. Les huit autres branches divergent.",
     "Le JSON et le classeur à la révision 21b9dd01 conservent les dix lots du 12 décembre, dont cinq hors du registre R7, et les dix-neuf observations de PR de cette date. Leurs identifiants figurent dans previousPublication."
   ],
-  "reviewedAtUtc": "2026-12-13T21:29:11Z",
-  "codeCheckpoint": "69f5958fbbd2aded7dfe19bf1953553877f8b01d",
-  "codeTree": "1d4f635fe3eb62ee00f8e14d3c10be01f01d55e6",
+  "reviewedAtUtc": "2026-12-13T21:42:48Z",
+  "codeCheckpoint": "0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a",
+  "codeTree": "7739f5d5cd4a4f2a4b7cbcf12ee21e1a23d4b3f2",
   "sourcePRsAsOfUtc": "2026-12-13T21:12:22Z",
   "bibleRegistry": {
     "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv",
@@ -348,7 +348,7 @@
     ]
   },
   "qualification": {
-    "sourceCommit": "69f5958fbbd2aded7dfe19bf1953553877f8b01d",
+    "sourceCommit": "0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a",
     "targetedRunId": null,
     "targetedJobId": null,
     "testsPassed": null,
@@ -361,7 +361,7 @@
     "runtimeInventory": "pending",
     "allBiblePointsClosed": false,
     "artworkCertified": false,
-    "declaredSourceInputCount": 5145
+    "declaredSourceInputCount": 5147
   },
   "archives": [
     {
