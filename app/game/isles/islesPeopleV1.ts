@@ -8,6 +8,8 @@ import {visibleIslesCompanionTargetV268,type IslesCompanionTargetV268} from "./i
 import {heightAtV1, isShrubKindV1, isWalkableV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
 import { fireIslesEnemyShotV3, islesShotTargetAtV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3,
   type IslesShotContactV3, type IslesShotTargetV3 } from "./islesShotContactV3";
+import {islesPersonPoseV1, type IslesBodyPoseV1} from "./islesActorPoseV1";
+import {islesFindCoverV1, islesSearchLeadV1, islesShoutHeardV1, type IslesPeopleReactionsV1, type IslesPeopleShoutV1} from "./islesPeopleTacticsV1";
 
 /** One type of person, as written in the data. `armed` decides the role: an unarmed person is a civilian the code protects. */
 export interface IslesPeopleTypeV1 {
@@ -43,6 +45,8 @@ export interface IslesPeopleTypeV1 {
    * `followMeters` of the master and runs after one who walks away; when the master fights or searches, it runs to where
    * the master last saw the hunter. Without a master, it keeps to its own place. */
   follows?: string[]; followRadius?: number; followMeters?: number;
+  /** A minor (a pupil, a child): never wounded, never a target, never armed; it runs from danger or hides. */
+  minor?: boolean;
 }
 
 /** Who rides one kind of transport (or one line): the driver, and the most passengers of each type by half of the day. */
@@ -165,6 +169,9 @@ export interface IslesPeopleRulesV1 {
   /** People on board the transports; none when absent. */
   crews?: IslesPeopleCrewsV1;
   tuning?: Partial<IslesPeopleTuningV1>;
+  /** Reactions of Story ISLES-IA-ANIM (flinch, cover, cries, cowering, search lead, rival tactics); off when absent
+   * (islesPeopleWithReactionsV1 of islesPeopleTacticsV1 switches them on). */
+  reactionsV1?: IslesPeopleReactionsV1;
 }
 
 /** What the module asks of the world; the result of createArchipelagoWorldV1 fits as it is. */
@@ -253,6 +260,20 @@ export interface IslesPersonV1 {
   driver: boolean;
   /** Why a `provoked` person took up the weapon: it saw the hunter or a body ("threat"), or it was struck first ("struck"). */
   provoked: "threat" | "struck" | null;
+  /** Reactions (only with `rules.reactionsV1`). `react`: what the body shows during this step (flinch, cower, spooked, cover,
+   * hide, peek, scan, dodge, strafe, retreat). All optional: older states stay valid. */
+  react?: string;
+  /** Seconds left of a flinch, of cowering, of a look around, of a dodge, of a retreat; side of a strafe or a dodge. */
+  flinch?: number; cower?: number; scan?: number; dodge?: number; dodgeReady?: number; retreat?: number; retreated?: boolean;
+  strafe?: number; strafeSide?: number;
+  /** Cover taken: where, seconds left there, and seconds before another one is looked for. */
+  coverX?: number; coverZ?: number; coverLeft?: number; coverReady?: number;
+  /** Movement of the hunter last seen (metres per second), and the point the search leads to once at the last known point. */
+  trailX?: number; trailZ?: number; leadX?: number; leadZ?: number;
+  /** Head turn of a person looking around, in radians. */
+  look?: number;
+  /** Clock of the state (`seconds`) at the last shot fired and at the death. */
+  shotAt?: number; diedAt?: number;
 }
 
 /** The alert of the humans. `quiet`: seconds toward the next step down; `hold`: seconds before a report may raise it again;
@@ -286,6 +307,10 @@ export interface IslesPeopleStateV1 {
   deaths: number; nextId: number;
   alert: IslesPeopleAlertStateV1;
   people: IslesPersonV1[];
+  /** Seconds of steps since the state was created (poses: the age of a shot or of a death). Optional for older states. */
+  seconds?: number;
+  /** Cries of fear still heard (rules with `reactionsV1`). */
+  shoutsV1?: IslesPeopleShoutV1[];
 }
 
 export type IslesPeopleEventV1 =
@@ -308,6 +333,10 @@ export interface IslesPeopleViewV1 {
   state: IslesPeopleMoodV1; dead: boolean; health01: number; seeing: boolean;
   /** Vehicle the person rides, or null. */
   aboard: string | null;
+  /** Body pose to draw (islesActorPoseV1). */
+  pose?: IslesBodyPoseV1;
+  /** A minor: never drawn as a target. */
+  minor?: boolean;
 }
 
 const RING: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -491,6 +520,8 @@ interface StepContext {
   panic: number;
   /** The living people of the step (a dog looks for its master among them). */
   living: IslesPersonV1[];
+  /** Reactions of Story ISLES-IA-ANIM, null when switched off; clock of the state; cries heard during this step. */
+  rx: IslesPeopleReactionsV1 | null; now: number; shouts: IslesPeopleShoutV1[];
 }
 
 /** The master a dog follows, if one is in reach: the nearest living person of a type it follows, on foot. */
@@ -619,6 +650,7 @@ function report(c: StepContext, p: IslesPersonV1): void {
 /** Starts looking for the hunter around a point. */
 function seek(c: StepContext, p: IslesPersonV1, x: number, z: number): void {
   p.state = "search"; p.lastX = x; p.lastZ = z; p.goalX = x; p.goalZ = z; p.mind = c.t.searchSeconds; p.timer = c.t.approachSeconds;
+  if (c.rx) { delete p.leadX; delete p.leadZ; p.scan = 0; p.look = 0; }
 }
 
 /** Search: go to the point, then comb its surroundings by short legs. Reinforcements comb the search radius of the alert while it lasts. */
@@ -630,9 +662,24 @@ function searching(c: StepContext, p: IslesPersonV1, speed: number): void {
     if (!p.responder) { p.homeX = p.x; p.homeZ = p.z; }
     return;
   }
-  const gx = p.goalX - p.x, gz = p.goalZ - p.z;
-  p.timer -= c.dt;
-  if (Math.hypot(gx, gz) >= 1.5 && p.timer > 0 && walk(c, p, gx, gz, speed * t.searchFactor)) return;
+  const rx = c.rx;
+  // Reactions: at the end of each leg the searcher stops and looks around before choosing the next one.
+  if (rx && (p.scan ?? 0) > 0) {
+    p.scan = Math.max(0, (p.scan ?? 0) - c.dt); p.react = "scan";
+    p.look = Math.sin((1 - p.scan / Math.max(0.01, rx.scanPauseSeconds)) * Math.PI * 2) * rx.scanSweep;
+    if (p.scan > 0) return;
+    p.look = 0;
+  } else {
+    const gx = p.goalX - p.x, gz = p.goalZ - p.z;
+    p.timer -= c.dt;
+    if (Math.hypot(gx, gz) >= 1.5 && p.timer > 0 && walk(c, p, gx, gz, speed * t.searchFactor)) return;
+    if (rx && rx.scanPauseSeconds > 0) { p.scan = rx.scanPauseSeconds; p.react = "scan"; return; }
+  }
+  // The first leg after the last known point follows the last movement seen of the hunter.
+  if (rx && p.leadX !== undefined && p.leadZ !== undefined) {
+    p.goalX = p.leadX; p.goalZ = p.leadZ; p.timer = t.searchLegSeconds; delete p.leadX; delete p.leadZ;
+    return;
+  }
   const centerX = called ? alert.x : p.lastX, centerZ = called ? alert.z : p.lastZ;
   const angle = c.random() * Math.PI * 2, far = Math.sqrt(c.random()) * (called ? Math.max(t.searchMeters, alert.searchRadius * t.responderSearchShare) : t.searchMeters);
   p.goalX = centerX + Math.sin(angle) * far; p.goalZ = centerZ + Math.cos(angle) * far; p.timer = t.searchLegSeconds;
@@ -641,21 +688,40 @@ function searching(c: StepContext, p: IslesPersonV1, speed: number): void {
 /** A civilian: strolls, stops to watch a hunter seen from afar, runs from one seen up close, from a blow or from a body,
  * and gives the alarm after `reportSeconds` of looking at the hunter. */
 function civilian(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: number, dz: number, d: number, sees: boolean, struck: boolean, body: IslesPersonV1 | null): void {
-  const {t} = c, per = c.rules.perception;
-  if (p.state !== "flee" && (struck || (sees && d <= per.civilianPanicRange) || body)) {
+  const {t, rx} = c, per = c.rules.perception;
+  // Reactions: a cry of fear nearby makes a calm civilian run from what frightened the one who cried; a minor runs at the
+  // first sight of the hunter.
+  const shout = rx && p.state !== "flee" ? islesShoutHeardV1(c.shouts, p.id, p.x, p.z, rx.shoutMeters) : null;
+  // With the reactions, the mere shimmer of a cloaked hunter does not panic an adult unless it is right there: it backs away.
+  const panicRange = rx && c.player.cloaked ? Math.min(rx.cowerMeters, per.civilianPanicRange) : per.civilianPanicRange;
+  const scared = struck || (sees && (d <= panicRange || (!!rx && kind.minor === true))) || !!body;
+  if (p.state !== "flee" && (scared || shout)) {
     if (body && !struck && !sees) { p.lastX = body.x; p.lastZ = body.z; }
+    else if (shout && !scared) { p.lastX = shout.fromX; p.lastZ = shout.fromZ; }
     p.state = "flee"; p.timer = t.fleeSeconds; c.panic++;
+    // Only a witness cries out: the cry does not spread from one runner to the next.
+    if (rx && scared) c.shouts.push({by: p.id, x: p.x, z: p.z, fromX: p.lastX, fromZ: p.lastZ, ttl: rx.shoutSeconds});
   }
   if (p.seen >= per.reportSeconds - EPSILON && p.reportTimer <= 0) report(c, p);
   if (p.state === "flee") {
+    // Cowering: low, arms over the head, eyes on the hunter, until the fear lets go.
+    if (rx && (p.cower ?? 0) > 0) {
+      p.cower = Math.max(0, (p.cower ?? 0) - c.dt); p.react = "cower";
+      if (sees && d > 0.01) p.yaw = Math.atan2(dx, dz);
+      if (p.cower > 0) return;
+    }
     const awayX = p.x - p.lastX, awayZ = p.z - p.lastZ, away = Math.hypot(awayX, awayZ);
     p.timer -= c.dt;
     if (!sees && (away >= t.fleeMeters || p.timer <= 0)) { p.state = "idle"; p.timer = 2 + c.random() * 4; p.homeX = p.x; p.homeZ = p.z; return; }
-    if (away > 0.01) walk(c, p, awayX, awayZ, kind.speed * t.runFactor); else walk(c, p, Math.sin(p.yaw), Math.cos(p.yaw), kind.speed * t.runFactor);
+    const ran = away > 0.01 ? walk(c, p, awayX, awayZ, kind.speed * t.runFactor) : walk(c, p, Math.sin(p.yaw), Math.cos(p.yaw), kind.speed * t.runFactor);
+    // Cornered, or the hunter right there: the civilian drops and cowers instead of running into a wall.
+    if (rx && !p.aboard && (!ran || (sees && d <= rx.cowerMeters))) { p.cower = rx.cowerSeconds; p.react = "cower"; }
     return;
   }
   if (sees || (c.heard > 0 && d <= c.heard)) {
     p.state = "alert"; p.timer = t.heedSeconds;
+    // The shimmer of a cloaked hunter: the civilian backs away from it without turning its back.
+    if (rx && sees && c.player.cloaked && d > 0.01) { walk(c, p, -dx, -dz, kind.speed * t.walkFactor * rx.spookBackFactor); p.react = "spooked"; }
     if (d > 0.01) p.yaw = Math.atan2(dx, dz);
     return;
   }
@@ -673,14 +739,26 @@ function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: n
   }
   if (p.seen >= per.reportSeconds - EPSILON && p.reportTimer <= 0) report(c, p);
   if (p.state === "combat") {
+    // A rival that broke off keeps running out of sight until its retreat is over.
+    if (c.rx && (p.retreat ?? 0) > 0) {
+      p.retreat = Math.max(0, (p.retreat ?? 0) - c.dt); p.react = "retreat";
+      walk(c, p, -dx, -dz, kind.speed * t.runFactor);
+      return;
+    }
     if (sees || p.unseen < t.loseSeconds) {
       const range = kind.range ?? t.defaultRange;
       // A blow or a bite needs the hunter within reach in height too: a hunter on a roof or up a tree is out of it.
       const reach = !(kind.melee || kind.dog) || Math.abs(player.y - p.y) <= t.meleeReachUp;
       if (sees && d <= range && reach) {
         if (d > 0.01) p.yaw = Math.atan2(dx, dz);
+        // Reactions: a rival strafes and dodges, the others take cover and fire from it.
+        if (c.rx && !kind.melee && !kind.dog) {
+          const hold = c.rx.rivals.types.includes(p.type) ? rivalMoves(c, p, kind, dx, dz, d) : takesCover(c, p, kind, dx, dz);
+          if (hold) return;
+        }
         if (p.fireTimer <= 0) {
           p.fireTimer = kind.fireSeconds ?? t.defaultFireSeconds;
+          p.shotAt = c.now;
           const chance = (kind.accuracy ?? t.defaultAccuracy) * (player.cloaked ? t.cloakedAimFactor : 1) * (1 - t.farAimFactor * d / range);
           const roll = c.random();
           // Bites, melee blows and support-target combat keep their existing
@@ -696,13 +774,35 @@ function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: n
         return;
       }
       // Out of range or out of sight: run to the hunter, or to where it was last seen, and look around there.
+      if (c.rx && p.coverX !== undefined && p.coverZ !== undefined && (p.coverLeft ?? 0) > 0) {
+        // Cover chosen while the trail is fresh: it gets there and stays down, waiting for the hunter to show again.
+        p.coverLeft = (p.coverLeft ?? 0) - c.dt;
+        const gx = p.coverX - p.x, gz = p.coverZ - p.z;
+        if (Math.hypot(gx, gz) > 0.8 && walk(c, p, gx, gz, kind.speed * t.chaseFactor)) { p.react = "cover"; return; }
+        if (Math.hypot(gx, gz) <= 0.8) {
+          p.react = "hide";
+          if (Math.hypot(p.lastX - p.x, p.lastZ - p.z) > 0.01) p.yaw = Math.atan2(p.lastX - p.x, p.lastZ - p.z);
+          return;
+        }
+      }
+      if (c.rx) { delete p.coverX; delete p.coverZ; }
       const gx = sees ? dx : p.lastX - p.x, gz = sees ? dz : p.lastZ - p.z;
       if (Math.hypot(gx, gz) > 1.5) walk(c, p, gx, gz, kind.speed * t.chaseFactor); else p.yaw += t.scanTurn * c.dt;
       return;
     }
     seek(c, p, p.lastX, p.lastZ);
+    // The last known point first, then along the last movement seen.
+    if (c.rx) {
+      const lead = islesSearchLeadV1(p.lastX, p.lastZ, p.trailX ?? 0, p.trailZ ?? 0, c.rx.leadSeconds, c.rx.leadMeters);
+      if (Math.hypot(lead.x - p.lastX, lead.z - p.lastZ) > 1.5) { p.leadX = lead.x; p.leadZ = lead.z; }
+    }
   } else if (p.state === "alert") seek(c, p, p.lastX, p.lastZ);
   else if (c.heard > 0 && d <= c.heard) seek(c, p, player.x, player.z);
+  else if (c.rx && p.state !== "search" && islesShoutHeardV1(c.shouts, p.id, p.x, p.z, c.rx.shoutMeters * c.rx.shoutArmedFactor)) {
+    // A cry of fear: the armed person goes to look where the civilian was frightened.
+    const shout = islesShoutHeardV1(c.shouts, p.id, p.x, p.z, c.rx.shoutMeters * c.rx.shoutArmedFactor)!;
+    seek(c, p, shout.fromX, shout.fromZ);
+  }
   else if (body) seek(c, p, body.x, body.z);
   else if (p.responder && c.alert.level > 0 && p.state !== "search") seek(c, p, c.alert.x, c.alert.z);
   else if (kind.dog && !p.aboard) {
@@ -720,6 +820,65 @@ function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: n
   else stroll(c, p, t.patrolMeters, kind.speed * t.walkFactor);
 }
 
+/** Cover under fire (reactions only): looks for a place where a crouched body is hidden from the hunter, runs to it, then
+ * alternates peeking (it may fire) and hiding (it may not). Returns true when the person must not fire during this step. */
+function takesCover(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: number, dz: number): boolean {
+  const rx = c.rx!, t = c.t, tile = c.map.tileMeters, cell = (v: number) => Math.floor(v / tile);
+  p.coverReady = Math.max(0, (p.coverReady ?? 0) - c.dt);
+  if (p.coverX === undefined && p.coverReady <= 0 && !p.aboard) {
+    p.coverReady = rx.coverRetrySeconds;
+    const spot = islesFindCoverV1({x: p.x, z: p.z, threat: c.player, meters: rx.coverMeters, tries: rx.coverTries, coverHeight: rx.coverHeight,
+      start: c.random() * Math.PI * 2, groundAt: (x, z) => heightAtV1(c.map, cell(x), cell(z)),
+      standsAt: (x, z) => stands(c.map, cell(x), cell(z)) && Math.abs(heightAtV1(c.map, cell(x), cell(z)) - p.y) <= t.stepMeters * 2,
+      see: (fx, fy, fz, tx, ty, tz) => clearView(c.map, t.shrubCover, fx, fy, fz, tx, ty, tz)});
+    if (spot) { p.coverX = spot.x; p.coverZ = spot.z; p.coverLeft = rx.coverHoldSeconds; }
+  }
+  if (p.coverX === undefined || p.coverZ === undefined) return false;
+  p.coverLeft = (p.coverLeft ?? 0) - c.dt;
+  if (p.coverLeft <= 0) { delete p.coverX; delete p.coverZ; return false; }
+  const gx = p.coverX - p.x, gz = p.coverZ - p.z;
+  if (Math.hypot(gx, gz) > 0.8) {
+    if (walk(c, p, gx, gz, kind.speed * t.chaseFactor)) { p.react = "cover"; return true; }
+    delete p.coverX; delete p.coverZ;
+    return false;
+  }
+  if (Math.hypot(dx, dz) > 0.01) p.yaw = Math.atan2(dx, dz);
+  const cycle = Math.max(0.01, rx.peekSeconds + rx.hideSeconds), held = rx.coverHoldSeconds - p.coverLeft;
+  if (held % cycle >= rx.peekSeconds) { p.react = "hide"; return true; }
+  p.react = "peek";
+  return false;
+}
+
+/** A rival hunter in a fight (reactions only): breaks off once badly wounded, jumps aside when the hunter fires within earshot,
+ * otherwise strafes around it while it fires. Returns true when it must not fire during this step. */
+function rivalMoves(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: number, dz: number, d: number): boolean {
+  const r = c.rx!.rivals, t = c.t;
+  p.dodgeReady = Math.max(0, (p.dodgeReady ?? 0) - c.dt);
+  const face = () => { if (d > 0.01) p.yaw = Math.atan2(dx, dz); };
+  if (!p.retreated && p.health <= p.maxHealth * r.retreatShare) {
+    p.retreated = true; p.retreat = r.retreatSeconds; p.react = "retreat";
+    walk(c, p, -dx, -dz, kind.speed * t.runFactor);
+    return true;
+  }
+  const side = p.strafeSide ?? p.turn ?? 1;
+  if ((p.dodge ?? 0) <= 0 && c.heard > 0 && d <= c.heard && p.dodgeReady <= 0) {
+    p.dodge = r.dodgeSeconds; p.dodgeReady = r.dodgeCooldown; p.strafeSide = -side;
+  }
+  if ((p.dodge ?? 0) > 0) {
+    p.dodge = Math.max(0, (p.dodge ?? 0) - c.dt); p.react = "dodge";
+    const s = p.strafeSide ?? 1;
+    walk(c, p, dz * s, -dx * s, r.dodgeMeters / Math.max(0.05, r.dodgeSeconds));
+    face();
+    return true;
+  }
+  p.strafe = (p.strafe ?? 0) - c.dt;
+  if (p.strafe <= 0) { p.strafe = r.strafeSeconds * (0.7 + 0.6 * c.random()); p.strafeSide = -side; }
+  const s = p.strafeSide ?? 1;
+  if (!walk(c, p, dz * s, -dx * s, kind.speed * r.strafeFactor)) p.strafeSide = -s;
+  face(); p.react = "strafe";
+  return false;
+}
+
 /** One person, one step: eyes, ears, then the behaviour of the role. */
 function think(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, range: number): void {
   const {t, player} = c, dx = player.x - p.x, dz = player.z - p.z, d = Math.hypot(dx, dz);
@@ -727,7 +886,14 @@ function think(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, range:
   p.reportTimer = Math.max(0, p.reportTimer - c.dt);
   const scent = kind.scent ? kind.scent * (1 - 0.5 * Math.min(1, Math.max(0, c.weather.noiseCover))) : 0;
   const struck = p.struck, sees = perceives(c, p, range, dx, dz, d) || (d <= scent && !(p.aboard && !p.aboardOpen && player.riding === p.aboard));
+  const saw = p.seeing, rx = c.rx;
   p.struck = false; p.seeing = sees;
+  // Reactions: the movement of the hunter while it stays in sight (for the search that follows a lost trail).
+  if (rx && sees && saw && c.dt > 0) {
+    const k = Math.max(0, Math.min(1, rx.trailSmoothing));
+    p.trailX = (p.trailX ?? 0) * (1 - k) + (player.x - p.lastX) / c.dt * k;
+    p.trailZ = (p.trailZ ?? 0) * (1 - k) + (player.z - p.lastZ) / c.dt * k;
+  }
   if (sees) { p.seen = Math.min(c.rules.perception.reportSeconds, p.seen + c.dt); p.unseen = 0; p.lastX = player.x; p.lastZ = player.z; }
   else { p.seen = Math.max(0, p.seen - c.dt * t.forgetFactor); p.unseen += c.dt; }
   const lure=player.decoys?.find(d=>Math.hypot(d.x-p.x,d.z-p.z)<d.range);
@@ -735,11 +901,21 @@ function think(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, range:
   const watchedLong = p.seen >= c.rules.perception.reportSeconds - EPSILON;
   // A blow tells where it came from, and is reason enough to give the alarm.
   if (struck) { p.lastX = player.x; p.lastZ = player.z; p.seen = c.rules.perception.reportSeconds; p.unseen = 0; p.reportTimer = 0; }
+  if (rx) {
+    // What the body shows is decided again at every step.
+    delete p.react;
+    if (struck) p.flinch = p.armed || kind.dog ? rx.armedFlinchSeconds : rx.flinchSeconds;
+    else if ((p.flinch ?? 0) > 0) {
+      // Reeling from a blow: it turns toward where it came from, and does nothing else yet.
+      p.flinch = Math.max(0, (p.flinch ?? 0) - c.dt);
+      if (p.flinch > 0) { p.react = "flinch"; if (d > 0.01 && (p.armed || kind.dog)) p.yaw = Math.atan2(dx, dz); return; }
+    }
+  }
   let body: IslesPersonV1 | null = null;
   p.lookTimer -= c.dt;
   if (p.lookTimer <= 0 && c.bodies.length) { p.lookTimer = t.lookSeconds; body = bodyInSight(c, p); }
   // A person who keeps a weapon takes it up when it has watched the hunter long enough, finds a body, or is struck.
-  if (kind.provoked && !p.armed && (watchedLong || body || struck)) {
+  if (kind.provoked && !kind.minor && !p.armed && (watchedLong || body || struck)) {
     p.armed = true; p.role = "armed"; p.provoked = struck ? "struck" : "threat";
     if (body && !watchedLong && !struck) { p.lastX = body.x; p.lastZ = body.z; }
     c.events.push({type: "armed", by: p.id, provoked: p.provoked});
@@ -922,8 +1098,13 @@ export function stepIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleR
 
   const holder = {rng: next.rng}, events: IslesPeopleEventV1[] = [], alert = next.alert;
   const heard = Math.min(Math.max(0, player.noise ?? 0), rules.perception.hearPlasma) * (1 - Math.min(1, Math.max(0, weather.noiseCover)));
+  // Clock of the state, and the cries of fear still heard (reactions only).
+  const rx = rules.reactionsV1 ?? null, stepNow = (state.seconds ?? 0) + seconds;
+  next.seconds = stepNow;
+  const shouts = rx ? (state.shoutsV1 ?? []).map(shout => ({...shout, ttl: shout.ttl - seconds})).filter(shout => shout.ttl > 0) : [];
   const context: StepContext = {t, rules, map: world.map, player, weather, dt: seconds, day: islesPeopleDayV1(clock.hour, t), heard, random: () => draw(holder), events, alert,
-    bodies: next.people.filter(person => person.dead).sort((a, b) => a.serial - b.serial), panic: 0, living: next.people.filter(person => !person.dead)};
+    bodies: next.people.filter(person => person.dead).sort((a, b) => a.serial - b.serial), panic: 0, living: next.people.filter(person => !person.dead),
+    rx, now: stepNow, shouts};
   alert.hold = Math.max(0, alert.hold - seconds);
   let watched = false;
   for (const person of next.people) {
@@ -943,6 +1124,7 @@ export function stepIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleR
     if (person.seeing) watched = true;
   }
   if (context.panic > 0) events.push({type: "panic", count: context.panic});
+  if (rx) next.shoutsV1 = shouts;
 
   // Reinforcements of every level reached since the last step (a fault raises the alert between two steps).
   while (alert.reinforced < alert.level) { alert.reinforced++; reinforce(context, next, world, alert.reinforced); }
@@ -971,12 +1153,14 @@ export function damageIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopl
   {state: IslesPeopleStateV1; killed: boolean; honor: number; fault: boolean; type: string | null; label: string | null} {
   const target = state.people.find(person => person.id === personId);
   if (!target || target.dead) return {state, killed: false, honor: 0, fault: false, type: target?.type ?? null, label: target?.label ?? null};
+  // A minor is never wounded, whatever the weapon or its source.
+  if (rules.types[target.type]?.minor) return {state, killed: false, honor: 0, fault: false, type: target.type, label: target.label};
   const t = tuningOf(rules), health = Math.max(0, target.health - Math.max(0, amount)), killed = health <= 0;
   if (!killed) {
     const hit: IslesPersonV1 = {...target, health, struck: true};
     return {state: {...state, people: state.people.map(person => person === target ? hit : person)}, killed, honor: 0, fault: false, type: target.type, label: target.label};
   }
-  const body: IslesPersonV1 = {...target, health, dead: true, state: "dead", seeing: false, struck: false, serial: state.deaths + 1};
+  const body: IslesPersonV1 = {...target, health, dead: true, state: "dead", seeing: false, struck: false, serial: state.deaths + 1, diedAt: state.seconds ?? 0};
   const next: IslesPeopleStateV1 = {...state, deaths: state.deaths + 1, people: state.people.map(person => person === target ? body : person),
     killed: target.responder ? state.killed : {...state.killed, [personId]: state.minutes}};
   if (rules.types[target.type]?.dog) return {state: next, killed, honor: rules.code.dogHonor ?? 0, fault: false, type: target.type, label: target.label};
@@ -1042,9 +1226,14 @@ export function islesPeopleRepopulateZonesV1(state: IslesPeopleStateV1, zones: I
 }
 
 /** People for the renderer, the map and the thermal view. */
-export function islesPeopleViewV1(state: IslesPeopleStateV1): IslesPeopleViewV1[] {
+/** `options.poses` adds the body pose of each person (islesActorPoseV1); `options.rules` marks the minors. */
+export function islesPeopleViewV1(state: IslesPeopleStateV1, options: {poses?: boolean; rules?: Pick<IslesPeopleRulesV1, "types">} = {}): IslesPeopleViewV1[] {
+  const now = state.seconds ?? 0;
   return state.people.map(p => ({id: p.id, type: p.type, label: p.label, model: p.model, armed: p.armed, x: p.x, y: p.y, z: p.z, yaw: p.yaw,
-    state: p.state, dead: p.dead, health01: p.maxHealth > 0 ? Math.max(0, Math.min(1, p.health / p.maxHealth)) : 0, seeing: p.seeing, aboard: p.aboard}));
+    state: p.state, dead: p.dead, health01: p.maxHealth > 0 ? Math.max(0, Math.min(1, p.health / p.maxHealth)) : 0, seeing: p.seeing, aboard: p.aboard,
+    ...(options.poses ? {pose: islesPersonPoseV1({state: p.state, armed: p.armed, dead: p.dead, react: p.react, flinch: p.flinch, look: p.look,
+      shotAgo: p.shotAt === undefined ? undefined : now - p.shotAt, diedAgo: p.diedAt === undefined ? undefined : now - p.diedAt})} : {}),
+    ...(options.rules?.types[p.type]?.minor ? {minor: true} : {})}));
 }
 
 /** The alert for the HUD and the map: its level, the last known point of the hunter and the radius searched around it. */
