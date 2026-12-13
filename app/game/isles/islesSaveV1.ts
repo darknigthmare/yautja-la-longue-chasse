@@ -4,6 +4,7 @@
 import {altarCodexEntry, altarFragments} from "./islesAltarFragmentsV211.ts";
 import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "./islesFieldcraftV268";
 import {ISLES_BIOMASK_UNAVAILABLE_V1, normalizeIslesBiomasksV1} from "./islesBiomaskV1";
+import {normalizeIslesBibleSaveV1, type IslesBibleSaveV1} from "./islesBibleSaveV1";
 
 export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
 export const ISLES_PROFILE_VERSION_V1 = 1;
@@ -74,6 +75,9 @@ export interface IslesProfileV1 {
   /** The cordon of ARGOS (islesCordonV1.ts): the stage reached, the sabotages done and the flags of the world (end of the Hale
    * arc). Absent from the profiles written before it: the stage is then derived from the missions and lairs already held. */
   cordon?: IslesCordonProfileV1;
+  /** The systems of the Bible (islesBibleSaveV1.ts): season, standing, reputation rewards, trophy room, ship, scenes, side
+   * missions, tribunal, Grayhaven. Absent from the profiles written before it, and from those that never met them. */
+  bibleV1?: IslesBibleSaveV1;
 }
 
 /** What the profile keeps of the cordon. */
@@ -152,6 +156,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   }
   const archipelagoHunt = migrateArchipelagoHunt(value.archipelagoHunt);
   const cordon = migrateCordon(value.cordon);
+  const bible = normalizeIslesBibleSaveV1(value.bibleV1);
   const missions: Record<string, "done"> = {};
   if (value.missions && typeof value.missions === "object") {
     for (const [key, state] of Object.entries(value.missions as Record<string, unknown>)) if (state === "done" && key.length <= 40) missions[key] = "done";
@@ -176,6 +181,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     contracts: {day: Number.isSafeInteger(contracts.day) ? contracts.day as number : -1, accepted: strings(contracts.accepted, 10), done: strings(contracts.done, 10), progress},
     ...(archipelagoHunt ? {archipelagoHunt} : {}),
     ...(cordon ? {cordon} : {}),
+    ...(bible ? {bibleV1: bible} : {}),
   };
 }
 
