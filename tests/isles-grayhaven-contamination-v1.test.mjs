@@ -122,3 +122,19 @@ test('the unstable camouflage shows the hunter a part of each period, the same a
   assert.equal(C.islesGrayhavenGaugeTextV1(R, 7), 'Contamination 100 %');
   assert.deepEqual(C.islesGrayhavenEffectsV1(R, 0.6, null).tiers, ['camouflage-instable']);
 });
+
+test('step B: the scrambled biomask drops its visions by moments, blurs the HUD, and is blind at full gauge', () => {
+  const view = more => C.islesGrayhavenBiomaskViewV1(R, {scrambled: false, blind: false, maskWorn: true, seconds: 0, ...more});
+  assert.deepEqual(view({}), {visionOn: true, glitch: 0, minimap: true});
+  assert.deepEqual(view({blind: true}), {visionOn: false, glitch: R.scramble.blindGlitch, minimap: false});
+  assert.deepEqual(view({maskWorn: false, scrambled: true}), {visionOn: false, glitch: 0, minimap: true}, 'sans masque, rien à brouiller');
+  let on = 0, periods = 0;
+  for (let t = 0; t < 400; t += R.scramble.cycleSeconds) { const v = view({scrambled: true, seconds: t + 0.01}); periods++; if (v.visionOn) on++; assert.equal(v.glitch, R.scramble.glitch); }
+  assert.ok(Math.abs(on / periods - R.scramble.onShare) < 0.15, 'part des visions tenues : ' + (on / periods).toFixed(2));
+  // Deterministic, and steady within a period.
+  assert.equal(view({scrambled: true, seconds: 5.1}).visionOn, view({scrambled: true, seconds: 5.1}).visionOn);
+  const start = Math.floor(5 / R.scramble.cycleSeconds) * R.scramble.cycleSeconds;
+  assert.equal(view({scrambled: true, seconds: start + 0.01}).visionOn, view({scrambled: true, seconds: start + R.scramble.cycleSeconds - 0.01}).visionOn);
+  // The tier that scrambles is the one of the data.
+  assert.ok(R.tiers.some(tier => tier.effects.biomaskScrambled && tier.id === 'biomask-brouille'));
+});

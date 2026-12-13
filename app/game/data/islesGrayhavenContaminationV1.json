@@ -61,6 +61,7 @@
   }
  ],
  "flicker": {"periodSeconds": 3.2, "visibleSeconds": 0.9},
+  "scramble": {"note": "biomask brouillé (palier « biomask brouillé ») : les visions du biomask (thermique, technologique, nocturne) ne tiennent que par moments, tirés par périodes de `cycleSeconds` avec la part `onShare` ; l’image et le HUD se troublent de `glitch` (0 à 1). Jauge pleine (`cloakDown`) : le biomask est aveugle, plus aucune vision ni mini-carte, trouble `blindGlitch`. Valeurs de départ, à valider en jeu.", "cycleSeconds": 1.6, "onShare": 0.45, "glitch": 0.55, "blindGlitch": 1},
  "decon": {
   "zone": "1N.2",
   "offset": [14, -30],

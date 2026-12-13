@@ -153,8 +153,12 @@ import {createIslesHunterPvpV1, islesHunterRoomCombatLabelV1, normalizeIslesHunt
 import grayContaminationJson from "./data/islesGrayhavenContaminationV1.json";
 import grayCampaignJson from "./data/islesGrayhavenCampaignV1.json";
 import {islesGrayhavenCordonFallenV1, islesGrayhavenCordonMissionDoneV1, islesGrayhavenCordonProgressV1, islesGrayhavenCordonRulesV1, islesGrayhavenCordonTextV1, type IslesGrayhavenCordonRulesV1} from "./isles/islesGrayhavenCordonV1";
-import {islesGrayhavenCloakShowsV1, islesGrayhavenExposureV1, islesGrayhavenGaugeTextV1, stepIslesGrayhavenContaminationV1, type IslesGrayhavenContaminationRulesV1} from "./isles/islesGrayhavenContaminationV1";
-import {islesGrayhavenGiveItemV1, islesGrayhavenReadTraceV1, islesGrayhavenTraceNearV1, stepIslesGrayhavenV1, type IslesGrayhavenRulesV1} from "./isles/islesGrayhavenCampaignV1";
+import {islesGrayhavenBiomaskViewV1, islesGrayhavenCloakShowsV1, islesGrayhavenExposureV1, islesGrayhavenGaugeTextV1, stepIslesGrayhavenContaminationV1, type IslesGrayhavenContaminationRulesV1} from "./isles/islesGrayhavenContaminationV1";
+import {createIslesGrayhavenMaraV1, islesGrayhavenBossRulesV1, islesGrayhavenGiveItemV1, islesGrayhavenMaraOptionsV1, islesGrayhavenReadTraceV1, islesGrayhavenRetryV1, islesGrayhavenSentenceV1,
+  islesGrayhavenTraceNearV1, stepIslesGrayhavenJudgementV1, stepIslesGrayhavenMaraV1, stepIslesGrayhavenV1, type IslesGrayhavenEffectsV1, type IslesGrayhavenMaraStateV1, type IslesGrayhavenRulesV1,
+  type IslesGrayhavenSentenceV1} from "./isles/islesGrayhavenCampaignV1";
+import grayBeastJson from "./data/islesGrayhavenBeastV1.json";
+import {islesGrayhavenBeastSpawnsV1, islesGrayhavenFaunaWithoutBeastV1, stepIslesGrayhavenBeastV1, type IslesGrayhavenBeastRulesV1, type IslesGrayhavenBeastStateV1} from "./isles/islesGrayhavenBeastV1";
 import {islesContaminationFromSaveV1, islesGrayhavenFromSaveV1, islesGrayhavenToSaveV1} from "./isles/islesBibleSaveV1";
 import siegeJson from "./data/islesSiegeIronhookV1.json";
 import {createIslesCordonSabotageV1, islesCordonClosedV1, islesCordonEnterV1, islesCordonLastStageV1, islesCordonMissionsV1, islesCordonNextTextV1, islesCordonOpenedTextV1,
@@ -228,6 +232,7 @@ const grayCordon = grayCordonJson as unknown as IslesGrayhavenCordonRulesV1;
 const cordonRules = islesGrayhavenCordonRulesV1(cordonJson as unknown as IslesCordonRulesV1, grayCordon);
 const grayContamination = grayContaminationJson as unknown as IslesGrayhavenContaminationRulesV1;
 const grayCampaign = grayCampaignJson as unknown as IslesGrayhavenRulesV1;
+const grayBeastRules = grayBeastJson as unknown as IslesGrayhavenBeastRulesV1;
 const pvpRules = pvpJson as unknown as IslesHunterPvpRulesV1;
 // The modes of the Bible (islesBibleModesV1), played in a room; their scores go to a local leaderboard only (no network).
 const bibleModes = bibleModesJson as unknown as IslesBibleModesRulesV1;
@@ -635,7 +640,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     // Living world of the archipelago: weather by climate, transport lines on their real ways.
     const weatherRules = livingJson as unknown as IslesWeatherRulesV1;
     const climates = new Map<string, string>(archipelagoJson.islands.map(island => [island.id, island.climate]));
-    const faunaRules = livingJson as unknown as IslesFaunaRulesV1;
+    // On Grayhaven the beast of the quarantine is played by islesGrayhavenBeastV1 (dens, night, charge), not by the common fauna.
+    const faunaRules = islesGrayhavenFaunaWithoutBeastV1(livingJson as unknown as {islands: Record<string, {fauna?: string[]}>}, grayBeastRules, grayContamination.island) as unknown as IslesFaunaRulesV1;
     // Trophies of the archipelago follow the rules of the free hunt of Verdant.
     const trophyRules = {...freeRules.trophy, deliveredBonus: freeRules.honor.deliveredBonus};
     const placeLabel = () => archipelago?.placeAt(actor.x, actor.z)?.zone ?? archipelago?.placeAt(actor.x, actor.z)?.island ?? "en mer";
@@ -898,7 +904,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let hunt = archipelago ? createIslesHuntBoardV1(seed, islesHuntClockV1(freeRules.clock, freeRules.clock.startHour).day, worldProfile?.archipelagoHunt) : null, huntRadioTick = -1;
     const huntAltar = zoneAt(huntRules.board.altarZone);
     // The bosses of the Hale arc and the commander of the siege (her health set for the room when her fight starts).
-    let bossRules = islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, 1), storyHuntRules);
+    // Mara la Grise joins the bosses (islesGrayhavenBossRulesV1): the engine of islesBossV1 draws and hits her like the others.
+    let bossRules = islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, 1), storyHuntRules), grayCampaign);
     const bossPoint = (wanted: {zone: string; place?: string; tile?: [number, number]; offset?: [number, number]}) => {
       const {zone, place, tile, offset = [0, 0]} = wanted;
       const center = zoneAt(zone);
@@ -910,7 +917,14 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let bible = worldProfile ? createIslesBibleRuntimeV1(worldProfile.bibleV1) : null;
     // Grayhaven (step B): the campaign I-GH and the gauge of contamination, kept in the sub-document of the Bible.
     let gray = islesGrayhavenFromSaveV1(bible?.kept.grayhaven), contam = islesContaminationFromSaveV1(bible?.kept.contamination);
-    let grayHud: {gauge: string; near: string | null; tiers: string[]; mission: string | null} | null = null;
+    let grayHud: IslesBibleHudV1["grayhaven"] = null;
+    // The duel with Mara (I-GH-06), the choice it ends on, the judgement of Vash'Tar at the altar, the beasts of the night, and
+    // the scrambled biomask of the point zero (islesGrayhavenCampaignV1, islesGrayhavenBeastV1, islesGrayhavenContaminationV1).
+    let grayMara: IslesGrayhavenMaraStateV1 | null = null, grayPick: string | null = null, graySentence: IslesGrayhavenSentenceV1 | null = null;
+    let grayChoice: NonNullable<IslesBibleHudV1["grayhaven"]>["choice"] = null, grayLines: string[] = [];
+    let grayBeasts: IslesGrayhavenBeastStateV1[] = [], grayBeastDay = -1;
+    const grayBeastHits: {id: string; damage: number; blade: boolean}[] = [], qaMaraHits: {damage: number; weapon: "blade" | "plasma"; target?: string}[] = [];
+    let grayScrambled = false, grayBlind = false, grayScramble = {visionOn: true, glitch: 0, minimap: true};
     const bibleEvents: IslesStoryEventV2[] = [], bibleKills: IslesBibleKillV1[] = [], bibleFaults: {kind: string; witnesses: number; place: string}[] = [];
     const bibleCommands: IslesBibleCommandV1[] = [];
     let bibleCivil = false, bibleHonorSeen = worldProfile?.honor ?? 0, bibleLairAt = -1, bibleSaved = "", bibleAcc = 0;
@@ -987,6 +1001,17 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     };
     // The heat sources of Frost Isle, once (islesBossV1).
     const heatSources = islesHeatSourcesV1(bossRules.heat, zoneAt);
+    /** The choice over Mara la Grise once she is down (or fallen weapon in hand): the campaign counts the honour and keeps the
+     * flags; the world takes the reputation, the fault, the codex and her words (islesGrayhavenCampaignV1). */
+    const applyGrayChoice = (effects: IslesGrayhavenEffectsV1) => {
+      if (!living || !worldProfile) return;
+      bibleEvents.push(...effects.flags.map(flag => ({type: "flag", flag})));
+      if (effects.reputation < 0) worldProfile.reputationPenalty = Math.min(9, worldProfile.reputationPenalty - effects.reputation);
+      if (effects.fault) worldProfile.faults += 1;
+      for (const entry of effects.codex) if (!worldProfile.codex.includes(entry)) worldProfile.codex.push(entry);
+      worldDirty = true;
+      for (const text of [effects.text, effects.line ? effects.line.speaker + " : « " + effects.line.text + " »" : undefined]) if (text) { living.log.push(text); if (living.log.length > 4) living.log.shift(); }
+    };
     /** The final choice over Hale: honour, reputation, fault, codex and trophies (islesBossV1 gives the effects). */
     const applyBossChoice = (choice: string, effects: IslesBossEffectsV1) => {
       if (!living || !worldProfile) return;
@@ -1224,6 +1249,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const subjects=()=>{
       const entries=collectIslesSubjectsV268({map,match,reverseRules:rules,free,freeRules,people:living?.people,peopleRules,fauna:living?.fauna,faunaModels:livingJson.speciesModels.models,boss:living?.boss,bossRules});
       // Calder and Dustwater keep their authored police/civilian simulation in a reverse hunt.
+      // The beasts of the quarantine can be aimed at and struck like the fauna (their blows are resolved at their own step).
+      for(const beast of grayBeasts)if(beast.mode!=="den"||Math.hypot(beast.x-actor.x,beast.z-actor.z)<60)entries.push({id:"graybeast:"+beast.id,x:beast.x,y:heightAtV1(map,...tileAtV1(map,beast.x,beast.z)),z:beast.z,
+        modelId:(livingJson.speciesModels.models as Record<string, string>)[grayBeastRules.species],speciesId:grayBeastRules.species,label:grayBeastRules.label,kind:"beast",health:beast.health,maxHealth:grayBeastRules.health,
+        defeated:beast.mode==="dead",active:true,worthy:true,protectedPrey:false,moving:!["den","dead","rest"].includes(beast.mode),facing:Math.atan2(beast.dx,beast.dz),
+        threatening:["stalk","windup","charge","maul"].includes(beast.mode),telegraphing:beast.mode==="windup",damage:grayBeastRules.damage});
       if(match?.city)entries.push(...collectIslesSubjectsV268({map,reverseRules:rules,freeRules,people:match.city.people,peopleRules:reversePeople})
         .filter(subject=>!match.city!.people.people.find(person=>"person:"+person.id===subject.id)?.aboard));
       return entries.map(s=>{
@@ -1441,6 +1471,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       }
       vision=islesBiomaskVisionV1(biomask,selectedVision,hunter.appearance,!!match&&match.yautja.jammedFor>0);
       thermal=maskWorn&&vision==="thermal";
+      // Point zero of Grayhaven: the scrambled biomask holds its visions by moments only, and none when blind (islesGrayhavenContaminationV1).
+      grayScramble=islesGrayhavenBiomaskViewV1(grayContamination,{scrambled:grayScrambled,blind:grayBlind,maskWorn,seconds});
+      if(maskWorn&&(grayScrambled||grayBlind)&&!grayScramble.visionOn){vision="normal";thermal=false;}
       if(!maskWorn)fpsControl={...fpsControl,zoom:1};
       const selectedGearPrimary=fpsActive&&fpsHeldSlot!=="weapon"&&first&&once("KeyF")?fpsHeldSlot:undefined;
       const gear=first&&once("Digit9")?0:first&&once("Digit0")?1:selectedGearPrimary;
@@ -1831,7 +1864,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           if(impact.targetId==="boss"&&living.boss){
             // A status pulse retains the wounded body. It cannot retarget a new armour part.
             const part=impact.contact!=="status"?Object.entries(living.boss.parts).find(([,left])=>left>0)?.[0]:undefined;
-            bossHits.push({damage:impact.amount,weapon:impact.melee?"blade":"plasma",...(!impact.melee&&part?{target:part}:{})});
+            // Mara's bracelet is torn off by the blade (islesGrayhavenCampaignV1): a blow of the blade goes for it, plasma does not.
+            const bladePart=living.boss.boss===grayCampaign.mara.boss.id&&impact.melee&&part?part:undefined;
+            bossHits.push({damage:impact.amount,weapon:impact.melee?"blade":"plasma",...(!impact.melee&&part?{target:part}:bladePart?{target:bladePart}:{})});
             bossHitSources.push(impact);
             const last=bossHits[bossHits.length-1];
             if(living.boss.boss===siegeRules.boss.id)realtime?.send({type:"bossHit",boss:living.boss.boss,damage:last.damage,weapon:last.weapon,...(last.target?{part:last.target}:{})});
@@ -1866,6 +1901,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
                 : hit.honor > 0 ? hit.label + " abattu · honneur + " + gained
                 : peopleRules.types[hit.type ?? ""]?.dog ? hit.label + " abattu · ni honneur ni faute" : hit.label + " abattu : il se défendait, aucun honneur");
             } else note(hit.label + " touché");
+          }else if(impact.targetId.startsWith("graybeast:")){
+            // A beast of the quarantine: its blows are resolved by islesGrayhavenBeastV1 at its step.
+            const beast=grayBeasts.find(item=>"graybeast:"+item.id===impact.targetId);
+            if(!beast||impact.amount<=0||beast.mode==="dead")continue;
+            grayBeastHits.push({id:beast.id,damage:impact.amount,blade:impact.melee});
+            confirmWeaponContact(impact,beast.health,true);
           }else if(impact.targetId.startsWith("animal:")){
             const target={id:impact.targetId.slice(7)};
             const restrained=living.fauna.animals.find(animal=>animal.id===target.id);
@@ -1895,8 +1936,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         }
         // The bosses of the Hale arc (islesBossV1): set when their step comes, fought, then the final choice.
         if (worldProfile) {
-          const wanted = islesMissionBossV1(missionRules, living.mission);
-          if (!wanted) living.boss = null;
+          // The Hale arc first; else the duel of Grayhaven, when the campaign I-GH stands at Mara's step.
+          const wanted = islesMissionBossV1(missionRules, living.mission) ?? (gray.phase === "active" ? islesMissionBossV1(grayCampaign.missions, gray.mission) : null);
+          if (!wanted) { living.boss = null; grayMara = null; }
           else if (!living.boss || living.boss.boss !== wanted.boss) {
             if (wanted.kind === "boss" && !living.bossDefeated.includes(wanted.boss)) {
               const point = bossPoint(wanted);
@@ -1904,13 +1946,40 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
               if (point && near) {
                 let hash = seed;
                 for (const char of wanted.boss) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
-                if (wanted.boss === siegeRules.boss.id) bossRules = islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters()), storyHuntRules);
-                living.boss = createIslesBossV1(bossRules, wanted.boss, point, hash);
-                bossStatusIncarnation++;
+                if (wanted.boss === grayCampaign.mara.boss.id) {
+                  // « Sur le toit » : Mara waits on the nearest roof of the store (within 30 m of her point), and fights up there.
+                  let roof = point, roofDistance = Infinity;
+                  for (let dz = -30; dz <= 30; dz += map.tileMeters) for (let dx = -30; dx <= 30; dx += map.tileMeters) {
+                    const [tx, tz] = tileAtV1(map, point.x + dx, point.z + dz), kind = kindAtV1(map, tx, tz), top = heightAtV1(map, tx, tz);
+                    if ((kind === "building" || kind === "roof") && top > 2 && Math.hypot(dx, dz) < roofDistance) { roofDistance = Math.hypot(dx, dz); roof = {...tileCenterV1(map, tx, tz), y: top}; }
+                  }
+                  grayMara = createIslesGrayhavenMaraV1(bossRules, grayCampaign, roof, hash); living.boss = grayMara.boss; bossStatusIncarnation++;
+                }
+                else if (wanted.boss === siegeRules.boss.id) bossRules = islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters()), storyHuntRules), grayCampaign);
+                if (wanted.boss !== grayCampaign.mara.boss.id) { living.boss = createIslesBossV1(bossRules, wanted.boss, point, hash); bossStatusIncarnation++; }
               }
             }
           }
-          if (living.boss && living.deadFor <= 0 && (living.boss.status === "fighting" || living.boss.status === "awaitingChoice")) {
+          // Mara la Grise (I-GH-06): the engine of the bosses with what Grayhaven adds (the bracelet, its count, the backlash).
+          if (living.boss && grayMara && living.boss.boss === grayCampaign.mara.boss.id && living.deadFor <= 0 && grayMara.status === "fighting") {
+            const b = living.boss, sameBoss = bossHitOwnerIdentity === liveBossIdentityV284();
+            const gift = gray.items.some(item => item.kind === grayCampaign.mara.giftKind);
+            const out = stepIslesGrayhavenMaraV1(bossRules, grayCampaign, grayMara, {hunter: {x: actor.x, y: actor.y, z: actor.z}, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5,
+              hits: [...(sameBoss ? bossHits : []), ...qaMaraHits.splice(0)], lineOfSight: lineOfSightFreeV1(map, {x: b.x, y: b.y + 1.7, z: b.z}, {x: actor.x, y: actor.y + 1.6, z: actor.z}, freeRules.perception.bushCover),
+              canStand: (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5}, dt, gift);
+            grayMara = out.state; living.boss = out.state.boss;
+            if (out.hunterDamage > 0) { living.health -= receiveHunterHitV3(out.hunterDamage, "boss"); living.hurtAt = seconds; }
+            for (const event of out.events) {
+              if (event.type === "phase") note(grayCampaign.mara.boss.label + " · " + event.label + (event.text ? " : " + event.text : ""));
+              else if (event.type === "line") note(event.speaker + " : « " + event.text + " »");
+              else if (event.type === "partDestroyed") note("Arraché : " + event.label + ".");
+              else if (event.type === "selfHarm") note("Le bracelet la brûle aussi.");
+              else if (event.type === "countdownEnded") note(event.text + (event.damage ? " · − " + event.damage : ""));
+              else if (event.type === "down") { note(event.prompt); grayChoice = {kind: "mara", title: grayCampaign.mara.boss.label, prompt: event.prompt, lines: [], options: event.options}; }
+              else if (event.type === "defeated") note(grayCampaign.mara.boss.label + " tombe, arme en main.");
+            }
+          }
+          if (living.boss && living.boss.boss !== grayCampaign.mara.boss.id && living.deadFor <= 0 && (living.boss.status === "fighting" || living.boss.status === "awaitingChoice")) {
             const b = living.boss, moving = Math.hypot(actor.vx, actor.vz) > 0.5;
             // ARGOS is called by G once Hale is down; walking far leaves him to the cold, a blow finishes him (islesBossV1).
             if (b.status === "awaitingChoice" && gFree) {
@@ -1962,6 +2031,34 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
               }
             }
           }
+        }
+        // The beasts of the quarantine (islesGrayhavenBeastV1): those of the day, from their dens; at night they prowl, smell a
+        // contaminated hunter through his camouflage, stalk, charge and maul; at dawn they go back. Never the Restés.
+        if ((islandId || null) === grayContamination.island || grayBeasts.some(beast => beast.mode !== "den" && beast.mode !== "dead")) {
+          const day = Math.floor(worldHour() / 24), hourBeast = worldHour() % 24;
+          if (day !== grayBeastDay) { grayBeastDay = day; grayBeasts = islesGrayhavenBeastSpawnsV1(grayBeastRules, seed, day, zoneAt); }
+          const nightBeast = hourBeast >= freeRules.clock.nightFrom || hourBeast < freeRules.clock.nightTo, movingBeast = Math.hypot(actor.vx, actor.vz) > 0.5;
+          const blows = grayBeastHits.splice(0);
+          grayBeasts = grayBeasts.map(beast => {
+            if (beast.mode === "dead" || (beast.mode === "den" && !nightBeast && Math.hypot(beast.x - actor.x, beast.z - actor.z) > 300)) return beast;
+            const mine = blows.filter(blow => blow.id === beast.id);
+            const out = stepIslesGrayhavenBeastV1(grayBeastRules, beast, {hunter: {x: actor.x, z: actor.z, cloaked: actor.cloaked, moving: movingBeast}, contamination: contam.gauge, night: nightBeast,
+              hits: mine.map(blow => blow.damage), canStand: (x, z) => { const [tx, tz] = tileAtV1(map, x, z); return isWalkableV1(map, tx, tz) && kindAtV1(map, tx, tz) !== "water"; }}, dt);
+            if (out.hunterDamage > 0 && living.deadFor <= 0) { living.health -= receiveHunterHitV3(out.hunterDamage, "graybeast:" + beast.id); living.hurtAt = seconds; }
+            for (const event of out.events) {
+              if (event.type === "mode" && event.text) note(event.text);
+              else if (event.type === "rage") note(event.text);
+              else if (event.type === "dead") {
+                const blade = mine.at(-1)?.blade ?? false, gained = bible ? islesBibleHonorGainV1(bible, event.honor) : event.honor;
+                living.honor += gained; if (worldProfile) { worldProfile.honor = Math.max(0, worldProfile.honor + gained); worldDirty = true; }
+                living.trophies = recordIslesKillV1(living.trophies, beast.id, {kind: event.trophy.kind, label: event.trophy.label, honor: event.trophy.honor, place: placeLabel()});
+                huntKills.push({target: grayBeastRules.species, weapon: blade ? "blade" : "plasma", seen: false});
+                bibleKills.push({id: beast.id, kind: "animal", type: grayBeastRules.species, x: beast.x, z: beast.z, blade, armed: false, honor: event.honor, label: grayBeastRules.label, fault: false, seen: false});
+                note(event.text + " · honneur + " + gained);
+              }
+            }
+            return out.state;
+          });
         }
         // Frost Isle: the warmth of the hunter outside on the glacier (islesBossV1, heat).
         {
@@ -2119,7 +2216,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             } else if (command.type === "board") {
               const boarded = islesBibleBoardShipV1(bible, {worldSeconds, x: actor.x, z: actor.z, to: command.lair, discovered: worldProfile.lairs, zoneAt});
               bible = boarded.runtime; eventLog(boarded.message);
-            }
+            } else if (command.type === "gray" && command.kind === "mara") grayPick = command.choice;
+            else if (command.type === "gray" && command.kind === "judgement" && (command.choice === "erase" || command.choice === "keep")) graySentence = command.choice;
           }
           const closed = islandId && islesCordonClosedV1(cordonRules, cordonStage).includes(islandId) ? islandId : null;
           const out = stepIslesBibleRuntimeV1(bible, {dt: bibleAcc, nowMs: Date.now(), worldSeconds, day: Math.floor(worldHour() / 24), hour: hourNow, hunter: {x: actor.x, z: actor.z},
@@ -2168,17 +2266,55 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           for (const event of exposed.events) eventLog(event.text);
           if (exposed.healthLoss > 0 && living.deadFor <= 0) { living.health -= exposed.healthLoss; living.hurtAt = seconds; }
           if (exposed.cloakDown && actor.cloaked) { actor = {...actor, cloaked: false}; }
+          grayScrambled = exposed.biomaskScrambled; grayBlind = exposed.cloakDown && exposed.biomaskScrambled;
+          // After a failure (the hunter fell, or the bracelet burnt him), the mission goes on from its step once he stands again;
+          // the duel with Mara is fought again from its start.
+          if (gray.phase === "failed" && living.deadFor <= 0 && living.health > 0) {
+            gray = islesGrayhavenRetryV1(gray); grayPick = null; grayChoice = null;
+            if (living.boss?.boss === grayCampaign.mara.boss.id) { living.boss = null; grayMara = null; }
+          }
           else if (exposed.cloakUnstable && actor.cloaked && islesGrayhavenCloakShowsV1(grayContamination, seconds)) living.people = islesPeopleTrespassV1(living.people, peopleRules, Math.max(1, alertNow), actor.x, actor.z);
+          // At Mara's choice with no duel in memory (a game reloaded there): the options are offered again.
+          const grayStep = gray.mission.id ? islesMissionBossV1(grayCampaign.missions, gray.mission) : null;
+          if (grayStep?.kind === "choice" && grayStep.boss === grayCampaign.mara.boss.id && !grayChoice && grayMara?.status !== "dead")
+            grayChoice = {kind: "mara", title: grayCampaign.mara.boss.label, prompt: grayCampaign.mara.choice.prompt, lines: [],
+              options: islesGrayhavenMaraOptionsV1(grayCampaign, gray.items.some(item => item.kind === grayCampaign.mara.giftKind))};
           const grayOut = stepIslesGrayhavenV1(grayCampaign, gray, level, worldProfile.missions, {hunter: {x: actor.x, y: actor.y, z: actor.z}, islandId: islandId || "", night,
             interact: gFree, interactHeld: held("KeyG") && !living.riding, dt: bibleDt, zoneAt, killed: grayKills.map(kill => ({id: kill.id, type: kill.type})), civilianHurt: grayKills.some(kill => kill.fault),
             alert: alertNow, reported: false, inside: inside?.placeId ?? null, placeAt: missionPlaceAt, contamination: contam.gauge, dead: living.health <= 0,
-            hurt: grayKills.map(kill => ({type: kill.type, killed: true})), mara: null});
+            hurt: grayKills.map(kill => ({type: kill.type, killed: true})), mara: grayMara?.status ?? null, choice: grayPick});
           gray = grayOut.state;
+          if (grayMara?.status !== "down") grayPick = null;
           if (grayOut.honor) { worldProfile.honor += grayOut.honor; living.honor += grayOut.honor; }
           for (const event of grayOut.events) {
             if ("text" in event && typeof event.text === "string" && event.text) eventLog(event.text);
             if (event.type === "done") { worldProfile.missions[event.mission] = "done"; if (!worldProfile.codex.includes(event.codex)) worldProfile.codex.push(event.codex); }
             if (event.type === "reward") for (const item of event.items) gray = islesGrayhavenGiveItemV1(gray, item);
+            if (event.type === "choice") { applyGrayChoice(event.effects); grayChoice = null; grayPick = null; }
+            if (event.type === "failed" && event.reason === "countdown") { living.boss = null; grayMara = null; }
+          }
+          // The judgement of Vash'Tar at the altar of Verdant: the lines of Sœur-de-Pierre, then the word of the hunter.
+          if (gray.phase === "judgement") {
+            const judged = stepIslesGrayhavenJudgementV1(grayCampaign, gray, {hunter: actor, zoneAt, dt: bibleDt, skip: first && pressed.has("Slash")});
+            gray = judged.state;
+            for (const event of judged.events) {
+              if (event.type === "line") { grayLines = [...grayLines, event.speaker + " : « " + event.text + " »"]; eventLog(event.speaker + " : « " + event.text + " »"); }
+              else grayChoice = {kind: "judgement", title: grayCampaign.judgement.success, prompt: event.prompt, lines: grayLines, options: event.options};
+            }
+            if (graySentence) {
+              const sentenced = islesGrayhavenSentenceV1(grayCampaign, gray, graySentence, living.bossChoice ?? null);
+              graySentence = null;
+              if (sentenced.verdict) {
+                const v = sentenced.verdict;
+                gray = sentenced.state; grayChoice = null; grayLines = [];
+                eventLog(v.line.speaker + " : « " + v.line.text + " »"); eventLog(v.text); eventLog(v.after);
+                if (v.radio) eventLog(v.radio);
+                for (const entry of v.codex) if (!worldProfile.codex.includes(entry)) worldProfile.codex.push(entry);
+                worldProfile.codex = worldProfile.codex.filter(entry => !v.codexClosed.includes(entry));
+                bibleEvents.push(...v.flags.map(flag => ({type: "flag", flag})));
+                worldDirty = true;
+              }
+            }
           }
           const trace = islesGrayhavenTraceNearV1(grayCampaign, gray, {hunter: actor, zoneAt});
           if (trace && gFree && !exposed.near) {
@@ -2187,10 +2323,16 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             if (read.honor) { worldProfile.honor += read.honor; living.honor += read.honor; }
           }
           const onGray = (islandId || null) === grayContamination.island;
-          grayHud = onGray || contam.gauge > 0 || gray.mission.id ? {gauge: islesGrayhavenGaugeTextV1(grayContamination, contam.gauge),
+          grayHud = onGray || contam.gauge > 0 || gray.mission.id || gray.phase === "judgement" ? {gauge: islesGrayhavenGaugeTextV1(grayContamination, contam.gauge),
             near: exposed.near ? exposed.near.prompt + (exposed.near.progress ? " " + Math.round(exposed.near.progress * 100) + " %" : "") : trace ? "G · " + trace.prompt : null,
             tiers: grayContamination.tiers.filter(tier => contam.tiers.includes(tier.id)).map(tier => tier.label),
-            mission: gray.mission.id ? (grayCampaign.missions.list.find(item => item.id === gray.mission.id)?.title ?? gray.mission.id) : null} : null;
+            mission: gray.mission.id ? (grayCampaign.missions.list.find(item => item.id === gray.mission.id)?.title ?? gray.mission.id) : gray.phase === "judgement" ? grayCampaign.text.judgementOpen : null,
+            duel: grayMara && grayMara.status === "fighting" ? grayCampaign.mara.boss.label + " · " + Math.round(grayMara.boss.health / grayCampaign.mara.boss.health * 100) + " %"
+              + (grayMara.countdown !== null ? " · le bracelet compte : " + Math.ceil(grayMara.countdown) + " s · arrachez-le à la lame" : "") : null,
+            beasts: grayBeasts.some(beast => beast.mode !== "dead" && beast.mode !== "den" && Math.hypot(beast.x - actor.x, beast.z - actor.z) < 120)
+              ? grayBeasts.filter(beast => beast.mode !== "dead" && Math.hypot(beast.x - actor.x, beast.z - actor.z) < 120).map(beast => grayBeastRules.label + " · " + ({prowl: "rôde", stalk: "vous traque", windup: "se ramasse", charge: "charge", maul: "frappe", rest: "souffle", retreat: "rompt", den: "dort", dead: "morte"} as const)[beast.mode]).join(" · ") : null,
+            scramble: grayBlind && maskWorn ? "blind" : grayScrambled && maskWorn ? "scrambled" : null,
+            choice: grayChoice, lines: gray.phase === "judgement" && !grayChoice ? grayLines : []} : null;
           // The mode of the room: own kills, trophies brought back at a lair, the clock; at the end, the local leaderboard.
           if (bibleMode && bibleMode.phase === "running") {
             const events: Parameters<typeof islesBibleModeEventV1>[2][] = [];
@@ -2348,7 +2490,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if (living?.boss && living.boss.status !== "resolved") {
         const b = living.boss;
         list.push({id: "boss:" + b.boss, kind: "human", x: b.x, y: b.y, z: b.z, facing: Math.atan2(actor.x - b.x, actor.z - b.z),
-          color: b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting", alive:b.health>0, moving: b.status === "fighting"});
+          color: b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting" || (b.boss === grayCampaign.mara.boss.id && !!grayMara && grayMara.status !== "fighting"),
+          alive:b.health>0, moving: b.status === "fighting" && !(b.boss === grayCampaign.mara.boss.id && grayMara?.status !== "fighting")});
       }
       if (worldProfile) for (const f of visibleFragments(90)) {
         list.push({id: "altar-" + f.id, kind: "piece", x: f.x, z: f.z,
@@ -2409,6 +2552,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             running: person.state === "flee" || person.state === "combat"});
         }
       }
+      // The beasts of the quarantine out of their dens: an altered brown bear, in the coat of the species (islesLivingWorldV1 tints).
+      for (const beast of grayBeasts) if (beast.mode !== "den" && Math.hypot(beast.x - actor.x, beast.z - actor.z) < 160) list.push({id: "graybeast:" + beast.id, kind: "animal",
+        model: (livingJson.speciesModels.models as Record<string, string>)[grayBeastRules.species], tint: (livingJson.speciesModels as {tints?: Record<string, string>}).tints?.[grayBeastRules.species],
+        x: beast.x, y: heightAtV1(map, ...tileAtV1(map, beast.x, beast.z)), z: beast.z, facing: Math.atan2(beast.dx, beast.dz), moving: !["dead", "rest", "maul"].includes(beast.mode),
+        running: beast.mode === "charge", alive: beast.mode !== "dead", scale: 1.15});
       // The cable of Mount Hollow (islesStoryCableSpansV2): straight spans near the hunter, and the hanger from the cabin roof to the cable.
       if (cableLine) {
         for (const span of islesStoryCableSpansV2(cableRules, cableLine, actor, 260)) list.push({id: span.id, kind: "decor", x: span.x, y: span.y - 0.07, z: span.z, facing: span.facing, pitch: span.pitch, size: [span.length + 0.2, 0.14, 0.14], color: "#1d1f22"});
@@ -2924,6 +3072,18 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           cablePose: cableLine ? islesStoryCabinPoseV2(cableRules, cable, cableLine) : null, cableLine},
         bibleEvent: (event: IslesStoryEventV2) => { bibleEvents.push(event); },
         bibleCommand: (command: IslesBibleCommandV1) => { bibleCommands.push(command); },
+        /** Grayhaven for the browser recipe: the campaign, the duel, the beasts, the gauge and the scrambled biomask. */
+        grayhaven: () => ({phase: gray.phase, mission: gray.mission, flags: gray.flags, sentence: gray.sentence, judgement: gray.judgement, mara: grayMara && {status: grayMara.status, health: grayMara.boss.health,
+          phase: grayMara.boss.phase, countdown: grayMara.countdown, parts: grayMara.boss.parts, x: grayMara.boss.x, z: grayMara.boss.z}, choice: grayChoice, beasts: grayBeasts.map(beast => ({id: beast.id, mode: beast.mode, health: beast.health, x: beast.x, z: beast.z, den: beast.den})),
+          gauge: contam.gauge, tiers: contam.tiers, scramble: grayScramble, scrambled: grayScrambled, blind: grayBlind, vision,
+          tileAt: (x: number, z: number) => archipelago ? archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)) : null}),
+        grayPatch: (patch: {mission?: {id: string; step: number}; phase?: "active" | "judgement"; gauge?: number; maraHit?: {damage: number; weapon: "blade" | "plasma"; target?: string}; beastHit?: {id: string; damage: number; blade?: boolean}}) => {
+          if (patch.mission) gray = {...gray, phase: "active", mission: {...gray.mission, id: patch.mission.id, step: patch.mission.step, seconds: 0, anchor: null}, stepAt: [0], clock: 0};
+          if (patch.phase === "judgement") gray = {...gray, phase: "judgement", mission: {...gray.mission, id: null, step: 0}, judgement: {beat: -1, seconds: 0, awaiting: false}};
+          if (patch.gauge !== undefined) contam = {...contam, gauge: patch.gauge};
+          if (patch.maraHit) qaMaraHits.push(patch.maraHit);
+          if (patch.beastHit) grayBeastHits.push({blade: false, ...patch.beastHit});
+        },
         biblePatch: (patch: Partial<NonNullable<typeof bible>>) => { if (bible) bible = {...bible, ...patch}; },
         profilePatch: (patch: Partial<IslesProfileV1>) => { if (worldProfile) Object.assign(worldProfile, patch); },
       };
@@ -2963,6 +3123,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
   const placeLabel=kind==="reverse"?reverseDef.island:kind==="free"?"Verdant en chasse libre":kind==="world"?"Archipel entier":"Île de test";
   const ariaLabel=`${placeLabel}, ${presentation==="isometric"?"vue isométrique":presentation==="fps-fixed"?"vue subjective au poste d’affût":"vue subjective mobile"}`;
   return <div ref={playRootRef} className={embedded ? `${styles.play} ${styles.embeddedPlay}` : styles.play} data-isles-play-v1={kind} data-isles-presentation={presentation} data-isles-photo={photo} data-isles-thermal={hud?.thermal ? "on" : "off"} data-isles-vision={hud?.vision??"normal"} data-isles-paused={paused?"true":"false"}
+    data-isles-biomask-scramble={hud?.world?.bible?.grayhaven?.scramble ?? "off"}
     data-isles-biomask-location={hud?.biomask?.location??"absent"} data-isles-biomask-online={hud?.maskWorn??false} data-isles-biomask-condition={hud?.biomask?.condition}>
     <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel} />
     <canvas ref={fpsOverlayRef} className={styles.fpsOverlay} data-isles-first-person-overlay aria-hidden="true"/>
@@ -2997,6 +3158,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       style={{"--isles-fog": String(hud.world.fog)} as CSSProperties} /> : null}
     <div ref={labelsRef} className={styles.labels} aria-hidden="true" />
     {r?.rain ? <div className={styles.rain} aria-hidden="true" /> : null}
+    {w?.bible?.grayhaven?.scramble ? <div className={styles.scramble} data-isles-scramble-overlay={w.bible.grayhaven.scramble} aria-hidden="true" /> : null}
     {r?.fog ? <div className={styles.weather} data-weather="brouillard" data-isles-reverse-fog aria-hidden="true" style={{"--isles-fog": String(1 - (rules.fog?.rangeFactor ?? 1))} as CSSProperties} /> : null}
     {r?.jammed ? <div className={styles.jam} aria-hidden="true" /> : null}
     {failure ? <p role="alert" className={styles.failure}>{failure}</p> : null}

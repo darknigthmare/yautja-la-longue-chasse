@@ -25,3 +25,11 @@
 .gray{display:grid;gap:2px;padding:5px 7px;border-radius:6px;border:1px solid #7d8a3a;background:rgba(40,44,12,.55)}
 .gray p{color:#e3e8a8!important}
 @media (max-width:640px){.box{bottom:150px;max-height:32vh}.caption{bottom:auto;top:110px}}
+/* Grayhaven: Mara down, or the judgement of Vash'Tar at the altar — a dialog above the caption, never over the left panel. */
+.grayChoice{position:absolute;left:50%;top:72px;transform:translateX(-50%);z-index:12;width:min(560px,calc(100vw - 600px));min-width:min(420px,calc(100vw - 32px));max-height:calc(100vh - 330px);overflow:auto;box-sizing:border-box;
+  display:grid;gap:6px;padding:12px 16px;border-radius:8px;border:1px solid #b9a36a;background:rgba(18,16,10,.94);color:#efe6cf}
+.grayChoice h3{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e2c47a}
+.grayChoice p{margin:0;line-height:1.45}
+.grayChoice small{color:#b8ad92}
+.grayChoice details summary{cursor:pointer;color:#b8ad92;font-size:12px}
+.grayChoice details p{font-size:12px;color:#cfc6ae}

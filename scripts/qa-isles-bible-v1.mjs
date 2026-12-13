@@ -21,7 +21,7 @@ const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0
 const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-bible-20261213'));
 const [viewWidth, viewHeight] = option('--viewport', '1280x720').split('x').map(Number);
 const suffix = viewWidth === 1280 && viewHeight === 720 ? '' : '-' + viewWidth + 'x' + viewHeight;
-const stages = new Set((option('--stages', 'menu,scene,cable,tribunal,grayhaven,nihon,reverse,trophies')).split(','));
+const stages = new Set((option('--stages', 'menu,scene,cable,tribunal,grayhaven,nihon,reverse,trophies,mara,judgement,beast,scramble')).split(','));
 await mkdir(out, {recursive: true});
 const entry = `import {createRoot} from "react-dom/client";import CampaignFrontEnd from "./app/game/CampaignFrontEnd";import "./app/globals.css";
 createRoot(document.getElementById("root")).render(<CampaignFrontEnd SessionComponent={() => null}/>);`;
@@ -210,6 +210,114 @@ try {
     await page.waitForTimeout(800);
     await shot('08-salle-des-trophees-vaisseau');
     step('salle des trophées dans le vaisseau', {room: await page.locator('[data-isles-trophy-room]').getAttribute('data-isles-trophy-room')});
+  }
+  const gray = () => hook(isles => isles.grayhaven());
+  const zoneCentre = id => size.sites.find(item => item.id === id);
+  if (stages.has('mara')) {
+    // I-GH-06 on the roof of the store of Ashgrove: Mara la Grise and the bracelet of Vash'Tar; down, she waits for the choice.
+    await hook(isles => { isles.calm?.(); isles.forceWeather?.('clair'); isles.setHour?.(10); });
+    await go('1N.4', null);
+    await hook(isles => isles.grayPatch({mission: {id: 'I-GH-06', step: 2}, gauge: 0}));
+    const store = zoneCentre('1N.4');
+    await hook((isles, at) => isles.place(at.x, at.z, 0), {x: store.x + 76 + 9, z: store.z - 186 + 9});
+    await page.waitForFunction(() => window.__islesV1.grayhaven().mara?.status === 'fighting', null, {timeout: 30000});
+    // Up on the roof with her (the hunter climbs; the recipe sets him there).
+    const roof = await hook(isles => isles.boss().origin);
+    const inward = {x: roof.x - (store.x + 76), z: roof.z - (store.z - 186)}, norm = Math.hypot(inward.x, inward.z) || 1;
+    await hook((isles, at) => isles.place(at.x, at.z, at.y), {x: roof.x + inward.x / norm * 7, z: roof.z + inward.z / norm * 7, y: roof.y});
+    await page.waitForFunction(() => document.querySelector('[data-isles-gray-duel]'), null, {timeout: 10000});
+    await page.waitForTimeout(2500);
+    await shot('09-grayhaven-duel-mara');
+    const fighting = await gray();
+    step('Grayhaven : duel contre Mara la Grise sur le toit du magasin', {mara: fighting.mara, duel: await page.locator('[data-isles-gray-duel]').innerText()});
+    // The body down to the count of the bracelet, then the blade tears it off: Mara is down, disarmed.
+    for (let i = 0; i < 40 && (await gray()).mara.countdown === null; i++) { await hook(isles => { isles.calm?.(); isles.grayPatch({maraHit: {damage: 20, weapon: 'blade'}}); }); await page.waitForTimeout(150); }
+    const counting = await gray();
+    assert.ok(counting.mara.countdown !== null, 'le bracelet compte');
+    for (let i = 0; i < 20 && (await gray()).mara.status === 'fighting'; i++) { await hook(isles => isles.grayPatch({maraHit: {damage: 30, weapon: 'blade', target: 'bracelet'}})); await page.waitForTimeout(150); }
+    await page.locator('[data-isles-gray-choice=mara]').waitFor({timeout: 10000});
+    const options = await page.locator('[data-isles-gray-option]').evaluateAll(list => list.map(el => el.getAttribute('data-isles-gray-option')));
+    assert.ok(options.includes('spare') && options.includes('finish') && !options.includes('fallen'), 'les choix offerts : ' + options);
+    await shot('10-grayhaven-mara-a-terre-choix');
+    await page.locator('[data-isles-gray-option=spare]').click();
+    await page.waitForFunction(() => window.__islesV1.grayhaven().flags.includes('maraSpared'), null, {timeout: 15000});
+    const spared = await gray();
+    step('Mara à terre : le choix l’épargner', {counting: counting.mara, options, flags: spared.flags, mission: spared.mission, log: await hook(isles => isles.living().log)});
+  }
+  if (stages.has('judgement')) {
+    // I-SC-GH-08 at the altar of Verdant: Sœur-de-Pierre's four lines, then the word of the hunter on Vash'Tar.
+    await hook(isles => { isles.calm?.(); isles.grayPatch({phase: 'judgement', gauge: 0}); });
+    await go('9.1', 'Verdant');
+    const altar = zoneCentre('9.1');
+    await hook((isles, at) => isles.place(at.x, at.z, 0), {x: altar.x + 6, z: altar.z + 6});
+    await page.locator('[data-isles-gray-choice=lines]').waitFor({timeout: 20000});
+    await page.waitForTimeout(1200);
+    for (let i = 0; i < 6 && !(await page.locator('[data-isles-gray-choice=judgement]').count()); i++) { await page.keyboard.press('Slash'); await page.waitForTimeout(700); }
+    await page.locator('[data-isles-gray-choice=judgement]').waitFor({timeout: 30000});
+    const lines = await page.locator('[data-isles-gray-choice=judgement] p').evaluateAll(list => list.map(el => el.textContent));
+    assert.ok(lines.length >= 5, 'les quatre répliques et la question');
+    await shot('11-autel-jugement-de-vashtar');
+    await page.locator('[data-isles-gray-option=erase]').click();
+    await page.waitForFunction(() => window.__islesV1.grayhaven().sentence === 'erase', null, {timeout: 15000});
+    const judged = await gray();
+    step('jugement de Vash’Tar à l’autel : effacer son nom', {lines, sentence: judged.sentence, phase: judged.phase, flags: judged.flags});
+  }
+  if (stages.has('beast')) {
+    // Night on Grayhaven: a beast leaves its den, smells the hunter through his camouflage, and comes for him.
+    await hook(isles => { isles.calm?.(); isles.grayPatch({gauge: 0.3}); });
+    await go('1N.3', 'Grayhaven');
+    // A night whose beast sleeps in the open (the burnt forest or the crater), not under the store of Ashgrove.
+    let beasts = [];
+    for (let night = 0; night < 8; night++) {
+      await hook(isles => { isles.setHour?.(23); isles.forceWeather?.('clair'); });
+      await page.waitForTimeout(900);
+      beasts = (await gray()).beasts;
+      if (beasts.some(beast => ['taniere-foret', 'taniere-cratere'].includes(beast.den.id))) break;
+      await hook(isles => isles.setHour?.(12));
+      await page.waitForTimeout(300);
+    }
+    const open = beasts.find(beast => ['taniere-foret', 'taniere-cratere'].includes(beast.den.id)) ?? beasts[0];
+    assert.ok(open, 'une bête cette nuit');
+    const den = open.den;
+    const site = size.sites.filter(item => item.id.startsWith('1N.')).sort((a, b) => Math.hypot(a.x - den.x, a.z - den.z) - Math.hypot(b.x - den.x, b.z - den.z))[0];
+    await hook((isles, at) => isles.travel(at.x, at.z), {x: site.x, z: site.z});
+    await page.waitForTimeout(2500);
+    // On open ground some 18 m from the den: the first of eight directions whose tile is walkable street or soil.
+    const stand = await hook((isles, d) => { const g = isles.grayhaven();
+      for (let k = 0; k < 16; k++) { const angle = k * Math.PI / 8, x = d.x + Math.cos(angle) * 18, z = d.z + Math.sin(angle) * 18, t = g.tileAt(x, z);
+        if (t && !['building', 'roof', 'wall', 'water', 'ruin', 'crate', 'pillar'].includes(t.kind) && !/tree|pine|palm/.test(t.kind)) { isles.setHour?.(23); isles.place(x, z, Math.max(0, t.height)); return {x, z, kind: t.kind}; } }
+      return null; }, den);
+    assert.ok(stand, 'un sol libre près de la tanière');
+    // At night the hunter sees through the biomask (X): the beast stands out by its heat.
+    await page.keyboard.press('KeyX');
+    await page.waitForFunction(id => { const isles = window.__islesV1, a = isles.actor(), b = isles.grayhaven().beasts.find(item => item.den.id === id);
+      return b && ['stalk', 'windup', 'charge', 'maul'].includes(b.mode) && Math.hypot(b.x - a.x, b.z - a.z) < 10; }, open.den.id, {timeout: 90000, polling: 100});
+    await hook(isles => isles.calm?.());
+    await shot('12-grayhaven-bete-de-la-quarantaine');
+    const hunting = (await gray()).beasts;
+    const prey = hunting.find(beast => beast.den.id === open.den.id);
+    for (let i = 0; i < 20 && (await gray()).beasts.find(beast => beast.id === prey.id).mode !== 'dead'; i++) { await hook((isles, id) => { isles.calm?.(); isles.grayPatch({beastHit: {id, damage: 40, blade: true}}); }, prey.id); await page.waitForTimeout(200); }
+    const after = (await gray()).beasts.find(beast => beast.id === prey.id);
+    assert.equal(after.mode, 'dead', 'la bête tombe');
+    step('Grayhaven : la bête de la quarantaine sort la nuit et chasse au flair', {hunting, after, log: await hook(isles => isles.living().log)});
+  }
+  if (stages.has('scramble')) {
+    // The point zero, gauge high: the visions of the biomask drop by moments and the HUD troubles; full, the mask is blind.
+    await hook(isles => { isles.calm?.(); isles.setHour?.(11); isles.grayPatch({gauge: 0.8}); });
+    await go('1N.3', 'Grayhaven', [20, 20]);
+    await page.keyboard.press('KeyX');
+    await page.waitForFunction(() => window.__islesV1.grayhaven().scrambled, null, {timeout: 20000});
+    await page.waitForFunction(() => document.querySelector('[data-isles-scramble-overlay=scrambled]'), null, {timeout: 10000});
+    const samples = [];
+    for (let i = 0; i < 12; i++) { samples.push((await gray()).scramble.visionOn); await page.waitForTimeout(500); }
+    assert.ok(samples.includes(true) && samples.includes(false), 'les visions décrochent par moments : ' + samples.join(','));
+    await shot('13-grayhaven-biomask-brouille');
+    await hook(isles => isles.grayPatch({gauge: 1}));
+    await page.waitForFunction(() => document.querySelector('[data-isles-scramble-overlay=blind]'), null, {timeout: 20000});
+    const blind = await gray();
+    assert.equal(blind.vision, 'normal');
+    await shot('14-grayhaven-biomask-aveugle');
+    step('Grayhaven : biomask brouillé puis aveugle au point zéro', {samples, blind: {scramble: blind.scramble, tiers: blind.tiers, vision: blind.vision}});
   }
   assert.deepEqual(errors, []);
 } finally {

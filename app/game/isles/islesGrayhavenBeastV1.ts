@@ -101,6 +101,14 @@ export function islesGrayhavenBeastSpawnsV1(rules: IslesGrayhavenBeastRulesV1, s
   return out;
 }
 
+/** The living world with the species of the beast taken out of the fauna of `island`: there the beast is played by this module
+ * (dens, night, charge), not by the common fauna, so the hunter never meets two of them (a copy; the data is not touched). */
+export function islesGrayhavenFaunaWithoutBeastV1<L extends {islands: Record<string, {fauna?: string[]}>}>(living: L, rules: IslesGrayhavenBeastRulesV1, island: string): L {
+  const here = living.islands[island];
+  if (!here?.fauna?.includes(rules.species)) return living;
+  return {...living, islands: {...living.islands, [island]: {...here, fauna: here.fauna.filter(species => species !== rules.species)}}};
+}
+
 /** How far the beast senses the hunter now: its nose (further for a contaminated hunter, whatever his camouflage), its ear
  * when he moves, its weak eyes when he is not camouflaged. */
 export function islesGrayhavenBeastReachV1(rules: IslesGrayhavenBeastRulesV1, hunter: {cloaked: boolean; moving: boolean}, contamination: number): number {

@@ -45,6 +45,9 @@ export interface IslesGrayhavenContaminationRulesV1 {
   tiers: IslesGrayhavenTierV1[];
   /** Unstable camouflage: every `periodSeconds`, the hunter shows for `visibleSeconds`. */
   flicker: {periodSeconds: number; visibleSeconds: number};
+  /** Scrambled biomask: its visions hold by moments (`onShare` of the periods of `cycleSeconds`), the view and the HUD blur by
+   * `glitch`; blind at full gauge (`blindGlitch`). Absent: the visions only drop when blind. */
+  scramble?: {cycleSeconds: number; onShare: number; glitch: number; blindGlitch: number};
   decon: {zone: string; offset: [number, number]; radius: number; seconds: number; to: number; prompt: string; done: string};
   water: {zone: string; offset: [number, number]; radius: number; removes: number; requiresFlag: string; oncePerDay: boolean; prompt: string; done: string};
   text: {enter: string; leave: string; gauge: string};
@@ -136,6 +139,23 @@ export function islesGrayhavenCloakShowsV1(rules: IslesGrayhavenContaminationRul
   if (!(period > 0)) return false;
   const shift = ((seed >>> 0) % 1000) / 1000 * period, t = ((seconds + shift) % period + period) % period;
   return t < rules.flicker.visibleSeconds;
+}
+
+/**
+ * What the scrambled biomask leaves the hunter (tier « biomask brouillé », and blind when the gauge is full): whether a vision
+ * of the mask holds at this second, how much the view and the HUD are troubled (0 to 1), and whether the mini-map still shows.
+ * Without the mask on, nothing is scrambled (and nothing protects). Deterministic: the periods are drawn from their index.
+ */
+export function islesGrayhavenBiomaskViewV1(rules: IslesGrayhavenContaminationRulesV1,
+  ctx: {scrambled: boolean; blind: boolean; maskWorn: boolean; seconds: number; seed?: number}): {visionOn: boolean; glitch: number; minimap: boolean} {
+  const s = rules.scramble ?? {cycleSeconds: 1, onShare: 1, glitch: 0, blindGlitch: 1};
+  if (!ctx.maskWorn) return {visionOn: false, glitch: 0, minimap: true};
+  if (ctx.blind) return {visionOn: false, glitch: s.blindGlitch, minimap: false};
+  if (!ctx.scrambled) return {visionOn: true, glitch: 0, minimap: true};
+  const index = Math.floor(Math.max(0, ctx.seconds) / Math.max(1e-3, s.cycleSeconds));
+  let v = Math.imul((index + 1) ^ ((ctx.seed ?? 0) >>> 0), 2654435761) >>> 0;
+  v = Math.imul(v ^ (v >>> 15), 2246822519) >>> 0; v = (v ^ (v >>> 13)) >>> 0;
+  return {visionOn: v / 4294967296 < s.onShare, glitch: s.glitch, minimap: true};
 }
 
 /** What one step of the gauge gives. */

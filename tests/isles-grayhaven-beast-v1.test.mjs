@@ -112,3 +112,13 @@ test('fire turns it away until it rages; badly hurt it rages and no longer gives
   assert.deepEqual([last.honor, last.trophy.kind], [R.honor, 'bete-quarantaine']);
   assert.deepEqual(B.stepIslesGrayhavenBeastV1(R, dead.state, input(hunter, {hits: [50]}), 1), {state: dead.state, events: [], hunterDamage: 0});
 });
+
+test('step B: on Grayhaven the beast is played by this module, never also by the common fauna', () => {
+  const without = B.islesGrayhavenFaunaWithoutBeastV1(LIVING, R, 'grayhaven');
+  assert.ok(LIVING.islands.grayhaven.fauna.includes(R.species), 'la faune commune la nomme');
+  assert.ok(!without.islands.grayhaven.fauna.includes(R.species));
+  assert.deepEqual(without.islands.grayhaven.fauna, LIVING.islands.grayhaven.fauna.filter(item => item !== R.species));
+  assert.equal(without.islands.verdant, LIVING.islands.verdant, 'les autres îles intactes');
+  assert.ok(LIVING.islands.grayhaven.fauna.includes(R.species), 'la donnée n’est pas touchée');
+  assert.equal(B.islesGrayhavenFaunaWithoutBeastV1(without, R, 'grayhaven'), without);
+});

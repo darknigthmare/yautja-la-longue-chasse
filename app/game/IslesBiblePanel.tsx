@@ -3,7 +3,9 @@ import type {IslesHunterTrophyShownV1, IslesHunterTrophySlotV1} from "./isles/is
 import styles from "./IslesBiblePanel.module.css";
 
 /** What the player asks of the Bible from the screen (the loop of IslesModeV1 applies it at its next step). */
-export type IslesBibleCommandV1 = {type: "choice"; annex: string; choice: string} | {type: "callShip"} | {type: "board"; lair: string};
+export type IslesBibleCommandV1 = {type: "choice"; annex: string; choice: string} | {type: "callShip"} | {type: "board"; lair: string}
+  /** Grayhaven: what to do with Mara once she is down, or what to keep of Vash'Tar at the altar. */
+  | {type: "gray"; kind: "mara" | "judgement"; choice: string};
 
 /** What the HUD of the archipelago shows of the Bible: the view of the runtime, the ship and its trophy room, the hold on a
  * vehicle, the long swim and the grapple. */
@@ -16,7 +18,18 @@ export interface IslesBibleHudV1 extends IslesBibleViewV1 {
   grapple: string | null;
   altarOpen: boolean;
   /** Grayhaven: the gauge of contamination, the lock or the trace within reach, the tiers on, the mission I-GH under way. */
-  grayhaven?: {gauge: string; near: string | null; tiers: string[]; mission: string | null} | null;
+  grayhaven?: {gauge: string; near: string | null; tiers: string[]; mission: string | null;
+    /** The duel with Mara under way: her health and phase, the count of the bracelet. */
+    duel?: string | null;
+    /** The beasts of the night that hunt the hunter. */
+    beasts?: string | null;
+    /** The biomask of the point zero: scrambled, or blind at full gauge. */
+    scramble?: "scrambled" | "blind" | null;
+    /** A choice waiting for the hunter: Mara down, or the judgement of Vash'Tar (its lines said so far). */
+    choice?: {kind: "mara" | "judgement"; title: string; prompt: string; lines: string[]; options: {id: string; label: string}[]} | null;
+    /** The lines of the scene at the altar while they are said, before the choice. */
+    lines?: string[];
+  } | null;
   /** The place of the Bible world under the hunter (its name and sub-zone). */
   place?: string | null;
   /** The mode of the room (islesBibleModesV1): its clock and standings, or why it waits. */
@@ -46,6 +59,20 @@ export default function IslesBiblePanel({bible, paused, onCommand}: {bible: Isle
       <p>{s.speaker ? <><b>{s.speaker}</b> : « {s.text} »</> : s.wait ? <>Objectif : {s.text}</> : s.text}</p>
       {s.wait ? null : <><meter min={0} max={1} value={s.progress} /><small><kbd>/</kbd> passer</small></>}
     </section> : null}
+    {bible.grayhaven?.choice || bible.grayhaven?.lines?.length ? <section className={styles.grayChoice} aria-live="polite" data-isles-gray-choice={bible.grayhaven.choice?.kind ?? "lines"}>
+      <h3>{bible.grayhaven.choice?.title ?? "L’autel de Verdant"}</h3>
+      {(() => {
+        // The line said now; what was said before folds away, so the dialog stays short above the hunter.
+        const said = bible.grayhaven.choice?.lines ?? bible.grayhaven.lines ?? [];
+        return <>{said.length > 1 ? <details><summary>Ce qui a été dit ({said.length - 1})</summary>{said.slice(0, -1).map((line, index) => <p key={index}>{line}</p>)}</details> : null}
+          {said.length ? <p>{said[said.length - 1]}</p> : null}</>;
+      })()}
+      {bible.grayhaven.choice ? <>
+        <p><b>{bible.grayhaven.choice.prompt}</b></p>
+        <div className={styles.choices}>{bible.grayhaven.choice.options.map(option => <button type="button" key={option.id} disabled={paused} data-isles-gray-option={option.id}
+          onClick={() => onCommand({type: "gray", kind: bible.grayhaven!.choice!.kind, choice: option.id})}>{option.label}</button>)}</div>
+      </> : <small><kbd>/</kbd> passer</small>}
+    </section> : null}
     <aside className={styles.box} aria-label="Chasse des Îles : Bible" data-isles-bible data-bad-blood={bible.standing.badBlood ? "1" : "0"}>
       {bible.season ? <p data-isles-season>Saison · <b>{bible.season.title}</b> ({bible.season.place}) · {bible.season.dates} · contrats {bible.season.done}/{bible.season.total} · honneur de saison {bible.season.honor}</p> : null}
       <p data-isles-standing data-bad-blood={bible.standing.badBlood ? "1" : "0"}>{bible.standing.badBlood ? bible.standing.label : "Du clan · fautes " + bible.standing.count + "/" + bible.standing.max}
@@ -68,6 +95,9 @@ export default function IslesBiblePanel({bible, paused, onCommand}: {bible: Isle
         <p>{bible.grayhaven.gauge}{bible.grayhaven.tiers.length ? " · " + bible.grayhaven.tiers.join(" · ") : ""}</p>
         {bible.grayhaven.mission ? <p>Grayhaven : {bible.grayhaven.mission}</p> : null}
         {bible.grayhaven.near ? <p>{bible.grayhaven.near}</p> : null}
+        {bible.grayhaven.duel ? <p data-isles-gray-duel>{bible.grayhaven.duel}</p> : null}
+        {bible.grayhaven.beasts ? <p data-isles-gray-beasts>{bible.grayhaven.beasts}</p> : null}
+        {bible.grayhaven.scramble ? <p data-isles-gray-scramble={bible.grayhaven.scramble}>{bible.grayhaven.scramble === "blind" ? "Biomask aveugle : plus de vision ni de carte." : "Biomask brouillé : les visions décrochent."}</p> : null}
       </div> : null}
       <p data-isles-grapple>{bible.grapple ?? <><kbd>.</kbd> grappin</>}</p>
       <p data-isles-ship={bible.ship.phase}>Vaisseau · {SHIP_PHASES[bible.ship.phase]}{bible.ship.phase === "called" || bible.ship.phase === "flying" ? " · " + Math.ceil(bible.ship.seconds) + " s" : ""}
