@@ -280,7 +280,12 @@ test('props: each island draws from its own set, on open flat ground or a street
     const [ax, az] = path[i - 1], [bx, bz] = path[i], steps = Math.ceil(Math.hypot(bx - ax, bz - az));
     for (let k = 0; k <= steps; k++) { const x = Math.floor((ax + (bx - ax) * k / steps) / 2), z = Math.floor((az + (bz - az) * k / steps) / 2); lineTiles.add(x + ':' + z); }
   }
-  const allowed = id => { const set = living.props.islands[id]; assert.ok(set, 'jeu de props pour ' + id); return new Set([...set.zone, ...(set.road ?? []), ...(set.wild ?? []), 'lamp']); };
+  // The island set, and the sets of the kinds of place unless the island keeps to its own (islesPropsV1.ts).
+  const allowed = id => {
+    const set = living.props.islands[id]; assert.ok(set, 'jeu de props pour ' + id);
+    const places = set.ownOnly ? [] : [...Object.values(living.props.stamps).flatMap(place => [...(place.zone ?? []), ...(place.road ?? []), ...(place.walk ?? [])]), ...living.props.walk.props, 'traffic-light'];
+    return new Set([...set.zone, ...(set.road ?? []), ...(set.wild ?? []), ...places, 'lamp']);
+  };
   const seen = {};
   for (const id of ['4.3', '2.4', '1N.4', '14.3', '14.1', '1S.3', '5.1', '12.2', '9.4', '13.1']) {
     const site = world.sites.find(item => item.id === id), [cx, cz] = A.tileAtV1(map, site.x, site.z), islandId = world.placeAt(site.x, site.z).islandId;
@@ -295,7 +300,13 @@ test('props: each island draws from its own set, on open flat ground or a street
       assert.ok(allowed(here).has(t.prop), t.prop + ' n’appartient pas à ' + here);
       // Parked cars and street furniture may stand on the streets of a town grid, never on a way a transport line runs on.
       assert.ok(!['water', 'ford', 'building', 'roof', 'wall', 'pillar', 'crate', 'rail'].includes(t.kind), t.prop + ' sur ' + t.kind);
-      assert.ok(t.kind !== 'road' || t.prop === 'lamp' || (living.props.islands[here].road ?? []).includes(t.prop), t.prop + ' sur une rue');
+      // On the carriageway of a street (marks 3 and 4): parked vehicles and what the roads of the place take; furniture stands on
+      // the pavements, and the props of the place on its paved yard (a road tile without a mark).
+      if (t.kind === 'road' && t.mark >= 3) {
+        const roads = new Set([...(living.props.islands[here].road ?? []), ...(living.props.islands[here].ownOnly ? [] : Object.values(living.props.stamps).flatMap(place => place.road ?? [])), 'lamp']);
+        assert.ok(roads.has(t.prop), t.prop + ' sur la chaussée');
+      }
+      assert.ok(t.mark !== 2, t.prop + ' sur un passage piéton');
       assert.ok(!lineTiles.has(x + ':' + z), t.prop + ' sur le trajet d’une ligne en ' + x + ',' + z);
       assert.equal(t.height, t.base, t.prop + ' sur un arbre ou un buisson');
       seen[islandId] = (seen[islandId] ?? new Set()).add(t.prop);
@@ -441,4 +452,43 @@ test('the observatory of the Ember stands on the flank of the cone, its dome who
   assert.ok(dome > 450, 'coupole de 9 m entière : ' + dome + ' tuiles');
   // The summit of 3.1 stays free.
   assert.equal(world.sites.find(s => s.id === '3.1').stamp, 'none');
+});
+
+test('the allocation-free readers answer exactly like the tile sampler, across zones and outside the map', () => {
+  const {map} = world;
+  assert.equal(typeof map.sampleKind, 'function');
+  assert.equal(typeof map.sampleHeight, 'function');
+  // A stride coprime with the zone size jumps between many zones, the way a crowd of a city is read in turn.
+  for (let i = 0, tx = 3, tz = 5; i < 6000; i++, tx = (tx + 977) % map.width, tz = (tz + 613) % map.depth) {
+    const tile = map.sample(tx, tz);
+    assert.equal(map.sampleKind(tx, tz), tile.kind);
+    assert.equal(map.sampleHeight(tx, tz), tile.height);
+  }
+  for (const [tx, tz] of [[-1, 0], [0, -1], [map.width, 0], [0, map.depth]]) {
+    assert.equal(map.sampleKind(tx, tz), map.sample(tx, tz).kind);
+    assert.equal(map.sampleHeight(tx, tz), map.sample(tx, tz).height);
+  }
+});
+
+test('the places of The Shallows stand on dry cayes, with open water around them and mangrove in the empty lagoons', () => {
+  const WET = new Set(['water', 'ford', 'reed']);
+  for (const zone of source.chain.zones) {
+    const [cx, cz] = [Math.round(zone.at[0] * perKm), Math.round(zone.at[1] * perKm)];
+    const share = census(cx, cz, 40, 4), wet = (share.water ?? 0) + (share.ford ?? 0) + (share.reed ?? 0);
+    if (zone.stamp === 'none') {
+      assert.ok(wet > 0.5 && (share.tree ?? 0) > 0.08, zone.id + ' : un lagon de palétuviers (' + JSON.stringify(share) + ')');
+      continue;
+    }
+    assert.ok(wet < 0.2, zone.id + ' : au sec (' + JSON.stringify(share) + ')');
+    assert.ok(!WET.has(world.tileAt(cx, cz).kind), zone.id + ' : son centre est hors de l’eau');
+  }
+  for (const id of ['10.5', '7.4']) {
+    const zone = [...source.chain.zones, ...source.islands.flatMap(item => item.zones)].find(item => item.id === id);
+    assert.equal(zone.stamp, 'lighthouse', id);
+    // The track that serves the lighthouse may reach its door: the tower is read on the tiles around the anchor.
+    const [cx, cz] = [Math.round(zone.at[0] * perKm), Math.round(zone.at[1] * perKm)], around = [];
+    for (let z = cz - 3; z <= cz + 3; z++) for (let x = cx - 3; x <= cx + 3; x++) around.push(world.tileAt(x, z));
+    const base = Math.min(...around.map(tile => tile.base ?? 0));
+    assert.ok(around.some(tile => tile.kind === 'pillar' && tile.height - base >= 30), id + ' : une tour de phare');
+  }
 });

@@ -215,6 +215,10 @@ Format court : **déclencheur · déroulé · moment fort · objectif · récomp
 | Spark | Ember | pilleur d'obsidienne, explosifs |
 | Le Lieutenant | Ironhook | militaire qui sort de la base la nuit |
 
+**Prime du clan, hors des douze (12 décembre 2026) : Le Banni.** Un Bad Blood que le clan fait chasser dans les collines de Solana (garrigue, calanques, terrasses), selon la « Chasse au Bad Blood » de `MODE_THE_ISLES_20261121.md` §13. Il est seul, il voit un chasseur camouflé par sa chaleur, et sa prime est au plafond (400). Ce n'est pas une faction de l'île : aucun contrat du jour ne le désigne. Le contenu réservé aux Bad Bloods (`app/game/data/badBloodContentV1.json`) lui revient ; tant que ses sprites ne sont pas sur `main`, il est dessiné avec le volume simple d'un chasseur, armure rouge sombre.
+
+**Épreuves du masque (12 décembre 2026).** Hors de Verdant, dont l'autel garde sa propre liste, le panneau d'un repaire grave chaque jour une épreuve de plus, lue après les contrats. Deux formes : l'*épreuve du masque* (la proie tombe pendant qu'une vision du biomasque est allumée) et l'*épreuve du regard* (la proie tombe pendant que le chasseur regarde par ses propres yeux, en vue à la première personne). La proie est tirée comme celle des contrats : l'apex de l'île, un autre gibier digne ou une faction armée ; jamais un désarmé. Récompenses de 90 à 160, dans les bornes des contrats. Elles relient le panneau aux chantiers du biomasque et de la vue à la première personne. Données : `app/game/data/islesArchipelagoHuntV1.json`, clés `contracts.trials` et `contracts.trialsPerDay`.
+
 ### 4.2 Événements aléatoires (20)
 Trafic attaqué ; fusillade de gangs ; animal échappé en ville ; accident de la route ; braconniers en action ; contrôle de police ; livraison de drogue ; évasion de prison ; incendie de forêt ; nageur en danger (requin) ; chasseur pris par un ours ; convoi armé ; poursuite de police ; hold-up à Dustwater ; bagarre au saloon ; bateau en panne de trafiquants ; drone de surveillance perdu ; enlèvement sur une route ; tempête soudaine ; un autre Yautja qui vole une proie.
 

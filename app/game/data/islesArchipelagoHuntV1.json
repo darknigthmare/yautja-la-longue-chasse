@@ -19,10 +19,18 @@
       {"id": "arme-lame", "pick": "armed", "condition": "blade", "reward": 120, "text": "Adversaire désigné : {label}, à la lame."},
       {"id": "arme-aube", "pick": "armed", "condition": "dawnDusk", "reward": 100, "text": "Adversaire désigné : {label}, à l’aube ou au crépuscule."},
       {"id": "armes-trois", "pick": "armed", "condition": "any", "count": 3, "reward": 200, "text": "Adversaire désigné : {label}, trois fois."}
+    ],
+    "trialsNote": "épreuves du masque, hors de Verdant dont l’autel garde sa liste : une par jour, lue après les contrats. `masked` : une vision du biomasque est allumée quand la proie tombe ; `eyeLevel` : le chasseur regarde par ses propres yeux (vue à la première personne). Mêmes bornes de récompense que les contrats (50 à 200).",
+    "trialsPerDay": 1,
+    "trials": [
+      {"id": "epreuve-masque-apex", "pick": "apex", "condition": "masked", "reward": 140, "text": "Épreuve du masque : {label}, pris sous une vision du biomasque."},
+      {"id": "epreuve-masque-gibier", "pick": "game", "condition": "masked", "reward": 90, "text": "Épreuve du masque : {label}, pris sous une vision du biomasque."},
+      {"id": "epreuve-regard-apex", "pick": "apex", "condition": "eyeLevel", "reward": 160, "text": "Épreuve du regard : {label}, pris à hauteur d’yeux."},
+      {"id": "epreuve-regard-arme", "pick": "armed", "condition": "eyeLevel", "reward": 130, "text": "Épreuve du regard : {label}, pris à hauteur d’yeux."}
     ]
   },
   "bounties": {
-    "note": "six des douze primes de la fiche des missions (§4.1) : celles dont l’île, le lieu et la faction armée sont déjà dans les données et dont le lieu porte quelqu’un debout (le ponton de La Veuve, 10.4, est encore en eau peu profonde dans le monde généré). Le Prédicateur garde les valeurs de la chasse libre de Verdant ; les autres ont la même récompense et la même majoration (santé × 1,8, dégâts × 1,27 de leur type), à valider. Une prime tient une de ses zones par créneau de `stayHours` heures de jeu ; elle se tient à `placeMeters` du centre de la zone (le vaisseau se pose au centre) et elle est posée quand le chasseur arrive à moins de `spawnMeters` d’elle.",
+    "note": "sept des douze primes de la fiche des missions (§4.1) : celles dont l’île, le lieu et la faction armée sont déjà dans les données et dont le lieu porte quelqu’un debout (le ponton de La Veuve, 10.4, repose sur sa caye depuis le 12 décembre 2026). S’y ajoute Le Banni, un Bad Blood que le clan fait chasser dans les collines de Solana (MODE_THE_ISLES_20261121.md §13, « Chasse au Bad Blood ») : santé × 1,8 et dégâts × 1,27 de son type comme les autres, récompense au plafond des primes (400), seul, et il voit un chasseur camouflé par sa chaleur. Le Prédicateur garde les valeurs de la chasse libre de Verdant ; les autres ont la même récompense et la même majoration (santé × 1,8, dégâts × 1,27 de leur type), à valider. Une prime tient une de ses zones par créneau de `stayHours` heures de jeu ; elle se tient à `placeMeters` du centre de la zone (le vaisseau se pose au centre) et elle est posée quand le chasseur arrive à moins de `spawnMeters` d’elle.",
     "spawnMeters": 200,
     "stayHours": 6,
     "placeMeters": 45,
@@ -33,6 +41,8 @@
       {"id": "predicateur", "name": "Le Prédicateur", "island": "verdant", "type": "braconnier", "zones": ["9.4", "9.3", "9.5", "9.6"], "health": 180, "damage": 14, "escorts": 2, "reward": 300,
         "radio": ["« Le Seigneur a mis des bêtes sur cette île pour que l’homme les compte. Comptez-les, mes frères. »", "« La jungle a des yeux. Gardez vos lampes allumées et vos cartouches au sec. »"]},
       {"id": "freres-kade", "name": "Les Frères Kade", "island": "saltmarsh", "type": "contrebandier", "zones": ["12.2", "12.4", "12.1"], "health": 162, "damage": 13, "escorts": 1, "reward": 300},
+      {"id": "la-veuve", "name": "La Veuve", "island": "shallows", "type": "contrebandier", "zones": ["10.4"], "health": 162, "damage": 13, "escorts": 2, "reward": 300},
+      {"id": "le-banni", "name": "Le Banni", "island": "solana", "type": "bad-blood", "zones": ["11.3", "11.5", "11.2"], "health": 432, "damage": 25, "escorts": 0, "reward": 400, "outsider": true},
       {"id": "lourd", "name": "Lourd", "island": "redmesa", "type": "milice", "zones": ["1S.4", "1S.3"], "health": 198, "damage": 15, "escorts": 0, "reward": 300},
       {"id": "torres", "name": "Torres", "island": "tallgrass", "type": "chasseur", "zones": ["14.3", "14.1"], "health": 180, "damage": 18, "escorts": 2, "reward": 300},
       {"id": "nadia-brandt", "name": "Nadia Brandt", "island": "frost-isle", "type": "chasseur", "zones": ["13.3"], "health": 180, "damage": 18, "escorts": 0, "reward": 300},

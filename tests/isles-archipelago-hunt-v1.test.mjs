@@ -34,14 +34,16 @@ const memory = (initial = {}) => { const map = new Map(Object.entries(initial));
 
 test('the data: bounties are the named primes of the mission sheets, armed, on zones of their island, within the reward range of the economy', () => {
   const list = RULES.bounties.list;
-  assert.deepEqual(list.map(item => item.id), ['predicateur', 'freres-kade', 'lourd', 'torres', 'nadia-brandt', 'le-banquier']);
+  assert.deepEqual(list.map(item => item.id), ['predicateur', 'freres-kade', 'la-veuve', 'le-banni', 'lourd', 'torres', 'nadia-brandt', 'le-banquier']);
   assert.equal(new Set(list.map(item => item.name)).size, list.length);
   for (const bounty of list) {
     const base = LIVING.people.types[bounty.type];
     assert.ok(base?.armed && base.honor > 0, bounty.id + ' : une prime est une proie digne, donc armée');
     assert.ok(!base.provoked && !base.dog, bounty.id + ' : ni gardien d’arme ni chien');
     assert.ok(LIVING.people.islands[bounty.island], bounty.id + ' : île connue des humains');
-    assert.ok(LIVING.people.islands[bounty.island].factions.includes(bounty.type), bounty.id + ' : ' + bounty.type + ' est une faction de ' + bounty.island);
+    // An outsider (the Bad Blood) is no faction of its island: the daily contracts never designate its type.
+    assert.equal(!!bounty.outsider, !LIVING.people.islands[bounty.island].factions.includes(bounty.type), bounty.id + ' : ' + bounty.type + ' et les factions de ' + bounty.island);
+    if (bounty.outsider) assert.ok(Object.values(LIVING.people.islands).every(entry => !(entry.factions ?? []).includes(bounty.type)), bounty.id + ' : dans aucune faction');
     assert.ok(bounty.zones.length >= 1);
     for (const zone of bounty.zones) {
       assert.ok(zonesOf(bounty.island).includes(zone), bounty.id + ' : zone ' + zone + ' de ' + bounty.island);
@@ -104,7 +106,7 @@ test('on every island the contracts name worthy prey of that island: honoured fa
   for (const island of ISLANDS) {
     for (let day = 0; day < 6; day++) {
       const contracts = H.islesHuntContractsV1(RULES, SRC, island, SEED, day);
-      assert.ok(contracts.length <= FREE.contracts.perDay);
+      assert.ok(contracts.length <= FREE.contracts.perDay + (island === RULES.contracts.verdantIsland ? 0 : RULES.contracts.trialsPerDay));
       assert.equal(new Set(contracts.map(c => c.id)).size, contracts.length);
       if (contracts.length) withContracts++;
       for (const contract of contracts) {
@@ -422,3 +424,42 @@ test('with the people module: every bounty is placed in its zones of the real wo
     }
   }
 });
+
+test('trials of the mask: one more contract a day outside Verdant, asked through the biomask or at eye level, within the reward range', () => {
+  const TRIALS = ['masked', 'eyeLevel'];
+  assert.equal(RULES.contracts.trialsPerDay, 1);
+  assert.ok(RULES.contracts.trials.length >= 2);
+  for (const template of RULES.contracts.trials) {
+    assert.ok(TRIALS.includes(template.condition), template.id);
+    assert.ok(['apex', 'game', 'armed'].includes(template.pick));
+    assert.ok(template.reward >= 50 && template.reward <= 200);
+    assert.ok(template.text.includes('{label}'));
+    assert.ok(!RULES.contracts.templates.some(t => t.id === template.id), 'identifiant propre : ' + template.id);
+  }
+  assert.ok(H.islesHuntContractsV1(RULES, SRC, 'verdant', SEED, 0).every(c => !TRIALS.includes(c.condition)), 'Verdant garde les contrats de son autel');
+  const seen = new Set();
+  for (let day = 0; day < 12; day++) {
+    const contracts = H.islesHuntContractsV1(RULES, SRC, 'tallgrass', SEED, day), trials = contracts.filter(c => TRIALS.includes(c.condition));
+    assert.equal(trials.length, 1, 'jour ' + day);
+    assert.equal(contracts.length - trials.length, FREE.contracts.perDay, 'les contrats ordinaires gardent leur nombre');
+    assert.equal(contracts[contracts.length - 1], trials[0], 'l’épreuve est lue en dernier');
+    seen.add(trials[0].condition);
+  }
+  assert.equal(seen.size, 2, 'les deux épreuves reviennent au fil des jours');
+  // Without trials in the data, the contracts are those of before.
+  const plain = {...RULES, contracts: {...RULES.contracts, trials: undefined, trialsPerDay: undefined}};
+  assert.deepEqual(H.islesHuntContractsV1(plain, SRC, 'tallgrass', SEED, 0), H.islesHuntContractsV1(RULES, SRC, 'tallgrass', SEED, 0).slice(0, FREE.contracts.perDay));
+});
+
+test('a trial is met only through the mask or at eye level; a kill that says nothing about them does not count', () => {
+  const contract = condition => ({condition});
+  assert.equal(H.islesHuntConditionMetV1(contract('masked'), kill('lion', {masked: true})), true);
+  assert.equal(H.islesHuntConditionMetV1(contract('masked'), kill('lion', {eyeLevel: true})), false);
+  assert.equal(H.islesHuntConditionMetV1(contract('masked'), kill('lion')), false);
+  assert.equal(H.islesHuntConditionMetV1(contract('eyeLevel'), kill('lion', {eyeLevel: true})), true);
+  assert.equal(H.islesHuntConditionMetV1(contract('eyeLevel'), kill('lion', {masked: true})), false);
+  const read = readBoard('tallgrass'), trial = read.contracts[read.contracts.length - 1];
+  assert.equal(H.islesHuntKillV1(RULES, SRC, read.board, kill(trial.target)).honor, 0);
+  assert.equal(H.islesHuntKillV1(RULES, SRC, read.board, kill(trial.target, {masked: true, eyeLevel: true})).honor, trial.reward);
+});
+

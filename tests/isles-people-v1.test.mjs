@@ -217,7 +217,15 @@ test('120 s around Midtown: at most 36 people, all of them on ground they can wa
     assert.ok(state.alert.level >= 0 && state.alert.level <= rules.alert.max && Number.isFinite(state.alert.quiet));
   });
   assert.ok(most > 10 && everybody.size > most, most + ' à la fois, ' + everybody.size + ' en tout');
-  assert.ok(highest >= 2 && first.events.filter(event => event.type === 'report').length > rises.length, 'un chasseur à découvert en ville est signalé par plusieurs personnes');
+  assert.ok(highest >= 1 && first.events.filter(event => event.type === 'report').length > rises.length, 'un chasseur à découvert en ville est signalé par plusieurs personnes');
+  // How far the alert climbs depends on who happens to stand where: over six other draws of the crowd, most reach level 2.
+  let climbed = 0;
+  for (let draw = 1; draw <= 6; draw++) {
+    let top = 0;
+    run(F.createIslesPeopleV1(SEED + draw), 120, playerAt, NOON, CLEAR, state => { top = Math.max(top, state.alert.level); });
+    if (top >= 2) climbed++;
+  }
+  assert.ok(climbed >= 4, climbed + ' tirages sur 6 atteignent le niveau 2');
   // Whoever reports, the alert rises one level at most every 8 s.
   for (let i = 1; i < rises.length; i++) assert.ok(rises[i] - rises[i - 1] >= T.raiseSeconds - STEP - 1e-6, 'montées à ' + rises[i - 1].toFixed(1) + ' s et ' + rises[i].toFixed(1) + ' s');
   const view = F.islesPeopleViewV1(first.state);
@@ -577,4 +585,54 @@ test('a death from another hunter of the room: the person is dead here too, with
   assert.equal(F.islesPeopleAlertV1(dead).level, F.islesPeopleAlertV1(state).level);
   assert.equal(F.islesPeopleRemoteDeathV1(dead, 'mp:test'), dead);
   assert.ok('far:1' in F.islesPeopleRemoteDeathV1(state, 'far:1').killed);
+});
+
+test('people on foot keep off the traffic: nobody starts on a carriageway, and a calm minute in Midtown leaves the strollers on the pavements', () => {
+  const midtown = siteOf('4.3'), CALM_SECONDS = 60, STRAY_SHARE = 0.03;
+  const onRoad = at => F.islesCarriagewayV1(world.map, Math.floor(at.x / TILE), Math.floor(at.z / TILE));
+  for (const id of ['4.3', '2.4']) {
+    const members = membersAround(siteOf(id), 200, NOON);
+    assert.ok(members.length > 10, id + ' : ' + members.length + ' personnes');
+    for (const member of members) assert.ok(!onRoad(member), id + ' : ' + member.id + ' démarre sur la chaussée');
+  }
+  // The hunter stays cloaked and still: nobody is alarmed, everybody strolls.
+  let seen = 0, strays = 0, walked = 0;
+  run(F.createIslesPeopleV1(SEED), CALM_SECONDS, () => hidden(midtown.x, midtown.z), NOON, CLEAR, state => {
+    for (const person of state.people) {
+      if (person.aboard || (person.state !== 'idle' && person.state !== 'walk')) continue;
+      seen++; if (onRoad(person)) strays++; if (person.state === 'walk') walked++;
+    }
+  });
+  assert.ok(seen > 1000 && walked > 100, seen + ' relevés, ' + walked + ' en marche');
+  if (process.env.ISLES_DEBUG) console.log('strays', strays, 'seen', seen, 'walked', walked);
+  assert.ok(strays <= seen * STRAY_SHARE, strays + ' relevés sur la chaussée sur ' + seen);
+});
+
+test('a crossing can be walked from pavement to pavement: its bare tiles between the stripes are not traffic ground', () => {
+  const midtown = siteOf('4.3'), SPAN = 60, cx = Math.floor(midtown.x / TILE), cz = Math.floor(midtown.z / TILE);
+  const mark = (tx, tz) => world.tileAt(tx, tz).mark;
+  let crossings = 0, bare = 0, lanes = 0;
+  for (let tz = cz - SPAN; tz <= cz + SPAN; tz++) for (let tx = cx - SPAN; tx <= cx + SPAN; tx++) {
+    if (mark(tx, tz) !== 2) continue;
+    // Follow the crossing along each axis from this stripe until the pavement: no tile of it stops a walker.
+    for (const [dx, dz] of [[1, 0], [0, 1]]) {
+      if (mark(tx - dx, tz - dz) !== 1) continue;
+      let length = 0, walkable = true, bareHere = 0;
+      while (mark(tx + dx * length, tz + dz * length) === 2 || mark(tx + dx * length, tz + dz * length) === 3) {
+        if (mark(tx + dx * length, tz + dz * length) === 3) bareHere++;
+        if (F.islesCarriagewayV1(world.map, tx + dx * length, tz + dz * length)) walkable = false;
+        if (++length > 20) break;
+      }
+      if (length > 20 || mark(tx + dx * length, tz + dz * length) !== 1 || !bareHere) continue;
+      crossings++; bare += bareHere;
+      assert.ok(walkable, 'passage en ' + tx + ',' + tz + ' : une tuile nue arrête le piéton');
+    }
+  }
+  assert.ok(crossings > 4 && bare > crossings, crossings + ' passages, ' + bare + ' tuiles nues');
+  // The lanes away from a crossing stay traffic ground.
+  for (let tz = cz - SPAN; tz <= cz + SPAN; tz++) for (let tx = cx - SPAN; tx <= cx + SPAN; tx++)
+    if (mark(tx, tz) === 3 && ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => mark(tx + dx, tz + dz) === 2)) {
+      lanes++; assert.ok(F.islesCarriagewayV1(world.map, tx, tz), 'chaussée en ' + tx + ',' + tz);
+    }
+  assert.ok(lanes > 100, lanes + ' tuiles de chaussée');
 });

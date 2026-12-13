@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "sites": [
+    {
+      "id": "7.1",
+      "label": "La lande",
+      "island": "Highland Isle",
+      "people": 15,
+      "animals": 19,
+      "vehicles": 0,
+      "weather": {
+        "type": "clair",
+        "label": "temps clair",
+        "cloakDrain": 1.5279999999999951,
+        "humanSight": 0.8240000000000016,
+        "thermalContrast": 1.1319999999999988,
+        "noiseCover": 0.26399999999999757,
+        "moveFactor": 1,
+        "fog": 0.21999999999999797,
+        "cloakFlicker": false,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.1200000000000081,
+        "nextChangeHours": 15
+      },
+      "closeUps": {
+        "zebre": null,
+        "phacochere": null,
+        "renne": null,
+        "renard-arctique": null,
+        "poney-des-landes": {
+          "x": 37783,
+          "z": 8240,
+          "state": "idle"
+        },
+        "tapir": null,
+        "ragondin": null,
+        "barracuda": null,
+        "raie": null,
+        "mouton": null
+      }
+    },
+    {
+      "id": "9.3",
+      "label": "Le fleuve",
+      "island": "Verdant",
+      "people": 1,
+      "animals": 27,
+      "vehicles": 0,
+      "weather": {
+        "type": "orage",
+        "label": "orage",
+        "cloakDrain": 1.1639999999999873,
+        "humanSight": 0.9521666666666704,
+        "thermalContrast": 1.0273333333333312,
+        "noiseCover": 0.09566666666665924,
+        "moveFactor": 0.9931666666666672,
+        "fog": 0.05466666666666242,
+        "cloakFlicker": true,
+        "lightning": true,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.13666666666665606,
+        "nextChangeHours": 15
+      },
+      "closeUps": {
+        "zebre": null,
+        "phacochere": null,
+        "renne": null,
+        "renard-arctique": null,
+        "poney-des-landes": null,
+        "tapir": null,
+        "ragondin": null,
+        "barracuda": null,
+        "raie": null,
+        "mouton": null
+      }
+    },
+    {
+      "id": "11.2",
+      "label": "Les terrasses",
+      "island": "Solana",
+      "people": 13,
+      "animals": 40,
+      "vehicles": 0,
+      "weather": {
+        "type": "pluie",
+        "label": "pluie",
+        "cloakDrain": 1.0844999999999956,
+        "humanSight": 0.9718333333333348,
+        "thermalContrast": 1.021124999999999,
+        "noiseCover": 0.04224999999999781,
+        "moveFactor": 1,
+        "fog": 0.03520833333333151,
+        "cloakFlicker": true,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.14083333333332604,
+        "nextChangeHours": 15
+      },
+      "closeUps": {
+        "zebre": null,
+        "phacochere": null,
+        "renne": null,
+        "renard-arctique": null,
+        "poney-des-landes": null,
+        "tapir": null,
+        "ragondin": null,
+        "barracuda": null,
+        "raie": null,
+        "mouton": {
+          "x": 26612,
+          "z": 23519,
+          "state": "idle"
+        }
+      }
+    },
+    {
+      "id": "12.1",
+      "label": "Les bayous",
+      "island": "Saltmarsh",
+      "people": 1,
+      "animals": 13,
+      "vehicles": 0,
+      "weather": {
+        "type": "orage",
+        "label": "orage",
+        "cloakDrain": 1.1859999999999844,
+        "humanSight": 0.9457500000000045,
+        "thermalContrast": 1.0309999999999975,
+        "noiseCover": 0.10849999999999084,
+        "moveFactor": 0.9922500000000006,
+        "fog": 0.061999999999994775,
+        "cloakFlicker": true,
+        "lightning": true,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.15499999999998693,
+        "nextChangeHours": 15
+      },
+      "closeUps": {
+        "zebre": null,
+        "phacochere": null,
+        "renne": null,
+        "renard-arctique": null,
+        "poney-des-landes": null,
+        "tapir": null,
+        "ragondin": null,
+        "barracuda": null,
+        "raie": null,
+        "mouton": null
+      }
+    },
+    {
+      "id": "13.3",
+      "label": "Le glacier",
+      "island": "Frost Isle",
+      "people": 10,
+      "animals": 15,
+      "vehicles": 0,
+      "weather": {
+        "type": "neige",
+        "label": "neige",
+        "cloakDrain": 1.2,
+        "humanSight": 0.75,
+        "thermalContrast": 1.5,
+        "noiseCover": 0.2,
+        "moveFactor": 0.9,
+        "fog": 0.35,
+        "cloakFlicker": false,
+        "lightning": false,
+        "tracks": true,
+        "stopsTransports": [],
+        "blend": 0.14916666666665535,
+        "nextChangeHours": 15
+      },
+      "closeUps": {
+        "zebre": null,
+        "phacochere": null,
+        "renne": null,
+        "renard-arctique": null,
+        "poney-des-landes": null,
+        "tapir": null,
+        "ragondin": null,
+        "barracuda": null,
+        "raie": null,
+        "mouton": null
+      }
+    },
+    {
+      "id": "14.4",
+      "label": "Le point d’eau",
+      "island": "Tallgrass",
+      "people": 2,
+      "animals": 26,
+      "vehicles": 1,
+      "weather": {
+        "type": "clair",
+        "label": "temps clair",
+        "cloakDrain": 1,
+        "humanSight": 1,
+        "thermalContrast": 1,
+        "noiseCover": 0,
+        "moveFactor": 1,
+        "fog": 0,
+        "cloakFlicker": false,
+        "lightning": false,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.1399999999999899,
+        "nextChangeHours": 15
+      },
+      "closeUps": {
+        "zebre": {
+          "x": 14010,
+          "z": 39585,
+          "state": "idle"
+        },
+        "phacochere": {
+          "x": 14144,
+          "z": 39432,
+          "state": "idle"
+        },
+        "renne": null,
+        "renard-arctique": null,
+        "poney-des-landes": null,
+        "tapir": null,
+        "ragondin": null,
+        "barracuda": null,
+        "raie": null,
+        "mouton": null
+      }
+    },
+    {
+      "id": "10.4",
+      "label": "Le ponton des trafiquants",
+      "island": "The Shallows",
+      "people": 11,
+      "animals": 1,
+      "vehicles": 0,
+      "weather": {
+        "type": "orage",
+        "label": "orage",
+        "cloakDrain": 1.1439999999999906,
+        "humanSight": 0.9580000000000027,
+        "thermalContrast": 1.0239999999999985,
+        "noiseCover": 0.08399999999999447,
+        "moveFactor": 0.9940000000000004,
+        "fog": 0.04799999999999685,
+        "cloakFlicker": true,
+        "lightning": true,
+        "tracks": false,
+        "stopsTransports": [],
+        "blend": 0.11999999999999211,
+        "nextChangeHours": 15
+      },
+      "closeUps": {
+        "zebre": null,
+        "phacochere": null,
+        "renne": null,
+        "renard-arctique": null,
+        "poney-des-landes": null,
+        "tapir": null,
+        "ragondin": null,
+        "barracuda": null,
+        "raie": null,
+        "mouton": null
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "review-7.1.png",
+      "sha256": "cb9f676871b84a7c630284506c23d1554f20dfd8abf9418d35bf870828c74cbb"
+    },
+    {
+      "file": "review-7.1-poney-des-landes.png",
+      "sha256": "1385d182a6d114993d5d29d6f2ea5a5fe2c473da968906d756fa7f6303212b17"
+    },
+    {
+      "file": "review-9.3.png",
+      "sha256": "88b870702d43d9cdcb2a9b6b08b729741af5202b05bf1cf0bf81b8bf3d787621"
+    },
+    {
+      "file": "review-11.2.png",
+      "sha256": "f65a39e87efe6d3c97b8757b15c5f353a9136bafc2f88e1e049973f3ab5f3c2f"
+    },
+    {
+      "file": "review-11.2-mouton.png",
+      "sha256": "452f6355e399ac1ebc2e3e8601c4581e37c71f6aaade6223fa3f8c1a97c58bf4"
+    },
+    {
+      "file": "review-12.1.png",
+      "sha256": "1babcd54debca13ab686eac365344eeba61b3a53f427bb526c599d82f8de8e76"
+    },
+    {
+      "file": "review-13.3.png",
+      "sha256": "6055258c6a057151c2cb559439e2fdd43b89f14a5226534a9154d390feeefbda"
+    },
+    {
+      "file": "review-14.4.png",
+      "sha256": "1da56693db8c61f96e3d5ffe829f904ddd275c16eb27b19210efbc3dcd0b5686"
+    },
+    {
+      "file": "review-14.4-zebre.png",
+      "sha256": "f4d9805501dfb89b750c1e02d79c8cbbdb5820d88f0cfdf78c1a7e29d0d8d06c"
+    },
+    {
+      "file": "review-14.4-phacochere.png",
+      "sha256": "623ccea674a162f77fb1446eca5d6122bfba9a0c0ab9f3e34ac16b2ad8fd60b2"
+    },
+    {
+      "file": "review-10.4.png",
+      "sha256": "b5b34949290f2484da86dad5db11311e3f913ecdcefedf5424b267fe41df759d"
+    }
+  ],
+  "errors": []
+}

@@ -24,7 +24,7 @@ const OWNER = "2026-12-01T10:00:00.000Z", NOW = "2026-12-09T12:00:00.000Z";
 const clone = value => JSON.parse(JSON.stringify(value));
 function adult() {
   const save = saves.defaultSave(OWNER);
-  save.profile = { ...save.profile, rankId: "blooded", acquiredRankIdV166: "blooded", honor: 5000 };
+  save.profile = { ...save.profile, rankId: "elder", acquiredRankIdV166: "elder", honor: 12500 };
   save.statistics = { ...save.statistics, missionsCompleted: 3 };
   return save;
 }

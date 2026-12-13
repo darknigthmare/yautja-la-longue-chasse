@@ -397,9 +397,39 @@ Lecture des colonnes :
 | mouettes | oiseau | 0 | 6 | 0 | 10 | fuit | 5 à 20 | jour | Solana, Calder, Eastbank, Steelwater | — |
 | fauve échappé du zoo | apex | 25 | 160 | 22 | 7,5 | chasseur | 1 | nuit | Eastbank | seulement si un enclos a été ouvert |
 | lézard des laves | petit gibier | 2 | 25 | 4 | 5 | fuit | 1 à 4 | jour | Ember | — |
+| rennes | gros gibier | 0 | 90 | 0 | 8,5 | fuit | 6 à 14 | jour | Frost Isle | harde de la toundra ; proie du loup arctique |
+| renard arctique | petit gibier | 0 | 18 | 0 | 7 | fuit | 1 à 2 | jour et nuit | Frost Isle | suit l'ours polaire de loin pour ses restes |
+| poneys des landes | gros gibier | 0 | 100 | 6 | 8 | fuit | 3 à 7 | jour | Highland Isle | à demi sauvages sur la lande |
+| zèbres | gros gibier | 0 | 95 | 8 | 9,5 | fuit | 6 à 16 | jour | Tallgrass | avec les antilopes autour du point d'eau ; proie du lion |
+| phacochères | gros gibier | 4 | 60 | 10 | 8 | charge blessé | 2 à 5 | jour | Tallgrass | proie de la hyène |
+| tapir | gros gibier | 0 | 130 | 6 | 6 | fuit | 1 à 2 | nuit | Verdant | au bord du fleuve ; nage ; proie du jaguar |
+| ragondins | petit gibier | 0 | 12 | 0 | 4 | fuit | 2 à 6 | aube et crépuscule | Saltmarsh | dans les bayous ; nage |
+| chats errants | nuisible | 0 | 8 | 0 | 6 | fuit | 1 à 3 | nuit | Grayhaven, Solana, Calder, Eastbank, Steelwater | dans les ruelles, derrière les rats |
+| écureuils | petit gibier | 0 | 4 | 0 | 6 | fuit | 1 à 3 | jour | Hollowpine, Calder | dans les parcs et les sous-bois |
+| lapins | petit gibier | 0 | 6 | 0 | 7,5 | fuit | 2 à 6 | aube et crépuscule | Hollowpine, Highland Isle, Solana | au bord des champs et des landes ; proie du lynx |
+| canards | oiseau | 0 | 6 | 0 | 8 | fuit | 3 à 8 | jour | Hollowpine, Calder, Eastbank, Saltmarsh | sur les lacs, les bassins et les bayous |
+| flamants roses | oiseau | 0 | 10 | 0 | 8 | fuit | 6 à 14 | jour | Tallgrass, Saltmarsh, Shallows | dans les eaux basses |
+| pélicans | oiseau | 0 | 12 | 0 | 8,5 | fuit | 2 à 6 | jour | Saltmarsh, Halcyon Cay, Shallows | au-dessus des quais et des lagons |
+| macareux | oiseau | 0 | 5 | 0 | 9 | fuit | 4 à 12 | jour | Frost Isle, Highland Isle | nichent dans les falaises du nord |
+| chouette | oiseau | 0 | 6 | 0 | 8 | fuit | 1 | nuit | Hollowpine, Grayhaven | chasse la nuit au-dessus des bois et des ruines |
+| toucans | oiseau | 0 | 6 | 0 | 9 | fuit | 2 à 5 | jour | Verdant | dans la canopée de Verdant |
+| chauves-souris | oiseau | 0 | 3 | 0 | 9 | fuit | 6 à 16 | nuit | Redmesa, Ember, Verdant | sortent des grottes à la tombée du jour |
+| iguanes | petit gibier | 0 | 10 | 0 | 3,5 | fuit | 1 à 4 | jour | Ember | au soleil sur les rochers |
+| tatou | petit gibier | 0 | 14 | 0 | 3,5 | fuit | 1 à 2 | nuit | Redmesa | fouille le sol sec de Redmesa |
+| crabes | petit gibier | 0 | 3 | 0 | 2,5 | fuit | 3 à 9 | jour et nuit | Ember, Halcyon Cay, Shallows | sur les plages et les récifs découverts |
+| vaches | bétail | 0 | 110 | 0 | 4 | fuit | 4 à 10 | jour | Hollowpine, Highland Isle | dans les prés des fermes |
+| gnous | gros gibier | 0 | 100 | 8 | 9 | fuit | 8 à 18 | jour | Tallgrass | grand troupeau qui tourne dans la savane ; proie du lion et de la hyène |
+| lynx | prédateur | 8 | 55 | 10 | 8 | chasseur | 1 | nuit | Hollowpine | chasse le lapin à l'affût dans les bois de Hollowpine |
+| dauphins | gros gibier | 0 | 90 | 0 | 10 | fuit | 3 à 8 | jour | Halcyon Cay, Shallows | en bande au large des cayes |
 | chèvre sauvage | gros gibier | 4 | 45 | 6 | 7,5 | fuit | 3 à 7 | jour | Ember | — |
 
 **Révision du 28 novembre (décision du propriétaire : l'ancien texte gagne).** Dix espèces déjà écrites dans le [mode](MODE_THE_ISLES_20261121.md), section 9.2, et dans la [fiche des zones](ISLES_ARCHIPEL_ZONES_20261128.md) rejoignent les données : guépard, python, panthère des marais, élan, crocodile marin, raie, barracudas, harpie féroce, chevaux sauvages, renard. Le puma redevient l'apex de Redmesa, l'ours brun et le renard reviennent sur le plateau de Grayhaven, le loup sur Solana. Le métro noyé d'Ashgrove reste une ruine sans rame : la règle « pas de métro hors de Calder » vise le métro en service.
+
+**Révision du 12 décembre (demande du propriétaire : plus de faune, de gens et de détails cohérents).** Sept espèces rejoignent les îles les moins peuplées : rennes et renard arctique (Frost Isle), poneys des landes (Highland Isle), zèbres et phacochères (Tallgrass), tapir (Verdant), ragondins (Saltmarsh). Aucune n'est un apex : la règle « un apex par île sauvage » tient. Des espèces déjà écrites gagnent d'autres îles où elles sont chez elles : renard et corbeau à Hollowpine, phoque et renard à Highland Isle, mouton et renard à Solana, corbeau à Calder, Eastbank, Steelwater et Redmesa, aigle à Redmesa, tortue marine et requin de récif autour d'Ember, tortue à Saltmarsh, mouettes à Halcyon Cay. L'habitat se lit maintenant dans les données (`habitat`, `swims`) : les barracudas et la raie restent dans l'eau, le crocodile marin, le python, le tapir et le ragondin tiennent les berges et nagent. Avant, les quatre premiers naissaient sur la terre ferme.
+
+**Seconde révision du 12 décembre (demande du propriétaire : « continue à ajouter des variétés de PNJ, d'animaux »).** Dix-sept espèces communes rejoignent les îles : chats errants, écureuils, lapins, canards, flamants roses, pélicans, macareux, chouette, toucans, chauves-souris, iguanes, tatou, crabes, vaches, gnous, lynx et dauphins. Aucune n'est un apex. Seul le lynx (prédateur, honneur 8) est une proie digne ; les autres fuient et ne rapportent rien. Le gnou migre avec les zèbres et les antilopes et sert de proie au lion et à la hyène ; le lynx chasse le lapin et l'écureuil. Vaches, gnous, lynx et dauphins empruntent un modèle existant (buffle, jaguar, requin) avec leur taille et leur robe ; les autres sont en volumes simples.
+
+**Habitants (même révision).** Dix-huit métiers civils rejoignent les tables de lieux (`people.types`, `people.stamps`) : joggeur, livreur, facteur, infirmier, pompier, serveur, commerçant, musicien de rue, éboueur (la nuit en ville), enseignant (école), jardinier (parcs, banlieue, manoir), plaisancier (marina, lac, port de pêche), surfeur et maître-nageur (plage, parc aquatique), mécanicien (zone industrielle, port, circuit), photographe (zoo, foire, lac, amphithéâtre), prêtre (église), apiculteur (ferme). Tous sont désarmés : les frapper est une faute, comme pour tout civil. Chacun a sa tenue (`islesLivingLookV1.json`).
 
 ### 7.2 Un apex par climat
 
@@ -446,16 +476,17 @@ Certaines bêtes ne rapportent rien mais changent la chasse : elles donnent l'al
 
 | Prédateur | Proies |
 | --- | --- |
-| lion | antilope, buffle |
-| hyène | antilope |
+| lion | antilope, buffle, zèbre, gnou |
+| hyène | antilope, phacochère, gnou |
 | guépard | antilope |
 | loup | cerf, chèvre |
-| loup arctique | phoque |
+| loup arctique | phoque, renne |
 | ours polaire | phoque, morse |
 | ours brun | cerf, sanglier |
 | jaguar | singe, sanglier |
 | requin | raie, tortue |
 | chien errant | rat |
+| lynx | lapin, écureuil |
 
 **Migration.** Les troupeaux ne restent pas au même endroit. Le centre autour duquel ils broutent tourne lentement sur un cercle, en un tour toutes les 48 heures de jeu. Chaque troupeau a sa phase, tirée de son nom. Rayon du cercle : antilope 900 m, cheval sauvage 800 m, buffle 700 m, cerf des landes 500 m, cerf 400 m, mouflon 300 m. Les autres espèces gardent leur place.
 
@@ -752,6 +783,7 @@ Les îlots n'ont pas encore d'entrée dans les données du monde vivant. Deux li
 | Espèces | oui, section 7 | oui, `species` et `islands.*.fauna` | **fait** (`islesFaunaV1.ts`) : 53 espèces réparties par île et par habitat, activité selon l'heure, fuite, charge, traque, meute, embuscade ; lames et plasma, honneur par espèce ; trophées (`islesTrophyV1.ts`) : T maintenu 4 s près d'un animal ou d'un adversaire armé abattu, rapporté vivant à un repaire pour + 20 % d'honneur et gardé dans le profil des Îles, perdu sur place à la mort et repris au contact |
 | Flore et couvert | oui, section 8 | oui, `flora` et `islands.*.flora` | **fait en partie** : pins, feuillus, palmiers, cactus, arbres brûlés, roseaux, cultures, hautes herbes, géants de la canopée ; palétuviers, cyprès, oliviers et acacias n'ont pas encore de forme propre |
 | Bâtiments et props par île | oui, section 9 | oui, `islands.*.buildings` et `islands.*.props` | **fait** : chaque île a ses lieux nommés (voir ci-dessous) et ses props en volumes simples (`islesPropsV1.ts`, clé `props`) : voitures, lampadaires, barils, tentes, barques, bottes de foin, conteneurs, épaves, termitières… ; un prop ne bloque jamais le passage et n'est jamais posé sur une voie de transport |
+| Objets par type de lieu | oui, section 9 | oui, `props.stamps`, `props.walk`, `props.placeShare` | **fait (12 déc.)** : 48 types de lieux ont leur liste (`zone` sur le sol du lieu, `road` sur sa chaussée, `walk` sur ses trottoirs) : une école a ses cars, ses jeux, son but et son mât ; une ferme ses tracteurs, abreuvoirs, ruches et son épouvantail ; un port ses conteneurs, palettes et chariots. Trois fois sur quatre l'objet vient de la liste du lieu, sinon de celle de l'île. En ville et en bourg, la rue a une chaussée d'asphalte, des trottoirs, des passages piétons aux carrefours, un feu à chaque angle, puis lampadaires, arbres de rue, bornes à incendie, bancs, boîtes aux lettres et abribus ; les véhicules restent sur la chaussée et rien n'est posé sur un passage. Le sol pavé d'un lieu sans grille de rues (foire, port, quai, parking) est sa place : il reçoit les objets du lieu, pas seulement des véhicules. Une île marquée `ownOnly` (Grayhaven, ville abandonnée) garde ses seuls objets. Les objets gardent leurs distances : jamais deux sur des tuiles voisines, rien à moins de deux tuiles d'un objet long (car, camion, conteneur, barque). Chaque objet est posé comme dans la vie (`props.facing`) : un véhicule se gare contre un trottoir, parallèle à la rue, trottoir à sa droite, jamais dans un carrefour ; abribus, bancs, boîtes aux lettres et étals font face à la chaussée ; lampadaires, bornes, arbres de rue et panneaux tiennent le bord du trottoir ; un feu par coin, tourné vers les conducteurs qui arrivent ; le long d'une route, les lampadaires forment une seule ligne d'un seul côté, à pas régulier ; transats et barques regardent l'eau ; loin d'une rue, un banc ou un étal tourne le dos au mur voisin et une benne ou un conteneur le longe ; tombes et panneaux solaires sont tous dans le même sens. 77 objets, chacun dessiné en volumes composés (`PROP_SHAPES`) |
 | Répartition par zone | oui, section 9 (proposé) | non : les données sont par île | **à faire** : le code place la faune par île et par habitat, pas par zone |
 | Îlots et plateformes | en partie, section 9.16 | non | **fait** : plateformes sur pilotis, prison de Blackrock, Ironhook (base, chantier naval, laboratoire d'ARGOS, piste) |
 | Modèles 3D pour l'essentiel | oui, ci-contre | oui, champ `model` des véhicules, `speciesModels` et `app/game/data/islesModelsV1.json` | **fait** : 18 modèles (12 véhicules, 6 animaux) dans `art-source/isles-meshy-20261128b/`, 600 crédits ; les autres espèces empruntent le modèle le plus proche (`speciesModels`), le reste est en volumes |

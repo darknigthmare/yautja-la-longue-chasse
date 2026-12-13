@@ -1,7 +1,8 @@
 import type { HunterAppearance, HunterBodyMorphId, HunterBodyBuildIdV180, HunterMorphologyProfileIdV185 } from '../types';
 import type { OriginIdV151 } from './originsV151';
 
-/** Original upbringing settlements of this campaign. A sourced appearance is not
+/** Original upbringing settlements of this campaign. A home (foyer) is a place of
+ * upbringing, not a clan: its name never doubles a clan of the Bible or a foreign clan. A sourced appearance is not
  * proof of a canon birthplace, caste, inherited crime, biological sex or age. */
 export const BIRTH_CLAN_IDS_V2 = ['canopy', 'arid', 'basalt', 'crags', 'cavern', 'marsh'] as const;
 export type BirthClanIdV2 = typeof BIRTH_CLAN_IDS_V2[number];
@@ -32,7 +33,7 @@ export const BIRTH_CLANS_V2: readonly BirthClanV2[] = [
     preparation: 'Fermer la conduite de vapeur', prepared: 'La conduite est fermée ; les terrasses sont praticables.', barrier: 'La vapeur bloque les terrasses : ferme la vanne près du premier appui.',
     cycle: ['Vapeur contenue', 'Vapeur contenue', 'Vapeur contenue', 'Vapeur contenue'],
     objects: ['Chariot d’exercice', 'Contrepoids de pierre', 'Atelier du retour'], gestures: ['Répartir la charge sur le chariot', 'Équilibrer le contrepoids', 'Rendre le matériel à l’atelier'] }),
-  clan({ id: 'crags', name: 'Veilleurs des Crêtes', place: 'Le col des pierres suspendues', lineage: 'Foyer des crêtes',
+  clan({ id: 'crags', name: 'Guetteurs du Col', place: 'Le col des pierres suspendues', lineage: 'Foyer des crêtes',
     atmosphere: 'Le pont du col remue au vent. L’ancrage de sécurité doit être attaché, puis le passage attend que les fanions retombent.',
     palette: ['#263340', '#748b94', '#d1d6b7'], heights: [434, 416, 398, 384, 388, 376, 393, 412, 412], featureX: 3, gateX: 3, timed: true,
     preparation: 'Attacher la longe au pont', prepared: 'La longe est attachée. Les fanions indiquent quand le vent retombe.', barrier: 'La longe est encore libre au départ du pont.',

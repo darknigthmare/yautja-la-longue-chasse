@@ -389,3 +389,43 @@ test('weather: animals also see a shimmering cloak from further away, never furt
   const open = F.islesFaunaSightV1(animal, clock, {humanSight: 1, noiseCover: 0}, {cloaked: false, moving: false}, false);
   assert.ok(wet > dry && wet <= open, dry + ' → ' + wet + ' m (à découvert ' + open + ' m)');
 });
+
+test('a species says in the data where it lives: fish stay in the sea, big reptiles hold the banks and swim', () => {
+  for (const id of ['barracuda', 'raie']) {
+    const profile = profileOf(id);
+    assert.equal(profile.habitat, 'sea', id);
+    assert.equal(profile.waterOnly, true, id);
+    assert.equal(profile.swims, true, id);
+  }
+  for (const id of ['crocodile-marin', 'python', 'ragondin']) {
+    const profile = profileOf(id);
+    assert.equal(profile.habitat, 'bank', id);
+    assert.equal(profile.swims, true, id);
+  }
+  // The table of the module still answers for a species the data says nothing about.
+  assert.equal(F.islesFaunaProfileV1('requin', {...rules.species.requin, habitat: undefined, swims: undefined}).habitat, 'sea');
+  assert.equal(F.islesFaunaProfileV1('inconnu', {...rules.species.cerf, habitat: 'nulle-part'}).habitat, 'land');
+});
+
+test('every species of an island list has a model or a simple shape, and every prey of the predation table exists', async () => {
+  const look = JSON.parse(await readFile('app/game/data/islesLivingLookV1.json', 'utf8'));
+  for (const [island, entry] of Object.entries(rules.islands)) for (const id of entry.fauna) {
+    assert.ok(rules.speciesModels.models[id] || look.animals.species[id]?.shape, id + ' (' + island + ') : ni modèle ni silhouette');
+  }
+  for (const [predator, preys] of Object.entries(rules.predation.preys)) for (const id of [predator, ...preys]) assert.ok(rules.species[id], id);
+  for (const id of Object.keys(rules.migration.meters)) assert.ok(rules.species[id], id);
+});
+
+test('the wild keeps its distance from the places of people: no herd starts inside a camp, a ranch or a lodge', () => {
+  const peopled = world.sites.filter(site => site.stamp !== 'none');
+  let wild = 0;
+  for (const island of ['tallgrass', 'hollowpine']) for (const cell of boxCells(island, 1)) for (const group of F.islesFaunaCellV1(rules, world, cell.cx, cell.cz, SEED, NOON)) {
+    const profile = profileOf(group.species);
+    if (profile.tolerated || profile.habitat === 'livestock' || profile.habitat === 'settled' || profile.habitat === 'sea') continue;
+    wild++;
+    // The first member stands on the anchor of its group.
+    const anchor = group.members[0];
+    for (const site of peopled) assert.ok(far(anchor, site) >= T.wildSiteMeters - TILE, group.species + ' à ' + Math.round(far(anchor, site)) + ' m de ' + site.id);
+  }
+  assert.ok(wild > 20, wild + ' groupes sauvages');
+});

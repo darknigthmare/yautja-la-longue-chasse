@@ -16,7 +16,7 @@ import Panel from './app/game/ApprenticeMentorshipPanelV2';
 import {actApprenticeMentorshipV2} from './app/game/systems/apprenticeMentorshipV2';
 import {APPRENTICE_MISSION_IDS_V2} from './app/game/systems/apprenticeRosterV2';
 const base={createdAt:'2026-12-01T10:00:00.000Z',updatedAt:'2026-12-09T12:00:00.000Z',prologue:null,
-profile:{hunterName:'Mentor de recette',rankId:'blooded',acquiredRankIdV166:'blooded',honor:1500,clanMarks:0,playTimeSeconds:0},
+profile:{hunterName:'Mentor de recette',rankId:'elder',acquiredRankIdV166:'elder',honor:12500,clanMarks:0,playTimeSeconds:0},
 missionProgress:Object.fromEntries(APPRENTICE_MISSION_IDS_V2.map(id=>[id,{status:'available',attempts:0,completions:0,bestScore:0,bestTimeSeconds:null,bestDifficultyId:null,completedObjectiveIds:[],lastPlayedAt:null}]))};
 function App(){const[save,setSave]=useState(()=>JSON.parse(localStorage.getItem('mentor-qa')||'null')||base);
 window.__qaReturn=()=>{const p=save.missionProgress['desert-sandmaw'];const next={...save,missionProgress:{...save.missionProgress,'desert-sandmaw':{...p,attempts:p.attempts+1,completions:p.completions+1,lastPlayedAt:'2026-12-09T12:00:00.000Z'}}};localStorage.setItem('mentor-qa',JSON.stringify(next));setSave(next);};

@@ -124,9 +124,28 @@ export function islesFeatureTileV1(kind: IslesFeatureKindV1, uf: number, vf: num
       return null;
     }
     case "park": {
-      if (Math.hypot((u - 60) / 70, v / 38) < 1) return {kind: "water", height: -1.2, base: -1.2, ground: "water"};
-      if (Math.abs(u) < 2 || Math.abs(v) < 2 || Math.abs(d - R * 0.8) < 2) return g("road");
-      return hash(u, v, seed) < 0.08 ? tree("tree", "grass") : g("grass");
+      // A city park laid out like a real one: a ring promenade and an inner loop, two allées lined with trees crossing at a
+      // bandstand, a pond off the axes with reeds on its banks and its own path, a hedged garden, a sand playground,
+      // open lawns between groves, and a belt of woodland outside the promenade that blends the park into its surroundings.
+      const pond = Math.hypot((u - 78) / 58, (v - 76) / 30);
+      if (pond < 1) return {kind: "water", height: -1.2, base: -1.2, ground: "water"};
+      if (pond < 1.09) return hash(u, v, seed + 3) < 0.45 ? g("reed") : g("sand");
+      if (pond >= 1.16 && pond < 1.24) return g("road");
+      if (d < 5) return g("roof", 3.5);
+      if (d < 13) return g("road");
+      if (Math.abs(u) < 2 || Math.abs(v) < 2 || Math.abs(d - R * 0.8) < 2 || Math.abs(d - R * 0.42) < 1.5) return g("road");
+      if ((Math.abs(u) === 5 && mod(v, 5) === 0) || (Math.abs(v) === 5 && mod(u, 5) === 0)) return d < R * 0.8 ? tree("tree", "grass") : g("grass");
+      if (box(u, v, -98, -70, 48, 68)) return g("sand");
+      if (box(u, v, -120, -60, -110, -60)) {
+        const lu = mod(u + 120, 12), lv = mod(v + 110, 12);
+        return (lu === 0 || lv === 0) && !(lu > 4 && lu < 8) && !(lv > 4 && lv < 8) ? g("bush") : lu === 6 || lv === 6 ? g("road") : g("grass");
+      }
+      if (d > R * 0.8 + 2) return hash(u, v, seed) < 0.16 ? tree("tree", "grass") : g("grass");
+      // Groves: one cell in two of a coarse grid holds a clump of trees; the rest stays lawn.
+      const cu = Math.floor(u / 44), cv = Math.floor(v / 44), pick = hash(cu, cv, seed + 5);
+      const grove = Math.hypot(u - (cu + 0.3 + 0.4 * hash(cu, cv, seed + 6)) * 44, v - (cv + 0.3 + 0.4 * hash(cu, cv, seed + 7)) * 44);
+      if (pick < 0.5 && grove < 11 + 7 * pick) return hash(u, v, seed) < 0.3 ? tree("tree", "grass") : g("grass");
+      return hash(u, v, seed) < 0.006 ? tree("tree", "grass") : g("grass");
     }
     case "suburb": {
       // Rich houses with a garden and, often, a pool.

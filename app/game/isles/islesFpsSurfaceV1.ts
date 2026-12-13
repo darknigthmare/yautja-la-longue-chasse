@@ -133,6 +133,57 @@ vec3 islesTerrainFinish(vec3 paint, vec2 p) {
   if (kind == 7.) earth = mix(1., earth, 0.47);
   return paint * shadow * earth;
 }
+// Overview finish (camera above): built volumes only. Floors, bays of
+// windows and a coping on the facades; a parapet, joints and a few roof
+// units on flat roofs; courses of tiles on pitched red roofs. Arithmetic
+// hash only: no texture is needed outside the eye-level camera.
+uniform float uIslesOverview;
+float islesHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+vec3 islesTerrainOverview(vec3 paint, vec2 p) {
+  float kind = floor(vIslesFinish.x + 0.5);
+  if (kind != 4.) return paint;
+  bool tiled = paint.r > paint.b * 1.6;
+  if (vIslesUpright > 0.5) {
+    float unitScale = floor(vIslesFinish.y + 0.5) * 0.1;
+    float base = vIslesFinish.z * unitScale, cap = vIslesFinish.w * unitScale;
+    float storey = floor(base / 3.2), bay = floor(p.x / uIslesTile);
+    vec2 pane = abs(vec2(mod(p.x, uIslesTile) - 0.5 * uIslesTile, mod(base, 3.2) - 1.75));
+    float edge = max(pane.x - 0.31 * uIslesTile, pane.y - 0.72);
+    float glass = (1. - smoothstep(0., 0.1, edge)) * smoothstep(0.15, 0.45, cap);
+    float lit = islesHash(vec2(bay, storey));
+    vec3 pane3 = mix(vec3(0.085, 0.125, 0.155), vec3(0.30, 0.38, 0.43), step(0.82, lit) * 0.7);
+    vec3 wall = tiled ? vec3(0.78, 0.73, 0.64) : paint * (0.92 + 0.16 * islesHash(vec2(floor(p.x / (uIslesTile * 6.)), 3.)));
+    wall *= 1. - 0.22 * islesLine(mod(base, 3.2), 0.07, 0.06) * step(3., base);
+    wall *= 1. + 0.28 * islesLine(cap - 0.14, 0.14, 0.05);
+    return mix(wall, pane3, glass * 0.86);
+  }
+  vec2 within = fract(p / uIslesTile);
+  vec4 edges = vec4(1. - within.x, within.x, 1. - within.y, within.y) * uIslesTile;
+  float flags = floor(vIslesFinish.y + 0.5);
+  float rim = islesEdge(floor(flags / 16.), edges), wallShadow = islesEdge(flags, edges);
+  float grain = 0.95 + 0.1 * islesHash(floor(p * 3.));
+  if (tiled) {
+    // Courses of tiles across the slope, a lighter ridge at the eaves.
+    float course = islesLine(mod(p.y, 0.6) - 0.3, 0.05, 0.07);
+    return paint * grain * (1. - 0.2 * course) * (1. + 0.22 * (1. - smoothstep(0.12, 0.3, rim)));
+  }
+  vec3 roof = paint * grain * (0.9 + 0.16 * islesHash(floor(p / (uIslesTile * 8.))));
+  // Parapet: a light coping on the drop, its shadow inside.
+  roof *= 1. + 0.3 * (1. - smoothstep(0.22, 0.3, rim)) - 0.22 * islesLine(rim - 0.52, 0.16, 0.14);
+  roof *= 0.7 + 0.3 * smoothstep(0., 0.9, wallShadow);
+  // Roofing joints every four tiles, and a unit (vent, skylight) on a few tiles away from the edges.
+  vec2 joint = abs(mod(p, uIslesTile * 4.) - uIslesTile * 2.);
+  roof *= 1. - 0.1 * islesLine(min(joint.x, joint.y), 0.04, 0.05);
+  vec2 cellId = floor(p / uIslesTile);
+  if (rim > 2.9 && wallShadow > 2.9 && islesHash(cellId) > 0.9) {
+    vec2 box = abs(within - 0.5) * uIslesTile;
+    float inside = 1. - smoothstep(0., 0.06, max(box.x - 0.32 * uIslesTile, box.y - 0.26 * uIslesTile));
+    float lid = 1. - smoothstep(0., 0.06, max(box.x - 0.24 * uIslesTile, box.y - 0.18 * uIslesTile));
+    vec3 unit = islesHash(cellId + 7.) > 0.5 ? vec3(0.62, 0.64, 0.65) : vec3(0.16, 0.21, 0.25);
+    roof = mix(roof, mix(roof * 0.55, unit, lid), inside);
+  }
+  return roof;
+}
 `;
 
 const INSTANCE: Record<Exclude<Finish, "terrain">, string> = {
@@ -210,11 +261,13 @@ function makeSky(noise: Texture, skyColor: Color, horizon: Color, night: {value:
 export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceScopeV270, tileMeters: number, skyColor: Color) {
   const horizon = new Color(), nightMist = new Color("#101d2a"), night = {value: 0};
   const uniforms = {
-    uIslesSurface: {value: 0}, uIslesTile: {value: tileMeters},
+    uIslesSurface: {value: 0}, uIslesOverview: {value: 0}, uIslesTile: {value: tileMeters},
     uIslesNoise: {value: null as Texture | null}, uIslesPlate: {value: null as Texture | null}, uIslesFern: {value: null as Texture | null},
   };
   let sky: ReturnType<typeof makeSky> | undefined;
-  function enable(enabled: boolean, nightFactor: number) {
+  /** Eye-level finish and sky when `enabled`; otherwise the overview finish of built volumes when `overview`. */
+  function enable(enabled: boolean, nightFactor: number, overview = false) {
+    uniforms.uIslesOverview.value = overview && !enabled ? 1 : 0;
     if (enabled && !sky) {
       const noise = resources.texture(valueNoise());
       uniforms.uIslesNoise.value = uniforms.uIslesPlate.value = noise;
@@ -257,7 +310,8 @@ export function createIslesFpsSurfacesV1(scene: Scene, resources: IslesResourceS
       shader.fragmentShader = SURFACE
         + (terrain ? TERRAIN : "vec3 islesInstanceFinish(vec3 paint, vec2 uv) {\n" + INSTANCE[style] + "\n}\n")
         + shader.fragmentShader.replace("#include <color_fragment>",
-          "#include <color_fragment>\nif (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";");
+          "#include <color_fragment>\nif (uIslesSurface > 0.5) diffuseColor.rgb = " + sample + ";"
+          + (terrain ? "\nelse if (uIslesOverview > 0.5) diffuseColor.rgb = islesTerrainOverview(diffuseColor.rgb, vIslesSurfaceUV);" : ""));
     };
     return material;
   }

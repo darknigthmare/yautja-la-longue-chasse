@@ -69,7 +69,7 @@ for (const id of EXPECTED_NATIVE_APPRENTICE_IDS_V3) test(`${id}: six admitted ne
     assert.equal(f.arc(save).receipts.length, index + 1);
   }
   assert.equal(f.arc(save).status, 'pledged');
-  assert.equal(save.profile.rankId, 'blooded', 'the player rank is unchanged by a loyalty ending');
+  assert.equal(save.profile.rankId, 'elder', 'the player rank is unchanged by a loyalty ending');
   assert.equal(bridge.loyaltyMasteryReadoutV26(f.arc(save)).confirmedChapters, 6);
   assert.equal(f.command(save, { type: 'begin-loyalty' }).changed, false, 'reopening never duplicates the story');
 });

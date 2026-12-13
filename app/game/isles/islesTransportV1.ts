@@ -41,11 +41,14 @@ export interface IslesTransportTuningV1 {
   cableClearance: number;
   /** How far (m) street level is looked for around a stop that falls on a building. */
   groundSearchMeters: number;
+  /** Road vehicles keep to the right: distance (m) between the middle of the road and the middle of the vehicle. */
+  keepRightMeters: number;
 }
 
-/** Default tuning: 30 m ramps, 6 m/s², 6 vehicles per line, 15 % climb, 12 m under the cable, street level within 600 m. */
+/** Default tuning: 30 m ramps, 6 m/s², 6 vehicles per line, 15 % climb, 12 m under the cable, street level within 600 m,
+ * road vehicles 1.75 m to the right of the middle of their road (half a lane of 3.5 m). */
 export const ISLES_TRANSPORT_TUNING_V1: IslesTransportTuningV1 = {rampMeters: 30, maxAcceleration: 6, maxVehiclesPerLine: 6, climbShare: 0.15, cableClearance: 12,
-  groundSearchMeters: 600};
+  groundSearchMeters: 600, keepRightMeters: 1.75};
 
 /** Point of a line path: world metres, and `s`, the distance travelled from the first point. */
 export interface IslesPathPointV1 { x: number; y: number; z: number; s: number }
@@ -346,10 +349,21 @@ function vehicleOnLine(tuning: IslesTransportTuningV1, line: IslesTransportLineV
     yaw = arrived + turn * smooth(leg.dwell > 0 ? (elapsed - leg.travel) / leg.dwell : 1);
   }
   const at = held ? leg.from : leg.to;
+  // Traffic keeps to the right: a road vehicle rides to the right of the line of its road, and stops at that kerb.
+  // The side follows the heading, so the turn made at a terminus carries the vehicle over to the other lane.
+  const heading = yaw - (leg.reverse && moving ? Math.PI : 0), right = line.cls === "route" ? tuning.keepRightMeters : 0;
   return {id: line.id + "#" + (number + 1), lineId: line.id, kind: line.kind, cls: line.cls,
-    x: point.x, y: floorHeight(tuning, line, leg, done, point.y), z: point.z, yaw: wrapAngle(yaw), speed,
+    x: point.x + Math.cos(heading) * right, y: floorHeight(tuning, line, leg, done, point.y), z: point.z - Math.sin(heading) * right, yaw: wrapAngle(yaw), speed,
     stopped: !moving, stopId: moving ? null : line.stopIds[at], nextStopId: line.stopIds[moving || held ? leg.to : next.to],
     length: spec.length, width: spec.width, height: spec.height, reverse: leg.reverse && moving};
+}
+
+/** Point of the timetable under a vehicle: the middle of its road for a road vehicle (which rides `keepRightMeters`
+ * to the right of it), the vehicle itself for every other class. */
+export function islesVehicleLinePointV1(vehicle: IslesVehicleV1, keepRightMeters: number): {x: number; z: number} {
+  if (vehicle.cls !== "route") return {x: vehicle.x, z: vehicle.z};
+  const heading = vehicle.yaw - (vehicle.reverse ? Math.PI : 0);
+  return {x: vehicle.x - Math.cos(heading) * keepRightMeters, z: vehicle.z + Math.sin(heading) * keepRightMeters};
 }
 
 /** How late a vehicle runs on its timetable (`seconds`, negative when early), and how fast that changes (`rate`, seconds of delay

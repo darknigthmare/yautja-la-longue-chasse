@@ -79,6 +79,9 @@ import {altarFragments, nearbyAltarFragments, recordAltarFragment, recoveredAlta
 import archipelagoJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingJson from "./data/islesLivingWorldV1.json";
+import type {IslesPropFacingRulesV1} from "./isles/islesPropsV1";
+import livingLookJson from "./data/islesLivingLookV1.json";
+import {createIslesLookCacheV1, type IslesLivingLookRulesV1} from "./isles/islesLivingLookV1";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
 import {clearDeliveredIslesBossSpoilsV1, openExpiredIslesBossSpoilsV1, registerIslesBossSpoilKillsV1, rememberIslesBossSpoilV1, restoreIslesBossSpoilsV1, visibleIslesBossSpoilsV1} from "./isles/islesBossSpoilsV1";
 import {createIslesTrophyStateV1, deliverIslesTrophiesV1, dropIslesTrophiesV1, islesTrophyTargetV1, recordIslesKillV1, stepIslesTrophyV1} from "./isles/islesTrophyV1";
@@ -153,6 +156,8 @@ const REVERSE_MAP_SOURCES: Record<string, unknown> = {islesMapVerdantV1: verdant
   islesMapSaltmarshV1: saltmarshMapJson, islesMapHollowpineV1: hollowpineMapJson, islesMapCalderDocksV1: calderDocksMapJson, islesMapDustwaterV1: dustwaterMapJson};
 // The city maps (rules.city) run the people and the alert of the archipelago inside the match.
 const reversePeople = livingJson.people as unknown as IslesPeopleRulesV1;
+/** Coat, size and clothes by id (islesLivingLookV1): the same body looks the same on every client. */
+const livingLooks = createIslesLookCacheV1(livingLookJson as IslesLivingLookRulesV1);
 const freeRules = freeRulesJson as unknown as FreeHuntRulesV1;
 const defaultFreeRulesV1 = freeRules;
 // Helicopter variants, traffic by hour, night and the mode's sounds (app/game/data/islesAmbientV1.json, decisions of 6 December 2026).
@@ -434,6 +439,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let scene: IslesSceneV1;
     try { scene = createIslesSceneV1(canvas, map, archipelago ? {...cameraTuning, distance: cameraTuning.distance * 3} : cameraTuning, {
       models, streamRadius: 3, undergroundStartTz: archipelago?.surfaceDepth, hunter,reducedMotion,
+      propFacing: (livingJson as unknown as {props: {facing?: IslesPropFacingRulesV1}}).props.facing,
       loadHunterRenderer:kit=>import("./HuntCanvas").then(module=>module.createModularHunterCanvasRenderer(kit?{...kit,reducedMotion}:{...hunter,reducedMotion})),
     }); } catch {
       queueMicrotask(() => setFailure("WebGL indisponible : le mode The Isles demande WebGL2."));
@@ -1075,6 +1081,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
 
     const health=()=>match?match.yautja.health:free?free.player.health:living?living.health:armor.maxHealth;
     const setHealth=(value:number)=>{if(match)match.yautja.health=value;else if(free)free.player.health=value;else if(living)living.health=value;};
+    const subjectMass={beast:new Map<string,Map<string,number>>(),other:new Map<string,Map<string,number>>()};
     const subjects=()=>{
       const entries=collectIslesSubjectsV268({map,match,reverseRules:rules,free,freeRules,people:living?.people,peopleRules,fauna:living?.fauna,faunaModels:livingJson.speciesModels.models,boss:living?.boss,bossRules});
       // Calder and Dustwater keep their authored police/civilian simulation in a reverse hunt.
@@ -1085,12 +1092,22 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         s={...s,y:map.bases?groundAtV1(map,...tileAtV1(map,s.x,s.z)):0};
         if(match.wildlife.some(beast=>beast.id===s.id))s={...s,modelId:reverseDef.view.beast.model??s.modelId,speciesId:reverseDef.view.beast.model??s.speciesId,label:reverseLabelsV1(rules).beast};
       }
-      const shape=s.modelId?scene.modelDimensions(s.modelId):null;
-      // A gameplay emport estimate from the rendered body, never a claim of biological mass.
-      const span=shape?Math.max(shape.width,shape.length):0;
-      const oversized=s.kind==="beast"&&(span>2.5||/^(rhinoceros|ours-brun|ours-polaire|buffle|morse)$/.test(s.speciesId));
-      const massKg=oversized?300:shape?anatomyBodyMassV112(s.speciesId,span*40,shape.height*40):s.kind==="beast"?300:70;
-      return {...s,massKg,y:s.y+(reactionHeights.get(s.id)??0)};});};
+      // The list is rebuilt several times per simulated step: the mass of a body depends only on its model and
+      // species, so it is kept once the model's dimensions are known.
+      const massKind=s.kind==="beast"?subjectMass.beast:subjectMass.other,massModel=s.modelId??"";
+      let massSpecies=massKind.get(massModel);
+      if(!massSpecies)massKind.set(massModel,massSpecies=new Map());
+      let massKg=massSpecies.get(s.speciesId);
+      if(massKg===undefined){
+        const shape=s.modelId?scene.modelDimensions(s.modelId):null;
+        // A gameplay emport estimate from the rendered body, never a claim of biological mass.
+        const span=shape?Math.max(shape.width,shape.length):0;
+        const oversized=s.kind==="beast"&&(span>2.5||/^(rhinoceros|ours-brun|ours-polaire|buffle|morse)$/.test(s.speciesId));
+        massKg=oversized?300:shape?anatomyBodyMassV112(s.speciesId,span*40,shape.height*40):s.kind==="beast"?300:70;
+        if(shape||!s.modelId)massSpecies.set(s.speciesId,massKg);
+      }
+      // `s` is already a copy made for this list: completing it in place avoids a second copy of every body.
+      return Object.assign(s,{massKg,y:s.y+(reactionHeights.get(s.id)??0)});});};
     const arsenalTargets=()=>subjects().filter(subject=>!subject.dead).map(subject=>subject.id==="boss"
       ? {...subject,active:living?.boss?.status==="fighting"}:subject);
     const weaponTargets=():IslesArsenalTargetV268[]=>{
@@ -1270,7 +1287,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const fieldBusy=!!fieldcraft.rites.operation;
       if(fieldBusy){input.moveX=0;input.moveZ=0;input.run=false;input.jump=false;input.cloak=false;}
       const fpsActive=fpsControl.mode!=="isometric",fpsTargets=weaponTargets().filter(t=>!match||thermal||!match.humans.some(h=>h.id===t.id&&reverseHumanConcealedV1(match,map,rules,h)));
-      fpsAim=fpsActive?aimIslesFpsV1(fpsControl.post??actor,islesFpsAimViewV1(fpsControl,movement.bodyHeight*.85),fpsTargets,
+      // The eye and the bodies are drawn on the soft ground: each target is tested where it is seen from the eye.
+      const fpsFeet=fpsControl.post??actor,fpsEyeLift=fpsActive?scene.standingLift(fpsFeet.x,fpsFeet.y,fpsFeet.z):0;
+      fpsAim=fpsActive?aimIslesFpsV1(fpsFeet,islesFpsAimViewV1(fpsControl,movement.bodyHeight*.85),fpsTargets.map(t=>({...t,y:t.y+scene.standingLift(t.x,t.y,t.z)-fpsEyeLift})),
         (a,b)=>lineOfSightFreeV1(map,a,b,freeRules.perception.bushCover)):null;
       aimTarget=fpsActive?fpsTargets.find(t=>t.id===fpsAim?.targetId):aiming&&maskWorn?weaponTargets().filter(t=>Math.hypot(t.x-actor.x,t.z-actor.z)<35&&((t.x-actor.x)*Math.sin(actor.facing)+(t.z-actor.z)*Math.cos(actor.facing)>0)&&eyeClear(actor,t)&&(!match||thermal||!match.humans.some(h=>h.id===t.id&&reverseHumanConcealedV1(match,map,rules,h))))
         .sort((a,b)=>Math.hypot(a.x-actor.x,a.y-actor.y,a.z-actor.z)-Math.hypot(b.x-actor.x,b.y-actor.y,b.z-actor.z))[0]:undefined;
@@ -1338,7 +1357,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(arsenal.acceptedGear?.length){fpsGearReceipt={id:arsenal.acceptedGear[arsenal.acceptedGear.length-1],startedAt:seconds};fpsPlasmaLock=null;fpsFirePoint=fpsAim?.point??null;}
       if(arsenal.fired.length)fpsFiredReceipt={id:arsenal.fired[arsenal.fired.length-1],startedAt:seconds};
       const previousSupport=support.companions.map(member=>({id:member.id,x:member.x,z:member.z}));
+      const supportFrom = nowMs();
       const supported=stepIslesHunterSupportV268(support,supportInput(dt));
+      spent("support", supportFrom);
       for(const member of support.companions){const before=previousSupport.find(previous=>previous.id===member.id);
         supportSpeeds.set(member.id,before&&dt>0?Math.hypot(member.x-before.x,member.z-before.z)/dt:0);}
       for(const hit of supported.hits)arsenal.hits.push({targetId:hit.targetId,amount:hit.amount,weapon:"wristblades",melee:true,restrain:0,pull:0,source:hit.source});
@@ -1384,8 +1405,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         }
         if (match.yautja.jammedFor > 0) {thermal = false;vision="normal";}
       } else if (free && world) {
+        const huntFrom = nowMs();
         stepFreeHuntV1(free, {...input, useReadyWeapon: false, strike: false, plasma: false, trophyHeld: held("KeyT")&&!fieldBusy&&free.carried.length<armor.carryingCapacity, interact: first && once("KeyG")},
           world, freeRules, {movement:stepMovement, cloak}, dt);
+        spent("hunt", huntFrom);
         actor = free.player.actor;
         for(const hit of arsenal.hits){
           const before=nativeTarget(hit.targetId)?.health??0;
@@ -1794,7 +1817,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
               : read.changed ? "Contrats du jour : " + read.contracts.map(contract => contract.text + " (" + contract.reward + ")").join(" · ") : "Contrats du jour déjà lus.");
           }
           for (const kill of huntKills) {
-            const told = islesHuntKillV1(huntRules, huntSources, board, {...kill, night: huntClock.night, dawnDusk: huntClock.dawnDusk});
+            // Trials of the mask: a vision of the biomask is on, or the hunter looks through its own eyes.
+            const told = islesHuntKillV1(huntRules, huntSources, board, {...kill, night: huntClock.night, dawnDusk: huntClock.dawnDusk,
+              masked: maskWorn && vision !== "normal", eyeLevel: fpsControl.mode !== "isometric"});
             board = told.board;
             for (const event of told.events) note(event.type === "done" ? "Contrat rempli : " + event.contract.text + " Honneur + " + event.contract.reward + "."
               : "Contrat : " + event.contract.text + " " + event.progress + "/" + event.contract.count);
@@ -2010,8 +2035,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         }
         // People of a city map (rules.city): civilians, gangs, and the reinforcements of the alert.
         if (match.city) for (const person of islesPeopleViewV1(match.city.people)) {
+          const worn = livingLooks.person(person.type, person.id, person.armed);
           list.push({id: "city:" + person.id, kind: "npc", model: person.model ?? undefined, x: person.x, y: person.y, z: person.z, facing: person.yaw,
-            color: person.armed ? "#5a3a34" : "#9fb0bd", downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
+            person: worn, scale: worn.scale, color: worn.coat, downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
             running: person.state === "flee" || person.state === "combat"});
         }
       }
@@ -2021,15 +2047,17 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         facing: v.yaw, moving: !v.stopped && v.speed > 0, size: [v.length, v.width, v.height], color: VEHICLE_COLORS[v.cls] ?? "#8d949c"});
       if (living) for (const person of islesPeopleViewV1(living.people)) {
         if (Math.hypot(person.x - actor.x, person.z - actor.z) > 140) continue;
+        // A bounty wears the clothes of the type it is made from (a hunter of big game, a smuggler, a Bad Blood).
+        const worn = livingLooks.person(islesHuntKillTargetV1(huntRules, person.type), person.id, person.armed);
         list.push({id: person.id, kind: "npc", model: person.model ?? undefined, x: person.x, y: person.y, z: person.z, facing: person.yaw,
-          color: person.armed ? "#5a3a34" : "#9fb0bd", downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
+          person: worn, scale: worn.scale, color: worn.coat, downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
           running: person.state === "flee" || person.state === "combat"});
       }
       if (living) for (const animal of islesFaunaViewV1(living.fauna)) {
         if (Math.hypot(animal.x - actor.x, animal.z - actor.z) > 140) continue;
-        const models = livingJson.speciesModels;
-        list.push({id: animal.id, kind: "animal", model: models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
-          color: models.tints[animal.species as keyof typeof models.tints], downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
+        const models = livingJson.speciesModels, coat = livingLooks.animal(animal.species, animal.id);
+        list.push({id: animal.id, kind: "animal", model: coat.shape ? undefined : models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
+          tint: coat.tint, shape: coat.shape, scale: coat.scale, downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
           running: animal.state === "flee" || animal.state === "hunt" || animal.state === "charge"});
       }
       if (free) {

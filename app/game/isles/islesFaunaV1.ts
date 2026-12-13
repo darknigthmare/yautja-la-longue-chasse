@@ -17,6 +17,10 @@ export interface IslesFaunaSpeciesV1 {
   group: number[];
   /** "jour" | "nuit" | "jour et nuit" | "aube et crépuscule". */
   active: string;
+  /** Where the species lives, when the table of the module is not enough ("sea", "bank", "shore", "mountain"…); an unknown value is ignored. */
+  habitat?: string;
+  /** Whether it crosses deep water (a species of the sea always does). */
+  swims?: boolean;
   note?: string;
 }
 
@@ -35,6 +39,8 @@ export interface IslesFaunaTuningV1 {
   settledShare: number;
   /** Livestock keeps within this distance of a named place. */
   livestockSiteMeters: number;
+  /** A wild herd or a wild hunter starts no closer than this to a named place where people live or work. */
+  wildSiteMeters: number;
   /** "Near the water" for bank species, "on the shore" for seals, "near a coast" for sharks. */
   bankMeters: number; shoreMeters: number; coastMeters: number;
   /** Ground level from which a tile counts as relief for mountain species. */
@@ -70,7 +76,7 @@ export interface IslesFaunaTuningV1 {
 export const ISLES_FAUNA_TUNING_V1: IslesFaunaTuningV1 = {
   cellMeters: 128, groupsPerCell: 1 / 3, cellSlots: 2, spawnTries: 20,
   classWeights: {apex: 1, "prédateur": 2, venimeux: 2, default: 4},
-  settledShare: 0.15, livestockSiteMeters: 900, bankMeters: 20, shoreMeters: 12, coastMeters: 60, mountainBase: 30,
+  settledShare: 0.15, livestockSiteMeters: 900, wildSiteMeters: 110, bankMeters: 20, shoreMeters: 12, coastMeters: 60, mountainBase: 30,
   spawnRadius: 260, despawnRadius: 380, maxActive: 40, respawnMinutes: 20, respawnClearMeters: 60, scanSeconds: 1, cellsPerScan: 3, liveRadius: 180,
   sightDay: 26, sightNight: 14, restSightFactor: 0.5, cloakStillFactor: 0.5, cloakMovingFactor: 0.6, trackerCloakMeters: 14,
   walkFactor: 0.35, stepMeters: 1, contactMeters: 1.8, ambushMeters: 4, attackSeconds: 1.5, reachHeight: 2.5, packMin: 3,
@@ -107,7 +113,7 @@ export interface IslesFaunaLegendaryV1 {
 /** What the module asks of the world; the result of createArchipelagoWorldV1 fits as it is. */
 export interface IslesFaunaWorldV1 {
   map: IslesMapV1;
-  sites: {x: number; z: number}[];
+  sites: {x: number; z: number; stamp?: string}[];
   placeAt(x: number, z: number): {islandId: string; underground?: string} | null;
   tileAt(tx: number, tz: number): {kind: string; height: number; base: number};
 }
@@ -225,6 +231,7 @@ const HABITAT_BY_ID: Record<string, IslesFaunaHabitatV1> = {
   phoque: "shore", morse: "shore", mouflon: "mountain", "chevre-sauvage": "mountain", aigle: "mountain",
 };
 const HABITAT_BY_CLASS: Record<string, IslesFaunaHabitatV1> = {oiseau: "anywhere", "bétail": "livestock", nuisible: "settled", "dressé": "settled"};
+const HABITATS: ReadonlySet<string> = new Set(["sea", "bank", "shore", "anywhere", "mountain", "livestock", "settled", "land"]);
 const SWIMMERS = new Set(["requin", "crocodile", "alligator", "anaconda", "tortue", "phoque", "morse"]);
 const TOLERATED_CLASSES = new Set(["nuisible", "oiseau", "dressé"]);
 /** Tiles an animal walks on (reeds and crops stand like bushes). Any kind absent from GROUND and PERCH (lava, kinds added later) is an obstacle. */
@@ -258,8 +265,9 @@ const isNight = (hour: number) => { const h = ((hour % 24) + 24) % 24; return h 
 
 /** Habitat and way of moving of a species, from its id and its class. */
 export function islesFaunaProfileV1(id: string, species: IslesFaunaSpeciesV1): IslesFaunaProfileV1 {
-  const habitat = HABITAT_BY_ID[id] ?? HABITAT_BY_CLASS[species.class] ?? "land";
-  return {habitat, swims: SWIMMERS.has(id), waterOnly: habitat === "sea", flies: species.class === "oiseau", tolerated: TOLERATED_CLASSES.has(species.class)};
+  const written = species.habitat !== undefined && HABITATS.has(species.habitat) ? species.habitat as IslesFaunaHabitatV1 : undefined;
+  const habitat = written ?? HABITAT_BY_ID[id] ?? HABITAT_BY_CLASS[species.class] ?? "land";
+  return {habitat, swims: habitat === "sea" || (species.swims ?? SWIMMERS.has(id)), waterOnly: habitat === "sea", flies: species.class === "oiseau", tolerated: TOLERATED_CLASSES.has(species.class)};
 }
 
 /** Whether a species is in its hours: night is 20 h – 5 h, dawn and dusk are 5 – 8 h and 17 – 20 h. */
@@ -340,6 +348,10 @@ export function islesFaunaCellV1(rules: IslesFaunaRulesV1, world: IslesFaunaWorl
   const holder = {rng: hashInt(cellX, cellZ, seed, 977)}, random = () => draw(holder);
   const weightOf = (id: string) => t.classWeights[rules.species[id].class] ?? t.classWeights.default ?? 1;
 
+  /** Named places where people live or work, close enough to matter to this cell. */
+  const peopled = world.sites.filter(site => site.stamp !== undefined && site.stamp !== "none"
+    && Math.hypot(site.x - centerX, site.z - centerZ) <= t.wildSiteMeters + span * tile);
+  const wild = (profile: IslesFaunaProfileV1) => !profile.tolerated && profile.habitat !== "livestock" && profile.habitat !== "settled";
   /** Whether the cell as a whole suits the species (cheap, before any tile is tried). */
   const cellSuits = (profile: IslesFaunaProfileV1) => {
     if (!profile.tolerated && town) return false;
@@ -360,6 +372,8 @@ export function islesFaunaCellV1(rules: IslesFaunaRulesV1, world: IslesFaunaWorl
     if (kind === DEEP) return false;
     if (!profile.tolerated && BUILT.has(kind)) return false;
     if (!anchor) return true;
+    // The wild keeps its distance from the places of people: no herd grazes between the cars of a camp.
+    if (wild(profile) && peopled.some(site => Math.hypot(site.x - (tx + 0.5) * tile, site.z - (tz + 0.5) * tile) < t.wildSiteMeters)) return false;
     if (profile.habitat === "bank" && kind !== SHALLOW && !tileNear(world, tx, tz, Math.round(t.bankMeters / tile), other => other === DEEP || other === SHALLOW)) return false;
     if (profile.habitat === "shore" && !tileNear(world, tx, tz, Math.round(t.shoreMeters / tile), other => other === DEEP)) return false;
     // Not an isolated block: at least one neighbour can be walked to.

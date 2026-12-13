@@ -479,7 +479,7 @@ try {
     const temple = page.locator('[data-solo-v70][data-solo-step="briefing"]');
     await temple.waitFor();
     const dialogue = temple.locator('[data-yautja-translation-v67][data-translation-complete="true"]');
-    assert.match(await dialogue.innerText(), /Saar et Vek entrent avec toi/);
+    assert.match(await dialogue.innerText(), /Vek entre avec toi ; Saar/);
     await temple.getByRole("button", { name: "Tactile", exact: true }).click();
     await temple.getByRole("button", { name: "Marcher à gauche" }).waitFor();
     for (const id of ["dev-acheron-field", "dev-mycora-canopy"]) {

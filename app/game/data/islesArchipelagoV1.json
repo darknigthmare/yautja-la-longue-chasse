@@ -182,7 +182,7 @@
     {"id": "7.1", "name": "La lande", "at": [9.487, 2.061], "stamp": "croft"},
     {"id": "7.2", "name": "Les falaises", "at": [10.554, 2.214], "stamp": "none"},
     {"id": "7.3", "name": "L’église et le cimetière", "at": [9.983, 2.398], "stamp": "church"},
-    {"id": "7.4", "name": "Le phare", "at": [10.084, 1.711], "stamp": "camp"}
+    {"id": "7.4", "name": "Le phare", "at": [10.084, 1.711], "stamp": "lighthouse"}
    ],
    "climate": "océanique frais"
   },
@@ -325,7 +325,7 @@
    {"id": "10.2", "name": "Les mangroves et les passes", "at": [5.15, 10.89], "stamp": "none"},
    {"id": "10.3", "name": "L’épave du Meridian", "at": [5.98, 11.25], "stamp": "wreck"},
    {"id": "10.4", "name": "Le ponton des trafiquants", "at": [6.8, 11.45], "stamp": "camp"},
-   {"id": "10.5", "name": "Le phare des Shallows", "at": [7.63, 11.56], "stamp": "camp"}
+   {"id": "10.5", "name": "Le phare des Shallows", "at": [7.63, 11.56], "stamp": "lighthouse"}
   ]
  },
  "islets": [
