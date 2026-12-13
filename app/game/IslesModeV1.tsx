@@ -29,6 +29,10 @@ import { mitigateIslesBiomaskHitV3 } from "./isles/islesBiomaskCombatV3";
 import { islesShotTargetV3, type IslesShotContactV3 } from "./isles/islesShotContactV3";
 import { freshPredatorLeapState, stepPredatorLeap, suspendPredatorLeap } from "./systems/predatorLeap";
 import { solvePredatorLeapRig } from "./hunterLeapPose";
+import {islesPeopleWithReactionsV1} from "./isles/islesPeopleTacticsV1";
+import {islesFaunaWithBehaviourV1} from "./isles/islesFaunaTacticsV1";
+import {islesBossFightPoseV1, islesBossRulesWithTacticsV1} from "./isles/islesBossTacticsV1";
+import {createIslesHunterMotionV1, islesHunterRigFrameV1, stepIslesHunterMotionV1} from "./isles/islesHunterMotionV1";
 import { sampleYautjaCloakV267, normalizeYautjaEffectsPreferences, yautjaCloakStyleForMaskV267, yautjaMaskHasLensesV267, type YautjaCloakRupture } from "./biomaskStealthEffectsV267";
 import { islesHunterLoadoutV268, type IslesHunterLoadoutV268 } from "./isles/islesHunterLoadoutV268";
 import { createIslesEquipmentV268, stepIslesEquipmentV268, suspendIslesEquipmentV268, confirmIslesWeaponHitV268,
@@ -543,7 +547,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     // Living world of the archipelago: weather by climate, transport lines on their real ways.
     const weatherRules = livingJson as unknown as IslesWeatherRulesV1;
     const climates = new Map<string, string>(archipelagoJson.islands.map(island => [island.id, island.climate]));
-    const faunaRules = livingJson as unknown as IslesFaunaRulesV1;
+    const faunaRules = islesFaunaWithBehaviourV1(livingJson as unknown as IslesFaunaRulesV1);
     // Trophies of the archipelago follow the rules of the free hunt of Verdant.
     const trophyRules = {...freeRules.trophy, deliveredBonus: freeRules.honor.deliveredBonus};
     const placeLabel = () => archipelago?.placeAt(actor.x, actor.z)?.zone ?? archipelago?.placeAt(actor.x, actor.z)?.island ?? "en mer";
@@ -567,8 +571,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     /** The centre of a tile of a place below or inside, in metres (the missions played in a place). */
     const missionPlaceAt = (placeId: string, u: number, v: number) => placePoint(placeId, [u, v]);
     // The bounties of the free hunt are people types of their own (islesHuntPeopleRulesV1).
-    const peopleRules = islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
-      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntRules);
+    const peopleRules = islesPeopleWithReactionsV1(islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
+      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntRules));
     const restrictedSites = archipelago ? Object.entries(peopleRules.restricted.zones).flatMap(([id, level]) => {
       const site = archipelago.sites.find(item => item.id === id);
       return site ? [{id, label: site.label, level, x: site.x, z: site.z}] : [];
@@ -773,7 +777,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let hunt = archipelago ? createIslesHuntBoardV1(seed, islesHuntClockV1(freeRules.clock, freeRules.clock.startHour).day, worldProfile?.archipelagoHunt) : null, huntRadioTick = -1;
     const huntAltar = zoneAt(huntRules.board.altarZone);
     // The bosses of the Hale arc and the commander of the siege (her health set for the room when her fight starts).
-    let bossRules = islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, 1);
+    let bossRules = islesBossRulesWithTacticsV1(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, 1));
     const bossPoint = (wanted: {zone: string; place?: string; tile?: [number, number]; offset?: [number, number]}) => {
       const {zone, place, tile, offset = [0, 0]} = wanted;
       const center = zoneAt(zone);
@@ -1632,7 +1636,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             const hit = damageIslesPeopleV1(living.people, peopleRules, human.id, impact.amount, {blade: impact.melee&&(!impact.source||impact.source==="hunter")});
             living.people = hit.state;
             confirmWeaponContact(impact,healthBefore,true);
-            if (victim && !victim.armed && !peopleRules.types[victim.type]?.dog) missionCivilianHurt = true;
+            if (victim && !victim.armed && !peopleRules.types[victim.type]?.dog && !peopleRules.types[victim.type]?.minor) missionCivilianHurt = true;
             if (hit.killed) missionKills.push({id: human.id, type: hit.type ?? ""});
             if (hit.killed) realtime?.send({type: "kill", target: human.id, kind: "person"});
             if (hit.killed) {
@@ -1684,7 +1688,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
               if (point && near) {
                 let hash = seed;
                 for (const char of wanted.boss) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
-                if (wanted.boss === siegeRules.boss.id) bossRules = islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters());
+                if (wanted.boss === siegeRules.boss.id) bossRules = islesBossRulesWithTacticsV1(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters()));
                 living.boss = createIslesBossV1(bossRules, wanted.boss, point, hash);
                 bossStatusIncarnation++;
               }
@@ -1704,7 +1708,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
               const sameBoss=bossHitOwnerIdentity===liveBossIdentityV284();
               const out = stepIslesBossV1(bossRules, b, {hunter: {x: actor.x, y: actor.y, z: actor.z}, cloaked: actor.cloaked, moving, hits: [...(sameBoss?bossHits:[]), ...remote.hits],
                 lineOfSight: lineOfSightFreeV1(map, {x: b.x, y: b.y + 1.7, z: b.z}, {x: actor.x, y: actor.y + 1.6, z: actor.z}, freeRules.perception.bushCover),
-                canStand: (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5}, dt);
+                canStand: (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5, threatened: fired}, dt);
               living.boss = out.state;
               for(const receipt of out.appliedHitsV284??[]){const impact=sameBoss?bossHitSources[receipt.index]:undefined;
                 if(impact&&receipt.target==="body"){
@@ -1912,8 +1916,15 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
 
     // Chasse inversée: flat maps keep every body at sea level; a map with its own grounds (islesMapV1 `bases`) gives the level under it.
     const standY = (x: number, z: number) => map.bases ? groundAtV1(map, ...tileAtV1(map, x, z)) : 0;
+    // Gait, landing, blade attacks and wound recoil of the local billboard (islesHunterMotionV1); live only, never saved.
+    let hunterMotion=createIslesHunterMotionV1(),hunterMotionAt=-1,hunterMotionHurt=-99;
     const localHunterFrame=():ModularHunterCanvasFrame=>{
       bindMask();
+      const motionInput={speed:Math.hypot(actor.vx,actor.vz),vy:actor.vy,grounded:actor.grounded,climbing:actor.climbing,
+        melee:{phase:equipment.melee.phase,remaining:equipment.melee.phaseRemainingSeconds,combo:equipment.melee.comboIndex},
+        dodging:equipment.melee.defensePhase==="dodge",hurt:(living?.hurtAt??-99)>hunterMotionHurt};
+      hunterMotionHurt=living?.hurtAt??-99;
+      hunterMotion=stepIslesHunterMotionV1(hunterMotion,motionInput,hunterMotionAt<0?0:seconds-hunterMotionAt);hunterMotionAt=seconds;
       const front=Math.sin(actor.facing-yaw)>=0?1:-1, speed=Math.hypot(actor.vx,actor.vz)*40;
       const faceTime=faceCue?.receipt?.time();
       const activeFace=faceCue&&faceCue.cue!=="breath"&&faceTime!==null?{cue:faceCue.cue,at:faceCue.at}:undefined;
@@ -1923,7 +1934,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const activeWeapon=hunter.loadout.weaponIds[equipment.selected];
       const weaponHeat=islesWeaponHeatV283(equipment,activeWeapon).heat/(islesWeaponModelIdV283(equipment,activeWeapon)?100:freeRules.player.plasmaOverheat);
       const plasmaHeat=islesWeaponHeatV283(equipment,"plasma-caster").heat/(islesWeaponModelIdV283(equipment,"plasma-caster")?100:freeRules.player.plasmaOverheat);
-      return {seconds,paused:pausedNow,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,weaponHeat),plasmaHeat:Math.min(1,plasmaHeat),pose:actor.climbing?"climb":!actor.grounded?(actor.vy>0?"jump":"fall"):speed>12?"run":"idle",
+      return {seconds,paused:pausedNow,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,weaponHeat),plasmaHeat:Math.min(1,plasmaHeat),pose:hunterMotion.pose,phase:hunterMotion.phase,
         weaponMechanismPoseV284:{shieldModelId:equipment.weaponMechanics?.shieldModelId??null,
           shieldRemainingSeconds:health()>0?(equipment.weaponMechanics?.shieldRemainingSeconds??0):0,
           gauntletOpen:weaponFeedback.activations.some(activation=>(activation.kind==="sonic"||activation.kind==="targeting")&&seconds-activation.at<.65)?1:0},
@@ -1933,7 +1944,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         biomaskV1:islesBiomaskCanvasStateV1(biomask,actor,yaw),drawGroundBiomaskV1:false,weaponSlot:equipment.selected,
         bladeExtension:equipment.melee.phase!=="idle"?1:0,aiming:aim,aimAngle,faceCue:activeFace,vocalReceipt:faceTime!==null?faceCue?.receipt:undefined,maskFlashAt,
         faceIntent:{gaze:aim?{x:Math.cos(aimAngle)*.7,y:Math.sin(aimAngle)*.7,weight:1}:null,exertion:Math.min(1,Math.max(speed/400,Math.abs(actor.vy*40)/700))},
-        rigFrame:leap.phase!=="idle"?solvePredatorLeapRig({pose:"idle",worldX:64,worldY:70,scale:1,facing:front,verticalVelocity:-actor.vy*40},leap):undefined};
+        rigFrame:leap.phase!=="idle"?solvePredatorLeapRig({pose:"idle",worldX:64,worldY:70,scale:1,facing:front,verticalVelocity:-actor.vy*40},leap)
+          :islesHunterRigFrameV1(hunterMotion,{facing:front,speed,verticalVelocity:-actor.vy*40,...(aim?{aimAngle}:{})},motionInput)};
     };
 
     const entities = (): IslesViewEntityV1[] => {
@@ -1980,7 +1992,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if (living?.boss && living.boss.status !== "resolved") {
         const b = living.boss;
         list.push({id: "boss:" + b.boss, kind: "human", x: b.x, y: b.y, z: b.z, facing: Math.atan2(actor.x - b.x, actor.z - b.z),
-          color: b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting", alive:b.health>0, moving: b.status === "fighting"});
+          color: b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting", alive:b.health>0, moving: b.status === "fighting",
+          pose: islesBossFightPoseV1(b)});
       }
       if (worldProfile) for (const f of visibleFragments(90)) {
         list.push({id: "altar-" + f.id, kind: "piece", x: f.x, z: f.z,
@@ -2034,31 +2047,31 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             moving: herd.fleeing > 0, running: herd.fleeing > 0});
         }
         // People of a city map (rules.city): civilians, gangs, and the reinforcements of the alert.
-        if (match.city) for (const person of islesPeopleViewV1(match.city.people)) {
+        if (match.city) for (const person of islesPeopleViewV1(match.city.people, {poses: true})) {
           const worn = livingLooks.person(person.type, person.id, person.armed);
           list.push({id: "city:" + person.id, kind: "npc", model: person.model ?? undefined, x: person.x, y: person.y, z: person.z, facing: person.yaw,
             person: worn, scale: worn.scale, color: worn.coat, downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
-            running: person.state === "flee" || person.state === "combat"});
+            running: person.state === "flee" || person.state === "combat", pose: person.pose});
         }
       }
       // Road traffic thinned by the hour (islesTrafficShowsV1): rush hours full, the small hours nearly empty.
       if (living) for (const v of living.vehicles) if (islesTrafficShowsV1(v, worldHour() % 24, trafficRules, living.riding)) list.push({id: v.id, kind: "vehicle",
         model: v.kind === "helicoptere" ? islesHelicopterModelV1(heliRules, {line: v.lineId}) : livingJson.transports[v.kind as keyof typeof livingJson.transports]?.model, x: v.x, y: v.y, z: v.z,
         facing: v.yaw, moving: !v.stopped && v.speed > 0, size: [v.length, v.width, v.height], color: VEHICLE_COLORS[v.cls] ?? "#8d949c"});
-      if (living) for (const person of islesPeopleViewV1(living.people)) {
+      if (living) for (const person of islesPeopleViewV1(living.people, {poses: true})) {
         if (Math.hypot(person.x - actor.x, person.z - actor.z) > 140) continue;
         // A bounty wears the clothes of the type it is made from (a hunter of big game, a smuggler, a Bad Blood).
         const worn = livingLooks.person(islesHuntKillTargetV1(huntRules, person.type), person.id, person.armed);
         list.push({id: person.id, kind: "npc", model: person.model ?? undefined, x: person.x, y: person.y, z: person.z, facing: person.yaw,
           person: worn, scale: worn.scale, color: worn.coat, downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
-          running: person.state === "flee" || person.state === "combat"});
+          running: person.state === "flee" || person.state === "combat", pose: person.pose});
       }
-      if (living) for (const animal of islesFaunaViewV1(living.fauna)) {
+      if (living) for (const animal of islesFaunaViewV1(living.fauna, {poses: true})) {
         if (Math.hypot(animal.x - actor.x, animal.z - actor.z) > 140) continue;
         const models = livingJson.speciesModels, coat = livingLooks.animal(animal.species, animal.id);
         list.push({id: animal.id, kind: "animal", model: coat.shape ? undefined : models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
           tint: coat.tint, shape: coat.shape, scale: coat.scale, downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
-          running: animal.state === "flee" || animal.state === "hunt" || animal.state === "charge"});
+          running: animal.state === "flee" || animal.state === "hunt" || animal.state === "charge", pose: animal.pose});
       }
       if (free) {
         list.push(...fixed);

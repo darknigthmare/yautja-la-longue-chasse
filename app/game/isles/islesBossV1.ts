@@ -14,6 +14,8 @@
  * `islesBossChoiceV1`, by a blow (to finish him) or by walking away (to leave him to the cold).
  */
 
+import type {IslesBossTacticsV1} from "./islesBossTacticsV1";
+
 /** Weapon of a blow given to the boss. */
 export type IslesBossWeaponV1 = "blade" | "plasma";
 
@@ -93,6 +95,8 @@ export interface IslesBossDefV1 {
   defeat?: {honor: number; trophy: IslesBossTrophyV1; text?: string};
   /** Spared at the end of its last (disarmed) phase: the choice. */
   choice?: IslesBossChoiceRulesV1;
+  /** Combat tactics (Story ISLES-IA-ANIM, islesBossTacticsV1): strafe, dodge, telegraph, stagger, roar. Absent: none. */
+  tacticsV1?: IslesBossTacticsV1;
 }
 
 /** A source of heat; `model` (islesModelsV1) shows a parked vehicle there, e.g. Hale's helicopter. */
@@ -124,6 +128,10 @@ export interface IslesBossStateV1 {
   sees: boolean; doorsClosed: boolean; gas: boolean;
   rng: number;
   choice: IslesBossChoiceV1 | null;
+  /** Tactics only (all optional): seconds left of a stagger, of the roar of a phase, of a dodge; before the next dodge; of the
+   * current strafe; side (+1/-1) of the strafe or dodge; the attack being telegraphed; clock of the last attack; moved this step. */
+  stagger?: number; roar?: number; dodge?: number; dodgeReady?: number; strafeLeft?: number; side?: number;
+  windup?: string | null; attackAt?: number; moving?: boolean;
 }
 
 /** What the world tells the fight each step. */
@@ -142,6 +150,8 @@ export interface IslesBossInputV1 {
   onHitApplied?: (index: number, healthBefore: number, healthAfter: number) => void;
   /** Whether the boss may stand at a point (walls, water); every point when omitted. */
   canStand?: (x: number, z: number) => boolean;
+  /** The hunter fired during this step (a boss with tactics may dodge). */
+  threatened?: boolean;
 }
 
 export type IslesBossEventV1 =
@@ -224,6 +234,8 @@ function enterPhase(def: IslesBossDefV1, s: IslesBossStateV1, index: number, eve
   if (phase.line) events.push({type: "line", boss: def.id, speaker: phase.line.speaker, text: phase.line.text});
   if (phase.doors && !s.doorsClosed) { s.doorsClosed = true; events.push({type: "doors", boss: def.id, closed: true}); }
   if (phase.gas && !s.gas) { s.gas = true; events.push({type: "gas", boss: def.id, on: true}); }
+  // Tactics: a new phase (after the first) opens with a roar.
+  if (def.tacticsV1 && index > 0 && !phase.disarmed) s.roar = def.tacticsV1.roarSeconds;
   if (phase.disarmed && def.choice) {
     s.status = "awaitingChoice";
     events.push({type: "choiceAwaited", boss: def.id,
@@ -291,6 +303,8 @@ export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossState
     }
     const healthBefore = s.health;
     s.health = Math.max(0, s.health - hit.damage * phase.damageTaken[hit.weapon]);
+    // Tactics: a heavy blow staggers it.
+    if (def.tacticsV1 && hit.damage * phase.damageTaken[hit.weapon] >= def.tacticsV1.staggerDamage) s.stagger = def.tacticsV1.staggerSeconds;
     if (phase.holdHealth !== undefined) s.health = Math.max(s.health, phase.holdHealth * def.health);
     // Both receipts report the same native nonlethal floor without changing damage.
     const healthAfter = s.health <= 0 && !def.defeat ? Math.min(1, def.health) : s.health;
@@ -325,19 +339,58 @@ export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossState
   if (sees !== s.sees) events.push({type: sees ? "spotted" : "lost", boss: def.id});
   s.sees = sees;
 
-  // Movement: toward the hunter it sees, down to the range it keeps, never past its leash.
-  if (sees && away > phase.keepRange && phase.speed > 0) {
-    const stride = Math.min(phase.speed * step, away - phase.keepRange);
-    let x = s.x + (input.hunter.x - s.x) / away * stride, z = s.z + (input.hunter.z - s.z) / away * stride;
+  // Tactics: a stagger or a roar holds the boss in place, its attacks waiting.
+  const tactics = def.tacticsV1;
+  let busy = false;
+  if (tactics) {
+    s.stagger = Math.max(0, (s.stagger ?? 0) - step); s.roar = Math.max(0, (s.roar ?? 0) - step);
+    s.dodge = Math.max(0, (s.dodge ?? 0) - step); s.dodgeReady = Math.max(0, (s.dodgeReady ?? 0) - step);
+    busy = s.stagger > 0 || s.roar > 0;
+    s.moving = false;
+  }
+  /** Moves the boss by (dx, dz) metres, never past its leash nor where it cannot stand. Returns whether it moved. */
+  const move = (dx: number, dz: number): boolean => {
+    let x = s.x + dx, z = s.z + dz;
     const fromOrigin = Math.hypot(x - s.origin.x, z - s.origin.z);
     if (fromOrigin > def.leash) { x = s.origin.x + (x - s.origin.x) / fromOrigin * def.leash; z = s.origin.z + (z - s.origin.z) / fromOrigin * def.leash; }
-    if (!input.canStand || input.canStand(x, z)) { s.x = x; s.z = z; }
+    if (input.canStand && !input.canStand(x, z)) return false;
+    const moved = Math.hypot(x - s.x, z - s.z) > 1e-6;
+    s.x = x; s.z = z;
+    if (tactics && moved) s.moving = true;
+    return moved;
+  };
+  /** Sideways (perpendicular to the hunter) at `speed` metres a second, on the current side; turns back when blocked. */
+  const sideways = (speed: number) => {
+    if (away < 1e-6) return;
+    const side = s.side ?? 1, ux = (input.hunter.z - s.z) / away * side, uz = -(input.hunter.x - s.x) / away * side;
+    if (!move(ux * speed * step, uz * speed * step)) s.side = -side;
+  };
+  if (tactics && !busy && sees && input.threatened && (s.dodgeReady ?? 0) <= 0) {
+    s.dodge = tactics.dodgeSeconds; s.dodgeReady = tactics.dodgeCooldown; s.side = -(s.side ?? 1);
+  }
+  // Movement: toward the hunter it sees, down to the range it keeps, never past its leash.
+  if (busy) { /* held in place */ }
+  else if (tactics && (s.dodge ?? 0) > 0) sideways(tactics.dodgeMeters / Math.max(0.05, tactics.dodgeSeconds));
+  else if (sees && away > phase.keepRange && phase.speed > 0) {
+    const stride = Math.min(phase.speed * step, away - phase.keepRange);
+    move((input.hunter.x - s.x) / away * stride, (input.hunter.z - s.z) / away * stride);
+  } else if (tactics && sees && phase.speed > 0) {
+    // At the range it keeps, it circles the hunter instead of standing still, changing side from time to time.
+    s.strafeLeft = (s.strafeLeft ?? 0) - step;
+    if (s.strafeLeft <= 0) { s.strafeLeft = tactics.strafeSeconds; s.side = -(s.side ?? 1); }
+    sideways(Math.min(tactics.strafeSpeed, phase.speed));
   }
 
   // Attacks: the first one of the phase within range and ready.
   let hunterDamage = 0;
-  for (const attack of phase.attacks) s.cooldowns[attack.id] = Math.max(0, (s.cooldowns[attack.id] ?? 0) - step);
-  if (sees) {
+  if (!busy) for (const attack of phase.attacks) s.cooldowns[attack.id] = Math.max(0, (s.cooldowns[attack.id] ?? 0) - step);
+  if (tactics) {
+    // The telegraph: the attack about to strike, shown before it does (the cadence is unchanged).
+    const distance = Math.hypot(input.hunter.x - s.x, input.hunter.z - s.z);
+    s.windup = sees && !busy ? phase.attacks.find(item => distance <= item.range && distance >= (item.minRange ?? 0)
+      && (s.cooldowns[item.id] ?? 0) > 0 && (s.cooldowns[item.id] ?? 0) <= tactics.telegraphSeconds)?.id ?? null : null;
+  }
+  if (sees && !busy && !(tactics && (s.dodge ?? 0) > 0)) {
     const distance = Math.hypot(input.hunter.x - s.x, input.hunter.z - s.z);
     const attack = phase.attacks.find(item => distance <= item.range && distance >= (item.minRange ?? 0) && (s.cooldowns[item.id] ?? 0) <= 0);
     if (attack) {
@@ -345,6 +398,7 @@ export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossState
       const hit = draw(s) < chance;
       s.cooldowns[attack.id] = attack.cadence;
       if (hit) hunterDamage += attack.damage;
+      if (tactics) { s.attackAt = s.seconds; s.windup = null; }
       events.push({type: "attack", boss: def.id, attack: attack.id, label: attack.label, hit, damage: hit ? attack.damage : 0});
     }
   }
