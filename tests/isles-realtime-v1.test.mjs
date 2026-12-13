@@ -116,3 +116,20 @@ test('two hunters in a room: they see each other, the eldest gives the clock, st
   assert.equal(b.eldest(), true);
   assert.deepEqual(b.remotes(now).map(r => r.id), []);
 });
+
+test('step B: friendly fire and blows between hunters go through the room, checked on both ends', async () => {
+  assert.deepEqual(R.islesRealtimeParseV1('roomCombat', {from: 'a', friendlyFire: true}), {type: 'roomCombat', from: 'a', friendlyFire: true});
+  assert.equal(R.islesRealtimeParseV1('roomCombat', {from: 'a', friendlyFire: 'oui'}), null);
+  assert.deepEqual(R.islesRealtimeParseV1('hunterHit', {from: 'a', to: 'b', damage: 40, weapon: 'blade'}), {type: 'hunterHit', from: 'a', to: 'b', damage: 40, weapon: 'blade'});
+  for (const bad of [{to: 'a'}, {damage: 0}, {damage: 1e9}, {weapon: 'fusil'}]) assert.equal(R.islesRealtimeParseV1('hunterHit', {from: 'a', to: 'b', damage: 40, weapon: 'blade', ...bad}), null);
+  const hub = fakeHub();
+  let now = 1000;
+  const make = (id, name) => R.createIslesRealtimeClientV1({projectUrl: 'https://example.supabase.co', publishableKey: 'pk', code: 'FF2D3Q', id, name,
+    open: url => hub.open(url), clock: () => now, setInterval: () => 0, clearInterval: () => {}});
+  const a = make('a', 'Alpha'); await tick(); now += 10;
+  const b = make('b', 'Bravo'); await tick();
+  assert.equal(a.send({type: 'roomCombat', friendlyFire: true}), true);
+  assert.equal(a.send({type: 'hunterHit', to: 'b', damage: 40, weapon: 'blade'}), true);
+  assert.equal(a.send({type: 'hunterHit', to: 'b', damage: 40, weapon: 'fusil'}), false);
+  assert.deepEqual(b.take(), [{type: 'roomCombat', from: 'a', friendlyFire: true}, {type: 'hunterHit', from: 'a', to: 'b', damage: 40, weapon: 'blade'}]);
+});

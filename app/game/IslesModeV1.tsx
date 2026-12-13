@@ -66,6 +66,11 @@ import testMapJson from "./data/islesMapTestV1.json";
 import verdantMapJson from "./data/islesMapVerdantV1.json";
 import rulesJson from "./data/islesReverseHuntV1.json";
 import reverseMapsJson from "./data/islesReverseHuntMapsV1.json";
+import reverseMapsV2Json from "./data/islesReverseHuntV2Maps.json";
+import frostIsleReverseJson from "./data/islesReverseHuntV2MapFrostIsle.json";
+import gullPierReverseJson from "./data/islesReverseHuntV2MapGullPier.json";
+import ashgroveReverseJson from "./data/islesReverseHuntV2MapAshgrove.json";
+import {createReverseHazardsV2, reverseHazardGaugesV2, reverseMapHazardsV2, reverseMapsWithV2, stepReverseHazardsV2, type ReverseMapsFileV2} from "./isles/islesReverseHuntV2Maps";
 import tallgrassMapJson from "./data/islesMapTallgrassV1.json";
 import saltmarshMapJson from "./data/islesMapSaltmarshV1.json";
 import hollowpineMapJson from "./data/islesMapHollowpineV1.json";
@@ -137,6 +142,14 @@ import {createIslesRealtimeClientV1, islesRoomChatV1, islesRoomChatViewV1, isles
   type IslesRoomChatLineV1, type IslesSocketV1} from "./isles/islesRealtimeV1";
 import cordonJson from "./data/islesCordonV1.json";
 import grayCordonJson from "./data/islesGrayhavenCordonV1.json";
+import pvpJson from "./data/islesHunterPvpV1.json";
+import bibleModesJson from "./data/islesBibleModesV1.json";
+import seasonsRulesJson from "./data/islesSeasonsV1.json";
+import {createIslesBibleModeV1, islesBibleModeCanStartV1, islesBibleModeEventV1, islesBibleModeStandingsV1, stepIslesBibleModeV1, type IslesBibleModeIdV1, type IslesBibleModesRulesV1,
+  type IslesBibleModeStateV1} from "./isles/islesBibleModesV1";
+import {createIslesLeaderboardV1, type IslesLeaderboardBoardV1, type IslesLeaderboardRulesV1} from "./isles/islesSeasonLeaderboardV1";
+import {islesSeasonAtV1, type IslesSeasonsRulesV1} from "./isles/islesSeasonsV1";
+import {createIslesHunterPvpV1, islesHunterRoomCombatLabelV1, normalizeIslesHunterRoomCombatV1, resolveIslesHunterHitV1, setIslesHunterRoomCombatV1, type IslesHunterPvpRulesV1} from "./isles/islesHunterPvpV1";
 import grayContaminationJson from "./data/islesGrayhavenContaminationV1.json";
 import grayCampaignJson from "./data/islesGrayhavenCampaignV1.json";
 import {islesGrayhavenCordonFallenV1, islesGrayhavenCordonMissionDoneV1, islesGrayhavenCordonProgressV1, islesGrayhavenCordonRulesV1, islesGrayhavenCordonTextV1, type IslesGrayhavenCordonRulesV1} from "./isles/islesGrayhavenCordonV1";
@@ -185,9 +198,11 @@ const bibleWorld = islesBibleWorldWithNihonV1(bibleWorldJson as unknown as Isles
 const cameraTuning = tuningJson.camera as IslesCameraTuningV1;
 const verdantRules = rulesJson as unknown as ReverseHuntRulesV1;
 // Chasse inversée: the maps of the chooser (islesReverseHuntMapsV1.json) and their tile maps, by `mapData` name.
-const reverseMaps = reverseMapsJson as unknown as ReverseMapsFileV1;
+// Step B: Frost Isle, Gull Pier and Ashgrove (islesReverseHuntV2Maps.json) follow the first six, with their hazards.
+const reverseMaps = reverseMapsWithV2(reverseMapsJson as unknown as ReverseMapsFileV1, reverseMapsV2Json as unknown as ReverseMapsFileV2) as unknown as ReverseMapsFileV1;
 const REVERSE_MAP_SOURCES: Record<string, unknown> = {islesMapVerdantV1: verdantMapJson, islesMapTallgrassV1: tallgrassMapJson,
-  islesMapSaltmarshV1: saltmarshMapJson, islesMapHollowpineV1: hollowpineMapJson, islesMapCalderDocksV1: calderDocksMapJson, islesMapDustwaterV1: dustwaterMapJson};
+  islesMapSaltmarshV1: saltmarshMapJson, islesMapHollowpineV1: hollowpineMapJson, islesMapCalderDocksV1: calderDocksMapJson, islesMapDustwaterV1: dustwaterMapJson,
+  islesReverseHuntV2MapFrostIsle: frostIsleReverseJson, islesReverseHuntV2MapGullPier: gullPierReverseJson, islesReverseHuntV2MapAshgrove: ashgroveReverseJson};
 // The city maps (rules.city) run the people and the alert of the archipelago inside the match.
 const reversePeople = livingJson.people as unknown as IslesPeopleRulesV1;
 /** Coat, size and clothes by id (islesLivingLookV1): the same body looks the same on every client. */
@@ -213,6 +228,13 @@ const grayCordon = grayCordonJson as unknown as IslesGrayhavenCordonRulesV1;
 const cordonRules = islesGrayhavenCordonRulesV1(cordonJson as unknown as IslesCordonRulesV1, grayCordon);
 const grayContamination = grayContaminationJson as unknown as IslesGrayhavenContaminationRulesV1;
 const grayCampaign = grayCampaignJson as unknown as IslesGrayhavenRulesV1;
+const pvpRules = pvpJson as unknown as IslesHunterPvpRulesV1;
+// The modes of the Bible (islesBibleModesV1), played in a room; their scores go to a local leaderboard only (no network).
+const bibleModes = bibleModesJson as unknown as IslesBibleModesRulesV1;
+const leaderboardRules = (seasonsRulesJson as unknown as {leaderboard: IslesLeaderboardRulesV1}).leaderboard;
+const localLeaderboard = () => createIslesLeaderboardV1({rules: leaderboardRules, transport: null, now: () => Date.now(),
+  store: {read: key => { try { return window.localStorage.getItem(key); } catch { return null; } }, write: (key, value) => { try { window.localStorage.setItem(key, value); } catch { /* full or closed */ } }}});
+const seasonKeyNow = () => { const now = islesSeasonAtV1(seasonsRulesJson as unknown as IslesSeasonsRulesV1, Date.now()); return now.season.id + ":" + now.cycle; };
 const siegeRules = siegeJson as unknown as IslesSiegeRulesV1;
 const islandIds = new Map<string, string>([...islandNames].map(([id, name]) => [name, id] as [string, string]));
 // The Bible (step B, 13 December 2026): the decisive prey of I-MP-02 (Hale's Pride), the named people of the side missions,
@@ -298,7 +320,7 @@ interface HudV1 {
   stats: {zones: number; terrainTriangles: number; instances: number; drawCalls: number; modelsReady: number; hunterReady: boolean; hunterMissing: number};
   reverse?: {
     remaining: number; phase: string; night: boolean; rain: boolean; fog: boolean; extractionText: string; health: number; heat: number; overheated: boolean; honor: number;
-    jammed: boolean; trophy: number | null; selfDestruct: string; selfDestructTimer: number; duel: string; canTrophy: boolean;
+    jammed: boolean; trophy: number | null; selfDestruct: string; selfDestructTimer: number; duel: string; canTrophy: boolean; hazards: {label: string; value: number; alert: boolean}[];
     humans: {id: string; name: string; role: ReverseRoleIdV1; status: string; armed: boolean; surrendered: boolean; carrying: string | null; health: number}[];
     pieces: {id: ReversePieceIdV1; name: string; found: boolean; carried: boolean}[];
     extraction: ReverseHuntStateV1["extraction"]["phase"]; eta: number; log: string[]; outcome: ReverseHuntStateV1["outcome"]; seed: number;
@@ -382,7 +404,8 @@ function drawLocalTerrain(canvas: HTMLCanvasElement, map: IslesMapV1, centerX: n
 }
 
 /** A hunt with others: the code of the room and the name of this hunter. */
-interface IslesRoomV1 { code: string; name: string }
+/** A room of the archipelago; `friendlyFire` is the setting its creator chose (the eldest may change it). */
+interface IslesRoomV1 { code: string; name: string; friendlyFire?: boolean; mode?: IslesBibleModeIdV1 }
 
 function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, embedded, audioSettings, hunter, roomSocket, localRoom}: {
   /** Saved volumes of the campaign (save.settings); the defaults of a new save when absent. */
@@ -654,6 +677,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const hunterId = (globalThis.crypto?.randomUUID?.() ?? String(Math.random()).slice(2)).slice(0, 36);
     const realtime: IslesRealtimeClientV1 | null = living && roomCode ? createIslesRealtimeClientV1({projectUrl: cloudConfigJson.url, publishableKey: cloudConfigJson.publishableKey,
       code: roomCode, id: hunterId, name: roomName, open: roomSocket??(url => new WebSocket(url) as unknown as IslesSocketV1), clock: () => performance.now(),onChange:()=>onRemoteChange()}) : null;
+    // Combat between hunters of the room (islesHunterPvpV1): the creator's setting, then the eldest's.
+    // The mode of the room, started once enough hunters are in (each client keeps the tally of what it sees).
+    let bibleMode: IslesBibleModeStateV1 | null = null, bibleModeWaiting = room?.mode ? islesBibleModeCanStartV1(bibleModes, room.mode, [{id: "self", reputation: 99}]).reason : "";
+    let roomCombat = normalizeIslesHunterRoomCombatV1({friendlyFire: room?.friendlyFire ?? pvpRules.settings.friendlyFire}, pvpRules), pvp = createIslesHunterPvpV1(), roomCombatSentAt = -10;
     // The existing loopback test-island protocol can be hosted by a client fixture.
     // Standard game sessions never enable this seam and retain their authorities.
     const localNetRoom=kind==="view"&&localRoom&&islesRoomUrlV1(localRoom.url)?localRoom:null;
@@ -739,6 +766,33 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       }
       const note = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
       const taken = realtime.take(), hunters = realtime.hunters();
+      // Friendly fire is a setting of the room: the eldest announces it, the others take it from him only (islesHunterPvpV1).
+      const eldestId = hunters[0]?.id ?? null;
+      if (realtime.eldest() && seconds - roomCombatSentAt > 5) { roomCombatSentAt = seconds; realtime.send({type: "roomCombat", friendlyFire: roomCombat.friendlyFire}); }
+      for (const message of taken) {
+        if (message.type === "roomCombat") {
+          const next = setIslesHunterRoomCombatV1(roomCombat, {from: message.from, eldest: eldestId, friendlyFire: message.friendlyFire});
+          if (next.friendlyFire !== roomCombat.friendlyFire) note(islesHunterRoomCombatLabelV1(next));
+          roomCombat = next;
+        } else if (message.type === "hunterHit" && message.to === hunterId && living && living.deadFor <= 0) {
+          // The target decides: the same rules, its own state, its own health.
+          const out = resolveIslesHunterHitV1(pvp, pvpRules, roomCombat, {attacker: {id: message.from, badBlood: false, sanctuary: false, health: 1},
+            target: {id: hunterId, badBlood: bible?.badBlood.status==="bad-blood", sanctuary: false, health: living.health}, damage: message.damage, timeSeconds: seconds});
+          pvp = out.state;
+          if (out.damage > 0) { living.health -= out.damage; living.hurtAt = seconds; note("Touché par " + (hunters.find(item => item.id === message.from)?.name ?? "un chasseur") + " (tir ami)."); }
+        } else if (message.type === "trophy" && bibleMode && !message.fault) {
+          // A companion's trophy: counted as taken and brought back (his lair is not seen from here).
+          for (const event of [{kind: "kill" as const, by: message.by, target: message.kind === "animal" ? message.target.split(":")[0] : "person", honor: message.honor}, {kind: "deliver" as const, by: message.by}]) {
+            const out = islesBibleModeEventV1(bibleMode, bibleModes, event); bibleMode = out.state; for (const line of out.notes) note(line.text);
+          }
+        }
+      }
+      if (room?.mode && !bibleMode && realtime.status === "open" && worldProfile) {
+        const players = hunters.map(item => ({id: item.id, reputation: item.id === hunterId ? islesReputationV1(worldProfile, freeRules.reputation) : 99}));
+        const can = islesBibleModeCanStartV1(bibleModes, room.mode, players);
+        bibleModeWaiting = can.reason;
+        if (can.ok) { bibleMode = createIslesBibleModeV1(bibleModes, room.mode, hunters.map(item => item.id), seed); note(bibleModes.modes[room.mode].label + " : la partie commence. " + bibleModes.modes[room.mode].rule); }
+      }
       roomCordon = islesCordonRoomStageV1(roomCordon.held, taken, {self: hunterId, hunters}, islesCordonLastStageV1(cordonRules));
       // The room's mission: the eldest leads, a companion can only move it forward (islesRoomMissionV1).
       const followed = islesRoomMissionV1(roomMission, taken, {self: hunterId, hunters, steps: missionSteps});
@@ -777,6 +831,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       }
     };
     const match = kind === "reverse" ? createReverseHuntV1(map, rules, {movement, cloak, people: reversePeople}, seed) : null;
+    // The cold of Frost Isle, the mirrors of Gull Pier and the contamination of Ashgrove (empty on the first six maps).
+    const reverseHazards = reverseMapHazardsV2(reverseDef), hazards = match ? createReverseHazardsV2(match, reverseHazards) : null;
     if (match) actor = match.yautja.actor;
     const loaded = kind === "free" || kind === "world" ? loadIslesProfileV1(readProfileStorage()) : null;
     const biomask=createIslesBiomaskV1(hunter.appearance,`${kind}:${map.id}`,biomaskSessionRef.current!==undefined?biomaskSessionRef.current:loaded?.profile.biomasksV1);
@@ -1397,9 +1453,24 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const reconControl=first?pendingRecon:undefined;if(first)pendingRecon=undefined;
       const reconCommand:Parameters<typeof stepIslesEquipmentV268>[1]["reconCommand"]=reconControl==="scout"||reconControl==="patrol"?{type:reconControl,
         point:aimTarget?{x:aimTarget.x,y:aimTarget.y+3,z:aimTarget.z}:{x:actor.x+Math.sin(actor.facing)*8,y:actor.y+3,z:actor.z+Math.cos(actor.facing)*8}}:reconControl;
+      const meleeNow=first&&(once("KeyE")||once("KeyJ"));
+      // A blow of the blade on a hunter of the room in reach: the room's rules decide (friendly fire, Bad Blood, duel).
+      if(meleeNow&&realtime?.status==="open"&&living&&living.deadFor<=0){
+        const reach=realtime.remotes(performance.now()).filter(other=>other.state.health>0&&Math.hypot(other.state.x-actor.x,other.state.z-actor.z)<=2.6)
+          .sort((a,b)=>Math.hypot(a.state.x-actor.x,a.state.z-actor.z)-Math.hypot(b.state.x-actor.x,b.state.z-actor.z))[0];
+        if(reach){
+          const pvpNote=(text:string)=>{living.log.push(text);if(living.log.length>4)living.log.shift();};
+          const out=resolveIslesHunterHitV1(pvp,pvpRules,roomCombat,{attacker:{id:hunterId,badBlood:bible?.badBlood.status==="bad-blood",sanctuary:false,health:living.health},
+            target:{id:reach.id,badBlood:false,sanctuary:false,health:reach.state.health},damage:pvpRules.hit.maxDamage/2,timeSeconds:seconds});
+          pvp=out.state;
+          if(out.damage>0){realtime.send({type:"hunterHit",to:reach.id,damage:out.damage,weapon:"blade"});pvpNote("Coup porté à "+reach.name+".");}
+          else if(out.reason==="common-ground")pvpNote("Pas de tir ami dans cette salle : la lame s’arrête.");
+          if(out.fault)bibleFaults.push({kind:out.fault,witnesses:1,place:reach.name});
+        }
+      }
       const arsenal=stepIslesEquipmentV268(equipment,{dt,actor,loadout:hunter.loadout,targets:weaponTargets(),
         clear:(a,b)=>islesProjectileSegmentClearV283(map,a,b),visible:lineClear,groundHeight,health:beforeHealth,maxHealth:armor.maxHealth,
-        melee:first&&(once("KeyE")||once("KeyJ")),firePressed:(!fpsActive||fpsHeldSlot==="weapon"&&!gearInHand&&gear===undefined)&&first&&once("KeyF"),
+        melee:meleeNow,firePressed:(!fpsActive||fpsHeldSlot==="weapon"&&!gearInHand&&gear===undefined)&&first&&once("KeyF"),
         fireHeld:(!fpsActive||fpsHeldSlot==="weapon"&&!gearInHand&&gear===undefined)&&held("KeyF"),
         aimPoint:fpsFirePoint??(selectedWeapon==="plasma-caster"?(plasmaLock?.progress===1?plasmaLock.point:undefined):aimTarget?{...aimTarget,y:aimTarget.y+1}:undefined),
         ...(fpsActive&&fpsAim?{manualGearAim:{point:fpsAim.point,targetId:fpsAim.targetId}}:{}),
@@ -1456,6 +1527,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if (match) {
         stepReverseHuntV1(match, {...input, strike: false, plasma: false, trophyHeld: held("KeyT"),
           selfDestruct: first && once("Enter"), acceptDuel: first && once("KeyY"), thermal}, map, rules, {movement:stepMovement, cloak, people: reversePeople}, dt);
+        if (hazards) stepReverseHazardsV2(hazards, match, map, reverseHazards, dt);
         actor = match.yautja.actor;
         for(const hit of arsenal.hits){
           const before=nativeTarget(hit.targetId)?.health??0;
@@ -2014,7 +2086,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         if (bible && worldProfile && (bibleAcc >= 0.2 || bibleKills.length || bibleEvents.length || bibleFaults.length || bibleCommands.length || gFree || (first && pressed.has("Slash")))) {
           const worldSeconds = worldClock.worldSeconds(seconds), hourNow = worldHour() % 24, alertNow = islesPeopleAlertV1(living.people).level;
           const level = islesReputationV1(worldProfile, freeRules.reputation), commands = bibleCommands.splice(0), bibleDt = bibleAcc;
-          const grayKills = bibleKills.filter(kill => kill.kind === "person");
+          const grayKills = bibleKills.filter(kill => kill.kind === "person"), modeKills = bibleKills.slice();
           let choice: {annex: string; choice: string} | null = null;
           for (const command of commands) {
             if (command.type === "choice") choice = {annex: command.annex, choice: command.choice};
@@ -2097,6 +2169,24 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             near: exposed.near ? exposed.near.prompt + (exposed.near.progress ? " " + Math.round(exposed.near.progress * 100) + " %" : "") : trace ? "G · " + trace.prompt : null,
             tiers: grayContamination.tiers.filter(tier => contam.tiers.includes(tier.id)).map(tier => tier.label),
             mission: gray.mission.id ? (grayCampaign.missions.list.find(item => item.id === gray.mission.id)?.title ?? gray.mission.id) : null} : null;
+          // The mode of the room: own kills, trophies brought back at a lair, the clock; at the end, the local leaderboard.
+          if (bibleMode && bibleMode.phase === "running") {
+            const events: Parameters<typeof islesBibleModeEventV1>[2][] = [];
+            for (const kill of modeKills) events.push(kill.fault ? {kind: "fault", player: hunterId} : {kind: "kill", by: hunterId, target: kill.legendary ?? kill.type, honor: kill.honor,
+              ...(kill.legendary ? {legendary: kill.legendary} : {}), blade: kill.blade, night, seen: kill.seen});
+            const mine = bibleMode.players.find(player => player.id === hunterId);
+            if (mine?.carried.length && !inside && islesBibleLairAtV1(actor, zoneAt, peopleRules.lairs.radiusMeters)) events.push({kind: "deliver", by: hunterId});
+            if (living.health <= 0) events.push({kind: "down", player: hunterId});
+            for (const event of events) { const out = islesBibleModeEventV1(bibleMode, bibleModes, event); bibleMode = out.state; for (const line of out.notes) eventLog(line.text); }
+            const stepped = stepIslesBibleModeV1(bibleMode, bibleModes, bibleDt);
+            bibleMode = stepped.state; for (const line of stepped.notes) eventLog(line.text);
+            if (bibleMode.phase === "ended") {
+              const won = bibleMode.outcome?.honor[hunterId] ?? 0;
+              if (won) { worldProfile.honor += won; living.honor += won; }
+              const score = islesBibleModeStandingsV1(bibleModes, bibleMode).find(item => item.id === hunterId)?.score ?? 0;
+              void localLeaderboard().submit({seasonKey: seasonKeyNow(), playerId: hunterId, name: roomName || "Chasseur", honor: Math.max(0, score + won), reverseWins: 0});
+            }
+          }
           const graySave = islesGrayhavenToSaveV1(gray), grayFresh = JSON.stringify(graySave) === JSON.stringify(islesGrayhavenToSaveV1(islesGrayhavenFromSaveV1(undefined)));
           bible = {...bible, kept: {...bible.kept, grayhaven: grayFresh ? undefined : graySave,
             contamination: contam.gauge > 0 || contam.waterDay !== null ? {gauge: contam.gauge, waterDay: contam.waterDay} : undefined}};
@@ -2433,6 +2523,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           honor: match.yautja.honor, jammed: match.yautja.jammedFor > 0,
           trophy: match.yautja.trophy ? match.yautja.trophy.progress / match.yautja.trophy.needed : null,
           selfDestruct: match.yautja.selfDestruct.phase, selfDestructTimer: match.yautja.selfDestruct.timer, duel: match.yautja.duel.phase,
+          hazards: hazards ? reverseHazardGaugesV2(hazards, reverseHazards).map(g => ({label: g.label, value: g.value, alert: g.alert})) : [],
           canTrophy: match.humans.some(h => h.status === "downed" && Math.hypot(h.x - a.x, h.z - a.z) < rules.trophy.range),
           humans: match.humans.map(h => ({id: h.id, name: h.name, role: h.role, status: h.status, armed: h.armed,
             surrendered: h.disarmedFor > 0, carrying: h.carrying ? match.pieces.find(p => p.id === h.carrying)!.name : null, health: h.health})),
@@ -2495,7 +2586,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             riding: living?.riding ? label(living.vehicles.find(v => v.id === living.riding)?.kind ?? "") : null, boardable: board ? label(board.kind) : null, doorway: doorway()?.label ?? null,
             fragment: !!living && living.deadFor <= 0 && living.health > 0 && !living.riding && !!fragmentAtFeet(),
             room: realtime ? "Salle " + realtime.code + " · " + ({connecting: "connexion…", open: realtime.hunters().length + " chasseur(s)" + (realtime.eldest() ? " · vous donnez l’heure" : ""),
-              full: "salle pleine (6 chasseurs)", closed: "déconnectée", error: "connexion refusée"} as const)[realtime.status] : null,
+              full: "salle pleine (6 chasseurs)", closed: "déconnectée", error: "connexion refusée"} as const)[realtime.status] + " · " + islesHunterRoomCombatLabelV1(roomCombat) : null,
             hunters: realtime?.hunters().map(hunter => hunter.name) ?? [],
             chat: islesRoomChatViewV1(roomChat, performance.now()).map(line => ({name: line.name, text: line.text})),
             boss: living?.boss && living.boss.status !== "resolved" ? (() => {
@@ -2538,6 +2629,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
                 swim: actor.swimming || swim.endurance < swimRules.swim.max ? {endurance: swim.endurance / swimRules.swim.max, breath: swim.breath / swimRules.breath.max, tired: swim.tired} : null,
                 grapple: grapple.phase === "ready" ? null : grapple.phase === "flying" ? "Crochet lancé" : grapple.phase === "reeling" ? "Le treuil vous hisse · Espace lâcher" : "Treuil en réarmement",
                 altarOpen: islesBibleAltarOpenV1(bible), grayhaven: grayHud,
+                mode: room?.mode ? (bibleMode ? bibleModes.modes[bibleMode.mode].label + " · " + (bibleMode.phase === "ended" ? (bibleMode.outcome?.text ?? "terminée")
+                  : Math.max(0, Math.ceil((bibleMode.limitSeconds - bibleMode.seconds) / 60)) + " min · " + islesBibleModeStandingsV1(bibleModes, bibleMode).map((item, rank) =>
+                    (rank + 1) + ". " + (realtime?.hunters().find(h => h.id === item.id)?.name ?? item.id) + " " + item.score).join(" · "))
+                  : bibleModes.modes[room.mode].label + " · " + (bibleModeWaiting || "en attente des chasseurs")) : null,
                 place: (() => { const at = islesBiblePlaceAtV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, bibleWorld, actor.x, actor.z); return at ? at.place.name + (at.place.sub ? " · " + at.place.sub : "") : null; })()};
             })() : null};
         })() : undefined});
@@ -2761,7 +2856,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         // Forces an event of `events.forceable` from now (recipe).
         event: (id: string) => { if (living) { living.forcedEvents = {...living.forcedEvents, [id]: worldHour()}; realtime?.send({type: "event", id}); } },
         // The room of the hunt with others (recipe and tests).
-        room: () => realtime && {code: realtime.code, id: hunterId, status: realtime.status, eldest: realtime.eldest(), hunters: realtime.hunters(),
+        room: () => realtime && {code: realtime.code, id: hunterId, status: realtime.status, eldest: realtime.eldest(), hunters: realtime.hunters(), combat: roomCombat, pvp,
           remotes: realtime.remotes(performance.now()), mission: roomMission, chat: islesRoomChatViewV1(roomChat, performance.now())},
         say: (index: number) => say(index),
         // The boss of the Hale arc and the warmth of Frost Isle (recipe).
@@ -2998,6 +3093,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         {r.selfDestruct === "counting" ? <p className={styles.alert}>Autodestruction dans {Math.ceil(r.selfDestructTimer)} s</p> : null}
         {r.duel === "offered" ? <p className={styles.alert}><kbd>Y</kbd> : accepter le duel (masque et armes à distance retirés)</p> : null}
         {r.jammed ? <p className={styles.alert}>Biomask brouillé</p> : null}
+        {r.hazards.map(g => <p key={g.label} data-isles-reverse-hazard={g.label} className={g.alert ? styles.alert : undefined}>{g.label} <meter min={0} max={1} value={g.value} /></p>)}
         <ul className={styles.log}>{r.log.map((line, i) => <li key={i}>{line}</li>)}</ul>
       </div> : null}
       {f ? <div className={styles.prompts} role="status">
@@ -3093,7 +3189,11 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
   const [hunterName, setHunterName] = useState("Chasseur");
   const [roomCode, setRoomCode] = useState("");
   const joinCode = islesRoomCodeParseV1(roomCode);
-  const startRoom = (code: string) => setPlay({kind: "world", seed: islesRoomSeedV1(code), room: {code, name: hunterName.trim() || "Chasseur"}});
+  const [friendlyFire, setFriendlyFire] = useState(false);
+  const [roomMode, setRoomMode] = useState<IslesBibleModeIdV1 | "">("");
+  const [board, setBoard] = useState<IslesLeaderboardBoardV1 | null>(null);
+  const startRoom = (code: string, create = false) => setPlay({kind: "world", seed: islesRoomSeedV1(code), room: {code, name: hunterName.trim() || "Chasseur",
+    ...(create ? {friendlyFire, ...(roomMode ? {mode: roomMode} : {})} : {})}});
   const [seed, setSeed] = useState(() => initialSeed ?? randomSeed());
   const [summary, setSummary] = useState("");
   const [savedProfile, setSavedProfile] = useState<IslesProfileV1 | null>(null);
@@ -3101,6 +3201,7 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
     if (play) return;
     const {profile, warning} = loadIslesProfileV1(readProfileStorage());
     queueMicrotask(() => { setSummary(warning ?? profileSummary(profile)); setSavedProfile(profile); });
+    void localLeaderboard().read(seasonKeyNow()).then(setBoard);
   }, [play, readProfileStorage]);
   if (play) return <IslesPlayV1 {...play} hunter={hunter} roomSocket={roomSocket} localRoom={localRoom} readProfileStorage={readProfileStorage} embedded={embedded} audioSettings={audioSettings} onQuit={() => {
     setPlay(null);
@@ -3128,11 +3229,26 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
       </article>
       <article data-isles-room-card>
         <h3>À plusieurs dans l’archipel</h3>
-        <p>De 2 à 6 chasseurs dans le même archipel. Créez une salle et donnez son code à vos compagnons. Le code fixe le monde ; le premier entré donne l’heure. Les morts sont partagées. Honneur et trophées restent à chacun. Pas de tir ami.</p>
+        <p>De 2 à 6 chasseurs dans le même archipel. Créez une salle et donnez son code à vos compagnons. Le code fixe le monde ; le premier entré donne l’heure. Les morts sont partagées. Honneur et trophées restent à chacun. Le tir ami est un réglage de la salle, fermé par défaut : seuls un Bad Blood et un duel restent permis.</p>
         <label>Votre nom <input type="text" maxLength={24} value={hunterName} data-isles-room-name onChange={event => setHunterName(event.target.value)} /></label>
-        <button type="button" data-isles-room-create onClick={() => startRoom(islesRoomCodeV1(Math.random))}><IslesHudGlyph icon="room-create"/> Créer une salle</button>
+        <label><input type="checkbox" checked={friendlyFire} data-isles-room-ff onChange={event => setFriendlyFire(event.target.checked)} /> Tir ami dans la salle créée</label>
+        <label>Mode de la Bible <select value={roomMode} data-isles-room-mode onChange={event => setRoomMode(event.target.value as IslesBibleModeIdV1 | "")}>
+          <option value="">Chasse libre</option>
+          {(Object.keys(bibleModes.modes) as IslesBibleModeIdV1[]).map(id => <option key={id} value={id}>{bibleModes.modes[id].label}</option>)}
+        </select></label>
+        <button type="button" data-isles-room-create onClick={() => startRoom(islesRoomCodeV1(Math.random), true)}><IslesHudGlyph icon="room-create"/> Créer une salle</button>
         <label>Code de la salle <input type="text" maxLength={8} value={roomCode} data-isles-room-code placeholder="ex. K7M2QX" onChange={event => setRoomCode(event.target.value.toUpperCase())} /></label>
         <button type="button" data-isles-room-join disabled={!joinCode} onClick={() => joinCode && startRoom(joinCode)}><IslesHudGlyph icon="room-join"/> Rejoindre</button>
+      </article>
+      <article data-isles-bible-modes>
+        <h3>Modes de la Bible · à plusieurs</h3>
+        <ul>{(Object.keys(bibleModes.modes) as IslesBibleModeIdV1[]).map(id => { const mode = bibleModes.modes[id];
+          return <li key={id} data-isles-bible-mode-card={id}><b>{mode.label}</b> · {mode.players[0]} à {mode.players[1]} chasseurs · {mode.minutes[0] === mode.minutes[1] ? mode.minutes[0] : mode.minutes[0] + " à " + mode.minutes[1]} min
+            · réputation {mode.reputation}{mode.pvp ? "" : " · coopératif"}. {mode.rule}</li>; })}</ul>
+        <p>Choisissez le mode en créant une salle (carte « À plusieurs ») ; la partie commence quand assez de chasseurs l’ont rejointe.</p>
+        <h3>Classement de la saison · cet appareil</h3>
+        {board && board.entries.length ? <ol data-isles-leaderboard>{board.entries.slice(0, 5).map(entry => <li key={entry.playerId}>{entry.name} · {entry.score}</li>)}</ol>
+          : <p data-isles-leaderboard>Aucune partie classée sur cet appareil pour cette saison.</p>}
       </article>
       <article>
         <h3>Prototype de vue</h3>

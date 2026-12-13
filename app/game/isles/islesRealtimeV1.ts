@@ -19,6 +19,8 @@ import type {IslesBiomaskSfxEventV4} from "./islesBiomaskSfxV4";
  * that arrives is checked; a type it does not know is ignored, so an older client keeps playing with a newer one.
  */
 import roomJson from "../data/islesRoomV1.json";
+import pvpJson from "../data/islesHunterPvpV1.json";
+import {islesHunterPvpParseV1, type IslesHunterPvpRulesV1} from "./islesHunterPvpV1";
 
 /** Letters and digits that cannot be mistaken for one another. */
 export const ISLES_ROOM_ALPHABET_V1 = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -83,7 +85,11 @@ export type IslesRealtimeMessageV1 =
    * boss takes it after its own checks (boss under way, damage cap, rate). */
   | {type: "bossHit"; from: string; boss: string; damage: number; weapon: "blade" | "plasma"; part?: string}
   /** The host's stage of the cordon of ARGOS: the room follows it (islesCordonV1 islesCordonRoomStageV1). */
-  | {type: "cordon"; from: string; stage: number};
+  | {type: "cordon"; from: string; stage: number}
+  /** A blow of a hunter on another (islesHunterPvpV1): the target checks it again with its own state before taking it. */
+  | {type: "hunterHit"; from: string; to: string; damage: number; weapon: string}
+  /** The friendly fire of the room, set by the eldest (islesHunterPvpV1 setIslesHunterRoomCombatV1). */
+  | {type: "roomCombat"; from: string; friendlyFire: boolean};
 
 export type IslesRoomMissionStatusV1 = "started" | "step" | "done" | "failed";
 const MISSION_STATUSES: readonly IslesRoomMissionStatusV1[] = ["started", "step", "done", "failed"];
@@ -147,6 +153,10 @@ export function islesRealtimeParseV1(event: unknown, payload: unknown, rules: Is
   }
   if (event === "cordon" && Number.isInteger(payload.stage) && (payload.stage as number) >= 1 && (payload.stage as number) <= ISLES_ROOM_MAX_CORDON_STAGE_V1) {
     return {type: "cordon", from, stage: payload.stage as number};
+  }
+  if (event === "hunterHit" || event === "roomCombat") {
+    const pvp = islesHunterPvpParseV1(event, payload, pvpJson as unknown as IslesHunterPvpRulesV1);
+    return pvp && (pvp.type === "hunterHit" || pvp.type === "roomCombat") ? pvp : null;
   }
   return null;
 }

@@ -84,6 +84,19 @@ try {
     await shot('01-menu-des-iles');
     step('menu des Îles', {cards: await page.locator('[data-isles-hub-v1] article h3').allInnerTexts()});
   }
+  if (stages.has('reverse')) {
+    // Reverse hunt v2: Frost Isle, its cold gauge; then back to the hub.
+    await page.locator('[data-isles-reverse-choice=frostisle]').click();
+    await page.locator('[data-isles-start=reverse]').click();
+    await page.waitForFunction(() => window.__islesV1?.kind === 'reverse', null, {timeout: 60000});
+    await page.waitForTimeout(8000);
+    const gauges = await page.locator('[data-isles-reverse-hazard]').allInnerTexts();
+    assert.ok(gauges.some(text => /Chaleur/.test(text)), 'jauge de froid');
+    await shot('07-chasse-inversee-frost-isle');
+    step('chasse inversée v2 sur Frost Isle', {gauges, maps: await hook(isles => isles.match?.()?.log?.slice(-3) ?? null)});
+    await page.getByRole('button', {name: 'Quitter'}).first().click();
+    await page.locator('[data-isles-hub-v1]').waitFor({timeout: 60000});
+  }
   await enterWorld();
   await page.waitForTimeout(2500);
   size = await hook(isles => isles.archipelago());
