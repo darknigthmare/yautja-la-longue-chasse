@@ -1,0 +1,12 @@
+{
+ "note": "Chasse inversée en ligne par les salles existantes (islesReverseHuntV2Net.ts ; docs/campagne/ISLES_MULTIJOUEUR_20261129.md ; décision du 13 décembre 2026, chantier 1, réponse 24). L’hôte est le doyen de la salle : lui seul fait tourner la partie et envoie `rh:lobby`, `rh:start`, `rh:snap`, `rh:outcome`. `minIntervalMs` : délai minimal entre deux messages du même type et du même joueur ; `limits` : bornes des nombres, des listes et des textes vérifiées à l’arrivée ; `radio.phrases` : identifiants de la liste fermée des talkies (textes dans islesSurvivorV1.json). Valeurs de départ, à valider en jeu.",
+ "protocol": 2,
+ "maps": ["verdant", "tallgrass", "saltmarsh", "hollowpine", "calder", "dustwater", "frostisle", "gullpier", "ashgrove"],
+ "roles": ["tracker", "marksman", "demolition", "medic", "radio", "warden"],
+ "teamSizeRange": [4, 6],
+ "snapshotSeconds": 0.1,
+ "inputSeconds": 0.05,
+ "minIntervalMs": {"rh:lobby": 200, "rh:seat": 300, "rh:start": 1000, "rh:input": 30, "rh:snap": 60, "rh:radio": 1500, "rh:outcome": 1000},
+ "limits": {"coord": 4096, "height": 512, "health": 10000, "seconds": 7200, "seed": 2147483647, "match": 100000, "seq": 100000000, "humans": 6, "pieces": 6, "beasts": 12, "id": 64, "honor": 100000},
+ "radio": {"channels": 4, "phrases": ["position", "piece", "hunter", "help", "regroup", "extraction", "silence", "ok"]}
+}

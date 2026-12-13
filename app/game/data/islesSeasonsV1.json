@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "source": "docs/campagne/MODE_THE_ISLES_20261121.md, section 18 ; docs/campagne/ISLES_PRODUCTION_COMPLETE_20261121.md, section 21 ; docs/campagne/ISLES_FICHES_MISSIONS_20261122.md, I-SC-13 ; docs/campagne/ISLES_ACCUEIL_ECONOMIE_SUCCES_20261122.md, sections 3.2, 4 et 8 ; docs/campagne/ISLES_EXTENSION_METROPOLE_QUARANTAINE_20261122.md, section 10.8 (« Les cendres »)",
+  "note": "saisons de 8 semaines sur la date réelle (islesSeasonsV1.ts) ; `calendar.epoch` : début de la première saison (UTC), les saisons se suivent dans l'ordre de `list` et le cycle recommence ; contrats : `target` (type de islesLivingWorldV1.json, légendaire de la saison ou `externalTargets`), `condition` (any, blade, night, dawnDusk, unseen), `count`, `island` (île où la prise compte), `reward` en honneur (50 à 200, barème de l'autel) ; récompenses : `kind` contracts (contrats terminés), honor (honneur de saison) ou reverseWins (victoires en Chasse inversée) ; les cosmétiques restent acquis après la saison ; rien ne s'achète",
+  "calendar": {"epoch": "2026-11-23T00:00:00Z", "weeks": 8, "dayHours": 24},
+  "honor": {"legendary": 4, "floor": 0},
+  "honorNote": "honneur des légendaires de saison : multiplicateur de l'honneur de l'espèce ou du type (×4), même échelle que les légendaires de islesLivingWorldV1.json et islesLegendaryV1.json (décision d'intégration du 13 décembre 2026 ; l'ancien 500 était une valeur absolue hors barème).",
+  "leaderboard": {"table": "yautja_isles_leaderboard", "reverseWinPoints": 250, "top": 50, "nameMaxLength": 24, "maxHonor": 10000000, "maxReverseWins": 100000, "cacheKey": "yautja-isles-leaderboard-v1", "cacheBoards": 3},
+  "pendingWorldEvents": ["marche-noir", "ete-polaire", "invasion"],
+  "externalTargets": ["xenomorphe", "xenomorphe-guerrier", "jeune-reine", "xenomorphe-lion", "equipe-wy", "chef-equipe-wy"],
+  "list": [
+    {
+      "id": "ouragan", "code": "I-SAI-01", "title": "L’ouragan", "place": "Saltmarsh", "islands": ["saltmarsh"], "worldEvent": "ouragan",
+      "map": "Inondations à Saltmarsh, ponts coupés, ferries arrêtés.",
+      "radio": "« Alerte ouragan sur tout l’archipel. Les ferries sont suspendus. »",
+      "image": "/game/interface/v211/saisons/ouragan.webp", "music": "MUS-118",
+      "legendaries": [
+        {"id": "mere-bayou-enragee", "name": "Mère-Bayou enragée", "species": "alligator", "island": "saltmarsh", "zone": "12.1", "honor": 4},
+        {"id": "rodeur-des-crues", "name": "Rôdeur-des-Crues", "species": "requin", "island": "saltmarsh", "zone": "12.2", "honor": 4}
+      ],
+      "contracts": [
+        {"id": "ouragan-alligator-lame", "target": "alligator", "condition": "blade", "island": "saltmarsh", "reward": 150, "text": "Abattre un alligator à la lame dans les bayous en crue."},
+        {"id": "ouragan-requin", "target": "requin", "condition": "any", "island": "saltmarsh", "reward": 150, "text": "Prendre un requin entré dans les rues inondées."},
+        {"id": "ouragan-contrebandiers", "target": "contrebandier", "condition": "any", "count": 3, "island": "saltmarsh", "reward": 150, "text": "Tuer trois contrebandiers qui profitent de la tempête."},
+        {"id": "ouragan-contrebandier-nuit", "target": "contrebandier", "condition": "night", "island": "saltmarsh", "reward": 100, "text": "Tuer un contrebandier armé de nuit, sous la pluie."},
+        {"id": "ouragan-anaconda", "target": "anaconda", "condition": "any", "island": "saltmarsh", "reward": 100, "text": "Prendre un anaconda chassé de son trou par l’eau."},
+        {"id": "ouragan-panthere-invisible", "target": "panthere", "condition": "unseen", "island": "saltmarsh", "reward": 120, "text": "Abattre une panthère sans être vu."},
+        {"id": "ouragan-sangliers", "target": "sanglier", "condition": "any", "count": 3, "island": "saltmarsh", "reward": 50, "text": "Abattre trois sangliers réfugiés sur les levées."},
+        {"id": "ouragan-python-aube", "target": "python", "condition": "dawnDusk", "island": "saltmarsh", "reward": 80, "text": "Prendre un python à l’aube ou au crépuscule."},
+        {"id": "ouragan-mere-bayou", "target": "mere-bayou-enragee", "condition": "any", "reward": 200, "text": "Prendre Mère-Bayou enragée."},
+        {"id": "ouragan-rodeur", "target": "rodeur-des-crues", "condition": "blade", "reward": 200, "text": "Prendre le Rôdeur-des-Crues à la lame."}
+      ],
+      "reverseVariant": {"map": "saltmarsh", "title": "Saltmarsh inondé", "rule": "L’eau monte : les gués et les pontons bas sont coupés."},
+      "rewards": [
+        {"id": "saison-ouragan-teinte", "category": "teinte", "label": "Teinte « Ciel d’ouragan »", "kind": "contracts", "goal": 3},
+        {"id": "saison-ouragan-ornement", "category": "ornement", "label": "Ornement « Dent du Rôdeur »", "kind": "honor", "goal": 2000},
+        {"id": "saison-ouragan-gravure", "category": "gravure", "label": "Gravure de masque « L’œil du cyclone »", "kind": "contracts", "goal": 10},
+        {"id": "saison-ouragan-tenue", "category": "tenue-humaine", "label": "Tenue humaine « Ciré de secouriste »", "kind": "reverseWins", "goal": 3}
+      ]
+    },
+    {
+      "id": "eruption", "code": "I-SAI-02", "title": "L’éruption", "place": "Ember", "islands": ["ember"], "worldEvent": "eruption-ember",
+      "map": "Nouvelles coulées, villages d’Ember évacués, cendres qui brouillent la vision thermique.",
+      "radio": "« Évacuation des villages d’Ember. Les vols sont annulés. »",
+      "image": "/game/interface/v211/saisons/eruption.webp", "music": "MUS-119",
+      "legendaries": [
+        {"id": "bete-des-cendres", "name": "Bête-des-Cendres", "species": "puma", "island": "ember", "zone": "3.1", "honor": 4},
+        {"id": "pilleur-de-l-eruption", "name": "Le Pilleur de l’éruption", "type": "contrebandier", "island": "ember", "zone": "3.3", "honor": 4}
+      ],
+      "contracts": [
+        {"id": "eruption-contrebandiers", "target": "contrebandier", "condition": "any", "count": 3, "island": "ember", "reward": 150, "text": "Tuer trois pilleurs armés dans les villages évacués."},
+        {"id": "eruption-contrebandier-invisible", "target": "contrebandier", "condition": "unseen", "island": "ember", "reward": 120, "text": "Tuer un pilleur armé sans être vu, sous la cendre."},
+        {"id": "eruption-garde-lame", "target": "garde-prive", "condition": "blade", "island": "ember", "reward": 120, "text": "Tuer un garde privé de la centrale à la lame."},
+        {"id": "eruption-argos-nuit", "target": "argos", "condition": "night", "island": "ember", "reward": 150, "text": "Tuer un agent d’ARGOS de nuit près de l’observatoire."},
+        {"id": "eruption-argos", "target": "argos", "condition": "any", "count": 2, "island": "ember", "reward": 180, "text": "Tuer deux agents d’ARGOS venus mesurer l’éruption."},
+        {"id": "eruption-chevres", "target": "chevre-sauvage", "condition": "any", "count": 3, "island": "ember", "reward": 50, "text": "Abattre trois chèvres sauvages descendues des pentes."},
+        {"id": "eruption-requin", "target": "requin", "condition": "any", "island": "ember", "reward": 120, "text": "Prendre un requin au pied des coulées."},
+        {"id": "eruption-garde-aube", "target": "garde-prive", "condition": "dawnDusk", "island": "ember", "reward": 100, "text": "Tuer un garde privé à l’aube ou au crépuscule."},
+        {"id": "eruption-bete", "target": "bete-des-cendres", "condition": "blade", "reward": 200, "text": "Prendre la Bête-des-Cendres à la lame."},
+        {"id": "eruption-pilleur", "target": "pilleur-de-l-eruption", "condition": "any", "reward": 200, "text": "Prendre le Pilleur de l’éruption."}
+      ],
+      "reverseVariant": {"map": null, "title": "Ember sous la cendre", "rule": "La cendre réduit la vue des humains et brouille la vision thermique du chasseur."},
+      "rewards": [
+        {"id": "saison-eruption-teinte", "category": "teinte", "label": "Teinte « Basalte »", "kind": "contracts", "goal": 3},
+        {"id": "saison-eruption-ornement", "category": "ornement", "label": "Ornement « Éclat d’obsidienne »", "kind": "honor", "goal": 2000},
+        {"id": "saison-eruption-gravure", "category": "gravure", "label": "Gravure de masque « La coulée »", "kind": "contracts", "goal": 10},
+        {"id": "saison-eruption-tenue", "category": "tenue-humaine", "label": "Tenue humaine « Vulcanologue »", "kind": "reverseWins", "goal": 3}
+      ]
+    },
+    {
+      "id": "marche-noir", "code": "I-SAI-03", "title": "Le marché noir", "place": "Dustwater", "islands": ["redmesa"], "worldEvent": "marche-noir",
+      "map": "Foire aux armes à Dustwater : des trafiquants du monde entier dans le canyon.",
+      "radio": "« Dustwater accueille cette semaine une “foire agricole”. La police reste prudente. »",
+      "image": "/game/interface/v211/saisons/marche-noir.webp", "music": "MUS-120",
+      "legendaries": [
+        {"id": "le-courtier", "name": "Le Courtier", "type": "cartel", "island": "redmesa", "zone": "1S.3", "honor": 4},
+        {"id": "l-armuriere", "name": "L’Armurière", "type": "contrebandier", "island": "redmesa", "zone": "1S.3", "honor": 4}
+      ],
+      "contracts": [
+        {"id": "marche-cartel", "target": "cartel", "condition": "any", "count": 3, "island": "redmesa", "reward": 180, "text": "Tuer trois hommes du cartel venus acheter."},
+        {"id": "marche-cartel-lame", "target": "cartel", "condition": "blade", "island": "redmesa", "reward": 150, "text": "Tuer un homme du cartel à la lame."},
+        {"id": "marche-contrebandier-nuit", "target": "contrebandier", "condition": "night", "island": "redmesa", "reward": 100, "text": "Tuer un trafiquant armé de nuit dans le canyon."},
+        {"id": "marche-contrebandiers", "target": "contrebandier", "condition": "any", "count": 3, "island": "redmesa", "reward": 150, "text": "Tuer trois trafiquants armés de la foire."},
+        {"id": "marche-biker-invisible", "target": "biker", "condition": "unseen", "island": "redmesa", "reward": 120, "text": "Tuer un biker armé sans être vu."},
+        {"id": "marche-milice", "target": "milice", "condition": "any", "count": 2, "island": "redmesa", "reward": 120, "text": "Tuer deux miliciens qui gardent les caisses."},
+        {"id": "marche-milice-aube", "target": "milice", "condition": "dawnDusk", "island": "redmesa", "reward": 100, "text": "Tuer un milicien à l’aube ou au crépuscule."},
+        {"id": "marche-puma", "target": "puma", "condition": "blade", "island": "redmesa", "reward": 120, "text": "Abattre un puma des canyons à la lame."},
+        {"id": "marche-courtier", "target": "le-courtier", "condition": "any", "reward": 200, "text": "Prendre le Courtier."},
+        {"id": "marche-armuriere", "target": "l-armuriere", "condition": "unseen", "reward": 200, "text": "Prendre l’Armurière sans être vu."}
+      ],
+      "reverseVariant": {"map": "dustwater", "title": "Dustwater de nuit", "rule": "La partie se joue de nuit : les lampes des humains trahissent leur place."},
+      "rewards": [
+        {"id": "saison-marche-noir-teinte", "category": "teinte", "label": "Teinte « Poussière rouge »", "kind": "contracts", "goal": 3},
+        {"id": "saison-marche-noir-ornement", "category": "ornement", "label": "Ornement « Douilles tressées »", "kind": "honor", "goal": 2000},
+        {"id": "saison-marche-noir-gravure", "category": "gravure", "label": "Gravure de masque « La foire »", "kind": "contracts", "goal": 10},
+        {"id": "saison-marche-noir-tenue", "category": "tenue-humaine", "label": "Tenue humaine « Acheteur étranger »", "kind": "reverseWins", "goal": 3}
+      ]
+    },
+    {
+      "id": "ete-polaire", "code": "I-SAI-04", "title": "L’été polaire", "place": "Frost Isle", "islands": ["frost-isle"], "worldEvent": "ete-polaire",
+      "map": "La glace de Frost Isle fond : passages nouveaux, ours polaires affamés sur les berges.",
+      "radio": "« Record de chaleur sur Frost Isle. Les ours s’approchent de la station. »",
+      "image": "/game/interface/v211/saisons/ete-polaire.webp", "music": "MUS-121",
+      "legendaries": [
+        {"id": "l-affame", "name": "L’Affamé", "species": "ours-polaire", "island": "frost-isle", "zone": "13.3", "honor": 4},
+        {"id": "chasseur-des-glaces", "name": "Le Chasseur des glaces", "type": "chasseur", "island": "frost-isle", "zone": "13.2", "honor": 4}
+      ],
+      "contracts": [
+        {"id": "polaire-ours-lame", "target": "ours-polaire", "condition": "blade", "island": "frost-isle", "reward": 180, "text": "Abattre un ours polaire à la lame."},
+        {"id": "polaire-ours", "target": "ours-polaire", "condition": "any", "count": 2, "island": "frost-isle", "reward": 180, "text": "Prendre deux ours polaires affamés."},
+        {"id": "polaire-loups", "target": "loup-arctique", "condition": "any", "count": 3, "island": "frost-isle", "reward": 120, "text": "Abattre trois loups arctiques."},
+        {"id": "polaire-loup-nuit", "target": "loup-arctique", "condition": "night", "island": "frost-isle", "reward": 80, "text": "Prendre un loup arctique de nuit."},
+        {"id": "polaire-morse", "target": "morse", "condition": "any", "island": "frost-isle", "reward": 100, "text": "Prendre un morse sur la glace qui cède."},
+        {"id": "polaire-chasseur-invisible", "target": "chasseur", "condition": "unseen", "island": "frost-isle", "reward": 120, "text": "Tuer un chasseur de trophées armé sans être vu."},
+        {"id": "polaire-chasseurs", "target": "chasseur", "condition": "any", "count": 3, "island": "frost-isle", "reward": 150, "text": "Tuer trois chasseurs de trophées armés."},
+        {"id": "polaire-garde-aube", "target": "garde-prive", "condition": "dawnDusk", "island": "frost-isle", "reward": 100, "text": "Tuer un garde privé de la station à l’aube ou au crépuscule."},
+        {"id": "polaire-affame", "target": "l-affame", "condition": "blade", "reward": 200, "text": "Prendre l’Affamé à la lame."},
+        {"id": "polaire-chasseur-des-glaces", "target": "chasseur-des-glaces", "condition": "any", "reward": 200, "text": "Prendre le Chasseur des glaces."}
+      ],
+      "reverseVariant": {"map": null, "title": "Frost Isle en été", "rule": "La glace cède sous les pas : certains passages s’ouvrent, d’autres se ferment en cours de partie."},
+      "rewards": [
+        {"id": "saison-ete-polaire-teinte", "category": "teinte", "label": "Teinte « Glace fondue »", "kind": "contracts", "goal": 3},
+        {"id": "saison-ete-polaire-ornement", "category": "ornement", "label": "Ornement « Griffe de l’Affamé »", "kind": "honor", "goal": 2000},
+        {"id": "saison-ete-polaire-gravure", "category": "gravure", "label": "Gravure de masque « Le jour sans nuit »", "kind": "contracts", "goal": 10},
+        {"id": "saison-ete-polaire-tenue", "category": "tenue-humaine", "label": "Tenue humaine « Hivernant »", "kind": "reverseWins", "goal": 3}
+      ]
+    },
+    {
+      "id": "mutinerie", "code": "I-SAI-05", "title": "La mutinerie", "place": "Blackrock et Calder", "islands": ["blackrock", "calder"], "worldEvent": "mutinerie",
+      "map": "Blackrock soulevée, prisonniers armés dans les rues de Calder.",
+      "radio": "« Mutinerie à la prison de Blackrock. Des détenus auraient atteint Calder. »",
+      "image": "/game/interface/v211/saisons/mutinerie.webp", "music": "MUS-122",
+      "legendaries": [
+        {"id": "kaz-lenk", "name": "Kazimir « Kaz » Lenk", "type": "mutin", "island": "blackrock", "zone": "B.1", "honor": 4},
+        {"id": "chef-des-gardiens", "name": "Le chef des gardiens corrompu", "type": "gardien-prison", "island": "blackrock", "zone": "B.1", "honor": 4}
+      ],
+      "contracts": [
+        {"id": "mutinerie-mutins", "target": "mutin", "condition": "any", "count": 3, "reward": 120, "text": "Tuer trois mutins armés."},
+        {"id": "mutinerie-mutin-lame", "target": "mutin", "condition": "blade", "island": "blackrock", "reward": 120, "text": "Tuer un mutin armé à la lame, dans la prison."},
+        {"id": "mutinerie-mutins-calder", "target": "mutin", "condition": "any", "count": 5, "island": "calder", "reward": 200, "text": "Tuer cinq mutins armés dans les rues de Calder."},
+        {"id": "mutinerie-mutin-invisible", "target": "mutin", "condition": "unseen", "island": "calder", "reward": 120, "text": "Tuer un mutin armé à Calder sans être vu."},
+        {"id": "mutinerie-mutin-nuit", "target": "mutin", "condition": "night", "reward": 80, "text": "Tuer un mutin armé de nuit."},
+        {"id": "mutinerie-gardien", "target": "gardien-prison", "condition": "any", "island": "blackrock", "reward": 100, "text": "Tuer un gardien armé passé du côté de Lenk."},
+        {"id": "mutinerie-docks", "target": "gangster-docks", "condition": "any", "count": 2, "island": "calder", "reward": 120, "text": "Tuer deux hommes des docks qui arment les mutins."},
+        {"id": "mutinerie-hauteurs-aube", "target": "gangster-hauteurs", "condition": "dawnDusk", "island": "calder", "reward": 100, "text": "Tuer un homme des Hauteurs à l’aube ou au crépuscule."},
+        {"id": "mutinerie-lenk", "target": "kaz-lenk", "condition": "any", "reward": 200, "text": "Prendre Kaz Lenk."},
+        {"id": "mutinerie-chef-gardiens", "target": "chef-des-gardiens", "condition": "blade", "reward": 200, "text": "Prendre le chef des gardiens corrompu à la lame."}
+      ],
+      "reverseVariant": {"map": null, "title": "Blackrock", "rule": "Les humains partent des cellules : la sortie passe par la cour, le mur et le quai."},
+      "rewards": [
+        {"id": "saison-mutinerie-teinte", "category": "teinte", "label": "Teinte « Béton de Blackrock »", "kind": "contracts", "goal": 3},
+        {"id": "saison-mutinerie-ornement", "category": "ornement", "label": "Ornement « Maillons brisés »", "kind": "honor", "goal": 2000},
+        {"id": "saison-mutinerie-gravure", "category": "gravure", "label": "Gravure de masque « Le mur d’enceinte »", "kind": "contracts", "goal": 10},
+        {"id": "saison-mutinerie-tenue", "category": "tenue-humaine", "label": "Tenue humaine « Gardien de nuit »", "kind": "reverseWins", "goal": 3}
+      ]
+    },
+    {
+      "id": "invasion", "code": "I-SAI-06", "title": "L’invasion", "place": "Ironhook", "islands": ["ironhook"], "worldEvent": "invasion",
+      "map": "Une ruche xénomorphe échappée d’un laboratoire s’étend sur Ironhook ; purge en coopération.",
+      "radio": "« Ironhook est bouclée. Aucune information n’est donnée sur les raisons. »",
+      "image": "/game/interface/v211/saisons/invasion.webp", "music": "MUS-123",
+      "legendaries": [
+        {"id": "jeune-reine", "name": "La jeune reine", "type": "jeune-reine", "island": "ironhook", "zone": "I.3", "honor": 4},
+        {"id": "xenomorphe-lion", "name": "Le Xénomorphe né d’un lion de Hale", "type": "xenomorphe-lion", "island": "ironhook", "zone": "I.1", "honor": 4}
+      ],
+      "contracts": [
+        {"id": "invasion-xenomorphes", "target": "xenomorphe", "condition": "any", "count": 5, "island": "ironhook", "reward": 150, "text": "Abattre cinq xénomorphes de la ruche."},
+        {"id": "invasion-xenomorphe-lame", "target": "xenomorphe", "condition": "blade", "island": "ironhook", "reward": 120, "text": "Abattre un xénomorphe à la lame."},
+        {"id": "invasion-xenomorphe-nuit", "target": "xenomorphe", "condition": "night", "count": 3, "island": "ironhook", "reward": 150, "text": "Abattre trois xénomorphes de nuit."},
+        {"id": "invasion-guerriers", "target": "xenomorphe-guerrier", "condition": "any", "count": 2, "island": "ironhook", "reward": 180, "text": "Abattre deux guerriers de la ruche."},
+        {"id": "invasion-guerrier-lame", "target": "xenomorphe-guerrier", "condition": "blade", "island": "ironhook", "reward": 200, "text": "Abattre un guerrier de la ruche à la lame."},
+        {"id": "invasion-militaires", "target": "militaire", "condition": "any", "count": 3, "island": "ironhook", "reward": 120, "text": "Tuer trois soldats du bouclage."},
+        {"id": "invasion-militaire-invisible", "target": "militaire", "condition": "unseen", "island": "ironhook", "reward": 100, "text": "Tuer un soldat du bouclage sans être vu."},
+        {"id": "invasion-argos", "target": "argos", "condition": "any", "count": 2, "island": "ironhook", "reward": 150, "text": "Tuer deux agents d’ARGOS du laboratoire."},
+        {"id": "invasion-xenomorphe-lion", "target": "xenomorphe-lion", "condition": "any", "reward": 200, "text": "Prendre le Xénomorphe né d’un lion de Hale."},
+        {"id": "invasion-jeune-reine", "target": "jeune-reine", "condition": "any", "reward": 200, "text": "Prendre la jeune reine."}
+      ],
+      "reverseVariant": {"map": null, "title": "Humains contre Yautja et Xénomorphes", "rule": "Les xénomorphes chassent les deux camps."},
+      "rewards": [
+        {"id": "saison-invasion-teinte", "category": "teinte", "label": "Teinte « Résine noire »", "kind": "contracts", "goal": 3},
+        {"id": "saison-invasion-ornement", "category": "ornement", "label": "Ornement « Dard de la ruche »", "kind": "honor", "goal": 2000},
+        {"id": "saison-invasion-gravure", "category": "gravure", "label": "Gravure de masque « La purge »", "kind": "contracts", "goal": 10},
+        {"id": "saison-invasion-tenue", "category": "tenue-humaine", "label": "Tenue humaine « Technicien du laboratoire »", "kind": "reverseWins", "goal": 3}
+      ]
+    },
+    {
+      "id": "cendres", "code": "I-SAI-07", "title": "Les cendres", "place": "Grayhaven", "islands": ["grayhaven"], "worldEvent": "cendres",
+      "map": "Un incendie relance la contamination de Grayhaven. Mara la Grise revient ; Weyland-Yutani envoie une grosse équipe.",
+      "radio": "« Incendie dans la zone de quarantaine de Grayhaven. Le mur reste fermé. Restez loin des fumées. »",
+      "image": null, "music": null,
+      "legendaries": [
+        {"id": "mara-la-grise", "name": "Mara la Grise", "type": "charognard", "island": "grayhaven", "zone": "1N.4", "honor": 4, "onlyIf": {"none": ["mara-spared", "mara-killed"]}},
+        {"id": "lieutenant-de-mara", "name": "Le lieutenant de Mara", "type": "charognard", "island": "grayhaven", "zone": "1N.4", "honor": 4, "onlyIf": {"all": ["mara-killed"]}},
+        {"id": "chef-equipe-wy", "name": "Le chef de l’équipe de Weyland-Yutani", "type": "chef-equipe-wy", "island": "grayhaven", "zone": "1N.3", "honor": 4}
+      ],
+      "allies": [{"id": "mara-la-grise", "name": "Mara la Grise", "onlyIf": {"all": ["mara-spared"]}, "text": "Épargnée, Mara la Grise chasse l’équipe de Weyland-Yutani aux côtés du chasseur : ses charognards ne sont plus des proies."}],
+      "contracts": [
+        {"id": "cendres-charognards", "target": "charognard", "condition": "any", "count": 3, "island": "grayhaven", "reward": 120, "onlyIf": {"none": ["mara-spared"]}, "text": "Tuer trois charognards armés revenus avec le feu."},
+        {"id": "cendres-charognard-lame", "target": "charognard", "condition": "blade", "island": "grayhaven", "reward": 100, "onlyIf": {"none": ["mara-spared"]}, "text": "Tuer un charognard armé à la lame."},
+        {"id": "cendres-charognard-invisible", "target": "charognard", "condition": "unseen", "island": "grayhaven", "reward": 100, "onlyIf": {"none": ["mara-spared"]}, "text": "Tuer un charognard armé sans être vu, dans la fumée."},
+        {"id": "cendres-allie-equipe-wy-lame", "target": "equipe-wy", "condition": "blade", "island": "grayhaven", "reward": 120, "onlyIf": {"all": ["mara-spared"]}, "text": "Tuer à la lame un homme de Weyland-Yutani qui traque les gens de Mara."},
+        {"id": "cendres-allie-equipe-wy-invisible", "target": "equipe-wy", "condition": "unseen", "island": "grayhaven", "reward": 100, "onlyIf": {"all": ["mara-spared"]}, "text": "Tuer un homme de Weyland-Yutani sans être vu, dans la fumée."},
+        {"id": "cendres-allie-militaires", "target": "militaire", "condition": "any", "count": 3, "island": "grayhaven", "reward": 100, "onlyIf": {"all": ["mara-spared"]}, "text": "Tuer trois soldats du mur qui ouvrent la route à Weyland-Yutani."},
+        {"id": "cendres-equipe-wy", "target": "equipe-wy", "condition": "any", "count": 4, "island": "grayhaven", "reward": 200, "text": "Tuer quatre hommes de l’équipe de Weyland-Yutani."},
+        {"id": "cendres-equipe-wy-nuit", "target": "equipe-wy", "condition": "night", "island": "grayhaven", "reward": 150, "text": "Tuer un homme de Weyland-Yutani de nuit."},
+        {"id": "cendres-argos", "target": "argos", "condition": "any", "count": 2, "island": "grayhaven", "reward": 150, "text": "Tuer deux agents d’ARGOS près du site de l’incident."},
+        {"id": "cendres-militaire-aube", "target": "militaire", "condition": "dawnDusk", "island": "grayhaven", "reward": 100, "text": "Tuer un soldat du mur à l’aube ou au crépuscule."},
+        {"id": "cendres-mutants", "target": "mutant", "condition": "any", "count": 2, "island": "grayhaven", "reward": 150, "text": "Abattre deux bêtes altérées chassées par l’incendie."},
+        {"id": "cendres-chiens", "target": "chien-errant", "condition": "any", "count": 3, "island": "grayhaven", "reward": 50, "text": "Abattre trois chiens errants de la forêt de cendres."},
+        {"id": "cendres-chef-wy", "target": "chef-equipe-wy", "condition": "any", "reward": 200, "text": "Prendre le chef de l’équipe de Weyland-Yutani."}
+      ],
+      "reverseVariant": {"map": null, "title": "Ashgrove en feu", "rule": "Le feu avance dans la ville : des rues se ferment, la fumée cache les deux camps."},
+      "rewards": [
+        {"id": "saison-cendres-teinte", "category": "teinte", "label": "Teinte « Cendre de Grayhaven »", "kind": "contracts", "goal": 3},
+        {"id": "saison-cendres-ornement", "category": "ornement", "label": "Ornement « Braise sous verre »", "kind": "honor", "goal": 2000},
+        {"id": "saison-cendres-gravure", "category": "gravure", "label": "Gravure de masque « Ce qui reste »", "kind": "contracts", "goal": 10},
+        {"id": "saison-cendres-tenue", "category": "tenue-humaine", "label": "Tenue humaine « Resté de Grayhaven »", "kind": "reverseWins", "goal": 3}
+      ]
+    }
+  ]
+}

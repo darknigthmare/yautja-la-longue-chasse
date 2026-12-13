@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-BIBLE-B",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "Grayhaven : duel contre Mara la Grise sur le toit du magasin",
+      "mara": {
+        "status": "fighting",
+        "health": 420,
+        "phase": 0,
+        "countdown": null,
+        "parts": {
+          "bracelet": 90
+        },
+        "x": 3487,
+        "z": 27907
+      },
+      "duel": "Mara la Grise · 100 %"
+    },
+    {
+      "step": "Mara à terre : le choix l’épargner",
+      "counting": {
+        "status": "fighting",
+        "health": 110,
+        "phase": 2,
+        "countdown": 39.61666666666667,
+        "parts": {
+          "bracelet": 90
+        },
+        "x": 3487,
+        "z": 27907
+      },
+      "options": [
+        "spare",
+        "finish"
+      ],
+      "flags": [
+        "maraSpared"
+      ],
+      "mission": {
+        "id": null,
+        "step": 0,
+        "seconds": 0,
+        "anchor": null,
+        "lost": [],
+        "spared": false
+      },
+      "log": [
+        "Gagné : Teinte de camouflage : brume de Hollowpine.",
+        "Gagné : Gravure de masque : Le barrage.",
+        "Gagné : Teinte d’armure : obsidienne.",
+        "Gagné : Visée : bleu électrique."
+      ]
+    },
+    {
+      "step": "jugement de Vash’Tar à l’autel : effacer son nom",
+      "lines": [
+        "Sœur-de-Pierre : « Vash'Tar. Du clan des sables. Il a chassé ici avant toi. »",
+        "Sœur-de-Pierre : « Il a été traqué par un Ooman sans code, qui le voulait dans une vitrine. Cela est vrai. »",
+        "Sœur-de-Pierre : « Il a ouvert son bracelet au milieu d'une fête, et une ville est morte avec lui. Cela aussi est vrai. »",
+        "Sœur-de-Pierre : « Le terrain commun n'a pas de tribunal pour les morts. Il n'a que la mémoire. Toi qui l'as ramené, dis ce qu'on gardera de lui. »",
+        "Dire ce qu'on gardera de Vash'Tar."
+      ],
+      "sentence": "erase",
+      "phase": "closed",
+      "flags": [
+        "maraSpared",
+        "vashtarJudged",
+        "vashtarErased"
+      ]
+    },
+    {
+      "step": "Grayhaven : la bête de la quarantaine sort la nuit et chasse au flair",
+      "hunting": [
+        {
+          "id": "bete:1:taniere-foret",
+          "mode": "maul",
+          "health": 240,
+          "x": 7360.08,
+          "z": 28041,
+          "den": {
+            "id": "taniere-foret",
+            "x": 7344,
+            "z": 28041
+          }
+        },
+        {
+          "id": "bete:1:taniere-metro",
+          "mode": "prowl",
+          "health": 240,
+          "x": 3574.0518138018597,
+          "z": 28137.758845479504,
+          "den": {
+            "id": "taniere-metro",
+            "x": 3571,
+            "z": 28133
+          }
+        }
+      ],
+      "after": {
+        "id": "bete:1:taniere-foret",
+        "mode": "dead",
+        "health": 0,
+        "x": 7360.08,
+        "z": 28041,
+        "den": {
+          "id": "taniere-foret",
+          "x": 7344,
+          "z": 28041
+        }
+      },
+      "log": [
+        "Un souffle rauque dans les ruines : quelque chose vous a senti.",
+        "La bête charge.",
+        "La bête se dresse et gronde : elle ne reculera plus.",
+        "La bête de la quarantaine s'effondre. C'était un ours, autrefois. · honneur + 35"
+      ]
+    },
+    {
+      "step": "Grayhaven : biomask brouillé puis aveugle au point zéro",
+      "samples": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "blind": {
+        "scramble": {
+          "visionOn": false,
+          "glitch": 1,
+          "minimap": false
+        },
+        "tiers": [
+          "camouflage-instable",
+          "biomask-brouille",
+          "pleine"
+        ],
+        "vision": "normal"
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "09-grayhaven-duel-mara.png",
+      "sha256": "5ff880954673f1993f490ea475dc6f3ab3009286efb12668175add0f491e1a72"
+    },
+    {
+      "file": "10-grayhaven-mara-a-terre-choix.png",
+      "sha256": "407cf5162bf95d805c5b7ca86a3a9b0134aea3cb3e79ad15a4c576b6101fdafe"
+    },
+    {
+      "file": "11-autel-jugement-de-vashtar.png",
+      "sha256": "82cd18b987ee52cf8c1f8793c700be6e9b7f562bf6ac8aeb7576c5f81ad618f2"
+    },
+    {
+      "file": "12-grayhaven-bete-de-la-quarantaine.png",
+      "sha256": "e2aabef772f86ae6de3bd573617f71ec6c9e3b6e1d026274add44cfb169f2f2f"
+    },
+    {
+      "file": "13-grayhaven-biomask-brouille.png",
+      "sha256": "9ed450af5da2e4fe2f0df3295ee86aadacf24abad4679d47408aa3509cd97036"
+    },
+    {
+      "file": "14-grayhaven-biomask-aveugle.png",
+      "sha256": "2529a8ccf3a06d3d9a667e6088c6b5d284b640864a515ab360b0f9e613050037"
+    }
+  ],
+  "errors": []
+}

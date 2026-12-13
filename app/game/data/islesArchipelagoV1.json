@@ -50,7 +50,7 @@
     {"id": "2.3", "name": "Maple Hollow, zone résidentielle", "at": [4.3, 4.3], "stamp": "village"},
     {"id": "2.4", "name": "Petite ville de Maple Hollow", "at": [5.3, 4.25], "stamp": "town"},
     {"id": "2.5", "name": "Zone du lycée", "at": [4.8, 3.85], "stamp": "school"},
-    {"id": "2.6", "name": "Parc de Maple Hollow", "at": [4.75, 4.55], "stamp": "none"},
+    {"id": "2.6", "name": "Parc de Maple Hollow", "at": [4.75, 4.375], "stamp": "none"},
     {"id": "2.7", "name": "Harvest Flats, zone agricole", "at": [2.4, 4.4], "stamp": "farm"}
    ],
    "climate": "tempéré froid"
@@ -421,7 +421,7 @@
  ],
  "links": [
   ["hollowpine", "grayhaven", "pont gardé"],
-  ["hollowpine", "solana", "pont"],
+  ["hollowpine", "solana", "pont", "2.6", "11.1"],
   ["grayhaven", "redmesa", "poste du mur"],
   ["redmesa", "tallgrass", "gué"],
   ["solana", "calder", "pont suspendu"],

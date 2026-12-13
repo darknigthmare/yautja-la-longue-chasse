@@ -1,0 +1,33 @@
+{
+ "note": "scène I-SC-12, « Le siège » (docs/campagne/ISLES_FICHES_MISSIONS_20261122.md, section 6 ; docs/campagne/ISLES_PRODUCTION_COMPLETE_20261121.md : « briefing des 4 Yautja », 0:30 ; décisions du 13 décembre 2026 : scènes jouées dans le monde, « même forme » que le siège). Moteur : app/game/isles/islesGrayhavenSiegeV1.ts, sur la structure de islesSiegeIronhookV1 (1 à `coop.maxHunters` chasseurs lus dans islesSiegeIronhookV1.json, places tirées de la graine du monde, l'hôte de la salle mène). Les chasseurs se rassemblent à l'autel (`gather`), Sœur-de-Pierre parle (`beats`), puis le siège s'ouvre (`opens`). La scène ne fige personne : s'éloigner de l'autel la remet en attente.",
+ "hypotheses": [
+  "La Bible n'écrit qu'une réplique. Seul, le mot « ensemble » n'a pas de sens : `soloText` le retire, sans rien ajouter.",
+  "Cercle de rassemblement (14 m), places à 5 m de la pierre et durées : proposés ; la scène dure 30 s comme prévu par la production.",
+  "La scène se joue quand le siège peut commencer (I-SG-01 ouverte par le cordon) et une seule fois par profil ; en salle, elle se rejoue pour qui ne l'a pas vue."
+ ],
+ "id": "I-SC-12",
+ "title": "Le siège",
+ "opens": "I-SG-01",
+ "altar": "9.1",
+ "durationSeconds": 30,
+ "gather": {"radius": 14, "seconds": 3, "leaveRadius": 26, "standMeters": 5, "text": "Autel de Verdant : {n} chasseur(s) sur {total} devant la pierre."},
+ "beats": [
+  {
+   "kind": "image",
+   "seconds": 6,
+   "text": "Les chasseurs se tiennent devant l'autel. Sœur-de-Pierre pose la main sur la pierre.",
+   "soloText": "Le chasseur se tient devant l'autel. Sœur-de-Pierre pose la main sur la pierre."
+  },
+  {
+   "kind": "line",
+   "seconds": 10,
+   "speaker": "Sœur-de-Pierre",
+   "text": "Ironhook garde des choses qui sont à nous. Des armes de nos morts. Allez les chercher, ensemble.",
+   "soloText": "Ironhook garde des choses qui sont à nous. Des armes de nos morts. Va les chercher."
+  },
+  {"kind": "image", "seconds": 8, "text": "Chacun pose une arme sur la pierre, puis la reprend.", "soloText": "Le chasseur pose une arme sur la pierre, puis la reprend."},
+  {"kind": "image", "seconds": 6, "text": "Au nord, les projecteurs d'Ironhook balaient la mer."}
+ ],
+ "vashtar": {"flag": "vashtarKept", "kind": "image", "seconds": 4, "text": "Sur l'autel, la marque de Vash'Tar regarde vers le nord."},
+ "done": {"flag": "siegeBriefed", "text": "Le siège d'Ironhook peut commencer."}
+}

@@ -4,6 +4,8 @@
  "doorsNote": "portes des bâtiments (islesDoorsV1.ts) : une par tronçon de façade, au niveau du sol, sur un trottoir, une cour ou une ruelle, jamais sur la chaussée ; à défaut de sol pavé, la porte regarde le sud.",
  "doors": {"every": 7, "reach": 24, "minWall": 2.6, "width": 1.2, "height": 2.2, "color": "#3a2a20", "frameColor": "#d8cdb8"},
  "cliffMeters": 7,
+ "foreshoreNote": "estran (ISLES-VIE-B) : les deux premiers anneaux d’eau le long du rivage sont un replat (near, far en mètres) que la marée basse découvre (la mer descend de 1,2 m au plus) ; rochers à côté des sols rocky, sable mouillé ailleurs.",
+ "foreshore": {"near": -0.45, "far": -0.95, "rocky": ["rock", "snow", "lava", "wall", "pillar", "ruin", "building"]},
  "bareFrom": 0.1,
  "bareTo": 0.42,
  "bare": {"default": "#7d6a52", "grass": "#77684c", "jungle": "#5b4a36", "savanna": "#a5814f", "sand": "#b89a66", "snow": "#8b9198", "rock": "#6d6a63", "mud": "#5c4a36", "road": "#6f665b", "lava": "#3a2a25", "water": "#31504a", "ford": "#4f6a55"},

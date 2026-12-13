@@ -1,0 +1,22 @@
+{
+ "note": "voyage rapide par le vaisseau du chasseur (islesHunterTravelV1.ts ; décision du 13 décembre 2026, réponse 32). MODE_THE_ISLES_20261121.md, section 10 : voyage rapide vers un repaire découvert, jamais à Calder ni à Ironhook ; ISLES_ARCHIPEL_ZONES_20261128.md : un repaire par île (zone indiquée), aucun à Halcyon Cay ni à Ironhook, un toit-refuge à Calder où le vaisseau ne vient pas (`ship` false). Seul `verdant-chutes` existe déjà dans le jeu ; les autres identifiants sont proposés ici. `call` : le vaisseau met `arrivalSeconds` à venir, moins `arrivalFactorPerLairTier` par taille de repaire au-delà de la première (ISLES_ACCUEIL_ECONOMIE_SUCCES_20261122.md, 3.3 : « vaisseau qui vient plus vite »), jamais moins de `minArrivalSeconds` ; il ne vient que sous ciel ouvert et sans alerte (`maxAlert`) ; posé, il attend `waitSeconds` à `boardMeters` ; `cooldownSeconds` avant un nouvel appel. `flight` : durée du trajet en secondes de jeu. Valeurs de départ, à valider en jeu.",
+ "forbiddenIslands": ["calder", "ironhook"],
+ "lairs": [
+  {"id": "verdant-chutes", "island": "verdant", "zone": "9.2", "name": "La grotte derrière les chutes", "ship": true},
+  {"id": "shallows-meridian", "island": "shallows", "zone": "10.3", "name": "La cabine du commandant, dans l’épave du Meridian", "ship": true},
+  {"id": "tallgrass-lodge", "island": "tallgrass", "zone": "14.2", "name": "La cave du lodge", "ship": true},
+  {"id": "saltmarsh-cabane", "island": "saltmarsh", "zone": "12.1", "name": "La cabane de chasse sur pilotis", "ship": true},
+  {"id": "redmesa-grotte", "island": "redmesa", "zone": "1S.6", "name": "La grotte cachée du canyon", "ship": true},
+  {"id": "hollowpine-mine", "island": "hollowpine", "zone": "2.1", "name": "La galerie de la vieille mine", "ship": true},
+  {"id": "ember-tunnel", "island": "ember", "zone": "3.1", "name": "Le tunnel de lave fermé", "ship": true},
+  {"id": "calder-toit", "island": "calder", "zone": "4.6", "name": "Le toit-refuge de The Heights", "ship": false},
+  {"id": "steelwater-cale", "island": "steelwater", "zone": "5.2", "name": "La cale sèche désaffectée", "ship": true},
+  {"id": "eastbank-roue", "island": "eastbank", "zone": "6.4", "name": "Le local technique de la grande roue", "ship": true},
+  {"id": "highland-crypte", "island": "highland", "zone": "7.3", "name": "La crypte de la vieille église", "ship": true},
+  {"id": "solana-citerne", "island": "solana", "zone": "11.4", "name": "La citerne antique sous les ruines", "ship": true},
+  {"id": "frost-baleiniere", "island": "frost-isle", "zone": "13.1", "name": "La baleinière échouée", "ship": true},
+  {"id": "grayhaven-station", "island": "grayhaven", "zone": "1N.5", "name": "La cave de la station-service", "ship": true}
+ ],
+ "call": {"arrivalSeconds": 45, "arrivalFactorPerLairTier": 0.92, "minArrivalSeconds": 15, "maxAlert": 0, "boardMeters": 8, "waitSeconds": 90, "cooldownSeconds": 120},
+ "flight": {"baseSeconds": 20, "secondsPerKm": 6}
+}

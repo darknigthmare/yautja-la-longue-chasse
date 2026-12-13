@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-BIBLE-B",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "Nihon : le port de Minato",
+      "place": "Nihon · forêt tempérée humide · 15.1 Minato, le port de pêche",
+      "bible": null,
+      "actor": {
+        "x": 45201,
+        "y": 0,
+        "z": 26881,
+        "vx": 0,
+        "vy": 0,
+        "vz": 0,
+        "facing": 0,
+        "grounded": true,
+        "climbing": false,
+        "climbTop": 0,
+        "climbX": 0,
+        "climbZ": 0,
+        "swimming": false,
+        "wading": false,
+        "running": false,
+        "cloaked": false,
+        "cloakEnergy": 100,
+        "revealSeconds": 0
+      },
+      "quay": {
+        "kinds": [
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "road",
+          "sand",
+          "sand",
+          "rock",
+          "rock",
+          "rock",
+          "rock",
+          "rock",
+          "rock",
+          "rock",
+          "rock",
+          "rock",
+          "rock",
+          "rock",
+          "rock"
+        ],
+        "seaAtEnd": "water"
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "06-nihon-minato.png",
+      "sha256": "d2f23ffe3573b8ccd89dda5c46c8f17b6e66bbe66cf062b95ec8c4c8804c9564"
+    },
+    {
+      "file": "20-nihon-quai-de-minato.png",
+      "sha256": "1515180d7ba027e83e0a5464dfa746449f8b5b82f88684d9d9b86b6a9c3d6404"
+    }
+  ],
+  "errors": []
+}

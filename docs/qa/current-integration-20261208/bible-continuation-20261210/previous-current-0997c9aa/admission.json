@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "admittedAtUtc": "2026-12-13T01:20:00Z",
+  "baseCommit": "249ba52f149c2553386f4bc0dd7c98f29aa26395",
+  "sourceCommit": "0997c9aa43817d1c88521ee73ac04290e7580b50",
+  "sourceTree": "e723b53a937b9afd066398e6dea6a21bb634bbd1",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "files": 8998,
+    "entryBytes": 3613926243,
+    "bytes": 1739875,
+    "sha256": "2d90d394fadd8f924b48bc121f625173f1a318e8c8f28e3488b839121dba2fdd",
+    "gitBlob": "5bbaf4906c4537814249e5e33990809992875ed7"
+  },
+  "officialProduction": {
+    "workflowRunId": 49048972907,
+    "jobId": 150873163352,
+    "artifactId": 16649220513,
+    "exitCode": 0,
+    "reproduction": "PASS",
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0997c9aa/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described d390021b"
+  },
+  "independentReview": "root-review.json",
+  "incrementalBase": {
+    "admittedSource": "d390021ba6923c89ca5cb069a3c6564c1e3045ba",
+    "inventoryGitBlob": "e1cfcf4100086728f765f575c145cc0702db2484",
+    "changedRows": 8,
+    "unchangedRows": 8990,
+    "added": 0,
+    "removed": 0
+  },
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-d390021b/",
+  "sourceChanges": "On top of d390021b: 249ba52f (admission of the d390021b inventory, QA files only), a250d6c6 (The Isles: the bare tiles of a pedestrian crossing can be walked, first-person aiming tests each target at its drawn height, the native projector test measures the foot in world space, the vocal recipe waits for model downloads before leaving) and 0997c9aa (Reserve capture catalogue aligned on the 77 animals and 62 kinds of people of the archipelago, with its test totals). 8 inventory rows change and none is new.",
+  "targetedGameplayEvidence": {
+    "status": "NODE_TESTS_RUN_LOCALLY",
+    "note": "Run locally in a sparse checkout of 0997c9aa: every tests/isles-*.mjs file passes except three that read files absent from the sparse checkout; tests/phg-crossbolt-projector-native-v280 and the Reserve capture catalogue, availability and expedition suites pass; the other Reserve suites that fail do so on files absent from the sparse checkout; tsc --noEmit reports only three modules absent from the sparse checkout. No browser run was made for these two commits: first-person aiming on soft ground was not observed. The global CI of the publishing head remains the gate."
+  },
+  "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "fullCampaignQualified": false,
+    "artworkCertified": false
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-BIBLE-B",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "menu des Îles",
+      "cards": [
+        "Verdant · chasse libre",
+        "L’archipel entier",
+        "À plusieurs dans l’archipel",
+        "Modes de la Bible · à plusieurs",
+        "Classement de la saison · cet appareil",
+        "Prototype de vue",
+        "Chasse inversée"
+      ]
+    },
+    {
+      "step": "chasse inversée v2 sur Frost Isle",
+      "gauges": [
+        "Chaleur "
+      ],
+      "maps": [
+        {
+          "at": 0,
+          "text": "L’équipe quitte l’épave de la baleinière : Médecin, Pisteur, Garde de la réserve, Tireur, Démolisseur."
+        },
+        {
+          "at": 0,
+          "text": "Jour sans pluie sur Frost Isle."
+        }
+      ]
+    },
+    {
+      "step": "scène I-SC-01 jouée dans le monde à la première partie",
+      "scene": {
+        "id": "I-SC-01",
+        "title": "Arrivée aux Îles",
+        "speaker": null,
+        "text": "Le vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc.",
+        "wait": false,
+        "progress": 0.30694444444444446
+      },
+      "season": {
+        "title": "L’ouragan",
+        "place": "Saltmarsh",
+        "event": "ouragan",
+        "dates": "23 novembre 2026 – 18 janvier 2027",
+        "honor": 0,
+        "done": 0,
+        "total": 10
+      }
+    },
+    {
+      "step": "téléphérique du mont Hollow : la cabine roule sur son câble",
+      "a": {
+        "t": 0,
+        "direction": 1,
+        "dwell": 20.35000000000055,
+        "stop": 0,
+        "stopUsed": false,
+        "seconds": 9.650000000000059
+      },
+      "b": {
+        "t": 0,
+        "direction": 1,
+        "dwell": 16.30000000000078,
+        "stop": 0,
+        "stopUsed": false,
+        "seconds": 13.70000000000026
+      },
+      "pose": {
+        "x": 19001,
+        "z": 17501,
+        "y": 14,
+        "heading": -1.2924966677897853,
+        "docked": true,
+        "stopped": false
+      }
+    },
+    {
+      "step": "jugement du clan à l’autel de Verdant",
+      "tribunal": {
+        "status": "blamed",
+        "day": 0,
+        "seconds": 0,
+        "line": 0,
+        "severity": 1,
+        "verdict": "blame"
+      },
+      "text": "Blâmé : l’autel est fermé 1 jour"
+    },
+    {
+      "step": "Grayhaven : contamination par zone au point zéro",
+      "contam": {
+        "gauge": 0.08103333333333335,
+        "area": "point-zero",
+        "shelter": null,
+        "tiers": [],
+        "decon": 0,
+        "waterDay": null
+      },
+      "hud": {
+        "gauge": "Contamination 8 %",
+        "near": null,
+        "tiers": [],
+        "mission": null
+      },
+      "gray": {
+        "phase": "idle",
+        "mission": null,
+        "traces": []
+      }
+    },
+    {
+      "step": "Nihon : le port de Minato",
+      "place": "Nihon · forêt tempérée humide · 15.1 Minato, le port de pêche",
+      "bible": null,
+      "actor": {
+        "x": 45201,
+        "y": 0,
+        "z": 26881,
+        "vx": 0,
+        "vy": 0,
+        "vz": 0,
+        "facing": 0,
+        "grounded": true,
+        "climbing": false,
+        "climbTop": 0,
+        "climbX": 0,
+        "climbZ": 0,
+        "swimming": false,
+        "wading": false,
+        "running": false,
+        "cloaked": false,
+        "cloakEnergy": 100,
+        "revealSeconds": 0
+      }
+    },
+    {
+      "step": "vaisseau appelé",
+      "travel": {
+        "phase": "called",
+        "untilSeconds": 77.52533521066523,
+        "pad": {
+          "x": 32051,
+          "z": 43219
+        },
+        "to": null,
+        "readyAtSeconds": 0
+      },
+      "log": [
+        "Gagné : Teinte de camouflage : béton de Steelwater.",
+        "Gagné : Gravure de masque : La grue.",
+        "Gagné : Teinte des tresses : cendre.",
+        "Vaisseau appelé : il se pose dans 30 s."
+      ]
+    },
+    {
+      "step": "salle des trophées dans le vaisseau",
+      "room": "6"
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-menu-des-iles.png",
+      "sha256": "156984625e5ecbaabfbc923011e8684a02e6fb737844de76924c4409f1e597f3"
+    },
+    {
+      "file": "07-chasse-inversee-frost-isle.png",
+      "sha256": "630f362d7818400ec65fc49a6447e5b69cbd7004276a896e97453a353345cf3f"
+    },
+    {
+      "file": "02-scene-i-sc-01-arrivee.png",
+      "sha256": "4e3c5cafd2ccd63fcf9847b81d8f2253b1c322f23c46696769b1f7701e99665b"
+    },
+    {
+      "file": "03-telepherique-mont-hollow.png",
+      "sha256": "a558783fbe9595cf4127470990b2e52ade0888b382651de401ab992087182178"
+    },
+    {
+      "file": "04-tribunal-jugement-du-clan.png",
+      "sha256": "20b8b6efcd2185de085c24e6d76dc7590a97387db8346bdaf3a7ef415bf0e189"
+    },
+    {
+      "file": "05-grayhaven-point-zero.png",
+      "sha256": "837c07ebd7ff4a1ccfa7df5eeb13b846f4a24ae744674a30c6b1bf00ab9d856d"
+    },
+    {
+      "file": "06-nihon-minato.png",
+      "sha256": "0a0aec63027aa2df6952a2d58d0a8b0a07cdea8acfbda7b3aad88c5adbd9689a"
+    },
+    {
+      "file": "08-salle-des-trophees-vaisseau.png",
+      "sha256": "45fb79d708b71585829fa6f4ddc6dde191e1819f97acc05a44e16374a77fcadc"
+    }
+  ],
+  "errors": []
+}

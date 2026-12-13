@@ -1,0 +1,112 @@
+{
+ "note": "récit de la Bible The Isles, points ouverts du 13 décembre 2026 : primes manquantes et leur retour (I-AN-41), contrats tirés par réputation (I-AN-40), conditions d'apparition des neuf légendaires (I-AN-42), Hale's Pride proie décisive d'I-MP-02, combat du téléphérique dans une cabine en mouvement (I-AN-23, I-MP-03), jugement du clan (drapeau `tribunal`), simulation des combats de boss. Moteurs : app/game/isles/islesStoryHuntV2.ts, islesStoryCableCarV2.ts, islesStoryTribunalV2.ts, islesStoryBossSimV2.ts. Sources : docs/campagne/ISLES_FICHES_MISSIONS_20261122.md, ISLES_PRODUCTION_COMPLETE_20261121.md, MODE_THE_ISLES_20261121.md. Sauf mention contraire, les nombres sont des valeurs de départ proposées, à valider en jeu.",
+ "bounties": {
+  "note": "les cinq primes de la fiche des missions (§4.1) absentes de islesArchipelagoHuntV1.json : Le Dentiste, Doc, Skov, Spark, Le Lieutenant. Même majoration que les sept autres (santé × 1,8, dégâts × 1,27 du type, récompense 300). Le Lieutenant ne sort que la nuit et seulement quand Ironhook est ouverte (`requiresFlag`). Retour (« reviennent avec une nouvelle tête », I-AN-41) : `returnDays` jours de jeu après la prise, une nouvelle tête prend le nom ; santé et récompense × `growth` par retour, au plus `maxGrowth` fois.",
+  "returnDays": 7, "growth": 1.1, "maxGrowth": 3, "returnLabel": "{name} (nouvelle tête)",
+  "list": [
+   {"id": "le-dentiste", "name": "Le Dentiste", "island": "calder", "type": "gangster-docks", "zones": ["4.2", "4.7", "4.8"], "health": 162, "damage": 13, "escorts": 2, "reward": 300, "radio": ["« Une dent par dette. C'est écrit nulle part, et tout le monde le sait. »"]},
+   {"id": "doc", "name": "Doc", "island": "redmesa", "type": "cartel", "zones": ["1S.3"], "health": 198, "damage": 15, "escorts": 1, "reward": 300},
+   {"id": "skov", "name": "Skov", "island": "hollowpine", "type": "braconnier", "zones": ["2.1", "2.2"], "health": 180, "damage": 14, "escorts": 0, "reward": 300},
+   {"id": "spark", "name": "Spark", "island": "ember", "type": "contrebandier", "zones": ["3.1", "3.2"], "health": 162, "damage": 13, "escorts": 2, "reward": 300},
+   {"id": "le-lieutenant", "name": "Le Lieutenant", "island": "ironhook", "type": "militaire", "zones": ["I.1", "I.4"], "health": 234, "damage": 17, "escorts": 2, "reward": 300, "nightOnly": true, "requiresFlag": "ironhookOpen"}
+  ]
+ },
+ "contracts": {
+  "note": "I-AN-40 : « 3 par jour de jeu, tirés par île et par réputation ». `gates` : rang de réputation à partir duquel un contrat existant peut être tiré (absent : rang 1) ; `templates` : contrats ajoutés hors de Verdant ; `verdantTemplates` : ajoutés à l'autel de Verdant. Récompenses dans les bornes des contrats existants (50 à 200). À tout rang il reste au moins trois contrats à tirer.",
+  "gates": {"apex-lame": 2, "armes-trois": 3, "jaguar-lame": 2, "braconniers-trois": 3},
+  "templates": [
+   {"id": "arme-invisible", "minReputation": 4, "pick": "armed", "condition": "unseen", "reward": 140, "text": "Adversaire désigné : {label}, sans être vu."},
+   {"id": "apex-aube", "minReputation": 6, "pick": "apex", "condition": "dawnDusk", "reward": 170, "text": "Proie désignée : {label}, à l’aube ou au crépuscule."},
+   {"id": "apex-invisible", "minReputation": 8, "pick": "apex", "condition": "unseen", "reward": 200, "text": "Proie désignée : {label}, sans être vu."}
+  ],
+  "verdantTemplates": [
+   {"id": "jaguar-invisible", "minReputation": 4, "target": "jaguar", "condition": "unseen", "reward": 170, "text": "Prendre un jaguar sans être vu."},
+   {"id": "crocodile-lame", "minReputation": 6, "target": "crocodile", "condition": "blade", "reward": 140, "text": "Prendre un crocodile du fleuve à la lame."}
+  ]
+ },
+ "legendaries": {
+  "note": "les neuf légendaires de la Bible (ISLES_PRODUCTION_COMPLETE_20261121.md, §6.1) et leur condition d'apparition. `existing` : légendaire déjà dans les données sous un autre nom (islesFreeHuntV1.json, islesLivingWorldV1.json) ; absent : pas encore en jeu. Heures en heures de jeu.",
+  "duskHours": [17, 20], "morningHours": [5, 10], "afterRainHours": 3,
+  "list": [
+   {"id": "roi-de-verdant", "pnj": "I-PNJ-21", "name": "Roi-de-Verdant", "island": "verdant", "kind": "jaguar géant", "existing": "roi-de-verdant", "text": "nuit sans lune, alerte 0", "condition": {"night": true, "moonless": true, "alertMax": 0}},
+   {"id": "faucheuse-des-passes", "pnj": "I-PNJ-22", "name": "La Faucheuse des Passes", "island": "shallows", "kind": "crocodile marin", "text": "marée haute de nuit", "condition": {"night": true, "tide": "high"}},
+   {"id": "hales-pride", "pnj": "I-PNJ-23", "name": "Hale's Pride", "island": "tallgrass", "kind": "lion né dans les enclos de Hale", "existing": "hales-pride", "text": "près du lodge, au crépuscule", "condition": {"zone": "14.2", "dusk": true}},
+   {"id": "mere-bayou", "pnj": "I-PNJ-24", "name": "Mère-Bayou", "island": "saltmarsh", "kind": "alligatrice géante", "existing": "machoire-noire", "text": "brouillard du matin", "condition": {"weather": ["brouillard"], "morning": true}},
+   {"id": "fantome-rouge", "pnj": "I-PNJ-25", "name": "Le Fantôme rouge", "island": "redmesa", "kind": "puma albinos", "existing": "fantome-des-canyons", "text": "tempête de sable", "condition": {"weather": ["tempete-de-sable"]}},
+   {"id": "gardien-du-barrage", "pnj": "I-PNJ-26", "name": "Le Gardien du barrage", "island": "hollowpine", "kind": "ours brun", "existing": "vieille-griffe", "text": "après la pluie", "condition": {"afterRain": true}},
+   {"id": "blanc-silence", "pnj": "I-PNJ-27", "name": "Blanc-Silence", "island": "frost-isle", "kind": "ours polaire", "existing": "roi-des-glaces", "text": "blizzard", "condition": {"weather": ["blizzard"]}},
+   {"id": "boucher-de-calder", "pnj": "I-PNJ-28", "name": "Le Boucher de Calder", "island": "calder", "kind": "tueur en série armé", "text": "nuit, après 3 crimes signalés à la radio", "condition": {"night": true, "radio": {"topic": "boucher-crime", "count": 3}}},
+   {"id": "le-caporal", "pnj": "I-PNJ-29", "name": "Le Caporal", "island": "ironhook", "kind": "soldat d'élite décoré", "text": "après le siège", "condition": {"flag": "siegeDone"}}
+  ]
+ },
+ "decisivePrey": {
+  "note": "décision du 13 décembre 2026 : Hale's Pride est la proie décisive d'I-MP-02 (la fiche le donnait en option). La mission ne se termine plus sans lui : une étape `boss` est insérée avant le départ, et le lion se bat avec le moteur des boss (islesBossV1.ts). Vie et dégâts : le lion (170, 22) × la majoration du légendaire (2,5 et 1,5). Honneur : 28 × 4. L'objectif de la fiche (« Hale's Pride au corps à corps ») devient un supplément d'honneur si le dernier coup est porté à la lame. Tant que la mission n'est pas accomplie, le légendaire `legendary` de islesLivingWorldV1.json ne doit pas être tiré à part.",
+  "mission": "I-MP-02", "beforeKind": "leave", "legendary": "hales-pride", "bladeBonusHonor": 60,
+  "bladeText": "Hale's Pride pris au corps à corps : honneur + {n}.",
+  "step": {"kind": "boss", "zone": "14.2", "boss": "hales-pride", "offset": [70, 40], "text": "Au crépuscule, Hale's Pride rôde autour du lodge. Prenez-le : au corps à corps pour l'honneur."},
+  "boss": {
+   "id": "hales-pride", "label": "Hale's Pride", "mission": "I-MP-02", "health": 425, "leash": 120, "parts": [],
+   "phases": [
+    {"id": "rode", "label": "Il rôde", "text": "Hale's Pride tourne autour du lodge. Son flair perce le camouflage de près.",
+     "until": {"health": 0.7}, "sight": {"range": 45, "cloakedRange": 18, "cloakedMovingRange": 30},
+     "speed": 6.5, "keepRange": 2, "damageTaken": {"blade": 1, "plasma": 0.6},
+     "attacks": [{"id": "griffes", "label": "coup de griffes", "range": 2.6, "damage": 24, "cadence": 1.6, "accuracy": 0.6, "cloakedFactor": 0.8, "movingFactor": 0.8}]},
+    {"id": "charge", "label": "La charge", "text": "Blessé, le lion charge.",
+     "until": {"health": 0.3}, "sight": {"range": 45, "cloakedRange": 18, "cloakedMovingRange": 30},
+     "speed": 8, "keepRange": 2, "damageTaken": {"blade": 1, "plasma": 0.6},
+     "attacks": [{"id": "bond", "label": "bond", "range": 7, "minRange": 3, "damage": 33, "cadence": 3, "accuracy": 0.6, "cloakedFactor": 0.8, "movingFactor": 0.7},
+      {"id": "griffes", "label": "coup de griffes", "range": 2.6, "damage": 24, "cadence": 1.4, "accuracy": 0.65, "cloakedFactor": 0.8, "movingFactor": 0.8}]},
+    {"id": "accule", "label": "Acculé", "text": "Le lion ne recule plus.",
+     "until": {"health": 0}, "sight": {"range": 45, "cloakedRange": 18, "cloakedMovingRange": 30},
+     "speed": 7, "keepRange": 1.5, "damageTaken": {"blade": 1, "plasma": 0.6},
+     "attacks": [{"id": "morsure", "label": "morsure", "range": 2.4, "damage": 30, "cadence": 1.2, "accuracy": 0.7, "cloakedFactor": 0.9, "movingFactor": 0.85}]}
+   ],
+   "defeat": {"honor": 112, "trophy": {"kind": "hales-pride", "label": "Hale's Pride", "honor": 112}, "text": "Hale's Pride tombe. Le dernier lion des enclos de Hale."}
+  }
+ },
+ "cableCar": {
+  "note": "combat du téléphérique dans une cabine en mouvement (I-AN-23 ; I-MP-03 : « Vance attend le joueur dans une cabine du téléphérique en marche »). Ligne K1 de islesLivingWorldV1.json (téléphérique du mont Hollow, 2.6 → 2.2) ; vitesse, dimensions et arrêt en gare repris de `transports.telepherique`. Positions des combattants en repère de la cabine : `u` le long du câble, `v` en travers, niveau `floor` (dans la cabine, entre les parois) ou `roof` (sur le toit, sans parois : façon yautja, on s'agrippe au bord à moins de `gripMeters`). `fight` : la cabine s'arrête une fois, à `stopAtFraction` du trajet, pendant `stopSeconds` au plus (le moment fort : « la cabine s'arrête au-dessus du vide »), et balance. `fall` : chute sans dégât jusqu'à `safeMeters`, mortelle à `lethalMeters`.",
+  "line": "K1", "from": {"zone": "2.6", "height": 14}, "to": {"zone": "2.2", "height": 190}, "sagMeters": 18,
+  "speed": 6, "dwellSeconds": 30,
+  "cabin": {"length": 5, "width": 3, "height": 3, "wallMargin": 0.3},
+  "boardMeters": 2.5, "gripMeters": 0.6,
+  "fight": {"stopAtFraction": 0.55, "stopSeconds": 40, "swayMeters": 0.35, "swaySeconds": 4},
+  "fall": {"safeMeters": 6, "damagePerMeter": 5, "lethalMeters": 50}
+ },
+ "tribunal": {
+  "note": "drapeau `tribunal` (fin « L'achever » d'I-MP-08) : jugement du clan (décision du 13 décembre 2026). La Bible : « le conseil juge le geste (blâme, épreuve de réparation ou exil), comme la Bible le prévoit pour une proie sans défense » ; le statut Bad Blood n'est pas donné d'office ; « trois fautes font de toi un Bad Blood des Îles jusqu'à une chasse de rachat » (MODE_THE_ISLES_20261121.md, §14.2). Gravité = fautes graves du profil (celle-ci comprise) + poids des circonstances, au moins 1 ; verdict : le premier de `verdicts` dont `maxSeverity` n'est pas dépassé. Tant que l'affaire n'est pas close, l'autel ne donne plus de contrats. Les répliques de Sœur-de-Pierre sont proposées (la Bible n'écrit pas l'audience).",
+  "flag": "tribunal", "altar": {"zone": "9.1"}, "hearingMeters": 20, "summonsDays": 3, "lateWeight": 1,
+  "charge": "Une proie sans défense, achevée.",
+  "circumstances": [
+   {"flag": "weaponReturned", "weight": -1, "text": "L'arme du chasseur tombé est rentrée à l'autel."},
+   {"flag": "ortizHonored", "weight": -1, "text": "Une Ooman digne a été honorée."},
+   {"flag": "ortizFallen", "weight": 0, "text": "Un shérif armé est une proie digne : cela ne pèse pas."}
+  ],
+  "verdicts": [{"id": "blame", "maxSeverity": 1}, {"id": "reparation", "maxSeverity": 2}, {"id": "exile", "maxSeverity": null}],
+  "hearing": [
+   {"speaker": "Sœur-de-Pierre", "text": "Le conseil a vu. Un vieillard, à genoux, sans arme.", "seconds": 7},
+   {"speaker": "Sœur-de-Pierre", "text": "Ce terrain est commun. Ta faute l'est aussi.", "seconds": 6}
+  ],
+  "blame": {"honor": -100, "altarClosedDays": 1, "text": "Blâme. L'autel se tait pour toi jusqu'à demain."},
+  "reparation": {"honor": -300, "days": 5, "restoreReputation": 1,
+   "prey": {"type": "killed", "by": "hunter", "kind": "animal", "apex": true, "weapon": "blade", "cloaked": false},
+   "text": "Épreuve de réparation : prends un grand prédateur à la lame, sans camouflage, avant cinq jours.",
+   "doneText": "L'épreuve est tenue. Le conseil te rend un rang.", "failedText": "L'épreuve n'est pas tenue. Le conseil prononce l'exil."},
+  "exile": {"flag": "badBloodIsles", "redemption": "I-AN-48", "redeemedFlag": "rachatDone", "text": "Exil. Tu es Bad Blood des Îles jusqu'à ta chasse de rachat."}
+ },
+ "bossSim": {
+  "note": "simulation déterministe des combats de boss (islesBossV1.ts) contre un chasseur joué par une règle simple. `hunter` reprend `player` de islesFreeHuntV1.json (vérifié par le test) ; `speed` (m/s) est proposé. Profils : `adroit` (camouflé, bouge, vise la pièce à détruire, monte au-dessus du gaz, se replie pour récupérer) et `imprudent` (à découvert, immobile, reste dans le gaz, ne se replie jamais). Un boss est « battable » si le profil adroit gagne au moins `beatable.minWinRate` des combats, et « dangereux » si le profil adroit y laisse en moyenne au moins `dangerous.minDamageShare` de sa vie et si le profil imprudent y laisse en moyenne au moins `dangerous.carelessMinDamageShare` de sa vie ou gagne au plus `dangerous.carelessMaxWinRate` des combats. `scenarios.<boss>.weapon` : l'arme du corps à corps ou le plasma tenu à distance, hors pièce à détruire (contre Hale, le plasma : au contact, son fusil à pompe ne laisse aucune marge).",
+  "dt": 0.1, "maxSeconds": 600, "seeds": 40, "startMeters": 30,
+  "hunter": {"health": 240, "regenPerSecond": 2, "regenDelay": 8, "strikeDamage": 45, "strikeRange": 2.6, "strikeSeconds": 0.7, "plasmaDamage": 55, "plasmaRange": 34, "plasmaSeconds": 0.6, "plasmaHeat": 34, "plasmaCoolPerSecond": 12, "plasmaOverheat": 100, "speed": 7},
+  "profiles": {
+   "adroit": {"cloaked": true, "movingShare": 0.8, "strikeHitRate": 0.75, "plasmaHitRate": 0.8, "aimsPart": true, "climbsGas": true, "gasReactionSeconds": 2, "retreatBelow": 0.3, "returnAbove": 0.7, "retreatMeters": 70, "plasmaKeepMeters": 26, "warmBelow": 0.1, "warmTo": 0.6},
+   "imprudent": {"cloaked": false, "movingShare": 0, "strikeHitRate": 0.6, "plasmaHitRate": 0.6, "aimsPart": true, "climbsGas": false, "gasReactionSeconds": 0, "retreatBelow": 0, "returnAbove": 0, "retreatMeters": 0, "plasmaKeepMeters": 26, "warmBelow": 0, "warmTo": 0}
+  },
+  "scenarios": {
+   "kost": {"weapon": "blade", "heat": false},
+   "hale": {"weapon": "plasma", "heat": true, "blizzard": true, "sourceMeters": 72},
+   "hales-pride": {"weapon": "blade", "heat": false}
+  },
+  "criteria": {"beatable": {"profile": "adroit", "minWinRate": 0.8}, "dangerous": {"profile": "adroit", "minDamageShare": 0.25, "carelessProfile": "imprudent", "carelessMinDamageShare": 0.5, "carelessMaxWinRate": 0.6}}
+ }
+}

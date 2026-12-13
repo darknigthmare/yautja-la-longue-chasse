@@ -1,0 +1,9 @@
+{
+ "note": "combat entre chasseurs dans une salle (islesHunterPvpV1.ts ; décisions du 13 décembre 2026, réponses 26, 28 et 29). Règle de l'archipel (MODE_THE_ISLES_20261121.md, 13.1 ; ISLES_ACCUEIL_ECONOMIE_SUCCES_20261122.md, 7) : pas de combat entre joueurs, sauf contre un Bad Blood des Îles, en duel sanctionné, ou quand la salle a ouvert le tir ami. `settings.friendlyFire` : réglage de départ d'une salle (le doyen le change). `friendlyFire.damageFactor` : part des dégâts qui passe entre chasseurs du clan ; `killFault` : faute écrite au tueur (BIBLE_DE_CAMPAGNE.md, « tuer un Yautja hors duel sanctionné » : exil), null pour n'en écrire aucune. `badBloodHunt.engageSeconds` : temps pendant lequel un Bad Blood peut rendre les coups à celui qui l'a frappé. `duel` : défi valable `challengeSeconds`, à `startMeters` au plus ; rompu au-delà de `leashMeters` ou après `limitSeconds` ; `winnerHonor` au vainqueur ; `cooldownSeconds` avant un autre duel. `protection.respawnSeconds` : après une réapparition, aucun coup ne passe. `hit` : bornes d'un coup reçu par le réseau. Valeurs de départ, à valider en jeu.",
+ "settings": {"friendlyFire": false},
+ "friendlyFire": {"damageFactor": 0.5, "killFault": "hunter-kill"},
+ "badBloodHunt": {"damageFactor": 1, "engageSeconds": 60},
+ "duel": {"challengeSeconds": 20, "startMeters": 12, "leashMeters": 80, "limitSeconds": 300, "damageFactor": 1, "winnerHonor": 100, "cooldownSeconds": 120},
+ "protection": {"respawnSeconds": 8},
+ "hit": {"maxDamage": 400, "minIntervalSeconds": 0.1, "weapons": ["blade", "plasma", "thrown", "trap"]}
+}

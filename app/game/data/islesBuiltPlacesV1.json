@@ -1,0 +1,1054 @@
+{
+ "note": "Usage complet des lieux de The Isles (islesBuiltPlacesV1.ts ; réponse 6 du chantier « vie » : fini les lieux pauvres). Par type de lieu : ses bâtiments (type de islesBuiltVolumesV1.json, nombre tiré entre deux bornes, rôle), ses abords, son mobilier (`must` : attendu dans tout lieu de ce type ; `may` : possible), ses gens de jour et de nuit (types de `people` de islesLivingWorldV1.json) et ses véhicules (objets du cahier de règles). `frontage` : largeur du lieu sur sa rue en mètres ; `isNew` : type de lieu qui n'existe pas encore comme zone du monde. Les enfants des écoles sont présents et intouchables.",
+ "layout": {
+  "gapMeters": 6,
+  "setbackMeters": 5,
+  "yardMeters": 10
+ },
+ "places": {
+  "city": {
+   "label": "centre-ville",
+   "buildings": [
+    {"type": "tower", "count": [2, 4], "role": "bureaux"},
+    {"type": "apartment", "count": [3, 6], "role": "logements"},
+    {"type": "shop", "count": [3, 6], "role": "commerces"},
+    {"type": "restaurant", "count": [1, 3], "role": "restauration"},
+    {"type": "hotel", "count": [1, 1], "role": "hôtel"},
+    {"type": "town-hall", "count": [1, 1], "role": "mairie"},
+    {"type": "police-station", "count": [1, 1], "role": "police"},
+    {"type": "museum", "count": [0, 1], "role": "musée"}
+   ],
+   "grounds": ["trottoirs larges", "passages piétons", "place publique", "stationnement le long des rues", "bouches de métro"],
+   "props": {
+    "must": ["lamp", "traffic-light", "bus-stop", "bench", "bin", "hydrant", "sign", "manhole"],
+    "may": ["street-tree", "mailbox", "planter", "bike", "kiosk", "fountain", "statue", "bollard", "metro-entrance"]
+   },
+   "people": {
+    "day": ["citadin", "employe", "touriste", "livreur", "policier", "commercant"],
+    "night": ["citadin", "sans-abri", "policier", "eboueur"]
+   },
+   "vehicles": ["car", "taxi", "bus", "van", "motorbike"],
+   "frontage": 220
+  },
+  "town": {
+   "label": "bourg",
+   "buildings": [
+    {"type": "town-hall", "count": [1, 1], "role": "mairie"},
+    {"type": "shop", "count": [3, 5], "role": "commerces"},
+    {"type": "apartment", "count": [1, 3], "role": "logements"},
+    {"type": "house", "count": [4, 8], "role": "maisons"},
+    {"type": "restaurant", "count": [1, 2], "role": "café"},
+    {"type": "church", "count": [1, 1], "role": "église"}
+   ],
+   "grounds": ["place du marché", "trottoirs", "stationnement en épi"],
+   "props": {
+    "must": ["lamp", "traffic-light", "bench", "bin", "sign", "hydrant", "manhole"],
+    "may": ["bus-stop", "street-tree", "mailbox", "planter", "fountain", "market-stall"]
+   },
+   "people": {
+    "day": ["citadin", "commercant", "facteur", "employe"],
+    "night": ["citadin", "policier"]
+   },
+   "vehicles": ["car", "van", "bus", "motorbike"],
+   "frontage": 180
+  },
+  "village": {
+   "label": "village",
+   "buildings": [
+    {"type": "house", "count": [5, 9], "role": "maisons"},
+    {"type": "cottage", "count": [2, 4], "role": "chaumières"},
+    {"type": "chapel", "count": [1, 1], "role": "chapelle"},
+    {"type": "shop", "count": [1, 1], "role": "épicerie"},
+    {"type": "barn", "count": [1, 2], "role": "granges"}
+   ],
+   "grounds": ["place du village", "potagers", "chemins de terre"],
+   "props": {
+    "must": ["bench", "sign", "well", "fence"],
+    "may": ["lamp", "mailbox", "cart", "flower-bed", "hay", "trough"]
+   },
+   "people": {
+    "day": ["villageois", "fermier", "facteur"],
+    "night": ["villageois"]
+   },
+   "vehicles": ["car", "tractor", "cart"],
+   "frontage": 140
+  },
+  "suburb": {
+   "label": "banlieue pavillonnaire",
+   "buildings": [
+    {"type": "house", "count": [8, 14], "role": "pavillons"},
+    {"type": "shop", "count": [1, 2], "role": "commerce de quartier"},
+    {"type": "school", "count": [0, 1], "role": "école de quartier"}
+   ],
+   "grounds": ["jardins clos", "allées de garage", "trottoirs plantés", "aire de jeux du quartier"],
+   "props": {
+    "must": ["lamp", "mailbox", "hydrant", "fence", "hedge", "sign", "manhole"],
+    "may": ["street-tree", "bin", "playground", "bench", "bike", "bus-stop"]
+   },
+   "people": {
+    "day": ["citadin", "facteur", "joggeur", "jardinier"],
+    "night": ["citadin"]
+   },
+   "vehicles": ["car", "van", "school-bus"],
+   "frontage": 200
+  },
+  "industrial": {
+   "label": "zone industrielle",
+   "buildings": [
+    {"type": "factory", "count": [1, 2], "role": "usine"},
+    {"type": "warehouse", "count": [2, 4], "role": "entrepôts"},
+    {"type": "workshop", "count": [1, 3], "role": "ateliers"},
+    {"type": "pump-house", "count": [1, 2], "role": "locaux techniques"}
+   ],
+   "grounds": ["cours de manœuvre", "quais de chargement", "clôture d'enceinte", "parking du personnel"],
+   "props": {
+    "must": ["fence", "lamp", "sign", "dumpster", "pallet", "hydrant"],
+    "may": ["container", "barrel", "forklift", "pipe-stack", "cable-reel", "tank", "barrier"]
+   },
+   "people": {
+    "day": ["ouvrier", "routier", "mecanicien", "employe"],
+    "night": ["vigile"]
+   },
+   "vehicles": ["truck", "van", "forklift", "car"],
+   "frontage": 240
+  },
+  "factory": {
+   "label": "usine",
+   "buildings": [
+    {"type": "factory", "count": [1, 1], "role": "ateliers de production"},
+    {"type": "warehouse", "count": [1, 2], "role": "magasins"},
+    {"type": "workshop", "count": [1, 1], "role": "maintenance"},
+    {"type": "pump-house", "count": [1, 1], "role": "chaufferie"}
+   ],
+   "grounds": ["cour de livraison", "quais de chargement", "parking du personnel", "poste de garde", "clôture d'enceinte"],
+   "props": {
+    "must": ["fence", "barrier", "lamp", "sign", "dumpster", "pallet", "hydrant", "tank"],
+    "may": ["container", "barrel", "forklift", "pipe-stack", "bike", "bus-stop"]
+   },
+   "people": {
+    "day": ["ouvrier", "employe", "routier", "mecanicien"],
+    "night": ["vigile", "ouvrier"]
+   },
+   "vehicles": ["truck", "forklift", "car", "van", "bus"],
+   "frontage": 220,
+   "isNew": true
+  },
+  "port": {
+   "label": "port de commerce",
+   "buildings": [
+    {"type": "warehouse", "count": [2, 4], "role": "hangars du port"},
+    {"type": "harbour-office", "count": [1, 1], "role": "capitainerie"},
+    {"type": "workshop", "count": [1, 2], "role": "ateliers navals"},
+    {"type": "restaurant", "count": [0, 1], "role": "cantine des dockers"}
+   ],
+   "grounds": ["quais", "terre-plein à conteneurs", "voies ferrées du port", "poste de douane"],
+   "props": {
+    "must": ["container", "lamp", "fence", "barrier", "pallet", "sign", "hydrant"],
+    "may": ["forklift", "crate-stack", "barrel", "net-rack", "buoy", "cable-reel", "dumpster"]
+   },
+   "people": {
+    "day": ["docker", "douanier", "mecanicien", "marin", "routier"],
+    "night": ["vigile", "douanier"]
+   },
+   "vehicles": ["truck", "forklift", "van", "car"],
+   "frontage": 260
+  },
+  "harbor": {
+   "label": "port de pêche",
+   "buildings": [
+    {"type": "boathouse", "count": [1, 3], "role": "hangars à bateaux"},
+    {"type": "harbour-office", "count": [1, 1], "role": "capitainerie"},
+    {"type": "market-hall", "count": [1, 1], "role": "criée"},
+    {"type": "restaurant", "count": [1, 2], "role": "tavernes"},
+    {"type": "house", "count": [2, 5], "role": "maisons de pêcheurs"}
+   ],
+   "grounds": ["quai", "cale de halage", "séchoirs à filets", "étals de la criée"],
+   "props": {
+    "must": ["net-rack", "buoy", "crate-stack", "boat", "lamp", "bench"],
+    "may": ["barrel", "drying-rack", "market-stall", "bin", "canoe", "sign"]
+   },
+   "people": {
+    "day": ["pecheur", "marin", "commercant", "villageois"],
+    "night": ["pecheur"]
+   },
+   "vehicles": ["van", "car", "cart"],
+   "frontage": 160
+  },
+  "marina": {
+   "label": "port de plaisance",
+   "buildings": [
+    {"type": "harbour-office", "count": [1, 1], "role": "capitainerie"},
+    {"type": "restaurant", "count": [1, 3], "role": "restaurants du quai"},
+    {"type": "shop", "count": [1, 3], "role": "accastillage"},
+    {"type": "boathouse", "count": [1, 2], "role": "hivernage"}
+   ],
+   "grounds": ["pontons", "promenade du quai", "parking des remorques"],
+   "props": {
+    "must": ["lamp", "bench", "bin", "buoy", "boat", "sign"],
+    "may": ["planter", "umbrella", "deckchair", "bike", "kiosk", "flagpole"]
+   },
+   "people": {
+    "day": ["plaisancier", "touriste", "serveur", "marin"],
+    "night": ["plaisancier", "vigile"]
+   },
+   "vehicles": ["car", "van", "motorbike"],
+   "frontage": 160
+  },
+  "pier": {
+   "label": "jetée",
+   "buildings": [
+    {"type": "pavilion", "count": [1, 2], "role": "kiosques de la jetée"},
+    {"type": "restaurant", "count": [1, 1], "role": "buvette"}
+   ],
+   "grounds": ["estacade", "garde-corps", "bancs face à la mer"],
+   "props": {
+    "must": ["lamp", "bench", "bin"],
+    "may": ["kiosk", "buoy", "flagpole", "sign"]
+   },
+   "people": {
+    "day": ["touriste", "pecheur", "photographe"],
+    "night": ["pecheur"]
+   },
+   "vehicles": ["bike"],
+   "frontage": 80
+  },
+  "beach": {
+   "label": "plage",
+   "buildings": [
+    {"type": "cabin", "count": [2, 5], "role": "cabines de plage"},
+    {"type": "restaurant", "count": [1, 1], "role": "paillote"},
+    {"type": "watchtower", "count": [1, 1], "role": "poste de secours"}
+   ],
+   "grounds": ["sable", "promenade", "douches", "parking de la plage"],
+   "props": {
+    "must": ["umbrella", "deckchair", "bin", "sign", "flagpole"],
+    "may": ["canoe", "bench", "kiosk", "bike", "picnic-table", "playground", "lamp"]
+   },
+   "people": {
+    "day": ["touriste", "surfeur", "maitre-nageur", "serveur"],
+    "night": ["touriste"]
+   },
+   "vehicles": ["car", "van", "motorbike"],
+   "frontage": 200
+  },
+  "refinery": {
+   "label": "raffinerie",
+   "buildings": [
+    {"type": "factory", "count": [1, 1], "role": "unités de raffinage"},
+    {"type": "pump-house", "count": [2, 4], "role": "stations de pompage"},
+    {"type": "workshop", "count": [1, 1], "role": "maintenance"},
+    {"type": "bunker", "count": [1, 1], "role": "salle de contrôle"}
+   ],
+   "grounds": ["parc de cuves", "racks de tuyaux", "torchère", "clôture d'enceinte", "poste de garde"],
+   "props": {
+    "must": ["tank", "pipe-stack", "fence", "barrier", "lamp", "sign", "hydrant"],
+    "may": ["barrel", "generator", "container", "cable-reel"]
+   },
+   "people": {
+    "day": ["ouvrier", "employe", "routier"],
+    "night": ["vigile", "ouvrier"]
+   },
+   "vehicles": ["truck", "van", "car"],
+   "frontage": 240
+  },
+  "mall": {
+   "label": "centre commercial",
+   "buildings": [
+    {"type": "mall-hall", "count": [1, 1], "role": "galerie"},
+    {"type": "restaurant", "count": [1, 2], "role": "restaurants"},
+    {"type": "garage", "count": [1, 1], "role": "station-service"}
+   ],
+   "grounds": ["parking à rangées", "abris à chariots", "quai de livraison", "parvis"],
+   "props": {
+    "must": ["lamp", "bin", "bench", "sign", "bollard", "planter"],
+    "may": ["bus-stop", "bike", "kiosk", "dumpster", "flagpole", "hydrant"]
+   },
+   "people": {
+    "day": ["citadin", "employe", "commercant", "livreur"],
+    "night": ["vigile"]
+   },
+   "vehicles": ["car", "van", "truck", "bus", "taxi"],
+   "frontage": 220
+  },
+  "parking": {
+   "label": "parc de stationnement",
+   "buildings": [
+    {"type": "pump-house", "count": [1, 1], "role": "guérite"}
+   ],
+   "grounds": ["places marquées", "allées de circulation", "barrière d'entrée"],
+   "props": {
+    "must": ["lamp", "sign", "barrier", "bollard"],
+    "may": ["bin", "tire-stack", "cone"]
+   },
+   "people": {
+    "day": ["citadin", "conducteur"],
+    "night": ["vigile"]
+   },
+   "vehicles": ["car", "van", "motorbike", "truck"],
+   "frontage": 100
+  },
+  "fair": {
+   "label": "fête foraine",
+   "buildings": [
+    {"type": "pavilion", "count": [3, 6], "role": "baraques"},
+    {"type": "cabin", "count": [2, 4], "role": "caravanes des forains"}
+   ],
+   "grounds": ["allées", "manèges", "enclos des groupes électrogènes"],
+   "props": {
+    "must": ["market-stall", "generator", "lamp", "bin", "barrier"],
+    "may": ["bench", "kiosk", "flagpole", "umbrella", "cable-reel"]
+   },
+   "people": {
+    "day": ["forain", "touriste", "citadin", "musicien"],
+    "night": ["forain", "vigile"]
+   },
+   "vehicles": ["truck", "van", "car"],
+   "frontage": 160
+  },
+  "waterpark": {
+   "label": "parc aquatique",
+   "buildings": [
+    {"type": "pavilion", "count": [2, 4], "role": "vestiaires et buvettes"},
+    {"type": "pump-house", "count": [1, 2], "role": "filtration"},
+    {"type": "watchtower", "count": [1, 2], "role": "postes de surveillance"}
+   ],
+   "grounds": ["bassins", "toboggans", "plages de transats", "caisses"],
+   "props": {
+    "must": ["deckchair", "umbrella", "bin", "bench", "sign"],
+    "may": ["kiosk", "planter", "flagpole", "lamp"]
+   },
+   "people": {
+    "day": ["touriste", "maitre-nageur", "serveur"],
+    "night": ["vigile"]
+   },
+   "vehicles": ["car", "bus", "van"],
+   "frontage": 180
+  },
+  "zoo": {
+   "label": "zoo",
+   "buildings": [
+    {"type": "pavilion", "count": [2, 5], "role": "pavillons des animaux"},
+    {"type": "stable", "count": [1, 3], "role": "loges"},
+    {"type": "restaurant", "count": [1, 1], "role": "restaurant"},
+    {"type": "shop", "count": [1, 1], "role": "boutique"},
+    {"type": "clinic", "count": [1, 1], "role": "clinique vétérinaire"}
+   ],
+   "grounds": ["enclos clos", "allées de visite", "fossés", "entrée et caisses"],
+   "props": {
+    "must": ["fence", "bench", "bin", "sign", "trough"],
+    "may": ["kiosk", "picnic-table", "playground", "lamp", "hedge", "fountain"]
+   },
+   "people": {
+    "day": ["touriste", "employe", "jardinier", "photographe"],
+    "night": ["vigile"]
+   },
+   "vehicles": ["car", "bus", "van"],
+   "frontage": 220
+  },
+  "stadium": {
+   "label": "stade",
+   "buildings": [
+    {"type": "stand", "count": [2, 4], "role": "tribunes"},
+    {"type": "gym", "count": [1, 1], "role": "vestiaires et salle"},
+    {"type": "restaurant", "count": [1, 2], "role": "buvettes"}
+   ],
+   "grounds": ["pelouse", "piste", "parvis", "parking des cars"],
+   "props": {
+    "must": ["goal", "lamp", "bin", "barrier", "flagpole", "sign"],
+    "may": ["bench", "kiosk", "bollard", "bus-stop"]
+   },
+   "people": {
+    "day": ["citadin", "joggeur", "employe"],
+    "night": ["vigile"]
+   },
+   "vehicles": ["bus", "car", "van"],
+   "frontage": 240
+  },
+  "racetrack": {
+   "label": "circuit",
+   "buildings": [
+    {"type": "stand", "count": [1, 2], "role": "tribunes"},
+    {"type": "garage", "count": [2, 4], "role": "stands"},
+    {"type": "watchtower", "count": [1, 1], "role": "tour de contrôle de course"}
+   ],
+   "grounds": ["piste", "voie des stands", "paddock", "glissières"],
+   "props": {
+    "must": ["tire-stack", "barrier", "cone", "flagpole", "sign"],
+    "may": ["generator", "barrel", "lamp", "bin"]
+   },
+   "people": {
+    "day": ["mecanicien", "pilote", "touriste"],
+    "night": ["vigile"]
+   },
+   "vehicles": ["truck", "van", "car", "motorbike"],
+   "frontage": 220
+  },
+  "airport": {
+   "label": "aéroport",
+   "buildings": [
+    {"type": "terminal", "count": [1, 1], "role": "aérogare"},
+    {"type": "hangar", "count": [2, 4], "role": "hangars"},
+    {"type": "fire-station", "count": [1, 1], "role": "pompiers de piste"},
+    {"type": "warehouse", "count": [1, 2], "role": "fret"},
+    {"type": "hotel", "count": [0, 1], "role": "hôtel d'aéroport"}
+   ],
+   "grounds": ["pistes", "aire de stationnement des avions", "dépose-minute", "parking longue durée", "clôture de sûreté"],
+   "props": {
+    "must": ["fence", "lamp", "sign", "barrier", "bollard", "bin", "bench"],
+    "may": ["bus-stop", "cone", "container", "generator", "antenna", "tank"]
+   },
+   "people": {
+    "day": ["touriste", "pilote", "employe", "douanier", "policier"],
+    "night": ["vigile", "douanier"]
+   },
+   "vehicles": ["taxi", "bus", "truck", "van", "car"],
+   "frontage": 300
+  },
+  "airfield": {
+   "label": "aérodrome",
+   "buildings": [
+    {"type": "hangar", "count": [1, 2], "role": "hangar"},
+    {"type": "workshop", "count": [1, 1], "role": "atelier"},
+    {"type": "cabin", "count": [1, 1], "role": "bureau de piste"}
+   ],
+   "grounds": ["piste en herbe", "manche à air", "aire de carburant"],
+   "props": {
+    "must": ["barrel", "tank", "sign", "fence"],
+    "may": ["antenna", "generator", "tire-stack", "cone"]
+   },
+   "people": {
+    "day": ["pilote", "mecanicien"],
+    "night": []
+   },
+   "vehicles": ["van", "car", "truck"],
+   "frontage": 140
+  },
+  "park": {
+   "label": "parc",
+   "buildings": [
+    {"type": "pavilion", "count": [1, 2], "role": "kiosque à musique et buvette"},
+    {"type": "pump-house", "count": [0, 1], "role": "local des jardiniers"}
+   ],
+   "grounds": ["pelouses", "allées", "bosquets", "bassin", "aire de jeux clôturée"],
+   "props": {
+    "must": ["bench", "bin", "lamp", "playground", "flower-bed"],
+    "may": ["fountain", "statue", "picnic-table", "hedge", "street-tree", "kiosk"]
+   },
+   "people": {
+    "day": ["citadin", "joggeur", "jardinier", "musicien", "photographe"],
+    "night": ["sans-abri"]
+   },
+   "vehicles": ["bike"],
+   "frontage": 120
+  },
+  "lake": {
+   "label": "lac",
+   "buildings": [
+    {"type": "boathouse", "count": [1, 1], "role": "location de barques"},
+    {"type": "cabin", "count": [1, 3], "role": "cabanons"}
+   ],
+   "grounds": ["rive", "ponton", "aire de pique-nique"],
+   "props": {
+    "must": ["picnic-table", "bin", "canoe", "bench"],
+    "may": ["sign", "boat", "campfire", "deckchair"]
+   },
+   "people": {
+    "day": ["randonneur", "pecheur", "touriste"],
+    "night": []
+   },
+   "vehicles": ["car", "van"],
+   "frontage": 100
+  },
+  "construction": {
+   "label": "chantier",
+   "buildings": [
+    {"type": "cabin", "count": [2, 4], "role": "baraques de chantier"},
+    {"type": "pump-house", "count": [1, 1], "role": "local électrique"}
+   ],
+   "grounds": ["palissade", "fouilles", "aire de stockage", "accès des camions"],
+   "props": {
+    "must": ["barrier", "cone", "pipe-stack", "pallet", "sign", "cable-reel"],
+    "may": ["generator", "dumpster", "sandbags", "container", "fence"]
+   },
+   "people": {
+    "day": ["ouvrier", "routier"],
+    "night": ["vigile"]
+   },
+   "vehicles": ["truck", "forklift", "van"],
+   "frontage": 120
+  },
+  "lighthouse": {
+   "label": "phare",
+   "buildings": [
+    {"type": "lighthouse", "count": [1, 1], "role": "phare"},
+    {"type": "cabin", "count": [0, 1], "role": "remise"}
+   ],
+   "grounds": ["sentier côtier", "muret", "citerne"],
+   "props": {
+    "must": ["fence", "sign"],
+    "may": ["bench", "tank", "buoy", "antenna"]
+   },
+   "people": {
+    "day": ["marin", "touriste"],
+    "night": ["marin"]
+   },
+   "vehicles": ["car"],
+   "frontage": 60
+  },
+  "prison": {
+   "label": "prison",
+   "buildings": [
+    {"type": "cell-block", "count": [2, 3], "role": "blocs cellulaires"},
+    {"type": "barracks", "count": [1, 1], "role": "administration"},
+    {"type": "watchtower", "count": [3, 4], "role": "miradors"},
+    {"type": "workshop", "count": [1, 1], "role": "ateliers"},
+    {"type": "clinic", "count": [1, 1], "role": "infirmerie"}
+   ],
+   "grounds": ["double enceinte", "cour de promenade", "sas d'entrée", "parloir"],
+   "props": {
+    "must": ["fence", "lamp", "barrier", "sign", "bench"],
+    "may": ["goal", "antenna", "generator", "bin"]
+   },
+   "people": {
+    "day": ["detenu", "gardien-prison"],
+    "night": ["gardien-prison"]
+   },
+   "vehicles": ["van", "car", "bus"],
+   "frontage": 220
+  },
+  "camp": {
+   "label": "camp",
+   "buildings": [
+    {"type": "cabin", "count": [1, 3], "role": "abris"}
+   ],
+   "grounds": ["clairière", "foyer", "point d'eau"],
+   "props": {
+    "must": ["tent", "campfire", "logs"],
+    "may": ["crate-stack", "drying-rack", "barrel", "canoe"]
+   },
+   "people": {
+    "day": ["randonneur", "chasseur"],
+    "night": ["randonneur"]
+   },
+   "vehicles": ["car"],
+   "frontage": 60
+  },
+  "quarantine-wall": {
+   "label": "mur de quarantaine",
+   "buildings": [
+    {"type": "watchtower", "count": [2, 4], "role": "miradors"},
+    {"type": "bunker", "count": [1, 2], "role": "postes de contrôle"},
+    {"type": "barracks", "count": [1, 1], "role": "corps de garde"}
+   ],
+   "grounds": ["mur continu", "chemin de ronde", "sas des véhicules", "zone dégagée"],
+   "props": {
+    "must": ["barrier", "sandbags", "lamp", "sign", "fence"],
+    "may": ["generator", "antenna", "container"]
+   },
+   "people": {
+    "day": ["militaire"],
+    "night": ["militaire"]
+   },
+   "vehicles": ["truck", "van"],
+   "frontage": 200
+  },
+  "argos-camp": {
+   "label": "camp Argos",
+   "buildings": [
+    {"type": "barracks", "count": [2, 4], "role": "baraquements"},
+    {"type": "bunker", "count": [1, 1], "role": "poste de commandement"},
+    {"type": "workshop", "count": [1, 1], "role": "atelier"},
+    {"type": "watchtower", "count": [2, 3], "role": "miradors"}
+   ],
+   "grounds": ["enceinte", "aire d'hélicoptère", "parc à véhicules", "dépôt de carburant"],
+   "props": {
+    "must": ["fence", "sandbags", "generator", "antenna", "container", "lamp"],
+    "may": ["tank", "barrier", "crate-stack", "barrel", "tent"]
+   },
+   "people": {
+    "day": ["argos"],
+    "night": ["argos"]
+   },
+   "vehicles": ["truck", "van"],
+   "frontage": 200
+  },
+  "motel": {
+   "label": "motel",
+   "buildings": [
+    {"type": "motel", "count": [1, 1], "role": "chambres"},
+    {"type": "restaurant", "count": [0, 1], "role": "diner"},
+    {"type": "garage", "count": [0, 1], "role": "station-service"}
+   ],
+   "grounds": ["parking devant chaque chambre", "enseigne sur la route", "piscine", "local à poubelles"],
+   "props": {
+    "must": ["sign", "lamp", "bin", "bench"],
+    "may": ["planter", "picnic-table", "dumpster", "tire-stack", "deckchair"]
+   },
+   "people": {
+    "day": ["touriste", "routier", "employe"],
+    "night": ["routier", "touriste"]
+   },
+   "vehicles": ["car", "truck", "motorbike", "van"],
+   "frontage": 140
+  },
+  "mine": {
+   "label": "mine",
+   "buildings": [
+    {"type": "workshop", "count": [1, 2], "role": "ateliers"},
+    {"type": "warehouse", "count": [1, 1], "role": "magasin"},
+    {"type": "pump-house", "count": [1, 2], "role": "salle des machines"},
+    {"type": "barracks", "count": [1, 1], "role": "vestiaires des mineurs"}
+   ],
+   "grounds": ["carreau de la mine", "chevalement", "terril", "voie étroite"],
+   "props": {
+    "must": ["rock-pile", "crate-stack", "barrel", "lamp", "sign"],
+    "may": ["generator", "cable-reel", "pipe-stack", "cart", "fence"]
+   },
+   "people": {
+    "day": ["ouvrier", "mecanicien"],
+    "night": ["vigile"]
+   },
+   "vehicles": ["truck", "van"],
+   "frontage": 160
+  },
+  "military-base": {
+   "label": "base militaire",
+   "buildings": [
+    {"type": "barracks", "count": [3, 5], "role": "casernements"},
+    {"type": "hangar", "count": [1, 2], "role": "hangars"},
+    {"type": "bunker", "count": [1, 2], "role": "soutes"},
+    {"type": "watchtower", "count": [2, 4], "role": "miradors"},
+    {"type": "clinic", "count": [1, 1], "role": "infirmerie"},
+    {"type": "garage", "count": [1, 1], "role": "parc à véhicules"}
+   ],
+   "grounds": ["enceinte", "place d'armes", "poste de garde", "champ de tir", "aire d'hélicoptère"],
+   "props": {
+    "must": ["fence", "barrier", "sandbags", "lamp", "flagpole", "sign", "antenna"],
+    "may": ["generator", "container", "tank", "crate-stack", "cone"]
+   },
+   "people": {
+    "day": ["militaire"],
+    "night": ["militaire"]
+   },
+   "vehicles": ["truck", "van"],
+   "frontage": 260
+  },
+  "school": {
+   "label": "école",
+   "buildings": [
+    {"type": "school", "count": [1, 1], "role": "bâtiment des classes"},
+    {"type": "gym", "count": [0, 1], "role": "gymnase"},
+    {"type": "pump-house", "count": [0, 1], "role": "local technique"}
+   ],
+   "grounds": ["cour de récréation clôturée", "préau", "terrain de sport", "arrêt des cars scolaires", "passage piéton surveillé", "parking des maîtres"],
+   "props": {
+    "must": ["fence", "flagpole", "playground", "bench", "bin", "sign", "bus-stop", "bike", "lamp"],
+    "may": ["goal", "picnic-table", "flower-bed", "hedge", "bollard", "hydrant"]
+   },
+   "people": {
+    "day": ["lyceen", "enseignant", "employe"],
+    "night": ["vigile"]
+   },
+   "vehicles": ["school-bus", "car", "bike"],
+   "frontage": 140,
+   "children": "présents aux heures de classe ; jamais ciblables, blessés ni hôtes (panique, alerte maximale, perte d'honneur)"
+  },
+  "hospital": {
+   "label": "hôpital",
+   "buildings": [
+    {"type": "hospital", "count": [1, 1], "role": "bâtiment principal"},
+    {"type": "clinic", "count": [0, 1], "role": "consultations"},
+    {"type": "pump-house", "count": [1, 1], "role": "centrale d'énergie"},
+    {"type": "garage", "count": [0, 1], "role": "garage des ambulances"}
+   ],
+   "grounds": ["dépose des urgences sous auvent", "parking des visiteurs", "hélistation", "jardin des malades", "accès pompiers dégagé"],
+   "props": {
+    "must": ["sign", "lamp", "bench", "bin", "bollard", "hydrant", "bus-stop", "generator"],
+    "may": ["planter", "flower-bed", "bike", "barrier", "kiosk", "street-tree", "tank"]
+   },
+   "people": {
+    "day": ["infirmier", "employe", "citadin"],
+    "night": ["infirmier", "vigile"]
+   },
+   "vehicles": ["van", "car", "taxi", "bus"],
+   "frontage": 200,
+   "isNew": true,
+   "note": "les ambulances sont des fourgons (van) en attendant un modèle dédié"
+  },
+  "market": {
+   "label": "marché",
+   "buildings": [
+    {"type": "market-hall", "count": [1, 1], "role": "halle"},
+    {"type": "shop", "count": [2, 4], "role": "commerces de la place"},
+    {"type": "restaurant", "count": [1, 2], "role": "cafés"}
+   ],
+   "grounds": ["place à étals en rangées", "allées de deux mètres", "aire des camionnettes", "fontaine"],
+   "props": {
+    "must": ["market-stall", "bin", "bench", "lamp", "crate-stack"],
+    "may": ["fountain", "umbrella", "cart", "pallet", "bollard", "bike", "sign"]
+   },
+   "people": {
+    "day": ["commercant", "citadin", "livreur", "fermier"],
+    "night": ["eboueur"]
+   },
+   "vehicles": ["van", "cart", "car", "truck"],
+   "frontage": 140,
+   "isNew": true
+  },
+  "fire-tower": {
+   "label": "tour de guet des forêts",
+   "buildings": [
+    {"type": "watchtower", "count": [1, 1], "role": "tour"},
+    {"type": "cabin", "count": [1, 1], "role": "cabane du garde"}
+   ],
+   "grounds": ["clairière", "citerne", "sentier"],
+   "props": {
+    "must": ["sign", "tank"],
+    "may": ["antenna", "logs", "picnic-table"]
+   },
+   "people": {
+    "day": ["garde-forestier", "randonneur"],
+    "night": ["garde-forestier"]
+   },
+   "vehicles": ["car"],
+   "frontage": 60
+  },
+  "farm": {
+   "label": "ferme",
+   "buildings": [
+    {"type": "farmhouse", "count": [1, 1], "role": "logis"},
+    {"type": "barn", "count": [1, 2], "role": "granges"},
+    {"type": "stable", "count": [1, 2], "role": "étables"},
+    {"type": "silo", "count": [1, 3], "role": "silos"},
+    {"type": "greenhouse", "count": [0, 2], "role": "serres"},
+    {"type": "workshop", "count": [0, 1], "role": "remise du matériel"}
+   ],
+   "grounds": ["cour de ferme", "prés clos", "champs en parcelles", "potager", "mare", "fumière à l'écart du puits"],
+   "props": {
+    "must": ["fence", "hay", "trough", "well", "cart"],
+    "may": ["scarecrow", "beehive", "trellis", "barrel", "logs", "tank", "flower-bed"]
+   },
+   "people": {
+    "day": ["fermier", "berger", "apiculteur"],
+    "night": ["fermier"]
+   },
+   "vehicles": ["tractor", "cart", "car", "truck"],
+   "frontage": 160
+  },
+  "sawmill": {
+   "label": "scierie",
+   "buildings": [
+    {"type": "workshop", "count": [1, 2], "role": "halle de sciage"},
+    {"type": "warehouse", "count": [1, 1], "role": "séchoir à bois"},
+    {"type": "cabin", "count": [1, 2], "role": "bureau et réfectoire"}
+   ],
+   "grounds": ["parc à grumes", "aire de chargement", "tas de sciure"],
+   "props": {
+    "must": ["logs", "stump", "pallet", "sign"],
+    "may": ["fallen-log", "forklift", "generator", "dumpster", "fence"]
+   },
+   "people": {
+    "day": ["bucheron", "ouvrier", "routier"],
+    "night": []
+   },
+   "vehicles": ["truck", "forklift", "van"],
+   "frontage": 140
+  },
+  "observatory": {
+   "label": "observatoire",
+   "buildings": [
+    {"type": "observatory", "count": [1, 2], "role": "coupoles"},
+    {"type": "barracks", "count": [1, 1], "role": "logements des chercheurs"},
+    {"type": "pump-house", "count": [1, 1], "role": "local technique"}
+   ],
+   "grounds": ["plate-forme sommitale", "route d'accès", "parc d'antennes"],
+   "props": {
+    "must": ["antenna", "sign", "fence"],
+    "may": ["solar-panel", "generator", "bench", "tank"]
+   },
+   "people": {
+    "day": ["chercheur", "employe"],
+    "night": ["chercheur"]
+   },
+   "vehicles": ["car", "van"],
+   "frontage": 120
+  },
+  "geothermal": {
+   "label": "centrale géothermique",
+   "buildings": [
+    {"type": "factory", "count": [1, 1], "role": "salle des turbines"},
+    {"type": "pump-house", "count": [2, 3], "role": "têtes de puits"},
+    {"type": "bunker", "count": [1, 1], "role": "salle de contrôle"}
+   ],
+   "grounds": ["conduites de vapeur", "bassins", "clôture d'enceinte"],
+   "props": {
+    "must": ["pipe-stack", "tank", "fence", "lamp", "sign"],
+    "may": ["generator", "barrel", "cable-reel", "hydrant"]
+   },
+   "people": {
+    "day": ["ouvrier", "chercheur", "employe"],
+    "night": ["vigile"]
+   },
+   "vehicles": ["truck", "van", "car"],
+   "frontage": 180
+  },
+  "church": {
+   "label": "église et son enclos",
+   "buildings": [
+    {"type": "church", "count": [1, 1], "role": "église"},
+    {"type": "house", "count": [1, 1], "role": "presbytère"},
+    {"type": "chapel", "count": [0, 1], "role": "chapelle funéraire"}
+   ],
+   "grounds": ["parvis", "cimetière en rangées", "mur d'enclos", "if"],
+   "props": {
+    "must": ["grave", "bench", "fence", "flower-bed"],
+    "may": ["well", "statue", "hedge", "lamp", "sign"]
+   },
+   "people": {
+    "day": ["pretre", "villageois"],
+    "night": []
+   },
+   "vehicles": ["car"],
+   "frontage": 100
+  },
+  "croft": {
+   "label": "hameau de crofters",
+   "buildings": [
+    {"type": "cottage", "count": [2, 4], "role": "chaumières"},
+    {"type": "barn", "count": [1, 2], "role": "bergeries"}
+   ],
+   "grounds": ["murets de pierre", "enclos à moutons", "tourbière"],
+   "props": {
+    "must": ["fence", "trough", "hay", "drying-rack"],
+    "may": ["cart", "logs", "well", "rock-pile"]
+   },
+   "people": {
+    "day": ["berger", "villageois"],
+    "night": ["berger"]
+   },
+   "vehicles": ["tractor", "cart"],
+   "frontage": 100
+  },
+  "manor": {
+   "label": "manoir",
+   "buildings": [
+    {"type": "manor", "count": [1, 1], "role": "logis"},
+    {"type": "stable", "count": [1, 1], "role": "écuries"},
+    {"type": "greenhouse", "count": [0, 1], "role": "orangerie"},
+    {"type": "cottage", "count": [1, 1], "role": "maison du gardien"}
+   ],
+   "grounds": ["allée d'honneur", "jardin à la française", "grille d'entrée", "cour des communs"],
+   "props": {
+    "must": ["hedge", "fountain", "statue", "flower-bed", "fence", "bench"],
+    "may": ["well", "cart", "trellis", "lamp"]
+   },
+   "people": {
+    "day": ["jardinier", "garde-prive", "villageois"],
+    "night": ["garde-prive"]
+   },
+   "vehicles": ["car", "cart"],
+   "frontage": 140
+  },
+  "dig": {
+   "label": "chantier de fouilles",
+   "buildings": [
+    {"type": "cabin", "count": [1, 3], "role": "abris des fouilleurs"}
+   ],
+   "grounds": ["carrés de fouille", "tamis", "tentes de travail", "dépôt des trouvailles"],
+   "props": {
+    "must": ["tent", "crate-stack", "amphora", "barrier", "sign"],
+    "may": ["column", "generator", "cart", "pallet"]
+   },
+   "people": {
+    "day": ["archeologue", "ouvrier"],
+    "night": ["vigile"]
+   },
+   "vehicles": ["van", "truck"],
+   "frontage": 80
+  },
+  "pyramid": {
+   "label": "pyramide",
+   "buildings": [
+    {"type": "cabin", "count": [0, 1], "role": "poste du gardien"}
+   ],
+   "grounds": ["esplanade", "escalier monumental", "stèles"],
+   "props": {
+    "must": ["column", "sign"],
+    "may": ["amphora", "rock-pile", "bones", "barrier"]
+   },
+   "people": {
+    "day": ["archeologue", "touriste"],
+    "night": []
+   },
+   "vehicles": ["van"],
+   "frontage": 60
+  },
+  "amphitheatre": {
+   "label": "amphithéâtre antique",
+   "buildings": [
+    {"type": "pavilion", "count": [0, 1], "role": "billetterie"}
+   ],
+   "grounds": ["gradins", "scène", "portique"],
+   "props": {
+    "must": ["column", "bench", "sign"],
+    "may": ["amphora", "statue", "bin", "barrier"]
+   },
+   "people": {
+    "day": ["touriste", "musicien", "photographe"],
+    "night": []
+   },
+   "vehicles": ["bus", "car"],
+   "frontage": 80
+  },
+  "stilt-village": {
+   "label": "village sur pilotis",
+   "buildings": [
+    {"type": "stilt-house", "count": [5, 9], "role": "maisons sur pilotis"},
+    {"type": "boathouse", "count": [1, 2], "role": "abris à pirogues"},
+    {"type": "market-hall", "count": [0, 1], "role": "halle commune"}
+   ],
+   "grounds": ["passerelles", "pontons", "séchoirs à poisson"],
+   "props": {
+    "must": ["canoe", "net-rack", "drying-rack", "buoy"],
+    "may": ["barrel", "crate-stack", "boat", "trap"]
+   },
+   "people": {
+    "day": ["pecheur", "villageois"],
+    "night": ["pecheur"]
+   },
+   "vehicles": ["cart"],
+   "frontage": 120
+  },
+  "polar-station": {
+   "label": "station polaire",
+   "buildings": [
+    {"type": "barracks", "count": [1, 2], "role": "bâtiment-vie"},
+    {"type": "observatory", "count": [0, 1], "role": "coupole"},
+    {"type": "workshop", "count": [1, 1], "role": "garage"},
+    {"type": "pump-house", "count": [1, 1], "role": "centrale"}
+   ],
+   "grounds": ["passerelles sur pilotis", "parc à carburant", "mâts météo", "piste balisée"],
+   "props": {
+    "must": ["antenna", "generator", "tank", "barrel", "flagpole", "lamp"],
+    "may": ["container", "crate-stack", "solar-panel", "sign"]
+   },
+   "people": {
+    "day": ["chercheur", "mecanicien"],
+    "night": ["chercheur"]
+   },
+   "vehicles": ["snowmobile", "truck"],
+   "frontage": 120
+  },
+  "lodge": {
+   "label": "pavillon de chasse",
+   "buildings": [
+    {"type": "house", "count": [1, 1], "role": "pavillon"},
+    {"type": "cabin", "count": [1, 2], "role": "remises"},
+    {"type": "stable", "count": [0, 1], "role": "chenil et écurie"}
+   ],
+   "grounds": ["clairière", "râtelier à gibier", "bûcher"],
+   "props": {
+    "must": ["logs", "campfire", "drying-rack", "sign"],
+    "may": ["trap", "barrel", "picnic-table", "canoe"]
+   },
+   "people": {
+    "day": ["chasseur", "garde-forestier"],
+    "night": ["chasseur"]
+   },
+   "vehicles": ["car", "van"],
+   "frontage": 80
+  },
+  "ranch": {
+   "label": "ranch",
+   "buildings": [
+    {"type": "farmhouse", "count": [1, 1], "role": "maison du ranch"},
+    {"type": "stable", "count": [1, 3], "role": "écuries"},
+    {"type": "barn", "count": [1, 2], "role": "granges"},
+    {"type": "silo", "count": [0, 1], "role": "silo"}
+   ],
+   "grounds": ["corral", "manège", "prés clos", "éolienne de pompage"],
+   "props": {
+    "must": ["fence", "trough", "hay", "well"],
+    "may": ["cart", "barrel", "tank", "scarecrow", "tire-stack"]
+   },
+   "people": {
+    "day": ["fermier", "berger"],
+    "night": ["fermier"]
+   },
+   "vehicles": ["tractor", "truck", "car"],
+   "frontage": 160
+  },
+  "wreck": {
+   "label": "épave",
+   "buildings": [],
+   "grounds": ["coque échouée", "débris", "campement de récupérateurs"],
+   "props": {
+    "must": ["crate-stack", "barrel"],
+    "may": ["buoy", "net-rack", "bones", "campfire", "tent"]
+   },
+   "people": {
+    "day": ["charognard"],
+    "night": ["charognard"]
+   },
+   "vehicles": ["boat"],
+   "frontage": 60
+  },
+  "station": {
+   "label": "gare",
+   "buildings": [
+    {"type": "station", "count": [1, 1], "role": "bâtiment voyageurs"},
+    {"type": "warehouse", "count": [0, 1], "role": "halle aux marchandises"},
+    {"type": "restaurant", "count": [0, 1], "role": "buffet de la gare"}
+   ],
+   "grounds": ["quais couverts", "parvis", "dépose-minute", "abri à vélos", "file de taxis"],
+   "props": {
+    "must": ["bench", "lamp", "bin", "sign", "bike", "bus-stop"],
+    "may": ["kiosk", "bollard", "planter", "mailbox", "pallet"]
+   },
+   "people": {
+    "day": ["citadin", "employe", "touriste", "conducteur"],
+    "night": ["vigile", "sans-abri"]
+   },
+   "vehicles": ["taxi", "bus", "car", "van"],
+   "frontage": 160,
+   "isNew": true
+  },
+  "fire-station": {
+   "label": "caserne de pompiers",
+   "buildings": [
+    {"type": "fire-station", "count": [1, 1], "role": "remise et logements"}
+   ],
+   "grounds": ["aire de manœuvre dégagée devant les portes", "tour d'exercice", "cour arrière"],
+   "props": {
+    "must": ["hydrant", "sign", "flagpole", "lamp"],
+    "may": ["cone", "barrier", "bench", "tank"]
+   },
+   "people": {
+    "day": ["pompier"],
+    "night": ["pompier"]
+   },
+   "vehicles": ["truck", "van", "car"],
+   "frontage": 80,
+   "isNew": true,
+   "note": "les fourgons d'incendie sont des camions (truck) en attendant un modèle dédié"
+  },
+  "police-station": {
+   "label": "poste de police",
+   "buildings": [
+    {"type": "police-station", "count": [1, 1], "role": "poste"}
+   ],
+   "grounds": ["parking des patrouilles", "cour fermée", "accueil du public"],
+   "props": {
+    "must": ["sign", "lamp", "flagpole", "bollard", "fence"],
+    "may": ["barrier", "bench", "bike", "antenna"]
+   },
+   "people": {
+    "day": ["policier", "employe"],
+    "night": ["policier"]
+   },
+   "vehicles": ["car", "van", "motorbike"],
+   "frontage": 80,
+   "isNew": true
+  }
+ }
+}

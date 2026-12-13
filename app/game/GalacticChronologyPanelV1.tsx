@@ -8,6 +8,7 @@ import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1 } from "./systems/knownYoungBloodCompan
 import { historicalDeparturePendingV1 } from "./systems/historicalDepartureV1";
 import { historicalCompanionDeadlinesV13 } from "./systems/historicalCompanionDeadlinesV13";
 import { inspectExpeditionRoster } from "./systems/planetInsertion";
+import { infestationCampaignEntryV1, ISLES_INFESTATION_CHRONOLOGY_RULES_V1 } from "./isles/islesInfestationKitChronologyV1";
 
 /** Read-only clock derived from real completed routes, not the browser time.
  * No date buttons or fake "jump to film" purchases. */
@@ -29,6 +30,8 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
   const historicalSuccessors=KNOWN_YOUNG_BLOOD_COMPANIONS_V1.filter(heir=>
     heir.sourceStatus.startsWith("original-memorial") &&
     HISTORICAL_FILM_FATES_V1.some(person=>person.successorId===heir.id&&t.year!==null&&t.year>=person.fateYear));
+  // The rite of the Seeding (The Isles · Infestation): a chronology note only, from its rank; it changes nothing in the campaign.
+  const semis=infestationCampaignEntryV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1,{flags:[],rank:save.profile?.rankId??""});
   return <details data-galactic-chronology-v1
     style={{padding:12,margin:"9px 0",border:"1px solid #56706a",borderRadius:6,
       background:"#14252a",color:"#e4eadc"}}>
@@ -104,6 +107,9 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
         Il est déjà indisponible en chasse et invisible à bord après l’événement.
       </p>}
     </div>
+    {semis.reason!=="rank" && <p data-isles-infestation-chronology-v1={semis.flag}>
+      <strong>{semis.dateLabel}</strong> — {semis.summary} Le rite se joue dans le mode Infestation des Îles ; il ne change rien à cette campagne.
+    </p>}
     <p><small>Les autres personnages ont leurs propres continuités : Exalted et Dark sont des invités de fan-game,
       Dek/Thia/Bud appartiennent au futur lointain de Badlands sans année canonique précise. Le modèle ne donne
       ni équipements historiques, ni rang, ni propriété automatique.</small></p>

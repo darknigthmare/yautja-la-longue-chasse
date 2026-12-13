@@ -1,0 +1,23 @@
+{
+ "note": "acteurs non humains des missions annexes I-AN (islesBibleAnnexActorsV1.ts ; décision du 13 décembre 2026, réponse 8 : toutes les annexes). Les personnes des annexes passent par islesPeopleV1 ; ce fichier donne un corps aux animaux, véhicules et objets de `cast` (islesStoryAnnexesV2.json), qui n'étaient que des points d'ancrage. `model` : modèle d'islesModelsV1 ou de l'espèce ; `size` (longueur, largeur, hauteur, en mètres) et `color` : volume d'un objet sans modèle. `motion` : `static` (posé), `graze` (broute autour de son point, fuit le chasseur à moins de `fleeMeters`), `circle` (tourne autour de son point à `radius` mètres), `line` (va et vient sur `length` mètres le long de son cap). `health` et `target` : une arme peut le viser et le détruire ; détruit, il compte pour l'étape « destroyed » de son annexe (une bête tuée, pour « killed »). `habitat` `water` : placé au point d'eau (mer ou gué : les passes des hauts-fonds sont des gués) le plus proche de son ancrage (jusqu'à `waterSearchMeters`), son tour gardé dans l'eau. `bite` : un requin mord le chasseur qui nage ou passe à gué à portée. Les zèbres ne sont pas des cibles : l'annexe I-AN-07 les protège. Valeurs proposées, à valider en jeu.",
+ "useMeters": 25,
+ "waterSearchMeters": 400,
+ "types": {
+  "zebre": {"kind": "animal", "model": "cerf", "tint": "#e9e6dc", "motion": "graze", "radius": 30, "speed": 1.2, "fleeSpeed": 11, "fleeMeters": 25, "target": false},
+  "requin": {"kind": "animal", "model": "requin", "habitat": "water", "motion": "circle", "radius": 12, "speed": 3, "depth": -0.6, "health": 90, "target": true, "label": "requin",
+   "bite": {"range": 3, "damage": 14, "cadence": 3}},
+  "pickup": {"kind": "vehicle", "model": "pickup", "motion": "circle", "radius": 45, "speed": 11, "health": 140, "target": true, "label": "4×4"},
+  "avion-brousse": {"kind": "vehicle", "model": "avion-brousse", "motion": "line", "length": 320, "speed": 14, "health": 160, "target": true, "label": "avion de brousse"},
+  "bateau": {"kind": "vehicle", "model": "bateau", "habitat": "water", "motion": "circle", "radius": 70, "speed": 13, "health": 150, "target": true, "label": "hydroglisseur"},
+  "train-fret": {"kind": "vehicle", "model": "train-fret", "motion": "line", "length": 500, "speed": 12, "target": false},
+  "telepherique": {"kind": "vehicle", "model": "telepherique", "motion": "static", "target": false},
+  "cage": {"kind": "prop", "size": [1.6, 1.4, 1.6], "color": "#5b5f63", "usedColor": "#8f969c", "motion": "static", "target": false},
+  "pellicule": {"kind": "prop", "size": [0.3, 0.3, 0.1], "color": "#1f1f22", "motion": "static", "target": false},
+  "piquet": {"kind": "prop", "size": [0.15, 0.15, 1.6], "color": "#7a5a3a", "usedColor": "#b23a2a", "motion": "static", "target": false},
+  "caisse-armes": {"kind": "prop", "size": [1.2, 0.7, 0.8], "color": "#4b5a3a", "motion": "static", "health": 40, "target": true, "label": "caisse d'armes"},
+  "conduite-de-gaz": {"kind": "prop", "size": [6, 0.6, 0.6], "color": "#8a8f94", "motion": "static", "target": false},
+  "container": {"kind": "prop", "size": [6, 2.6, 2.4], "color": "#a3462c", "usedColor": "#6b2e1d", "motion": "static", "health": 200, "target": true, "label": "conteneur"},
+  "charge": {"kind": "prop", "size": [0.5, 0.4, 0.3], "color": "#c9a227", "usedColor": "#55585c", "motion": "static", "target": false},
+  "terminal": {"kind": "prop", "size": [0.5, 0.8, 1.4], "color": "#2c3e50", "motion": "static", "target": false}
+ }
+}

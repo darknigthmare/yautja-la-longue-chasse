@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-INFESTATION-B",
+  "island": "halcyon-cay",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "carte du menu : île, difficulté, rythme, population, heure, météo, saison"
+    },
+    {
+      "step": "partie lancée sur l’île choisie",
+      "place": {
+        "islandId": "halcyon-cay",
+        "island": "Halcyon Cay",
+        "biome": "tropical",
+        "zone": "8.3 La jungle privée"
+      },
+      "exits": 1,
+      "seeder": "orbit"
+    },
+    {
+      "step": "le Semeur a atterri et pondu",
+      "phase": "rolling",
+      "eggs": 3,
+      "time": 64.39999999999982
+    },
+    {
+      "step": "pisteur : œufs repérés sous le couvert",
+      "markers": {
+        "on": true,
+        "summary": "3 œufs",
+        "markers": 3,
+        "danger": 0
+      }
+    },
+    {
+      "step": "œuf ouvert près du chasseur",
+      "egg": "oeuf-1",
+      "state": "dormant",
+      "parasites": 1
+    },
+    {
+      "step": "simulation longue",
+      "minutes": 20,
+      "hives": 1,
+      "creatures": 0,
+      "outcome": null,
+      "hud": {
+        "eggs": 8,
+        "parasites": 0,
+        "carriers": 9,
+        "larvae": 0,
+        "adults": 11,
+        "queens": 1,
+        "hives": 1,
+        "total": 29,
+        "resinShare": 0.009465902024459337,
+        "alertLevel": 2,
+        "civilShare": 1,
+        "seederReserve": 0,
+        "seederPhase": "gone"
+      }
+    },
+    {
+      "step": "ruche et résine",
+      "hive": "ruche-1",
+      "resin": 45,
+      "bodies": 11,
+      "dna": 0
+    },
+    {
+      "step": "forme ADN près du chasseur",
+      "creature": {
+        "id": "creature-95",
+        "x": 24757.44218361556,
+        "z": 39355.257595837036,
+        "form": "animal:singe",
+        "mesh": "guerrier",
+        "rimPixels": 1411
+      }
+    },
+    {
+      "step": "HUD et pisteur",
+      "tracker": {
+        "on": true,
+        "summary": "9 hôtes pris · piste fraîche · résine proche",
+        "markers": 31,
+        "danger": 0
+      },
+      "count": {
+        "eggs": 8,
+        "parasites": 0,
+        "carriers": 9,
+        "larvae": 0,
+        "adults": 11,
+        "queens": 1,
+        "hives": 1,
+        "total": 29,
+        "resinShare": 0.009811372901264423,
+        "alertLevel": 2,
+        "civilShare": 1,
+        "seederReserve": 0,
+        "seederPhase": "gone"
+      },
+      "seeder": "Le Semeur est reparti",
+      "audio": {
+        "counts": {
+          "tracker-ping": 4,
+          "egg-open": 1,
+          "hiss": 1,
+          "leap-warning": 1,
+          "loop:hive": 5,
+          "clicks": 10,
+          "hive-drip": 5
+        },
+        "loops": {
+          "hive": "hive:0.0600"
+        },
+        "captions": [
+          {
+            "text": "[cliquetis]",
+            "at": 468.9499999999555
+          },
+          {
+            "text": "[cliquetis]",
+            "at": 472.1333333332859
+          },
+          {
+            "text": "[la ruche suinte]",
+            "at": 472.14999999995257
+          },
+          {
+            "text": "[cliquetis]",
+            "at": 473.3333333332848
+          },
+          {
+            "text": "[impulsion du pisteur]",
+            "at": 477.13333333328137
+          },
+          {
+            "text": "[la ruche suinte]",
+            "at": 477.7333333332808
+          },
+          {
+            "text": "[impulsion du pisteur]",
+            "at": 479.64999999994575
+          },
+          {
+            "text": "[la ruche suinte]",
+            "at": 481.39999999994416
+          }
+        ]
+      }
+    },
+    {
+      "step": "fin de partie",
+      "outcome": {
+        "result": "victoire",
+        "reason": "purge",
+        "at": 1445.2666666666344
+      },
+      "left": 0
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-menu-infestation.png",
+      "sha256": "00c1bf79547f3446faa555f9e8acbe574023aa3b58545238b28c4d861097249c"
+    },
+    {
+      "file": "02-depart-hud.png",
+      "sha256": "0c3fe600042e1c314f041ca412d633926a09fca22c5167dff83b9fe8cf774bd8"
+    },
+    {
+      "file": "03-largage-semeur-oeufs.png",
+      "sha256": "e1813bf785acd7c238b76d353fb72d007a772cabd3c6e078517def19aaa1d91c"
+    },
+    {
+      "file": "03b-pisteur-oeufs.png",
+      "sha256": "00c464cdcc4727ab9e41a9aa6df20c589e0beb3b561c6bb3f002e0121eda3e14"
+    },
+    {
+      "file": "04-oeuf-ouvert.png",
+      "sha256": "9707529d2028f0fd3d320b73e3cf53eb7fbe80ca18316ad518c3162341257957"
+    },
+    {
+      "file": "04b-parasite-agrippe.png",
+      "sha256": "ad309252a7fd504f29b0929b7410300e3166453d8001f7b543298d2be46bb4ff"
+    },
+    {
+      "file": "05b-resine-etendue.png",
+      "sha256": "29d58995e9e0ab0c5bc19116eb0b446b4596376862d52708e0d5026e7641dbe7"
+    },
+    {
+      "file": "05-ruche-resine.png",
+      "sha256": "3e01a960a7a4c05acc22f2bf57f8f811e35161e7550fd9562a9dddc8e8986302"
+    },
+    {
+      "file": "06-forme-adn.png",
+      "sha256": "47c796f7505f4ed5995427ef56d6a6d8f96167fbe0be9a0c77f7c5f314774568"
+    },
+    {
+      "file": "07-hud-pisteur.png",
+      "sha256": "53eb6f677b9dd76470603ba0d3d0fd284644ccb1427b646d8987e1c341f16f73"
+    },
+    {
+      "file": "08-fin-de-partie.png",
+      "sha256": "639674b4b6ef48ea401da8bd2479a82cc7b81dd428810e583cc7357abf00c486"
+    }
+  ],
+  "hiveFrame": {
+    "actor": {
+      "x": 24769,
+      "y": 59.5,
+      "z": 39351
+    },
+    "structures": [
+      {
+        "id": "inf-coeur-ruche-1",
+        "x": 24771,
+        "z": 39353
+      }
+    ]
+  },
+  "errors": []
+}

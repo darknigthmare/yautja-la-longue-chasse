@@ -53,6 +53,8 @@
 .chip b{font-size:15px}
 .status,.team{position:absolute;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);display:grid;gap:6px}
 .status{top:60px;left:12px;width:min(260px,calc(100vw - 24px))}
+/* The state of the hunter never runs under the action buttons: limited height, its own scroll (ISLES-VIE-B). */
+.nativeDetails>.status{max-height:calc(100% - 250px);overflow-y:auto;overscroll-behavior:contain;align-content:start}
 .status label{display:grid;gap:2px}
 .status meter,.prompts meter{width:100%;height:8px}
 .motion,.tech{margin:0;color:#a9bab1}
@@ -304,3 +306,24 @@
 .hub button:focus-visible,.cards input:focus-visible{outline-color:var(--ih-focus)}
 @media(prefers-reduced-motion:reduce){.loading::after{animation:none;background:var(--ih-track)}.cards article:hover,.cards article:focus-within,.pauseOverlay>button:hover{transform:none}}
 @media(max-width:720px){.keys{max-width:none}.fieldControls{max-width:100%}}
+/* Panneau gauche borné entre la barre du haut et les boutons du bas (bornes mesurées dans IslesModeV1.tsx). */
+@media(min-width:721px){
+.play:not([data-isles-presentation^=fps]) .status{top:var(--isles-hud-top,60px);max-height:calc(100% - var(--isles-hud-top,60px) - var(--isles-hud-bottom,150px));overflow:hidden auto;overscroll-behavior:contain;box-sizing:border-box;align-content:start;grid-template-columns:minmax(0,1fr);scrollbar-width:thin}
+.play:not([data-isles-presentation^=fps]) .team{top:var(--isles-hud-top,60px)}
+}
+.cordonFold>summary{cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cordonFold[open]>summary{white-space:normal}
+/* Grayhaven, point zero: the scrambled biomask troubles the view and the HUD; blind at full gauge (no vision, no mini-map). */
+.scramble{position:absolute;inset:0;pointer-events:none;z-index:3;mix-blend-mode:screen;
+  background:repeating-linear-gradient(0deg,rgb(160 255 170 / .07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgb(255 60 60 / .05) 0 2px,transparent 2px 9px);
+  animation:islesScrambleRoll 1.6s steps(6) infinite}
+.scramble[data-isles-scramble-overlay=blind]{mix-blend-mode:normal;background:repeating-linear-gradient(0deg,rgb(200 210 200 / .12) 0 1px,transparent 1px 2px),rgb(10 14 12 / .55)}
+.play[data-isles-biomask-scramble=scrambled] .canvas{filter:contrast(1.2) saturate(.6) hue-rotate(-14deg)}
+.play[data-isles-biomask-scramble=blind] .canvas{filter:grayscale(1) contrast(1.5) brightness(.6) blur(1.4px)}
+.play[data-isles-biomask-scramble=scrambled] :is(.status,.team,.chip){animation:islesHudJitter .4s steps(2) infinite}
+.play[data-isles-biomask-scramble=scrambled] .miniMap canvas{filter:blur(1.5px) contrast(1.4)}
+.play[data-isles-biomask-scramble=blind] .miniMap{visibility:hidden}
+.play[data-isles-biomask-scramble=blind] :is(.status meter,.chip){filter:blur(1px);opacity:.6}
+@keyframes islesScrambleRoll{to{background-position:0 18px,9px 0}}
+@keyframes islesHudJitter{50%{transform:translateX(1px);text-shadow:-1px 0 rgb(255 70 70 / .55),1px 0 rgb(80 255 160 / .45)}}
+@media(prefers-reduced-motion:reduce){.scramble,.play[data-isles-biomask-scramble] :is(.status,.team,.chip){animation:none}}

@@ -17,6 +17,9 @@ export interface IslesGroundCellV1 { kind: IslesTileKindV1; top: number; soft: b
 export interface IslesTerrainLookV1 {
   /** Two open grounds further apart than this keep a sheer face between them (metres). */
   cliffMeters: number;
+  /** Foreshore (ISLES-VIE-B): the water tiles next to the shore drawn as a shelf, `near` for the first ring and `far` for
+   * the second (metres), uncovered when the tide drops the sea below them; rocky beside the grounds in `rocky`, wet sand otherwise. */
+  foreshore?: {near: number; far: number; rocky: string[]};
   /** Slope (0 flat … 1 vertical) where the ground starts and ends turning to bare earth or rock. */
   bareFrom: number; bareTo: number;
   /** Colour of a bare slope for each ground kind; `default` for the others. */

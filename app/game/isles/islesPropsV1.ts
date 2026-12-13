@@ -4,6 +4,9 @@
  * (docs/campagne/ISLES_MONDE_VIVANT_20261128.md, section 9; data in app/game/data/islesLivingWorldV1.json, key `props`). */
 
 /** Every prop the scene can draw. The order is the storage index: append only. */
+/** Rows of a car park (mark 5, ISLES-VIE-B): the bays span from the middle of row 0 to the middle of row 2, where the cars
+ * stand on row 1; the last row is the aisle. Shared by the generator (where cars park) and the scene (the painted bays). */
+export const ISLES_CAR_PARK_ROWS_V1 = 4;
 export const ISLES_PROP_KINDS_V1 = ["car", "wreck-car", "barrel", "lamp", "bench", "sign", "tent", "boat", "logs", "hay", "fence", "rock-pile",
   "termite", "grave", "bin", "container", "pallet", "trap", "umbrella", "post",
   // Street furniture and vehicles of the towns.
@@ -14,6 +17,15 @@ export const ISLES_PROP_KINDS_V1 = ["car", "wreck-car", "barrel", "lamp", "bench
   "buoy", "net-rack", "canoe", "deckchair", "campfire", "crate-stack", "stump", "fallen-log", "boulder", "bones",
   "antenna", "generator", "sandbags", "tank", "solar-panel", "tire-stack", "amphora", "column", "trellis", "market-stall", "drying-rack", "snowmobile",
   "forklift", "cable-reel", "pipe-stack", "flower-bed", "hedge", "bollard"] as const;
+
+/** Furniture of the insides of buildings (islesBuiltInteriorsV1.json `p`, ISLES-VIE-B): drawn by the scene, never drawn
+ * by lot outdoors, so outside the rulebook of the streets. */
+export const ISLES_INTERIOR_PROP_KINDS_V1 = ["school-desk", "blackboard", "locker", "bed", "sofa", "dining-table", "kitchen-counter", "bathtub", "reception-desk", "office-desk",
+  "cell-bars", "cell-bunk", "hospital-bed", "curtain", "trolley", "indoor-stall", "station-bench", "ticket-counter", "departure-board",
+  "platform-edge", "fire-truck", "machine", "conveyor", "shelf", "checkout", "filing-cabinet", "wardrobe", "locker-bench"] as const;
+
+/** Every prop a tile may carry, in the order of their storage index (world props first, then the furniture of the insides). */
+export const ISLES_STORED_PROP_KINDS_V1: readonly string[] = [...ISLES_PROP_KINDS_V1, ...ISLES_INTERIOR_PROP_KINDS_V1];
 export type IslesPropKindV1 = typeof ISLES_PROP_KINDS_V1[number];
 
 /** Props of one island: those of its zones, those of its wild land, and those along its roads. */
@@ -49,6 +61,14 @@ export interface IslesPropFacingRulesV1 {
 
 /** The `props` section of the living-world data. */
 export interface IslesPropRulesV1 {
+  /** Least distance between two props of a kind, in tiles (from islesBuiltRulebookV1: a hydrant every 60 m, a bus
+   * shelter every 150 m…): such a prop stands only in the middle window of its cells, so two never come closer. */
+  spacingTiles?: Record<string, number>;
+  /** Zones where a fence has a reason to stand (a garden, a field, a works, a car park, a fenced site): elsewhere,
+   * and on any pavement, the fence drawn is left out (ISLES-VIE-B: fences strewn along the façades of Grayhaven). */
+  fenceStamps?: string[];
+  /** Places whose open paved yard is a marked car park (ISLES-VIE-B): bays painted, vehicles parked in it. */
+  carParkStamps?: string[];
   /** Share of the open tiles of a zone that carry a prop, by kind of zone (`default` for the others). */
   zoneDensity: Record<string, number>;
   /** Share of the tiles along a road that carry a roadside prop, by kind of zone (`default` for the others). */
@@ -87,7 +107,29 @@ export interface IslesPropContextV1 {
   kerbside?: boolean;
   /** Along a road of the network: distance from its start in tiles, and the side of the tile (-1 or 1). */
   roadAlong?: number; roadSide?: number;
+  /** Pavement along a kerb of a town grid: tiles from the corner of the block, and 1 or -1 for the kerb whose lamp posts
+   * are moved by half a step (an avenue staggers its two lines, a street sets them face to face). */
+  kerbAlong?: number; kerbSide?: number;
+  /** Kind of the tile: a car is parked on a road or a car park, never on sand, grass or mud (ISLES-VIE-B: Calder Beach). */
+  ground?: string;
 }
+
+/** A prop that keeps `least` tiles from any other of its kind stands only in the middle window of cells of 1.5 × `least`
+ * tiles: two windows of neighbouring cells are `least` tiles apart at the closest. */
+function spacedV1(least: number | undefined, tx: number, tz: number): boolean {
+  if (!least || least < 2) return true;
+  const cell = Math.ceil(least * 1.5), from = Math.floor((cell - (cell - least)) / 2), to = from + (cell - least);
+  const lx = ((tx % cell) + cell) % cell, lz = ((tz % cell) + cell) % cell;
+  return lx >= from && lx < to && lz >= from && lz < to;
+}
+
+/** What may stand on a carriageway: vehicles, parked or abandoned, and the cones and barriers of works. */
+const ON_CARRIAGEWAY: ReadonlySet<string> = new Set(["car", "wreck-car", "van", "truck", "bus", "school-bus", "taxi", "motorbike", "tractor", "cart", "forklift", "snowmobile", "cone", "barrier"]);
+
+/** First lamp post of a kerb, in tiles from the corner of its block (out of the turn of the junction). */
+const LAMP_FROM_CORNER = 4;
+/** A lamp post on this tile of a kerb line: every `step` tiles from its first one. */
+const laneLampV1 = (along: number, step: number): boolean => along >= 0 && along % step === 0;
 
 /** Tiles of open ground that may carry a prop. */
 export const ISLES_PROP_GROUND_V1 = new Set<string>(["grass", "sand", "mud", "savanna", "snow", "jungle", "road", "rock"]);
@@ -130,8 +172,14 @@ const longSlotV1 = (tx: number, tz: number, seed: number): boolean => hash(tx, t
  * carriageway takes parked vehicles only, the pavement its furniture, and the corners of the junctions their signals.
  * Drawn props keep their distance (a bus is 10 m long, a tile 2 m): never two on neighbouring tiles, and nothing within
  * two tiles of a long one. A long prop stands only on a long slot, and a small one gives way to any slot two tiles away. */
+/** Vehicles that only stand on a paved tile (a road, a car park, a yard). */
+const PAVED_ONLY = new Set<string>(["car", "taxi", "van", "truck", "bus", "school-bus", "motorbike"]);
+
 export function islesPropAtV1(rules: IslesPropRulesV1, ctx: IslesPropContextV1): IslesPropKindV1 | null {
   const prop = propDrawV1(rules, ctx);
+  if (prop && PAVED_ONLY.has(prop) && ctx.ground !== undefined && ctx.ground !== "road") return null;
+  if (prop === "fence" && rules.fenceStamps && ctx.stamp !== null && (ctx.street || !rules.fenceStamps.includes(ctx.stamp))) return null;
+  if (prop && !spacedV1(rules.spacingTiles?.[prop], ctx.tx, ctx.tz)) return null;
   if (!prop || FIXED_PROPS.has(prop)) return prop;
   const {tx, tz, seed} = ctx;
   if (LONG_PROPS.has(prop)) return longSlotV1(tx, tz, seed) ? prop : null;
@@ -153,11 +201,16 @@ function propDrawV1(rules: IslesPropRulesV1, ctx: IslesPropContextV1): IslesProp
     if (!ctx.stamp) return null;
     // A crossing is paint: nothing stands on it.
     if (ctx.pave === "crossing") return null;
-    if (ctx.pave === "corner") return !set.ownOnly && rules.walk?.signalStamps.includes(ctx.stamp) ? "traffic-light" : lit ? "lamp" : null;
+    // A corner keeps its traffic light where there are lights, and nothing else: no lamp post in the turn of a junction.
+    if (ctx.pave === "corner") return !set.ownOnly && rules.walk?.signalStamps.includes(ctx.stamp) ? "traffic-light" : null;
     if (ctx.pave === "walk" && rules.walk) {
       // Lamp posts in one line along the kerb, at a steady step.
-      if (lit && ctx.kerbside !== false && (tx + tz) % rules.lampEvery === 0) return "lamp";
-      const list = set.ownOnly ? set.road ?? [] : place?.walk?.length ? place.walk : rules.walk.props;
+      // Lamp posts in one line along the kerb, at a steady step from the corner of the block (ISLES-VIE-B: the step used to
+      // follow the diagonals of the map, so it changed from one kerb to the other).
+      if (lit && ctx.kerbside !== false && (ctx.kerbAlong === undefined ? (tx + tz) % rules.lampEvery === 0
+        : laneLampV1(ctx.kerbAlong - LAMP_FROM_CORNER - (ctx.kerbSide === -1 ? Math.floor(rules.lampEvery / 2) : 0), rules.lampEvery))) return "lamp";
+      // A pavement carries no vehicle, even on an island whose own list is that of its roads (ISLES-VIE-B: wrecks on the pavements).
+      const list = (set.ownOnly ? set.road ?? [] : place?.walk?.length ? place.walk : rules.walk.props).filter(kind => !ON_CARRIAGEWAY.has(kind));
       if (!list.length || r >= rules.walk.density) return null;
       const chosen = pick(list, choice);
       // What serves the road stands at the kerb; a pavement tile against the wall keeps benches and planters.
@@ -169,7 +222,9 @@ function propDrawV1(rules: IslesPropRulesV1, ctx: IslesPropContextV1): IslesProp
     const road = from(place?.road, set.road);
     if (!road.length) return null;
     if (!rules.walk && lit && (tx + tz) % rules.lampEvery === 0 && (tx * 3 + tz) % 5 === 0) return "lamp";
-    return r < (rules.roadDensity[ctx.stamp] ?? rules.roadDensity.default ?? 0) * STREET_SHARE ? pick(road, choice) : null;
+    // On the carriageway itself only what drives or marks works: a sign, a bin or a fence of the list stands by the roads, not on them.
+    const parked = road.filter(kind => ON_CARRIAGEWAY.has(kind));
+    return parked.length && r < (rules.roadDensity[ctx.stamp] ?? rules.roadDensity.default ?? 0) * STREET_SHARE ? pick(parked, choice) : null;
   }
   if (ctx.stamp) {
     // Along the roads of a settlement: lamp posts at a steady step on lit streets, then parked cars and street furniture.
@@ -189,16 +244,17 @@ function propDrawV1(rules: IslesPropRulesV1, ctx: IslesPropContextV1): IslesProp
 }
 
 /** Storage index of a prop (0 for none), for the zone cache of the streamed world. */
-export function islesPropIndexV1(prop: IslesPropKindV1 | null): number {
-  return prop ? ISLES_PROP_KINDS_V1.indexOf(prop) + 1 : 0;
+export function islesPropIndexV1(prop: IslesPropKindV1 | string | null): number {
+  return prop ? ISLES_STORED_PROP_KINDS_V1.indexOf(prop) + 1 : 0;
 }
 
 /** What the facing rules read of a tile. */
 export interface IslesFacingTileV1 { kind: string; mark?: number }
 /** Turn in radians that brings the front of a prop (drawn towards +z) to face the direction (dx, dz). */
 const frontTo = (dx: number, dz: number): number => Math.atan2(dx, dz);
-/** Turn in radians that brings the right-hand side of a prop to the direction (dx, dz). */
-const rightTo = (dx: number, dz: number): number => Math.atan2(-dz, dx);
+/** Turn in radians that brings the right-hand side of a prop to the direction (dx, dz). With y up and the front
+ * (sin, cos), the right-hand side is (-cos, sin) (ISLES-VIE-B: checked on screen, it was the left before). */
+const rightTo = (dx: number, dz: number): number => Math.atan2(dz, -dx);
 const SIDES: readonly [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 /** What counts as a wall for the props that line up on buildings, and how far they look for one. */
 const WALL_KINDS: ReadonlySet<string> = new Set(["building", "wall", "roof"]);
@@ -215,7 +271,7 @@ export function islesPropFacingV1(rules: IslesPropFacingRulesV1 | undefined, sam
   const own = grid ? Math.floor(turn * 4) % 4 * Math.PI / 2 : turn * Math.PI * 2;
   if (!rules) return own;
   if (rules.fixed[prop] !== undefined) return rules.fixed[prop] * Math.PI / 180;
-  const lane = (x: number, z: number): boolean => { const t = sample(x, z); return t.kind === "road" && (t.mark ?? 0) >= 2; };
+  const lane = (x: number, z: number): boolean => { const t = sample(x, z); const mark = t.mark ?? 0; return t.kind === "road" && mark >= 2 && mark <= 4; };
   /** Distance to the first carriageway tile on one side, or 0 when there is none within reach. */
   const reachOf = (dx: number, dz: number): number => { for (let k = 1; k <= rules.roadReach; k++) if (lane(tx + dx * k, tz + dz * k)) return k; return 0; };
   const nearest = (): [number, number] | null => {
@@ -250,7 +306,7 @@ export function islesPropFacingV1(rules: IslesPropFacingRulesV1 | undefined, sam
     const east = reachOf(1, 0), west = reachOf(-1, 0), south = reachOf(0, 1), north = reachOf(0, -1);
     const jx = east && (!west || east <= west) ? 1 : west ? -1 : 0, jz = south && (!north || south <= north) ? 1 : north ? -1 : 0;
     // At the corner of a junction: the light of the approach whose near right-hand corner this is.
-    if (jx && jz) return -jx === -jz ? frontTo(-jx, 0) : frontTo(0, -jz);
+    if (jx && jz) return jx === jz ? frontTo(0, -jz) : frontTo(-jx, 0);
     // Along one street: the drivers of the near lane have this kerb on their right; the panel looks back at them.
     if (jx || jz) return rightTo(-jx, -jz) + Math.PI;
     return own;

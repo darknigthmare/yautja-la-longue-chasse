@@ -10,6 +10,7 @@ import {hunterBiomaskIdentityV2} from "../systems/biomaskIdentityV2";
 import {createIslesBiomaskSfxSenderV4,createIslesBiomaskSfxStoreV4,parseIslesBiomaskSfxPacketV4,
   type IslesBiomaskSfxPacketV4,type IslesBiomaskSfxViewV4} from "./islesBiomaskSfxProtocolV4";
 import type {IslesBiomaskSfxEventV4} from "./islesBiomaskSfxV4";
+import {infestationRoomParseV1, type InfestationRoomMessageV1, type InfestationRoomOutgoingV1} from "./islesInfestationRoomV1";
 /**
  * The Isles V1 · hunting together in the whole archipelago, over Supabase Realtime (docs/campagne/ISLES_MULTIJOUEUR_20261129.md).
  * The room code gives the channel and the seed of the world, so every hunter of a room has the same archipelago; the
@@ -19,6 +20,8 @@ import type {IslesBiomaskSfxEventV4} from "./islesBiomaskSfxV4";
  * that arrives is checked; a type it does not know is ignored, so an older client keeps playing with a newer one.
  */
 import roomJson from "../data/islesRoomV1.json";
+import pvpJson from "../data/islesHunterPvpV1.json";
+import {islesHunterPvpParseV1, type IslesHunterPvpRulesV1} from "./islesHunterPvpV1";
 
 /** Letters and digits that cannot be mistaken for one another. */
 export const ISLES_ROOM_ALPHABET_V1 = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -83,7 +86,11 @@ export type IslesRealtimeMessageV1 =
    * boss takes it after its own checks (boss under way, damage cap, rate). */
   | {type: "bossHit"; from: string; boss: string; damage: number; weapon: "blade" | "plasma"; part?: string}
   /** The host's stage of the cordon of ARGOS: the room follows it (islesCordonV1 islesCordonRoomStageV1). */
-  | {type: "cordon"; from: string; stage: number};
+  | {type: "cordon"; from: string; stage: number}
+  /** A blow of a hunter on another (islesHunterPvpV1): the target checks it again with its own state before taking it. */
+  | {type: "hunterHit"; from: string; to: string; damage: number; weapon: string}
+  /** The friendly fire of the room, set by the eldest (islesHunterPvpV1 setIslesHunterRoomCombatV1). */
+  | {type: "roomCombat"; from: string; friendlyFire: boolean};
 
 export type IslesRoomMissionStatusV1 = "started" | "step" | "done" | "failed";
 const MISSION_STATUSES: readonly IslesRoomMissionStatusV1[] = ["started", "step", "done", "failed"];
@@ -147,6 +154,10 @@ export function islesRealtimeParseV1(event: unknown, payload: unknown, rules: Is
   }
   if (event === "cordon" && Number.isInteger(payload.stage) && (payload.stage as number) >= 1 && (payload.stage as number) <= ISLES_ROOM_MAX_CORDON_STAGE_V1) {
     return {type: "cordon", from, stage: payload.stage as number};
+  }
+  if (event === "hunterHit" || event === "roomCombat") {
+    const pvp = islesHunterPvpParseV1(event, payload, pvpJson as unknown as IslesHunterPvpRulesV1);
+    return pvp && (pvp.type === "hunterHit" || pvp.type === "roomCombat") ? pvp : null;
   }
   return null;
 }
@@ -342,6 +353,11 @@ export interface IslesRealtimeClientV1 {
   remotes(now: number): {id: string; name: string; state: IslesHunterStateV1}[];
   /** Messages received since the last call (kills, clock, events, missions, trophies, phrases). */
   take(): IslesRealtimeMessageV1[];
+  /** Infestation in a room (islesInfestationRoomV1): sends an `inf-…` message when the room is open, it passes the same
+   * checks as on arrival and its frame fits the transport; true when it went out. An older client ignores these events. */
+  sendInfestation(message: InfestationRoomOutgoingV1): boolean;
+  /** The `inf-…` messages received since the last call, from hunters present, never one's own. */
+  takeInfestation(): InfestationRoomMessageV1[];
   close(): void;
 }
 
@@ -373,7 +389,7 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
   const stateTimes = new Map<string, number>(), memberVersions = new Map<string, string>();
   const topic = "realtime:isles:" + options.code, joinRef = "1";
   let status: IslesRealtimeStatusV1 = "connecting", presence: Record<string, unknown> = {}, ref = 1;
-  const samples = new Map<string, {at: number; state: IslesHunterStateV1}[]>(), inbox: IslesRealtimeMessageV1[] = [];
+  const samples = new Map<string, {at: number; state: IslesHunterStateV1}[]>(), inbox: IslesRealtimeMessageV1[] = [], infestationInbox: InfestationRoomMessageV1[] = [];
   const socket = options.open(islesRealtimeUrlV1(options.projectUrl, options.publishableKey));
   const changed = () => options.onChange?.();
   const push = (event: string, payload: unknown, topicOf = topic) => {
@@ -407,7 +423,7 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
       if (memberVersions.get(member.id) !== version) { samples.delete(member.id); stateTimes.delete(member.id); memberVersions.set(member.id, version); }
     }
   };
-  const clearRoom = () => { cosmetics.clear(); vocals.clear(); vocalSender.clear();maskSounds.clear();maskSoundSender.clear();localBiomaskBlocked=true; samples.clear(); stateTimes.clear(); memberVersions.clear(); inbox.splice(0); presence = {}; };
+  const clearRoom = () => { cosmetics.clear(); vocals.clear(); vocalSender.clear();maskSounds.clear();maskSoundSender.clear();localBiomaskBlocked=true; samples.clear(); stateTimes.clear(); memberVersions.clear(); inbox.splice(0); infestationInbox.splice(0); presence = {}; };
   const checkFull = () => {
     const list = hunters(), rank = list.findIndex(item => item.id === options.id);
     if (rank >= ISLES_ROOM_MAX_HUNTERS_V1) { status = "full"; socket.close(); }
@@ -434,6 +450,10 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
       checkFull(); syncMembers();
       if (object(frame.payload) && object(frame.payload.joins) && Object.keys(frame.payload.joins).length) reannounce();
       changed();
+    } else if (frame.event === "broadcast" && object(frame.payload) && typeof frame.payload.event === "string" && frame.payload.event.startsWith("inf-")) {
+      const message = infestationRoomParseV1(frame.payload.event, frame.payload.payload);
+      if (!message || message.from === options.id || status !== "open" || !hunters().slice(0, ISLES_ROOM_MAX_HUNTERS_V1).some(v => v.id === message.from)) return;
+      infestationInbox.push(message); if (infestationInbox.length > 256) infestationInbox.shift();
     } else if (frame.event === "broadcast" && object(frame.payload)) {
       const message = islesRealtimeParseV1(frame.payload.event, frame.payload.payload, rules);
       if (!message || message.from === options.id || status !== "open" || !hunters().slice(0, ISLES_ROOM_MAX_HUNTERS_V1).some(v => v.id === message.from)) return;
@@ -539,6 +559,16 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
       return out;
     },
     take() { return inbox.splice(0, inbox.length); },
+    sendInfestation(message) {
+      if (status !== "open" || socket.readyState !== 1) return false;
+      const {type, ...rest} = message, parsed = infestationRoomParseV1(type, {...rest, from: options.id});
+      if (!parsed) return false;
+      const {type: eventType, ...payload} = parsed;
+      const frame = JSON.stringify({topic, event: "broadcast", payload: {type: "broadcast", event: eventType, payload}, ref: String(ref + 1), join_ref: joinRef});
+      if (frame.length > ISLES_PRESENTATION_LIMITS_V269.transportBytes) return false;
+      push("broadcast", {type: "broadcast", event: eventType, payload}); return true;
+    },
+    takeInfestation() { return infestationInbox.splice(0, infestationInbox.length); },
     close() {
       (options.clearInterval ?? ((handle: unknown) => clearInterval(handle as ReturnType<typeof setInterval>)))(beat);
       if (socket.readyState === 1) push("phx_leave", {});
