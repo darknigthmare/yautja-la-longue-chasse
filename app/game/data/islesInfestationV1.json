@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "source": "Mode « Infestation » (chantier 3, réponses 2 à 19, 24, 33 à 36, 43). Créations originales du projet. Distances en mètres, durées en secondes.",
+  "simulation": {
+    "maxStepSeconds": 0.5,
+    "senseSeconds": 0.25
+  },
+  "seeder": {
+    "label": "Semeur du clan",
+    "dropDelaySeconds": 8,
+    "capsuleSeconds": 6,
+    "dropTries": 400,
+    "firstLaySeconds": 60,
+    "firstIntervalSeconds": 240,
+    "intervalFactor": 0.88,
+    "minIntervalSeconds": 75,
+    "laySeconds": 5,
+    "rollSpeed": 3.2,
+    "arriveRadius": 2.5,
+    "roamRadius": 220,
+    "travelShare": 0.8,
+    "siteTries": 24,
+    "baseWeight": 0.15,
+    "trafficWeight": 1,
+    "scatterRadius": 7,
+    "scatterMinGap": 1.6,
+    "scatterTries": 12,
+    "retreatSeconds": 30,
+    "paces": {
+      "lent": {"label": "Lent", "intervalFactor": 1.4},
+      "normal": {"label": "Normal", "intervalFactor": 1},
+      "rapide": {"label": "Rapide", "intervalFactor": 0.65}
+    }
+  },
+  "egg": {
+    "label": "Œuf",
+    "health": 30,
+    "openRadius": 6,
+    "openSeconds": 1.8,
+    "maskDetectRadius": 60,
+    "honor": 2
+  },
+  "parasite": {
+    "label": "Parasite",
+    "sizeMeters": 0.5,
+    "minHostSizeRatio": 0.5,
+    "health": 18,
+    "leapRadius": 4,
+    "leapReachFactor": 1.3,
+    "leapMaxAltitude": 3,
+    "signalSeconds": 0.7,
+    "senseRadius": 22,
+    "crawlSpeed": 3.4,
+    "stunSeconds": 2.5,
+    "lifeSeconds": 900,
+    "maskDetectRadius": 40,
+    "honor": 3,
+    "struggle": {
+      "seconds": 5,
+      "taps": {"apprenti": 6, "chasseur": 10, "ancien": 14}
+    }
+  },
+  "gestation": {
+    "classes": [
+      {"id": "petit", "label": "Petit hôte", "maxSizeMeters": 0.9, "seconds": 40},
+      {"id": "humain", "label": "Hôte de taille humaine", "maxSizeMeters": 2, "seconds": 90},
+      {"id": "gros", "label": "Gros hôte", "maxSizeMeters": null, "seconds": 180}
+    ],
+    "hunterSizeMeters": 2.2,
+    "maskDetectRadius": 80,
+    "deliver": {"honor": 0, "honorLoss": 0},
+    "extraction": {
+      "range": 3,
+      "hostSeconds": 14,
+      "selfSeconds": 9,
+      "selfDamage": 60,
+      "honor": 40,
+      "failChance": {"apprenti": 0.1, "chasseur": 0.25, "ancien": 0.4}
+    }
+  },
+  "growth": {
+    "larva": {"label": "Larve", "health": 12, "speed": 6.5, "fleeRadius": 30, "turnSeconds": 3, "honor": 5},
+    "adult": {"label": "Créature adulte", "health": 140, "speed": 5.2, "senseRadius": 45, "attackRange": 2.4, "attackSeconds": 1.2, "damage": 28, "wanderFactor": 0.4, "turnSeconds": 4, "honor": 15},
+    "queen": {"label": "Reine", "health": 900, "honor": 120},
+    "adultSeconds": [60, 120]
+  },
+  "difficulty": {
+    "default": "chasseur",
+    "levels": {
+      "apprenti": {"label": "Apprenti", "eggsPerLay": [3, 4], "reserveEggs": 24, "lives": null},
+      "chasseur": {"label": "Chasseur", "eggsPerLay": [4, 5], "reserveEggs": 36, "lives": 3},
+      "ancien": {"label": "Ancien", "eggsPerLay": [5, 6], "reserveEggs": 48, "lives": 1}
+    }
+  },
+  "settings": {
+    "populations": {
+      "rare": {"label": "Rare", "factor": 0.5},
+      "normale": {"label": "Normale", "factor": 1},
+      "dense": {"label": "Dense", "factor": 1.6}
+    },
+    "weathers": ["clair", "pluie", "orage", "brouillard", "neige", "blizzard", "tempete-de-sable", "canicule", "cendres", "tempete"],
+    "seasons": ["printemps", "ete", "automne", "hiver"],
+    "defaults": {"seederPace": "normal", "population": "normale", "hour": 21, "weather": "clair", "season": "ete"}
+  },
+  "end": {
+    "resinDefeatShare": 0.6,
+    "reasons": {
+      "purge": "Rite accompli : plus rien ne vit de l'infestation et le Semeur est reparti.",
+      "chasseur-mort": "Le chasseur est tombé. Le rite est perdu.",
+      "chasseur-eclos": "La larve a percé le chasseur. Le rite est perdu.",
+      "ile-submergee": "La résine a submergé l'île. Le rite est perdu."
+    }
+  },
+  "texts": {
+    "capsule": "Le clan largue le Semeur.",
+    "landing": "Le Semeur touche le sol et se met à rouler.",
+    "lay": "Le Semeur dépose une ponte.",
+    "seeder-empty": "Réserve vide : le Semeur se retire.",
+    "seeder-gone": "Le Semeur a quitté l'île.",
+    "egg-open": "Un œuf s'ouvre.",
+    "egg-destroyed": "Œuf détruit.",
+    "hatch": "Un parasite sort de l'œuf.",
+    "signal": "Crissement : un parasite va bondir.",
+    "leap-miss": "Le parasite manque son bond.",
+    "latch": "Un hôte est pris.",
+    "hunter-grabbed": "Parasite sur le masque ! Arrachez-le !",
+    "torn-off": "Parasite arraché.",
+    "hunter-implanted": "Une larve grandit en vous. Extrayez-la au médikit.",
+    "parasite-dead": "Parasite mort.",
+    "host-delivered": "Hôte délivré.",
+    "host-lost": "L'hôte est mort, la larve avec lui.",
+    "extraction-start": "Extraction en cours : ne bougez plus.",
+    "extraction-stop": "Extraction interrompue.",
+    "extraction-done": "Larve extraite.",
+    "extraction-failed": "L'extraction échoue : la larve perce l'hôte.",
+    "birth": "Une larve perce son hôte et fuit.",
+    "molt": "Une larve devient adulte.",
+    "attack": "Une créature frappe le chasseur.",
+    "creature-dead": "Créature abattue.",
+    "life-lost": "Le chasseur tombe. Il reste des vies.",
+    "outcome": "Fin du rite."
+  }
+}
