@@ -250,6 +250,62 @@ async function inside() {
   step('entré et ressorti', {places: seen.length});
 }
 
+/** Terrain : la forêt de Verdant, et une côte à marée basse puis à marée haute (la mer descend le long du talus). */
+async function terrain() {
+  // A shore: the nearest land tile beside the sea, searched around a site.
+  const shoreNear = (x, z) => hook((isles, at) => {
+    for (let r = 4; r < 900; r += 4) for (let a = 0; a < 64; a++) {
+      // Land on one side (three tiles of it), open sea on the other (two tiles): a true shore, not a sand bar.
+      const px = at.x + r * Math.cos(a / 64 * 2 * Math.PI), pz = at.z + r * Math.sin(a / 64 * 2 * Math.PI);
+      for (const [ux, uz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const land = [0, -10, -20].map(d => isles.ground(px + d * ux, pz + d * uz)), sea = [8, 18].map(d => isles.ground(px + d * ux, pz + d * uz));
+        if (land.every(t => t && !['water', 'building', 'roof', 'wall'].includes(t.kind)) && sea.every(t => t?.kind === 'water')) return {x: px, z: pz, kind: land[0].kind, seaward: [ux, uz]};
+      }
+    }
+    return null;
+  }, {x, z});
+  // The sawmill of Hollowpine stands in its pine forest: the hunter goes into the trees beside it.
+  const wood = site(option('--forest', '2.1'));
+  const trees = await hook((isles, at) => {
+    const tree = (x, z) => ['pine', 'tree', 'forest'].includes(isles.ground(x, z)?.kind);
+    for (let r = 20; r < 1500; r += 10) for (let a = 0; a < 48; a++) {
+      const px = at.x + r * Math.cos(a / 48 * 2 * Math.PI), pz = at.z + r * Math.sin(a / 48 * 2 * Math.PI);
+      let count = 0;
+      for (let dz = -16; dz <= 16; dz += 4) for (let dx = -16; dx <= 16; dx += 4) if (tree(px + dx, pz + dz)) count++;
+      if (count >= 28 && !tree(px, pz)) return {x: px, z: pz, trees: count};
+    }
+    return null;
+  }, {x: wood.x, z: wood.z});
+  assert.ok(trees, 'des arbres près de ' + wood.id);
+  await travel(trees.x, trees.z, 4000);
+  await hook((isles, at) => { isles.place(at.x, at.z); isles.setHour(10); isles.calm(); }, trees);
+  await page.waitForTimeout(2500);
+  await page.waitForTimeout(1200);
+  await cleanShot('terrain-01-foret-' + wood.id);
+  step('forêt', {site: wood.id, label: wood.label, trees});
+  const coast = site(option('--coast', '4.13'));
+  const shore = await shoreNear(coast.x, coast.z);
+  assert.ok(shore, 'une côte près de ' + coast.id);
+  await travel(shore.x, shore.z, 4000);
+  const tides = [];
+  for (const want of ['low', 'high']) {
+    // Steps the clock to the phase wanted (at most a day).
+    // ... by day, so that the shore can be seen: half an hour at a time, for a few days at most.
+    for (let i = 0; i < 400; i++) { const now = await hook(isles => ({...isles.tide(), hour: isles.living().hour % 24})); if (now.phase === want && now.hour >= 9 && now.hour <= 16) break; await hook(isles => isles.setHour((isles.living().hour + 0.5) % 24)); }
+    await hook((isles, at) => { isles.place(at.x, at.z); isles.calm(); }, shore);
+    await page.waitForTimeout(1500);
+    const tide = await hook(isles => isles.tide());
+    tides.push({phase: tide.phase, level: Math.round(tide.level * 100) / 100, island: tide.island});
+    await cleanShot('terrain-0' + (want === 'low' ? 2 : 3) + '-cote-maree-' + (want === 'low' ? 'basse' : 'haute'));
+  }
+  // With the interface: the line of the hour shows the tide.
+  await shot('terrain-04-cote-hud-maree');
+  const line = await page.locator('[data-isles-weather]').first().textContent().catch(() => '');
+  assert.ok(/mer|marée/.test(line ?? ''), 'la marée sur la ligne de l’heure : ' + line);
+  report.metrics.tides = tides;
+  step('marées sur la côte', {site: coast.id, shore, tides});
+}
+
 try {
   await page.goto(base + '/');
   await page.locator('[data-menu-section=modes]').click();
@@ -266,6 +322,7 @@ try {
   if (wants('ville')) await town();
   if (wants('port')) await harbour();
   if (wants('dedans')) await inside();
+  if (wants('terrain')) await terrain();
   report.errors = errors;
   assert.deepEqual(errors, [], 'aucune erreur de page');
 } finally {

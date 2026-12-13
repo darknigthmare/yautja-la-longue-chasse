@@ -79,6 +79,8 @@ import {altarFragments, nearbyAltarFragments, recordAltarFragment, recoveredAlta
 import archipelagoJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
 import livingJson from "./data/islesLivingWorldV1.json";
+import natureJson from "./data/islesTerrainNatureV1.json";
+import {islesTerrainTideBoundsV1, islesTerrainTideStateV1, type IslesTerrainTideRulesV1} from "./isles/islesTerrainTidesV1";
 import type {IslesPropFacingRulesV1} from "./isles/islesPropsV1";
 import livingLookJson from "./data/islesLivingLookV1.json";
 import ecosystemJson from "./data/islesEcosystemV1.json";
@@ -289,6 +291,8 @@ interface HudV1 {
   free?: FreeHudV1;
   world?: {island: string; biome: string; zone: string | null; east: number; south: number; sizeKm: [number, number]; cached: number;
     hour: number; night: boolean; weather: string; weatherId: string;
+    /** The tide of the island (islesTerrainTidesV1): its phase and the sea level against the datum. */
+    tide?: string;
     /** Events under way on the island of the hunter. */
     events: string[];
     /** The mission under way: its title, the text of its step and the distance to its point. */
@@ -2390,11 +2394,16 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         world: archipelago ? (() => {
           const place = archipelago.placeAt(actor.x, actor.z);
           const hour = worldHour() % 24, w = living?.weather, stop = living ? islesNearestStopV1(living.network, actor.x, actor.z, worldClock.worldSeconds(seconds)) : null;
+          // The tide of the island: shown, and drawn as the sea going down the bank of the shore below its high-water line.
+          const tideRules = natureJson.tides as unknown as IslesTerrainTideRulesV1, tideIsland = place?.underground ? null : place?.islandId ?? null;
+          const tide = islesTerrainTideStateV1(tideRules, tideIsland, worldHour()), tideHigh = islesTerrainTideBoundsV1(tideRules, tideIsland).high;
+          scene.setSeaDrop(place?.underground ? 0 : tideHigh - tide.level);
           const board = living && !living.riding ? living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16) : undefined;
           const label = (kindOf: string) => livingJson.transports[kindOf as keyof typeof livingJson.transports]?.label ?? kindOf;
           return {island: place?.island ?? "En mer", biome: place?.biome ?? "", zone: place?.zone ?? null, east: actor.x / 1000, south: actor.z / 1000,
             sizeKm: [map.width * map.tileMeters / 1000, archipelago.surfaceDepth * map.tileMeters / 1000] as [number, number], cached: archipelago.cachedZones(),
             hour, night: hour >= freeRules.clock.nightFrom || hour < freeRules.clock.nightTo, weather: w?.label ?? "", weatherId: w?.type ?? "clair", fog: w?.fog ?? 0,
+            tide: place?.underground ? undefined : tide.label + " " + (tide.level >= 0 ? "+" : "−") + Math.abs(tide.level).toFixed(1) + " m",
             events: (living?.events ?? []).filter(event => event.rule.island === place?.islandId).map(event => event.rule.label),
             mission: (() => {
               const current = living ? missionRules.list.find(item => item.id === living.mission.id) : undefined;
@@ -2686,6 +2695,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         // The boss of the Hale arc and the warmth of Frost Isle (recipe).
         boss: () => living?.boss ? {...living.boss, defeated: living.bossDefeated.slice(), choice: living.bossChoice} : null,
         heat: () => living ? {...living.heat} : null,
+        // The tile under a point of the archipelago (recipe: finding a shore, a wood).
+        ground: (x: number, z: number) => { const t = archipelago?.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)); return t ? {kind: t.kind, height: t.height, prop: t.prop ?? null} : null; },
+        // The tide of the island under the hunter (recipe).
+        tide: () => { const island = archipelago?.placeAt(actor.x, actor.z)?.islandId ?? null;
+          return {island, ...islesTerrainTideStateV1(natureJson.tides as unknown as IslesTerrainTideRulesV1, island, worldHour())}; },
         events: () => living ? living.events.map(event => ({id: event.rule.id, from: event.from, to: event.to, forced: event.forced})) : [],
         calm: () => { if (living) { living.people = islesPeopleClearAlertV1(living.people, peopleRules); living.health = armor.maxHealth; living.deadFor = 0; } },
         living: () => living && {honor: living.honor, health: living.health, log: living.log, vehicles: living.vehicles, riding: living.riding, weather: living.weather, hour: worldHour(), stops: living.network.stops, lines: living.network.lines.map(l => ({id: l.id, kind: l.kind, vehicles: l.vehicles}))},
@@ -2845,7 +2859,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       <label>Camouflage{hud.actor.cloaked ? " actif" : ""}<meter min={0} max={cloak.capacity} value={hud.actor.cloakEnergy} /></label>
       <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau (camouflage impossible)" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m</p>
       {f ? <p className={styles.motion} data-isles-carried={f.carried.length}>Trophées portés : {f.carried.length ? f.carried.join(", ") : "aucun"}{f.lair ? "" : " · repaire à découvrir derrière les chutes"}</p> : null}
-      {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather} · altitude {Math.round(w.altitude)} m</p> : null}
+      {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather}{w.tide ? " · " + w.tide : ""} · altitude {Math.round(w.altitude)} m</p> : null}
       {w?.events.length ? <p className={styles.motion} data-isles-events>En cours : {w.events.join(" · ")}</p> : null}
       {w?.mission ? <p className={styles.motion} data-isles-mission>Mission {w.mission}</p> : null}
       {w?.boss ? <p className={styles.motion} data-isles-boss>{w.boss}</p> : null}

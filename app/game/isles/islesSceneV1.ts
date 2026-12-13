@@ -197,6 +197,9 @@ export interface IslesSceneV1 {
   standingLift(x: number, y: number, z: number): number;
   /** Turns the cut-away off (browser QA compares both renders). */
   setCutaway(enabled: boolean): void;
+  /** Lowers the sea below its high-water line by `metres` (0 at high water): the tide uncovers the bank of the shore
+   * (islesTerrainTidesV1). Kept above the floor of the water tiles, which are drawn flat. */
+  setSeaDrop(metres: number): void;
   /** Turns the distant level of detail off (browser QA measures both). */
   setLod(enabled: boolean): void;
   dispose(): void;
@@ -829,6 +832,8 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const t = map.tileMeters, width = map.width * t, depth = map.depth * t;
   const skyColor = new Color();
   const surfaces = createIslesFpsSurfacesV1(scene, sharedResources, t, skyColor);
+  // The water tiles are drawn flat at -1.5 m: a low tide never lowers the sea down to them.
+  const SEA_DROP_MAX = 1.2;
   const sea = new Mesh(new PlaneGeometry(Math.min(width, 1200) + 400, Math.min(depth, 1200) + 400), withCutaway(new MeshLambertMaterial({color: "#2a6f86", transparent: true, opacity: 0.72}), uniforms, false, false, false, false, {material: "water"}));
   surfaces.finish(sea.material, "water");
   sea.rotation.x = -Math.PI / 2; sea.position.set(width / 2, -0.06, depth / 2); sea.receiveShadow = true;
@@ -1723,6 +1728,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
         visible: Math.abs(v.x) <= 1.1 && Math.abs(v.y) <= 1.1 && v.z < 1 && (activeView !== firstPersonView || v.z >= -1)};
     },
     setCutaway(enabled) { cutEnabled = enabled; },
+    setSeaDrop(metres) { sea.position.y = -0.06 - Math.max(0, Math.min(SEA_DROP_MAX, metres)); },
     setLod(enabled) { lodEnabled = enabled; },
     modelDimensions(id){return modelDimensions.get(id)??null;},
     stats() {

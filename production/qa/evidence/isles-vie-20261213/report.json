@@ -8,53 +8,70 @@
       "sites": 102
     },
     {
-      "step": "entré et ressorti",
-      "places": 5
+      "step": "forêt",
+      "site": "2.1",
+      "label": "Forêt de pins",
+      "trees": {
+        "x": 8711,
+        "z": 7845.115427318801,
+        "trees": 28
+      }
+    },
+    {
+      "step": "marées sur la côte",
+      "site": "4.13",
+      "shore": {
+        "x": 32385.693399359203,
+        "z": 27286.885531792544,
+        "kind": "sand",
+        "seaward": [
+          -1,
+          0
+        ]
+      },
+      "tides": [
+        {
+          "phase": "low",
+          "level": -0.86,
+          "island": "calder"
+        },
+        {
+          "phase": "high",
+          "level": 0.71,
+          "island": "calder"
+        }
+      ]
     }
   ],
   "captures": [
     {
-      "file": "dedans-interieur-lycee-hollowpine.png",
-      "sha256": "fe170d11fad0d3ee6e4c4079b1f119ae65bed4c11509af7e829bcb9617b87cda"
+      "file": "terrain-01-foret-2.1.png",
+      "sha256": "83688bdec595b1f5f725111dc1f69353552b9cbb17d7d9d23c07cc3444c071d2"
     },
     {
-      "file": "dedans-interieur-maison-richou.png",
-      "sha256": "63bafe314945586a64dd059bcf8588b3a5ddd88baca2b70fc039b18b988ed027"
+      "file": "terrain-02-cote-maree-basse.png",
+      "sha256": "f0bf2afd927d8c7a24afc42e8d4411e24b8b0980b6293ad84ef5ce23417a7508"
     },
     {
-      "file": "dedans-interieur-commissariat-downtown.png",
-      "sha256": "6144998ba872d9a7265575db59d20e40012d26d5d90ef88b9cdbd5aacd45d8ca"
+      "file": "terrain-03-cote-maree-haute.png",
+      "sha256": "fe91b84ecd1517b108532a669ec45a5b284956e9549a691ad64cf6424c453a2a"
     },
     {
-      "file": "dedans-interieur-marche-old-harbor.png",
-      "sha256": "d96b5e6105664aee9392c12675362cdb7efa1205429c034119c60675a21b4cc6"
-    },
-    {
-      "file": "dedans-egouts-downtown.png",
-      "sha256": "57a931829f2554bcbf51a872d8cc7f4fb283b2172a2f173c43de2850307ead52"
+      "file": "terrain-04-cote-hud-maree.png",
+      "sha256": "1fa8c699a20166e75532d55203b11c9dfa5a15eea155ee607d8e32c336f67afa"
     }
   ],
   "metrics": {
-    "inside": [
+    "tides": [
       {
-        "place": "interieur-lycee-hollowpine",
-        "label": "Porte · école"
+        "phase": "low",
+        "level": -0.86,
+        "island": "calder"
       },
       {
-        "place": "interieur-maison-richou",
-        "label": "Porte · maison"
-      },
-      {
-        "place": "interieur-commissariat-downtown",
-        "label": "Porte · poste de police"
-      },
-      {
-        "place": "interieur-marche-old-harbor",
-        "label": "Porte · halle de marché"
-      },
-      {
-        "place": "egouts-downtown",
-        "label": "Plaque d'égout"
+        "phase": "high",
+        "level": 0.71,
+        "island": "calder"
       }
     ]
   },
