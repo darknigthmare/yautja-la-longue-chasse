@@ -3,7 +3,7 @@
  * served from an esbuild bundle of tests/browser/ship-boarding-v1.fixture.tsx.
  * Drives briefing → level (keyboard: move, strike, cloak, jump) → pause/abandon →
  * debrief → onComplete, for attack and defence, at 1440×900 and 390×844 (DPR 2).
- * Screenshots: production/qa/evidence/ship-boarding-v1-20261205/.
+ * Screenshots: outputs/qa-ship-boarding-v1-realtime/.
  * Usage: node scripts/qa-ship-boarding-v1.mjs
  */
 import assert from "node:assert/strict";
@@ -12,13 +12,13 @@ import { existsSync } from "node:fs";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve, sep, extname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRequire } from "node:module";
+import { chromium } from "playwright-core";
+import { playBoardingWithdrawal } from "./helpers/clan-space-boarding.mjs";
 import { build } from "esbuild";
 
-const { chromium } = createRequire(import.meta.url)("playwright");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicRoot = resolve(root, "public");
-const out = resolve(root, process.env.QA_BOARDING_OUT ?? "production/qa/evidence/ship-boarding-v1-20261205");
+const out = resolve(root, process.env.QA_BOARDING_OUT ?? "outputs/qa-ship-boarding-v1-realtime");
 const imagePlugin = { name: "qa-static-next-image-only", setup(compilation) {
   compilation.onResolve({ filter: /^next\/image$/ }, () => ({ path: "qa-static-image", namespace: "qa-image" }));
   compilation.onLoad({ filter: /.*/, namespace: "qa-image" }, () => ({ loader: "tsx", resolveDir: root, contents: `import React from "react";
@@ -53,7 +53,6 @@ await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 const { port } = server.address();
 const fullChromium = "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome";
 const browser = await chromium.launch({ headless: true, ...(existsSync(fullChromium) ? { executablePath: fullChromium } : {}) });
-const hold = async (page, code, ms) => { await page.keyboard.down(code); await page.waitForTimeout(ms); await page.keyboard.up(code); };
 const SCENARIOS = (process.env.QA_BOARDING_SCENARIOS ?? "attack:barge-ecorcheuse:20261205,defence:fregate-braise:7,attack:rodeur-epine:42")
   .split(",").map((item) => { const [direction, cls, seed] = item.split(":"); return { direction, cls, seed }; });
 try {
@@ -62,6 +61,7 @@ try {
       const name = `${label}-${scenario.direction}-${scenario.cls}`;
       const context = await browser.newContext({ viewport, deviceScaleFactor: 2, locale: "fr-FR", hasTouch: label === "390x844" });
       const page = await context.newPage(); page.setDefaultTimeout(45000);
+      await page.addInitScript(() => { window.__HUNT_QA_EXPOSE__ = true; });
       page.on("pageerror", (error) => report.errors.push(`${name}: ${error.message} @ ${(error.stack ?? "").split("\n").slice(1, 5).join(" < ").slice(0, 500)}`));
       page.on("response", (response) => { if (response.status() === 404) report.errors.push(`${name} 404: ${new URL(response.url()).pathname}`); });
       const shots = [];
@@ -70,40 +70,17 @@ try {
       await page.locator('[data-ship-boarding-v1="briefing"]').waitFor();
       const levelId = await page.locator("[data-ship-boarding-v1]").getAttribute("data-level-id");
       await shot("01-briefing");
-      await page.locator("[data-ship-boarding-start]").click();
-      await page.locator('[data-ship-boarding-v1="hunt"] canvas').first().waitFor();
-      await page.waitForTimeout(6000);
-      await page.locator('[data-ship-boarding-v1="hunt"] canvas').first().click({ position: { x: 40, y: 40 } }).catch(() => {});
-      await shot("02-insertion");
-      // Play: advance east, jump, strike, cloak, advance to the first contact.
-      await hold(page, "KeyD", 2200);
-      await page.keyboard.press("Space"); await page.waitForTimeout(500);
-      await hold(page, "KeyD", 1600);
-      await page.keyboard.press("KeyJ"); await page.waitForTimeout(350); await page.keyboard.press("KeyJ");
-      await page.waitForTimeout(500);
-      await shot("03-corridor-strike");
-      await page.keyboard.press("KeyC"); await page.waitForTimeout(700);
-      await hold(page, "KeyD", 1800);
-      await page.keyboard.press("KeyJ"); await page.waitForTimeout(300);
-      await shot("04-cloak-advance");
-      await hold(page, "KeyD", 2500);
-      await page.keyboard.press("KeyK"); await page.waitForTimeout(400);
-      await shot("05-deeper");
-      // Leave through the game's own pause menu (abandon), then the debrief.
-      await page.keyboard.press("Escape"); await page.waitForTimeout(800);
-      await shot("06-pause");
-      const abandon = page.getByRole("button", { name: /abandon|quitter|repli|extraction/i }).first();
-      if (!(await abandon.isVisible().catch(() => false))) throw new Error(`no abandon button; buttons=${JSON.stringify(await page.getByRole("button").allInnerTexts())}`);
-      const pauseButtons = await page.getByRole("button").allInnerTexts();
-      await abandon.click();
-      const confirm = page.getByRole("button", { name: /confirm|abandonner|oui/i }).first();
-      if (await confirm.isVisible().catch(() => false)) await confirm.click();
-      await page.locator('[data-ship-boarding-v1="debrief"]').waitFor({ timeout: 20000 });
-      const outcome = await page.locator("[data-ship-boarding-v1]").getAttribute("data-outcome");
+      const { outcome, pauseButtons } = await playBoardingWithdrawal({
+        page, scene: page, direction: scenario.direction, shot, standalone: true,
+      });
       await shot("07-debrief");
       await page.locator("[data-ship-boarding-continue]").click();
       await page.locator("[data-ship-boarding-qa-done]").waitFor();
       const log = await page.evaluate(() => window.__shipBoardingQa);
+      assert.equal(log.exits, 0);
+      assert.equal(log.completions.length, 1);
+      assert.equal(log.completions[0].outcome, outcome);
+      if (scenario.direction === "attack") assert.equal(log.completions[0].returnedToAirlock, true);
       report.runs.push({ name, levelId, outcome, log, pauseButtons, shots });
       await context.close();
     }

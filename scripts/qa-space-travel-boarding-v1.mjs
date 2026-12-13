@@ -5,7 +5,7 @@
  * in the campaign save. Served from an esbuild bundle of
  * tests/browser/space-travel-boarding-v1.fixture.tsx (real map, route panel,
  * prompt, ShipBoardingV1 and HuntCanvas; GameClient itself is not mounted).
- * Screenshots (DPR 2): production/qa/evidence/space-travel-boarding-v1-20261205/.
+ * Screenshots (DPR 2): outputs/qa-space-travel-boarding-v1-realtime/.
  * Usage: node scripts/qa-space-travel-boarding-v1.mjs
  */
 import assert from "node:assert/strict";
@@ -15,15 +15,15 @@ import { existsSync } from "node:fs";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve, sep, extname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRequire } from "node:module";
+import { chromium } from "playwright-core";
+import { playBoardingWithdrawal } from "./helpers/clan-space-boarding.mjs";
 import { build } from "esbuild";
 import { homeworldSceneSsrV78 } from "../tests/helpers/homeworld-scene-ssr-v78.mjs";
 import { playShipAcquisitionV161 } from "../tests/helpers/ship-receipt-v161.mjs";
 
-const { chromium } = createRequire(import.meta.url)("playwright");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicRoot = resolve(root, "public");
-const out = resolve(root, "production/qa/evidence/space-travel-boarding-v1-20261205");
+const out = resolve(root, "outputs/qa-space-travel-boarding-v1-realtime");
 const ROUTE_ID = "route-oseris-cinder";
 
 // Campaign saves: a Blooded hunter holding the real ship receipt (V161), whose first trip meets the wanted contact.
@@ -82,7 +82,6 @@ await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 const { port } = server.address();
 const fullChromium = "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome";
 const browser = await chromium.launch({ headless: true, ...(existsSync(fullChromium) ? { executablePath: fullChromium } : {}) });
-const hold = async (page, code, ms) => { await page.keyboard.down(code); await page.waitForTimeout(ms); await page.keyboard.up(code); };
 
 async function run(name, stance, play) {
   const campaign = campaignMeeting(stance);
@@ -90,6 +89,7 @@ async function run(name, stance, play) {
   await context.addInitScript(({ key, data }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, data); },
     { key: saves.SAVE_STORAGE_KEY, data: JSON.stringify(campaign.save) });
   const page = await context.newPage(); page.setDefaultTimeout(45000);
+  await page.addInitScript(() => { window.__HUNT_QA_EXPOSE__ = true; });
   page.on("pageerror", (error) => report.errors.push(`${name}: ${error.message} @ ${(error.stack ?? "").split("\n").slice(1, 5).join(" < ").slice(0, 500)}`));
   page.on("response", (response) => { if (response.status() === 404) report.errors.push(`${name} 404: ${new URL(response.url()).pathname}`); });
   const shots = [];
@@ -137,26 +137,7 @@ async function fight({ page, prompt, shot, campaign }, direction) {
   await handoff.locator('[data-ship-boarding-v1="briefing"]').waitFor();
   assert.equal(await page.locator("section[aria-labelledby='galaxy-map-title']").getAttribute("data-suspended"), "true", "the map is suspended under the boarding");
   await shot("02-boarding-briefing");
-  await handoff.locator("[data-ship-boarding-start]").click();
-  const canvas = handoff.locator('[data-ship-boarding-v1="hunt"] canvas').first();
-  await canvas.waitFor();
-  await page.waitForTimeout(6000);
-  await canvas.click({ position: { x: 40, y: 40 } }).catch(() => {});
-  await shot("03-boarding-level");
-  await hold(page, "KeyD", 2200);
-  await page.keyboard.press("Space"); await page.waitForTimeout(500);
-  await hold(page, "KeyD", 1600);
-  await page.keyboard.press("KeyJ"); await page.waitForTimeout(350); await page.keyboard.press("KeyJ");
-  await page.waitForTimeout(500);
-  await shot("04-boarding-fight");
-  await page.keyboard.press("Escape"); await page.waitForTimeout(800);
-  const abandon = page.getByRole("button", { name: /abandon|quitter|repli|extraction/i }).first();
-  if (!(await abandon.isVisible().catch(() => false))) throw new Error(`no abandon button; buttons=${JSON.stringify(await page.getByRole("button").allInnerTexts())}`);
-  await abandon.click();
-  const confirm = page.getByRole("button", { name: /confirm|abandonner|oui/i }).first();
-  if (await confirm.isVisible().catch(() => false)) await confirm.click();
-  await handoff.locator('[data-ship-boarding-v1="debrief"]').waitFor({ timeout: 20000 });
-  const outcome = await handoff.locator("[data-ship-boarding-v1]").getAttribute("data-outcome");
+  const { outcome } = await playBoardingWithdrawal({ page, scene: handoff, direction, shot });
   await shot("05-boarding-debrief");
   await handoff.locator("[data-ship-boarding-continue]").click();
   await handoff.waitFor({ state: "detached" });

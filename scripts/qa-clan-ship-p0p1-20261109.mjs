@@ -94,7 +94,7 @@ async function filesBelow(directory) {
   return (await Promise.all(entries.map(entry => entry.isDirectory() ? filesBelow(path.join(directory, entry.name)) : [path.join(directory, entry.name)]))).flat();
 }
 async function identity() {
-  const names = [...await filesBelow('app'), ...await filesBelow('desktop'), 'package.json', 'package-lock.json', 'scripts/qa-clan-ship-p0p1-20261109.mjs'].sort();
+  const names = [...await filesBelow('app'), ...await filesBelow('desktop'), 'package.json', 'package-lock.json', 'scripts/helpers/clan-space-boarding.mjs', 'scripts/qa-clan-ship-p0p1-20261109.mjs'].sort();
   const source = await Promise.all(names.map(async filename => ({ filename, sha256: sha(await fs.readFile(path.join(root, filename))) })));
   const namesBuilt = (await filesBelow('.next')).filter(filename => /(?:BUILD_ID|manifest\.json|\.js)$/.test(filename) && !filename.includes('/cache/')).sort();
   const built = await Promise.all(namesBuilt.map(async filename => ({ filename, sha256: sha(await fs.readFile(path.join(root, filename))) })));

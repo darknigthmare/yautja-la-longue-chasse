@@ -1,18 +1,20 @@
 // Recette « Victoires jouées jusqu'au bout » · space battle → boarding → victory on the real game path (2026-12-06).
-// Run from the repo root: `timeout 290 node scripts/qa-victories-space-v1.mjs` (port 3322).
+// Run from the repo root: `node scripts/qa-victories-space-v1.mjs` (port 3322).
 // Real path: desktop Vite GameClient → Continue → clan ship → council → operations « Contrats » → accept « space-screening »
 // → ClanShipSpaceEncounter « Piloter soi-même » → ClanShipSpaceBattleV1 flown with real keys (no pilotAssist: the prop is not
 // reachable from the game path) → ClanShipBoardingHandoffV1 → ShipBoardingV1 (hunt engine) → debrief → orders replayed on the
 // turn-based encounter → save (clanShipOperations) → council « DERNIER RAPPORT TACTIQUE ».
 // Staging, named in the report: S0 fixture (historical Blooded profile, six recruits, clan ship aboard) with
-// settings.huntAccessibility.ritualTiming = "unlimited"; boarding hunt steps V1–V4 through window.__HUNT_QA_EXPOSE__.
+// settings.huntAccessibility.ritualTiming = "unlimited". Only the defence fixture stages V1–V4. Attacks use read-only observations.
 // The battle state is read (never written) from the React fiber tree to steer the ship.
+import assert from "node:assert/strict";
+import { completeBoardingAttack } from "./helpers/clan-space-boarding.mjs";
 import { openRun, heroFixture, continueCampaign, walkTo, openOperations, huntReady, peek, stageHuntVictory, say } from "./qa-victories-lib-v1.mjs";
 
 const port = Number(process.env.QA_PORT ?? 3322);
 const CAMPAIGN = "yautja-long-hunt.save";
 const CONTRACT = "space-screening";
-const kill = setTimeout(() => { console.log("TIMEOUT"); process.exit(3); }, 284000);
+const kill = setTimeout(() => { console.log("TIMEOUT"); process.exit(3); }, 960000);
 const fixture = await heroFixture();
 const save = structuredClone(fixture.save);
 save.settings.huntAccessibility = { ...save.settings.huntAccessibility, ritualTiming: "unlimited" };
@@ -22,8 +24,9 @@ const report = {
   notStaged: ["Contract accepted, pilot mode chosen and battle flown through the real UI and real keyboard events; pilotAssist not used (not reachable from ClanShipOperationsPanel)."],
   passed: false,
 };
-const run = await openRun({ port, reportName: "space-report.json", report, seed: { [CAMPAIGN]: JSON.stringify(save) } });
-const { page, check, shot, flush } = run;
+const run = await openRun({ port, reportName: "realtime-space-report.json", report, seed: { [CAMPAIGN]: JSON.stringify(save) } });
+const { page, check, shot: capture, flush } = run;
+const shot = (file, ...args) => capture("realtime-" + file, ...args);
 const stored = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), CAMPAIGN);
 const summary = (s) => ({ revision: s.clanShipOperations.revision, active: s.clanShipOperations.activeContract?.contractId ?? null,
   encounter: s.clanShipOperations.spaceEncounter ? { status: s.clanShipOperations.spaceEncounter.status, turn: s.clanShipOperations.spaceEncounter.turn, history: s.clanShipOperations.spaceEncounter.history } : null,
@@ -109,14 +112,26 @@ try {
   await begin.waitFor({ timeout: 150000 }); await begin.click();
   await huntReady(page);
   report.huntStart = await peek(page); await flush();
-  const done = async () => (await page.locator('[data-ship-boarding-v1="debrief"]').count()) > 0;
-  const staged = await stageHuntVictory(page, { done, log: report.staging, maxMs: 120000, onStep: async (name, state) => {
-    if (name === "target-down") await shot("space-06-abordage-cible-abattue.png", "Abordage : cible abattue (V2), phase " + state?.phase, state);
-    if (name === "extraction") await shot("space-07-abordage-extraction.png", "Abordage : phase d'extraction (V4).", state);
-  } });
-  report.huntEnd = staged.last;
-  await check("Staged boarding reaches the ShipBoardingV1 debrief", staged.ok, staged.last);
-  const outcome = await page.locator("[data-ship-boarding-v1]").getAttribute("data-outcome");
+  if (report.boardingDirection === "attack") {
+    const canvas = await handoff.locator("canvas.hunt-canvas").elementHandle();
+    const { journey } = await completeBoardingAttack({ page, scene: handoff, canvas,
+      unchanged: async () => assert.deepEqual(summary(await stored()), accepted) });
+    report.huntEnd = journey;
+    await check("The same boarding returned to its hatch before the report",
+      journey.phases.some(step => step.phase === "decision") && journey.phases.some(step => step.phase === "return"), journey);
+  } else {
+    assert.equal(report.boardingDirection, "defence");
+    const done = async () => (await handoff.locator('[data-ship-boarding-v1="debrief"]').count()) > 0;
+    const staged = await stageHuntVictory(page, { done, log: report.staging, maxMs: 120000, onStep: async (name, state) => {
+      if (name === "target-down") await shot("space-06-abordage-cible-abattue.png", "Abordage : cible abattue (V2), phase " + state?.phase, state);
+      if (name === "extraction") await shot("space-07-abordage-extraction.png", "Abordage : phase d'extraction (V4).", state);
+    } });
+    report.huntEnd = staged.last;
+    await check("Staged boarding reaches the ShipBoardingV1 debrief", staged.ok, staged.last);
+  }
+  assert.deepEqual(summary(await stored()), accepted);
+  const outcome = await handoff.locator('[data-ship-boarding-v1="debrief"]').getAttribute("data-outcome");
+  assert.equal(outcome, report.boardingDirection === "attack" ? "captured" : "repelled");
   report.boardingOutcome = outcome;
   await shot("space-08-abordage-debrief.png", "Rapport de bord de l'abordage : " + outcome + ".");
   await check("Boarding won (captured / repelled)", outcome === "captured" || outcome === "repelled", outcome);
@@ -143,3 +158,4 @@ try {
   report.errors.push(String(error?.stack ?? error).slice(0, 1500));
   try { await shot("space-failure.png", "État au moment de l'erreur."); } catch { /* ignore */ }
 } finally { await run.close(); clearTimeout(kill); say("DONE", report.passed, report.errors.slice(0, 2)); }
+if (!report.passed) process.exitCode = 1;

@@ -195,7 +195,7 @@ export async function playClanBoarding({ page, domain, stored, touch = false, on
   const hunt = scene.locator('[data-ship-boarding-v1="hunt"][data-boarding-native-v13="true"]');
   await hunt.waitFor({ timeout: 90_000 });
   assert.equal(await hunt.getAttribute('data-level-id'), levelId);
-  const start = hunt.getByRole('button', { name: 'Commencer la chasse', exact: true });
+  const start = page.locator('[data-mission-opening-v78]').getByRole('button', { name: 'Commencer la chasse', exact: true });
   await start.waitFor({ timeout: 120_000 });
   await activate(start);
   const canvas = await hunt.locator('canvas.hunt-canvas').elementHandle();
@@ -216,4 +216,82 @@ export async function playClanBoarding({ page, domain, stored, touch = false, on
   return { after, journey: { ...journey, kind, touch, levelId, beforeRevision: operations.revision,
     afterRevision: after.clanShipOperations.revision, beforeTurn: operations.spaceEncounter.turn,
     afterTurn: after.clanShipOperations.spaceEncounter.turn, objectiveReturnedThroughNativeCallback: true } };
+}
+
+/** The opening and pause overlays are portals, while the physical return
+ * stays in the original hunt. Observations never move an actor. */
+export async function playBoardingWithdrawal({ page, scene, direction, shot, standalone = false }) {
+  const held = async (key, wait) => {
+    await page.keyboard.down(key);
+    try { await wait(); } finally { await page.keyboard.up(key); }
+  };
+  await scene.locator('[data-ship-boarding-start]').click();
+  const field = scene.locator('[data-hunt-native-x]');
+  await page.locator('[data-mission-opening-v78]').getByRole('button', { name: 'Commencer la chasse', exact: true })
+    .click({ timeout: 120_000 });
+  const canvas = await field.locator('canvas.hunt-canvas').elementHandle();
+  try {
+    await page.waitForFunction(node => node.__huntQaState?.elapsed > 0, canvas);
+    await field.focus();
+    const reach = (key, offset) => held(key, () => page.waitForFunction(({ node, offset }) => {
+      const { player, insertion } = node.__huntQaState;
+      const dx = player.x + player.width / 2 - insertion.origin.x;
+      return offset > 95 ? dx >= offset : Math.abs(dx) <= offset && player.grounded;
+    }, { node: canvas, offset }));
+    await shot(standalone ? '02-insertion' : '03-boarding-level');
+    await reach('ArrowRight', 125);
+    await page.keyboard.press('Space', { delay: 180 });
+    await reach('ArrowRight', 245);
+    await page.keyboard.press('KeyJ');
+    await shot(standalone ? '03-corridor-strike' : '04-boarding-fight');
+    if (standalone) {
+      await page.keyboard.press('KeyC');
+      await reach('ArrowRight', 360);
+      await shot('04-cloak-advance');
+      await reach('ArrowRight', 480);
+      await page.keyboard.press('KeyK');
+      await shot('05-deeper');
+    }
+    await page.keyboard.press('Escape');
+    const pause = page.locator('[role="dialog"][aria-labelledby="hunt-pause-title"]');
+    await pause.waitFor();
+    if (standalone) await shot('06-pause');
+    const pauseButtons = await pause.getByRole('button').allInnerTexts();
+    await pause.getByRole('button', { name: /Décrocher et regagner le sas/ }).click();
+    if (direction === 'attack') {
+      await scene.getByRole('button', { name: 'Retraite physique vers le sas' }).click();
+      const hud = scene.locator('[data-boarding-native-hud-v13]');
+      await hud.locator('[data-bearing="left"]').waitFor();
+      assert.ok(await canvas.evaluate(node => node.isConnected), 'The outbound hunt must survive the decision');
+      await field.focus();
+      await reach('ArrowLeft', 35);
+      await page.waitForFunction(node => {
+        const { player, world } = node.__huntQaState;
+        return player.grounded && !player.climbing && Math.abs(player.velocityX) < 1 &&
+          Math.abs(player.y + player.height - world.floorY) <= 3;
+      }, canvas);
+      await hud.locator('[data-bearing="here"]').waitFor();
+      const group = hud.locator('details');
+      if (await group.count()) {
+        if (!await group.evaluate(node => node.open)) await group.locator('summary').click();
+        for (const name of [/Laisser les acolytes restants/, /Laisser les captifs restants/]) {
+          const leave = group.getByRole('button', { name });
+          if (!await leave.isVisible()) continue;
+          await leave.click();
+          await hud.getByRole('button', { name: 'Confirmer cet abandon' }).click();
+          await leave.waitFor({ state: 'hidden' });
+        }
+      }
+      // Hold the actual bound key without relying on keyboard auto-repeat.
+      await field.focus();
+      await held('KeyE', () => hud.locator('[data-native-intent="thrust"]').waitFor());
+      await holdIntent(page, scene, 'thrust', scene.locator('[data-boarding-cinematic-continue]'));
+      await scene.locator('[data-boarding-cinematic-continue]').click();
+    }
+    const outcome = direction === 'attack' ? 'withdrawn' : 'lost';
+    await scene.locator('[data-ship-boarding-v1="debrief"][data-outcome="' + outcome + '"]').waitFor();
+    return { pauseButtons, outcome };
+  } finally {
+    await canvas.dispose();
+  }
 }

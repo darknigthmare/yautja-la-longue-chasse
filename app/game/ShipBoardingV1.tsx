@@ -201,7 +201,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   // must not steal buttons or synthesize an exit during those phases.
   useMenuGamepad(rootRef, !props.suspended && phase !== "hunt" && phase !== "escape",
     "ship-boarding:" + phase + ":" + errors.length,
-    () => { if (phase === "briefing" || errors.length > 0) onExit?.(); });
+    () => { if ((phase === "briefing" && direction === "attack") || errors.length > 0) onExit?.(); });
   const controls = useMemo(() => {
     const entries = controlBindingsForContext("hunt", props.controlBindings);
     return briefing.controlActionIds.flatMap(actionId => {
