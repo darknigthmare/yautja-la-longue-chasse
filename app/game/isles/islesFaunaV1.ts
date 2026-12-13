@@ -95,6 +95,8 @@ export interface IslesFaunaRulesV1 {
   predation?: IslesFaunaPredationV1;
   /** Herds whose grazing centre turns on a circle over the days. */
   migration?: {hoursPerRound: number; meters: Record<string, number>};
+  /** Whether a group of a cell shows up (the populations of islesVieFaunaV1); every group when absent. */
+  presentV1?: (group: IslesFaunaGroupV1) => boolean;
 }
 
 /** Who hunts whom, and how long a chase and a meal last. */
@@ -690,7 +692,10 @@ function populate(state: IslesFaunaStateV1, rules: IslesFaunaRulesV1, world: Isl
     if (state.cells[key]) cells[key] = state.cells[key]; else missing.push({key, cx, cz, gap});
   }
   missing.sort((a, b) => a.gap - b.gap || (a.key < b.key ? -1 : 1));
-  for (const {key, cx, cz} of missing.slice(0, Math.max(1, t.cellsPerScan))) cells[key] = islesFaunaCellV1(rules, world, cx, cz, state.seed, clock);
+  for (const {key, cx, cz} of missing.slice(0, Math.max(1, t.cellsPerScan))) {
+    const groups = islesFaunaCellV1(rules, world, cx, cz, state.seed, clock);
+    cells[key] = rules.presentV1 ? groups.filter(rules.presentV1) : groups;
+  }
   state.cells = cells;
   const expired = (id: string) => state.minutes - (state.killed[id] ?? -Infinity) >= t.respawnMinutes;
   state.animals = state.animals.filter(a => Math.hypot(a.x - player.x, a.z - player.z) <= t.despawnRadius && !(a.dead && expired(a.id)));

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-INFESTATION-B",
+  "room": "K7M2QX",
+  "clients": "deux pages Chromium, relais Phoenix local (aucun service externe)",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "deux pages dans la même salle",
+      "code": "K7M2QX"
+    },
+    {
+      "step": "l’hôte tient la partie, l’invité reçoit son instantané",
+      "host": "addc153a-afe0-4a9a-bb61-99c58de77a73",
+      "snapshot": 33,
+      "bodies": 0
+    },
+    {
+      "step": "le compte de l’invité est celui de l’hôte",
+      "a": "3",
+      "b": "3"
+    },
+    {
+      "step": "l’invité voit et vise les créatures de l’hôte",
+      "target": "inf:creature:creature-4",
+      "hp": 140
+    },
+    {
+      "step": "rivalité et coopération : chacun son fait, la salle son total",
+      "guest": [
+        "1. Alpha · 1 pts · 1 créatures · 0 reines · 0 hôtes",
+        "1. Bravo (vous) · 1 pts · 1 créatures · 0 reines · 0 hôtes"
+      ],
+      "host": [
+        "1. Alpha (vous) · 1 pts · 1 créatures · 0 reines · 0 hôtes",
+        "1. Bravo · 1 pts · 1 créatures · 0 reines · 0 hôtes"
+      ],
+      "total": "2"
+    },
+    {
+      "step": "créature accordée par l’hôte",
+      "leading": {
+        "creature": "creature-6",
+        "role": "creature"
+      },
+      "epoch": 1,
+      "asked": "creature-6"
+    },
+    {
+      "step": "l’invité mène la créature, l’hôte la place",
+      "moved": 2.05,
+      "speedLimit": "5.2 m/s",
+      "host": {
+        "x": 25559.548074075952,
+        "z": 39373.54807407595
+      },
+      "guest": {
+        "x": 25559.548074075952,
+        "z": 39373.54807407595
+      },
+      "driverBefore": "creature-6"
+    },
+    {
+      "step": "la créature menée mord l’hôte",
+      "before": 56.2666666666662,
+      "after": 33.26666666666591
+    },
+    {
+      "step": "la créature est rendue à la partie"
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-carte-salle.png",
+      "sha256": "449b5b7a4592f4471cc83b69ed15d750446a233d6602a9f62ec95fbc37fd94ad"
+    },
+    {
+      "file": "02-invite-voit-la-partie-de-l-hote.png",
+      "sha256": "e1958fa85b15fb256582a65c0a0a2c0dcdec523294cdce1b4ea12707a365ddeb"
+    },
+    {
+      "file": "03-classement-rivalite-et-total.png",
+      "sha256": "6e759461fec65656fa3d88396ed8356925a5cfc9bfa2b1b205878464c41949b1"
+    },
+    {
+      "file": "04-invite-mene-une-creature.png",
+      "sha256": "d119a972764fb70e08fca999e234e0e1c30c9ba14928c3f70b8c6fb8d7d3cb8d"
+    },
+    {
+      "file": "05-hote-mordu-par-la-creature-menee.png",
+      "sha256": "3152a024f6d5d673ee9b218bf178b740126765ee5b99415a4e87d2fc5c6a9577"
+    }
+  ],
+  "errors": [],
+  "errorsCount": 0,
+  "result": "PASS"
+}
