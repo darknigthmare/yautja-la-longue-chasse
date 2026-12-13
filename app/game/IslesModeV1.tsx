@@ -1079,6 +1079,8 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       holdToggles=stepHoldTogglesV112(holdToggles,{up:false,aim:false},true);gripDirection=null;aiming=false;aimTarget=undefined;
       pendingField.length=0;pendingSupport.length=0;pendingBiomask.length=0;pendingRecon=undefined;plasmaLock=null;
       audio.setPaused(next);sound.setPaused(next);setPaused(next);
+      // The loops of the infestation (hive, seeder) stop with the pause and start again on resume, even without moving.
+      infestationAudio?.setPaused(next);
       lookPointer=null;mouseAttack=null;mouseAim=false;
       if(next&&document.pointerLockElement===canvas)document.exitPointerLock();
       if(!next){sound.gesture();void audio.unlock();canvas.focus({preventScroll:true});}
@@ -2073,11 +2075,18 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
             ...living.fauna.animals.filter(animal => !animal.dead).map(animal => ({id: animal.id, species: animal.species, person: false, x: animal.x, z: animal.z,
               ...(animal.airborne ? {altitude: Math.max(0, animal.y - groundHeight(animal.x, animal.z))} : {})})),
           ];
+          // The beings of the scene killed by another hand: a taken host among them takes its larva with it.
+          const deadBeings = [
+            ...living.people.people.filter(person => person.dead).map(person => ({id: person.id, species: person.type, person: true, armed: person.armed, x: person.x, z: person.z})),
+            ...living.fauna.animals.filter(animal => animal.dead).map(animal => ({id: animal.id, species: animal.species, person: false, x: animal.x, z: animal.z})),
+          ];
           const alive = living.deadFor <= 0 && living.health > 0;
           const out = stepIslesInfestationSessionV1(infestation, dt, {hunter: {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z, facing: actor.facing, alive, cloaked: actor.cloaked},
-            live: liveBeings, firing: alive && held("KeyY"), raining: !!living.weather && /pluie|orage|tempete/.test(living.weather.type), trackerToggle: first && once("Comma"),
+            live: liveBeings, dead: deadBeings, firing: alive && held("KeyY"), raining: !!living.weather && /pluie|orage|tempete/.test(living.weather.type), trackerToggle: first && once("Comma"),
             maskOnline: maskWorn, energy: actor.cloakEnergy, underground: !!inside, ...(infestationRoom && infestationRoomFrame ? {others: infestationRoom.others(infestationRoomFrame)} : {})});
           roomStep = out;
+          // The tracker's pulse is paid from the cloak's energy.
+          if (out.trackerEnergy) { actor = {...actor, cloakEnergy: Math.max(0, actor.cloakEnergy - out.trackerEnergy)}; equipment.energy = actor.cloakEnergy; }
           if (out.hunterDamage > 0 && alive) { living.health -= receiveHunterHitV3(out.hunterDamage, undefined); living.hurtAt = seconds; }
           for (const gone of out.removed) {
             if (gone.person) living.people = islesPeopleRemoteDeathV1(living.people, gone.id);
@@ -2097,7 +2106,10 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
           if (ended && infestationEvent) {
             // The event ends without ending the free hunt: purged, it pays its honour; lost, the nest withdraws with the night.
             note(ended.result === "victoire" ? "Le foyer est purgé." : "Le foyer s'éteint avec la nuit.");
-            if (ended.result === "victoire") living.honor += Math.max(0, Math.round(islesInfestationHudV1(infestation, {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z}).honor));
+            // The honour of the purge goes to the profile, as a bounty or a mission does (the HUD reads it, persist() keeps it).
+            const purged = ended.result === "victoire" ? Math.max(0, Math.round(islesInfestationHudV1(infestation, {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z}).honor)) : 0;
+            living.honor += purged;
+            if (worldProfile && purged) worldProfile.honor += purged;
             infestation = null; infestationEvent = null; infestationResinView = []; infestationMarkers = []; worldDirty = true;
           } else if (ended) { note(ended.result === "victoire" ? "Le rite est accompli." : "Le rite est perdu."); worldDirty = true; }
         }

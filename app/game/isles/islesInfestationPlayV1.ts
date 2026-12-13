@@ -84,6 +84,8 @@ export interface IslesInfestationStepResultV1 {
   /** Sons à jouer (cues de islesInfestationAudioV1). */
   cues: {cue: InfestationCueIdV1; x: number; z: number}[];
   messages: string[];
+  /** Energy of the cloak spent this step by the tracker of the mask (its pulse): the caller takes it from the hunter. */
+  trackerEnergy?: number;
   /** Blows of the creatures on the other hunters of a room (`others` of the input), creature by creature. */
   othersHurt?: {hunterId: string; creature: string; damage: number}[];
 }
@@ -223,6 +225,8 @@ export interface IslesInfestationStepInputV1 {
   live: readonly IslesInfestationLiveBeingV1[];
   firing?: boolean; raining?: boolean; trackerToggle?: boolean; maskOnline?: boolean; energy?: number; underground?: boolean;
   sightings?: number;
+  /** Beings of the scene killed by another hand (combat, accident) this step: a larva in one of them dies with it. */
+  dead?: readonly IslesInfestationLiveBeingV1[];
   /** The other hunters of a room, as the host of the room has them (islesInfestationRoomLinkV1): the creatures hunt them too. */
   others?: readonly {id: string; x: number; z: number; alive: boolean; cloaked?: boolean}[];
 }
@@ -243,6 +247,16 @@ export function stepIslesInfestationSessionV1(session: IslesInfestationSessionV1
     const id = "live:" + (being.person ? "p:" : "f:") + being.id;
     session.live.set(id, {id, species: being.species, person: being.person, kind: (being.person ? (being.armed ? ISLES_INFESTATION_GAME_RULES_V1.census.armedKind : "civil") : "faune") as IslesInfestationGameBeingV1["kind"],
       x: being.x, z: being.z, ...(being.altitude === undefined ? {} : {altitude: being.altitude})});
+  }
+  // A taken host of the scene who died by another hand: the game hears of its death (gone, still known this step),
+  // so the larva dies with it instead of hatching from a corpse.
+  for (const being of input.dead ?? []) {
+    const id = "live:" + (being.person ? "p:" : "f:") + being.id;
+    if (!game.core.carriers.some(carrier => !carrier.hunter && carrier.hostId === id)) continue;
+    if (!game.gone.includes(id)) game.gone.push(id);
+    session.reported.add(id);
+    session.live.set(id, {id, species: being.species, person: being.person, kind: (being.person ? (being.armed ? ISLES_INFESTATION_GAME_RULES_V1.census.armedKind : "civil") : "faune") as IslesInfestationGameBeingV1["kind"],
+      x: being.x, z: being.z});
   }
   if (!Number.isFinite(dt) || dt <= 0) return result;
   // Lance-braise : ce qu'il brûle part à la partie comme un feu ; les œufs, parasites et larves prennent ses dégâts.
@@ -284,6 +298,7 @@ export function stepIslesInfestationSessionV1(session: IslesInfestationSessionV1
   // Pisteur.
   const track = stepInfestationTrackerV1(session.tracker, K.tracker, {dt, toggle: input.trackerToggle, maskOnline: Boolean(input.maskOnline), energy: input.energy ?? 0});
   session.tracker = track.state;
+  if (track.energyCost > 0) result.trackerEnergy = track.energyCost;
   if (track.message) result.messages.push(track.message);
   if (track.pulsed) { session.trackerView = islesInfestationTrackerSnapshotV1(session, hunter, input.underground); result.cues.push({cue: "tracker-ping", x: hunter.x, z: hunter.z}); }
   if (!session.tracker.on) session.trackerView = null;
@@ -296,8 +311,10 @@ export function stepIslesInfestationSessionV1(session: IslesInfestationSessionV1
   }
   for (const id of Object.keys(session.trails)) if (!session.trails[id].length || now - session.trails[id][session.trails[id].length - 1].at > rules.trailSeconds) delete session.trails[id];
   for (const event of result.events) {
-    if (event.type === "attack" && event.hunterId === hunter.id) result.hunterDamage += event.damage ?? 0;
-    else if (event.type === "attack" && event.hunterId && input.others?.some(other => other.id === event.hunterId))
+    // A creature's blow, and the price of operating on oneself with the medikit (`extraction-done` on oneself).
+    const wound = event.type === "attack" || event.type === "extraction-done" && event.hostId === event.hunterId;
+    if (wound && event.hunterId === hunter.id) result.hunterDamage += event.damage ?? 0;
+    else if (wound && event.hunterId && input.others?.some(other => other.id === event.hunterId))
       (result.othersHurt ??= []).push({hunterId: event.hunterId, creature: event.id ?? "", damage: event.damage ?? 0});
     const cue = CUE_BY_EVENT[event.type];
     if (cue && event.x !== undefined && event.z !== undefined) result.cues.push({cue, x: event.x, z: event.z});

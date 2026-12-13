@@ -176,6 +176,13 @@ export function islesEaseTowardsV1(current: number, target: number, rate: number
   return current + (target - current) * (1 - Math.exp(-Math.max(0, rate) * Math.max(0, dt)));
 }
 
+/** What a body of the infestation is built from (its mesh, DNA form, structure, host, cocoon), not where it stands nor
+ * how far it has grown: a slot built for one key is rebuilt when the key changes (a larva moulting on screen keeps its id). */
+export function islesInfestationSlotKeyV1(spec: IslesViewEntityV1["infestation"]): string {
+  if (!spec) return "oeuf";
+  return [spec.mesh, spec.dna ?? "", spec.structure ?? "", spec.host ? (spec.host.person ? "p" : "a") : "", spec.cocoon ? "c" : ""].join("|");
+}
+
 /** Where the lava within `radius` tiles of (cx, cz) glows from: centre of its tiles weighted towards the near ones
  * (in tiles, plus half a tile), their mean height, and how many there are; null without lava. */
 export function islesLavaGlowV1(sample: (tx: number, tz: number) => {kind: string; height: number}, cx: number, cz: number, radius: number):
@@ -1263,7 +1270,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   // Entity pool; the dropped mask uses the same native asset in its own fixed billboard.
   const updatePatrol = createIslesFpsPatrolsV1(sharedResources, (material, entity) =>
     withCutaway(material, uniforms, true, false, false, false, islesEntityVisionSignatureV268(entity)));
-  interface Slot { patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284> }
+  interface Slot { patrol?: IslesFpsPatrolV1; resources:IslesResourceScopeV270; groundShadow?:Mesh; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group; weaponEffectV284?:ReturnType<typeof createIslesWeaponEffectMeshV284>; infestationKey?: string }
   let disposed = false, lastSeconds = 0;
   const pool = new Map<string, Slot>();
   const ownSlot = (slot: Omit<Slot, "resources">): Slot => {
@@ -1496,6 +1503,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       group.add(body);
       group.userData.infestationBody = body;
     }
+    slot.infestationKey = islesInfestationSlotKeyV1(entity.infestation);
     return slot;
   };
   /** Walk of a creature: legs and arms swing in turn, the tail sways, the body bobs; still when it does not move. */
@@ -1763,7 +1771,10 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     for (const entity of state.entities) {
       seen.add(entity.id);
       let slot = pool.get(entity.id);
-      if (slot && slot.kind !== entity.kind) { removeSlot(slot); pool.delete(entity.id); slot = undefined; }
+      // A body of the infestation that changes what it is (a larva that moults on screen keeps its id) is built again.
+      if (slot && (slot.kind !== entity.kind || entity.kind === "infestation" && slot.infestationKey !== islesInfestationSlotKeyV1(entity.infestation))) {
+        removeSlot(slot); pool.delete(entity.id); slot = undefined;
+      }
       if (!slot) { slot = make(entity); pool.set(entity.id, slot); scene.add(slot.object); }
       const object = slot.object;
       object.traverse(node => {
