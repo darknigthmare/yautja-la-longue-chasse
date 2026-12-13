@@ -1,17 +1,17 @@
 {
   "sites": 32,
-  "placements": 7273,
-  "issues": 1935,
+  "placements": 7268,
+  "issues": 1923,
   "byRule": {
     "support": 646,
     "facing": 129,
     "kerb": 469,
     "spacing": 293,
-    "clearance": 186,
+    "clearance": 184,
     "rhythm": 73,
-    "junction": 103,
-    "away": 26,
-    "needs": 8,
+    "junction": 100,
+    "away": 24,
+    "needs": 3,
     "align": 2
   },
   "top": [
@@ -214,18 +214,17 @@
     {
       "site": "1S.3",
       "stamp": "town",
-      "placements": 475,
+      "placements": 473,
       "roads": 120,
-      "issues": 145,
+      "issues": 140,
       "byRule": {
         "kerb": 28,
-        "junction": 21,
+        "junction": 20,
         "support": 8,
         "facing": 21,
-        "clearance": 16,
+        "clearance": 15,
         "spacing": 42,
-        "away": 4,
-        "needs": 2,
+        "away": 3,
         "rhythm": 3
       }
     },
@@ -266,13 +265,13 @@
       "stamp": "school",
       "placements": 365,
       "roads": 5,
-      "issues": 112,
+      "issues": 113,
       "byRule": {
         "support": 54,
         "kerb": 34,
         "facing": 2,
         "clearance": 5,
-        "spacing": 15,
+        "spacing": 16,
         "needs": 2
       }
     },
@@ -324,36 +323,34 @@
     {
       "site": "4.3",
       "stamp": "city",
-      "placements": 212,
+      "placements": 210,
       "roads": 27,
-      "issues": 88,
+      "issues": 83,
       "byRule": {
         "kerb": 21,
         "facing": 13,
-        "junction": 21,
+        "junction": 20,
         "support": 1,
-        "spacing": 9,
+        "spacing": 8,
         "clearance": 15,
-        "away": 2,
-        "needs": 2,
+        "away": 1,
         "rhythm": 4
       }
     },
     {
       "site": "4.5",
       "stamp": "city",
-      "placements": 186,
+      "placements": 185,
       "roads": 38,
-      "issues": 67,
+      "issues": 64,
       "byRule": {
         "kerb": 17,
         "facing": 7,
-        "junction": 5,
+        "junction": 4,
         "support": 11,
         "away": 3,
-        "clearance": 14,
+        "clearance": 13,
         "spacing": 4,
-        "needs": 1,
         "rhythm": 5
       }
     },
