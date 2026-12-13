@@ -1,0 +1,160 @@
+{
+ "note": "scènes écrites de The Isles, jouées dans le monde (décision du 13 décembre 2026). Répliques : docs/campagne/ISLES_FICHES_MISSIONS_20261122.md, section 6, reprises mot pour mot ; liste, moments et durées : docs/campagne/ISLES_PRODUCTION_COMPLETE_20261121.md, section 17. Moteur : app/game/isles/islesStoryScenesV2.ts. `anchors` : points du monde (centre d'une zone déplacé de `offset` mètres, ou `place` et `tile` d'un lieu de islesUndergroundInteriorsV1.json). `trigger`, `until`, `abandon` : motifs d'événements abstraits (islesStoryEventsV2.ts). `beats` : `image` (légende, `seconds`), `line` (`speaker`, `text`, `seconds`), `await` (attend `until`, `timeoutSeconds` facultatif). `durationSeconds` : durée de la Bible ; la somme des temps d'images et de répliques ne la dépasse pas. `written: false` : la Bible liste la scène sans l'écrire (I-SC-04) ; elle n'a alors que des images tirées de sa ligne d'inventaire, aucune réplique inventée. Les décalages des ancres sont des valeurs de départ, à ajuster dans le monde.",
+ "anchors": {
+  "autel": {"zone": "9.1", "label": "l'autel yautja de Verdant"},
+  "lodge-archives": {"zone": "14.2", "place": "halcyon-lodge", "tile": [10, 54], "label": "la salle des archives du lodge"},
+  "vance-signe": {"zone": "2.2", "offset": [-40, 30], "label": "le premier signe de Vance"},
+  "tour-hale": {"zone": "4.1", "place": "hale-penthouse", "tile": [13, 6], "label": "l'appartement de Hale"},
+  "saloon": {"zone": "1S.3", "offset": [10, 10], "label": "l'arrière-salle du saloon de Dustwater"},
+  "radar": {"zone": "3.4", "offset": [24, -4], "label": "le radar d'Ember"},
+  "salle-trophees": {"zone": "8.1", "place": "halcyon-manor", "tile": [69, 66], "label": "la salle des trophées de Hale"},
+  "glacier": {"zone": "13.3", "label": "le glacier de Frost Isle"}
+ },
+ "scenes": [
+  {"id": "I-SC-01", "title": "Arrivée aux Îles", "moment": "première partie", "durationSeconds": 90, "written": true,
+   "trigger": {"type": "session", "first": true},
+   "beats": [
+    {"kind": "image", "text": "Le vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc.", "seconds": 12},
+    {"kind": "await", "text": "Rejoindre l'autel de Verdant.", "until": {"type": "at", "anchor": "autel", "withinMeters": 60}},
+    {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Bienvenue sur le terrain commun. Ici, aucun clan ne commande.", "seconds": 8},
+    {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Les Oomans y sont nombreux, armés, et mal gouvernés. Les bêtes y sont venues d'ailleurs, comme nous.", "seconds": 11},
+    {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Chasse selon le code, et l'autel te donnera du travail. Brise-le, et chaque chasseur de ces îles te chassera.", "seconds": 12}
+   ],
+   "outcome": {"flags": ["islesWelcomed"], "codex": ["Le terrain commun"]}},
+
+  {"id": "I-SC-02", "title": "Le cordon", "moment": "première tentative vers une île fermée", "durationSeconds": 20, "written": true,
+   "trigger": {"type": "cordon", "status": "refused"},
+   "beats": [
+    {"kind": "image", "text": "Le vaisseau approche d'une île fermée. Un ping sonar. Un écran rouge.", "seconds": 8},
+    {"kind": "line", "speaker": "Voix du vaisseau (glyphes)", "text": "Détection humaine. Repli.", "seconds": 6}
+   ],
+   "outcome": {"flags": ["cordonSeen"], "codex": ["Le cordon d'ARGOS"]}},
+
+  {"id": "I-SC-03", "title": "Les archives du lodge", "moment": "étape 2", "durationSeconds": 40, "written": true,
+   "trigger": {"type": "mission", "mission": "I-MP-02", "status": "step", "step": 3},
+   "beats": [
+    {"kind": "image", "text": "Un vieux téléviseur. Image granuleuse de 1997. Un Yautja traverse la savane.", "seconds": 12},
+    {"kind": "line", "speaker": "Voix de Hale (sur la bande, 1997)", "text": "Regardez-le. Il ne chasse pas pour manger. Il chasse pour être digne. Un jour je serai digne aussi.", "seconds": 14}
+   ],
+   "outcome": {"flags": ["archives1997Seen"], "codex": []}},
+
+  {"id": "I-SC-04", "title": "Le guide Vance accepte le contrat de Hale", "moment": "étape 3", "durationSeconds": 30, "written": false,
+   "trigger": {"type": "mission", "mission": "I-MP-03", "status": "started"},
+   "beats": [
+    {"kind": "image", "text": "Garrett Vance, le meilleur guide de l'archipel, a accepté le contrat de Hale : pister le chasseur et lui rapporter ses traces.", "seconds": 12},
+    {"kind": "await", "text": "Trouver le premier signe de Vance.", "until": {"type": "at", "anchor": "vance-signe", "withinMeters": 12}, "timeoutSeconds": 600},
+    {"kind": "image", "text": "Une branche cassée, à hauteur d'homme. Plus loin, un crâne de loup sur un piquet. Il vous défie.", "seconds": 10}
+   ],
+   "outcome": {"flags": ["vanceHired"], "codex": []}},
+
+  {"id": "I-SC-05", "title": "La tour Hale", "moment": "étape 4", "durationSeconds": 30, "written": true,
+   "trigger": {"type": "at", "anchor": "tour-hale", "withinMeters": 30},
+   "requires": {"missionActive": "I-MP-04"},
+   "beats": [
+    {"kind": "image", "text": "Appartement vide. Une vitrine : armes anciennes, et un portrait de Hale enfant devant la mer.", "seconds": 12},
+    {"kind": "await", "text": "S'arrêter devant le portrait, puis ouvrir le coffre (G).", "until": {"type": "mission", "mission": "I-MP-04", "status": "done"}, "timeoutSeconds": 300}
+   ],
+   "outcome": {"flags": ["haleVitrineRelic"], "codex": []}},
+
+  {"id": "I-SC-06", "title": "Le marché", "moment": "étape 5", "durationSeconds": 40, "written": true,
+   "trigger": {"type": "at", "anchor": "saloon", "withinMeters": 30},
+   "requires": {"missionActive": "I-MP-05"},
+   "beats": [
+    {"kind": "image", "text": "Arrière-salle du saloon, vue de l'extérieur. Un étui ouvert sur la table, vide.", "seconds": 12},
+    {"kind": "line", "speaker": "Moreau", "text": "Trop tard, mon ami. Le vieux est passé avant toi.", "seconds": 8}
+   ],
+   "outcome": {"flags": ["emptyCaseSeen"], "codex": []}},
+
+  {"id": "I-SC-07", "title": "Le radar tombe", "moment": "étape 6", "durationSeconds": 30, "written": true,
+   "trigger": {"type": "mission", "mission": "I-MP-06", "status": "step", "step": 2},
+   "beats": [
+    {"kind": "image", "text": "Le radar s'effondre dans une coulée.", "seconds": 6},
+    {"kind": "line", "speaker": "Radio ARGOS", "text": "Radar d'Ember hors service. Le cordon nord est aveugle.", "seconds": 8},
+    {"kind": "line", "speaker": "Émissaire de Hale", "text": "Alors fermez-le à la main. On vous paie pour ça.", "seconds": 8}
+   ],
+   "outcome": {"flags": ["radarDown"], "codex": []}},
+
+  {"id": "I-SC-08", "title": "La salle des trophées de Hale", "moment": "étape 7", "durationSeconds": 60, "written": true,
+   "trigger": {"type": "at", "anchor": "salle-trophees", "withinMeters": 12},
+   "requires": {"missionActive": "I-MP-07"},
+   "beats": [
+    {"kind": "image", "text": "Sous-sol. Des crânes humains alignés, chacun avec une plaque de cuivre. Au bout, une vitrine vide, éclairée : « YAUTJA ».", "seconds": 14},
+    {"kind": "line", "speaker": "Hale (haut-parleur)", "text": "Tu vois ? Moi aussi, je garde ce que je prends. Moi aussi, j'ai des règles.", "seconds": 10},
+    {"kind": "line", "speaker": "Hale", "text": "Cette vitrine t'attend depuis 1962.", "seconds": 7},
+    {"kind": "image", "text": "Bruit d'hélicoptère au-dessus. Les portes se ferment.", "seconds": 7}
+   ],
+   "outcome": {"flags": ["haleFled"], "codex": []}},
+
+  {"id": "I-SC-09", "title": "La chasse de Hale", "moment": "étape 8", "durationSeconds": 40, "written": true,
+   "trigger": {"type": "mission", "mission": "I-MP-08", "status": "step", "step": 2},
+   "beats": [
+    {"kind": "image", "text": "Glacier, blizzard. Une silhouette en armure, un masque yautja volé sur le visage.", "seconds": 10},
+    {"kind": "line", "speaker": "Hale", "text": "Toute ma vie, j'ai attendu ce moment. Ne me déçois pas.", "seconds": 8}
+   ],
+   "outcome": {"flags": ["haleHuntBegun"], "codex": []}},
+
+  {"id": "I-SC-10", "title": "Les trois fins", "moment": "fin de l'arc", "durationSeconds": 40, "written": true,
+   "trigger": {"type": "choice", "boss": "hale"}, "variantKey": "choice",
+   "variants": {
+    "finish": {"title": "Achevé", "beats": [
+     {"kind": "image", "text": "Vous frappez. Silence.", "seconds": 8},
+     {"kind": "await", "text": "Retourner à l'autel de Verdant.", "until": {"type": "at", "anchor": "autel", "withinMeters": 20}},
+     {"kind": "image", "text": "À l'autel, Sœur-de-Pierre vous tourne le dos.", "seconds": 6},
+     {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Un vieillard sans arme. Tu sais ce que tu es devenu.", "seconds": 9}
+    ]},
+    "cold": {"title": "Le froid", "beats": [
+     {"kind": "image", "text": "Vous vous en allez. Hale crie dans la tempête, puis se tait.", "seconds": 10},
+     {"kind": "await", "text": "Retourner à l'autel de Verdant.", "until": {"type": "at", "anchor": "autel", "withinMeters": 20}},
+     {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Le froid l'a jugé. Pas toi.", "seconds": 7}
+    ]},
+    "argos": {"title": "ARGOS", "beats": [
+     {"kind": "image", "text": "L'hélicoptère d'ARGOS descend. Vous disparaissez. On emmène Hale.", "seconds": 10},
+     {"kind": "await", "text": "Retourner à l'autel de Verdant.", "until": {"type": "at", "anchor": "autel", "withinMeters": 20}},
+     {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Les Oomans jugeront l'un des leurs. C'est bien ainsi.", "seconds": 8}
+    ]}
+   },
+   "outcome": {"flags": ["haleArcEnded"], "codex": []}},
+
+  {"id": "I-SC-11", "title": "L'arme rendue", "moment": "après la fin", "durationSeconds": 30, "written": true,
+   "trigger": {"type": "at", "anchor": "autel", "withinMeters": 20},
+   "requires": {"flags": ["haleArcEnded"]},
+   "abandon": {"type": "at", "anchor": "autel", "beyondMeters": 120},
+   "beats": [
+    {"kind": "await", "text": "Déposer l'arme volée sur l'autel (G).", "until": {"type": "interact", "tag": "autel"}},
+    {"kind": "image", "text": "Vous déposez l'arme volée sur l'autel. Sœur-de-Pierre l'examine.", "seconds": 8},
+    {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Cette arme appartenait à un chasseur tombé ici avant ta naissance. Elle rentre chez elle.", "seconds": 12}
+   ],
+   "outcome": {"flags": ["weaponReturned"], "codex": ["L’arme rendue"]}},
+
+  {"id": "I-SC-12", "title": "Le siège", "moment": "siège", "durationSeconds": 30, "written": true,
+   "trigger": {"type": "siege", "status": "briefing"},
+   "beats": [
+    {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Ironhook garde des choses qui sont à nous. Des armes de nos morts. Allez les chercher, ensemble.", "seconds": 12}
+   ],
+   "outcome": {"flags": ["siegeBriefed"], "codex": []}},
+
+  {"id": "I-SC-13", "title": "Ouverture de saison", "moment": "début de saison", "durationSeconds": 30, "written": true,
+   "trigger": {"type": "season"}, "variantKey": "season",
+   "variants": {
+    "ouragan": {"title": "L'ouragan", "beats": [
+     {"kind": "image", "text": "Nuages noirs sur l'archipel.", "seconds": 8},
+     {"kind": "line", "speaker": "Radio des Îles", "text": "Alerte ouragan sur tout l'archipel. Les ferries sont suspendus.", "seconds": 9}]},
+    "eruption": {"title": "L'éruption", "beats": [
+     {"kind": "image", "text": "Le volcan s'éveille.", "seconds": 8},
+     {"kind": "line", "speaker": "Radio des Îles", "text": "Évacuation des villages d'Ember. Les vols sont annulés.", "seconds": 9}]},
+    "marche-noir": {"title": "Le marché noir", "beats": [
+     {"kind": "image", "text": "Dustwater pleine d'étrangers.", "seconds": 8},
+     {"kind": "line", "speaker": "Radio des Îles", "text": "Dustwater accueille cette semaine une \"foire agricole\". La police reste prudente.", "seconds": 10}]},
+    "ete-polaire": {"title": "L'été polaire", "beats": [
+     {"kind": "image", "text": "La glace craque.", "seconds": 8},
+     {"kind": "line", "speaker": "Radio des Îles", "text": "Record de chaleur sur Frost Isle. Les ours s'approchent de la station.", "seconds": 9}]},
+    "mutinerie": {"title": "La mutinerie", "beats": [
+     {"kind": "image", "text": "Fumée sur Blackrock.", "seconds": 8},
+     {"kind": "line", "speaker": "Radio des Îles", "text": "Mutinerie à la prison de Blackrock. Des détenus auraient atteint Calder.", "seconds": 9}]},
+    "invasion": {"title": "L'invasion", "beats": [
+     {"kind": "image", "text": "Sirènes à Ironhook.", "seconds": 8},
+     {"kind": "line", "speaker": "Radio des Îles", "text": "Ironhook est bouclée. Aucune information n'est donnée sur les raisons.", "seconds": 9}]}
+   },
+   "outcome": {"flags": [], "codex": []}}
+ ]
+}

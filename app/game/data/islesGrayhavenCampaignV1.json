@@ -1,0 +1,647 @@
+{
+ "note": "Grayhaven, la zone de quarantaine (docs/campagne/ISLES_GRAYHAVEN_FICHES_20261122.md ; docs/campagne/ISLES_EXTENSION_METROPOLE_QUARANTAINE_20261122.md, section 10 ; décisions du 13 décembre 2026 : 8 missions, Vash'Tar jugé selon la Bible). Moteur : app/game/isles/islesGrayhavenCampaignV1.ts. `missions` suit islesMissionsV1 (mêmes étapes, mêmes objectifs) ; `ext` ajoute par mission ce que ce moteur ne sait pas dire : `gates` (étape résolue ici : `routes`, trois façons de passer le mur, ou `eliminate`, un nombre de personnes à abattre), `actions` (geste facultatif, G maintenu), `objectives` (contaminationMax, noKill, noHurt, notSeenBy, flag, withinSeconds), `traces` (étape → trace de 2003 lue), `fail` (death, countdown), `alertFloor`, `reward` (objets, drapeaux, trophées). Les points sont posés à la main (mètres depuis le centre de la zone, sur sol sec praticable de l'île). `mara` : la cheffe des charognards (islesBossV1) et ce que ce module ajoute (retour du bracelet, compte à rebours, choix). `judgement` : scène I-SC-GH-08 et les deux sentences. `traces` : les 20 traces de 2003. Personnages, unités et matériel originaux ; aucun enfant n'est présent dans la zone.",
+ "hypotheses": [
+  "Zones : la Bible décrit neuf lieux, l'archipel du 28 novembre en a six. Hôpital, métro et grand magasin sont des points d'Ashgrove (1N.4) ; la base et le point zéro sont au site de l'incident (1N.3) : le cratère au centre, les camps d'ARGOS et de W-Y en anneau autour (le parking souterrain n'existe pas encore) ; la forêt brûlée est sur les Hauts (1N.1).",
+  "Le mur du monde court du nord au sud par 1N.2 ; la zone murée est à l'ouest, le port d'Ashgrove (1N.6) est resté dehors. La route « mer » touche donc terre sur la côte nord de la banlieue, pas au port.",
+  "Honneur des missions (2 500 à 5 000) : dans la suite de l'arc Hale (I-MP-08 : 5 000) et sous le siège (8 000). La Bible ne donne pas de chiffres.",
+  "I-GH-06, fin du compte à rebours : la Bible dit que le bracelet imite l'autodestruction sans pouvoir la finir et que le joueur doit l'arracher avant la fin. Lecture retenue : une décharge blesse le chasseur et le combat est à reprendre (échec de l'étape), sans explosion.",
+  "I-GH-06 : Mara tuée arme en main pendant le duel est une proie digne (trophée, pas de témoignage). L'achever à terre est une faute grave (Bible).",
+  "I-GH-07 : « aucun reste laissé à W-Y » est lu comme une course : 420 s entre la descente et le fond du cratère.",
+  "I-GH-05 : « ARGOS ou W-Y repart les mains vides » est tenu quand le chasseur fait se découvrir les deux équipes (option de la fiche).",
+  "Nom effacé : la durée pendant laquelle les autres Yautja évitent le joueur (180 s par visite de l'autel) n'est pas dans la Bible."
+ ],
+ "opens": {"reputation": 9, "after": "I-MP-08"},
+ "missions": {
+  "interactRadius": 6,
+  "spareRadius": 4,
+  "objectiveBonus": 0.2,
+  "list": [
+   {
+    "id": "I-GH-01",
+    "title": "Le mur",
+    "island": "grayhaven",
+    "opens": {"reputation": 9, "after": "I-MP-08"},
+    "night": true,
+    "brief": "Sœur-de-Pierre : « Les archives du vieil homme parlent d'une île qu'ils ont murée. Un des nôtres y est resté. Ramène ce qui reste de lui. »",
+    "steps": [
+     {"kind": "reach", "zone": "1N.2", "radius": 320, "text": "Approcher du mur de Grayhaven, de nuit, sans le vaisseau : miradors, projecteurs, deux postes."},
+     {"kind": "reach", "zone": "1N.2", "radius": 1, "text": "Entrer dans la zone : le trou des charognards, le poste du lieutenant Vey ou la mer."},
+     {"kind": "reach", "zone": "1N.5", "radius": 160, "text": "Derrière le mur : rejoindre la banlieue figée."}
+    ],
+    "objectives": [{"kind": "alertMax", "level": 0, "text": "Entrer sans alerte."}],
+    "reward": {"honor": 2500, "codex": "Le mur"}
+   },
+   {
+    "id": "I-GH-02",
+    "title": "La banlieue figée",
+    "island": "grayhaven",
+    "opens": {"after": "I-GH-01"},
+    "brief": "La banlieue de 2003 : voitures sur les allées, jouets dans les jardins, piscines vertes. Vash'Tar y a laissé ses marques.",
+    "steps": [
+     {"kind": "reach", "zone": "1N.5", "radius": 90, "text": "Entrer dans la banlieue figée."},
+     {
+      "kind": "clue",
+      "zone": "1N.5",
+      "offset": [34, -22],
+      "radius": 8,
+      "text": "Lire la première marque : des lames plantées dans un mur (G).",
+      "read": "Deux lames de jet, enfoncées jusqu'à la garde dans la porte d'un garage. Sept hommes sont tombés ici."
+     },
+     {
+      "kind": "clue",
+      "zone": "1N.5",
+      "offset": [-46, 28],
+      "radius": 8,
+      "text": "Lire la deuxième marque : un impact de plasma (G).",
+      "read": "Un mur fondu en cercle. Le tir visait un projecteur, pas un homme."
+     },
+     {
+      "kind": "clue",
+      "zone": "1N.5",
+      "offset": [64, 38],
+      "radius": 8,
+      "text": "Lire la troisième marque : un filet déchiré sur un garage (G).",
+      "read": "Un filet lesté, tranché de l'intérieur. Il s'est arraché au piège à 21 h 40."
+     },
+     {
+      "kind": "clue",
+      "zone": "1N.5",
+      "offset": [-64, -48],
+      "radius": 8,
+      "text": "Lire la quatrième marque : du sang vert séché sur une clôture (G).",
+      "read": "Le sang d'un chasseur, vieux de vingt-trois ans. Il était déjà blessé en quittant la banlieue."
+     },
+     {
+      "kind": "listen",
+      "zone": "1N.5",
+      "radius": 34,
+      "seconds": 8,
+      "text": "Une vieille femme sort de sa maison avec ses chiens. Rester près d'elle et l'écouter.",
+      "read": "Agnès Holloway ne voit qu'une distorsion. Elle parle à voix haute : « Tu es comme l'autre. Il est passé ici, ce soir-là. Il ne m'a pas touchée. »"
+     },
+     {
+      "kind": "clue",
+      "zone": "1N.5",
+      "offset": [17, 64],
+      "radius": 8,
+      "text": "Cinquième marque : la caméra thermique de Crale, encore fixée à un lampadaire (G).",
+      "read": "La carte mémoire tient encore. Images de 21 h : Vash'Tar s'arrête devant une jeune femme dans son jardin, la regarde, et continue sa route."
+     }
+    ],
+    "objectives": [],
+    "reward": {"honor": 2500, "codex": "La nuit du 14 août : 21 h"}
+   },
+   {
+    "id": "I-GH-03",
+    "title": "L’hôpital",
+    "island": "grayhaven",
+    "opens": {"after": "I-GH-02"},
+    "brief": "L'hôpital d'Ashgrove, centre d'évacuation en 2003, est la base des charognards. Le journal de Desmond Crale y est resté.",
+    "population": {"1N.4": {"day": {"charognard": 14}, "night": {"charognard": 14}, "replace": true, "perCell": 2}},
+    "steps": [
+     {"kind": "reach", "zone": "1N.4", "radius": 240, "text": "Rejoindre l'hôpital d'Ashgrove : tentes militaires de 2003, barricades de voitures."},
+     {
+      "kind": "clue",
+      "zone": "1N.4",
+      "offset": [-149, -108],
+      "radius": 10,
+      "text": "Ancien poste de commandement des mercenaires : prendre le journal de Crale (G).",
+      "read": "Journal de Crale : « Le vieux veut la bête vivante. Il dit qu'elle a des règles. Moi, je dis qu'une bête blessée n'en a plus. »"
+     },
+     {
+      "kind": "clue",
+      "zone": "1N.4",
+      "offset": [-180, -128],
+      "radius": 12,
+      "text": "Mara la Grise vous a découvert. La suivre jusqu'au toit (G).",
+      "read": "Sur le toit, Mara lève un bracelet de chasseur : « Tu viens chercher ça ? Il faudra me le prendre. Comme tout le reste ici. » Elle saute dans un camion blindé bricolé ; ses lieutenants vous barrent la route."
+     }
+    ],
+    "objectives": [],
+    "reward": {"honor": 3000, "codex": "Le journal de Crale"}
+   },
+   {
+    "id": "I-GH-04",
+    "title": "Le métro noyé",
+    "island": "grayhaven",
+    "opens": {"after": "I-GH-03"},
+    "brief": "Le camion de Mara file vers le métro d'Ashgrove. Les tunnels sont inondés : l'eau jusqu'à la taille révèle le camouflage.",
+    "population": {"1N.4": {"day": {"charognard": 6}, "night": {"charognard": 8}, "perCell": 2}},
+    "steps": [
+     {"kind": "reach", "zone": "1N.4", "radius": 240, "text": "Suivre le camion de Mara jusqu'à l'entrée du métro."},
+     {
+      "kind": "clue",
+      "zone": "1N.4",
+      "offset": [169, 108],
+      "radius": 10,
+      "text": "Station de dépôt : un vieil homme parle « au fantôme ». L'écouter (G).",
+      "read": "Benedict Okafor ne vous voit pas. Il montre le tunnel : « Il est resté ici une demi-heure. Il respirait fort. Puis il est remonté vers la place. Personne n'aurait dû le suivre. »"
+     },
+     {
+      "kind": "clue",
+      "zone": "1N.4",
+      "offset": [215, 135],
+      "radius": 10,
+      "text": "Tunnels inondés : la rame où Vash'Tar s'est réfugié à 23 h 20 (G).",
+      "read": "Des marques de griffes sur les sièges, du sang vert séché. Il a attendu ici un vaisseau qui ne pouvait pas descendre."
+     },
+     {
+      "kind": "clue",
+      "zone": "1N.4",
+      "offset": [252, 165],
+      "radius": 10,
+      "text": "Une rame engloutie plus loin : fouiller le corps de Desmond Crale (G).",
+      "read": "Crale n'est jamais remonté. Son fusil de gros calibre est encore dans ses mains. Un plan griffonné donne le repaire de Mara : le toit du grand magasin."
+     },
+     {"kind": "hold", "zone": "1N.4", "offset": [323, 227], "radius": 12, "seconds": 3, "text": "Ressortir du métro par la bouche est (maintenir G pour forcer la grille)."}
+    ],
+    "objectives": [],
+    "reward": {"honor": 3000, "codex": "Le métro noyé"}
+   },
+   {
+    "id": "I-GH-05",
+    "title": "La base",
+    "island": "grayhaven",
+    "opens": {"after": "I-GH-04"},
+    "brief": "Autour du site de l'incident, ARGOS et W-Y ont chacun leur camp, séparés par une cloison. Chacun a ses relevés de 2003.",
+    "population": {"1N.3": {"day": {"argos": 6, "synthetique-wy": 4, "securite-wy": 6}, "night": {"argos": 6, "synthetique-wy": 4, "securite-wy": 6}, "replace": true, "perCell": 2}},
+    "steps": [
+     {"kind": "reach", "zone": "1N.3", "radius": 340, "text": "Rejoindre la base de relevés, au bord du site de l'incident."},
+     {
+      "kind": "clue",
+      "zone": "1N.3",
+      "offset": [0, 210],
+      "radius": 10,
+      "text": "Camp d'ARGOS : voler les relevés (G).",
+      "read": "Les relevés d'ARGOS montrent le cratère et la position des restes. Un agent, à voix basse : « Ce n'est pas un spécimen. C'est un tombeau. »"
+     },
+     {
+      "kind": "clue",
+      "zone": "1N.3",
+      "offset": [60, -200],
+      "radius": 10,
+      "text": "Camp de W-Y : voler les relevés (G).",
+      "read": "Les relevés de W-Y : une équipe extrait les restes cette nuit. Un synthétique, sans lever la tête : « La compagnie a acheté l'accès. Les restes sont un actif. »"
+     },
+     {"kind": "leave", "zone": "1N.3", "meters": 380, "text": "Quitter la base avec les deux relevés."}
+    ],
+    "objectives": [],
+    "reward": {"honor": 3500, "codex": "Les relevés de 2003"}
+   },
+   {
+    "id": "I-GH-06",
+    "title": "Mara la Grise",
+    "island": "grayhaven",
+    "opens": {"after": "I-GH-05"},
+    "brief": "Le repaire de Mara : le toit d'un grand magasin à moitié effondré, décoré d'objets de 2003. Six lieutenants dans les étages.",
+    "population": {"1N.4": {"day": {"charognard": 6}, "night": {"charognard": 6}, "replace": true, "perCell": 2}},
+    "steps": [
+     {"kind": "reach", "zone": "1N.4", "radius": 240, "text": "Rejoindre le grand magasin d'Ashgrove."},
+     {
+      "kind": "clue",
+      "zone": "1N.4",
+      "offset": [57, -180],
+      "radius": 10,
+      "text": "Dans les étages : les horloges de Mara (G).",
+      "read": "Des dizaines d'horloges de 2003, toutes arrêtées à 0 h 03."
+     },
+     {"kind": "boss", "zone": "1N.4", "boss": "mara", "offset": [76, -186], "text": "Sur le toit : Mara la Grise. Elle porte le bracelet de Vash'Tar."},
+     {
+      "kind": "choice",
+      "zone": "1N.4",
+      "boss": "mara",
+      "options": ["spare", "honor", "finish", "fallen"],
+      "text": "Mara est à terre, désarmée. L'épargner, l'honorer d'un objet de 2003, ou l'achever."
+     }
+    ],
+    "objectives": [{"kind": "noCivilianHurt", "text": "Aucun Resté blessé."}],
+    "reward": {"honor": 4500, "codex": "Mara la Grise"}
+   },
+   {
+    "id": "I-GH-07",
+    "title": "Le point zéro",
+    "island": "grayhaven",
+    "opens": {"after": "I-GH-06"},
+    "night": true,
+    "brief": "Le cratère au centre du site : sol vitrifié, aucun couvert, contamination forte. L'équipe de W-Y y est déjà, avec une grue.",
+    "population": {"1N.3": {"day": {"synthetique-wy": 4, "securite-wy": 6}, "night": {"synthetique-wy": 4, "securite-wy": 6}, "replace": true, "perCell": 2}},
+    "steps": [
+     {"kind": "reach", "zone": "1N.3", "radius": 330, "text": "Traverser les ruines jusqu'au cratère, de nuit."},
+     {"kind": "reach", "zone": "1N.3", "radius": 1, "text": "Descendre dans le cratère : éliminer la sécurité de W-Y et les synthétiques."},
+     {
+      "kind": "clue",
+      "zone": "1N.3",
+      "offset": [0, 0],
+      "radius": 12,
+      "text": "Au fond du cratère : les restes de Vash'Tar (G).",
+      "read": "Un masque fondu d'un côté, posé sur ce qu'il reste de lui. Rien ne bouge. Aucun son."
+     },
+     {"kind": "leave", "zone": "1N.3", "meters": 340, "text": "Remonter avant que la jauge soit pleine. Un lion gris rôde au bord du cratère."}
+    ],
+    "objectives": [],
+    "reward": {"honor": 5000, "codex": "Le point zéro"}
+   },
+   {
+    "id": "I-GH-08",
+    "title": "Le retour",
+    "island": "grayhaven",
+    "opens": {"after": "I-GH-07"},
+    "brief": "W-Y a prévenu la garnison : le mur est en alerte. Sortir de Grayhaven avec le masque et le rapporter à l'autel de Verdant.",
+    "population": {"1N.2": {"day": {"militaire": 8}, "night": {"militaire": 8}, "perCell": 2}},
+    "steps": [
+     {"kind": "reach", "zone": "1N.2", "radius": 1, "text": "Repasser le mur : le trou des charognards, le poste de Vey ou la mer."},
+     {"kind": "leave", "zone": "1N.2", "meters": 900, "text": "S'éloigner de Grayhaven."},
+     {"kind": "reach", "zone": "9.1", "radius": 60, "text": "Rejoindre l'autel de Verdant."},
+     {
+      "kind": "clue",
+      "zone": "9.1",
+      "radius": 14,
+      "text": "À l'aube, poser le masque fondu sur la pierre de l'autel (G).",
+      "read": "Sœur-de-Pierre attend. Le masque de Vash'Tar repose sur la pierre."
+     }
+    ],
+    "objectives": [],
+    "reward": {"honor": 4000, "codex": "Le retour"}
+   }
+  ]
+ },
+ "ext": {
+  "I-GH-01": {
+   "gates": {
+    "1": {
+     "kind": "routes",
+     "routes": [
+      {
+       "id": "trou",
+       "label": "le trou des charognards",
+       "zone": "1N.2",
+       "offset": [-32, 430],
+       "radius": 14,
+       "text": "Vous passez par le trou des charognards, sous le pont effondré. Deux charognards le gardaient."
+      },
+      {
+       "id": "poste",
+       "label": "le poste du lieutenant Vey",
+       "zone": "1N.2",
+       "offset": [-70, 0],
+       "radius": 16,
+       "listen": {
+        "zone": "1N.2",
+        "offset": [16, 10],
+        "radius": 26,
+        "seconds": 10,
+        "read": "Le lieutenant Arno Vey compte des billets devant un camion de charognards : « Vingt ans que je garde un cimetière. Payez et passez. »"
+       },
+       "text": "Vous passez le poste accroché au camion des charognards."
+      },
+      {"id": "mer", "label": "la mer", "zone": "1N.5", "offset": [0, -652], "radius": 30, "text": "Vous touchez terre derrière le mur après une longue nage dans le courant."}
+     ]
+    }
+   },
+   "objectives": [{"id": "aucun-soldat", "kind": "noKill", "types": ["militaire"], "text": "Aucun soldat tué : ils gardent la quarantaine, ils ne chassent pas."}],
+   "fail": ["death"],
+   "reward": {"items": [{"id": "carte-grayhaven", "label": "La carte de Grayhaven", "kind": "carte"}], "flags": ["grayhavenMap"], "trophies": []}
+  },
+  "I-GH-02": {
+   "objectives": [{"id": "agnes-intacte", "kind": "noHurt", "types": ["reste", "chien"], "text": "Agnès et ses chiens intacts."}],
+   "traces": {"3": 3, "6": 2},
+   "fail": ["death"],
+   "reward": {"items": [{"id": "carte-memoire-crale", "label": "La carte mémoire de Crale", "kind": "fragment"}], "flags": ["agnesKnown", "night2003:21h"], "trophies": []}
+  },
+  "I-GH-03": {
+   "objectives": [{"id": "aucun-reste", "kind": "noHurt", "types": ["reste"], "text": "Aucun Resté touché : Benedict vient y chercher des médicaments."}],
+   "traces": {"1": 15},
+   "fail": ["death"],
+   "reward": {"items": [{"id": "journal-crale", "label": "Le journal de Crale", "kind": "codex"}], "flags": ["night2003:ordres"], "trophies": []}
+  },
+  "I-GH-04": {
+   "objectives": [
+    {"id": "sous-50", "kind": "contaminationMax", "fraction": 0.5, "text": "Sortir du métro avant 50 % de contamination."},
+    {"id": "benedict-intact", "kind": "noHurt", "types": ["reste"], "text": "Benedict intact."}
+   ],
+   "traces": {"2": 12},
+   "fail": ["death"],
+   "reward": {"items": [], "flags": ["maraLair", "night2003:23h20"], "trophies": [{"kind": "fusil-crale", "label": "Le fusil de Crale", "honor": 400}]}
+  },
+  "I-GH-05": {
+   "actions": [
+    {
+     "id": "leurre",
+     "zone": "1N.3",
+     "offset": [190, 20],
+     "radius": 10,
+     "seconds": 5,
+     "flag": "teamsTurned",
+     "prompt": "Maintenir G : imiter une voix sur la radio des deux équipes",
+     "done": "Une voix d'ARGOS sur le canal de W-Y, une voix de W-Y sur celui d'ARGOS. Les deux camps se découvrent."
+    }
+   ],
+   "objectives": [
+    {"id": "aucune-image", "kind": "notSeenBy", "types": ["synthetique-wy"], "text": "Aucun synthétique n'envoie d'image."},
+    {"id": "mains-vides", "kind": "flag", "flag": "teamsTurned", "text": "ARGOS ou W-Y repart les mains vides (les faire se découvrir)."}
+   ],
+   "fail": ["death"],
+   "reward": {
+    "items": [{"id": "releves-argos", "label": "Les relevés d'ARGOS", "kind": "fragment"}, {"id": "releves-wy", "label": "Les relevés de W-Y", "kind": "fragment"}],
+    "flags": ["remainsLocated", "wyRace"],
+    "trophies": []
+   }
+  },
+  "I-GH-06": {
+   "objectives": [],
+   "traces": {"1": 16},
+   "fail": ["death", "countdown"],
+   "reward": {"items": [{"id": "bracelet-vashtar", "label": "Le bracelet de Vash'Tar", "kind": "relique"}], "flags": [], "trophies": []}
+  },
+  "I-GH-07": {
+   "gates": {"1": {"kind": "eliminate", "types": ["securite-wy", "synthetique-wy"], "count": 10}},
+   "objectives": [
+    {"id": "sous-80", "kind": "contaminationMax", "fraction": 0.8, "text": "Remonter sous 80 % de contamination."},
+    {"id": "avant-la-grue", "kind": "withinSeconds", "fromStep": 1, "beforeStep": 3, "seconds": 420, "text": "Aucun reste laissé à W-Y : atteindre le fond avant que la grue ne remonte."}
+   ],
+   "fail": ["death"],
+   "reward": {"items": [{"id": "masque-vashtar", "label": "Le masque de Vash'Tar", "kind": "relique"}], "flags": ["cendreHunt"], "trophies": []}
+  },
+  "I-GH-08": {
+   "gates": {
+    "0": {
+     "kind": "routes",
+     "routes": [
+      {"id": "trou", "label": "le trou des charognards", "zone": "1N.2", "offset": [-32, 430], "radius": 14, "text": "Vous ressortez par le trou des charognards, sous le pont effondré."},
+      {"id": "poste", "label": "le poste du lieutenant Vey", "zone": "1N.2", "offset": [-70, 0], "radius": 16, "text": "Vous franchissez le poste dans l'ombre d'un camion."},
+      {"id": "mer", "label": "la mer", "zone": "1N.5", "offset": [0, -652], "radius": 30, "text": "Vous quittez l'île à la nage, dans le courant."}
+     ]
+    }
+   },
+   "objectives": [],
+   "alertFloor": 4,
+   "fail": ["death"],
+   "reward": {"items": [], "flags": ["grayhavenEnded"], "trophies": []}
+  }
+ },
+ "wall": {"island": "grayhaven", "reportAlert": 3, "reporters": ["militaire"], "text": "Les postes du mur donnent l'alarme : alerte de niveau 3."},
+ "people": {
+  "note": "types à joindre à islesLivingWorldV1.json `people.types` (islesGrayhavenPeopleTypesV1) : les Restés ne sont pas armés (les blesser est une faute grave) ; les synthétiques sont sans honneur (Bible, section 10.5).",
+  "types": {
+   "reste": {"label": "Resté de Grayhaven", "armed": false, "health": 50, "speed": 2.4},
+   "synthetique-wy": {
+    "label": "synthétique de W-Y",
+    "armed": true,
+    "health": 160,
+    "damage": 12,
+    "range": 26,
+    "fireSeconds": 0.9,
+    "accuracy": 0.6,
+    "speed": 3.9,
+    "honor": 0,
+    "specialist": true,
+    "thermal": true,
+    "model": "unite-tactique"
+   },
+   "securite-wy": {
+    "label": "garde de sécurité de W-Y",
+    "armed": true,
+    "health": 120,
+    "damage": 13,
+    "range": 28,
+    "fireSeconds": 0.9,
+    "accuracy": 0.5,
+    "speed": 3.7,
+    "honor": 25,
+    "specialist": true,
+    "model": "unite-tactique"
+   }
+  },
+  "named": [
+   {"id": "agnes", "type": "reste", "label": "Agnès Holloway", "zone": "1N.5", "offset": [90, -64], "note": "ancienne institutrice, 78 ans ; soigne des chiens errants"},
+   {"id": "benedict", "type": "reste", "label": "Benedict Okafor", "zone": "1N.4", "offset": [169, 108], "note": "ancien conducteur du métro, 71 ans ; vit dans la station de dépôt"},
+   {"id": "ruth-pike", "type": "reste", "label": "Ruth Pike", "zone": "1N.4", "offset": [-252, 120], "note": "tient un potager sur un toit avec son frère"},
+   {"id": "samuel-pike", "type": "reste", "label": "Samuel Pike", "zone": "1N.4", "offset": [-252, 124], "note": "tient un potager sur un toit avec sa sœur"},
+   {
+    "id": "vey",
+    "type": "militaire",
+    "label": "Lieutenant Arno Vey",
+    "zone": "1N.2",
+    "offset": [16, 10],
+    "note": "chef de la garnison du mur ; laisse passer les charognards contre de l'argent"
+   }
+  ]
+ },
+ "mara": {
+  "boss": {
+   "id": "mara",
+   "label": "Mara la Grise",
+   "mission": "I-GH-06",
+   "health": 420,
+   "leash": 40,
+   "parts": [{"id": "bracelet", "label": "le bracelet de Vash'Tar", "health": 90, "damageTaken": {"blade": 1, "plasma": 0}}],
+   "phases": [
+    {
+     "id": "hauteurs",
+     "label": "Les hauteurs",
+     "text": "Mara tire depuis les poutres du toit et fait tomber des débris.",
+     "line": {"speaker": "Mara", "text": "Tu viens chercher ça ? Il faudra me le prendre."},
+     "until": {"health": 0.65},
+     "sight": {"range": 60, "cloakedRange": 18, "cloakedMovingRange": 28},
+     "speed": 2.6,
+     "keepRange": 24,
+     "damageTaken": {"blade": 0.6, "plasma": 0.6},
+     "attacks": [
+      {"id": "debris", "label": "chute de débris", "range": 14, "damage": 22, "cadence": 5, "accuracy": 0.5, "cloakedFactor": 1, "movingFactor": 0.5},
+      {"id": "fusil", "label": "fusil de chasse", "range": 40, "damage": 18, "cadence": 1.8, "accuracy": 0.5, "cloakedFactor": 0.6, "movingFactor": 0.8}
+     ]
+    },
+    {
+     "id": "bracelet",
+     "label": "Le bracelet",
+     "text": "Mara enfonce les touches du bracelet. Il s'éveille à moitié : des décharges partent au hasard, et la brûlent elle aussi.",
+     "until": {"health": 0.3},
+     "sight": {"range": 50, "cloakedRange": 16, "cloakedMovingRange": 24},
+     "speed": 3,
+     "keepRange": 16,
+     "damageTaken": {"blade": 1, "plasma": 1},
+     "attacks": [
+      {"id": "decharge", "label": "décharge du bracelet", "range": 30, "damage": 26, "cadence": 2.4, "accuracy": 0.4, "cloakedFactor": 1, "movingFactor": 0.9},
+      {"id": "fusil", "label": "fusil de chasse", "range": 40, "damage": 16, "cadence": 2, "accuracy": 0.45, "cloakedFactor": 0.6, "movingFactor": 0.8}
+     ]
+    },
+    {
+     "id": "compte",
+     "label": "Le compte à rebours",
+     "text": "Le bracelet se met à compter. Il imite la fin de Vash'Tar. Arrachez-le-lui (lame, en visant le bracelet).",
+     "line": {"speaker": "Mara", "text": "Il fait ça, ton machin ! Il compte ! Comme cette nuit-là !"},
+     "until": {"part": "bracelet", "seconds": 40},
+     "sight": {"range": 40, "cloakedRange": 12, "cloakedMovingRange": 18},
+     "speed": 3.4,
+     "keepRange": 10,
+     "damageTaken": {"blade": 1, "plasma": 1},
+     "holdHealth": 0.12,
+     "attacks": [{"id": "fusil", "label": "fusil de chasse", "range": 30, "damage": 14, "cadence": 2.4, "accuracy": 0.35, "cloakedFactor": 0.6, "movingFactor": 0.8}]
+    },
+    {
+     "id": "a-terre",
+     "label": "À terre",
+     "text": "Mara est à terre, désarmée.",
+     "disarmed": true,
+     "until": {"health": 0},
+     "sight": null,
+     "speed": 0,
+     "keepRange": 0,
+     "damageTaken": {"blade": 1, "plasma": 1},
+     "attacks": []
+    }
+   ],
+   "defeat": {"honor": 800, "trophy": {"kind": "mara", "label": "Le masque à gaz de Mara la Grise", "honor": 800}, "text": "Mara la Grise tombe, le fusil à la main, au milieu de ses horloges."}
+  },
+  "bracelet": {"part": "bracelet", "phase": "bracelet", "attack": "decharge", "selfDamage": 14, "selfFloor": 0.3},
+  "countdown": {
+   "phase": "compte",
+   "downPhase": "a-terre",
+   "backlash": {"damage": 45, "radius": 18},
+   "text": "Le compte s'achève : le bracelet crache tout ce qu'il lui reste, sans pouvoir finir. La décharge vous jette à terre. Le duel est à reprendre."
+  },
+  "fallen": "fallen",
+  "giftKind": "objet-2003",
+  "choice": {
+   "prompt": "Mara est à terre, désarmée.",
+   "options": {
+    "spare": {
+     "label": "L'épargner",
+     "honor": 600,
+     "reputation": 0,
+     "fault": false,
+     "badBlood": false,
+     "codex": ["Le témoignage de Mara"],
+     "trophies": [],
+     "flags": ["maraSpared"],
+     "scene": "I-SC-GH-06",
+     "line": {"speaker": "Mara", "text": "J'avais neuf ans. Il m'a regardée. Puis il a levé le bras. Je ne l'ai jamais compris."},
+     "text": "Vous prenez le bracelet et vous la laissez. Mara raconte ce qu'elle a vu sur la place, à neuf ans."
+    },
+    "honor": {
+     "label": "L'honorer",
+     "requiresGift": true,
+     "honor": 900,
+     "reputation": 0,
+     "fault": false,
+     "badBlood": false,
+     "codex": ["Le témoignage de Mara", "Mara la Grise, Honorée"],
+     "trophies": [],
+     "flags": ["maraSpared", "maraHonored"],
+     "scene": "I-SC-GH-06",
+     "line": {"speaker": "Mara", "text": "J'avais neuf ans. Il m'a regardée. Puis il a levé le bras. Je ne l'ai jamais compris."},
+     "text": "Vous prenez le bracelet et posez près d'elle un objet de 2003 trouvé dans les ruines. Mara le serre contre elle et parle."
+    },
+    "finish": {
+     "label": "L'achever",
+     "honor": -100,
+     "reputation": -1,
+     "fault": true,
+     "badBlood": false,
+     "codex": ["Mara la Grise, achevée désarmée"],
+     "trophies": [],
+     "flags": ["maraFinished"],
+     "text": "Une proie à terre et sans arme. C'est une faute grave : le clan le saura."
+    },
+    "fallen": {
+     "label": "Tombée arme en main",
+     "hidden": true,
+     "honor": 0,
+     "reputation": 0,
+     "fault": false,
+     "badBlood": false,
+     "codex": [],
+     "trophies": [],
+     "flags": ["maraFallen"],
+     "text": "Mara est tombée en combattant. Le bracelet est à vous ; ce qu'elle avait vu est perdu."
+    }
+   }
+  }
+ },
+ "judgement": {
+  "scene": "I-SC-GH-08",
+  "after": "I-GH-08",
+  "altar": "9.1",
+  "radius": 40,
+  "success": "Vash'Tar",
+  "setting": "L'autel de Verdant, à l'aube. Sœur-de-Pierre attend. Le masque fondu est posé sur la pierre.",
+  "beats": [
+   {"speaker": "Sœur-de-Pierre", "text": "Vash'Tar. Du clan des sables. Il a chassé ici avant toi.", "seconds": 6},
+   {"speaker": "Sœur-de-Pierre", "text": "Il a été traqué par un Ooman sans code, qui le voulait dans une vitrine. Cela est vrai.", "seconds": 8},
+   {"speaker": "Sœur-de-Pierre", "text": "Il a ouvert son bracelet au milieu d'une fête, et une ville est morte avec lui. Cela aussi est vrai.", "seconds": 8},
+   {"speaker": "Sœur-de-Pierre", "text": "Le terrain commun n'a pas de tribunal pour les morts. Il n'a que la mémoire. Toi qui l'as ramené, dis ce qu'on gardera de lui.", "seconds": 10}
+  ],
+  "prompt": "Dire ce qu'on gardera de Vash'Tar.",
+  "options": {
+   "erase": {
+    "label": "Effacer son nom",
+    "line": {"speaker": "Sœur-de-Pierre", "text": "Alors il n'a jamais chassé ici."},
+    "text": "Sœur-de-Pierre brise le masque. Le nom de Vash'Tar disparaît du Registre des Îles.",
+    "engraving": {"id": "la-pierre-nue", "label": "La pierre nue"},
+    "flags": ["vashtarErased"],
+    "codex": [],
+    "codexClosed": ["Vash'Tar"],
+    "shunSeconds": 180,
+    "after": "À chaque visite de l'autel, les autres chasseurs vous évitent un temps."
+   },
+   "keep": {
+    "label": "Garder son nom avec la faute",
+    "line": {"speaker": "Sœur-de-Pierre", "text": "Ceux qui viendront sauront les deux."},
+    "text": "Sœur-de-Pierre grave sous le nom de Vash'Tar la date et la ville. Le masque reste sur l'autel.",
+    "engraving": {"id": "le-nom-et-la-faute", "label": "Le nom et la faute"},
+    "flags": ["vashtarKept", "vashtarAltarMark", "harbourFeastLantern"],
+    "codex": ["Vash'Tar, du clan des sables"],
+    "codexClosed": [],
+    "shunSeconds": 0,
+    "after": "Une marque de Vash'Tar apparaît sur l'autel ; les Restés allument une lanterne de plus à la fête du port."
+   }
+  },
+  "both": {"codex": ["Les responsables : Elias Hale et ses mercenaires"], "flags": ["vashtarJudged"]},
+  "haleTrial": {
+   "whenHaleChoice": "argos",
+   "flag": "haleTrialOpens",
+   "radio": "Radio des Îles : « Le procès d'Elias Hale s'ouvre cette semaine. L'accusation parle pour la première fois de la nuit d'Ashgrove. »"
+  }
+ },
+ "traces": {
+  "honor": 60,
+  "radius": 8,
+  "codex": "La nuit du 14 août",
+  "prompt": "Lire la trace (G)",
+  "list": [
+   {"n": 1, "place": "marais du sud", "zone": "1N.4", "offset": [-60, 330], "trace": "cage vide de trafiquants", "tells": "la chasse de juin"},
+   {"n": 2, "place": "lampadaire de la banlieue", "zone": "1N.5", "offset": [17, 64], "trace": "caméra thermique de Crale", "tells": "le piège"},
+   {"n": 3, "place": "jardin d'Agnès", "zone": "1N.5", "offset": [64, 38], "trace": "filet déchiré", "tells": "l'évasion de 21 h 40"},
+   {"n": 4, "place": "garage", "zone": "1N.5", "offset": [34, -22], "trace": "lames plantées dans la porte", "tells": "sept mercenaires tués"},
+   {"n": 5, "place": "rue", "zone": "1N.5", "offset": [-20, 96], "trace": "cratère de grenade, éclats de métal yautja", "tells": "le canon d'épaule arraché"},
+   {"n": 6, "place": "lisière", "zone": "1N.5", "offset": [-150, 120], "trace": "bidons d'essence calcinés", "tells": "le feu allumé par les mercenaires"},
+   {"n": 7, "place": "forêt brûlée", "zone": "1N.1", "offset": [-70, 38], "trace": "arbre griffé à 4 m de haut", "tells": "Vash'Tar dans les arbres en feu"},
+   {"n": 8, "place": "entrée de la ville", "zone": "1N.4", "offset": [302, -37], "trace": "affiche de la fête du port, 14 août 2003", "tells": "la ville pleine ce soir-là"},
+   {"n": 9, "place": "place du marché (bord)", "zone": "1N.4", "offset": [-36, 30], "trace": "stand de fête renversé", "tells": "la foule"},
+   {"n": 10, "place": "toit", "zone": "1N.4", "offset": [18, -72], "trace": "douille d'un gros calibre", "tells": "le tir de Crale"},
+   {"n": 11, "place": "escalier du métro", "zone": "1N.4", "offset": [126, 71], "trace": "sang vert sur les marches", "tells": "la blessure"},
+   {"n": 12, "place": "rame", "zone": "1N.4", "offset": [215, 135], "trace": "marques de griffes sur les sièges", "tells": "la demi-heure dans le métro"},
+   {"n": 13, "place": "quai", "zone": "1N.4", "offset": [196, 122], "trace": "radio de mercenaire", "tells": "« L'hélico est en place, il ne repartira pas »"},
+   {"n": 14, "place": "toit de l'hôpital", "zone": "1N.4", "offset": [-186, -120], "trace": "carcasse de l'hélicoptère de Crale", "tells": "le vaisseau empêché de descendre"},
+   {"n": 15, "place": "hôpital", "zone": "1N.4", "offset": [-149, -108], "trace": "journal de Crale", "tells": "les ordres de Hale"},
+   {"n": 16, "place": "magasin", "zone": "1N.4", "offset": [57, -180], "trace": "horloges arrêtées à 0 h 03", "tells": "l'heure"},
+   {"n": 17, "place": "bord du cratère", "zone": "1N.3", "offset": [0, 76], "trace": "façades pliées vers l'extérieur", "tells": "l'explosion"},
+   {"n": 18, "place": "port", "zone": "1N.6", "offset": [36, 30], "trace": "navire échoué par l'onde de choc", "tells": "l'étendue"},
+   {"n": 19, "place": "mur", "zone": "1N.2", "offset": [30, 56], "trace": "panneau officiel « dépôt de munitions »", "tells": "le mensonge"},
+   {
+    "n": 20,
+    "place": "maison d'Agnès",
+    "zone": "1N.5",
+    "offset": [96, -66],
+    "trace": "dessin d'enfant de 2003 : une silhouette transparente qui lève le bras",
+    "tells": "ce que les enfants ont vu"
+   }
+  ]
+ },
+ "text": {
+  "failed": {"death": "Le chasseur est tombé. La mission reprend à cette étape.", "countdown": "Le bracelet a fini son compte. Le duel est à reprendre."},
+  "route": "Passage : {label}.",
+  "objectiveLost": "Objectif manqué : {text}",
+  "judgementOpen": "L'autel attend votre parole."
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "note": "jauge de contamination de Grayhaven (docs/campagne/ISLES_EXTENSION_METROPOLE_QUARANTAINE_20261122.md, section 10.4 ; docs/campagne/ISLES_GRAYHAVEN_FICHES_20261122.md, section 3 ; décision du 13 décembre 2026 : exposition par zone). Moteur : app/game/isles/islesGrayhavenContaminationV1.ts. La jauge va de 0 à 1. `areas` : cercles marqués (centre de zone + `offset` en mètres, `radius`) ; le niveau le plus fort gagne. `levels` : gain par seconde et plafond (`cap`) de chaque niveau ; au-dessus du plafond, la jauge redescend vers lui à `decay.overCapPerSecond`. Hors de tout cercle elle baisse de `decay.outsidePerSecond` ; dans un abri de Benedict (cercle et deux traits à la craie), le gain s'arrête et elle baisse de `decay.shelterPerSecond`. `protections` : part du gain arrêtée (1 : tenue étanche, rien ne passe). `tiers` : effets par palier, du plus bas au plus haut ; `levels` limite un palier au niveau où se tient le chasseur. `decon` : sas de décontamination du mur (G maintenu) ; `water` : l'eau propre d'Agnès, une fois par jour de jeu après I-GH-02.",
+ "hypotheses": [
+  "Vitesses : la Bible dit « jauge lente » (faible) sans chiffre. Retenu : plein en 10 min (faible, plafonnée sous 50 %), 4 min (moyenne, plafonnée sous 100 %), 100 s (forte).",
+  "Protections du chasseur : le biomask porté filtre 15 % ; la Bible ne parle que des tenues étanches d'ARGOS et de W-Y et des charognards qui « craignent ».",
+  "Sas de décontamination et eau d'Agnès : tirés des tentes de décontamination du mur (monde existant) et de la récompense d'I-GH-02.",
+  "La zone faible couvre Ashgrove (1N.4) ; la moyenne, le métro noyé et l'anneau des camps ; la forte, le cratère."
+ ],
+ "island": "grayhaven",
+ "levels": {
+  "faible": {"label": "contamination faible", "gainPerSecond": 0.0017, "cap": 0.45},
+  "moyenne": {"label": "contamination moyenne", "gainPerSecond": 0.0042, "cap": 0.95},
+  "forte": {"label": "contamination forte", "gainPerSecond": 0.01, "cap": 1}
+ },
+ "order": ["faible", "moyenne", "forte"],
+ "areas": [
+  {"id": "ashgrove", "label": "Ashgrove", "zone": "1N.4", "offset": [0, 0], "radius": 520, "level": "faible"},
+  {"id": "metro", "label": "le métro noyé", "zone": "1N.4", "offset": [215, 135], "radius": 110, "level": "moyenne"},
+  {"id": "base", "label": "la base de relevés", "zone": "1N.3", "offset": [0, 0], "radius": 300, "level": "moyenne"},
+  {"id": "point-zero", "label": "le point zéro", "zone": "1N.3", "offset": [0, 0], "radius": 72, "level": "forte"}
+ ],
+ "decay": {"outsidePerSecond": 0.012, "shelterPerSecond": 0.03, "overCapPerSecond": 0.004},
+ "shelters": {
+  "mark": "un cercle et deux traits, à la craie",
+  "noShelterAreas": ["point-zero"],
+  "list": [
+   {"id": "abri-1", "zone": "1N.5", "offset": [128, 40], "radius": 9},
+   {"id": "abri-2", "zone": "1N.5", "offset": [-110, -90], "radius": 9},
+   {"id": "abri-3", "zone": "1N.1", "offset": [51, -76], "radius": 9},
+   {"id": "abri-4", "zone": "1N.4", "offset": [-58, -217], "radius": 9},
+   {"id": "abri-5", "zone": "1N.4", "offset": [243, -145], "radius": 9},
+   {"id": "abri-6", "zone": "1N.4", "offset": [-288, 62], "radius": 9},
+   {"id": "abri-7", "zone": "1N.4", "offset": [61, 252], "radius": 9},
+   {"id": "abri-8", "zone": "1N.4", "offset": [180, 104], "radius": 9},
+   {"id": "abri-9", "zone": "1N.4", "offset": [-323, -196], "radius": 9},
+   {"id": "abri-10", "zone": "1N.4", "offset": [378, 60], "radius": 9},
+   {"id": "abri-11", "zone": "1N.3", "offset": [254, 190], "radius": 9},
+   {"id": "abri-12", "zone": "1N.3", "offset": [-261, -172], "radius": 9}
+  ],
+  "text": "Abri de Benedict : l'air est propre ici."
+ },
+ "protections": {"tenue-etanche": {"label": "tenue étanche", "blocks": 1}, "masque-bricole": {"label": "masque à gaz bricolé", "blocks": 0.4}, "biomask": {"label": "biomask porté", "blocks": 0.15}},
+ "wearers": {"argos": "tenue-etanche", "synthetique-wy": "tenue-etanche", "securite-wy": "tenue-etanche", "chercheur": "tenue-etanche", "charognard": "masque-bricole"},
+ "npc": {"healthPerSecondAtFull": 2},
+ "tiers": [
+  {"id": "camouflage-instable", "from": 0.5, "label": "camouflage instable", "effects": {"cloakUnstable": true}, "text": "Contamination à 50 % : le camouflage se dérègle par à-coups."},
+  {
+   "id": "biomask-brouille",
+   "from": 0.5,
+   "levels": ["forte"],
+   "label": "biomask brouillé",
+   "effects": {"biomaskScrambled": true},
+   "text": "Point zéro : les visions du biomask se brouillent."
+  },
+  {
+   "id": "pleine",
+   "from": 1,
+   "label": "jauge pleine",
+   "effects": {"cloakUnstable": true, "cloakDown": true, "biomaskScrambled": true, "healthPerSecond": 4},
+   "text": "Jauge pleine : le camouflage tombe, le biomask est aveugle, la santé baisse."
+  }
+ ],
+ "flicker": {"periodSeconds": 3.2, "visibleSeconds": 0.9},
+ "decon": {
+  "zone": "1N.2",
+  "offset": [14, -30],
+  "radius": 8,
+  "seconds": 6,
+  "to": 0,
+  "prompt": "Maintenir G : passer sous la rampe du sas de décontamination",
+  "done": "Sas de décontamination : la jauge retombe à zéro."
+ },
+ "water": {
+  "zone": "1N.5",
+  "offset": [90, -64],
+  "radius": 6,
+  "removes": 0.25,
+  "requiresFlag": "agnesKnown",
+  "oncePerDay": true,
+  "prompt": "Boire l'eau propre laissée par Agnès (G)",
+  "done": "L'eau d'Agnès : la jauge baisse d'un quart."
+ },
+ "text": {"enter": "Zone marquée : {label}.", "leave": "Hors de la zone marquée : la jauge redescend.", "gauge": "Contamination {n} %"}
+}

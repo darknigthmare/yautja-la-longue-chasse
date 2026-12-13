@@ -1,0 +1,356 @@
+/**
+ * The Isles · Bible world, zones: the hand-written content of every zone the generator still draws from a generic
+ * template, of the six sub-zones the Bible left empty, of the islets, and the detailed plans of Solana, Highland Isle
+ * and the new island of Nihon. Data: app/game/data/islesBibleWorldV1.json and islesBibleWorldNihonV1.json.
+ * Design: docs/campagne/ISLES_ARCHIPEL_ZONES_20261128.md (sections 3 to 18), owner's answers 35, 42, 44 and 45.
+ *
+ * A zone holds `places`: each one is a footprint (a turned rectangle, in metres from the anchor of its zone, x east and
+ * z south) drawn by a `shape`. Everything here is pure and deterministic: the same data and seed give the same tiles.
+ * The module reads islesArchipelagoV1.json without changing it; the generator can call `islesBibleWorldZoneTileV1`
+ * exactly as it calls `islesFeatureTileV1` (heights are relative to the terrace of the zone).
+ */
+import type {IslesTileKindV1} from "./islesMapV1";
+import type {IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
+import type {IslesArchipelagoSourceV1, IslesArchipelagoZoneV1} from "./islesArchipelagoGenV1";
+
+type Point = [number, number];
+
+/** How a place is drawn. See `shapes` in the data for the meaning of each one. */
+export type IslesBibleShapeV1 = "block" | "mast" | "ruin" | "court" | "pad" | "pool" | "deep" | "grove" | "field" | "deck"
+  | "rows" | "mound" | "stack" | "scatter" | "terrace" | "marker";
+
+/** One place of a zone. */
+export interface IslesBiblePlaceV1 {
+  id: string; name: string;
+  /** Sub-zone of the Bible the place belongs to. */
+  sub?: string;
+  shape: IslesBibleShapeV1;
+  /** Centre, metres from the anchor of the zone: [east, south]. */
+  at: Point;
+  /** Footprint in metres: [along the angle, across]. */
+  size: Point;
+  /** Height in metres of what the shape builds (walls, tower, mound, deck). */
+  h?: number;
+  /** Degrees, 0 = east, 90 = south (the convention of the generator). */
+  angle?: number;
+  /** Ground inside or under the shape. */
+  ground?: IslesTileKindV1;
+  /** Tree kind of a grove, and the flora form it should be drawn with (islesBibleWorldLifeV1). */
+  tree?: IslesTileKindV1; flora?: string;
+  /** Share of the tiles a grove or a scatter fills (0 to 1). */
+  density?: number;
+  /** Rows: size of one small building and width of the lane between two, metres. */
+  cell?: Point; lane?: number;
+  /** Terraces: depth of one terrace in metres and height of its step. */
+  band?: number; step?: number;
+  /** Built over the sea (a pontoon, a wreck, a reef): it must only stay near the shore. */
+  sea?: boolean;
+  /** Already drawn by the named place of the zone: a point of interest only, no tile. */
+  existing?: boolean;
+  /** Light it shows at night (islesBibleWorldInfraV1, `lights.kinds`). */
+  light?: string;
+  /** What the hunter does there, and who is there (player-facing French). */
+  play?: string; who?: string;
+  /** Interaction offered by the place: lair, altar fragment, viewpoint, sabotage, cache, entrance, exchange. */
+  point?: string;
+}
+
+/** People table of a zone, in the format of `people.islands.*.zones` of islesLivingWorldV1.json. */
+export interface IslesBiblePeopleV1 { day?: Record<string, number>; night?: Record<string, number>; perCell?: number; replace?: boolean }
+
+/** One zone of the Bible world. */
+export interface IslesBibleZoneV1 {
+  island: string;
+  /** Name and anchor (plan kilometres) of a zone the archipelago data does not hold yet (islets, Nihon). */
+  name?: string; at?: Point;
+  /** `generic`: replaces a template; `empty`: one of the six empty sub-zones; `plan`: detailed plan; `islet`. */
+  role: "generic" | "empty" | "plan" | "islet";
+  summary: string;
+  /** Remark for the integrator (an anchor to move, a template to drop). */
+  note?: string;
+  places: IslesBiblePlaceV1[];
+  people?: IslesBiblePeopleV1;
+  /** Props of the zone, kinds of `props` in islesLivingWorldV1.json or free labels. */
+  props?: string[];
+}
+
+/** Island-level sheet of a detailed plan. */
+export interface IslesBiblePlanV1 {
+  landmark: string; lair: string; viewpoint: string; apex: string; faction: string;
+  /** Paths between two places of the island: [from place, to place, road type]. */
+  paths: [string, string, string][];
+  /** Proposal for the mission of the island (written by the mission agents). */
+  mission: {title: string; steps: string[]};
+}
+
+/** The whole file islesBibleWorldV1.json (the Nihon file carries the same `zones` and `plans` keys). */
+export interface IslesBibleWorldV1 {
+  version: number;
+  rules: {seaReachMeters: number; shoreMarginMeters: number; gapMeters: number; maxOffsetMeters: number; gateMeters: number;
+    ruinGapShare: number; mastPadMeters: number; stackBaseMeters: number; stackShaftMeters: number; deckHeight: number};
+  shapes: Record<string, {label: string}>;
+  zones: Record<string, IslesBibleZoneV1>;
+  plans: Record<string, IslesBiblePlanV1>;
+}
+
+/** The Nihon file: the island in the format of islesArchipelagoV1.json, its living sheet, its zones and its plan. */
+export interface IslesBibleNihonV1 {
+  island: IslesArchipelagoSourceV1["islands"][number] & {planLabel: string};
+  links: [string, string, string][];
+  living: {relief: {peak: number; name: string; snowLine: number | null; treeLine: number; forms: string};
+    island: {roads: string[]; transports: string[]; buildings: string[]; props: string[]; fauna: string[]; flora: string[]; weatherNote: string}};
+  zones: Record<string, IslesBibleZoneV1>;
+  plans: Record<string, IslesBiblePlanV1>;
+}
+
+const SHAPES: readonly IslesBibleShapeV1[] = ["block", "mast", "ruin", "court", "pad", "pool", "deep", "grove", "field", "deck",
+  "rows", "mound", "stack", "scatter", "terrace", "marker"];
+const TREES: readonly string[] = ["tree", "pine", "palm", "cactus", "deadtree"];
+const TREE_HEIGHT: Record<string, number> = {tree: 7, pine: 9, palm: 6, cactus: 4, deadtree: 7};
+
+function hash(x: number, z: number, seed: number): number {
+  let h = (Math.imul(x | 0, 374761393) + Math.imul(z | 0, 668265263) + Math.imul(seed | 0, 1274126177)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+const mod = (a: number, n: number) => ((a % n) + n) % n;
+const flat = (kind: IslesTileKindV1, height = 0): IslesWorldTileV1 => ({kind, height, base: height, ground: kind});
+
+/** Signed distance to a polygon, positive inside (same unit as the points). */
+export function islesBiblePolygonDistanceV1(x: number, z: number, polygon: Point[]): number {
+  let inside = false, best = Infinity;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const [ax, az] = polygon[i], [bx, bz] = polygon[j];
+    if ((az > z) !== (bz > z) && x < (bx - ax) * (z - az) / (bz - az) + ax) inside = !inside;
+    const dx = bx - ax, dz = bz - az, len = dx * dx + dz * dz;
+    const t = len ? Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / len)) : 0;
+    const ex = ax + dx * t - x, ez = az + dz * t - z;
+    best = Math.min(best, ex * ex + ez * ez);
+  }
+  return inside ? Math.sqrt(best) : -Math.sqrt(best);
+}
+
+/** A land of the archipelago data: a polygon or a disc, in metres. */
+export interface IslesBibleLandV1 { island: string; polygon?: Point[]; center?: Point; radius?: number }
+
+/** Every land of the data, in metres: outlines and parts of the islands, cays of the chain, islets. */
+export function islesBibleLandsV1(source: IslesArchipelagoSourceV1): IslesBibleLandV1[] {
+  const m = source.scale * 1000, toM = (p: Point): Point => [p[0] * m, p[1] * m], lands: IslesBibleLandV1[] = [];
+  for (const island of source.islands) for (const outline of [island.outline, ...(island.parts ?? [])]) lands.push({island: island.id, polygon: outline.map(toM)});
+  for (const cay of source.chain.islets) lands.push({island: source.chain.id, center: toM(cay.center), radius: cay.radiusKm * m});
+  for (const islet of source.islets) lands.push({island: islet.id, center: toM(islet.center), radius: islet.radiusKm * m});
+  return lands;
+}
+
+/** Signed distance in metres from a point to the lands of an island (positive inside); −Infinity for an unknown island. */
+export function islesBibleLandDistanceV1(lands: IslesBibleLandV1[], island: string, x: number, z: number): number {
+  let best = -Infinity;
+  for (const land of lands) {
+    if (land.island !== island) continue;
+    const d = land.polygon ? islesBiblePolygonDistanceV1(x, z, land.polygon) : (land.radius ?? 0) - Math.hypot(x - land.center![0], z - land.center![1]);
+    if (d > best) best = d;
+  }
+  return best;
+}
+
+/** Zones of the archipelago data by id, with the id of their island. */
+function sourceZones(source: IslesArchipelagoSourceV1): Map<string, {zone: IslesArchipelagoZoneV1; island: string}> {
+  const map = new Map<string, {zone: IslesArchipelagoZoneV1; island: string}>();
+  for (const island of source.islands) for (const zone of island.zones) map.set(zone.id, {zone, island: island.id});
+  for (const zone of source.chain.zones) map.set(zone.id, {zone, island: source.chain.id});
+  for (const islet of source.islets) for (const zone of islet.zones ?? []) map.set(zone.id, {zone, island: islet.id});
+  return map;
+}
+
+/** Anchor of a zone in metres: the one of the archipelago data, or the `at` the Bible world gives to a new zone. */
+export function islesBibleAnchorV1(source: IslesArchipelagoSourceV1, world: Pick<IslesBibleWorldV1, "zones">, zoneId: string): {x: number; z: number; island: string} | null {
+  const m = source.scale * 1000, known = sourceZones(source).get(zoneId), own = world.zones[zoneId];
+  if (known) return {x: known.zone.at[0] * m, z: known.zone.at[1] * m, island: known.island};
+  return own?.at ? {x: own.at[0] * m, z: own.at[1] * m, island: own.island} : null;
+}
+
+/** The four corners of a place in metres, from the anchor of its zone. */
+export function islesBibleFootprintV1(place: IslesBiblePlaceV1, anchor: {x: number; z: number}): Point[] {
+  const a = (place.angle ?? 0) * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a), hx = place.size[0] / 2, hz = place.size[1] / 2;
+  const cx = anchor.x + place.at[0], cz = anchor.z + place.at[1];
+  return ([[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]] as Point[]).map(([u, v]) => [cx + u * cos - v * sin, cz + u * sin + v * cos]);
+}
+
+/** Gap in metres between two convex footprints (separating axes): negative when they overlap. */
+export function islesBibleFootprintGapV1(a: Point[], b: Point[]): number {
+  let best = -Infinity;
+  for (const poly of [a, b]) for (let i = 0; i < poly.length; i++) {
+    const [x0, z0] = poly[i], [x1, z1] = poly[(i + 1) % poly.length], len = Math.hypot(x1 - x0, z1 - z0) || 1, nx = (z1 - z0) / len, nz = -(x1 - x0) / len;
+    let minA = Infinity, maxA = -Infinity, minB = Infinity, maxB = -Infinity;
+    for (const [x, z] of a) { const p = x * nx + z * nz; minA = Math.min(minA, p); maxA = Math.max(maxA, p); }
+    for (const [x, z] of b) { const p = x * nx + z * nz; minB = Math.min(minB, p); maxB = Math.max(maxB, p); }
+    best = Math.max(best, Math.max(minB - maxA, minA - maxB));
+  }
+  return best;
+}
+
+/** Tile of one place at local metres (u along its angle, v across, from its centre), or null outside its footprint. */
+export function islesBiblePlaceTileV1(place: IslesBiblePlaceV1, u: number, v: number, seed: number, rules: IslesBibleWorldV1["rules"], tileMeters = 2): IslesWorldTileV1 | null {
+  const hx = place.size[0] / 2, hz = place.size[1] / 2;
+  if (place.existing || place.shape === "marker" || Math.abs(u) > hx || Math.abs(v) > hz) return null;
+  const T = tileMeters, h = place.h ?? 0, ground = place.ground ?? "grass";
+  // Tile indices from the north-west corner of the footprint, and the edge test in tiles.
+  const iu = Math.floor((u + hx) / T), iv = Math.floor((v + hz) / T), nu = Math.max(1, Math.round(place.size[0] / T)), nv = Math.max(1, Math.round(place.size[1] / T));
+  const edge = iu <= 0 || iv <= 0 || iu >= nu - 1 || iv >= nv - 1, r = hash(iu, iv, seed);
+  switch (place.shape) {
+    case "block": return flat("building", h);
+    case "mast": return Math.hypot(u, v) < T ? flat("pillar", h) : Math.hypot(u, v) < rules.mastPadMeters ? flat(ground === "grass" ? "road" : ground) : flat(ground);
+    case "ruin":
+      if (!edge) return flat(ground);
+      return iv >= nv - 1 && Math.abs(u) < rules.gateMeters / 2 ? flat(ground) : hash(iu >> 1, iv >> 1, seed) < rules.ruinGapShare ? flat(ground) : flat("ruin", h);
+    case "court":
+      if (!edge) return flat(ground === "grass" ? "mud" : ground);
+      return iv >= nv - 1 && Math.abs(u) < rules.gateMeters / 2 ? flat("mud") : flat("wall", h);
+    case "pad": return ground === "bush" || ground === "reed" || ground === "crop"
+      ? {kind: ground, height: h, base: h, ground: ground === "bush" ? "grass" : "mud"} : flat(ground, h);
+    case "pool": return {kind: "ford", height: -0.35, base: -0.35, ground: "ford"};
+    case "deep": return {kind: "water", height: -1.2, base: -1.2, ground: "water"};
+    case "grove": {
+      const kind = (place.tree ?? "tree") as IslesTileKindV1;
+      if (r >= (place.density ?? 0.3) || (mod(iu, 2) === 1 && mod(iv, 2) === 1)) return flat(ground);
+      return {kind, height: TREE_HEIGHT[kind] ?? 7, base: 0, ground};
+    }
+    case "field": return mod(iv, 3) === 0 ? flat("mud") : {kind: "crop", height: 0, base: 0, ground: "mud"};
+    case "deck": return flat("road", h || rules.deckHeight);
+    case "rows": {
+      const [cw, cd] = place.cell ?? [10, 8], lane = place.lane ?? 6;
+      const pu = mod(u + hx, cw + lane), pv = mod(v + hz, cd + lane);
+      return pu < cw && pv < cd && u + hx - pu + cw <= place.size[0] && v + hz - pv + cd <= place.size[1] ? flat("building", h) : flat(ground === "grass" ? "road" : ground);
+    }
+    case "mound": {
+      const d = Math.hypot(u / hx, v / hz);
+      return d >= 1 ? flat(ground) : flat(ground === "snow" ? "snow" : "rock", Math.round(h * (1 - d * d) * 2) / 2);
+    }
+    case "stack": {
+      const d = Math.hypot(u, v);
+      if (d < rules.stackShaftMeters / 2) return flat("pillar", h);
+      return Math.max(Math.abs(u), Math.abs(v)) < rules.stackBaseMeters / 2 ? flat("building", Math.min(h, 12)) : flat("road");
+    }
+    case "scatter": return r < (place.density ?? 0.15) && mod(iu + iv, 2) === 0 ? flat("crate", h || 1.5) : flat(ground);
+    case "terrace": {
+      const band = place.band ?? 12, step = place.step ?? 1.5, level = Math.floor((v + hz) / band), inBand = mod(v + hz, band);
+      if (inBand < T) return flat("wall", level * step + 1);
+      return ground === "ford" ? {kind: "ford", height: level * step - 0.35, base: level * step - 0.35, ground: "ford"}
+        : {kind: "crop", height: level * step, base: level * step, ground: "mud"};
+    }
+    default: return null;
+  }
+}
+
+interface Compiled { place: IslesBiblePlaceV1; cx: number; cz: number; cos: number; sin: number; reach: number }
+const COMPILED = new WeakMap<IslesBibleZoneV1, Compiled[]>();
+function compiled(zone: IslesBibleZoneV1): Compiled[] {
+  let list = COMPILED.get(zone);
+  if (!list) {
+    list = zone.places.filter(place => !place.existing && place.shape !== "marker").map(place => {
+      const a = (place.angle ?? 0) * Math.PI / 180;
+      return {place, cx: place.at[0], cz: place.at[1], cos: Math.cos(a), sin: Math.sin(a), reach: Math.hypot(place.size[0], place.size[1]) / 2};
+    });
+    COMPILED.set(zone, list);
+  }
+  return list;
+}
+
+/** Tile of a zone of the Bible world at (u, v) tiles east and south of its anchor, or null where the natural ground (or
+ * the template of the generator) stays. `onLand` is false over the sea: only the places marked `sea` build there.
+ * The last place of the list wins where two touch. Heights are relative to the terrace of the zone. */
+export function islesBibleWorldZoneTileV1(world: Pick<IslesBibleWorldV1, "zones" | "rules">, zoneId: string, u: number, v: number, seed: number, onLand: boolean, tileMeters = 2): IslesWorldTileV1 | null {
+  const zone = world.zones[zoneId];
+  if (!zone) return null;
+  const x = (u + 0.5) * tileMeters, z = (v + 0.5) * tileMeters, list = compiled(zone);
+  for (let i = list.length - 1; i >= 0; i--) {
+    const item = list[i], dx = x - item.cx, dz = z - item.cz;
+    if (Math.abs(dx) > item.reach || Math.abs(dz) > item.reach || (!onLand && !item.place.sea)) continue;
+    const tile = islesBiblePlaceTileV1(item.place, dx * item.cos + dz * item.sin, -dx * item.sin + dz * item.cos, seed + i * 977, world.rules, tileMeters);
+    if (tile) return tile;
+  }
+  return null;
+}
+
+/** Radius in tiles the generator must keep as land (and hand to the zone) around the anchor: the furthest land place. */
+export function islesBibleZoneReachV1(zone: IslesBibleZoneV1, tileMeters = 2): number {
+  let reach = 0;
+  for (const place of zone.places) if (!place.sea) reach = Math.max(reach, Math.hypot(place.at[0], place.at[1]) + Math.hypot(place.size[0], place.size[1]) / 2);
+  return Math.ceil(reach / tileMeters);
+}
+
+/** The place of the Bible world under a world position in metres (for the HUD: its name and sub-zone), or null. */
+export function islesBiblePlaceAtV1(source: IslesArchipelagoSourceV1, world: Pick<IslesBibleWorldV1, "zones">, x: number, z: number): {zone: string; place: IslesBiblePlaceV1} | null {
+  for (const [id, zone] of Object.entries(world.zones)) {
+    const anchor = islesBibleAnchorV1(source, world, id);
+    if (!anchor) continue;
+    for (let i = zone.places.length - 1; i >= 0; i--) {
+      const place = zone.places[i], a = (place.angle ?? 0) * Math.PI / 180, dx = x - anchor.x - place.at[0], dz = z - anchor.z - place.at[1];
+      if (Math.abs(dx * Math.cos(a) + dz * Math.sin(a)) <= place.size[0] / 2 && Math.abs(-dx * Math.sin(a) + dz * Math.cos(a)) <= place.size[1] / 2) return {zone: id, place};
+    }
+  }
+  return null;
+}
+
+/** People tables of the Bible world by island and zone, ready to be merged into `people.islands.*.zones`. */
+export function islesBiblePeopleTablesV1(world: Pick<IslesBibleWorldV1, "zones">): Record<string, Record<string, IslesBiblePeopleV1>> {
+  const tables: Record<string, Record<string, IslesBiblePeopleV1>> = {};
+  for (const [id, zone] of Object.entries(world.zones)) if (zone.people) (tables[zone.island] ??= {})[id] = zone.people;
+  return tables;
+}
+
+/** Checks the Bible world against the archipelago data. Returns the list of problems, in French; empty when all holds:
+ * known zones and islands, valid shapes and sizes, unique ids, every place inside the lands of its island (or near its
+ * shore for a place at sea), no two places of an island overlapping, every path of a plan between known places. */
+export function islesBibleWorldValidateV1(source: IslesArchipelagoSourceV1, world: IslesBibleWorldV1, extraLands: IslesBibleLandV1[] = []): string[] {
+  const problems: string[] = [], lands = [...islesBibleLandsV1(source), ...extraLands], rules = world.rules, ids = new Set<string>();
+  const byIsland = new Map<string, {id: string; corners: Point[]}[]>();
+  for (const [zoneId, zone] of Object.entries(world.zones)) {
+    const anchor = islesBibleAnchorV1(source, world, zoneId);
+    if (!anchor) { problems.push(`${zoneId} : zone inconnue et sans ancre`); continue; }
+    if (anchor.island !== zone.island) problems.push(`${zoneId} : île ${zone.island} au lieu de ${anchor.island}`);
+    if (!lands.some(land => land.island === zone.island)) { problems.push(`${zoneId} : île ${zone.island} sans emprise`); continue; }
+    if (!zone.places.length) problems.push(`${zoneId} : aucun lieu`);
+    for (const place of zone.places) {
+      const tag = `${zoneId} ${place.id}`;
+      if (ids.has(place.id)) problems.push(`${tag} : identifiant en double`);
+      ids.add(place.id);
+      if (!SHAPES.includes(place.shape)) problems.push(`${tag} : forme inconnue ${place.shape}`);
+      if (!(place.size?.[0] > 0 && place.size?.[1] > 0)) { problems.push(`${tag} : taille invalide`); continue; }
+      if (place.tree && !TREES.includes(place.tree)) problems.push(`${tag} : arbre inconnu ${place.tree}`);
+      if (Math.hypot(place.at[0], place.at[1]) > rules.maxOffsetMeters) problems.push(`${tag} : à plus de ${rules.maxOffsetMeters} m de son ancre`);
+      const corners = islesBibleFootprintV1(place, anchor);
+      for (const [x, z] of corners) {
+        const d = islesBibleLandDistanceV1(lands, zone.island, x, z);
+        if (place.sea ? d < -rules.seaReachMeters : d < rules.shoreMarginMeters) { problems.push(`${tag} : hors de l’emprise de ${zone.island} (${Math.round(d)} m)`); break; }
+      }
+      if (!place.existing && place.shape !== "marker") { if (!byIsland.has(zone.island)) byIsland.set(zone.island, []); byIsland.get(zone.island)!.push({id: tag, corners}); }
+    }
+  }
+  for (const list of byIsland.values()) for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    const gap = islesBibleFootprintGapV1(list[i].corners, list[j].corners);
+    if (gap < rules.gapMeters) problems.push(`${list[i].id} et ${list[j].id} se chevauchent (${Math.round(gap)} m)`);
+  }
+  for (const [island, plan] of Object.entries(world.plans)) for (const [from, to, type] of plan.paths)
+    if (!ids.has(from) || !ids.has(to)) problems.push(`plan ${island} : chemin ${from} → ${to} (${type}) vers un lieu inconnu`);
+  return problems;
+}
+
+/** The archipelago data with Nihon added as island 15 (a copy: the JSON file is not touched). The `bonus` entry of the
+ * same id is dropped and the links of Nihon are appended. */
+export function islesBibleSourceWithNihonV1<S extends IslesArchipelagoSourceV1>(source: S, nihon: IslesBibleNihonV1): S {
+  const bonus = (source as unknown as {bonus?: {id: string}[]}).bonus;
+  return {...source, islands: [...source.islands.filter(island => island.id !== nihon.island.id), nihon.island],
+    links: [...source.links, ...nihon.links], ...(bonus ? {bonus: bonus.filter(item => item.id !== nihon.island.id)} : {})};
+}
+
+/** The living-world data with the relief and the island sheet of Nihon added (a copy). */
+export function islesBibleLivingWithNihonV1<L extends {relief: {islands: Record<string, unknown>}; islands: Record<string, unknown>}>(living: L, nihon: IslesBibleNihonV1): L {
+  return {...living, relief: {...living.relief, islands: {...living.relief.islands, [nihon.island.id]: nihon.living.relief}},
+    islands: {...living.islands, [nihon.island.id]: nihon.living.island}};
+}
+
+/** The Bible world and the zones of Nihon as one set of zones and plans. */
+export function islesBibleWorldWithNihonV1(world: IslesBibleWorldV1, nihon: IslesBibleNihonV1): IslesBibleWorldV1 {
+  return {...world, zones: {...world.zones, ...nihon.zones}, plans: {...world.plans, ...nihon.plans}};
+}

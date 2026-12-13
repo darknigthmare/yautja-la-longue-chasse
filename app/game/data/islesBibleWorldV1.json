@@ -1,0 +1,534 @@
+{
+ "version": 1,
+ "source": "docs/campagne/ISLES_ARCHIPEL_ZONES_20261128.md (sections 3 à 18), ISLES_MONDE_VIVANT_20261128.md (section 9) ; réponses du propriétaire du 13 décembre 2026 : 35 (zones génériques, toutes à la main), 42 (sous-zones vides, peuplées selon le lieu), 44 (plans détaillés de Solana, de Highland Isle et des îlots).",
+ "note": "Chaque zone a ses lieux : `at` = centre en mètres depuis l’ancre de la zone [est, sud] ; `size` = emprise en mètres [le long de l’angle, en travers] ; `angle` en degrés (0 = est, 90 = sud) ; `h` hauteur en mètres ; `sea` = bâti sur l’eau ; `existing` = déjà dessiné par le lieu nommé de la zone (repère seulement) ; `point` = interaction (lair, fragment, viewpoint, sabotage, cache, entrance, exchange, prime, transport, meat). Les hauteurs sont relatives à la terrasse de la zone. Lu par app/game/isles/islesBibleWorldZonesV1.ts.",
+ "rules": {
+  "seaReachMeters": 500, "shoreMarginMeters": 0, "gapMeters": 2, "maxOffsetMeters": 900, "gateMeters": 6,
+  "ruinGapShare": 0.3, "mastPadMeters": 8, "stackBaseMeters": 22, "stackShaftMeters": 8, "deckHeight": 1
+ },
+ "shapes": {
+  "block": {"label": "bâtiment plein de `h` mètres"},
+  "mast": {"label": "mât, antenne, grue ou statue : un pilier de `h` mètres au centre d’une dalle"},
+  "ruin": {"label": "murs en ruine de `h` mètres, troués, sol ouvert à l’intérieur, porte au sud"},
+  "court": {"label": "enceinte de `h` mètres avec une porte au sud, cour à l’intérieur"},
+  "pad": {"label": "sol plat du type `ground` (dalle, sable, boue, roche ; `bush`, `reed` ou `crop` : couvert bas)"},
+  "pool": {"label": "eau peu profonde (gué, mare, bassin)"},
+  "deep": {"label": "eau profonde (étang, piscine, bassin des chutes)"},
+  "grove": {"label": "bosquet : arbres du type `tree` à la densité `density`, dessinés avec la forme `flora`"},
+  "field": {"label": "champ en rangs droits"},
+  "deck": {"label": "ponton, quai sur pilotis ou viaduc : tablier à `h` mètres"},
+  "rows": {"label": "rangées de petits bâtiments `cell` séparés par des allées de `lane` mètres"},
+  "mound": {"label": "butte de roche (ou de glace si `ground` = snow) qui monte à `h` mètres"},
+  "stack": {"label": "cheminée d’usine : fût de `h` mètres sur un socle bâti"},
+  "scatter": {"label": "objets épars de `h` mètres (caisses, carcasses, étals) à la densité `density`"},
+  "terrace": {"label": "terrasses de culture : une marche de `step` mètres tous les `band` mètres, murets entre deux"},
+  "marker": {"label": "repère sans tuile : une entrée, une cache, un point de vue"}
+ },
+ "zones": {
+  "1N.1": {"island": "grayhaven", "role": "generic", "summary": "Plateau de lande au-dessus du cratère : une ferme morte, le relais radio du mur et le belvédère de 2003.", "props": ["pylônes électriques tombés", "panneaux de danger", "clôtures couchées"], "places": [
+   {"id": "1N.1-relais", "name": "Relais radio du mur", "sub": "Relais radio", "shape": "mast", "at": [0, -130], "size": [24, 24], "h": 45, "light": "beacon-red", "point": "sabotage", "who": "deux soldats de garde", "play": "Couper le relais retarde les renforts du mur."},
+   {"id": "1N.1-local", "name": "Local technique et groupe électrogène", "sub": "Relais radio", "shape": "block", "at": [26, -130], "size": [10, 8], "h": 4},
+   {"id": "1N.1-ferme", "name": "Ferme d’altitude abandonnée", "sub": "Plateau", "shape": "ruin", "at": [-150, 50], "size": [30, 20], "h": 5, "who": "cerfs et renards revenus", "play": "Arrivée discrète par le nord."},
+   {"id": "1N.1-etable", "name": "Étable effondrée", "sub": "Plateau", "shape": "ruin", "at": [-150, 84], "size": [22, 12], "h": 3},
+   {"id": "1N.1-pylones", "name": "Pylônes tombés de la route de crête", "sub": "Plateau", "shape": "scatter", "at": [-20, 170], "size": [140, 14], "h": 3, "angle": 20, "density": 0.2},
+   {"id": "1N.1-belvedere", "name": "Belvédère de 2003", "sub": "Belvédère", "shape": "pad", "at": [160, 80], "size": [40, 24], "ground": "road", "point": "viewpoint", "play": "La table d’orientation révèle la carte de l’île ; meilleure vue sur le cratère."}
+  ]},
+  "1N.4": {"island": "grayhaven", "role": "generic", "summary": "Ashgrove, ville évacuée en 2003 : immeubles éventrés, fête foraine rouillée, hôpital des charognards et bouche du métro noyé.", "props": ["voitures brûlées", "bus renversés", "enseignes de 2003"], "places": [
+   {"id": "1N.4-centre", "name": "Centre abandonné", "sub": "Centre abandonné", "shape": "rows", "at": [0, -20], "size": [156, 80], "h": 24, "cell": [28, 22], "lane": 12, "ground": "road", "who": "charognards", "play": "Planchers qui cèdent ; embuscades d’étage en étage."},
+   {"id": "1N.4-roue", "name": "Grande roue figée", "sub": "Parc abandonné", "shape": "mast", "at": [-190, -130], "size": [44, 44], "h": 40, "ground": "road", "point": "viewpoint", "who": "chiens errants", "play": "Repère de la ville ; épreuve d’escalade."},
+   {"id": "1N.4-autos", "name": "Autos tamponneuses et stands rouillés", "sub": "Parc abandonné", "shape": "scatter", "at": [-190, -80], "size": [60, 30], "h": 2, "density": 0.25, "ground": "road"},
+   {"id": "1N.4-abattoir", "name": "Abattoir", "sub": "Abattoir", "shape": "block", "at": [200, -110], "size": [60, 36], "h": 9, "point": "prime", "who": "chef des charognards", "play": "Combat dans le noir, sous les rails à crochets."},
+   {"id": "1N.4-atelier", "name": "Atelier abandonné", "sub": "Atelier abandonné", "shape": "block", "at": [200, 20], "size": [36, 24], "h": 7, "point": "cache", "who": "charognards (armurerie)", "play": "Source de composants."},
+   {"id": "1N.4-motel", "name": "Motel abandonné", "sub": "Motel abandonné", "shape": "block", "at": [-160, 60], "size": [90, 12], "h": 4, "who": "charognards (dortoir)", "play": "Approche chambre par chambre, par le toit plat."},
+   {"id": "1N.4-piscine", "name": "Piscine vide du motel", "sub": "Motel abandonné", "shape": "pad", "at": [-160, 84], "size": [20, 10], "h": -2, "ground": "road"},
+   {"id": "1N.4-hopital", "name": "Hôpital d’Ashgrove", "sub": "Hôpital d’Ashgrove", "shape": "block", "at": [20, 150], "size": [80, 50], "h": 18, "point": "cache", "who": "base des charognards", "play": "Archives de l’évacuation, à la morgue."},
+   {"id": "1N.4-tentes", "name": "Tentes militaires de l’évacuation", "sub": "Hôpital d’Ashgrove", "shape": "rows", "at": [120, 150], "size": [50, 30], "h": 2.5, "cell": [10, 6], "lane": 4, "ground": "mud"},
+   {"id": "1N.4-metro", "name": "Bouche du métro noyé", "sub": "Métro noyé", "shape": "pool", "at": [-60, 60], "size": [16, 10], "point": "entrance", "who": "charognards (planque)", "play": "Ligne inondée de 2003 : on y nage, l’eau révèle le camouflage."}
+  ]},
+  "1N.5": {"island": "grayhaven", "role": "generic", "summary": "Banlieue figée : maisons reprises par la végétation, école de 2003 et la station-service dont la cave est le repaire.", "props": ["voitures dans les allées", "jouets dans les jardins", "boîtes aux lettres"], "places": [
+   {"id": "1N.5-maisons", "name": "Quartier résidentiel", "sub": "Quartier résidentiel", "shape": "rows", "at": [-30, -60], "size": [182, 90], "h": 6, "cell": [14, 12], "lane": 14, "ground": "grass", "who": "chiens errants, charognards isolés", "play": "Chasse silencieuse de jardin en jardin, par les toits."},
+   {"id": "1N.5-ecole", "name": "École", "sub": "École et terrain de sport", "shape": "ruin", "at": [150, -40], "size": [60, 40], "h": 6, "point": "cache", "play": "Fragments de l’histoire de 2003 dans les classes."},
+   {"id": "1N.5-gymnase", "name": "Gymnase effondré", "sub": "École et terrain de sport", "shape": "ruin", "at": [150, 10], "size": [36, 24], "h": 8},
+   {"id": "1N.5-terrain", "name": "Terrain de sport", "sub": "École et terrain de sport", "shape": "pad", "at": [150, 70], "size": [80, 50], "ground": "bush"},
+   {"id": "1N.5-station", "name": "Station-service", "sub": "Station-service", "shape": "block", "at": [-40, 70], "size": [18, 12], "h": 4, "point": "lair", "play": "La cave est le repaire de l’île."},
+   {"id": "1N.5-auvent", "name": "Piste des pompes", "sub": "Station-service", "shape": "pad", "at": [-40, 92], "size": [30, 16], "ground": "road", "point": "entrance", "play": "Trappe de la boutique : descend à la cave."}
+  ]},
+  "1N.6": {"island": "grayhaven", "role": "generic", "summary": "Port d’Ashgrove : quais morts, grues tordues, un cargo échoué et le chalutier des pillards.", "props": ["conteneurs éventrés", "bittes d’amarrage", "filets pourris"], "places": [
+   {"id": "1N.6-quais", "name": "Quais", "sub": "Quais", "shape": "pad", "at": [0, -20], "size": [220, 26], "ground": "road", "who": "charognards", "play": "Arrivée par la mer, de nuit."},
+   {"id": "1N.6-grue-ouest", "name": "Grue tordue de l’ouest", "sub": "Quais", "shape": "mast", "at": [-70, 16], "size": [16, 16], "h": 38, "ground": "road", "point": "viewpoint"},
+   {"id": "1N.6-grue-est", "name": "Grue tordue de l’est", "sub": "Quais", "shape": "mast", "at": [70, 16], "size": [16, 16], "h": 34, "ground": "road"},
+   {"id": "1N.6-conteneurs", "name": "Conteneurs éventrés", "sub": "Quais", "shape": "scatter", "at": [0, 70], "size": [100, 60], "h": 2.6, "density": 0.3, "ground": "road"},
+   {"id": "1N.6-capitainerie", "name": "Capitainerie en ruine", "sub": "Quais", "shape": "ruin", "at": [130, 70], "size": [24, 16], "h": 7},
+   {"id": "1N.6-cargo", "name": "Cargo échoué", "sub": "Quais", "shape": "block", "at": [-40, -70], "size": [110, 22], "h": 14, "angle": 12, "sea": true},
+   {"id": "1N.6-chalutier", "name": "Chalutier des pillards", "sub": "Chalutier des pillards", "shape": "block", "at": [90, -60], "size": [30, 9], "h": 6, "sea": true, "point": "sabotage", "who": "charognards armés", "play": "Le couler coupe leur ravitaillement."}
+  ]},
+  "1S.1": {"island": "redmesa", "role": "generic", "summary": "Désert ouvert : la mesa du Chef et son antenne, le cimetière d’avions, une arche et une source dans les canyons.", "props": ["carcasses de voitures", "buissons secs", "crânes de bétail"], "places": [
+   {"id": "1S.1-antenne", "name": "Antenne de la mesa du Chef", "sub": "Mesa du Chef", "shape": "mast", "at": [0, -150], "size": [24, 24], "h": 50, "ground": "sand", "light": "beacon-red", "point": "viewpoint", "who": "un gardien armé", "play": "Révèle la carte."},
+   {"id": "1S.1-cabane", "name": "Cabane du gardien", "sub": "Mesa du Chef", "shape": "block", "at": [24, -150], "size": [8, 6], "h": 3},
+   {"id": "1S.1-avions", "name": "Cimetière d’avions", "sub": "Cimetière d’avions", "shape": "scatter", "at": [220, 60], "size": [200, 120], "h": 4, "density": 0.12, "ground": "sand", "point": "cache", "who": "ferrailleurs", "play": "Cache de prime sous les carlingues."},
+   {"id": "1S.1-arche", "name": "Arche de grès", "sub": "Canyons", "shape": "mound", "at": [-180, 40], "size": [40, 14], "h": 12, "angle": 35, "ground": "sand", "who": "puma, chevaux sauvages", "play": "Embuscades d’en haut ; épreuve du canyon."},
+   {"id": "1S.1-source", "name": "Source du canyon", "sub": "Canyons", "shape": "pool", "at": [-180, 90], "size": [14, 10]},
+   {"id": "1S.1-carcasses", "name": "Carcasses de la plaine", "sub": "Dunes et plaine", "shape": "scatter", "at": [0, 150], "size": [120, 60], "h": 1.5, "density": 0.04, "ground": "sand", "who": "coyotes, crotales", "play": "Aucun couvert : chasse de nuit."}
+  ]},
+  "1S.2": {"island": "redmesa", "role": "empty", "summary": "La Route 9 autour du motel : strip-club, repaire de bikers, parc de caravanes, relais routier et drive-in.", "props": ["panneaux de la Route 9", "carcasses de voitures", "motos", "néons"],
+   "people": {"day": {"routier": 3, "serveur": 1, "mecanicien": 1, "citadin": 1, "chien": 1}, "night": {"biker": 4, "routier": 1, "contrebandier": 1, "chien": 1}, "perCell": 0.6}, "places": [
+   {"id": "1S.2-station", "name": "Station-service", "sub": "Station-service", "shape": "marker", "at": [60, 20], "size": [20, 20], "existing": true, "light": "neon", "who": "pompiste (civil), routiers", "play": "L’explosion de la citerne alerte toute la route."},
+   {"id": "1S.2-motel", "name": "Motel au néon", "sub": "Motel au néon", "shape": "marker", "at": [-40, 0], "size": [20, 20], "existing": true, "light": "neon", "point": "prime", "who": "clients (civils), un trafiquant", "play": "Cible isolée dans une chambre."},
+   {"id": "1S.2-strip", "name": "Strip-club « La Table rouge »", "sub": "Strip-club", "shape": "block", "at": [0, -330], "size": [36, 24], "h": 6, "light": "neon", "point": "prime", "who": "videurs armés, clients (civils)", "play": "Rendez-vous de la prime « Lourd » ; réserve en sous-sol."},
+   {"id": "1S.2-strip-parking", "name": "Parking du strip-club", "sub": "Strip-club", "shape": "pad", "at": [0, -296], "size": [50, 30], "ground": "road"},
+   {"id": "1S.2-bikers-cour", "name": "Cour fermée des bikers", "sub": "Repaire de bikers", "shape": "court", "at": [330, 40], "size": [60, 44], "h": 3, "ground": "sand", "who": "bikers armés", "play": "Gros combat ; les motos poursuivent."},
+   {"id": "1S.2-bikers-bar", "name": "Bar et atelier de motos", "sub": "Repaire de bikers", "shape": "block", "at": [330, -4], "size": [40, 20], "h": 5, "light": "neon"},
+   {"id": "1S.2-caravanes", "name": "Parc de caravanes", "sub": "Parc de caravanes", "shape": "rows", "at": [-340, 60], "size": [82, 44], "h": 3, "cell": [10, 4], "lane": 8, "ground": "sand", "who": "civils, deux dealers, chiens attachés", "play": "Les chiens aboient : alerte de voisinage."},
+   {"id": "1S.2-relais", "name": "Relais routier", "sub": "Relais routier et drive-in", "shape": "pad", "at": [40, 340], "size": [120, 60], "ground": "road", "light": "lamps", "point": "transport", "who": "routiers (civils)", "play": "Les camions en marche servent de transport."},
+   {"id": "1S.2-ecran", "name": "Écran géant du drive-in", "sub": "Relais routier et drive-in", "shape": "block", "at": [40, 390], "size": [30, 4], "h": 14, "light": "screen", "point": "viewpoint"}
+  ]},
+  "1S.3": {"island": "redmesa", "role": "generic", "summary": "Dustwater, ville de l’Ouest : rue principale à toits plats, bureau du shérif, gare de minerai, cité ouvrière et ville fantôme.", "props": ["abreuvoirs", "tonneaux", "chariots", "wagons de minerai"], "places": [
+   {"id": "1S.3-rue", "name": "Rue principale", "sub": "Rue principale", "shape": "rows", "at": [0, 0], "size": [184, 40], "h": 7, "cell": [16, 14], "lane": 12, "ground": "sand", "light": "lamps", "who": "civils, adjoints", "play": "Toits plats reliés, balcons : terrain urbain bas et horizontal."},
+   {"id": "1S.3-eglise", "name": "Église en bois", "sub": "Rue principale", "shape": "block", "at": [120, 0], "size": [12, 20], "h": 10},
+   {"id": "1S.3-sherif", "name": "Bureau du shérif", "sub": "Bureau du shérif", "shape": "block", "at": [-120, 0], "size": [16, 12], "h": 5, "light": "lamps", "who": "shérif et adjoints", "play": "Libérer ou non un prisonnier."},
+   {"id": "1S.3-gare", "name": "Quai de la gare de minerai", "sub": "Gare de minerai", "shape": "pad", "at": [0, -90], "size": [120, 10], "ground": "road", "who": "mineurs (civils), milice"},
+   {"id": "1S.3-chateau-eau", "name": "Château d’eau", "sub": "Gare de minerai", "shape": "mast", "at": [80, -90], "size": [14, 14], "h": 14, "ground": "sand", "point": "viewpoint"},
+   {"id": "1S.3-cite", "name": "Cité ouvrière", "sub": "Cité ouvrière", "shape": "rows", "at": [-20, 110], "size": [132, 56], "h": 3.5, "cell": [20, 8], "lane": 8, "ground": "sand", "who": "mineurs (civils)", "play": "Zone presque entièrement civile."},
+   {"id": "1S.3-fantome", "name": "Ville fantôme", "sub": "Ville fantôme", "shape": "ruin", "at": [260, 120], "size": [90, 50], "h": 5, "ground": "sand", "point": "cache", "who": "trafiquants", "play": "Cache d’armes dans les charpentes ; la mine d’argent est murée."}
+  ]},
+  "1S.6": {"island": "redmesa", "role": "empty", "summary": "Rien ne se voit en surface : un chevalement, une dalle blindée, une grille d’aération et un éboulis. Tout est dessous.", "props": ["wagonnets rouillés", "panneaux « terrain privé »", "fûts vides"],
+   "people": {"day": {"chasseur": 1, "argos": 1}, "night": {"argos": 2}, "perCell": 0.2}, "places": [
+   {"id": "1S.6-puits", "name": "Vieux puits de mine", "sub": "Grotte cachée", "shape": "marker", "at": [31, 26], "size": [6, 6], "existing": true, "point": "entrance", "play": "Descend aux sous-sols de Redmesa ; c’est aussi la sortie."},
+   {"id": "1S.6-chevalement", "name": "Chevalement du puits", "sub": "Grotte cachée", "shape": "mast", "at": [31, 4], "size": [12, 12], "h": 12, "ground": "sand"},
+   {"id": "1S.6-eboulis", "name": "Éboulis du canyon", "sub": "Grotte cachée", "shape": "marker", "at": [-45, -21], "size": [6, 6], "existing": true, "point": "lair", "who": "puma à l’entrée", "play": "Derrière l’éboulis : la grotte cachée, repaire de l’île."},
+   {"id": "1S.6-rochers", "name": "Chaos de rochers de l’éboulis", "sub": "Grotte cachée", "shape": "mound", "at": [-78, -30], "size": [30, 20], "h": 6, "ground": "sand"},
+   {"id": "1S.6-bunker", "name": "Dalle blindée du vieux bunker", "sub": "Vieux bunker souterrain", "shape": "pad", "at": [150, -90], "size": [8, 8], "ground": "road", "point": "entrance", "who": "un ermite armé", "play": "Abri de la guerre froide : fragment de l’autel dans la salle des cartes."},
+   {"id": "1S.6-ermite", "name": "Cabane de l’ermite", "sub": "Vieux bunker souterrain", "shape": "block", "at": [170, -90], "size": [6, 5], "h": 3},
+   {"id": "1S.6-aeration", "name": "Grille d’aération de l’installation", "sub": "Installation souterraine", "shape": "pad", "at": [-160, 120], "size": [12, 12], "ground": "road", "point": "entrance", "who": "ARGOS", "play": "Gaine technique vers le laboratoire relié à la zone militaire."},
+   {"id": "1S.6-baraque", "name": "Baraque de chantier abandonnée", "sub": "Installation souterraine", "shape": "ruin", "at": [-190, 120], "size": [12, 8], "h": 3, "ground": "sand"}
+  ]},
+  "2.3": {"island": "hollowpine", "role": "generic", "summary": "Maple Hollow résidentiel : deux rangs de pavillons à porche, une impasse, des garages et la pelouse commune.", "props": ["clôtures blanches", "boîtes aux lettres", "vélos", "tondeuses"], "places": [
+   {"id": "2.3-nord", "name": "Pavillons de Maple Street", "sub": "Quartier pavillonnaire", "shape": "rows", "at": [0, -70], "size": [224, 40], "h": 7, "cell": [14, 12], "lane": 16, "light": "windows", "who": "familles (civils), chiens de jardin", "play": "Terrain de test du code ; les chiens aboient la nuit."},
+   {"id": "2.3-sud", "name": "Pavillons d’Elm Court", "sub": "Maisons visitables", "shape": "rows", "at": [0, 60], "size": [224, 40], "h": 7, "cell": [14, 12], "lane": 16, "light": "windows", "who": "habitants ; parfois un voisin armé chez lui", "play": "Cambriolage armé (événement)."},
+   {"id": "2.3-garages", "name": "Garages", "sub": "Garages", "shape": "rows", "at": [150, -6], "size": [63, 7], "h": 3.2, "cell": [7, 7], "lane": 1, "point": "prime", "who": "un receleur dans l’un d’eux", "play": "Planque d’une prime."},
+   {"id": "2.3-pelouse", "name": "Pelouse commune", "sub": "Quartier pavillonnaire", "shape": "grove", "at": [-40, -6], "size": [80, 30], "tree": "tree", "flora": "maple", "density": 0.08}
+  ]},
+  "2.4": {"island": "hollowpine", "role": "generic", "summary": "Petite ville de Maple Hollow : Main Street et ses enseignes, le commissariat et ses cellules, la prison du comté ; la prison fédérale est hors de la ville.", "props": ["bancs", "drapeaux", "horloge de la place"], "places": [
+   {"id": "2.4-main", "name": "Main Street", "sub": "Centre-ville", "shape": "rows", "at": [0, 0], "size": [236, 40], "h": 9, "cell": [20, 14], "lane": 12, "ground": "road", "light": "lamps", "who": "civils, police du comté", "play": "Petite ville tranquille ; peu de proies."},
+   {"id": "2.4-diner", "name": "Diner ouvert jour et nuit", "sub": "Centre-ville", "shape": "block", "at": [-150, 0], "size": [20, 10], "h": 4.5, "light": "neon"},
+   {"id": "2.4-cinema", "name": "Cinéma ancien", "sub": "Centre-ville", "shape": "block", "at": [150, 0], "size": [24, 30], "h": 11, "light": "marquee"},
+   {"id": "2.4-pompiers", "name": "Caserne de pompiers", "sub": "Centre-ville", "shape": "block", "at": [-90, 60], "size": [26, 20], "h": 9},
+   {"id": "2.4-bibliotheque", "name": "Bibliothèque", "sub": "Centre-ville", "shape": "block", "at": [-40, 60], "size": [30, 22], "h": 8},
+   {"id": "2.4-banque", "name": "Banque", "sub": "Centre-ville", "shape": "block", "at": [10, 60], "size": [18, 16], "h": 8},
+   {"id": "2.4-commissariat", "name": "Commissariat", "sub": "Commissariat et cellules", "shape": "block", "at": [70, 60], "size": [30, 20], "h": 7, "light": "lamps", "point": "entrance", "who": "policiers, détenus désarmés (interdits)", "play": "Cellules de garde à vue au sous-sol."},
+   {"id": "2.4-prison-comte", "name": "Cour de la prison du comté", "sub": "Prison du comté", "shape": "court", "at": [0, -110], "size": [70, 50], "h": 5, "ground": "road", "light": "searchlight", "who": "gardiens armés, détenus (interdits)", "play": "Évasion (événement)."},
+   {"id": "2.4-prison-bloc", "name": "Bâtiment bas de la prison du comté", "sub": "Prison du comté", "shape": "block", "at": [70, -110], "size": [50, 24], "h": 6},
+   {"id": "2.4-federale", "name": "Enceinte de la prison fédérale", "sub": "Prison fédérale", "shape": "court", "at": [520, -260], "size": [160, 120], "h": 6, "ground": "road", "light": "searchlight", "who": "gardiens armés, détenus (interdits, sauf mutins armés)", "play": "Mutinerie ; cible retenue à l’isolement."},
+   {"id": "2.4-federale-mirador", "name": "Mirador de la prison fédérale", "sub": "Prison fédérale", "shape": "mast", "at": [520, -340], "size": [10, 10], "h": 14, "ground": "road", "light": "searchlight"}
+  ]},
+  "2.6": {"island": "hollowpine", "role": "empty", "note": "L’ancre de 2.6 dans islesArchipelagoV1.json ([4.75, 4.55]) tombe en mer, 500 m au sud du contour de Hollowpine : c’est pourquoi la sous-zone était vide. Le parc est dessiné 700 m au nord de l’ancre ; à l’étape B, déplacer l’ancre en [4.75, 4.375] et retirer 700 m aux décalages.", "summary": "Le parc de Maple Hollow : étang, kiosque, terrain de baseball de quartier, érables et la gare basse du téléphérique du mont Hollow.", "props": ["bancs", "panneaux de randonnée", "poubelles", "lampadaires"],
+   "people": {"day": {"randonneur": 2, "joggeur": 2, "citadin": 2, "jardinier": 1, "musicien": 1}, "night": {"contrebandier": 2}, "perCell": 0.5}, "places": [
+   {"id": "2.6-etang", "name": "Étang", "sub": "Parc", "shape": "deep", "at": [-70, -680], "size": [60, 40], "who": "canards", "play": "L’eau révèle le camouflage."},
+   {"id": "2.6-kiosque", "name": "Kiosque à musique", "sub": "Parc", "shape": "block", "at": [0, -660], "size": [8, 8], "h": 4, "light": "lamps", "point": "exchange", "who": "promeneurs (civils) ; dealers la nuit", "play": "Seul lieu de Maple Hollow où une proie armée vient de nuit."},
+   {"id": "2.6-jeux", "name": "Aire de jeux", "sub": "Parc", "shape": "scatter", "at": [50, -630], "size": [24, 18], "h": 1.5, "density": 0.2, "ground": "sand", "who": "familles (interdites)", "play": "Zone interdite au combat de jour."},
+   {"id": "2.6-baseball", "name": "Terrain de baseball de quartier", "sub": "Parc", "shape": "pad", "at": [110, -740], "size": [70, 70], "ground": "sand"},
+   {"id": "2.6-erables", "name": "Bosquet d’érables", "sub": "Parc", "shape": "grove", "at": [-80, -770], "size": [90, 60], "tree": "tree", "flora": "maple", "density": 0.22, "who": "cerfs à l’aube, écureuils", "play": "Couvert par les troncs et les couronnes."},
+   {"id": "2.6-gare", "name": "Gare basse du téléphérique", "sub": "Parc", "shape": "block", "at": [20, -810], "size": [20, 14], "h": 8, "light": "lamps", "point": "transport", "play": "Départ du téléphérique K1 vers la montagne et le lac."},
+   {"id": "2.6-pylone", "name": "Premier pylône du téléphérique", "sub": "Parc", "shape": "mast", "at": [20, -870], "size": [10, 10], "h": 18, "light": "beacon-red"}
+  ]},
+  "3.1": {"island": "ember", "role": "generic", "summary": "Le volcan : le radar du cordon sur la lèvre du cratère, les coulées figées et le camp des pilleurs d’obsidienne ; le sommet reste libre.", "props": ["blocs d’obsidienne", "capteurs sismiques", "panneaux de danger"], "places": [
+   {"id": "3.1-radar", "name": "Radar du cordon", "sub": "Cratère", "shape": "mast", "at": [-260, -200], "size": [20, 20], "h": 22, "ground": "rock", "light": "beacon-red", "point": "sabotage", "who": "gardes du radar", "play": "Sabotage du radar (I-MP-06)."},
+   {"id": "3.1-abri", "name": "Abri des gardes", "sub": "Cratère", "shape": "block", "at": [-234, -200], "size": [10, 8], "h": 3.5},
+   {"id": "3.1-levre", "name": "Belvédère de la lèvre", "sub": "Cratère", "shape": "pad", "at": [-300, -120], "size": [30, 16], "ground": "rock", "point": "viewpoint", "play": "Le lac de lave en contrebas ; vue sur tout l’archipel."},
+   {"id": "3.1-coulee", "name": "Coulée figée de l’ouest", "sub": "Coulées", "shape": "pad", "at": [-380, 120], "size": [200, 60], "angle": 30, "ground": "rock", "light": "glow", "play": "Le sol chaud brouille le thermique."},
+   {"id": "3.1-fumerolles", "name": "Champ de fumerolles", "sub": "Coulées", "shape": "scatter", "at": [-200, 300], "size": [80, 50], "h": 2, "density": 0.08, "ground": "rock"},
+   {"id": "3.1-pilleurs", "name": "Camp des pilleurs d’obsidienne", "sub": "Coulées", "shape": "rows", "at": [-330, 320], "size": [36, 26], "h": 2.5, "cell": [6, 6], "lane": 4, "ground": "rock", "who": "pilleurs d’obsidienne", "play": "Proies armées, loin de tout témoin."},
+   {"id": "3.1-tunnel", "name": "Tunnel de lave sauvage", "sub": "Grottes et tunnels de lave", "shape": "marker", "at": [0, 260], "size": [6, 6], "existing": true, "point": "entrance", "play": "Entrée sauvage des tunnels de lave, sur le flanc sud."}
+  ]},
+  "4.1": {"island": "calder", "role": "generic", "summary": "Downtown : la tour Hale, la banque et sa chambre forte, la tour du penthouse, la gare routière et la bibliothèque moderne.", "props": ["taxis", "kiosques à journaux", "food trucks"], "places": [
+   {"id": "4.1-hale", "name": "Tour Hale", "sub": "Gratte-ciel", "shape": "block", "at": [60, 0], "size": [44, 44], "h": 310, "light": "tower-top", "point": "viewpoint", "who": "sécurité privée, employés (civils)", "play": "Repère de l’île ; chasse de toit en toit au grappin."},
+   {"id": "4.1-parvis", "name": "Parvis de la tour Hale", "sub": "Gratte-ciel", "shape": "pad", "at": [12, 0], "size": [40, 44], "ground": "road", "light": "lamps"},
+   {"id": "4.1-banque", "name": "Banque centrale de Calder", "sub": "Banque et chambre forte", "shape": "block", "at": [-90, -70], "size": [50, 36], "h": 24, "light": "windows", "point": "entrance", "who": "sécurité ; braqueurs pendant l’événement", "play": "Salle des coffres au sous-sol ; événement « braquage en cours »."},
+   {"id": "4.1-penthouse", "name": "Tour du penthouse", "sub": "Penthouse", "shape": "block", "at": [-90, 70], "size": [36, 36], "h": 180, "light": "tower-top", "point": "prime", "who": "chef de cartel et ses gardes", "play": "Appartement-terrasse, piscine et héliport : arrivée par le toit."},
+   {"id": "4.1-gare-routiere", "name": "Gare routière", "sub": "Gratte-ciel", "shape": "pad", "at": [60, 110], "size": [90, 50], "ground": "road", "light": "lamps", "point": "transport"},
+   {"id": "4.1-bibliotheque", "name": "Bibliothèque moderne", "sub": "Gratte-ciel", "shape": "block", "at": [70, -100], "size": [60, 40], "h": 18, "light": "windows"}
+  ]},
+  "4.2": {"island": "calder", "role": "generic", "summary": "Old Harbor : entrepôts de brique des Docks, marché aux poissons, musée maritime et le complexe de viande.", "props": ["casiers à homards", "palettes", "chariots à glace"], "places": [
+   {"id": "4.2-entrepots", "name": "Entrepôts de brique", "sub": "Quais et entrepôts de brique", "shape": "rows", "at": [0, -60], "size": [174, 54], "h": 12, "cell": [36, 22], "lane": 10, "ground": "road", "who": "les Docks", "play": "Caves et tunnels de contrebande."},
+   {"id": "4.2-marche", "name": "Marché aux poissons", "sub": "Quais et entrepôts de brique", "shape": "block", "at": [-60, 30], "size": [70, 30], "h": 8, "light": "lamps"},
+   {"id": "4.2-pub", "name": "Pub des Docks", "sub": "Quais et entrepôts de brique", "shape": "block", "at": [0, 30], "size": [16, 12], "h": 9, "light": "neon"},
+   {"id": "4.2-musee", "name": "Musée maritime", "sub": "Quais et entrepôts de brique", "shape": "block", "at": [60, 30], "size": [50, 30], "h": 14},
+   {"id": "4.2-viande", "name": "Complexe de viande", "sub": "Complexe de viande", "shape": "block", "at": [-40, 120], "size": [90, 60], "h": 12, "point": "meat", "who": "bouchers (civils), gardes", "play": "Source de viande du chasseur ; l’OWLF peut y tendre un piège."},
+   {"id": "4.2-chargement", "name": "Quai de chargement", "sub": "Complexe de viande", "shape": "pad", "at": [50, 120], "size": [70, 24], "ground": "road", "light": "lamps"},
+   {"id": "4.2-cave", "name": "Cave de contrebande", "sub": "Quais et entrepôts de brique", "shape": "marker", "at": [100, -20], "size": [6, 6], "point": "entrance"}
+  ]},
+  "4.3": {"island": "calder", "role": "generic", "summary": "Midtown : Lumen Square et ses écrans, la gare centrale sous la Calder Arena, un square et le commissariat.", "props": ["écrans géants", "bornes de taxi", "stands de hot-dogs"], "places": [
+   {"id": "4.3-lumen", "name": "Lumen Square", "sub": "Centre et petit parc", "shape": "pad", "at": [-70, -60], "size": [90, 70], "ground": "road", "light": "screen", "who": "foule (civils), police", "play": "Presque impossible de jour."},
+   {"id": "4.3-arena", "name": "Gare centrale et Calder Arena", "sub": "Calder Arena", "shape": "block", "at": [90, -80], "size": [130, 70], "h": 36, "light": "windows", "point": "transport", "who": "public (civil)", "play": "Passerelles techniques au-dessus de la glace."},
+   {"id": "4.3-square", "name": "Square arboré", "sub": "Centre et petit parc", "shape": "grove", "at": [-70, 60], "size": [50, 50], "tree": "tree", "flora": "maple", "density": 0.25},
+   {"id": "4.3-commissariat", "name": "Commissariat de Midtown", "sub": "Centre et petit parc", "shape": "block", "at": [80, 60], "size": [30, 24], "h": 12, "light": "lamps"}
+  ]},
+  "4.5": {"island": "calder", "role": "generic", "summary": "Uptown : le musée d’histoire, l’université et son campanile, des immeubles d’appartements à escaliers de secours.", "props": ["statues", "arceaux à vélos", "bancs"], "places": [
+   {"id": "4.5-musee", "name": "Musée d’histoire", "sub": "Immeubles et musées", "shape": "block", "at": [-80, -70], "size": [90, 50], "h": 20, "who": "sécurité, civils", "play": "Fermé la nuit."},
+   {"id": "4.5-universite", "name": "Université de Calder", "sub": "Immeubles et musées", "shape": "rows", "at": [90, -60], "size": [120, 80], "h": 16, "cell": [50, 30], "lane": 20},
+   {"id": "4.5-campanile", "name": "Campanile de l’université", "sub": "Immeubles et musées", "shape": "mast", "at": [90, 10], "size": [14, 14], "h": 48, "ground": "road", "light": "floodlit", "point": "viewpoint"},
+   {"id": "4.5-appartements", "name": "Immeubles d’appartements", "sub": "Appartements visitables", "shape": "rows", "at": [-60, 80], "size": [130, 54], "h": 30, "cell": [30, 22], "lane": 10, "ground": "road", "light": "windows", "point": "prime", "who": "habitants (civils) ; une cible", "play": "Approche par l’escalier de secours."}
+  ]},
+  "4.6": {"island": "calder", "role": "generic", "summary": "The Heights : immeubles de brique aux toits continus, terrains de basket, la tour du gang, le ring en sous-sol et le toit-refuge.", "props": ["paniers de basket", "bouches d’incendie", "fresques"], "places": [
+   {"id": "4.6-basket", "name": "Terrains de basket", "sub": "Immeubles de brique", "shape": "pad", "at": [-70, -60], "size": [60, 34], "ground": "road", "light": "lamps", "who": "les Hauteurs"},
+   {"id": "4.6-epiceries", "name": "Rangée d’épiceries", "sub": "Immeubles de brique", "shape": "rows", "at": [-60, 0], "size": [98, 14], "h": 6, "cell": [12, 14], "lane": 2, "light": "neon"},
+   {"id": "4.6-tour-gang", "name": "Tour du gang", "sub": "Tour du gang vaudou", "shape": "block", "at": [80, -70], "size": [30, 30], "h": 66, "light": "windows", "who": "gang armé", "play": "Montée étage par étage ; étages piégés."},
+   {"id": "4.6-ring", "name": "Salle du ring", "sub": "Ring de boxe", "shape": "block", "at": [80, 20], "size": [40, 28], "h": 8, "point": "entrance", "who": "organisateurs armés, public (civil)", "play": "Sauver un jeune Yautja forcé de combattre ; le public est interdit."},
+   {"id": "4.6-refuge", "name": "Immeuble du toit-refuge", "sub": "Immeubles de brique", "shape": "block", "at": [-60, 70], "size": [26, 20], "h": 30, "point": "lair", "play": "Le toit-refuge de The Heights."},
+   {"id": "4.6-viaduc", "name": "Viaduc du métro aérien", "sub": "Immeubles de brique", "shape": "deck", "at": [0, 130], "size": [260, 8], "h": 9}
+  ]},
+  "4.7": {"island": "calder", "role": "generic", "summary": "Little Harbor : le marché de nuit et ses lanternes, un temple, le repaire fortifié du cartel et la rue qu’il barre.", "props": ["lanternes", "étals", "scooters", "caisses de fruits"], "places": [
+   {"id": "4.7-marche", "name": "Marché de nuit", "sub": "Marchés de nuit", "shape": "scatter", "at": [90, -60], "size": [110, 40], "h": 2.5, "density": 0.2, "ground": "road", "light": "lanterns", "who": "civils, petit crime", "play": "Foule dense la nuit ; enseignes à escalader."},
+   {"id": "4.7-temple", "name": "Temple", "sub": "Marchés de nuit", "shape": "block", "at": [60, 10], "size": [26, 30], "h": 12, "light": "lanterns"},
+   {"id": "4.7-the", "name": "Salon de thé", "sub": "Marchés de nuit", "shape": "block", "at": [110, 10], "size": [20, 14], "h": 7, "light": "lanterns"},
+   {"id": "4.7-cartel", "name": "Repaire du cartel", "sub": "Repaire du cartel", "shape": "block", "at": [160, 90], "size": [40, 34], "h": 30, "who": "cartel", "play": "Assaut ; otages possibles ; laboratoire et toit gardé."},
+   {"id": "4.7-barrages", "name": "Rue tenue par le cartel", "sub": "Rue tenue par le cartel", "shape": "scatter", "at": [70, 90], "size": [120, 10], "h": 1.5, "density": 0.3, "ground": "road", "who": "guetteurs aux fenêtres", "play": "Traversée par les toits."}
+  ]},
+  "4.8": {"island": "calder", "role": "generic", "summary": "Riverside : l’autoroute surélevée, la boîte de nuit de l’usine, les lofts, la ruelle sombre, le motel et le chantier.", "props": ["bennes", "cônes de chantier", "graffitis"], "places": [
+   {"id": "4.8-autoroute", "name": "Autoroute surélevée", "sub": "Lofts et boîtes de nuit", "shape": "deck", "at": [0, -120], "size": [400, 28], "h": 9, "light": "lamps", "play": "Passage dessous, sans témoin."},
+   {"id": "4.8-boite", "name": "Boîte de nuit de l’usine", "sub": "Lofts et boîtes de nuit", "shape": "block", "at": [-110, -40], "size": [70, 44], "h": 14, "light": "neon", "who": "gangs la nuit"},
+   {"id": "4.8-lofts", "name": "Lofts", "sub": "Lofts et boîtes de nuit", "shape": "rows", "at": [110, -40], "size": [110, 54], "h": 15, "cell": [30, 22], "lane": 10, "ground": "road", "light": "windows"},
+   {"id": "4.8-ruelle", "name": "Ruelle sombre", "sub": "Ruelle sombre", "shape": "scatter", "at": [-110, 30], "size": [60, 6], "h": 1.5, "density": 0.2, "ground": "road", "point": "exchange", "who": "dealers, acheteurs", "play": "Événement « vente d’armes »."},
+   {"id": "4.8-motel", "name": "Motel sous l’autoroute", "sub": "Motel", "shape": "block", "at": [110, -90], "size": [70, 12], "h": 4, "light": "neon", "point": "prime", "who": "clients (civils), un indicateur", "play": "Cible dans une chambre."},
+   {"id": "4.8-chantier", "name": "Immeuble en construction", "sub": "Chantier", "shape": "ruin", "at": [80, 80], "size": [50, 50], "h": 30, "ground": "mud", "who": "ouvriers (civils) le jour ; gang la nuit", "play": "Combat sur les poutres."},
+   {"id": "4.8-grue", "name": "Grue du chantier", "sub": "Chantier", "shape": "mast", "at": [130, 80], "size": [14, 14], "h": 45, "ground": "mud", "light": "beacon-red"}
+  ]},
+  "4.10": {"island": "calder", "role": "generic", "summary": "Le dessous de Calder, vu d’en haut : la bouche d’égout, la rampe du parking souterrain, la trémie du tunnel routier et le dépôt du métro.", "props": ["plaques d’égout", "barrières de péage", "caddies"], "places": [
+   {"id": "4.10-egout", "name": "Bouche d’égout du collecteur", "sub": "Souterrains", "shape": "pad", "at": [0, 0], "size": [8, 8], "ground": "road", "point": "entrance", "who": "sans-abri (civils), contrebandiers", "play": "Réseau complet sous la ville."},
+   {"id": "4.10-parking", "name": "Rampe du parking souterrain", "sub": "Souterrains", "shape": "pad", "at": [-70, -40], "size": [40, 12], "h": -1, "ground": "road", "point": "entrance"},
+   {"id": "4.10-tremie", "name": "Trémie du tunnel routier", "sub": "Souterrains", "shape": "pad", "at": [80, -50], "size": [60, 16], "h": -1.5, "ground": "road", "light": "lamps", "point": "entrance"},
+   {"id": "4.10-depot", "name": "Dépôt du métro", "sub": "Métro", "shape": "block", "at": [0, 80], "size": [120, 40], "h": 9, "point": "entrance", "who": "usagers (civils), police", "play": "Événements « attaque de punks » et « prise d’otages »."},
+   {"id": "4.10-voies", "name": "Faisceau de voies du dépôt", "sub": "Métro", "shape": "pad", "at": [0, 124], "size": [140, 24], "ground": "rail"},
+   {"id": "4.10-gare-sud", "name": "Gare routière du sud", "sub": "Métro", "shape": "pad", "at": [-100, 20], "size": [50, 40], "ground": "road", "light": "lamps", "point": "transport"}
+  ]},
+  "5.1": {"island": "steelwater", "role": "generic", "summary": "Zone des entrepôts : l’entrepôt 1 en chantier, l’entrepôt 2 et ses rayonnages, la plateforme logistique et ses quais à camions.", "props": ["chariots élévateurs", "palettes", "bennes"], "places": [
+   {"id": "5.1-chantier", "name": "Entrepôt 1 (en chantier)", "sub": "Entrepôt 1 (en chantier)", "shape": "ruin", "at": [-120, -60], "size": [90, 50], "h": 12, "ground": "mud", "who": "ouvriers (civils) le jour ; trafiquants la nuit", "play": "Combat en hauteur, sur les poutres."},
+   {"id": "5.1-bungalows", "name": "Bungalows de chantier", "sub": "Entrepôt 1 (en chantier)", "shape": "rows", "at": [-120, -110], "size": [50, 14], "h": 3, "cell": [10, 4], "lane": 6, "ground": "mud"},
+   {"id": "5.1-stockage", "name": "Entrepôt 2 (stockage)", "sub": "Entrepôt 2 (stockage)", "shape": "block", "at": [20, -60], "size": [100, 60], "h": 12, "point": "cache", "who": "caristes (civils), receleurs", "play": "Cache d’armes ; labyrinthe de palettes."},
+   {"id": "5.1-logistique", "name": "Plateforme logistique", "sub": "Grande distribution", "shape": "block", "at": [-20, 70], "size": [140, 70], "h": 10, "light": "lamps", "who": "chauffeurs (civils), vigiles"},
+   {"id": "5.1-quais", "name": "Quais à camions", "sub": "Grande distribution", "shape": "pad", "at": [-20, 124], "size": [140, 24], "ground": "road", "light": "lamps", "point": "transport"}
+  ]},
+  "5.3": {"island": "steelwater", "role": "generic", "summary": "Quartier des usines : l’usine de viande, la chaîne automobile, l’usine de camions et la centrale, sous deux cheminées de 120 m.", "props": ["citernes", "chariots élévateurs", "bobines d’acier"], "places": [
+   {"id": "5.3-viande", "name": "Usine de viande", "sub": "Usine de viande", "shape": "block", "at": [-130, -110], "size": [110, 60], "h": 12, "point": "meat", "who": "ouvriers (civils), gardes", "play": "Source de viande ; le froid trahit moins la chaleur."},
+   {"id": "5.3-auto", "name": "Chaîne automobile", "sub": "Chaîne automobile", "shape": "block", "at": [90, -110], "size": [180, 70], "h": 14, "light": "windows", "who": "ouvriers (civils), sécurité privée", "play": "Convoyeurs en marche."},
+   {"id": "5.3-parc-neuf", "name": "Parc de voitures neuves", "sub": "Chaîne automobile", "shape": "scatter", "at": [90, -30], "size": [100, 60], "h": 1.5, "density": 0.35, "ground": "road", "light": "lamps"},
+   {"id": "5.3-camions", "name": "Usine de camions", "sub": "Usine de camions", "shape": "block", "at": [-130, 80], "size": [120, 60], "h": 16, "point": "transport", "who": "ouvriers (civils), un passeur", "play": "Suivre un camion jusqu’à sa livraison."},
+   {"id": "5.3-centrale", "name": "Centrale électrique", "sub": "Centrale électrique", "shape": "block", "at": [70, 90], "size": [70, 50], "h": 20, "light": "windows", "point": "sabotage", "who": "techniciens (civils), gardes", "play": "Couper le courant de l’île."},
+   {"id": "5.3-refroidissement", "name": "Tour de refroidissement", "sub": "Centrale électrique", "shape": "block", "at": [150, 90], "size": [40, 40], "h": 60},
+   {"id": "5.3-cheminee-grande", "name": "La Grande, cheminée de la centrale", "sub": "Centrale électrique", "shape": "stack", "at": [40, 150], "size": [30, 30], "h": 120, "light": "stack", "point": "viewpoint", "play": "120 m : grimpable au grappin, palier par palier."},
+   {"id": "5.3-cheminee-jumelle", "name": "La Jumelle, cheminée de la centrale", "sub": "Centrale électrique", "shape": "stack", "at": [100, 150], "size": [30, 30], "h": 120, "light": "stack"}
+  ]},
+  "5.4": {"island": "steelwater", "role": "generic", "summary": "Entrepôts sud : silos et hangars réfrigérés, l’atelier abandonné sous la Vieille (cheminée éteinte), le parc à camions, le lavage des citernes et le motel des routiers.", "props": ["camions-citernes", "fûts", "palettes"], "places": [
+   {"id": "5.4-entrepot3", "name": "Entrepôt 3", "sub": "Entrepôt 3", "shape": "block", "at": [-120, -110], "size": [90, 50], "h": 12, "who": "caristes (civils), receleurs"},
+   {"id": "5.4-silos", "name": "Silos", "sub": "Entrepôt 3", "shape": "rows", "at": [-30, -110], "size": [60, 12], "h": 24, "cell": [12, 12], "lane": 4, "point": "viewpoint"},
+   {"id": "5.4-frigo", "name": "Hangars réfrigérés", "sub": "Entrepôt 3", "shape": "block", "at": [70, -110], "size": [80, 40], "h": 9},
+   {"id": "5.4-atelier", "name": "Atelier abandonné", "sub": "Atelier abandonné", "shape": "ruin", "at": [-120, 0], "size": [70, 40], "h": 10, "ground": "road", "who": "squatteurs, gang", "play": "Embuscade par la verrière brisée."},
+   {"id": "5.4-cheminee-vieille", "name": "La Vieille, cheminée de l’ancienne fonderie", "sub": "Atelier abandonné", "shape": "stack", "at": [-50, 0], "size": [30, 30], "h": 120, "light": "stack", "point": "viewpoint", "play": "Éteinte : pas de fumée, la meilleure vue sur le port."},
+   {"id": "5.4-camions", "name": "Parc à camions", "sub": "Parc à camions", "shape": "scatter", "at": [70, 0], "size": [120, 70], "h": 4, "density": 0.2, "ground": "road", "light": "lamps", "who": "routiers (civils)", "play": "Toits des remorques."},
+   {"id": "5.4-citernes", "name": "Centre de nettoyage de citernes", "sub": "Centre de nettoyage de citernes", "shape": "rows", "at": [-110, 100], "size": [70, 40], "h": 8, "cell": [14, 14], "lane": 12, "ground": "road", "who": "employés (civils), deux gardes", "play": "Vapeur et eau : le camouflage se voit."},
+   {"id": "5.4-fosse", "name": "Fosse de lavage", "sub": "Centre de nettoyage de citernes", "shape": "pool", "at": [-40, 100], "size": [40, 16]},
+   {"id": "5.4-motel", "name": "Motel des routiers", "sub": "Motel des routiers", "shape": "block", "at": [80, 110], "size": [60, 12], "h": 4, "light": "neon", "point": "prime", "who": "routiers (civils), un passeur", "play": "Cible de prime de passage."}
+  ]},
+  "5.6": {"island": "steelwater", "role": "generic", "summary": "La langue du sud : sable et roche, deux feux de navigation, des épaves de barges et la cache des contrebandiers.", "props": ["bouées échouées", "bois flotté", "casiers"], "places": [
+   {"id": "5.6-feu-vert", "name": "Feu de navigation vert", "sub": "Langue du sud", "shape": "mast", "at": [-60, 0], "size": [10, 10], "h": 12, "ground": "sand", "light": "nav-green", "point": "viewpoint"},
+   {"id": "5.6-feu-rouge", "name": "Feu de navigation rouge", "sub": "Langue du sud", "shape": "mast", "at": [70, 10], "size": [10, 10], "h": 12, "ground": "sand", "light": "nav-red"},
+   {"id": "5.6-cabane", "name": "Cabane des contrebandiers", "sub": "Langue du sud", "shape": "block", "at": [0, 4], "size": [6, 5], "h": 3, "point": "cache", "who": "contrebandiers en canot", "play": "Approche discrète du port par l’ouest."},
+   {"id": "5.6-barge-nord", "name": "Épave de barge du nord", "sub": "Langue du sud", "shape": "block", "at": [-20, -70], "size": [40, 10], "h": 3, "angle": 20, "sea": true},
+   {"id": "5.6-barge-sud", "name": "Épave de barge du sud", "sub": "Langue du sud", "shape": "block", "at": [30, 80], "size": [40, 10], "h": 3, "angle": -15, "sea": true}
+  ]},
+  "5.10": {"island": "steelwater", "role": "generic", "summary": "L’île du hangar caché : un entrepôt gardé par ARGOS où dort un vaisseau, un mirador, un héliport et un quai.", "props": ["groupes électrogènes", "caisses scellées", "projecteurs"], "places": [
+   {"id": "5.10-hangar", "name": "Hangar du vaisseau", "sub": "Hangar du vaisseau", "shape": "block", "at": [0, -20], "size": [120, 70], "h": 22, "light": "searchlight", "who": "ARGOS, sécurité privée", "play": "Récupérer ou détruire le vaisseau caché."},
+   {"id": "5.10-garde", "name": "Poste de garde", "sub": "Hangar du vaisseau", "shape": "block", "at": [-90, 40], "size": [10, 8], "h": 3.5, "light": "lamps"},
+   {"id": "5.10-mirador", "name": "Mirador", "sub": "Hangar du vaisseau", "shape": "mast", "at": [90, 40], "size": [10, 10], "h": 14, "ground": "road", "light": "searchlight"},
+   {"id": "5.10-heliport", "name": "Héliport", "sub": "Hangar du vaisseau", "shape": "pad", "at": [0, 60], "size": [30, 30], "ground": "road", "light": "helipad"},
+   {"id": "5.10-groupes", "name": "Groupes électrogènes", "sub": "Hangar du vaisseau", "shape": "scatter", "at": [-90, -20], "size": [20, 30], "h": 2, "density": 0.3, "ground": "road", "point": "sabotage"}
+  ]},
+  "6.8": {"island": "eastbank", "role": "generic", "summary": "Les hauteurs : crêtes boisées, le belvédère, l’antenne et l’abri des randonneurs.", "props": ["panneaux de randonnée", "bancs", "table d’orientation"], "places": [
+   {"id": "6.8-belvedere", "name": "Belvédère d’Eastbank", "sub": "Collines", "shape": "pad", "at": [-40, 20], "size": [30, 20], "ground": "road", "point": "viewpoint", "who": "randonneurs (civils)", "play": "Seul point de vue sur toute l’île."},
+   {"id": "6.8-antenne", "name": "Antenne des hauteurs", "sub": "Collines", "shape": "mast", "at": [40, -40], "size": [20, 20], "h": 40, "light": "beacon-red"},
+   {"id": "6.8-local", "name": "Local de l’antenne", "sub": "Collines", "shape": "block", "at": [64, -40], "size": [10, 8], "h": 3.5},
+   {"id": "6.8-abri", "name": "Abri de randonnée", "sub": "Collines", "shape": "block", "at": [-40, -50], "size": [8, 6], "h": 3},
+   {"id": "6.8-bois", "name": "Bois de crête", "sub": "Collines", "shape": "grove", "at": [30, 80], "size": [140, 60], "tree": "tree", "flora": "maple", "density": 0.3, "play": "Approche à couvert."}
+  ]},
+  "6.9": {"island": "eastbank", "role": "generic", "summary": "La bouche d’égout de la boucle : la plaque, la station de relevage, le bassin d’orage et un campement.", "props": ["plaques d’égout", "barrières", "caddies"], "places": [
+   {"id": "6.9-bouche", "name": "Bouche d’égout", "sub": "Égouts", "shape": "pad", "at": [0, 0], "size": [8, 8], "ground": "road", "point": "entrance", "who": "sans-abri (civils), contrebandiers", "play": "Traverser l’île sans être vu, par le collecteur central."},
+   {"id": "6.9-relevage", "name": "Station de relevage", "sub": "Égouts", "shape": "block", "at": [40, -30], "size": [16, 12], "h": 5, "light": "lamps"},
+   {"id": "6.9-bassin", "name": "Bassin d’orage", "sub": "Égouts", "shape": "pool", "at": [-60, 50], "size": [60, 30]},
+   {"id": "6.9-campement", "name": "Campement de sans-abri", "sub": "Égouts", "shape": "rows", "at": [60, 50], "size": [29, 13], "h": 2, "cell": [5, 5], "lane": 3, "ground": "mud", "who": "sans-abri (interdits)"}
+  ]},
+  "7.1": {"island": "highland", "role": "plan", "summary": "La lande autour de la bergerie : tourbière, enclos de tonte, abri de pierre et le cairn du Ben.", "props": ["murets de pierre sèche", "barrières", "tas de tourbe"], "places": [
+   {"id": "7.1-bergerie", "name": "Cottage et bergerie", "sub": "Bergerie", "shape": "marker", "at": [0, 0], "size": [20, 20], "existing": true, "light": "windows", "who": "berger (civil s’il ne tire pas), son chien", "play": "Le chien donne l’alerte."},
+   {"id": "7.1-tourbiere", "name": "Tourbière", "sub": "Hautes herbes", "shape": "pool", "at": [330, 120], "size": [60, 40], "play": "L’eau trahit le camouflage."},
+   {"id": "7.1-herbes", "name": "Hautes herbes de la lande", "sub": "Hautes herbes", "shape": "pad", "at": [320, -120], "size": [160, 120], "ground": "bush", "who": "moutons, cerfs des landes, poneys", "play": "Les herbes couvrent mais plient au passage."},
+   {"id": "7.1-tonte", "name": "Enclos de tonte", "sub": "Bergerie", "shape": "court", "at": [-320, 60], "size": [30, 20], "h": 1.5},
+   {"id": "7.1-abri", "name": "Abri de berger", "sub": "Hautes herbes", "shape": "block", "at": [-330, -100], "size": [6, 5], "h": 2.5},
+   {"id": "7.1-cairn", "name": "Cairn du Ben", "sub": "Hautes herbes", "shape": "mound", "at": [60, -340], "size": [16, 16], "h": 4, "point": "viewpoint", "play": "Sommet de l’île : la lande, les falaises et le phare d’un seul regard."}
+  ]},
+  "7.2": {"island": "highland", "role": "plan", "summary": "Les falaises : une tour de guet ancienne, la corniche, deux aiguilles en mer et la grotte marine.", "props": ["canot retourné", "cordes", "nids"], "places": [
+   {"id": "7.2-tour", "name": "Tour de guet ancienne", "sub": "Falaises", "shape": "ruin", "at": [-60, -20], "size": [10, 10], "h": 9, "point": "viewpoint"},
+   {"id": "7.2-corniche", "name": "Corniche", "sub": "Falaises", "shape": "pad", "at": [-20, 40], "size": [80, 8], "angle": 60, "ground": "rock", "who": "oiseaux marins", "play": "Escalade ; la chute est mortelle."},
+   {"id": "7.2-aiguille-nord", "name": "Aiguille du nord", "sub": "Falaises", "shape": "mound", "at": [200, -80], "size": [20, 20], "h": 30, "sea": true},
+   {"id": "7.2-aiguille-sud", "name": "Aiguille du sud", "sub": "Falaises", "shape": "mound", "at": [220, 40], "size": [16, 16], "h": 24, "sea": true},
+   {"id": "7.2-grotte", "name": "Grotte marine", "sub": "Falaises", "shape": "marker", "at": [120, 0], "size": [8, 8], "sea": true, "point": "entrance", "who": "contrebandiers la nuit", "play": "Arrivée par la mer."},
+   {"id": "7.2-canot", "name": "Canot retourné", "sub": "Falaises", "shape": "scatter", "at": [60, 80], "size": [8, 6], "h": 1, "density": 0.5, "ground": "sand", "point": "cache"}
+  ]},
+  "7.3": {"island": "highland", "role": "empty", "summary": "La vieille église sans toit, son clocher, l’if et les tombes ; autour, le presbytère en ruine, le calvaire et le sentier des contrebandiers.", "props": ["croix celtiques", "murets de pierre sèche", "tonneaux", "lanternes sourdes"],
+   "people": {"replace": true, "day": {"randonneur": 1, "pretre": 1}, "night": {"contrebandier": 3}, "perCell": 0.3}, "places": [
+   {"id": "7.3-eglise", "name": "Vieille église", "sub": "Vieille église", "shape": "marker", "at": [0, 0], "size": [20, 20], "existing": true, "point": "fragment", "play": "Nef sans toit, clocher à escalader ; fragment de l’autel sous la dalle du chœur."},
+   {"id": "7.3-crypte", "name": "Escalier de la crypte", "sub": "Vieille église", "shape": "marker", "at": [14, -10], "size": [6, 6], "existing": true, "point": "lair", "play": "La crypte est le repaire de l’île."},
+   {"id": "7.3-cimetiere", "name": "Cimetière et son if", "sub": "Cimetière", "shape": "marker", "at": [-50, 40], "size": [20, 20], "existing": true, "point": "exchange", "who": "moutons entre les tombes ; contrebandiers la nuit", "play": "Échange nocturne à surprendre."},
+   {"id": "7.3-presbytere", "name": "Presbytère en ruine", "sub": "Vieille église", "shape": "ruin", "at": [-280, 40], "size": [14, 10], "h": 5},
+   {"id": "7.3-calvaire", "name": "Calvaire du chemin", "sub": "Cimetière", "shape": "mast", "at": [270, -40], "size": [8, 8], "h": 4},
+   {"id": "7.3-cache", "name": "Cache à tonneaux", "sub": "Cimetière", "shape": "scatter", "at": [60, 290], "size": [12, 8], "h": 1.2, "density": 0.4, "point": "cache", "who": "contrebandiers de passage"},
+   {"id": "7.3-enclos", "name": "Enclos à moutons", "sub": "Cimetière", "shape": "court", "at": [-120, -270], "size": [24, 18], "h": 1.5}
+  ]},
+  "7.4": {"island": "highland", "role": "plan", "summary": "Le phare de Highland et ses dépendances : la maison du gardien, la remise, le potager et le ponton.", "props": ["bouées", "casiers", "ancre"], "places": [
+   {"id": "7.4-phare", "name": "Phare", "sub": "Phare", "shape": "marker", "at": [0, 0], "size": [12, 12], "existing": true, "light": "lighthouse", "point": "viewpoint", "who": "gardien (civil)", "play": "Révèle les îles du sud."},
+   {"id": "7.4-maison", "name": "Maison du gardien", "sub": "Phare", "shape": "block", "at": [-140, 30], "size": [12, 9], "h": 5, "light": "windows"},
+   {"id": "7.4-remise", "name": "Remise à bateaux", "sub": "Phare", "shape": "block", "at": [-140, -30], "size": [10, 6], "h": 3.5},
+   {"id": "7.4-potager", "name": "Potager", "sub": "Phare", "shape": "field", "at": [-170, 30], "size": [14, 10]},
+   {"id": "7.4-ponton", "name": "Ponton du phare", "sub": "Phare", "shape": "deck", "at": [20, -150], "size": [4, 40], "sea": true, "point": "transport"}
+  ]},
+  "8.2": {"island": "halcyon-cay", "role": "generic", "summary": "Jardins et plage de Hale : serre, piscine, héliport, palmeraie, cabanes et ponton de bain.", "props": ["transats", "projecteurs", "statues"], "places": [
+   {"id": "8.2-serre", "name": "Serre", "sub": "Jardins", "shape": "block", "at": [-80, -40], "size": [30, 12], "h": 6, "light": "windows"},
+   {"id": "8.2-piscine", "name": "Piscine", "sub": "Jardins", "shape": "deep", "at": [-80, 0], "size": [30, 14], "light": "pool"},
+   {"id": "8.2-heliport", "name": "Héliport", "sub": "Jardins", "shape": "pad", "at": [-150, -20], "size": [26, 26], "ground": "road", "light": "helipad", "who": "gardes", "play": "Projecteurs et chiens."},
+   {"id": "8.2-palmeraie", "name": "Palmeraie des jardins", "sub": "Jardins", "shape": "grove", "at": [-70, 60], "size": [120, 50], "tree": "palm", "flora": "palm", "density": 0.15},
+   {"id": "8.2-cabanes", "name": "Cabanes de plage", "sub": "Plage privée", "shape": "rows", "at": [20, -30], "size": [54, 6], "h": 3, "cell": [6, 6], "lane": 6, "ground": "sand", "angle": 90},
+   {"id": "8.2-ponton", "name": "Ponton de bain", "sub": "Plage privée", "shape": "deck", "at": [70, 10], "size": [30, 4], "sea": true, "play": "Arrivée à la nage."}
+  ]},
+  "8.3": {"island": "halcyon-cay", "role": "generic", "summary": "La jungle privée : les cages de la ménagerie, l’enclos, la fosse et le local des soigneurs.", "props": ["seaux", "tuyaux d’arrosage", "panneaux d’avertissement"], "places": [
+   {"id": "8.3-cages", "name": "Cages de la ménagerie", "sub": "Ménagerie et enclos", "shape": "rows", "at": [60, -40], "size": [58, 22], "h": 3.5, "cell": [10, 8], "lane": 6, "ground": "mud", "point": "sabotage", "who": "fauves, soigneurs (civils)", "play": "Ouvrir les cages lâche les fauves sur les gardes."},
+   {"id": "8.3-enclos", "name": "Enclos", "sub": "Ménagerie et enclos", "shape": "court", "at": [70, 30], "size": [50, 40], "h": 3},
+   {"id": "8.3-fosse", "name": "Fosse", "sub": "Ménagerie et enclos", "shape": "pad", "at": [140, -30], "size": [30, 20], "h": -4, "ground": "mud"},
+   {"id": "8.3-soigneurs", "name": "Local des soigneurs", "sub": "Ménagerie et enclos", "shape": "block", "at": [140, 30], "size": [12, 8], "h": 3.5, "light": "windows"}
+  ]},
+  "8.4": {"island": "halcyon-cay", "role": "generic", "summary": "L’embarcadère de Hale : le hangar à bateaux, le quai, le yacht, les vedettes et le poste de garde.", "props": ["bidons", "défenses de quai", "projecteurs"], "places": [
+   {"id": "8.4-hangar", "name": "Hangar à bateaux", "sub": "Port privé", "shape": "block", "at": [40, 30], "size": [30, 16], "h": 7, "light": "lamps"},
+   {"id": "8.4-garde", "name": "Poste de garde", "sub": "Port privé", "shape": "block", "at": [80, 30], "size": [8, 6], "h": 3.5, "light": "searchlight", "who": "équipage, gardes"},
+   {"id": "8.4-carburant", "name": "Réservoir de carburant", "sub": "Port privé", "shape": "block", "at": [40, 60], "size": [8, 8], "h": 5},
+   {"id": "8.4-quai", "name": "Quai privé", "sub": "Port privé", "shape": "deck", "at": [-10, -10], "size": [70, 6], "sea": true, "light": "lamps"},
+   {"id": "8.4-yacht", "name": "Yacht de Hale", "sub": "Port privé", "shape": "block", "at": [-20, -30], "size": [45, 9], "h": 9, "sea": true, "light": "windows", "point": "sabotage", "play": "Saboter le yacht empêche la fuite de Hale."},
+   {"id": "8.4-vedettes", "name": "Vedettes", "sub": "Port privé", "shape": "scatter", "at": [-70, 10], "size": [30, 12], "h": 2, "density": 0.3, "ground": "ford", "sea": true}
+  ]},
+  "9.2": {"island": "verdant", "role": "empty", "summary": "Les chutes : la falaise et son bassin, la grotte du repaire derrière l’eau et la petite centrale hydroélectrique qui alimente le camp.", "props": ["lianes", "rochers moussus", "câbles"],
+   "people": {"replace": true, "day": {"garde-prive": 1}, "night": {"garde-prive": 1}, "perCell": 0.25}, "places": [
+   {"id": "9.2-falaise", "name": "Falaise des chutes", "sub": "Chutes", "shape": "mound", "at": [0, -40], "size": [70, 24], "h": 24, "play": "La brume révèle le camouflage."},
+   {"id": "9.2-bassin", "name": "Bassin des chutes", "sub": "Chutes", "shape": "deep", "at": [0, 0], "size": [50, 36]},
+   {"id": "9.2-grotte", "name": "Grotte du repaire", "sub": "Grotte du repaire", "shape": "marker", "at": [0, -22], "size": [8, 8], "existing": true, "point": "lair", "play": "Derrière l’eau : salle des trophées, établi, aire du vaisseau."},
+   {"id": "9.2-centrale", "name": "Local de la centrale hydroélectrique", "sub": "Petite centrale hydroélectrique", "shape": "block", "at": [70, 30], "size": [12, 8], "h": 4, "light": "lamps", "point": "sabotage", "who": "un garde", "play": "Couper le courant du camp des braconniers."},
+   {"id": "9.2-conduite", "name": "Conduite forcée", "sub": "Petite centrale hydroélectrique", "shape": "deck", "at": [70, -20], "size": [3, 60], "h": 2},
+   {"id": "9.2-passerelle", "name": "Passerelle du bassin", "sub": "Chutes", "shape": "deck", "at": [0, 40], "size": [40, 3], "h": 2}
+  ]},
+  "9.3": {"island": "verdant", "role": "generic", "summary": "Le fleuve : deux gués, les bancs de sable aux crocodiles, le pont de lianes et le ponton de l’hydravion.", "props": ["pirogues", "troncs flottés", "nasses"], "places": [
+   {"id": "9.3-gue-nord", "name": "Gué du nord", "sub": "Gués et rives", "shape": "pool", "at": [-60, -80], "size": [40, 16], "who": "crocodiles, caïmans", "play": "L’eau révèle le camouflage."},
+   {"id": "9.3-gue-sud", "name": "Gué du sud", "sub": "Gués et rives", "shape": "pool", "at": [40, 90], "size": [40, 16]},
+   {"id": "9.3-bancs", "name": "Bancs de sable", "sub": "Gués et rives", "shape": "pad", "at": [-70, 20], "size": [60, 20], "ground": "sand"},
+   {"id": "9.3-pont", "name": "Pont de lianes", "sub": "Pont de lianes", "shape": "deck", "at": [60, 0], "size": [60, 3], "h": 8, "play": "Passage en hauteur au-dessus du fleuve."},
+   {"id": "9.3-hydravion", "name": "Ponton de l’hydravion", "sub": "Gués et rives", "shape": "deck", "at": [120, -70], "size": [30, 4], "sea": true, "point": "transport"}
+  ]},
+  "9.4": {"island": "verdant", "role": "generic", "summary": "Le camp des braconniers : tentes, cages, poste radio, véhicules et caisses d’armes autour de la tente du chef.", "props": ["peaux tendues", "jerricans", "pièges"], "places": [
+   {"id": "9.4-tentes", "name": "Tentes des braconniers", "sub": "Camp", "shape": "rows", "at": [-20, -20], "size": [46, 26], "h": 2.5, "cell": [6, 6], "lane": 4, "ground": "mud", "light": "campfire", "who": "braconniers armés"},
+   {"id": "9.4-chef", "name": "Tente du chef", "sub": "Camp", "shape": "block", "at": [30, -20], "size": [8, 8], "h": 3, "point": "prime", "who": "le chef des braconniers", "play": "Mission « L’appât »."},
+   {"id": "9.4-cages", "name": "Cages", "sub": "Camp", "shape": "rows", "at": [-20, 24], "size": [28, 10], "h": 2, "cell": [4, 4], "lane": 2, "ground": "mud", "point": "sabotage", "play": "Annexe « Les cages »."},
+   {"id": "9.4-radio", "name": "Poste radio", "sub": "Camp", "shape": "mast", "at": [34, 20], "size": [8, 8], "h": 10, "ground": "mud", "point": "sabotage"},
+   {"id": "9.4-vehicules", "name": "Véhicules et caisses d’armes", "sub": "Camp", "shape": "scatter", "at": [0, 50], "size": [40, 14], "h": 2, "density": 0.3, "ground": "mud"}
+  ]},
+  "9.6": {"island": "verdant", "role": "generic", "summary": "La piste cachée : une bande d’herbe sous les filets, le hangar, l’avion et les caisses des trafiquants.", "props": ["filets de camouflage", "fûts de carburant", "manche à air"], "places": [
+   {"id": "9.6-piste", "name": "Piste en herbe", "sub": "Piste", "shape": "pad", "at": [0, 0], "size": [100, 16], "angle": 20, "ground": "grass", "who": "trafiquants, braconniers", "play": "Annexe « La piste »."},
+   {"id": "9.6-hangar", "name": "Hangar", "sub": "Piste", "shape": "block", "at": [-20, 40], "size": [24, 18], "h": 6},
+   {"id": "9.6-avion", "name": "Avion et caisses", "sub": "Piste", "shape": "scatter", "at": [20, 44], "size": [20, 12], "h": 2.5, "density": 0.4, "ground": "grass", "point": "sabotage"}
+  ]},
+  "9.7": {"island": "verdant", "role": "generic", "summary": "Port-Tahren : le quai, les maisons des pêcheurs, le marché et l’éco-lodge.", "props": ["filets", "nasses", "pirogues", "paniers"], "places": [
+   {"id": "9.7-quai", "name": "Quai de Port-Tahren", "sub": "Village de pêcheurs", "shape": "deck", "at": [0, -90], "size": [80, 6], "sea": true, "light": "lamps", "point": "transport"},
+   {"id": "9.7-maisons", "name": "Maisons des pêcheurs", "sub": "Village de pêcheurs", "shape": "rows", "at": [-20, -30], "size": [118, 40], "h": 4.5, "cell": [10, 8], "lane": 8, "ground": "sand", "light": "windows", "who": "pêcheurs, touristes, guides (civils)", "play": "Refuge des témoins : un témoin qui y arrive donne l’alerte."},
+   {"id": "9.7-marche", "name": "Marché", "sub": "Village de pêcheurs", "shape": "scatter", "at": [-20, 20], "size": [40, 24], "h": 2.5, "density": 0.2, "ground": "road"},
+   {"id": "9.7-lodge", "name": "Éco-lodge", "sub": "Village de pêcheurs", "shape": "rows", "at": [70, 30], "size": [56, 30], "h": 5, "cell": [12, 10], "lane": 10, "light": "lanterns"}
+  ]},
+  "9.8": {"island": "verdant", "role": "generic", "summary": "La canopée : les géants, la plate-forme du chercheur, la clairière de l’épreuve et le porche des grottes.", "props": ["lianes", "cordes", "nichoirs"], "places": [
+   {"id": "9.8-geants", "name": "Géants de la canopée", "sub": "Trois niveaux", "shape": "grove", "at": [90, 60], "size": [140, 120], "tree": "tree", "flora": "jungle-giant", "density": 0.12, "ground": "jungle", "who": "singes, harpie", "play": "Un niveau de jeu entier à 28 m et plus."},
+   {"id": "9.8-plateforme", "name": "Plate-forme du chercheur", "sub": "Trois niveaux", "shape": "block", "at": [-60, 40], "size": [6, 6], "h": 28, "point": "viewpoint", "who": "un chercheur (civil)"},
+   {"id": "9.8-clairiere", "name": "Clairière de l’épreuve", "sub": "Trois niveaux", "shape": "pad", "at": [-60, -80], "size": [40, 30], "ground": "jungle", "play": "Départ de l’épreuve chronométrée."},
+   {"id": "9.8-porche", "name": "Porche des grottes", "sub": "Trois niveaux", "shape": "marker", "at": [-8, -23], "size": [6, 6], "existing": true, "point": "entrance"}
+  ]},
+  "10.1": {"island": "shallows", "role": "generic", "summary": "Coral Key : l’hôtel de plage, son bar et sa piscine, le centre de plongée et le ponton des hydravions.", "props": ["transats", "parasols", "bouteilles de plongée", "kayaks"], "places": [
+   {"id": "10.1-bungalows", "name": "Bungalows de l’hôtel", "sub": "Hôtel de plage", "shape": "rows", "at": [0, -40], "size": [88, 40], "h": 4, "cell": [8, 8], "lane": 8, "ground": "sand", "light": "lanterns", "who": "touristes, moniteurs (civils)", "play": "Zone civile."},
+   {"id": "10.1-bar", "name": "Bar de plage", "sub": "Hôtel de plage", "shape": "block", "at": [-30, 20], "size": [12, 8], "h": 3.5, "light": "lanterns"},
+   {"id": "10.1-piscine", "name": "Piscine", "sub": "Hôtel de plage", "shape": "deep", "at": [10, 20], "size": [20, 10], "light": "pool"},
+   {"id": "10.1-plongee", "name": "Centre de plongée", "sub": "Hôtel de plage", "shape": "block", "at": [50, 20], "size": [14, 10], "h": 4},
+   {"id": "10.1-palmeraie", "name": "Palmeraie", "sub": "Hôtel de plage", "shape": "grove", "at": [-100, -20], "size": [70, 80], "tree": "palm", "flora": "palm", "density": 0.15, "ground": "sand"},
+   {"id": "10.1-hydravions", "name": "Ponton des hydravions", "sub": "Aérodrome à hydravions", "shape": "deck", "at": [120, 60], "size": [60, 4], "sea": true, "light": "lamps", "point": "transport", "who": "pilotes (civils), un trafiquant", "play": "Fuite d’une cible."},
+   {"id": "10.1-pilotes", "name": "Cabane des pilotes", "sub": "Aérodrome à hydravions", "shape": "block", "at": [120, 30], "size": [6, 5], "h": 3}
+  ]},
+  "10.2": {"island": "shallows", "role": "generic", "summary": "Les mangroves et les passes : palétuviers aux racines dans l’eau, vasières, la passe que la marée ouvre et l’avion échoué du lagon.", "props": ["casiers à crabes", "perches", "bouées"], "places": [
+   {"id": "10.2-mangrove", "name": "Mangrove", "sub": "Mangroves", "shape": "grove", "at": [-40, -40], "size": [200, 120], "tree": "tree", "flora": "mangrove", "density": 0.3, "ground": "ford", "who": "crocodiles marins, crabes", "play": "Couvert au ras de l’eau, mais l’eau trahit le camouflage."},
+   {"id": "10.2-vasiere", "name": "Vasière", "sub": "Mangroves", "shape": "pad", "at": [-40, 70], "size": [140, 60], "ground": "mud"},
+   {"id": "10.2-passe", "name": "Passe à marée", "sub": "Mangroves", "shape": "pool", "at": [130, 0], "size": [30, 100], "sea": true, "play": "Passage qui s’ouvre et se ferme avec la marée."},
+   {"id": "10.2-avion", "name": "Avion échoué du lagon", "sub": "Lagon et avion échoué", "shape": "block", "at": [200, 90], "size": [18, 16], "h": 2, "sea": true, "point": "cache", "who": "tortues, barracudas", "play": "Plongée ; cache dans la carlingue."}
+  ]},
+  "10.3": {"island": "shallows", "role": "empty", "summary": "Autour du cargo Meridian : le platier que la marée découvre, le campement des trafiquants d’armes, leurs caisses et leur canot.", "props": ["caisses étanches", "bouées", "cordages", "bâches"],
+   "people": {"day": {"contrebandier": 2}, "night": {"contrebandier": 4}, "perCell": 0.4}, "places": [
+   {"id": "10.3-cargo", "name": "Cargo Meridian", "sub": "Cargo échoué", "shape": "marker", "at": [0, 0], "size": [20, 20], "existing": true, "point": "viewpoint", "who": "trafiquants d’armes", "play": "Pont incliné, cales, salle des machines : la seule vraie hauteur du récif."},
+   {"id": "10.3-cabine", "name": "Cabine du commandant", "sub": "Cargo échoué", "shape": "marker", "at": [30, -8], "size": [6, 6], "existing": true, "point": "lair", "play": "Repaire de l’île."},
+   {"id": "10.3-platier", "name": "Platier du récif", "sub": "Cargo échoué", "shape": "pad", "at": [-320, 60], "size": [80, 50], "ground": "sand", "sea": true, "who": "crabes, oiseaux de mer"},
+   {"id": "10.3-campement", "name": "Campement des trafiquants", "sub": "Cargo échoué", "shape": "rows", "at": [-320, 0], "size": [26, 16], "h": 2.5, "cell": [6, 6], "lane": 4, "ground": "sand", "sea": true, "light": "campfire"},
+   {"id": "10.3-caisses", "name": "Caisses d’armes étanches", "sub": "Cargo échoué", "shape": "scatter", "at": [-290, 0], "size": [20, 12], "h": 1.2, "density": 0.4, "ground": "sand", "sea": true, "point": "sabotage", "play": "Trafic d’armes : détruire le stock."},
+   {"id": "10.3-canot", "name": "Canot des trafiquants", "sub": "Cargo échoué", "shape": "block", "at": [60, 300], "size": [8, 3], "h": 1.5, "sea": true},
+   {"id": "10.3-signal", "name": "Mât de signal", "sub": "Cargo échoué", "shape": "mast", "at": [300, -80], "size": [8, 8], "h": 8, "ground": "sand", "sea": true, "light": "nav-white"}
+  ]},
+  "10.4": {"island": "shallows", "role": "generic", "summary": "Le ponton des trafiquants : la cabane sur pilotis, les bateaux rapides, les bidons et le guet.", "props": ["bidons", "filets", "moteurs hors-bord"], "places": [
+   {"id": "10.4-ponton", "name": "Ponton", "sub": "Ponton", "shape": "deck", "at": [0, 0], "size": [60, 6], "sea": true, "light": "lamps", "who": "trafiquants, la Veuve (prime)", "play": "Sabotage des bouées du sud."},
+   {"id": "10.4-cabane", "name": "Cabane sur pilotis", "sub": "Ponton", "shape": "block", "at": [0, -16], "size": [10, 8], "h": 5, "sea": true, "light": "windows", "point": "prime"},
+   {"id": "10.4-bateaux", "name": "Bateaux rapides", "sub": "Ponton", "shape": "scatter", "at": [0, 16], "size": [50, 10], "h": 1.5, "density": 0.3, "ground": "ford", "sea": true, "point": "sabotage"},
+   {"id": "10.4-guet", "name": "Guet", "sub": "Ponton", "shape": "mast", "at": [44, -16], "size": [8, 8], "h": 9, "ground": "sand", "sea": true, "point": "viewpoint"}
+  ]},
+  "11.1": {"island": "solana", "role": "plan", "summary": "Porto Solana : le quai de plaisance, le village blanc en gradins, l’église à coupole, la place du marché et la villa fortifiée de la famille.", "props": ["barques de pêche", "terrasses de café", "filets qui sèchent", "scooters", "amphores"], "places": [
+   {"id": "11.1-quai", "name": "Quai de plaisance", "sub": "Port de plaisance", "shape": "deck", "at": [0, -150], "size": [120, 8], "sea": true, "light": "lamps", "point": "transport", "who": "plaisanciers et touristes (civils)", "play": "Zone civile de jour."},
+   {"id": "11.1-cafes", "name": "Terrasses de cafés", "sub": "Port de plaisance", "shape": "scatter", "at": [0, -110], "size": [60, 12], "h": 1, "density": 0.3, "ground": "road", "light": "lanterns"},
+   {"id": "11.1-village", "name": "Village blanc", "sub": "Village blanc", "shape": "rows", "at": [0, -40], "size": [136, 74], "h": 7, "cell": [10, 9], "lane": 4, "ground": "road", "light": "windows", "who": "habitants (civils), hommes de main de la famille", "play": "Toits-terrasses reliés ; ruelles trop étroites pour les véhicules."},
+   {"id": "11.1-eglise", "name": "Église à coupole", "sub": "Village blanc", "shape": "block", "at": [100, -40], "size": [16, 22], "h": 14},
+   {"id": "11.1-campanile", "name": "Campanile", "sub": "Village blanc", "shape": "mast", "at": [100, -4], "size": [10, 10], "h": 22, "ground": "road", "light": "floodlit", "point": "viewpoint"},
+   {"id": "11.1-place", "name": "Place du marché", "sub": "Village blanc", "shape": "pad", "at": [0, 30], "size": [36, 30], "ground": "road", "light": "lamps"},
+   {"id": "11.1-villa", "name": "Villa de la famille", "sub": "Villa de la famille", "shape": "block", "at": [-130, 60], "size": [26, 18], "h": 9, "light": "windows", "point": "prime", "who": "contrebandiers armés", "play": "Cible de prime ; cave à vin et bureau."},
+   {"id": "11.1-villa-cour", "name": "Cour fortifiée de la villa", "sub": "Villa de la famille", "shape": "court", "at": [-130, 100], "size": [60, 44], "h": 4, "ground": "road", "light": "searchlight"}
+  ]},
+  "11.2": {"island": "solana", "role": "plan", "summary": "Les terrasses : vignes en gradins, oliveraie, pressoir, moulin à huile et le monastère, zone interdite.", "props": ["treilles de vigne", "paniers de vendange", "jarres d’huile"], "places": [
+   {"id": "11.2-vignes", "name": "Vignes en terrasses", "sub": "Vignes et oliviers", "shape": "terrace", "at": [-120, -70], "size": [200, 96], "band": 12, "step": 2, "who": "vignerons (civils)", "play": "Les murets servent de couvert."},
+   {"id": "11.2-oliveraie", "name": "Oliveraie", "sub": "Vignes et oliviers", "shape": "grove", "at": [-120, 60], "size": [140, 100], "tree": "tree", "flora": "olive", "density": 0.22},
+   {"id": "11.2-pressoir", "name": "Pressoir", "sub": "Vignes et oliviers", "shape": "block", "at": [10, -70], "size": [14, 10], "h": 5},
+   {"id": "11.2-moulin", "name": "Moulin à huile", "sub": "Vignes et oliviers", "shape": "block", "at": [10, 30], "size": [10, 10], "h": 8},
+   {"id": "11.2-cloitre", "name": "Cloître du monastère", "sub": "Monastère", "shape": "court", "at": [120, -40], "size": [44, 44], "h": 6, "ground": "grass", "who": "moines (interdits)", "play": "Zone interdite au combat."},
+   {"id": "11.2-cellules", "name": "Aile des cellules", "sub": "Monastère", "shape": "block", "at": [120, -72], "size": [44, 10], "h": 7, "light": "windows"},
+   {"id": "11.2-bibliotheque", "name": "Bibliothèque du monastère", "sub": "Monastère", "shape": "block", "at": [158, -40], "size": [12, 20], "h": 9, "point": "fragment", "play": "Fragment de l’autel entre les manuscrits."},
+   {"id": "11.2-clocher", "name": "Clocher du monastère", "sub": "Monastère", "shape": "mast", "at": [120, 0], "size": [10, 10], "h": 24, "ground": "road", "point": "viewpoint"}
+  ]},
+  "11.3": {"island": "solana", "role": "plan", "summary": "La garrigue : maquis, pins parasols, une bergerie et sa citerne, l’affût des chasseurs et le coupe-feu.", "props": ["ruches", "abreuvoirs de pierre", "douilles"], "places": [
+   {"id": "11.3-maquis", "name": "Maquis", "sub": "Collines sèches", "shape": "pad", "at": [-100, -60], "size": [160, 120], "ground": "bush", "who": "sangliers, chasseurs armés", "play": "Battues de chasseurs ; risque d’incendie l’été."},
+   {"id": "11.3-pins", "name": "Pins parasols", "sub": "Collines sèches", "shape": "grove", "at": [90, -80], "size": [120, 80], "tree": "pine", "flora": "umbrella-pine", "density": 0.1},
+   {"id": "11.3-bergerie", "name": "Bergerie", "sub": "Collines sèches", "shape": "block", "at": [60, 40], "size": [14, 8], "h": 3.5},
+   {"id": "11.3-enclos", "name": "Enclos de la bergerie", "sub": "Collines sèches", "shape": "court", "at": [60, 62], "size": [24, 18], "h": 1.5},
+   {"id": "11.3-citerne", "name": "Citerne", "sub": "Collines sèches", "shape": "pool", "at": [90, 40], "size": [10, 10]},
+   {"id": "11.3-affut", "name": "Affût des chasseurs", "sub": "Collines sèches", "shape": "block", "at": [-60, 60], "size": [4, 4], "h": 4, "point": "viewpoint"},
+   {"id": "11.3-coupe-feu", "name": "Coupe-feu", "sub": "Collines sèches", "shape": "pad", "at": [0, 120], "size": [200, 12], "ground": "sand"}
+  ]},
+  "11.4": {"island": "solana", "role": "plan", "summary": "Les ruines antiques : autour du théâtre, le temple, la citerne du repaire, le guichet des visiteurs et le camp des pilleurs.", "props": ["colonnes tombées", "mosaïques", "amphores", "panneaux de fouille"], "places": [
+   {"id": "11.4-theatre", "name": "Théâtre antique", "sub": "Théâtre et temple", "shape": "marker", "at": [0, 0], "size": [20, 20], "existing": true, "who": "touristes de jour ; pilleurs de nuit", "play": "Épreuve d’escalade sur les gradins et les colonnes."},
+   {"id": "11.4-citerne", "name": "Citerne antique", "sub": "Théâtre et temple", "shape": "marker", "at": [60, 40], "size": [6, 6], "existing": true, "point": "lair", "play": "Repaire de l’île, sous les ruines."},
+   {"id": "11.4-temple", "name": "Temple", "sub": "Théâtre et temple", "shape": "ruin", "at": [0, -440], "size": [40, 22], "h": 9, "ground": "sand", "light": "floodlit"},
+   {"id": "11.4-guichet", "name": "Guichet des visiteurs", "sub": "Théâtre et temple", "shape": "block", "at": [430, 20], "size": [8, 6], "h": 3, "light": "lamps"},
+   {"id": "11.4-parking", "name": "Parking des cars", "sub": "Théâtre et temple", "shape": "pad", "at": [470, 20], "size": [50, 30], "ground": "road"},
+   {"id": "11.4-pilleurs", "name": "Camp des pilleurs", "sub": "Théâtre et temple", "shape": "rows", "at": [-430, 60], "size": [26, 16], "h": 2.5, "cell": [6, 6], "lane": 4, "ground": "sand", "who": "pilleurs, la nuit", "play": "Proies armées, la nuit seulement."}
+  ]},
+  "11.5": {"island": "solana", "role": "plan", "summary": "Les calanques : falaises blanches, cabanons, le ponton de la crique, la grotte marine et le guet des contrebandiers.", "props": ["cabanons", "canots", "lampes tempête"], "places": [
+   {"id": "11.5-falaise", "name": "Falaise blanche", "sub": "Criques et grottes marines", "shape": "mound", "at": [-60, -30], "size": [80, 30], "h": 12},
+   {"id": "11.5-cabanons", "name": "Cabanons", "sub": "Criques et grottes marines", "shape": "rows", "at": [40, 30], "size": [62, 7], "h": 3, "cell": [7, 7], "lane": 4, "ground": "sand", "who": "plongeurs (civils)"},
+   {"id": "11.5-guet", "name": "Guet des contrebandiers", "sub": "Criques et grottes marines", "shape": "block", "at": [-60, 40], "size": [5, 5], "h": 4, "point": "viewpoint", "who": "contrebandiers en canot", "play": "Livraisons de nuit à surprendre."},
+   {"id": "11.5-ponton", "name": "Ponton de la crique", "sub": "Criques et grottes marines", "shape": "deck", "at": [40, -80], "size": [3, 30], "sea": true, "point": "exchange"},
+   {"id": "11.5-grotte", "name": "Grotte marine", "sub": "Criques et grottes marines", "shape": "marker", "at": [-20, -90], "size": [8, 8], "sea": true, "point": "entrance"}
+  ]},
+  "12.1": {"island": "saltmarsh", "role": "generic", "summary": "Les bayous : cyprès chauves dans l’eau noire, la cabane de chasse sur pilotis, son ponton et le séchoir à peaux.", "props": ["peaux d’alligator", "nasses", "lanternes", "barques"], "places": [
+   {"id": "12.1-cypres", "name": "Cyprès chauves", "sub": "Chenaux", "shape": "grove", "at": [-60, -60], "size": [200, 140], "tree": "tree", "flora": "cypress", "density": 0.2, "ground": "ford", "who": "alligators, pythons, panthère", "play": "Brouillard du matin ; les hydroglisseurs s’entendent de loin."},
+   {"id": "12.1-cabane", "name": "Cabane de chasse sur pilotis", "sub": "Cabane de chasse", "shape": "block", "at": [80, 50], "size": [10, 8], "h": 5, "sea": true, "point": "lair", "who": "chasseurs d’alligators armés", "play": "Repaire de l’île."},
+   {"id": "12.1-ponton", "name": "Ponton de la cabane", "sub": "Cabane de chasse", "shape": "deck", "at": [80, 66], "size": [30, 3], "sea": true, "light": "lanterns"},
+   {"id": "12.1-sechoir", "name": "Séchoir à peaux", "sub": "Cabane de chasse", "shape": "scatter", "at": [110, 50], "size": [12, 8], "h": 2, "density": 0.4, "ground": "mud", "sea": true}
+  ]},
+  "12.3": {"island": "saltmarsh", "role": "generic", "summary": "La raffinerie abandonnée : colonnes, cuves, la torchère toujours allumée et la salle de contrôle des contrebandiers.", "props": ["fûts rouillés", "conduites", "passerelles"], "places": [
+   {"id": "12.3-colonnes", "name": "Colonnes de distillation", "sub": "Raffinerie abandonnée", "shape": "rows", "at": [-60, -60], "size": [54, 6], "h": 30, "cell": [6, 6], "lane": 6, "ground": "road", "point": "viewpoint", "who": "contrebandiers", "play": "Hauteur ; passerelles entre les colonnes."},
+   {"id": "12.3-cuves", "name": "Cuves", "sub": "Raffinerie abandonnée", "shape": "rows", "at": [40, 20], "size": [70, 44], "h": 10, "cell": [18, 18], "lane": 8, "ground": "road", "play": "Les cuves explosent."},
+   {"id": "12.3-torchere", "name": "Torchère", "sub": "Raffinerie abandonnée", "shape": "mast", "at": [-80, 40], "size": [14, 14], "h": 48, "ground": "road", "light": "flare"},
+   {"id": "12.3-controle", "name": "Salle de contrôle", "sub": "Raffinerie abandonnée", "shape": "block", "at": [40, -60], "size": [20, 12], "h": 5, "light": "windows", "point": "cache"}
+  ]},
+  "12.4": {"island": "saltmarsh", "role": "generic", "summary": "Le delta : bancs de vase, roselière, le ponton des crevettiers et le bateau de croisière.", "props": ["casiers à crevettes", "glacières", "bouées"], "places": [
+   {"id": "12.4-vase", "name": "Bancs de vase", "sub": "Bancs et crevettiers", "shape": "pad", "at": [-70, 20], "size": [120, 60], "ground": "mud"},
+   {"id": "12.4-roseaux", "name": "Roselière", "sub": "Bancs et crevettiers", "shape": "pad", "at": [-70, -50], "size": [100, 50], "ground": "reed", "play": "On s’y cache les pieds dans l’eau."},
+   {"id": "12.4-appats", "name": "Cabane à appâts", "sub": "Bancs et crevettiers", "shape": "block", "at": [20, -20], "size": [8, 6], "h": 3, "light": "lamps", "who": "pêcheurs et touristes (civils)"},
+   {"id": "12.4-ponton", "name": "Ponton des crevettiers", "sub": "Bancs et crevettiers", "shape": "deck", "at": [60, -20], "size": [50, 4], "sea": true, "light": "lamps", "point": "transport"},
+   {"id": "12.4-croisiere", "name": "Bateau de croisière", "sub": "Bancs et crevettiers", "shape": "block", "at": [70, 30], "size": [60, 12], "h": 10, "sea": true, "light": "windows", "play": "Du bayou vers la mer (Chasse inversée)."}
+  ]},
+  "13.3": {"island": "frost-isle", "role": "generic", "summary": "Le glacier : le front de glace, la grotte bleue, le camp des chasseurs de fourrure et les balises des crevasses.", "props": ["traîneaux", "peaux", "fanions"], "places": [
+   {"id": "13.3-front", "name": "Front de glace", "sub": "Glacier et crevasses", "shape": "mound", "at": [-120, -80], "size": [200, 40], "h": 12, "ground": "snow", "who": "ours polaire, loups arctiques, morses", "play": "Repère de l’île ; fin de l’arc Hale (I-MP-08)."},
+   {"id": "13.3-grotte", "name": "Grotte bleue", "sub": "Glacier et crevasses", "shape": "marker", "at": [-120, -54], "size": [8, 8], "point": "entrance"},
+   {"id": "13.3-camp", "name": "Camp des chasseurs de fourrure", "sub": "Glacier et crevasses", "shape": "rows", "at": [-80, 80], "size": [26, 16], "h": 2.5, "cell": [6, 6], "lane": 4, "ground": "snow", "light": "campfire", "who": "chasseurs de fourrure armés"},
+   {"id": "13.3-cache", "name": "Cache à fourrures", "sub": "Glacier et crevasses", "shape": "block", "at": [-50, 80], "size": [6, 5], "h": 2.5, "point": "cache"},
+   {"id": "13.3-balises", "name": "Balises des crevasses", "sub": "Glacier et crevasses", "shape": "scatter", "at": [-180, 20], "size": [80, 40], "h": 1.5, "density": 0.03, "ground": "snow", "play": "Chute en crevasse."},
+   {"id": "13.3-meteo", "name": "Mât météo", "sub": "Glacier et crevasses", "shape": "mast", "at": [120, -60], "size": [8, 8], "h": 10, "ground": "snow", "light": "beacon-red"}
+  ]},
+  "14.1": {"island": "tallgrass", "role": "generic", "summary": "La savane : herbes hautes, acacias parasols, un baobab, des termitières et un kopje de granit.", "props": ["termitières", "ossements", "troncs morts"], "places": [
+   {"id": "14.1-kopje", "name": "Kopje", "sub": "Herbes hautes", "shape": "mound", "at": [-140, -100], "size": [90, 70], "h": 14, "ground": "savanna", "point": "viewpoint", "who": "lions aux heures chaudes"},
+   {"id": "14.1-herbes", "name": "Herbes hautes", "sub": "Herbes hautes", "shape": "pad", "at": [80, -100], "size": [200, 140], "ground": "bush", "who": "buffles, hyènes, guépards, troupeaux", "play": "Chasse à découvert ; les troupeaux en fuite trahissent le chasseur."},
+   {"id": "14.1-acacias", "name": "Acacias parasols", "sub": "Herbes hautes", "shape": "grove", "at": [0, 110], "size": [240, 120], "tree": "tree", "flora": "acacia", "density": 0.04, "ground": "savanna", "play": "Le seul abri de la savane."},
+   {"id": "14.1-baobab", "name": "Baobab solitaire", "sub": "Herbes hautes", "shape": "grove", "at": [-150, 20], "size": [4, 4], "tree": "tree", "flora": "baobab", "density": 1, "ground": "savanna"},
+   {"id": "14.1-termitieres", "name": "Champ de termitières", "sub": "Herbes hautes", "shape": "scatter", "at": [200, 60], "size": [100, 80], "h": 2, "density": 0.03, "ground": "savanna"}
+  ]},
+  "14.4": {"island": "tallgrass", "role": "generic", "summary": "Le point d’eau : la mare, ses berges de boue, l’affût de chasse et deux acacias.", "props": ["empreintes", "ossements", "bâche d’affût"], "places": [
+   {"id": "14.4-mare", "name": "Mare", "sub": "Mare", "shape": "pool", "at": [0, 0], "size": [70, 50], "who": "toute la faune au crépuscule", "play": "Point de chasse naturel."},
+   {"id": "14.4-boue-nord", "name": "Berge de boue du nord", "sub": "Mare", "shape": "pad", "at": [0, -40], "size": [90, 24], "ground": "mud"},
+   {"id": "14.4-boue-sud", "name": "Berge de boue du sud", "sub": "Mare", "shape": "pad", "at": [0, 40], "size": [90, 24], "ground": "mud"},
+   {"id": "14.4-affut", "name": "Affût de chasse", "sub": "Mare", "shape": "block", "at": [70, -50], "size": [4, 4], "h": 5, "point": "viewpoint", "who": "braconniers la nuit"},
+   {"id": "14.4-acacias", "name": "Acacias du point d’eau", "sub": "Mare", "shape": "grove", "at": [-90, 0], "size": [40, 60], "tree": "tree", "flora": "acacia", "density": 0.08, "ground": "savanna"}
+  ]},
+  "14.5": {"island": "tallgrass", "role": "generic", "summary": "L’aérodrome de brousse : la piste en terre, le hangar, la citerne de carburant, le poste vétérinaire et la manche à air.", "props": ["fûts de carburant", "cages de transport", "manche à air"], "places": [
+   {"id": "14.5-piste", "name": "Piste en terre", "sub": "Piste", "shape": "pad", "at": [0, 0], "size": [100, 18], "ground": "mud", "point": "transport", "play": "Aérodrome de la Chasse inversée."},
+   {"id": "14.5-hangar", "name": "Hangar", "sub": "Piste", "shape": "block", "at": [-20, 40], "size": [24, 18], "h": 7, "light": "lamps", "who": "pilote et vétérinaire (civils)"},
+   {"id": "14.5-citerne", "name": "Citerne de carburant", "sub": "Piste", "shape": "block", "at": [20, 36], "size": [8, 8], "h": 4, "point": "sabotage"},
+   {"id": "14.5-veterinaire", "name": "Poste vétérinaire", "sub": "Piste", "shape": "block", "at": [20, 56], "size": [12, 8], "h": 3.5, "light": "windows"},
+   {"id": "14.5-manche", "name": "Manche à air", "sub": "Piste", "shape": "mast", "at": [-50, -24], "size": [6, 6], "h": 8, "ground": "mud"}
+  ]},
+  "I.3": {"island": "ironhook", "role": "generic", "summary": "Le laboratoire d’ARGOS : le bâtiment des analyses, la chambre froide, les radars, l’hôpital et la prison militaires.", "props": ["conteneurs scellés", "projecteurs", "barrières"], "places": [
+   {"id": "I.3-labo", "name": "Laboratoire d’ARGOS", "sub": "Ironhook", "shape": "block", "at": [0, -30], "size": [80, 50], "h": 12, "light": "windows", "who": "ARGOS, chercheurs", "play": "Entrer met l’alerte à 3."},
+   {"id": "I.3-froid", "name": "Chambre froide", "sub": "Ironhook", "shape": "block", "at": [70, -30], "size": [30, 20], "h": 6, "point": "cache"},
+   {"id": "I.3-radar", "name": "Radars d’Ironhook", "sub": "Ironhook", "shape": "mast", "at": [-70, -40], "size": [20, 20], "h": 26, "ground": "road", "light": "beacon-red", "point": "sabotage"},
+   {"id": "I.3-hopital", "name": "Hôpital militaire", "sub": "Ironhook", "shape": "block", "at": [-20, 50], "size": [60, 30], "h": 10, "light": "windows"},
+   {"id": "I.3-prison", "name": "Prison militaire", "sub": "Ironhook", "shape": "court", "at": [60, 50], "size": [50, 36], "h": 5, "ground": "road", "light": "searchlight"}
+  ]},
+  "NV.1": {"island": "navigator", "name": "Îlot du Navigateur", "at": [10.5, 6.85], "role": "islet", "summary": "La statue du Navigateur sur son esplanade, le petit musée, le kiosque et le débarcadère des navettes.", "props": ["bancs", "longues-vues", "drapeaux"],
+   "people": {"day": {"touriste": 4, "photographe": 1, "commercant": 1}, "night": {}, "perCell": 0.5}, "places": [
+   {"id": "NV.1-statue", "name": "Statue du Navigateur", "sub": "Îlot du Navigateur", "shape": "mast", "at": [0, 0], "size": [24, 24], "h": 30, "ground": "road", "light": "floodlit", "point": "viewpoint", "who": "touristes (civils)", "play": "Point de vue sur la baie de Calder."},
+   {"id": "NV.1-esplanade", "name": "Esplanade", "sub": "Îlot du Navigateur", "shape": "pad", "at": [0, 50], "size": [60, 60], "ground": "road", "light": "lamps"},
+   {"id": "NV.1-musee", "name": "Petit musée", "sub": "Îlot du Navigateur", "shape": "block", "at": [-60, 40], "size": [24, 16], "h": 6, "light": "windows", "point": "cache"},
+   {"id": "NV.1-kiosque", "name": "Kiosque", "sub": "Îlot du Navigateur", "shape": "block", "at": [50, 10], "size": [6, 6], "h": 3},
+   {"id": "NV.1-debarcadere", "name": "Débarcadère", "sub": "Îlot du Navigateur", "shape": "deck", "at": [-200, 60], "size": [40, 5], "sea": true, "light": "lamps", "point": "transport"}
+  ]},
+  "BR.1": {"island": "breakwater", "name": "Les Brisants", "at": [8.16, 9.58], "role": "islet", "summary": "Deux rochers battus par la mer, une balise et une cache entre Eastbank et Steelwater.", "props": ["bouée", "chaîne", "bois flotté"], "places": [
+   {"id": "BR.1-balise", "name": "Balise des Brisants", "sub": "Les Brisants", "shape": "mast", "at": [0, 0], "size": [8, 8], "h": 14, "ground": "rock", "light": "nav-white", "point": "viewpoint"},
+   {"id": "BR.1-rocher-nord", "name": "Rocher du nord", "sub": "Les Brisants", "shape": "mound", "at": [-20, -60], "size": [60, 40], "h": 6, "who": "oiseaux de mer, phoques", "play": "Passage à la nage."},
+   {"id": "BR.1-rocher-sud", "name": "Rocher du sud", "sub": "Les Brisants", "shape": "mound", "at": [30, 60], "size": [40, 30], "h": 4},
+   {"id": "BR.1-cache", "name": "Cache des Brisants", "sub": "Les Brisants", "shape": "scatter", "at": [50, 0], "size": [8, 6], "h": 1, "density": 0.5, "ground": "rock", "point": "cache"}
+  ]},
+  "GR.1": {"island": "gull-rock", "name": "Rocher aux Mouettes", "at": [10.21, 9.31], "role": "islet", "summary": "Un îlot nu : la cabane d’un pêcheur, sa cale et le feu de camp des contrebandiers.", "props": ["casiers", "filets", "fûts"],
+   "people": {"day": {"pecheur": 1}, "night": {"contrebandier": 3}, "perCell": 0.3}, "places": [
+   {"id": "GR.1-cabane", "name": "Cabane de pêcheur", "sub": "Rocher aux Mouettes", "shape": "block", "at": [0, 0], "size": [7, 5], "h": 3, "light": "windows"},
+   {"id": "GR.1-feu", "name": "Feu de camp", "sub": "Rocher aux Mouettes", "shape": "pad", "at": [20, 20], "size": [10, 10], "ground": "sand", "light": "campfire", "point": "exchange", "who": "contrebandiers", "play": "Rendez-vous en canot."},
+   {"id": "GR.1-sechoir", "name": "Séchoir à poisson", "sub": "Rocher aux Mouettes", "shape": "scatter", "at": [-20, 16], "size": [10, 6], "h": 2, "density": 0.4, "ground": "rock"},
+   {"id": "GR.1-rocher", "name": "Rocher des nids", "sub": "Rocher aux Mouettes", "shape": "mound", "at": [-40, -50], "size": [50, 36], "h": 8, "who": "mouettes, macareux"},
+   {"id": "GR.1-cale", "name": "Cale de mise à l’eau", "sub": "Rocher aux Mouettes", "shape": "deck", "at": [60, 70], "size": [20, 3], "sea": true}
+  ]},
+  "CE.1": {"island": "cinder-rocks", "name": "Les Cendres", "at": [7.6, 9.55], "role": "islet", "summary": "Un îlot de scories noires : fumerolles, la station de prélèvement d’ARGOS, ses capteurs et une cache.", "props": ["fûts d’échantillons", "bâches", "câbles"],
+   "people": {"day": {"argos": 1, "chercheur": 2}, "night": {"argos": 1}, "perCell": 0.3}, "places": [
+   {"id": "CE.1-scories", "name": "Champ de scories", "sub": "Les Cendres", "shape": "pad", "at": [0, 60], "size": [160, 80], "ground": "rock", "light": "glow", "who": "oiseaux de mer"},
+   {"id": "CE.1-fumerolles", "name": "Fumerolles", "sub": "Les Cendres", "shape": "scatter", "at": [-60, -40], "size": [60, 40], "h": 1.5, "density": 0.08, "ground": "rock"},
+   {"id": "CE.1-station", "name": "Station de prélèvement d’ARGOS", "sub": "Les Cendres", "shape": "rows", "at": [40, -40], "size": [26, 16], "h": 2.5, "cell": [6, 6], "lane": 4, "ground": "rock", "light": "lamps", "point": "sabotage", "play": "Prélèvements d’ARGOS à voler ou à détruire."},
+   {"id": "CE.1-capteurs", "name": "Mât des capteurs", "sub": "Les Cendres", "shape": "mast", "at": [70, -40], "size": [6, 6], "h": 6, "ground": "rock", "light": "beacon-red"},
+   {"id": "CE.1-cache", "name": "Cache des Cendres", "sub": "Les Cendres", "shape": "scatter", "at": [-120, 0], "size": [8, 6], "h": 1, "density": 0.5, "ground": "rock", "point": "cache"}
+  ]},
+  "PE.1": {"island": "little-ember", "name": "Petite Ember", "at": [6.05, 7.45], "role": "islet", "summary": "Un cône éteint : le cratère repris par la végétation, la lèvre d’où l’on voit l’Ember, un cairn et un abri sous roche.", "props": ["blocs de basalte", "fougères", "nids"], "places": [
+   {"id": "PE.1-cratere", "name": "Cratère envahi", "sub": "Petite Ember", "shape": "grove", "at": [0, 0], "size": [120, 120], "tree": "palm", "flora": "tree-fern", "density": 0.3, "ground": "jungle", "who": "chèvres sauvages, iguanes"},
+   {"id": "PE.1-levre", "name": "Lèvre du cratère", "sub": "Petite Ember", "shape": "pad", "at": [0, -90], "size": [60, 12], "ground": "rock", "point": "viewpoint", "play": "Point de vue sur le volcan."},
+   {"id": "PE.1-cairn", "name": "Cairn", "sub": "Petite Ember", "shape": "mound", "at": [50, -90], "size": [8, 8], "h": 3},
+   {"id": "PE.1-abri", "name": "Abri sous roche", "sub": "Petite Ember", "shape": "marker", "at": [-80, 40], "size": [8, 8], "point": "lair", "play": "Repaire possible."}
+  ]}
+ },
+ "plans": {
+  "solana": {"landmark": "le village blanc en gradins au-dessus du port (11.1)", "lair": "la citerne antique sous les ruines (11.4)", "viewpoint": "le campanile de Porto Solana et le clocher du monastère", "apex": "sanglier ; un loup erratique venu de Hollowpine par le pont, rare", "faction": "une famille de contrebandiers ; chasseurs de sangliers",
+   "paths": [["11.1-quai", "11.1-place", "street"], ["11.1-place", "11.1-villa-cour", "street"], ["11.1-place", "11.4-parking", "road"], ["11.4-parking", "11.2-pressoir", "road"], ["11.2-pressoir", "11.2-cloitre", "trail"], ["11.2-moulin", "11.3-bergerie", "track"], ["11.3-bergerie", "11.3-affut", "trail"], ["11.1-place", "11.5-cabanons", "track"], ["11.5-cabanons", "11.5-ponton", "boardwalk"], ["11.4-temple", "11.4-pilleurs", "trail"]],
+   "mission": {"title": "Les vendanges de la famille", "steps": ["Repérer la livraison de nuit depuis le guet des calanques (11.5).", "Suivre les caisses par la piste jusqu’à la villa de Porto Solana (11.1), par les toits-terrasses.", "Abattre le chef de la famille dans sa cour, sans toucher un habitant.", "Rentrer à la citerne antique (11.4) avant l’aube."]}},
+  "highland": {"landmark": "le phare (7.4)", "lair": "la crypte de la vieille église (7.3)", "viewpoint": "le cairn du Ben et la lanterne du phare", "apex": "aucun grand prédateur ; l’aigle royal en l’air, et le grand cerf des landes pour trophée", "faction": "quelques bergers ; contrebandiers de passage",
+   "paths": [["7.1-tonte", "7.1-abri", "trail"], ["7.1-abri", "7.1-cairn", "trail"], ["7.1-cairn", "7.4-maison", "track"], ["7.4-maison", "7.4-ponton", "boardwalk"], ["7.1-tourbiere", "7.3-enclos", "track"], ["7.3-presbytere", "7.3-cache", "trail"], ["7.3-calvaire", "7.2-tour", "trail"], ["7.2-tour", "7.2-corniche", "trail"]],
+   "mission": {"title": "La marée des tonneaux", "steps": ["Attendre la nuit dans la crypte (7.3).", "Surprendre l’échange entre les tombes : les contrebandiers armés sont des proies, le berger ne l’est pas.", "Poursuivre le canot par la corniche des falaises (7.2) jusqu’à la grotte marine.", "Allumer la lanterne du phare (7.4) pour marquer la chasse."]}},
+  "navigator": {"landmark": "la statue du Navigateur", "lair": "aucun", "viewpoint": "le socle de la statue", "apex": "aucun", "faction": "aucune ; touristes de jour", "paths": [["NV.1-debarcadere", "NV.1-esplanade", "boardwalk"], ["NV.1-esplanade", "NV.1-musee", "trail"]], "mission": {"title": "Le regard du Navigateur", "steps": ["Monter sur la statue de nuit.", "Repérer de là trois cibles de la baie de Calder."]}},
+  "breakwater": {"landmark": "la balise", "lair": "aucun ; une cache", "viewpoint": "la balise", "apex": "aucun", "faction": "aucune", "paths": [["BR.1-rocher-nord", "BR.1-balise", "trail"], ["BR.1-balise", "BR.1-rocher-sud", "trail"]], "mission": {"title": "Le passage des Brisants", "steps": ["Traverser d’Eastbank à Steelwater à la nage par les deux rochers.", "Relever la cache."]}},
+  "gull-rock": {"landmark": "la cabane du pêcheur", "lair": "aucun", "viewpoint": "le rocher des nids", "apex": "aucun", "faction": "contrebandiers la nuit", "paths": [["GR.1-cale", "GR.1-feu", "trail"], ["GR.1-feu", "GR.1-cabane", "trail"]], "mission": {"title": "Le rendez-vous du Rocher", "steps": ["Arriver à la nage avant le canot.", "Abattre les contrebandiers armés ; le pêcheur est interdit."]}},
+  "cinder-rocks": {"landmark": "les fumerolles", "lair": "aucun ; une cache", "viewpoint": "le champ de scories", "apex": "aucun", "faction": "équipe de prélèvement d’ARGOS", "paths": [["CE.1-station", "CE.1-capteurs", "trail"], ["CE.1-station", "CE.1-scories", "trail"]], "mission": {"title": "Les cendres", "steps": ["Aborder sous les fumerolles, dont la chaleur brouille le thermique.", "Voler ou détruire les prélèvements d’ARGOS ; les chercheurs sont interdits."]}},
+  "little-ember": {"landmark": "le cône éteint", "lair": "l’abri sous roche (repaire possible)", "viewpoint": "la lèvre du cratère", "apex": "aucun", "faction": "aucune", "paths": [["PE.1-levre", "PE.1-cairn", "trail"]], "mission": {"title": "La petite sœur", "steps": ["Gagner la lèvre du cratère.", "Observer une éruption de l’Ember depuis le cairn."]}}
+ }
+}

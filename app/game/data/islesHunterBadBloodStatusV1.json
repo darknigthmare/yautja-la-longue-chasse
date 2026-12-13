@@ -1,0 +1,45 @@
+{
+ "note": "statut Bad Blood des Îles du joueur et chasse de rachat (islesHunterBadBloodStatusV1.ts ; décisions du 13 décembre 2026, réponse 27). Sources : BIBLE_DE_CAMPAGNE.md, « Honneur, Bad Blood et Enforcer » (tableau des infractions et gravités) ; MODE_THE_ISLES_20261121.md, sections 11.3 et 14.2 (une faute grave coûte un niveau, trois fautes font un Bad Blood des Îles jusqu'à une chasse de rachat) ; ISLES_ACCUEIL_ECONOMIE_SUCCES_20261122.md, sections 3.2 (blâme − 100) et 7 (statut visible par tous). L'infraction « tuer un enfant » de la Bible n'est pas dans la table : le jeu ne permet jamais de cibler un enfant. `gravity` : `honor` ajouté à l'honneur, `reputationLevels` niveaux perdus, `counts` fautes comptées vers `badBloodAt`, `immediate` exil sans attendre le compte. `blameRepeatAt` : à partir de ce nombre de blâmes pour la même infraction, elle passe à `repeatGravity`. `evidence.required` : une faute sans témoin ni trace reste notée mais n'est pas établie (JUST-19 : actes établis, pas de jauge cachée). `effects.bounty` : prime versée aux chasseurs qui abattent le Bad Blood, une fois par `cooldownSeconds` de jeu. `effects.enforcer` : délais tirés entre deux bornes (secondes de jeu). `redemption.trophyMinHonor` : honneur minimal du trophée exigé, par rachat déjà obtenu (le dernier palier vaut pour les suivants) ; `maxRedemptions` : null, sans limite (hypothèse du mode ; la campagne n'en accorde qu'une). Valeurs de départ, à valider en jeu.",
+ "faults": {
+  "unarmed-kill": {"label": "Tuer un désarmé ou un non-combattant", "gravity": "judgement"},
+  "unworthy-prey": {"label": "Tuer une proie sans défense ou indigne", "gravity": "judgement"},
+  "hunter-kill": {"label": "Tuer un Yautja hors duel sanctionné ou hors traque d’un Bad Blood", "gravity": "exile"},
+  "forbidden-tech": {"label": "Hybridation ou technologie interdite", "gravity": "exile"},
+  "tech-left": {"label": "Laisser sa technologie à l’ennemi", "gravity": "blame", "repeatGravity": "judgement"},
+  "brother-left": {"label": "Laisser un frère tombé à l’ennemi", "gravity": "blame", "repeatGravity": "judgement"},
+  "blast-inhabited": {"label": "Autodestruction dans une zone habitée", "gravity": "judgement"},
+  "stolen-merit": {"label": "Voler un mérite ou un trophée", "gravity": "judgement"}
+ },
+ "gravity": {
+  "blame": {"label": "blâme", "honor": -100, "reputationLevels": 0, "counts": 0, "immediate": false},
+  "judgement": {"label": "faute grave", "honor": -100, "reputationLevels": 1, "counts": 1, "immediate": false},
+  "exile": {"label": "exil", "honor": -100, "reputationLevels": 1, "counts": 1, "immediate": true}
+ },
+ "badBloodAt": 3,
+ "blameRepeatAt": 2,
+ "maxReputationPenalty": 9,
+ "recordLimit": 40,
+ "evidence": {"required": true},
+ "effects": {
+  "mark": "masque-raye",
+  "markLabel": "Masque rayé : Bad Blood des Îles",
+  "honorGainFactor": 0,
+  "altarContracts": false,
+  "reputationRewards": false,
+  "groupHunts": false,
+  "pvpTarget": true,
+  "bounty": {"honor": 300, "killerShare": 0.75, "rangeMeters": 40, "cooldownSeconds": 1800},
+  "enforcer": {"label": "Enforcer du clan", "firstAfterSeconds": [600, 1200], "everySeconds": [900, 1800], "health": 432, "damage": 25}
+ },
+ "redemption": {
+  "altarZone": "9.1",
+  "judge": "Sœur-de-Pierre",
+  "maxAlert": 0,
+  "trophyMinHonor": [25, 40, 150],
+  "bladeOnly": true,
+  "restoresReputationLevels": 1,
+  "maxRedemptions": null,
+  "codex": "La chasse de rachat : armes posées devant Sœur-de-Pierre, une proie digne prise à la lame, son trophée rendu à l’autel.",
+  "achievement": "rachat"
+ }
+}

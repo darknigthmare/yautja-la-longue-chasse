@@ -1,0 +1,97 @@
+{
+ "version": 1,
+ "source": "docs/campagne/ISLES_ARCHIPEL_ZONES_20261128.md, section 18 (« Île bonus Nihon ») ; réponse 45 du propriétaire (13 décembre 2026) : oui, une île de plus. Création originale du projet, d’inspiration japonaise.",
+ "note": "Nihon devient l’île 15, à l’est de Calder, dans la bande tempérée : un arc étroit de 3,2 × 13,8 km (échelle × 4), relevé comme les autres îles en kilomètres du plan. `island` a le format d’une île de islesArchipelagoV1.json ; `living` celui de `relief.islands` et de `islands` dans islesLivingWorldV1.json ; `zones` et `plans` celui de islesBibleWorldV1.json. Les espèces nouvelles sont dans islesBibleWorldLifeV1.json (`newSpecies`). Rien n’est écrit dans les fichiers existants : islesBibleSourceWithNihonV1 et islesBibleLivingWithNihonV1 fabriquent des copies.",
+ "island": {
+  "number": "15", "id": "nihon", "name": "Nihon", "planLabel": "Île 15 · Nihon (île bonus des notes)", "biome": "forêt tempérée humide", "climate": "tempéré",
+  "outline": [[11.2, 4.98], [11.48, 5.02], [11.66, 5.3], [11.76, 5.85], [11.78, 6.5], [11.72, 7.2], [11.6, 7.8], [11.42, 8.3], [11.2, 8.44], [11.04, 8.2], [11.1, 7.6], [11.18, 7.0], [11.16, 6.4], [11.06, 5.8], [11.02, 5.3]],
+  "zones": [
+   {"id": "15.1", "name": "Minato, le port de pêche", "at": [11.3, 6.72], "stamp": "village"},
+   {"id": "15.2", "name": "Les rizières en terrasses", "at": [11.45, 7.3], "stamp": "none"},
+   {"id": "15.3", "name": "La bambouseraie", "at": [11.5, 6.2], "stamp": "none"},
+   {"id": "15.4", "name": "Le sanctuaire de la montagne", "at": [11.5, 5.62], "stamp": "none"},
+   {"id": "15.5", "name": "Kurojō, le château en ruine", "at": [11.36, 7.95], "stamp": "none"},
+   {"id": "15.6", "name": "Les sources chaudes", "at": [11.36, 5.28], "stamp": "none"},
+   {"id": "15.7", "name": "La côte des pins et le phare", "at": [11.24, 8.28], "stamp": "lighthouse"}
+  ],
+  "fidelity": true,
+  "roads": [["15.1", "15.2"], ["15.1", "15.3"]]
+ },
+ "links": [["calder", "nihon", "ferry"]],
+ "living": {
+  "relief": {"peak": 640, "name": "mont Kasumi", "snowLine": null, "treeLine": 620, "forms": "crête boisée du nord au sud, vallées en terrasses à l’ouest, côte rocheuse à pins à l’est et au sud"},
+  "island": {
+   "roads": ["road", "street", "track", "trail", "boardwalk"],
+   "transports": ["ferry", "bateau", "bus"],
+   "buildings": ["maisons de bois à toit de tuile grise", "sanctuaire et portiques", "auberge des sources", "donjon ruiné", "greniers à riz", "pavillon de thé", "phare"],
+   "props": ["lanternes de pierre", "barques de pêche", "filets qui sèchent", "bottes de riz", "cordes sacrées", "bannières", "bassins de pierre"],
+   "fauna": ["macaque", "cerf-sika", "sanglier", "tanuki", "ours-a-collier", "grue", "serow", "salamandre-geante", "corbeau", "vipere", "chouette", "canard", "crabe", "chat"],
+   "flora": ["bamboo", "cedar", "cherry", "maple", "pine", "bush", "crop"],
+   "weatherNote": "pluies longues au début de l’été, brume dans les bambous, typhon possible à la fin de l’été (tempête du climat tempéré)"
+  }
+ },
+ "zones": {
+  "15.1": {"island": "nihon", "role": "plan", "summary": "Minato : le quai du ferry, les maisons de bois des pêcheurs, la halle à marée, le pavillon de thé et l’entrepôt de la confrérie des Marées.", "props": ["barques de pêche", "filets qui sèchent", "lanternes de pierre", "casiers"],
+   "people": {"day": {"pecheur": 3, "villageois": 3, "commercant": 1, "touriste": 1, "marin": 1}, "night": {"pecheur": 1, "contrebandier": 2}, "perCell": 0.6}, "places": [
+   {"id": "15.1-quai", "name": "Quai du ferry", "sub": "Port", "shape": "deck", "at": [-150, 0], "size": [8, 110], "sea": true, "light": "lamps", "point": "transport", "who": "pêcheurs, voyageurs (civils)", "play": "Arrivée du ferry de Calder."},
+   {"id": "15.1-halle", "name": "Halle à marée", "sub": "Port", "shape": "block", "at": [-100, -30], "size": [30, 16], "h": 6, "light": "lamps"},
+   {"id": "15.1-maisons", "name": "Maisons des pêcheurs", "sub": "Village", "shape": "rows", "at": [10, -40], "size": [116, 50], "h": 5, "cell": [10, 8], "lane": 6, "ground": "road", "light": "lanterns", "who": "villageois (civils)", "play": "Village civil ; toits de tuile reliés."},
+   {"id": "15.1-the", "name": "Pavillon de thé", "sub": "Village", "shape": "block", "at": [-20, 30], "size": [12, 10], "h": 4.5, "light": "lanterns"},
+   {"id": "15.1-entrepot", "name": "Entrepôt de la confrérie des Marées", "sub": "Port", "shape": "block", "at": [-90, 50], "size": [36, 20], "h": 8, "point": "prime", "who": "contrebandiers armés, la nuit", "play": "La confrérie y charge ses caisses à la marée de nuit."},
+   {"id": "15.1-sechoirs", "name": "Séchoirs à poisson", "sub": "Port", "shape": "scatter", "at": [-100, 10], "size": [30, 12], "h": 2, "density": 0.3, "ground": "sand"},
+   {"id": "15.1-portique", "name": "Portique du port", "sub": "Village", "shape": "mast", "at": [60, 30], "size": [8, 8], "h": 7, "ground": "road", "light": "floodlit"}
+  ]},
+  "15.2": {"island": "nihon", "role": "plan", "summary": "Les rizières : gradins inondés sur le versant, greniers à riz, la maison du gardien des eaux et le canal.", "props": ["bottes de riz", "épouvantails", "vannes de bois"],
+   "people": {"day": {"fermier": 4, "villageois": 1}, "night": {"fermier": 1}, "perCell": 0.4}, "places": [
+   {"id": "15.2-rizieres", "name": "Rizières en terrasses", "sub": "Rizières", "shape": "terrace", "at": [-30, -60], "size": [220, 108], "band": 12, "step": 1.5, "ground": "ford", "who": "paysans (civils), grues", "play": "L’eau des gradins révèle le camouflage ; les murets couvrent."},
+   {"id": "15.2-greniers", "name": "Greniers à riz", "sub": "Rizières", "shape": "rows", "at": [-30, 30], "size": [46, 8], "h": 5, "cell": [8, 8], "lane": 5},
+   {"id": "15.2-gardien", "name": "Maison du gardien des eaux", "sub": "Rizières", "shape": "block", "at": [40, 30], "size": [12, 9], "h": 4.5, "light": "windows", "point": "sabotage", "play": "Ouvrir la vanne vide les gradins du bas."},
+   {"id": "15.2-canal", "name": "Canal", "sub": "Rizières", "shape": "pool", "at": [110, -40], "size": [6, 140]},
+   {"id": "15.2-cerisiers", "name": "Allée de cerisiers", "sub": "Rizières", "shape": "grove", "at": [-30, 80], "size": [160, 16], "tree": "tree", "flora": "cherry", "density": 0.3}
+  ]},
+  "15.3": {"island": "nihon", "role": "plan", "summary": "La bambouseraie : des chaumes de vingt mètres, un sentier de dalles, la hutte du charbonnier et la clairière des macaques.", "props": ["chaumes coupés", "dalles moussues", "cordes sacrées"],
+   "people": {"day": {"randonneur": 1, "bucheron": 1}, "night": {"braconnier": 2}, "perCell": 0.3}, "places": [
+   {"id": "15.3-bambous", "name": "Bambous géants", "sub": "Bambouseraie", "shape": "grove", "at": [0, -20], "size": [240, 160], "tree": "tree", "flora": "bamboo", "density": 0.45, "who": "macaques, tanukis, sangliers", "play": "Couvert total à hauteur d’homme, mais les chaumes claquent au passage."},
+   {"id": "15.3-clairiere", "name": "Clairière des macaques", "sub": "Bambouseraie", "shape": "pad", "at": [0, 90], "size": [50, 30], "ground": "grass", "play": "Les macaques crient à l’approche : ils trahissent le chasseur."},
+   {"id": "15.3-hutte", "name": "Hutte du charbonnier", "sub": "Bambouseraie", "shape": "block", "at": [80, 90], "size": [8, 6], "h": 3, "light": "campfire", "point": "cache", "who": "braconniers la nuit"},
+   {"id": "15.3-source", "name": "Source aux salamandres", "sub": "Bambouseraie", "shape": "pool", "at": [-90, 90], "size": [20, 12], "who": "salamandre géante"}
+  ]},
+  "15.4": {"island": "nihon", "role": "plan", "summary": "Le sanctuaire sous le mont Kasumi : l’escalier de pierre, les portiques, la salle des offrandes, le cèdre sacré et le belvédère.", "props": ["lanternes de pierre", "cordes sacrées", "bassins de pierre", "plaquettes de vœux"],
+   "people": {"day": {"pretre": 2, "touriste": 2, "randonneur": 1}, "night": {"pretre": 1}, "perCell": 0.4}, "places": [
+   {"id": "15.4-escalier", "name": "Escalier de pierre", "sub": "Sanctuaire", "shape": "terrace", "at": [0, 110], "size": [10, 96], "band": 6, "step": -1, "ground": "ford", "play": "Trois cents marches sous les portiques : aucune couverture."},
+   {"id": "15.4-portique", "name": "Grand portique", "sub": "Sanctuaire", "shape": "mast", "at": [0, 44], "size": [10, 10], "h": 9, "ground": "road", "light": "floodlit"},
+   {"id": "15.4-salle", "name": "Salle des offrandes", "sub": "Sanctuaire", "shape": "block", "at": [0, 0], "size": [22, 16], "h": 8, "light": "lanterns", "point": "fragment", "who": "prêtres (interdits), pèlerins (civils)", "play": "Zone interdite au combat ; fragment de l’autel sous le plancher."},
+   {"id": "15.4-cedre", "name": "Cèdre sacré", "sub": "Sanctuaire", "shape": "grove", "at": [40, 0], "size": [4, 4], "tree": "pine", "flora": "cedar", "density": 1},
+   {"id": "15.4-cedres", "name": "Futaie de cèdres", "sub": "Sanctuaire", "shape": "grove", "at": [-90, -20], "size": [100, 120], "tree": "pine", "flora": "cedar", "density": 0.18, "who": "serows, ours à collier", "play": "Troncs de quarante mètres : cachettes et perchoirs."},
+   {"id": "15.4-belvedere", "name": "Belvédère du Kasumi", "sub": "Sanctuaire", "shape": "pad", "at": [60, -70], "size": [20, 14], "ground": "rock", "point": "viewpoint", "play": "Révèle la carte de l’île."}
+  ]},
+  "15.5": {"island": "nihon", "role": "plan", "summary": "Kurojō : les douves, l’enceinte de pierre, le donjon ruiné, la poudrière du repaire et le camp des pilleurs.", "props": ["tuiles brisées", "bannières en lambeaux", "boulets de pierre"],
+   "people": {"day": {"touriste": 1, "archeologue": 1}, "night": {"braconnier": 3}, "perCell": 0.35}, "places": [
+   {"id": "15.5-enceinte", "name": "Enceinte de pierre", "sub": "Château", "shape": "court", "at": [0, 0], "size": [110, 90], "h": 8, "ground": "grass", "play": "Murs à escalader ; la porte du sud est la seule ouverture."},
+   {"id": "15.5-douve", "name": "Douve du sud", "sub": "Château", "shape": "pool", "at": [0, 62], "size": [130, 14]},
+   {"id": "15.5-donjon", "name": "Donjon ruiné", "sub": "Château", "shape": "ruin", "at": [0, -80], "size": [30, 30], "h": 26, "point": "viewpoint", "play": "Repère de l’île, visible de Calder par temps clair."},
+   {"id": "15.5-poudriere", "name": "Poudrière", "sub": "Château", "shape": "block", "at": [-80, -40], "size": [10, 8], "h": 4, "point": "lair", "play": "Repaire de l’île."},
+   {"id": "15.5-pilleurs", "name": "Camp des pilleurs de sanctuaires", "sub": "Château", "shape": "rows", "at": [90, -50], "size": [26, 16], "h": 2.5, "cell": [6, 6], "lane": 4, "ground": "mud", "light": "campfire", "who": "pilleurs armés, la nuit", "play": "Proies dignes ; l’archéologue de jour est interdit."}
+  ]},
+  "15.6": {"island": "nihon", "role": "plan", "summary": "Les sources chaudes : l’auberge, les bassins fumants, la passerelle et les érables.", "props": ["seaux de bois", "lanternes de papier", "sandales"],
+   "people": {"day": {"touriste": 3, "serveur": 1, "villageois": 1}, "night": {"touriste": 1, "garde-prive": 1}, "perCell": 0.45}, "places": [
+   {"id": "15.6-auberge", "name": "Auberge des sources", "sub": "Sources chaudes", "shape": "block", "at": [0, 40], "size": [40, 18], "h": 7, "light": "lanterns", "who": "curistes (civils)", "play": "Zone civile."},
+   {"id": "15.6-bassin-haut", "name": "Bassin du haut", "sub": "Sources chaudes", "shape": "pool", "at": [-20, 0], "size": [20, 14], "light": "glow", "who": "macaques, l’hiver", "play": "La vapeur cache le camouflage et le révèle à la sortie."},
+   {"id": "15.6-bassin-bas", "name": "Bassin du bas", "sub": "Sources chaudes", "shape": "pool", "at": [20, 0], "size": [16, 12]},
+   {"id": "15.6-passerelle", "name": "Passerelle des bassins", "sub": "Sources chaudes", "shape": "deck", "at": [0, -20], "size": [60, 3], "h": 1.5},
+   {"id": "15.6-erables", "name": "Érables des sources", "sub": "Sources chaudes", "shape": "grove", "at": [0, -70], "size": [120, 60], "tree": "tree", "flora": "maple", "density": 0.25, "who": "cerfs sika"}
+  ]},
+  "15.7": {"island": "nihon", "role": "plan", "summary": "La côte des pins : le phare du sud, la maison du gardien, les pins tordus par le vent et la cale des ramasseuses d’algues.", "props": ["paniers d’algues", "bouées de verre", "cordages"],
+   "people": {"day": {"pecheur": 2}, "night": {"pecheur": 1}, "perCell": 0.3}, "places": [
+   {"id": "15.7-phare", "name": "Phare du sud", "sub": "Côte des pins", "shape": "marker", "at": [0, 0], "size": [12, 12], "existing": true, "light": "lighthouse", "point": "viewpoint"},
+   {"id": "15.7-maison", "name": "Maison du gardien", "sub": "Côte des pins", "shape": "block", "at": [40, -140], "size": [12, 9], "h": 5, "light": "windows", "who": "gardien (civil)"},
+   {"id": "15.7-pins", "name": "Pins du rivage", "sub": "Côte des pins", "shape": "grove", "at": [150, -180], "size": [120, 60], "tree": "pine", "flora": "shore-pine", "density": 0.14, "who": "corbeaux, tanukis"},
+   {"id": "15.7-cale", "name": "Cale des ramasseuses d’algues", "sub": "Côte des pins", "shape": "deck", "at": [-130, -40], "size": [30, 4], "sea": true}
+  ]}
+ },
+ "plans": {
+  "nihon": {"landmark": "le donjon ruiné de Kurojō (15.5)", "lair": "la poudrière de Kurojō (15.5)", "viewpoint": "le belvédère du Kasumi (15.4) et le phare du sud (15.7)", "apex": "ours à collier ; légendaire proposé : Lune-Fendue", "faction": "la confrérie des Marées (contrebandiers) et des pilleurs de sanctuaires",
+   "paths": [["15.1-quai", "15.1-maisons", "street"], ["15.1-maisons", "15.2-greniers", "road"], ["15.2-greniers", "15.5-douve", "track"], ["15.1-maisons", "15.3-clairiere", "track"], ["15.3-clairiere", "15.4-escalier", "trail"], ["15.4-salle", "15.6-auberge", "trail"], ["15.5-douve", "15.7-maison", "trail"], ["15.6-auberge", "15.6-passerelle", "boardwalk"]],
+   "mission": {"title": "La marée de Kurojō", "steps": ["Débarquer de nuit à Minato sans alerter le village.", "Remonter la piste des caisses par les rizières jusqu’au château.", "Abattre les pilleurs armés dans l’enceinte ; l’archéologue et les prêtres sont interdits.", "Prendre le trophée de Lune-Fendue dans la futaie de cèdres, puis rentrer à la poudrière."]}}
+ }
+}

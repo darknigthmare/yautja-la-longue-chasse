@@ -1,0 +1,41 @@
+{
+ "note": "bête de la quarantaine (docs/campagne/ISLES_EXTENSION_METROPOLE_QUARANTAINE_20261122.md, section 10.6, faune ; espèce `mutant` de islesLivingWorldV1.json ; décision du 13 décembre 2026 : animal altéré, sans lien xénomorphe). Moteur : app/game/isles/islesGrayhavenBeastV1.ts. C'est un ours brun né dans les ruines, altéré par vingt ans de contamination : presque aveugle, il chasse à l'odeur et à l'ouïe, de nuit, et rentre le jour dans une tanière d'une zone marquée. `species` reprend les valeurs de l'espèce existante (vie, dégâts, vitesse, honneur). Créature originale du projet : un animal de la Terre, rien d'autre.",
+ "hypotheses": [
+  "La Bible ne nomme pas la bête : seule l'espèce `mutant` (« animal altéré par l'incident ; proposé ») existe dans les données. Lecture retenue : un ours brun (modèle déjà utilisé), parce que la faune de Grayhaven liste l'ours brun et que la forêt brûlée l'abrite.",
+  "Comportement (odorat, tanières, fureur, peur du feu) et chiffres hors vie, dégâts, vitesse et honneur : proposés ici.",
+  "Elle ne s'en prend jamais aux Restés (`never`) : ils vivent avec elle depuis vingt ans et savent où elle passe."
+ ],
+ "species": "mutant",
+ "label": "bête de la quarantaine",
+ "animal": "ours brun altéré",
+ "look": "pelage en plaques, cendre incrustée dans le cuir, yeux voilés de blanc, une épaule plus haute que l'autre ; souffle rauque audible de loin",
+ "health": 240,
+ "damage": 26,
+ "speed": 6.8,
+ "honor": 35,
+ "active": "nuit",
+ "group": [1, 2],
+ "senses": {"sightMeters": 14, "cloakedSightMeters": 0, "scentMeters": 32, "scentPerContamination": 30, "hearingMovingMeters": 22, "loseMeters": 70, "loseSeconds": 8},
+ "prowl": {"speed": 1.6, "radius": 120, "turnSeconds": [6, 14]},
+ "stalk": {"speed": 3.2, "untilMeters": 16},
+ "charge": {"speed": 9.2, "windupSeconds": 0.9, "maxSeconds": 4, "hitMeters": 2.6, "damage": 34, "missRestSeconds": 1.6},
+ "maul": {"rangeMeters": 2.4, "damage": 26, "cadence": 1.3},
+ "rage": {"belowHealth": 0.4, "speedFactor": 1.2, "damageFactor": 1.25, "cadenceFactor": 0.8, "text": "La bête se dresse et gronde : elle ne reculera plus."},
+ "retreat": {"atDawn": true, "fireMeters": 10, "fireSeconds": 6, "speed": 5.4, "healPerSecond": 3},
+ "never": ["reste"],
+ "preys": ["chien-errant", "cerf", "rat"],
+ "contamination": {"immune": true, "carries": 0.02},
+ "dens": [
+  {"id": "taniere-metro", "label": "la bouche du métro", "zone": "1N.4", "offset": [150, 40]},
+  {"id": "taniere-magasin", "label": "les caves du grand magasin", "zone": "1N.4", "offset": [36, -210]},
+  {"id": "taniere-foret", "label": "la souche creuse de la forêt brûlée", "zone": "1N.1", "offset": [-117, 80]},
+  {"id": "taniere-cratere", "label": "l'éboulis au bord du cratère", "zone": "1N.3", "offset": [-117, 155]}
+ ],
+ "trophy": {"kind": "bete-quarantaine", "label": "La griffe de la bête de la quarantaine", "honor": 35},
+ "text": {
+  "scent": "Un souffle rauque dans les ruines : quelque chose vous a senti.",
+  "charge": "La bête charge.",
+  "retreat": "La bête rompt et regagne sa tanière.",
+  "dead": "La bête de la quarantaine s'effondre. C'était un ours, autrefois."
+ }
+}

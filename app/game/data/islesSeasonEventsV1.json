@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "source": "docs/campagne/MODE_THE_ISLES_20261121.md, section 18.2 ; docs/campagne/ISLES_PRODUCTION_COMPLETE_20261121.md, section 21 et I-IA-16 ; docs/campagne/ISLES_EXTENSION_METROPOLE_QUARANTAINE_20261122.md, sections 6 (Gull Pier, annexe « La grande roue ») et 10.8 (« Les cendres ») ; docs/campagne/ISLES_ARCHIPEL_ZONES_20261128.md (grande roue de 30 m, Blackrock)",
+  "note": "événements de saison et annexe « La grande roue » (islesSeasonEventsV1.ts) ; `season` : saison de islesSeasonsV1.json pendant laquelle l'état durable (`standing`) s'applique, null pour un événement de toute l'année ; `surge` : temps fort tiré jour après jour à partir de la graine (`chance` par jour de jeu, `startHour`, `hours` en heures de jeu), découpé en `phases` (`from` : part de la durée, de 0 à 1) ; effets : `zones` par île (tables de population comme islesEventsV1.ts), `weather` par île (type de islesLivingWorldV1.json), `stopsTransports` (types de transport arrêtés dans tout l'archipel), `closedRoadKinds` par île (voies coupées), `flood` par zone (hauteur d'eau en mètres), `contamination` par zone (facteur de l'exposition), `hazard` (projectiles, comme les bombes de lave) ; les détenus sans arme ne sont jamais des proies : seuls les mutins armés le sont",
+  "forceable": ["ouragan", "mutinerie", "grande-roue", "cendres"],
+  "list": [
+    {
+      "id": "ouragan", "label": "ouragan sur l’archipel", "kind": "saison", "season": "ouragan", "islands": ["saltmarsh", "verdant", "halcyon-cay", "steelwater", "calder", "eastbank"],
+      "start": "L’ouragan est sur l’archipel : Saltmarsh est sous l’eau, les ponts sont coupés, les ferries restent à quai.",
+      "end": "L’ouragan s’éloigne. L’eau se retire de Saltmarsh.",
+      "standing": {
+        "stopsTransports": ["ferry"],
+        "closedRoadKinds": {"saltmarsh": ["bridge", "boardwalk", "ford"]},
+        "flood": {"12.1": 1.2, "12.2": 0.8, "12.4": 1.5},
+        "zones": {"saltmarsh": {
+          "12.2": {"day": {"pompier": 2, "villageois": 1}, "night": {"pompier": 1}, "replace": true, "perCell": 0.4},
+          "12.1": {"day": {}, "night": {"contrebandier": 3}, "replace": true, "perCell": 0.5},
+          "12.4": {"day": {"contrebandier": 2}, "night": {"contrebandier": 4}, "replace": true, "perCell": 0.6}
+        }}
+      },
+      "surge": {
+        "label": "passage de l’ouragan", "chance": 0.3, "startHour": 16, "hours": 8,
+        "start": "Le mur de l’ouragan arrive : tout ce qui vole ou flotte reste à l’abri.",
+        "end": "Le vent tombe. Les rues de Bayou Cross sont pleines de débris.",
+        "phases": [
+          {"id": "approche", "label": "le vent se lève", "from": 0, "text": "Le vent se lève sur les bayous.",
+            "effects": {"weather": {"saltmarsh": "orage", "verdant": "orage", "halcyon-cay": "orage", "steelwater": "pluie", "calder": "pluie", "eastbank": "pluie"}, "stopsTransports": ["ferry", "bateau", "barge", "avion-brousse"]}},
+          {"id": "mur", "label": "le mur de l’ouragan", "from": 0.25, "text": "Le mur de l’ouragan frappe Saltmarsh : débris dans l’air, l’eau monte encore.",
+            "effects": {"weather": {"saltmarsh": "tempete", "verdant": "tempete", "halcyon-cay": "tempete", "steelwater": "tempete", "calder": "orage", "eastbank": "orage"},
+              "stopsTransports": ["ferry", "bateau", "barge", "cargo", "avion", "avion-brousse", "helicoptere"],
+              "flood": {"12.1": 2, "12.2": 1.6, "12.3": 0.6, "12.4": 2.4},
+              "zones": {"saltmarsh": {"12.2": {"day": {}, "night": {}, "replace": true, "perCell": 0}}},
+              "hazard": {"island": "saltmarsh", "zone": "12.2", "radiusMeters": 700, "everySeconds": 8, "hitChance": 0.15, "damage": 12}}},
+          {"id": "oeil", "label": "l’œil", "from": 0.5, "text": "L’œil passe : le ciel se dégage un moment. Les pillards sortent.",
+            "effects": {"weather": {"saltmarsh": "clair"}, "stopsTransports": ["ferry", "bateau", "barge", "cargo", "avion", "avion-brousse", "helicoptere"],
+              "flood": {"12.1": 2, "12.2": 1.6, "12.3": 0.6, "12.4": 2.4},
+              "zones": {"saltmarsh": {"12.2": {"day": {"contrebandier": 3}, "night": {"contrebandier": 3}, "replace": true, "perCell": 0.6}}}}},
+          {"id": "queue", "label": "la queue de l’ouragan", "from": 0.6, "text": "Le vent revient de l’autre côté.",
+            "effects": {"weather": {"saltmarsh": "tempete", "verdant": "orage", "halcyon-cay": "orage", "steelwater": "orage", "calder": "pluie", "eastbank": "pluie"},
+              "stopsTransports": ["ferry", "bateau", "barge", "cargo", "avion", "avion-brousse", "helicoptere"],
+              "flood": {"12.1": 1.8, "12.2": 1.4, "12.3": 0.4, "12.4": 2.2},
+              "hazard": {"island": "saltmarsh", "zone": "12.2", "radiusMeters": 700, "everySeconds": 12, "hitChance": 0.12, "damage": 12}}}
+        ]
+      }
+    },
+    {
+      "id": "mutinerie", "label": "mutinerie de Blackrock", "kind": "saison", "season": "mutinerie", "islands": ["blackrock", "calder"],
+      "start": "Blackrock est aux mains des détenus. Des mutins armés ont atteint les quais de Calder.",
+      "end": "Blackrock est reprise. Les derniers mutins sont ramenés à la prison.",
+      "standing": {
+        "stopsTransports": [],
+        "zones": {
+          "blackrock": {"B.1": {"day": {"mutin": 6, "detenu": 2, "gardien-prison": 1}, "night": {"mutin": 6, "detenu": 2, "gardien-prison": 1}, "replace": true, "perCell": 0.8}},
+          "calder": {"4.2": {"day": {"mutin": 2, "policier": 2}, "night": {"mutin": 4, "policier": 2}}, "4.7": {"day": {"mutin": 1}, "night": {"mutin": 3}}}
+        }
+      },
+      "surge": {
+        "label": "sortie des mutins", "chance": 0.3, "startHour": 21, "hours": 7,
+        "start": "Les mutins sortent de Blackrock : des barques traversent vers Calder.",
+        "end": "La police a repris les quais. Les mutins se cachent jusqu’à la prochaine nuit.",
+        "phases": [
+          {"id": "soulevement", "label": "le soulèvement", "from": 0, "text": "Alarme à Blackrock : les blocs sont ouverts, les gardiens reculent vers les miradors.",
+            "effects": {"zones": {"blackrock": {"B.1": {"day": {"mutin": 8, "detenu": 3, "gardien-prison": 2}, "night": {"mutin": 8, "detenu": 3, "gardien-prison": 2}, "replace": true, "perCell": 0.9}}}}},
+          {"id": "traversee", "label": "la traversée", "from": 0.2, "text": "Des barques quittent Blackrock, tous feux éteints.",
+            "effects": {"stopsTransports": ["ferry"],
+              "zones": {"blackrock": {"B.1": {"day": {"mutin": 4, "detenu": 3}, "night": {"mutin": 4, "detenu": 3}, "replace": true, "perCell": 0.6}}, "calder": {"4.2": {"day": {"mutin": 4, "policier": 2}, "night": {"mutin": 5, "policier": 2}}}}}},
+          {"id": "rues", "label": "les rues de Calder", "from": 0.4, "text": "Des mutins armés sont dans les rues d’Old Harbor et de Little Harbor.",
+            "effects": {"stopsTransports": ["ferry", "metro"],
+              "zones": {"blackrock": {"B.1": {"day": {"mutin": 3, "detenu": 3}, "night": {"mutin": 3, "detenu": 3}, "replace": true, "perCell": 0.5}},
+                "calder": {"4.2": {"day": {"mutin": 6, "policier": 3}, "night": {"mutin": 7, "policier": 3}}, "4.7": {"day": {"mutin": 4}, "night": {"mutin": 5}}, "4.8": {"day": {"mutin": 2, "policier": 2}, "night": {"mutin": 3, "policier": 2}}}}}},
+          {"id": "reprise", "label": "la reprise", "from": 0.8, "text": "Les unités d’intervention bouclent les quais.",
+            "effects": {"stopsTransports": ["ferry"],
+              "zones": {"calder": {"4.2": {"day": {"mutin": 2, "swat": 4, "policier": 3}, "night": {"mutin": 2, "swat": 4, "policier": 3}}, "4.7": {"day": {"mutin": 1, "swat": 2}, "night": {"mutin": 1, "swat": 2}}}}}}
+        ]
+      }
+    },
+    {
+      "id": "cendres", "label": "incendie de Grayhaven", "kind": "saison", "season": "cendres", "islands": ["grayhaven"],
+      "start": "Un incendie court dans la quarantaine de Grayhaven. Les cendres relancent la contamination.",
+      "end": "L’incendie de Grayhaven est éteint. Les cendres retombent.",
+      "standing": {
+        "contamination": {"1N.3": 1.5, "1N.4": 1.25, "1N.5": 1.25},
+        "zones": {"grayhaven": {
+          "1N.4": {"day": {"charognard": 4}, "night": {"charognard": 5}, "replace": true, "perCell": 0.7},
+          "1N.3": {"day": {"argos": 4, "chercheur": 1}, "night": {"argos": 4}, "replace": true, "perCell": 0.7},
+          "1N.2": {"day": {"militaire": 5}, "night": {"militaire": 5}, "replace": true, "perCell": 0.7}
+        }}
+      },
+      "surge": {
+        "label": "reprise du feu", "chance": 0.34, "startHour": 13, "hours": 8,
+        "start": "Le feu reprend dans la banlieue figée : la fumée couvre Ashgrove.",
+        "end": "Le feu se couche. La cendre reste en suspension.",
+        "phases": [
+          {"id": "fumee", "label": "la fumée", "from": 0, "text": "La fumée descend sur Ashgrove.",
+            "effects": {"weather": {"grayhaven": "cendres"}, "contamination": {"1N.3": 1.75, "1N.4": 1.5, "1N.5": 1.5}}},
+          {"id": "front", "label": "le front de feu", "from": 0.3, "text": "Le front de feu traverse la banlieue figée : des branches en feu tombent.",
+            "effects": {"weather": {"grayhaven": "cendres"}, "contamination": {"1N.3": 2, "1N.4": 1.75, "1N.5": 2}, "stopsTransports": ["helicoptere", "avion"],
+              "zones": {"grayhaven": {"1N.5": {"day": {}, "night": {}, "replace": true, "perCell": 0}}},
+              "hazard": {"island": "grayhaven", "zone": "1N.5", "radiusMeters": 500, "everySeconds": 7, "hitChance": 0.2, "damage": 10}}},
+          {"id": "braises", "label": "les braises", "from": 0.75, "text": "Il ne reste que des braises. Les charognards reviennent fouiller.",
+            "effects": {"weather": {"grayhaven": "cendres"}, "contamination": {"1N.3": 1.75, "1N.4": 1.5, "1N.5": 1.75},
+              "zones": {"grayhaven": {"1N.5": {"day": {"charognard": 3}, "night": {"charognard": 3}, "replace": true, "perCell": 0.6}}}}}
+        ]
+      }
+    },
+    {
+      "id": "grande-roue", "label": "réunion à la grande roue", "kind": "annexe", "season": null, "islands": ["eastbank"],
+      "start": "Gull Pier est fermé pour la nuit. Un chef de gang tient une réunion au sommet de la grande roue arrêtée.",
+      "end": "La réunion de la grande roue est finie. Les nacelles sont vides.",
+      "surge": {
+        "label": "la réunion", "chance": 0.34, "startHour": 23, "hours": 4,
+        "start": "Gull Pier est fermé pour la nuit. Un chef de gang tient une réunion au sommet de la grande roue arrêtée.",
+        "end": "La réunion de la grande roue est finie. Les nacelles sont vides.",
+        "phases": [
+          {"id": "reunion", "label": "la réunion", "from": 0, "text": "Des hommes armés gardent le pied de la roue et le ponton.",
+            "effects": {"zones": {"eastbank": {"6.4": {"day": {"gangster-docks": 6}, "night": {"gangster-docks": 6}, "replace": true, "perCell": 0.8}}}}}
+        ]
+      },
+      "meeting": {
+        "zone": "6.4", "chiefType": "gangster-docks", "chiefLabel": "chef de gang",
+        "summitMeters": 30, "summitTolerance": 3, "reachRadius": 6, "perimeterMeters": 90,
+        "reward": 150, "fightReward": 100,
+        "texts": {
+          "approach": "Atteindre le sommet de la grande roue sans être vu.",
+          "climb": "Monter par la structure. Les gardes regardent le ponton, pas les rayons.",
+          "reached": "Le sommet est atteint sans un cri. Le chef de gang est à portée de lame.",
+          "seen": "Le chasseur est vu : la réunion se disperse, le chef de gang descend et s’enfuit.",
+          "won": "Le chef de gang est pris au sommet de la grande roue.",
+          "over": "La réunion est finie. Il faudra attendre une autre nuit."
+        }
+      }
+    }
+  ]
+}

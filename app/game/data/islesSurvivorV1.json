@@ -1,0 +1,34 @@
+{
+ "note": "Survivants de la Chasse inversée (islesSurvivorV1.ts ; décision du 13 décembre 2026, chantier 1, réponse 25) : niveau de survivant, talkies-walkies, radio que le Yautja peut écouter et brouiller. `level` : expérience d’une partie par action, niveau `n` atteint à `base × (n − 1)^power` points, `unlocks` par niveau (`talkieRange` et `battery` sont des facteurs, `channels` un nombre de canaux en plus) ; `talkie` : portée en mètres, batterie en secondes d’émission, une phrase toutes les `minIntervalSeconds`, liste fermée de phrases (jamais de texte libre) ; `intercept` : le masque du chasseur capte une émission à moins de `rangeMeters` (× `scanFactor` s’il écoute le bon canal), netteté de 1 à 0 avec la distance, relèvement faussé de `bearingErrorDegrees` au plus quand la netteté tombe ; `jam` : brouillage de `seconds` secondes sur `radiusMeters`, puis `cooldownSeconds` d’attente, coût en énergie du camouflage. Valeurs de départ, à valider en jeu.",
+ "level": {
+  "max": 20, "base": 100, "power": 1.6,
+  "xp": {"match": 20, "perMinuteAlive": 4, "pieceFound": 30, "pieceDelivered": 20, "revive": 40, "hunterHit": 5, "hunterHitCap": 60, "call": 30, "escaped": 120, "held": 60, "teammateEscaped": 15},
+  "unlocks": [
+   {"level": 2, "id": "talkie-range-1", "label": "Antenne longue : portée du talkie + 20 %", "talkieRange": 1.2},
+   {"level": 4, "id": "battery-1", "label": "Batterie de rechange : autonomie + 50 %", "battery": 1.5},
+   {"level": 6, "id": "channel-3", "label": "Troisième canal", "channels": 1},
+   {"level": 9, "id": "talkie-range-2", "label": "Relais de poche : portée du talkie + 40 %", "talkieRange": 1.4},
+   {"level": 12, "id": "channel-4", "label": "Quatrième canal", "channels": 1},
+   {"level": 15, "id": "battery-2", "label": "Batterie longue durée : autonomie doublée", "battery": 2},
+   {"level": 20, "id": "veteran", "label": "Titre : Rescapé des Îles"}
+  ],
+  "titles": [
+   {"level": 1, "title": "Recrue"}, {"level": 5, "title": "Débrouillard"}, {"level": 10, "title": "Endurci"}, {"level": 15, "title": "Vétéran"}, {"level": 20, "title": "Rescapé des Îles"}
+  ]
+ },
+ "talkie": {
+  "rangeMeters": 90, "batterySeconds": 120, "transmitSeconds": 2.5, "minIntervalSeconds": 1.5, "channels": 2, "clearFraction": 0.6, "keepSeconds": 12,
+  "phrases": [
+   {"id": "position", "text": "Je suis ici."},
+   {"id": "piece", "text": "J’ai trouvé une pièce."},
+   {"id": "hunter", "text": "Il est sur moi !"},
+   {"id": "help", "text": "À terre, venez m’aider."},
+   {"id": "regroup", "text": "On se regroupe."},
+   {"id": "extraction", "text": "Tous à l’extraction."},
+   {"id": "silence", "text": "Silence radio."},
+   {"id": "ok", "text": "Reçu."}
+  ]
+ },
+ "intercept": {"rangeMeters": 60, "scanFactor": 2, "clearFraction": 0.4, "bearingErrorDegrees": 50, "revealSeconds": 4},
+ "jam": {"seconds": 8, "radiusMeters": 45, "cooldownSeconds": 40, "cloakEnergyCost": 25}
+}

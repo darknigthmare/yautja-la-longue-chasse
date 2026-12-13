@@ -1,0 +1,79 @@
+{
+ "note": "les six sabotages du cordon d'ARGOS, un par étape (docs/campagne/MODE_THE_ISLES_20261121.md, section 14.1 ; docs/campagne/ISLES_FICHES_MISSIONS_20261122.md, section 4.5 ; décision du 13 décembre 2026 : « un par étape du cordon (6) »). Moteur : app/game/isles/islesGrayhavenCordonV1.ts, par-dessus islesCordonV1 (rien n'y est changé). Chaque sabotage se trouve sur une île de son étape, donc déjà ouverte, et ouvre l'étape suivante avec le seuil de réputation. `existing` : déjà dans islesCordonV1.json (repris tel quel). `mission` : fait par une mission (le radar d'Ember, I-MP-06 ; les radars d'Ironhook, le siège). `sabotage` : nouveau point, G maintenu, de la même forme que ceux de islesCordonV1.json (`point` en mètres du monde, sur sol sec praticable). `gates` : le sabotage ajouté à la porte d'une étape (les étapes 2 à 4 ont déjà le leur dans islesCordonV1.json). Le sixième n'ouvre plus rien : il fait tomber le cordon pour de bon (`fallen`).",
+ "hypotheses": [
+  "La Bible ne compte que trois sabotages (bouées, barrage, radar d'Ember). Les trois autres sont proposés ici dans le même esprit : le relais polaire de Frost Isle (étape 4), le relais du mur de Grayhaven (étape 5) et les radars de la piste d'Ironhook (étape 6, déjà coupés pendant le siège).",
+  "Étapes 5 et 6 : la mission I-MP-08 et la réputation restent exigées ; le sabotage s'y ajoute. Une étape déjà ouverte dans une sauvegarde le reste (islesCordonV1).",
+  "Le drapeau `cordonDown` (Hale laissé à ARGOS) ouvre toujours jusqu'à l'étape 5 sans sabotage."
+ ],
+ "list": [
+  {"stage": 1, "id": "south-buoys", "how": "existing"},
+  {"stage": 2, "id": "dam-relay", "how": "existing"},
+  {
+   "stage": 3,
+   "id": "ember-radar",
+   "how": "mission",
+   "mission": "I-MP-06",
+   "label": "le radar d'Ember",
+   "island": "ember",
+   "zone": "3.4",
+   "done": "Sabotage : le radar d'Ember s'effondre dans une coulée. Une brèche dans le cordon (réputation 7 pour passer)."
+  },
+  {
+   "stage": 4,
+   "id": "polar-relay",
+   "how": "sabotage",
+   "sabotage": {
+    "label": "le relais polaire",
+    "island": "frost-isle",
+    "zone": "13.2",
+    "point": [24015, 1707],
+    "radius": 14,
+    "seconds": 6,
+    "prompt": "Maintenir G : geler le relais polaire d'ARGOS",
+    "done": "Sabotage : le relais polaire d'ARGOS se tait sous le givre. Une brèche dans le cordon (réputation 9 pour passer).",
+    "props": [
+     {"id": "relais", "kind": "relais", "at": [24018, 1710], "size": [2.6, 1.8, 2.2], "color": "#7d8790"},
+     {"id": "generateur", "kind": "generateur", "at": [24023, 1709], "size": [3, 2, 1.6], "color": "#5f6b4e"},
+     {"id": "mat", "kind": "mat", "at": [24020, 1715], "size": [0.5, 0.5, 12], "color": "#c9ced2"},
+     {"id": "antenne", "kind": "antenne", "at": [24020, 1715], "size": [1.6, 0.3, 1.6], "color": "#dfe3e6", "lift": 10.5},
+     {"id": "mat-feu", "kind": "voyant", "at": [24020, 1715], "size": [0.6, 0.6, 0.6], "color": "#ff3b2f", "lift": 12, "live": true}
+    ]
+   }
+  },
+  {
+   "stage": 5,
+   "id": "wall-relay",
+   "how": "sabotage",
+   "sabotage": {
+    "label": "le relais du mur",
+    "island": "grayhaven",
+    "zone": "1N.2",
+    "point": [9855, 24851],
+    "radius": 14,
+    "seconds": 8,
+    "prompt": "Maintenir G : couper le relais du mur vers Ironhook",
+    "done": "Sabotage : le mur n'entend plus Ironhook. Une brèche dans le cordon (réputation 10 pour passer).",
+    "props": [
+     {"id": "relais", "kind": "relais", "at": [9858, 24854], "size": [2.6, 1.8, 2.2], "color": "#7d8790"},
+     {"id": "generateur", "kind": "generateur", "at": [9863, 24853], "size": [3, 2, 1.6], "color": "#5f6b4e"},
+     {"id": "mat", "kind": "mat", "at": [9860, 24859], "size": [0.5, 0.5, 12], "color": "#c9ced2"},
+     {"id": "antenne", "kind": "antenne", "at": [9860, 24859], "size": [1.6, 0.3, 1.6], "color": "#dfe3e6", "lift": 10.5},
+     {"id": "mat-feu", "kind": "voyant", "at": [9860, 24859], "size": [0.6, 0.6, 0.6], "color": "#ff3b2f", "lift": 12, "live": true}
+    ]
+   }
+  },
+  {
+   "stage": 6,
+   "id": "ironhook-radars",
+   "how": "mission",
+   "mission": "I-SG-01",
+   "label": "les radars d'Ironhook",
+   "island": "ironhook",
+   "zone": "I.4",
+   "done": "Sabotage : les radars d'Ironhook sont aveugles. Le cordon d'ARGOS est tombé."
+  }
+ ],
+ "gates": {"5": {"sabotage": "polar-relay"}, "6": {"sabotage": "wall-relay"}},
+ "fallen": {"flag": "cordonFallen", "success": "Le cordon tombe", "text": "Les six points du cordon sont tombés. Plus rien ne ferme l'archipel."},
+ "text": {"progress": "Cordon : {n} sabotage(s) sur {total}", "next": "Prochain point : {label} ({island})"}
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "source": "docs/campagne/MODE_THE_ISLES_20261121.md, section 13.2 ; docs/campagne/ISLES_ACCUEIL_ECONOMIE_SUCCES_20261122.md, sections 3.1 (rang 4 : contrats de groupe), 3.2 (barème d'honneur, faute), 5 (mort : trophées portés perdus) et 7 (vol de mise à mort, premier marqueur)",
+  "note": "trois modes en ligne de la Bible (islesBibleModesV1.ts) ; `players` : nombre de joueurs [min, max] ; `minutes` : durée ; la Bible fixe les joueurs, la durée et la règle d'une ligne de chaque mode ; le reste est proposé : bonus de temps et de propreté, chutes permises, délai d'apparition du légendaire, durée de la priorité du premier marqueur, départage des égalités",
+  "fault": -100,
+  "modes": {
+    "contrat-de-groupe": {
+      "label": "Contrat de groupe", "players": [2, 4], "minutes": [15, 25], "reputation": 4, "pvp": false, "killSteal": false,
+      "rule": "Un contrat de l’autel plus difficile, pour un groupe de chasse.",
+      "timeBonus": {"perMinuteLeft": 10, "max": 100}, "cleanBonus": 0.2, "downsPerPlayer": 2,
+      "contracts": [
+        {"id": "groupe-cartel", "minutes": 20, "reward": 300, "text": "Le convoi du cartel : abattre ses hommes avant qu’il ne quitte l’île.",
+          "objectives": [{"target": "cartel", "condition": "any", "count": 8, "perPlayer": 3, "text": "Tuer les hommes armés du convoi."}]},
+        {"id": "groupe-argos", "minutes": 25, "reward": 400, "text": "L’équipe d’ARGOS : la prendre sans qu’elle donne l’alerte.",
+          "objectives": [{"target": "argos", "condition": "unseen", "count": 4, "perPlayer": 2, "text": "Tuer les agents d’ARGOS sans être vu."}, {"target": "militaire", "condition": "any", "count": 4, "perPlayer": 2, "text": "Tuer leur escorte."}]},
+        {"id": "groupe-braconniers", "minutes": 15, "reward": 250, "text": "Le camp des braconniers : le vider à la lame.",
+          "objectives": [{"target": "braconnier", "condition": "blade", "count": 6, "perPlayer": 2, "text": "Tuer les braconniers armés à la lame."}]}
+      ]
+    },
+    "course-aux-trophees": {
+      "label": "Course aux trophées", "players": [2, 8], "minutes": [20, 20], "reputation": 1, "pvp": true, "killSteal": true,
+      "rule": "Le plus d’honneur en trophées rapportés au repaire. Les vols de mise à mort sont permis.",
+      "downed": "lost"
+    },
+    "grand-gibier": {
+      "label": "Grand gibier", "players": [2, 8], "minutes": [30, 30], "reputation": 1, "pvp": true, "killSteal": false,
+      "rule": "Un légendaire apparaît. Le premier qui le tue proprement gagne.",
+      "appearAfterSeconds": 120, "markPrioritySeconds": 90, "reward": 500,
+      "legendaries": ["hales-pride", "vieille-griffe", "roi-des-glaces", "fantome-des-canyons", "machoire-noire"]
+    }
+  },
+  "texts": {
+    "appeared": "Un légendaire est sur l’île : {name}.",
+    "contractDone": "Le contrat de groupe est rempli.",
+    "contractFailedTime": "Le temps est écoulé : le contrat de groupe est perdu.",
+    "contractFailedDowns": "Le groupe est tombé trop de fois : le contrat est perdu.",
+    "abandoned": "Il ne reste plus assez de chasseurs : la partie s’arrête.",
+    "raceOver": "La course est finie.",
+    "raceNobody": "Aucun trophée n’a été rapporté : personne ne gagne.",
+    "cleanKill": "Le légendaire est tué proprement.",
+    "theft": "Mise à mort volée : la proie revient à celui qui l’a marquée le premier.",
+    "unclean": "Le légendaire est mort d’une main fautive : personne ne gagne.",
+    "gone": "Le temps est écoulé : le légendaire s’est retiré."
+  }
+}
