@@ -199,6 +199,14 @@ import IslesProfileAtlas from "./IslesProfileAtlas";
 import IslesSeasonAtlas from "./IslesSeasonAtlas";
 import IslesBiblePanel, {type IslesBibleHudV1, type IslesBibleCommandV1} from "./IslesBiblePanel";
 import storyBibleJson from "./data/islesStoryV2.json";
+// Decor of the trial sets given back their relief (ISLES-BIBLE-SUITE-2): wheel of Ashgrove, upper cable line, stadium masts.
+import suiteSetsJson from "./data/islesBibleSuiteSetsV1.json";
+import {ISLES_BIBLE_SUITE_ROOM_SECONDS_V1, applyIslesBibleSuiteRoomSnapV1, islesBibleSuiteRoomSnapV1} from "./isles/islesBibleSuiteRoomV1";
+import {islesSuiteSetNearV1, islesSuiteSetPiecesV1, type IslesSuiteSetsRulesV1} from "./isles/islesBibleSuiteSetsV1";
+// Camera shake of impacts and explosions under the « Secousses » setting, colour-blind ramp of the thermal vision only.
+import suiteFeelJson from "./data/islesBibleSuiteFeelV1.json";
+import {createIslesSuiteShakeV1, islesSuiteShakeExplosionV1, islesSuiteShakeImpactV1, islesSuiteShakeOffsetV1, islesSuiteThermalRampV1, stepIslesSuiteShakeV1,
+  type IslesSuiteShakeRulesV1} from "./isles/islesBibleSuiteFeelV1";
 import clingJson from "./data/islesHunterClingV1.json";
 import swimGrappleJson from "./data/islesHunterSwimGrappleV1.json";
 import {createIslesBibleRuntimeV1, islesBibleAltarOpenV1, islesBibleAlertCeilingV1, islesBibleBoardShipV1, islesBibleCallShipV1, islesBibleFlagsV1, islesBibleHonorGainV1, islesBibleLairAtV1,
@@ -215,7 +223,7 @@ import {ISLES_SUITE_EVENTS_V1} from "./isles/islesBibleSuiteEventsV1";
 import {addIslesSuiteMaterialsV1} from "./isles/islesBibleSuiteRewardsV1";
 import {createIslesBibleSuiteUiV1, islesBibleSuiteEntitiesV1, islesBibleSuitePanelViewV1, islesBibleSuiteUiStepV1, islesSuiteQualityV1, type IslesBibleSuiteHudV1,
   type IslesBibleSuitePanelViewV1, type IslesSuiteQualityV1} from "./isles/islesBibleSuiteUiV1";
-import IslesBibleSuitePanel, {IslesBibleSuiteStrip, IslesSuiteThermalFilters, type IslesBibleSuiteCommandV1} from "./IslesBibleSuitePanel";
+import IslesBibleSuitePanel, {IslesBibleSuiteStrip, type IslesBibleSuiteCommandV1} from "./IslesBibleSuitePanel";
 import {ISLES_SUITE_SIEGE_RULES_V1, type IslesSuiteSiegeEventV1} from "./isles/islesBibleSuiteSiegeV1";
 import {ISLES_SUITE_GRAYHAVEN_RULES_V1} from "./isles/islesBibleSuiteGrayhavenV1";
 import type {IslesOnboardingEventV1} from "./isles/islesBibleSuiteOnboardingV1";
@@ -671,9 +679,9 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     data-isles-biomask-scramble={hud?.world?.bible?.grayhaven?.scramble ?? "off"}
     style={hud?.world?.suite ? {"--isles-blur": String(hud.world.suite.hud.effects.blur)} as CSSProperties : undefined}
     data-isles-biomask-location={hud?.biomask?.location??"absent"} data-isles-biomask-online={hud?.maskWorn??false} data-isles-biomask-condition={hud?.biomask?.condition}>
+    {/* The colour-blind ramp of the thermal vision is applied in the scene's shaders (islesBibleSuiteFeelV1), not to the whole canvas. */}
     <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel}
-      style={hud?.vision === "thermal" && hud.world?.suite && hud.world.suite.hud.colorMode !== "standard" ? {filter: "url(#isles-suite-thermal-" + hud.world.suite.hud.colorMode + ")"} : undefined} />
-    {hud?.world?.suite ? <IslesSuiteThermalFilters /> : null}
+      data-isles-thermal-ramp={hud?.vision === "thermal" && hud.world?.suite ? hud.world.suite.hud.colorMode : "standard"} />
     <canvas ref={fpsOverlayRef} className={styles.fpsOverlay} data-isles-first-person-overlay aria-hidden="true"/>
     {paused&&!photo&&<div className={styles.pauseOverlay} role="dialog" aria-modal="true" aria-label="Chasse en pause" onKeyDown={event=>{
       if(event.key!=="Tab")return;
@@ -1230,7 +1238,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         ...(flashSequence&&maskFlashAt>=0&&seconds-maskFlashAt<.56?{maskFlash:{seq:flashSequence}}:{}),
         ...(lastNetworkCue&&faceCue?.receipt?.time()!=null?{faceCue:lastNetworkCue}:{})};
     };
-    let roomStateAt = 0, roomClockAt = 0, roomMission = ISLES_ROOM_NO_MISSION_V1, roomChat: IslesRoomChatLineV1[] = [], roomHunters = 0;
+    let roomStateAt = 0, roomClockAt = 0, suiteRoomSentAt = 0, roomMission = ISLES_ROOM_NO_MISSION_V1, roomChat: IslesRoomChatLineV1[] = [], roomHunters = 0;
     const missionSteps = Object.fromEntries(missionRules.list.map(item => [item.id, item.steps.length]));
     /** Sends where this hunter stands in its mission, and keeps it as the room's mission seen from here. */
     const shareMission = (status: "started" | "step" | "done" | "failed") => {
@@ -1290,6 +1298,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       if (realtime.eldest() && networkNow - roomClockAt >= ISLES_REALTIME_TIMING_V1.clockSeconds) {
         roomClockAt = networkNow; realtime.send({type: "clock", seconds:worldClock.worldSeconds(seconds)});
         if (worldProfile) realtime.send({type: "cordon", stage: cordonOwn});
+      }
+      // The Bible suite in a room (islesBibleSuiteRoomV1): the host shares its trials, events and siege; the others follow.
+      if (realtime.eldest() && suite && networkNow - suiteRoomSentAt >= ISLES_BIBLE_SUITE_ROOM_SECONDS_V1) {
+        suiteRoomSentAt = networkNow; realtime.send({type: "bibleSuite", snap: islesBibleSuiteRoomSnapV1(suite)});
       }
       const note = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
       const taken = realtime.take(), hunters = realtime.hunters();
@@ -1353,6 +1365,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (message.type === "kill" && message.kind === "person") living.people = islesPeopleRemoteDeathV1(living.people, message.target);
         else if (message.type === "kill") living.fauna = islesFaunaRemoteDeathV1(living.fauna, message.target);
         else if (message.type === "clock" && !realtime.eldest() && message.from===hunters[0]?.id) worldClock.follow(message.seconds,seconds);
+        else if (message.type === "bibleSuite" && !realtime.eldest() && message.from === hunters[0]?.id && suite) { suite = applyIslesBibleSuiteRoomSnapV1(suite, message.snap, {hunters: hunters.length}); worldDirty = true; }
         else if (message.type === "event") living.forcedEvents = {...living.forcedEvents, [message.id]: worldHour()};
         else if (message.type === "bossHit" && living.boss?.boss === message.boss && living.boss.status === "fighting" && remoteBossHits.length < 64) remoteBossHits.push(message);
       }
@@ -1483,6 +1496,10 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const suiteUi = createIslesBibleSuiteUiV1();
     // What happened since the last suite step (the Bible block runs at most five times a second; the suite every frame).
     const suiteKills: IslesBibleSuiteKillV1[] = [], suiteVehicles: {x: number; z: number}[] = [];
+    // The shake of the camera (islesBibleSuiteFeelV1): trauma from the blows taken and the explosions, read at the render.
+    const shakeRules = suiteFeelJson as unknown as IslesSuiteShakeRulesV1;
+    let suiteShake = createIslesSuiteShakeV1(), suiteShakeHealth = Number.NaN, suiteShakeAt = 0;
+    const suiteShakeSetting = () => suite?.settings.accessibility.effects.shake ?? 0;
     let suiteEffects: {fragments: number; components: number; lairs: string[]; trials: string[]; revealMap: string[]} | null = null;
     let suiteCivil = false, suiteAttacked = false, suiteSpotted = false;
     const suiteCommands: IslesBibleSuiteCommandV1[] = [];
@@ -1629,6 +1646,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     // Under the surface (B held while swimming): the sight of the humans is multiplied by this (islesHunterSwimGrappleV1).
     let swimExposure = 1;
     let cable = createIslesStoryCableCarV2(cableRules);
+    const suiteSetPieces = archipelago ? islesSuiteSetPiecesV1(suiteSetsJson as unknown as IslesSuiteSetsRulesV1, zoneAt, (x, z) => heightAtV1(map, ...tileAtV1(map, x, z))) : [];
     const cableLine = archipelago ? islesStoryCableLineV2(cableRules, zoneAt, (x, z) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)).height) : null;
     if (living && worldProfile) {
       worldDirty = restoreIslesBossSpoilsV1(worldProfile, (mission, boss) => {
@@ -2600,7 +2618,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const h = {...livingJson.hunter,health:armor.maxHealth}, note = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
         // Lava bombs of an eruption around the summit.
         const lava = living.deadFor <= 0 && !living.riding ? islesEventHazardDamageV1(living.events, zoneAt, actor, worldClock.worldSeconds(seconds), worldClock.worldSeconds(seconds + dt), seed) : 0;
-        if (lava > 0) { living.health -= lava; living.hurtAt = seconds; note("Bombe de lave : − " + lava); }
+        if (lava > 0) { living.health -= lava; living.hurtAt = seconds; note("Bombe de lave : − " + lava); suiteShake = islesSuiteShakeExplosionV1(suiteShake, shakeRules, "lava", 0, suiteShakeSetting()); }
         const fired = arsenal.events.includes("plasma");
         if (fired) living.plasmaAt = seconds;
         const faunaFrom = nowMs();
@@ -2762,7 +2780,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             if((impact.targetId.startsWith("person:")||impact.targetId.startsWith("animal:"))&&suiteShielded.has(impact.targetId.slice(7)))continue;
             if(impact.targetId==="suite:thar"){suiteTharHits.push({damage:impact.amount,weapon:impact.melee?"blade":"plasma"});continue;}
             if(impact.targetId.startsWith("suite:prop:")){const id=impact.targetId.slice(11),left=(suitePropHealth.get(id)??0)-impact.amount;suitePropHealth.set(id,left);
-              if(left<=0){const prop=suiteProps.get(id);if(prop)suiteVehicles.push({x:prop.x,z:prop.z});suiteProps.delete(id);suitePropHealth.delete(id);note("Véhicule détruit.");}continue;}
+              if(left<=0){const prop=suiteProps.get(id);if(prop){suiteVehicles.push({x:prop.x,z:prop.z});suiteShake=islesSuiteShakeExplosionV1(suiteShake,shakeRules,"vehicle",Math.hypot(prop.x-actor.x,prop.z-actor.z),suiteShakeSetting());}suiteProps.delete(id);suitePropHealth.delete(id);note("Véhicule détruit.");}continue;}
             if(impact.targetId.startsWith("person:")&&impact.amount>0){const victim=living.people.people.find(person=>person.id===impact.targetId.slice(7));
               suiteAttacked=true;if(victim){suiteHurt.push(victim.type);if(!victim.armed&&islandId===ISLES_SUITE_GRAYHAVEN_RULES_V1.island)suiteRestesHurt=true;}}
             if(impact.targetId.startsWith("suite:veh:")){const id=impact.targetId.slice(10);
@@ -3890,6 +3908,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         model: (livingJson.speciesModels.models as Record<string, string>)[grayBeastRules.species], tint: (livingJson.speciesModels as {tints?: Record<string, string>}).tints?.[grayBeastRules.species],
         x: beast.x, y: heightAtV1(map, ...tileAtV1(map, beast.x, beast.z)), z: beast.z, facing: Math.atan2(beast.dx, beast.dz), moving: !["dead", "rest", "maul"].includes(beast.mode),
         running: beast.mode === "charge", alive: beast.mode !== "dead", scale: 1.15});
+      // The decor of the trial sets (islesBibleSuiteSetsV1), near the hunter only.
+      if (suiteSetPieces.length && !inside) islesSuiteSetNearV1(suiteSetPieces, actor, (suiteSetsJson as unknown as IslesSuiteSetsRulesV1).drawMeters, list,
+        piece => ({id: piece.id, kind: "decor" as const, x: piece.x, y: piece.y, z: piece.z, facing: piece.facing, pitch: piece.pitch, size: piece.size, color: piece.color}));
       // The cable of Mount Hollow (islesStoryCableSpansV2): straight spans near the hunter, and the hanger from the cabin roof to the cable.
       if (cableLine) {
         for (const span of islesStoryCableSpansV2(cableRules, cableLine, actor, 260)) list.push({id: span.id, kind: "decor", x: span.x, y: span.y - 0.07, z: span.z, facing: span.facing, pitch: span.pitch, size: [span.length + 0.2, 0.14, 0.14], color: "#1d1f22"});
@@ -4288,7 +4309,14 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const night = match?.night ?? (free ? freeHuntClockV1(free, freeRules).night : archipelago ? hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo : undefined);
       // Twilights: the night factor of the clock (islesNightFactorV1); the reverse hunt draws day or night whole.
       const nightFactor = match ? (match.night ? 1 : 0) : free ? islesNightFactorV1(freeHuntClockV1(free, freeRules).hour, freeRules.clock) : archipelago ? islesNightFactorV1(hourNow, freeRules.clock) : 0;
-      scene.render({target: {x: actor.x + lead.x, y: archipelago ? actor.y : Math.max(0, actor.y) * 0.85, z: actor.z + lead.z}, feet: fpsControl.post??{x: actor.x, y: actor.y, z: actor.z},
+      // Every loss of health since the last image is a blow (impact); the trauma then decays with the clock.
+      if (living) {
+        if (living.health < suiteShakeHealth - 1e-3) suiteShake = islesSuiteShakeImpactV1(suiteShake, shakeRules, suiteShakeHealth - living.health, armor.maxHealth, suiteShakeSetting());
+        suiteShakeHealth = living.health;
+      }
+      suiteShake = stepIslesSuiteShakeV1(suiteShake, shakeRules, Math.min(0.25, Math.max(0, seconds - suiteShakeAt))); suiteShakeAt = seconds;
+      const suiteRamp = suite && vision === "thermal" ? islesSuiteThermalRampV1(suite.settings.accessibility.colorMode) : null;
+      scene.render({thermalRamp: suiteRamp, cameraShake: islesSuiteShakeOffsetV1(suiteShake, shakeRules, seconds, suiteShakeSetting()), target: {x: actor.x + lead.x, y: archipelago ? actor.y : Math.max(0, actor.y) * 0.85, z: actor.z + lead.z}, feet: fpsControl.post??{x: actor.x, y: actor.y, z: actor.z},
         yaw, zoomHalfHeight: zoomShown, entities: list, thermal, vision, night, nightFactor, seconds, infestationResin: infestationResinView,
         firstPerson:fpsControl.mode==="isometric"?undefined:islesFpsViewV1(fpsControl,movement.bodyHeight*.85),
         // Below or inside: dark background, a lamp on the hunter, walls cut 4 m above his floor (islesSceneV1).
@@ -4519,7 +4547,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         placeAt: (x: number, z: number) => archipelago?.placeAt(x, z) ?? null,
         // The Bible (islesBibleRuntimeV1): its runtime, an event or a command told to it, a patch of its state (QA recipe scripts/qa-isles-bible-v1.mjs).
         // The Bible suite (QA): its state, its last output and HUD, its save; commands of its panel; start the siege; teleport to a zone.
-        suite: () => suite && {state: suite, out: suiteOut, hud: suiteHudNow, save: islesBibleSuiteSaveV1(suite), quality: suiteQuality, shielded: [...suiteShielded],
+        suite: () => suite && {state: suite, out: suiteOut, shake: suiteShake.trauma, sets: suiteSetPieces.length, hud: suiteHudNow, save: islesBibleSuiteSaveV1(suite), quality: suiteQuality, shielded: [...suiteShielded],
           props: [...suiteProps.values()], marks: suiteMapMarks.slice(), siegeVehicles: suiteSiegeVehicles(), world: suiteWorld && {routes: suiteWorld.routes.length, points: suiteWorld.points.length,
             underground: suiteWorld.underground.map(place => place.id)}},
         suiteCommand: (command: IslesBibleSuiteCommandV1) => { suiteCommands.push(command); },

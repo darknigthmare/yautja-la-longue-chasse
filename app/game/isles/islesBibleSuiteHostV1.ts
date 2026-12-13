@@ -131,6 +131,8 @@ export interface IslesBibleSuiteStateV1 {
   events: IslesSuiteActiveEventV1[];
   /** Game hour of the last events draw (-1: never). */
   eventsHour: number;
+  /** In a room, a guest's events are the host's (islesBibleSuiteRoomV1): set by its snapshot, read instead of the draw. */
+  roomEvents?: IslesSuiteActiveEventV1[] | null;
   /** Events already settled (`id@from`), so a reload never pays twice. Saved. */
   eventsDone: string[];
   /** Kills by type and rescues during each event under way (`id@from`). */
@@ -598,8 +600,8 @@ export function stepIslesBibleSuiteV1(state: IslesBibleSuiteStateV1, input: Isle
   }
   if (hourNow !== s.eventsHour) {
     s.eventsHour = hourNow;
-    const active = islesSuiteActiveEventsV1(ISLES_SUITE_EVENTS_V1, s.seed, input.worldHours, {weather: isl => input.weatherOf?.(isl) ?? input.weather ?? "", alert: input.alertOf,
-      visited: [...input.visited]}).filter(a => !s.eventsDone.includes(eventKey(a)));
+    const active = (s.roomEvents ?? islesSuiteActiveEventsV1(ISLES_SUITE_EVENTS_V1, s.seed, input.worldHours, {weather: isl => input.weatherOf?.(isl) ?? input.weather ?? "", alert: input.alertOf,
+      visited: [...input.visited]})).filter(a => !s.eventsDone.includes(eventKey(a)));
     out.notes.push(...islesSuiteEventsLogV1(s.events, active));
     const was = new Set(s.events.map(eventKey)), is = new Set(active.map(eventKey));
     for (const a of s.events) if (!is.has(eventKey(a))) {
