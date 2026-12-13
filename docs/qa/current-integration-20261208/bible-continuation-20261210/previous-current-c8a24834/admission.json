@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "admittedAtUtc": "2026-12-13T18:17:00Z",
+  "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
+  "sourceCommit": "c8a248346645e9b45e5c13370ac7ae375fc0e9d5",
+  "sourceTree": "bb5a8e33bb6595338b517971857f550bfd8c3a42",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "files": 9141,
+    "entryBytes": 3616825971,
+    "bytes": 1764832,
+    "sha256": "c6ad03ea7dbf0a35349eeb14e3896195bda04a84a14e36b0f203da9683668af0",
+    "gitBlob": "4da0b356c642f14d8551b192cc81f7072b98fda4"
+  },
+  "officialProduction": {
+    "workflowRunId": 49143728525,
+    "jobId": 151174395280,
+    "artifactId": 16689368204,
+    "exitCode": 0,
+    "reproduction": "PASS",
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-c8a24834/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described a5917b29"
+  },
+  "independentReview": "root-review.json",
+  "incrementalBase": {
+    "admittedSource": "a5917b299f5143305ab73d1ec54c27f63664bfd6",
+    "inventoryGitBlob": "ededf6c5878cb63c6a78ce5e9e62b26d51e4d5aa",
+    "changedRows": 7,
+    "unchangedRows": 9127,
+    "added": 7,
+    "removed": 0
+  },
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-a5917b29/",
+  "sourceChanges": "Merge of main into the AI and animation work (#337): conflicts resolved, minor and child marks both protect, play loop hoisted again for the React Compiler. 7 inventory rows are new, 7 change, 0 are removed.",
+  "targetedGameplayEvidence": {
+    "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
+    "note": "Runtime candidate built by the official asset raccords workflow for the merge commit."
+  },
+  "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "fullCampaignQualified": false,
+    "artworkCertified": false
+  }
+}
