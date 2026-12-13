@@ -51,6 +51,28 @@ export function islesStoryCableLineV2(rules: IslesStoryCableCarRulesV2, zoneAt: 
   return {from: {x: a.x, z: a.z, y: groundAt(a.x, a.z) + rules.from.height}, to: {x: b.x, z: b.z, y: groundAt(b.x, b.z) + rules.to.height}};
 }
 
+/** One straight span of the drawn cable: its middle, its heading on the ground (atan2 of x over z), its rise and its length. */
+export interface IslesStoryCableSpanV2 { id: string; x: number; y: number; z: number; facing: number; pitch: number; length: number }
+
+/**
+ * The cable as straight spans of about `spanMeters`, under the same sag as the cabin, `aboveCabin` metres over its floor
+ * (the cabin hangs from it). Only the spans within `radius` of `near` on the ground: the line is kilometres long.
+ */
+export function islesStoryCableSpansV2(rules: IslesStoryCableCarRulesV2, line: IslesStoryCableLineV2, near: {x: number; z: number},
+  radius: number, spanMeters = 12, aboveCabin = rules.cabin.height + 1.2): IslesStoryCableSpanV2[] {
+  const length = islesStoryCableLengthV2(line), count = Math.max(1, Math.ceil(length / spanMeters));
+  const at = (t: number) => ({x: line.from.x + (line.to.x - line.from.x) * t, z: line.from.z + (line.to.z - line.from.z) * t,
+    y: line.from.y + (line.to.y - line.from.y) * t - rules.sagMeters * 4 * t * (1 - t) + aboveCabin});
+  const spans: IslesStoryCableSpanV2[] = [];
+  for (let i = 0; i < count; i++) {
+    const a = at(i / count), b = at((i + 1) / count), x = (a.x + b.x) / 2, z = (a.z + b.z) / 2;
+    if (Math.hypot(x - near.x, z - near.z) > radius) continue;
+    const ground = Math.hypot(b.x - a.x, b.z - a.z);
+    spans.push({id: rules.line + "#span" + i, x, y: (a.y + b.y) / 2, z, facing: Math.atan2(b.x - a.x, b.z - a.z), pitch: Math.atan2(b.y - a.y, ground), length: Math.hypot(ground, b.y - a.y)});
+  }
+  return spans;
+}
+
 /** Length of the line on the ground, in metres. */
 export function islesStoryCableLengthV2(line: IslesStoryCableLineV2): number {
   return Math.hypot(line.to.x - line.from.x, line.to.z - line.from.z);

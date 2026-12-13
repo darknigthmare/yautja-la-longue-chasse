@@ -183,7 +183,7 @@ import {grabIslesHunterClingV1, islesHunterClingAnchorsV1, islesHunterClingPoint
 import {createIslesHunterGrappleV1, createIslesHunterSwimV1, fireIslesHunterGrappleV1, stepIslesHunterGrappleV1, stepIslesHunterSwimV1,
   type IslesHunterSwimGrappleRulesV1} from "./isles/islesHunterSwimGrappleV1";
 import type {IslesStoryEventV2} from "./isles/islesStoryEventsV2";
-import {createIslesStoryCableCarV2, islesStoryCabinPoseV2, islesStoryCableLineV2, stepIslesStoryCableCarV2, type IslesStoryCableCarRulesV2} from "./isles/islesStoryCableCarV2";
+import {createIslesStoryCableCarV2, islesStoryCabinPoseV2, islesStoryCableLineV2, islesStoryCableSpansV2, stepIslesStoryCableCarV2, type IslesStoryCableCarRulesV2} from "./isles/islesStoryCableCarV2";
 import IslesVerdantRack from "./IslesVerdantRack";
 import {IslesAlertMarks, IslesHudGlyph, ISLES_HUD_ICONS, isGlyphMapTone, type IslesMapTone} from "./IslesHudGlyph";
 
@@ -593,6 +593,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const site = [...archipelago.sites].sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0];
       const to = landing(site.x, site.z);
       actor = createIslesActorV1(map, to.x, to.z, cloak);
+      // A journey by the map lets go of the vehicle the hunter clung to (he does not ride it across the archipelago).
+      if (living) living.riding = null;
+      cling = null;
       setMapOpen(false);
     };
     // Places below and inside (islesUndergroundV1): their entrances on the surface, and the place the hunter is in.
@@ -2403,6 +2406,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             person: worn, scale: worn.scale, color: worn.coat, downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
             running: person.state === "flee" || person.state === "combat"});
         }
+      }
+      // The cable of Mount Hollow (islesStoryCableSpansV2): straight spans near the hunter, and the hanger from the cabin roof to the cable.
+      if (cableLine) {
+        for (const span of islesStoryCableSpansV2(cableRules, cableLine, actor, 260)) list.push({id: span.id, kind: "decor", x: span.x, y: span.y - 0.07, z: span.z, facing: span.facing, pitch: span.pitch, size: [span.length + 0.2, 0.14, 0.14], color: "#1d1f22"});
+        const hung = islesStoryCabinPoseV2(cableRules, cable, cableLine);
+        if (Math.hypot(hung.x - actor.x, hung.z - actor.z) < 260) list.push({id: cableRules.line + "#hanger", kind: "decor", x: hung.x, y: hung.y + cableRules.cabin.height, z: hung.z, facing: 0, size: [0.12, 0.12, 1.2], color: "#2b2d31"});
       }
       // Road traffic thinned by the hour (islesTrafficShowsV1): rush hours full, the small hours nearly empty.
       if (living) for (const v of living.vehicles) if (islesTrafficShowsV1(v, worldHour() % 24, trafficRules, living.riding)) list.push({id: v.id, kind: "vehicle",

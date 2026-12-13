@@ -120,20 +120,33 @@ try {
     step('scène I-SC-01 jouée dans le monde à la première partie', {scene: first.view.scene, season: first.view.season});
   }
   if (stages.has('cable')) {
-    // Mount Hollow: the cabin of K1 rolls along its cable; the hunter waits at the lower station.
+    // Mount Hollow: the hunter waits for the cabin of K1 at a station, clings to it (G), and rides it over the void:
+    // the camera follows him, so the cabin is in the middle of the frame, between the two stations, its cable in sight.
     const pose0 = (await bible()).cablePose;
     assert.ok(pose0, 'ligne du téléphérique');
+    // The cabin waits 30 s at the lower station when the hunt begins; otherwise the recipe waits for its next stop at either end.
     await hook((isles, at) => isles.travel(at.x, at.z), {x: pose0.x + 30, z: pose0.z + 30});
-    await page.waitForTimeout(6000);
+    await page.waitForTimeout(2500);
+    await page.waitForFunction(() => window.__islesV1.bible().cablePose.docked, null, {timeout: 600000, polling: 250});
+    const docked = (await bible()).cablePose;
+    // Onto the roof (the hold that lasts longest); the closed island keeps the army on alert, so the recipe calms it while riding.
+    await hook((isles, at) => { isles.calm?.(); isles.place(at.x, at.z, at.y); }, {x: docked.x + 1, z: docked.z + 1, y: docked.y + 3.2});
+    await page.keyboard.press('KeyG');
+    await page.locator('[data-isles-riding]').waitFor({timeout: 10000});
+    // Out of the station by some 70 m, over the slope: the grip of a Yautja on a roof lasts about a minute (islesHunterClingV1).
+    await page.waitForFunction(at => { const b = window.__islesV1.bible(); window.__islesV1.calm?.(); return !b.cablePose.docked && Math.hypot(b.cablePose.x - at.x, b.cablePose.z - at.z) > 70; }, docked, {timeout: 300000, polling: 250});
     const a = await bible();
-    await page.waitForTimeout(4000);
+    await page.waitForTimeout(1500);
     const b = await bible();
-    const moved = Math.hypot(b.cablePose.x - a.cablePose.x, b.cablePose.z - a.cablePose.z) + Math.abs(b.cable.t - a.cable.t) + Math.abs(b.cable.dwell - a.cable.dwell);
-    assert.ok(moved > 0, 'la cabine roule ou attend en gare');
+    const moved = Math.hypot(b.cablePose.x - a.cablePose.x, b.cablePose.z - a.cablePose.z);
+    assert.ok(moved > 0 && !b.cablePose.docked, 'la cabine roule entre les deux gares');
+    const riding = await page.locator('[data-isles-riding]').innerText();
     const overlapsCable = await hudOverlaps();
     assert.deepEqual(overlapsCable, [], 'rien ne passe sous le panneau gauche');
     await shot('03-telepherique-mont-hollow');
-    step('téléphérique du mont Hollow : la cabine roule sur son câble', {a: a.cable, b: b.cable, pose: b.cablePose});
+    step('téléphérique du mont Hollow : à bord de la cabine, entre les deux gares', {a: a.cable, b: b.cable, pose: b.cablePose, moved, riding});
+    // Down from the cabin before the next stage (a fall over the void is not the point here).
+    await hook(isles => isles.calm?.());
   }
   if (stages.has('tribunal')) {
     await hook(isles => isles.bibleEvent({type: 'flag', flag: 'tribunal'}));

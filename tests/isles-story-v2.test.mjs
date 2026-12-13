@@ -574,3 +574,22 @@ test('Kost and Hale’s Pride pass both criteria', () => {
     assert.ok(verdict.beatable && verdict.dangerous, id + ' : ' + verdict.reasons.join(' ; '));
   }
 });
+
+test('le câble du téléphérique : des portées sous la même flèche que la cabine, seulement près du chasseur', () => {
+  const near = {x: 300, z: 400};
+  const spans = S.islesStoryCableSpansV2(CAR, LINE, near, 100, 10);
+  assert.ok(spans.length > 10 && spans.length < 30, 'portées proches seulement : ' + spans.length);
+  for (const span of spans) {
+    assert.ok(Math.hypot(span.x - near.x, span.z - near.z) <= 100);
+    assert.ok(span.length >= 10 && span.length < 11);
+    assert.ok(Math.abs(span.facing - Math.atan2(600, 800)) < 1e-9, 'le câble suit la ligne');
+  }
+  // The cabin hangs from the cable: at mid-line the cable runs cabin height + 1.2 m above the cabin floor.
+  const mid = S.islesStoryCabinPoseV2(CAR, {t: 0.5, direction: 1, dwell: 0, stop: 0, stopUsed: false, seconds: 0}, LINE);
+  const middle = spans.reduce((best, span) => Math.hypot(span.x - mid.x, span.z - mid.z) < Math.hypot(best.x - mid.x, best.z - mid.z) ? span : best);
+  assert.ok(Math.abs(middle.y - (mid.y + CAR.cabin.height + 1.2)) < 1, "à une demi-portée près");
+  // The cable climbs toward the upper station.
+  const first = S.islesStoryCableSpansV2(CAR, LINE, LINE.from, 30, 10)[0], last = S.islesStoryCableSpansV2(CAR, LINE, LINE.to, 30, 10).at(-1);
+  assert.ok(first.pitch < 0 || first.pitch < last.pitch, 'la flèche, puis la montée');
+  assert.ok(last.pitch > 0);
+});
