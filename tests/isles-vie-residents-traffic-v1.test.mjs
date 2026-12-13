@@ -103,3 +103,25 @@ test('the road window is read around the hunter, carries cars on the carriageway
   for (let i = 0; i < 120; i++) again = V.stepIslesVieRoadV1(again, rules, map, {x: 200, z: 200}, {seed: 11, hour: 17, dt: rules.stepSeconds}).road;
   assert.deepEqual(V.islesVieRoadViewV1(again, rules, {x: 200, z: 200}), cars);
 });
+
+test('the sea of a world is found again for the same seed, with the same boats and caches of its own (ISLES-VIE-PERF)', () => {
+  const rules = traffic.sea, ids = [...new Set(rules.fleet.flatMap(g => [g.home, g.to]).filter(id => id && id !== 'large'))];
+  const place = id => ids.includes(id) ? {x: ids.indexOf(id) * 3000, z: -50, label: id} : null;
+  let reads = 0;
+  const floats = (x, z) => { reads++; return z >= 0 && !(x > 2000 && x < 2600 && z < 1800); };
+  const env = {weatherAt: () => 'clair'}, seed = 4242;
+  const once = V.createIslesVieSeaV1(rules, place, seed, floats);
+  const first = V.createIslesVieSeaBuildV1(rules, place, seed, floats);
+  let built = null, ticks = 0;
+  while (!(built = first.step(0.5, () => ticks++)));
+  assert.deepEqual(V.islesVieBoatsV1(built, env, 30, {x: 3000, z: 500}, 1e6), V.islesVieBoatsV1(once, env, 30, {x: 3000, z: 500}, 1e6));
+  reads = 0;
+  const again = V.createIslesVieSeaBuildV1(rules, place, seed, floats).step(0);
+  assert.ok(again, 'the second game of the same world has its sea at once');
+  assert.equal(reads, 0, 'no way is looked for again');
+  assert.equal(again.floats, floats);
+  assert.notEqual(again.memo, built.memo);
+  assert.deepEqual(V.islesVieBoatsV1(again, env, 30, {x: 3000, z: 500}, 1e6), V.islesVieBoatsV1(once, env, 30, {x: 3000, z: 500}, 1e6));
+  let tick = 0;
+  assert.equal(V.createIslesVieSeaBuildV1(rules, place, seed + 1, floats).step(0, () => tick++), null, 'another seed is built anew, a boat at a time');
+});

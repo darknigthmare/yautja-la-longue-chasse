@@ -8,7 +8,7 @@ import {islesTrafficGraphFromMapV1, type IslesTrafficMapRulesV1} from "./islesTr
 import {createIslesTrafficGraphV1, createIslesTrafficStateV1, islesTrafficKerbPointV1, islesTrafficSignalsV1, islesTrafficTargetV1, islesTrafficViewV1, stepIslesTrafficV1,
   type IslesTrafficEventV1, type IslesTrafficExternalV1, type IslesTrafficGraphV1, type IslesTrafficRoadRulesV1, type IslesTrafficSignalHeadV1,
   type IslesTrafficStateV1, type IslesTrafficViewV1} from "./islesTrafficRoadV1";
-import {createIslesSeaV1, islesSeaBoatsAtV1, type IslesSeaBoatV1, type IslesSeaEnvV1, type IslesSeaFloatsV1, type IslesSeaRulesV1, type IslesSeaV1} from "./islesTrafficSeaV1";
+import {createIslesSeaBuilderV1, createIslesSeaV1, islesSeaBoatsAtV1, type IslesSeaBoatV1, type IslesSeaEnvV1, type IslesSeaFloatsV1, type IslesSeaRulesV1, type IslesSeaV1} from "./islesTrafficSeaV1";
 import type {IslesMapV1} from "./islesMapV1";
 
 /** The `road` section of islesTrafficV1.json with its map reader and its window around the hunter. */
@@ -64,6 +64,38 @@ export function islesVieRoadSignalsV1(road: IslesVieRoadV1, rules: IslesVieRoadR
 /** The sea of the archipelago, built once (its ways are found on the water of the map). */
 export function createIslesVieSeaV1(rules: IslesSeaRulesV1, place: (id: string) => {x: number; z: number; label?: string} | null, seed: number, floats: IslesSeaFloatsV1): IslesSeaV1 {
   return createIslesSeaV1(rules, place, seed, floats);
+}
+
+/** The seas already built in this page, by rules and seed, kept without their `floats` (which hold the world of the game
+ * that built them): a game mounted again on the same world (a room joined again) finds its ways at once. */
+const builtSeas = new WeakMap<IslesSeaRulesV1, Map<number, IslesSeaV1>>();
+/** Seeds kept per rules: a page rarely visits more than a couple of worlds. */
+const BUILT_SEAS_KEPT = 4;
+
+/** The sea of the archipelago built a part at a time (ISLES-VIE-PERF): the same fleet and ways as createIslesVieSeaV1,
+ * found over several frames instead of stalling one. */
+export interface IslesVieSeaBuildV1 {
+  /** Lays out boats for at most about `budgetMs` (at least one boat); returns the sea once complete, else null. */
+  step(budgetMs: number, now?: () => number): IslesSeaV1 | null;
+}
+
+/** Starts (or finds again, for the same rules and seed) the sea of the archipelago. The sea returned has the given
+ * `floats` and caches of its own; only the ways and the water cells already read are shared. */
+export function createIslesVieSeaBuildV1(rules: IslesSeaRulesV1, place: (id: string) => {x: number; z: number; label?: string} | null, seed: number, floats: IslesSeaFloatsV1): IslesVieSeaBuildV1 {
+  const own = (sea: IslesSeaV1): IslesSeaV1 => ({...sea, floats, memo: new Map()});
+  const kept = builtSeas.get(rules)?.get(seed);
+  if (kept) return {step: () => own(kept)};
+  const builder = createIslesSeaBuilderV1(rules, place, seed, floats);
+  let sea: IslesSeaV1 | null = null;
+  return {step(budgetMs, now) {
+    if (sea) return sea;
+    if (!builder.step(budgetMs, now)) return null;
+    let seeds = builtSeas.get(rules);
+    if (!seeds) { seeds = new Map(); builtSeas.set(rules, seeds); }
+    seeds.set(seed, {...builder.sea, floats: null, memo: new Map()});
+    if (seeds.size > BUILT_SEAS_KEPT) seeds.delete(seeds.keys().next().value as number);
+    return sea = builder.sea;
+  }};
 }
 
 /** The boats within `radius` metres of the hunter at a game time (hours). */

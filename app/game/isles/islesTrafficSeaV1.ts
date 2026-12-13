@@ -178,6 +178,18 @@ function pointOn(path: IslesSeaPathV1, s: number): {x: number; z: number; yaw: n
  * `place(id)` resolves a zone id or `sea:<rig>` to world metres (null when unknown: the boats that need it are left out).
  * `floats` tells water from land; without it quays are the anchors and the ways are straight (tests, abstract seas). */
 export function createIslesSeaV1(rules: IslesSeaRulesV1, place: (id: string) => {x: number; z: number; label?: string} | null, seed: number, floats?: IslesSeaFloatsV1): IslesSeaV1 {
+  const builder = createIslesSeaBuilderV1(rules, place, seed, floats);
+  while (!builder.step(Infinity)) { /* the whole fleet at once */ }
+  return builder.sea;
+}
+
+/** A sea built a part at a time (ISLES-VIE-PERF): the fleet is the same, in the same order, as createIslesSeaV1's; the
+ * finding of the ways is only spread over several calls. `step(budgetMs, now)` lays out boats until the budget is spent
+ * (at least one boat per call) and returns true once the fleet is complete; `sea` must not be read before. */
+export interface IslesSeaBuilderV1 { readonly sea: IslesSeaV1; step(budgetMs: number, now?: () => number): boolean }
+
+/** Starts the building of a sea (see createIslesSeaV1 for `place` and `floats`). */
+export function createIslesSeaBuilderV1(rules: IslesSeaRulesV1, place: (id: string) => {x: number; z: number; label?: string} | null, seed: number, floats?: IslesSeaFloatsV1): IslesSeaBuilderV1 {
   const sea: IslesSeaV1 = {rules, seed, ports: {}, crafts: [], floats: floats ?? null, memo: new Map(), cells: new Map()}, c = rules.route.cellMeters;
   const portOf = (id: string): IslesSeaPortV1 | null => {
     if (sea.ports[id]) return sea.ports[id];
@@ -200,26 +212,37 @@ export function createIslesSeaV1(rules: IslesSeaRulesV1, place: (id: string) => 
     }
     return {x: port.x + Math.sin(base) * c, z: port.z + Math.cos(base) * c};
   };
-  rules.fleet.forEach((group, g) => {
-    const spec = rules.boats[group.boat], family = spec && rules.families[spec.family];
-    if (!spec || !family) throw new Error("Bateau ou famille inconnus : " + group.boat + " (" + group.id + ")");
-    const smuggler = group.home === "large", anchor = portOf(smuggler ? group.to ?? "" : group.home), spread = (group.spreadDegrees ?? 0) * Math.PI / 180;
-    if (!anchor) return;
-    for (let index = 0; index < group.count; index++) {
-      const routes: IslesSeaPathV1[] = [], ways = spec.family === "garde-côtes" ? Math.max(1, family.sectors ?? 1) : 1;
-      for (let w = 0; w < ways; w++) {
-        const share = ways > 1 ? (w + 0.5) / ways : group.count > 1 ? (index + 0.5) / group.count : 0.5;
-        const dest = !smuggler && group.to && group.to !== "large" ? portOf(group.to) : null;
-        if (!smuggler && group.to && group.to !== "large" && !dest) continue;
-        const far = dest ?? offshore(anchor, group.offshoreMeters ?? 2000, (share - 0.5) * spread, g * 31 + index);
-        const way = smuggler ? islesSeaRouteV1(sea, far, anchor) : islesSeaRouteV1(sea, anchor, far);
-        if (way && way[way.length - 1].s > 0) routes.push(way);
+  /** The boats of the fleet, one at a time, in the order of the data. */
+  function* boats(): Generator<void, void, void> {
+    for (const [g, group] of rules.fleet.entries()) {
+      const spec = rules.boats[group.boat], family = spec && rules.families[spec.family];
+      if (!spec || !family) throw new Error("Bateau ou famille inconnus : " + group.boat + " (" + group.id + ")");
+      const smuggler = group.home === "large", anchor = portOf(smuggler ? group.to ?? "" : group.home), spread = (group.spreadDegrees ?? 0) * Math.PI / 180;
+      if (!anchor) continue;
+      for (let index = 0; index < group.count; index++) {
+        const routes: IslesSeaPathV1[] = [], ways = spec.family === "garde-côtes" ? Math.max(1, family.sectors ?? 1) : 1;
+        for (let w = 0; w < ways; w++) {
+          const share = ways > 1 ? (w + 0.5) / ways : group.count > 1 ? (index + 0.5) / group.count : 0.5;
+          const dest = !smuggler && group.to && group.to !== "large" ? portOf(group.to) : null;
+          if (!smuggler && group.to && group.to !== "large" && !dest) continue;
+          const far = dest ?? offshore(anchor, group.offshoreMeters ?? 2000, (share - 0.5) * spread, g * 31 + index);
+          const way = smuggler ? islesSeaRouteV1(sea, far, anchor) : islesSeaRouteV1(sea, anchor, far);
+          if (way && way[way.length - 1].s > 0) routes.push(way);
+        }
+        if (routes.length) sea.crafts.push({id: group.id + "#" + (index + 1), group: group.id, index, count: group.count, type: group.boat, spec, family: spec.family, home: group.home,
+          to: group.to && group.to !== "large" ? group.to : null, tour: !!group.tour, routes});
+        yield;
       }
-      if (routes.length) sea.crafts.push({id: group.id + "#" + (index + 1), group: group.id, index, count: group.count, type: group.boat, spec, family: spec.family, home: group.home,
-        to: group.to && group.to !== "large" ? group.to : null, tour: !!group.tour, routes});
     }
-  });
-  return sea;
+  }
+  const pending = boats();
+  let done = false;
+  return {sea, step(budgetMs, now = () => performance.now()) {
+    if (done) return true;
+    const until = now() + budgetMs;
+    do { if (pending.next().done) { done = true; break; } } while (now() < until);
+    return done;
+  }};
 }
 
 const stateAt = (sea: IslesSeaV1, env: IslesSeaEnvV1, t: number, at: {x: number; z: number}) => islesSeaStateV1(sea.rules, env.weatherAt(t, at));

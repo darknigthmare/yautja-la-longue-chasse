@@ -209,3 +209,18 @@ test('on the real archipelago every port of the data has a quay on the water and
   assert.deepEqual([...aground], [], 'bateaux hors de l’eau sur ' + samples + ' relevés');
   console.log('# mer réelle : ' + built.crafts.length + ' bateaux, ' + Object.keys(built.ports).length + ' ports, construction ' + took + ' ms');
 });
+
+test('a sea built a part at a time has the same fleet, ports and ways as one built at once (ISLES-VIE-PERF)', () => {
+  // A shore with a cape so that the ways have to be found (A*), not drawn straight.
+  const cape = (x, z) => z >= 0 && !(x > 2000 && x < 2600 && z < 1800);
+  const whole = S.createIslesSeaV1(rules, place, SEED, cape);
+  const builder = S.createIslesSeaBuilderV1(rules, place, SEED, cape);
+  let calls = 0, ticks = 0;
+  // A clock that moves on at every reading: every call lays out exactly one boat.
+  while (!builder.step(0.5, () => ticks++)) calls++;
+  assert.ok(calls > 1, 'built over several calls: ' + calls);
+  assert.equal(builder.step(0.5), true, 'a complete sea stays complete');
+  const shape = sea => JSON.stringify({ports: sea.ports, crafts: sea.crafts});
+  assert.equal(shape(builder.sea), shape(whole));
+  assert.deepEqual(S.islesSeaBoatsAtV1(builder.sea, CLEAR, 30), S.islesSeaBoatsAtV1(whole, CLEAR, 30));
+});

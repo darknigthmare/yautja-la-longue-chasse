@@ -93,7 +93,7 @@ import {createIslesVieFaunaV1, createIslesVieRulesV1, exportIslesViePopulationV1
 import type {IslesEcosystemDataV1, IslesEcosystemLivingV1} from "./isles/islesEcosystemV1";
 import trafficVieJson from "./data/islesTrafficV1.json";
 import residentsVieJson from "./data/islesResidentsV1.json";
-import {createIslesVieRoadV1, islesVieRoadSignsV1, createIslesVieSeaV1, islesVieBoatsV1, islesVieRoadSignalsV1, islesVieRoadViewV1, stepIslesVieRoadV1, type IslesVieRoadRulesV1} from "./isles/islesVieTrafficV1";
+import {createIslesVieRoadV1, islesVieRoadSignsV1, createIslesVieSeaBuildV1, islesVieBoatsV1, islesVieRoadSignalsV1, islesVieRoadViewV1, stepIslesVieRoadV1, type IslesVieRoadRulesV1, type IslesVieSeaBuildV1} from "./isles/islesVieTrafficV1";
 import type {IslesSeaRulesV1, IslesSeaV1} from "./isles/islesTrafficSeaV1";
 import {createIslesVieResidentsV1, exportIslesVieResidentsV1, islesVieBindV1, islesVieCardV1, islesVieChildWitnessV1, islesVieNotorietyTextV1, islesVieOutfitV1,
   islesViePeopleRulesV1, islesVieResidentDiedV1, islesVieServicesTextV1, islesVieSitesV1, islesVieWitnessV1, stepIslesVieResidentsV1, type IslesVieResidentsDataV1} from "./isles/islesVieResidentsV1";
@@ -182,6 +182,8 @@ const vieSeaRules = trafficVieJson.sea as unknown as IslesSeaRulesV1;
 const vieResidents = residentsVieJson as unknown as IslesVieResidentsDataV1;
 /** Colours of the private cars, by the hash of their id. */
 const VIE_CAR_COLORS = ["#b8bcc2", "#2c3440", "#8a1f22", "#e8e6e0", "#1f4f7a", "#5a5f48", "#c9a227", "#3d3d3d"];
+/** Time given to the building of the sea per simulation step (ms), until its fleet is complete. */
+const VIE_SEA_BUILD_MS = 3;
 const VIE_LIGHT_COLORS: Record<string, string> = {vert: "#3ee06a", orange: "#ffb02e", rouge: "#ff3b30"};
 const freeRules = freeRulesJson as unknown as FreeHuntRulesV1;
 const defaultFreeRulesV1 = freeRules;
@@ -680,7 +682,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       return {mission: createIslesMissionStateV1(), events: [] as IslesActiveEventV1[], eventsKey: "", forcedEvents: {} as Record<string, number>, eventPeopleRules: peopleRules, network, vehicles: [] as IslesVehicleV1[], delays: {} as Record<string, IslesVehicleDelayV1>, reacting: {} as Record<string, string>, riding: null as string | null, weather: null as IslesWeatherV1 | null,
         bossDefeated: [] as string[], bossChoice: null as string | null, boss: null as IslesBossStateV1 | null,
         heat: createIslesHeatV1((bossesJson as unknown as IslesBossesRulesV1).heat), fauna: createIslesFaunaV1(seed), vie: createIslesVieFaunaV1(vieRules), trackText: null as string | null,
-        road: createIslesVieRoadV1(), roadDt: 0, sea: null as IslesSeaV1 | null, residents: createIslesVieResidentsV1(), bindAt: -99, childSeen: new Set<string>(),
+        road: createIslesVieRoadV1(), roadDt: 0, sea: null as IslesSeaV1 | null, seaBuild: null as IslesVieSeaBuildV1 | null, residents: createIslesVieResidentsV1(), bindAt: -99, childSeen: new Set<string>(),
         vieLines: [] as string[], people: createIslesPeopleV1(seed), trophies: createIslesTrophyStateV1(), honor: 0, health: armor.maxHealth, hurtAt: -99, plasmaAt: -99, deadFor: 0, log: [] as string[]};
     })() : null;
     // The room of the hunt with others: the same world (its seed comes from the code), the other hunters, the shared deaths and clock.
@@ -1620,8 +1622,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             obstacles: living.vehicles.filter(v => v.cls === "route").map(v => ({id: v.id, x: v.x, z: v.z, yaw: v.yaw, length: v.length, speed: v.speed}))});
           living.road = stepped.road;
           for (const event of stepped.events) if (event.type === "accident" || event.type === "secours-sur-place" || event.type === "bouchon") { living.log.push(event.text); if (living.log.length > 4) living.log.shift(); }
-          // The sea is built once, the first time the hunter is in the world; the boats are a function of the clock.
-          if (!living.sea) living.sea = createIslesVieSeaV1(vieSeaRules, id => zoneAt(id), seed, (x, z) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)).kind === "water");
+          // The sea is built once, the first time the hunter is in the world, a few milliseconds per step so that no frame
+          // stalls (ISLES-VIE-PERF: about 0.9 s of ways in one step otherwise); the boats are a function of the clock.
+          if (!living.sea) {
+            living.seaBuild ??= createIslesVieSeaBuildV1(vieSeaRules, id => zoneAt(id), seed, (x, z) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)).kind === "water");
+            living.sea = living.seaBuild.step(VIE_SEA_BUILD_MS);
+          }
           spent("road", roadFrom);
         }
         spent("vehicles", vehiclesFrom);
@@ -2318,11 +2324,14 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           running: person.state === "flee" || person.state === "combat"});
       }
       const groupSizes = living ? faunaGroupSizes(living.fauna) : new Map<string, number>();
+      // The animals by id, read once per frame (a search of the whole list for every animal drawn, otherwise).
+      const rawAnimals = new Map<string, NonNullable<typeof living>["fauna"]["animals"][number]>();
+      for (const item of living?.fauna.animals ?? []) if (!rawAnimals.has(item.id)) rawAnimals.set(item.id, item);
       if (living) for (const animal of islesFaunaViewV1(living.fauna)) {
         if (Math.hypot(animal.x - actor.x, animal.z - actor.z) > 140) continue;
         const models = livingJson.speciesModels, coat = livingLooks.animal(animal.species, animal.id);
         // A young of the year is drawn smaller; a species of the ecosystem has its own boxes.
-        const raw = living.fauna.animals.find(item => item.id === animal.id), member = raw ? islesVieMemberV1(vieRules, raw, groupSizes.get(raw.group) ?? 1, worldHour() / 24) : null;
+        const raw = rawAnimals.get(animal.id), member = raw ? islesVieMemberV1(vieRules, raw, groupSizes.get(raw.group) ?? 1, worldHour() / 24) : null;
         const parts = islesVieFormPartsV1(vieRules, animal.species), shape = parts && coat.shape ? {...coat.shape, parts} : coat.shape;
         list.push({id: animal.id, kind: "animal", model: shape ? undefined : models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
           tint: coat.tint, shape, scale: coat.scale * (member?.scale ?? 1), downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
@@ -2760,7 +2769,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         // The ecosystem (islesVieFaunaV1): the game day of the populations, the tracks, and the family part of every animal near (recipe).
         road: () => living ? {vehicles: islesVieRoadViewV1(living.road, vieRoadRules, actor), signals: islesVieRoadSignalsV1(living.road, vieRoadRules, actor),
           segments: living.road.graph?.edges.length ?? 0, oblique: living.road.graph?.edges.filter(e => e.street.startsWith("route-oblique")).length ?? 0,
-          boats: living.sea ? islesVieBoatsV1(living.sea, {weatherAt: () => living.weather?.type ?? "clair"}, worldHour(), actor, 6000)
+          // The recipe reads the boats at once: a sea still being built is finished here (QA only).
+          boats: (living.sea ??= living.seaBuild?.step(Infinity) ?? null) ? islesVieBoatsV1(living.sea!, {weatherAt: () => living.weather?.type ?? "clair"}, worldHour(), actor, 6000)
             .map(boat => ({id: boat.id, kind: boat.kind, x: boat.x, z: boat.z, yaw: boat.yaw, stopped: boat.stopped})) : [],
           residents: Object.keys(living.residents.bound).length, lines: living.vieLines.slice(), notoriety: living.residents.notoriety} : null,
         vie: () => { if (!living) return null; const sizes = faunaGroupSizes(living.fauna), day = worldHour() / 24;
