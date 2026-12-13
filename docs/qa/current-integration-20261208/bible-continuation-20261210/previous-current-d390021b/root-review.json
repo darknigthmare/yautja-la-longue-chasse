@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "status": "INCREMENTAL_BYTE_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-13T00:25:00Z",
+  "sourceCommit": "d390021ba6923c89ca5cb069a3c6564c1e3045ba",
+  "sourceTree": "39d5151feb70fb5943fe853cfea7aaa29cb4b2b2",
+  "workflowRunId": 49043954149,
+  "jobId": 150856699156,
+  "artifactId": 16646333718,
+  "candidate": {
+    "files": 8998,
+    "entryBytes": 3613895594,
+    "bytes": 1739875,
+    "sha256": "c126b1f1d115a3be9bea85b0404116f701932db4a1396c02e2d510736ccf763f",
+    "gitBlob": "e1cfcf4100086728f765f575c145cc0702db2484"
+  },
+  "officialProducer": {
+    "name": "scripts/snapshot-runtime-v113.mjs",
+    "exitCode": 0,
+    "reproducedByOfficialProgram": true,
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-d390021b/generator-receipt.json"
+  },
+  "checks": [
+    {
+      "name": "Candidate bytes, SHA-256 and git blob recomputed from the downloaded artifact equal the values of the generator delta",
+      "result": "PASS"
+    },
+    {
+      "name": "Row comparison against the previously admitted inventory: 35 changed, 5 added, 0 removed, 8958 identical (generator delta)",
+      "result": "PASS"
+    },
+    {
+      "name": "Every changed or added path is in git diff 22f5142a..d390021b",
+      "result": "PASS"
+    },
+    {
+      "name": "Bytes and SHA-256 of the 40 changed or added files recomputed from the git objects of d390021b",
+      "result": "PASS"
+    }
+  ],
+  "notCovered": [
+    "The 8958 unchanged rows were not re-hashed locally; they rely on the previous reviews and on the official generator run.",
+    "No independent reconstruction of the whole inventory outside the official generator.",
+    "The QA files of the previous admission are in the git diff and outside the inventory scope.",
+    "The value the committed-inventory gate reports in the other jobs of this head was not read for this review."
+  ],
+  "previousReview": "bible-continuation-20261210/previous-current-22f5142a/root-review.json"
+}

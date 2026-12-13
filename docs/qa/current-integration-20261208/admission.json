@@ -1,42 +1,42 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-13T00:25:00Z",
-  "baseCommit": "6716b198de71668c34f2418fc331935ee393a7fb",
-  "sourceCommit": "d390021ba6923c89ca5cb069a3c6564c1e3045ba",
-  "sourceTree": "39d5151feb70fb5943fe853cfea7aaa29cb4b2b2",
+  "admittedAtUtc": "2026-12-13T01:20:00Z",
+  "baseCommit": "249ba52f149c2553386f4bc0dd7c98f29aa26395",
+  "sourceCommit": "0997c9aa43817d1c88521ee73ac04290e7580b50",
+  "sourceTree": "e723b53a937b9afd066398e6dea6a21bb634bbd1",
   "inventory": {
     "path": "runtime-inputs.json",
     "files": 8998,
-    "entryBytes": 3613895594,
+    "entryBytes": 3613926243,
     "bytes": 1739875,
-    "sha256": "c126b1f1d115a3be9bea85b0404116f701932db4a1396c02e2d510736ccf763f",
-    "gitBlob": "e1cfcf4100086728f765f575c145cc0702db2484"
+    "sha256": "2d90d394fadd8f924b48bc121f625173f1a318e8c8f28e3488b839121dba2fdd",
+    "gitBlob": "5bbaf4906c4537814249e5e33990809992875ed7"
   },
   "officialProduction": {
-    "workflowRunId": 49043954149,
-    "jobId": 150856699156,
-    "artifactId": 16646333718,
+    "workflowRunId": 49048972907,
+    "jobId": 150873163352,
+    "artifactId": 16649220513,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-d390021b/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 22f5142a"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0997c9aa/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described d390021b"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "22f5142a64cd33698c63605ebce2a42d374b4e1a",
-    "inventoryGitBlob": "11af827047d085f7e4a925be8da10616cea3d993",
-    "changedRows": 35,
-    "unchangedRows": 8958,
-    "added": 5,
+    "admittedSource": "d390021ba6923c89ca5cb069a3c6564c1e3045ba",
+    "inventoryGitBlob": "e1cfcf4100086728f765f575c145cc0702db2484",
+    "changedRows": 8,
+    "unchangedRows": 8990,
+    "added": 0,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-22f5142a/",
-  "sourceChanges": "On top of 22f5142a: 6716b198 (admission of the 22f5142a inventory, QA files only), the merge of #328 into main, and the branch claude/funny-ride-njwojd merged with main (The Isles: terrain surface, places and props placed by real-life rules, doors, park, ponds, fauna, people, right-hand traffic, Bad Blood hunter and bounties; lore texts aligned on the campaign Bible; two Outer reconciliation workflows). 35 inventory rows change and 5 are new.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-d390021b/",
+  "sourceChanges": "On top of d390021b: 249ba52f (admission of the d390021b inventory, QA files only), a250d6c6 (The Isles: the bare tiles of a pedestrian crossing can be walked, first-person aiming tests each target at its drawn height, the native projector test measures the foot in world space, the vocal recipe waits for model downloads before leaving) and 0997c9aa (Reserve capture catalogue aligned on the 77 animals and 62 kinds of people of the archipelago, with its test totals). 8 inventory rows change and none is new.",
   "targetedGameplayEvidence": {
-    "status": "NODE_TESTS_AND_BROWSER_CAPTURES_RUN_LOCALLY",
-    "note": "Run locally in a sparse checkout of d390021b: every tests/isles-*.mjs file passes except three that read files absent from the sparse checkout (isles-altar-fragments-v211, isles-boss-hit-feedback-v1, isles-hud-glyphs); tsc --noEmit reports only three modules absent from the sparse checkout. Browser captures and their reading are kept in production/qa/evidence/isles-places-20261212/. The lore tests and QA scripts of the changed systems were not rerun after the merge of main. The global CI of the publishing head remains the gate."
+    "status": "NODE_TESTS_RUN_LOCALLY",
+    "note": "Run locally in a sparse checkout of 0997c9aa: every tests/isles-*.mjs file passes except three that read files absent from the sparse checkout; tests/phg-crossbolt-projector-native-v280 and the Reserve capture catalogue, availability and expedition suites pass; the other Reserve suites that fail do so on files absent from the sparse checkout; tsc --noEmit reports only three modules absent from the sparse checkout. No browser run was made for these two commits: first-person aiming on soft ground was not observed. The global CI of the publishing head remains the gate."
   },
   "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
   "globalQualification": {
