@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "b8f7e98f116f0dee6cc7e33402c39a67b24a4ebc",
+  "base": {
+    "sha256": "44e4e635cf5cfdabbe7bfb1d45762d02bd077724a2f5e6bba11a2d15596a49cc",
+    "bytes": 1739019,
+    "files": 8993
+  },
+  "candidate": {
+    "sha256": "33564e82eb2179401988993c22c9fb4afa2243b2384af619b0da0451e1cac032",
+    "gitBlob": "f036b2bb21b644c954493a4e215c5db2774c9813",
+    "bytes": 1739019,
+    "files": 8993,
+    "entryBytes": 3613737302
+  },
+  "unchangedCount": 8989,
+  "added": [],
+  "changed": [
+    {
+      "before": {
+        "path": "app/game/hunterVisuals.ts",
+        "bytes": 19816,
+        "sha256": "97321fa72b3841a803bc49ff33d1c9e48614a6ef72e4a3f9ac1eadc32d6c1491"
+      },
+      "after": {
+        "path": "app/game/hunterVisuals.ts",
+        "bytes": 19819,
+        "sha256": "976ef82d603a90742bba4669aa09040fc6f66348974f5776701fe1488d440e88"
+      }
+    },
+    {
+      "before": {
+        "path": "production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json",
+        "bytes": 663436,
+        "sha256": "f1a5a0a7bdd68e3a8d7f601b950a46eaca5ce28b1b73f5788797394b2eea34b2"
+      },
+      "after": {
+        "path": "production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json",
+        "bytes": 663436,
+        "sha256": "9bb9b5bf043afa97bced87cbcc7fd7ef481d9d00bba944ec2ed56f42c74dff8f"
+      }
+    },
+    {
+      "before": {
+        "path": "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json",
+        "bytes": 2171616,
+        "sha256": "0a818df69497ff32090c147d17543624a815ad3e0824b3ecfc15f542e959a498"
+      },
+      "after": {
+        "path": "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json",
+        "bytes": 2171616,
+        "sha256": "b98d369b71d173804227fcf593f3d72e75b0d4da7c3a502a19327c414982f814"
+      }
+    },
+    {
+      "before": {
+        "path": "tests/hunter-equipment-colors.test.mjs",
+        "bytes": 14971,
+        "sha256": "e2b430ca6b563596ae1f9a41fb278742d1ca78fe3329e1d67bb09ac92e81940a"
+      },
+      "after": {
+        "path": "tests/hunter-equipment-colors.test.mjs",
+        "bytes": 15225,
+        "sha256": "44427d320ab09b3a47ec74e37824ed3b936c8fb2ca9a404fb774929a18fe2748"
+      }
+    }
+  ],
+  "removed": []
+}

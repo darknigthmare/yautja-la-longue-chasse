@@ -15,7 +15,7 @@ const declaration = name => {
   assert.ok(found, `native declaration remains identifiable: ${name}`); return found;
 };
 const nativeFunctions = ['companionPlayerState', 'drawHuntCompanions', 'drawNativePredationTargetV3',
-  'drawHunterLayered', 'hunterFaceIntentForPlayer', 'hunterMaskCoversFace'].map(name => declaration(name).getText(tree));
+  'drawHunterLayered', 'currentFieldTrophyVictoryV282', 'hunterFaceIntentForPlayer', 'hunterMaskCoversFace', 'hunterBiomaskWornV1'].map(name => declaration(name).getText(tree));
 let nativeHeadExpression;
 const findHead = node => {
   if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'drawAtomicBodyPart' &&
@@ -43,6 +43,8 @@ const bundle = await build({ stdin: { contents: `
   import {withHunterVisionSignalsV269 as nativeVisionSignals} from './app/game/hunterVisionV269';
   import {weaponModelChargeRatio} from './app/game/systems/weaponModelGameplay';
   import {selectedProducedArsenal} from './app/game/producedArsenal';
+  import {carriedFieldSpecimensV112} from './app/game/systems/fieldStashV112';
+  import {hunterMuzzleFlashSampleV258} from './app/game/hunterMuzzleFlashV258';
   const companionRenderStatesV269=new WeakMap(),nativePredationRenderStateV3=new WeakMap();
   const hunterDeathVisionAtV269=new WeakMap(),externalHunterFrames=new WeakMap(),VIEW_WIDTH=1280;
   function withHunterVisionSignalsV269(context,signals,paint){

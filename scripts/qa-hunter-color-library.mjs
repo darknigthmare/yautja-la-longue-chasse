@@ -98,9 +98,12 @@ const geometry = value => {
     parts: value.parts, loadout: value.loadout, inventory: value.inventory };
 };
 async function ready() {
+  // The face surface repaints only while it is on screen: bring the rig back after a click scrolled to the editor.
+  await page.locator("[data-fixture-rig] [data-hunter-face-surface]").first().evaluate(node => node.scrollIntoView({ block: "center" }));
   await page.waitForFunction(() => {
     const root = document.querySelector("[data-fixture-rig]"), state = document.querySelector("[data-fixture-state]");
     if (!root?.querySelector('[data-user-variant-status="modular"]') || !state) return false;
+    if (!root.querySelector('[data-hunter-face-surface][data-ready="true"]')) return false;
     const layers = [...root.querySelectorAll("[data-mounted-body-layer]")]
       .map(layer => layer.getAttribute("data-mounted-body-layer")).sort();
     const painted = [...root.querySelectorAll('[data-user-painted-surface-v251="ready"]')]

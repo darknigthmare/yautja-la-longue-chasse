@@ -1,9 +1,11 @@
-# Inventaire du jeu · 1e6de52f
+# Inventaire du jeu · 22f5142a
 
-Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48984701175) a produit puis reproduit **8991 fichiers** pour la source `1e6de52f55bd09998e2cdf5aeca743918fe9a369`. Les entrées représentent 3613729231 octets. L’inventaire pèse 1738677 octets. Son empreinte SHA-256 est `a27748ac2149cdd8c0a22e4139f89a0fec036ef61d6b5e14c5494e6538f9f70f`.
+Le [générateur officiel](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/49037089937) a produit puis reproduit **8993 fichiers** pour la source `22f5142a64cd33698c63605ebce2a42d374b4e1a`. Les entrées représentent 3613762082 octets. L’inventaire pèse 1739019 octets. Son empreinte SHA-256 est `4dd857f7916f4fdd3adfa8933baf45d36991df50afcb3a20086a604893c03e56`.
 
-La [revue des octets](root-review.json) compare le résultat à une reconstruction indépendante de l’inventaire précédent, puis au blob Git relu. Sur les 8 917 anciennes entrées, 8851 sont identiques, 66 ont changé et 0 ont disparu. 74 entrées sont nouvelles.
+La [revue des octets](root-review.json) est incrémentale : elle compare le résultat à l’inventaire précédent ligne par ligne. Sur les 8993 entrées, 8991 sont identiques, 2 ont changé, aucune n’a disparu et aucune n’est nouvelle. Les 2 fichiers concernés ont été relus et hachés dans une extraction de la source. Les 8991 lignes identiques n’ont pas été hachées de nouveau.
 
-Le [reçu du producteur](bible-continuation-20261210/source-1e6de52f/generator-receipt-from-log.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-1e6de52f/) comprennent les contrôles de source et les métadonnées GitHub. Les archives ZIP n’ont pas été inspectées indépendamment.
+La source ajoute deux commits à `0668d36b` : l’admission précédente (fichiers de QA seulement), puis la régénération du registre et des profils de gameplay des armes modulaires pour les 238 modèles du catalogue compilé. Aucun code du jeu ni aucun test ne change.
 
-Les [quatre fichiers précédents](bible-continuation-20261210/previous-current-be3427a7/) sont conservés sans changement. Le [bilan de qualification](../three-workstreams-20261211/INTEGRATION_R7_20261212.md) distingue les essais ciblés de la vérification globale sur la PR et de la revue visuelle des dessins.
+Le [reçu du producteur](bible-continuation-20261210/source-22f5142a/generator-receipt.json) conserve son statut d’origine. L’[admission de l’inventaire](admission.json) est distincte. Les [preuves de cette version](bible-continuation-20261210/source-22f5142a/) comprennent le contrôle de source, la reproduction et le détail des 2 lignes. Les deux générateurs ont été rejoués en local ; la CI de la tête publiée reste le juge.
+
+Les [quatre fichiers précédents](bible-continuation-20261210/previous-current-0668d36b/) sont conservés sans changement. Le [bilan de qualification](../three-workstreams-20261211/INTEGRATION_R7_20261212.md) distingue les essais ciblés de la vérification globale sur la PR et de la revue visuelle des dessins.

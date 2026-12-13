@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+  "sourceCommit": "0668d36bbf18090078a652e3e6099b0c916fc602",
+  "base": {
+    "sha256": "6e7724e6cd4ba2f9f9846ec0d8b6b448d62848a1d9315e89bcb1b904c6dfa5e0",
+    "bytes": 1739019,
+    "files": 8993
+  },
+  "candidate": {
+    "sha256": "078f0977195955ffed154eb1868c9e8dc0d9c71878bfd8a4c82688a4a3174b51",
+    "gitBlob": "e8d44238d1a545fdabcdeb5077560a8c234880c0",
+    "bytes": 1739019,
+    "files": 8993,
+    "entryBytes": 3613738466
+  },
+  "unchangedCount": 8991,
+  "added": [],
+  "changed": [
+    {
+      "before": {
+        "path": "tests/hunt-face-actor-lifecycle-v283.test.mjs",
+        "bytes": 8483,
+        "sha256": "1c2ae8744407fc226433578a7c1df3fd2f1af4fb7fca850d9da80095fa483a9a"
+      },
+      "after": {
+        "path": "tests/hunt-face-actor-lifecycle-v283.test.mjs",
+        "bytes": 8698,
+        "sha256": "07cb98454b6af308e6034a87ccfa82bbfa3217862c5f87b51c0824257e7069e4"
+      }
+    },
+    {
+      "before": {
+        "path": "tests/phg-produced-arsenal-v275.test.mjs",
+        "bytes": 13143,
+        "sha256": "532edd587b5aa11f9cc1cbdc6cd019a71ba0afcfbbe180e979bd5db0984d642d"
+      },
+      "after": {
+        "path": "tests/phg-produced-arsenal-v275.test.mjs",
+        "bytes": 13658,
+        "sha256": "c001558439870852ad31e6ab7f2a84428c07ef65a40366e67e251910fe3f1450"
+      }
+    }
+  ],
+  "removed": []
+}

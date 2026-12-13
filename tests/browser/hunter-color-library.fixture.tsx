@@ -49,7 +49,8 @@ function Fixture() {
   const visibleLayers = mountedBodyProfileLayers(userHunterVariantLayers(save.appearance, PREVIEW_FRAME, true), PREVIEW_FRAME, null, 0)
     .filter(layer => !feralBackpackSelectedV253(save.appearance) || layer.part.slot !== "backpack");
   const expectedLayers = visibleLayers.map(layer => layer.renderKey).sort();
-  const expectedPainted = visibleLayers.filter(layer => userHunterPartNeedsComposedSurfaceV251(layer.part, save.appearance))
+  // The head is drawn by the modular face surface (HunterFaceLayer), which paints its own colours and is not a V251 surface.
+  const expectedPainted = visibleLayers.filter(layer => layer.part.slot !== "head" && userHunterPartNeedsComposedSurfaceV251(layer.part, save.appearance))
     .map(layer => layer.renderKey).sort();
   return <main data-library-fixture>
     <header className="fixture-header"><h1>Nuancier Yautja · vérification des interactions</h1>

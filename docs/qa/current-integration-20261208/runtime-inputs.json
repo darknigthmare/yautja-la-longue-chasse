@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 8991,
-  "bytes": 3613729231,
+  "files": 8993,
+  "bytes": 3613762082,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -480,8 +480,8 @@
     },
     {
       "path": "app/dev/appearance-exercise.tsx",
-      "bytes": 8364,
-      "sha256": "a0af97581873da3eaa2c797d9f93368883d19576206f8d326e49010088b2667f"
+      "bytes": 8373,
+      "sha256": "6e5faed4c186063365eb8ea56ca2196b55ff1923db3bf242166f0ec2bdddde1b"
     },
     {
       "path": "app/dev/biomask-lifecycle/BiomaskLifecycleLab.tsx",
@@ -2240,8 +2240,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 779644,
-      "sha256": "a86e2da6bccc35fae7ea784f83c1b3e6bf4569a9c16ff28c36828a12220b79de"
+      "bytes": 779710,
+      "sha256": "48d833a8781010ab096b4a5f17189359ed28dbefb75255376c3799207772f6eb"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -2835,8 +2835,8 @@
     },
     {
       "path": "app/game/HomeworldRegionV68.tsx",
-      "bytes": 67581,
-      "sha256": "32a4df5db1e978c3fe8b7b69addada243736b3de82e4603ebf2447a37578f0b6"
+      "bytes": 67811,
+      "sha256": "386b39c7cbbf99c4ae7aa4dfb0908c5cc555ce3608b41df0dfee3fa699ac08f1"
     },
     {
       "path": "app/game/HomeworldRegionalLoopM014.module.css",
@@ -3290,8 +3290,8 @@
     },
     {
       "path": "app/game/HunterLookBasics.tsx",
-      "bytes": 26759,
-      "sha256": "a0b409c67d6eb8ef567df003ed2123721f2b4c4d7bc873539b94bcd0f24484fd"
+      "bytes": 26910,
+      "sha256": "c708e843bf6fb18e14ebf017de91e63fba364c3356c727217b79dbad07f6889a"
     },
     {
       "path": "app/game/HunterMaskEyeOverlay.tsx",
@@ -3345,8 +3345,8 @@
     },
     {
       "path": "app/game/HunterPieceForgeV146.tsx",
-      "bytes": 79380,
-      "sha256": "495eefec96edb78d62ba52782276cfa80835585d1d083c00cd7fcd62efabc44e"
+      "bytes": 79523,
+      "sha256": "8c301930f29c076afe451754e9a06ab54b6ab251dfd64b5ebc0757aa1e0b6e9e"
     },
     {
       "path": "app/game/HunterRearInspectionV180.module.css",
@@ -4305,8 +4305,8 @@
     },
     {
       "path": "app/game/ProducedArsenalSection.tsx",
-      "bytes": 9413,
-      "sha256": "fc34de94364e394290af67459b7f71e81bd98fdf829833778d6bee6e1def739e"
+      "bytes": 9817,
+      "sha256": "30748331137d5c78a292caec1bc1fe3ab56f028364142a554e8a3ae08168f541"
     },
     {
       "path": "app/game/ProducedBodyStudy.module.css",
@@ -5015,8 +5015,8 @@
     },
     {
       "path": "app/game/UserHunterVariantEditor.tsx",
-      "bytes": 17256,
-      "sha256": "821d7d0c2fdc79ac448950eaf2f66743dacf6312346e6383e48f5efa537552a5"
+      "bytes": 17600,
+      "sha256": "141616331bfec2764f4dda81e4ac586540b37d70152d16e1a6d95cb3eb4b3d4c"
     },
     {
       "path": "app/game/UserMountedAnimationWorkbench.tsx",
@@ -5547,6 +5547,11 @@
       "path": "app/game/data/archiveRecoveredTrophySources20261204.json",
       "bytes": 294832,
       "sha256": "22435d1458992edd9da25e1c3e86c53042a06fde0653634a429f7d7a3ebb5442"
+    },
+    {
+      "path": "app/game/data/badBloodContentV1.json",
+      "bytes": 365,
+      "sha256": "2e3bfa6394905d757838c18879938d1d29bdd7833ffd432ad83ce99ac893901b"
     },
     {
       "path": "app/game/data/badlandsContinuationAssets20261209.json",
@@ -8390,8 +8395,8 @@
     },
     {
       "path": "app/game/hunterVisuals.ts",
-      "bytes": 19816,
-      "sha256": "97321fa72b3841a803bc49ff33d1c9e48614a6ef72e4a3f9ac1eadc32d6c1491"
+      "bytes": 19819,
+      "sha256": "976ef82d603a90742bba4669aa09040fc6f66348974f5776701fe1488d440e88"
     },
     {
       "path": "app/game/hunterWorkshopV264.ts",
@@ -9275,8 +9280,8 @@
     },
     {
       "path": "app/game/producedArsenal.ts",
-      "bytes": 30248,
-      "sha256": "a748de0a33d099da646fc730021707c88ed133cdd7ee32d19e4a4349e8607428"
+      "bytes": 30521,
+      "sha256": "b197110fe6c76fb84986caa5ffa9777aaffee777ccb179d51ca9692fc3851e86"
     },
     {
       "path": "app/game/producedBodyStudies.ts",
@@ -9295,8 +9300,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 194277,
-      "sha256": "883441f79b1e7852b52f32df2867ac786df1a293de13035a2572082cec025c7c"
+      "bytes": 194571,
+      "sha256": "3af779549b7b688d05f59464e5244aa2edbffa090b46658daa2072cdf278bbbf"
     },
     {
       "path": "app/game/ship-level.css",
@@ -9542,6 +9547,11 @@
       "path": "app/game/systems/ashExpeditionInput.ts",
       "bytes": 2818,
       "sha256": "327b8e331098a83fa091f16746681c881d11646159af250168224db4b9152281"
+    },
+    {
+      "path": "app/game/systems/badBloodContentV1.ts",
+      "bytes": 3193,
+      "sha256": "daa217660542bb58cb4235d8ee9b4dc79fb67b03a2c7ca62e6671bc64ad2ca7d"
     },
     {
       "path": "app/game/systems/badBloodNativeV3.ts",
@@ -15720,8 +15730,8 @@
     },
     {
       "path": "app/game/userHunterVariants.ts",
-      "bytes": 37804,
-      "sha256": "d367a3c66fc750083e1a621d05486d61c591132012d7c10c5ab1d4cd1d1026a7"
+      "bytes": 38339,
+      "sha256": "18921575c7ec500ccd202eb1fd95127a493288db71e1eed5edf8764cb0a1be8a"
     },
     {
       "path": "app/game/v6Visuals.ts",
@@ -23201,12 +23211,12 @@
     {
       "path": "production/modular-weapons-20261207/gameplay/model-register.md",
       "bytes": 21574,
-      "sha256": "7934eb9bdd740582113d3bc440934c228ab32d4a73b8e911ffa4b7fe14dc8570"
+      "sha256": "138e3a5c0569c69a6fdc55724ddc950f4239c80a8b84f384842dffc09e128c1b"
     },
     {
       "path": "production/modular-weapons-20261207/gameplay/profiles.json",
-      "bytes": 759118,
-      "sha256": "4f83e62eb40e2d5b144acf5997e6810b05f4187ffb994aedc4957f8a02302041"
+      "bytes": 782734,
+      "sha256": "fdf11f9748d4ddd3095a28f43b372387e569af1f2197ac66b7c971e606ef039e"
     },
     {
       "path": "production/modular-weapons-20261207/next-wave-gameplay.md",
@@ -23726,7 +23736,7 @@
     {
       "path": "production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json",
       "bytes": 663436,
-      "sha256": "91b7a839fb2c6ca889f149cdc2dd127c13e42c9d6a3162d0d5e92cc6c222cd18"
+      "sha256": "9bb9b5bf043afa97bced87cbcc7fd7ef481d9d00bba944ec2ed56f42c74dff8f"
     },
     {
       "path": "production/reserve-isles-v9-20261211/README.md",
@@ -23791,7 +23801,7 @@
     {
       "path": "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json",
       "bytes": 2171616,
-      "sha256": "0a818df69497ff32090c147d17543624a815ad3e0824b3ecfc15f542e959a498"
+      "sha256": "b98d369b71d173804227fcf593f3d72e75b0d4da7c3a502a19327c414982f814"
     },
     {
       "path": "public/assets/comics/spiderman-skinner/bone-props.png",
@@ -39585,8 +39595,8 @@
     },
     {
       "path": "scripts/qa-isles-phg-v284.mjs",
-      "bytes": 41352,
-      "sha256": "1f5a19ab919322e149ec498a6fcb7015a2802fa5ab0346de122fdfd5205395ef"
+      "bytes": 41860,
+      "sha256": "ac357b64521453dfebe2fb263d983e20e1906f5de1df799a2a451026fe1454bb"
     },
     {
       "path": "scripts/qa-isles-realtime-relay-v269.mjs",
@@ -40095,8 +40105,8 @@
     },
     {
       "path": "scripts/qa-spiderman-skinner-clinical-v1.mjs",
-      "bytes": 13934,
-      "sha256": "38ecec493bf8081756ebd861edff914840d830f33ceb68ea5b887061079c9138"
+      "bytes": 14184,
+      "sha256": "406aefd1b2a66a7d9e23e58b2d160ffb739b213205a58c909c150e5f84450696"
     },
     {
       "path": "scripts/qa-spiderman-skinner-sprites-v1.mjs",
@@ -40560,8 +40570,8 @@
     },
     {
       "path": "tests/biomask-inspection-v1.test.mjs",
-      "bytes": 25291,
-      "sha256": "13d1ecab1ad12c41f1ee8d786a93fbcb39d4738f524858241a2d6ad0ddbb843c"
+      "bytes": 25635,
+      "sha256": "7cbd713190f8b8093b396593f8ab80b02237840be7820b0fc507c0024ebdf952"
     },
     {
       "path": "tests/biomask-inventory-reconciliation-20261207.test.mjs",
@@ -41145,8 +41155,8 @@
     },
     {
       "path": "tests/browser/spiderman-skinner-clinical-v1.fixture.tsx",
-      "bytes": 11805,
-      "sha256": "cbce1d9ec35bbb6aa7b0ed8a4f72dc0b5a8d5698109e9b153c2535a7eaa365c2"
+      "bytes": 12089,
+      "sha256": "0cff83528f1438ea01e369cd447365c215dc6bd965c3009e9c3fcae51cef2f44"
     },
     {
       "path": "tests/browser/succession-v6.fixture.tsx",
@@ -43040,8 +43050,8 @@
     },
     {
       "path": "tests/hunt-face-actor-lifecycle-v283.test.mjs",
-      "bytes": 8483,
-      "sha256": "1c2ae8744407fc226433578a7c1df3fd2f1af4fb7fca850d9da80095fa483a9a"
+      "bytes": 8698,
+      "sha256": "07cb98454b6af308e6034a87ccfa82bbfa3217862c5f87b51c0824257e7069e4"
     },
     {
       "path": "tests/hunt-field-audio-context-v275.test.mjs",
@@ -43375,8 +43385,8 @@
     },
     {
       "path": "tests/hunter-equipment-colors.test.mjs",
-      "bytes": 14971,
-      "sha256": "e2b430ca6b563596ae1f9a41fb278742d1ca78fe3329e1d67bb09ac92e81940a"
+      "bytes": 15225,
+      "sha256": "44427d320ab09b3a47ec74e37824ed3b936c8fb2ca9a404fb774929a18fe2748"
     },
     {
       "path": "tests/hunter-equipment-hunt-integration-v258.test.mjs",
@@ -43990,8 +44000,8 @@
     },
     {
       "path": "tests/phg-produced-arsenal-v275.test.mjs",
-      "bytes": 13143,
-      "sha256": "532edd587b5aa11f9cc1cbdc6cd019a71ba0afcfbbe180e979bd5db0984d642d"
+      "bytes": 13658,
+      "sha256": "c001558439870852ad31e6ab7f2a84428c07ef65a40366e67e251910fe3f1450"
     },
     {
       "path": "tests/phg-projectile-boundaries-native-v280.test.mjs",
@@ -44245,8 +44255,8 @@
     },
     {
       "path": "tests/produced-arsenal-render.test.mjs",
-      "bytes": 19133,
-      "sha256": "bc82402c500e30813065c58a890b2c8b50ab188356da9d466c2ee089a8785630"
+      "bytes": 19531,
+      "sha256": "da0e735c4863741cc3d96365077f4fe8311b96a9779f9ae8ddee27b8a27bff1b"
     },
     {
       "path": "tests/produced-arsenal-wrist-side.test.mjs",
@@ -44680,8 +44690,8 @@
     },
     {
       "path": "tests/spiderman-skinner-sprites-v1.test.mjs",
-      "bytes": 19924,
-      "sha256": "71ef0baeef900d1ee944421709a119b4b59349594caf15bd9658d2b8d4ccf4e5"
+      "bytes": 20381,
+      "sha256": "8c9d33aa559571b690d19da57cea5f031e2e33eef3c243b60d9b1cb196e9d7f7"
     },
     {
       "path": "tests/succession-claims-v6.test.mjs",

@@ -97,6 +97,8 @@ test("the actual DOM sends equipped ready models and complete pending masters to
     save.inventory.unlockedWeaponIds = renderer.WEAPONS.map(item => item.id);
     save.inventory.unlockedGearIds = renderer.GEAR.map(item => item.id);
     save.appearance.piecesV146 = Object.fromEntries(["caster", "wristblades", "weapons", "gear"].map(piece => [piece, pigment]));
+    // Skinner's weapons are reserved to Bad Bloods (app/game/data/badBloodContentV1.json): their colour path is exercised with that standing.
+    if (entry.id.startsWith("spiderman-skinner-")) save.justice = {...save.justice, declaration: "bad-blood"};
     const equipped = renderer.equipProducedArsenal(save, entry.id);
     assert.equal(equipped.ok, true, entry.id);
     const current = equipped.save;

@@ -354,6 +354,8 @@ async function crossbolt({page,wait,key,snapshot,capture,check,observe,report}){
   const unmasked=await snapshot();assert.equal(unmasked.face.vocalStartedAt,voice.face.vocalStartedAt);
   assert.equal(unmasked.face.cue,"roar");assert.ok(unmasked.face.audioAge!==null&&unmasked.face.audioAge>=voice.face.audioAge);
   check("removing the biomask through public input preserves the running vocal receipt",{before:voice.face,after:unmasked.face});
+  // The removal is still running when the optics go offline: a toggle during it is refused as busy. Wait for it to end.
+  await wait(()=>!window.__islesV1.biomask()?.mask.operation);
   await key("o");await wait(()=>window.__islesV1.mask());
 }
 
