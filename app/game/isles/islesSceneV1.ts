@@ -508,9 +508,23 @@ if (uIslesVision > 0.5) {
 }
 
 /** Trees, bushes and crates are instanced; their tile shows the ground they stand on. */
+/** The foreshore under a water tile one or two tiles from the land (islesTerrainLookV1 `foreshore`): wet sand, or rock
+ * beside rocky ground, as a shelf the low tide uncovers. Null for open water. */
+function foreshoreOfV1(map: IslesMapV1, tx: number, tz: number, rules: NonNullable<IslesTerrainLookV1["foreshore"]>): {kind: IslesTileKindV1; top: number} | null {
+  for (const ring of [1, 2]) for (const [dx, dz] of [[ring, 0], [-ring, 0], [0, ring], [0, -ring]]) {
+    const x = tx + dx, z = tz + dz;
+    if (x < 0 || z < 0 || x >= map.width || z >= map.depth) continue;
+    const land = (map.sample!(x, z) as {kind: IslesTileKindV1}).kind;
+    if (land === "water" || land === "ford") continue;
+    return {kind: rules.rocky.includes(land) ? "rock" : "mud", top: ring === 1 ? rules.near : rules.far};
+  }
+  return null;
+}
+
 function groundOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKindV1; top: number; grounded?: boolean} {
   if (map.sample && tx >= 0 && tz >= 0 && tx < map.width && tz < map.depth) {
     const t = map.sample(tx, tz) as {kind: IslesTileKindV1; height: number; base?: number; ground?: IslesTileKindV1};
+    if (t.kind === "water" && LOOK.foreshore) { const shore = foreshoreOfV1(map, tx, tz, LOOK.foreshore); if (shore) return shore; }
     return isTreeKindV1(t.kind) || isShrubKindV1(t.kind) || t.kind === "crate" ? {kind: t.ground ?? "grass", top: t.base ?? 0, grounded: true} : {kind: t.kind, top: t.height};
   }
   const kind = kindAtV1(map, tx, tz);
