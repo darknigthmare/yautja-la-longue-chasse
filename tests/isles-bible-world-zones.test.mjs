@@ -105,7 +105,7 @@ test('tiles: each shape draws what it says, deterministically, heights relative 
   assert.equal(at('5.3', [40, 150]).kind, 'pillar');
   assert.equal(at('5.3', [40, 150]).height, 120);
   assert.equal(at('5.3', [48, 150]).kind, 'building');
-  assert.equal(at('2.6', [-70, -680]).kind, 'water');
+  assert.equal(at('2.6', [-70, 20]).kind, 'water');
   assert.equal(at('14.4', [0, 0]).kind, 'ford');
   assert.equal(at('7.1', [320, -120]).kind, 'bush');
   assert.equal(at('13.3', [-120, -80]).kind, 'snow');
@@ -174,7 +174,27 @@ test('in the generated world: the land places of the existing islands fall on la
     }
   }
   assert.ok(total > 250, 'lieux : ' + total);
-  // Until the generator holds the land of each zone out to islesBibleZoneReachV1 (step B), a few shore places are wet.
-  t.diagnostic('lieux de terre encore en mer avant l’étape B : ' + (wet.join(', ') || 'aucun'));
+  // Without the Bible handed to the generator (islesBibleGeneratorV1, done in the game at step B), a few shore places are wet.
+  t.diagnostic('lieux de terre en mer sans la Bible dans le générateur : ' + (wet.join(', ') || 'aucun'));
   assert.ok(wet.length <= total * 0.08, 'lieux de terre tombés en mer : ' + wet.join(', '));
+});
+
+test('step B: with the Bible handed to the generator, every land place of the existing islands and of Nihon is on land and built', () => {
+  const world = F.createArchipelagoWorldV1(mergedSource, 64, F.islesBibleLivingWithNihonV1(living, nihon), undefined, F.islesBibleGeneratorV1(mergedWorld, SEED, TILE)), wet = [];
+  let total = 0, built = 0;
+  for (const [id, zone] of Object.entries(mergedWorld.zones)) {
+    const anchor = F.islesBibleAnchorV1(mergedSource, mergedWorld, id);
+    for (const place of zone.places) {
+      if (place.sea || place.existing || place.shape === 'marker') continue;
+      total++;
+      const tile = world.tileAt(Math.floor((anchor.x + place.at[0]) / TILE), Math.floor((anchor.z + place.at[1]) / TILE));
+      if (tile.kind === 'water' && place.shape !== 'deep' && place.shape !== 'pond') wet.push(place.id);
+      if (tile.kind !== 'water') built++;
+    }
+  }
+  assert.deepEqual(wet, []);
+  assert.ok(built > total * 0.8, `${built}/${total}`);
+  // The park of Maple Hollow now stands on land: its anchor was moved 700 m north.
+  const park = F.islesBibleAnchorV1(mergedSource, mergedWorld, '2.6');
+  assert.equal(world.placeAt(park.x, park.z)?.islandId, 'hollowpine');
 });

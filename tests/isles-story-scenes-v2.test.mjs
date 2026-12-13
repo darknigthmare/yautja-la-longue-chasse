@@ -14,7 +14,10 @@ const production = await readFile('docs/campagne/ISLES_PRODUCTION_COMPLETE_20261
 
 const STEP = 0.5;
 const sceneOf = id => rules.scenes.find(scene => scene.id === id);
-const scriptsOf = scene => scene.variants ? Object.entries(scene.variants).map(([variant, item]) => ({variant, beats: item.beats})) : [{variant: null, beats: scene.beats}];
+// I-SC-12 takes its beats from the scene of the siege (one source, step B): its texts for a room are the Bible's words.
+const siegeScene = await json('islesGrayhavenSiegeV1');
+const beatsOf = scene => scene.beatsFrom === 'islesGrayhavenSiegeV1.json' ? siegeScene.beats.map(beat => ({kind: beat.kind, seconds: beat.seconds, ...(beat.speaker ? {speaker: beat.speaker} : {}), text: beat.text})) : scene.beats;
+const scriptsOf = scene => scene.variants ? Object.entries(scene.variants).map(([variant, item]) => ({variant, beats: item.beats})) : [{variant: null, beats: beatsOf(scene)}];
 const zoneIds = new Set([...archipelago.islands, archipelago.chain, ...archipelago.islets].flatMap(island => (island.zones ?? []).map(zone => zone.id)));
 /** Plays events then lets time pass until nothing is shown any more (or `limit` seconds). */
 function play(state, events, limit = 200) {

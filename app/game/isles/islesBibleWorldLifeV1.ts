@@ -207,3 +207,21 @@ export function islesBibleFloraPickV1(life: IslesBibleLifeV1, island: string, ti
   const share = (pick * 7.31) % 1;
   return {id, form, height: Math.round((form.height[0] + (form.height[1] - form.height[0]) * share) * 10) / 10};
 }
+
+/** The living-world data with the Bible life applied (a copy; the JSON is not touched): the fauna lists of each island
+ * after the decisions, the new species of Nihon as full species sheets, and a model for each of them (its own model, or
+ * the model of its base species when it is drawn as a `form`). */
+export function islesBibleLivingWithLifeV1<L extends {species: Record<string, unknown>; islands: Record<string, {fauna?: string[]}>; speciesModels: {models: Record<string, string>}}>(living: L, life: IslesBibleLifeV1): L {
+  const lists: Record<string, string[]> = {};
+  for (const [id, island] of Object.entries(living.islands)) if (island.fauna) lists[id] = island.fauna;
+  const decided = islesBibleFaunaListsV1(life, lists), islands: Record<string, {fauna?: string[]}> = {};
+  for (const [id, island] of Object.entries(living.islands)) islands[id] = decided[id] ? {...island, fauna: decided[id]} : island;
+  const species: Record<string, unknown> = {...living.species}, models = {...living.speciesModels.models};
+  for (const [id, sheet] of Object.entries(life.newSpecies)) {
+    const {label, class: kind, honor, health, damage, speed, temper, group, active} = sheet;
+    species[id] ??= {label, class: kind, honor, health, damage, speed, temper, group, active};
+    const base = (sheet as {base?: string}).base ?? id, model = (sheet as {model?: string}).model;
+    models[id] ??= !model || model === "form" ? models[base] ?? base : model;
+  }
+  return {...living, species, islands, speciesModels: {...living.speciesModels, models}};
+}

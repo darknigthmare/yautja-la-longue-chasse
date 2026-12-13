@@ -11,7 +11,7 @@
  */
 import type {IslesTileKindV1} from "./islesMapV1";
 import type {IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
-import type {IslesArchipelagoSourceV1, IslesArchipelagoZoneV1} from "./islesArchipelagoGenV1";
+import type {IslesArchipelagoBibleV1, IslesArchipelagoSourceV1, IslesArchipelagoZoneV1} from "./islesArchipelagoGenV1";
 
 type Point = [number, number];
 
@@ -277,6 +277,15 @@ export function islesBibleZoneReachV1(zone: IslesBibleZoneV1, tileMeters = 2): n
   let reach = 0;
   for (const place of zone.places) if (!place.sea) reach = Math.max(reach, Math.hypot(place.at[0], place.at[1]) + Math.hypot(place.size[0], place.size[1]) / 2);
   return Math.ceil(reach / tileMeters);
+}
+
+/** What the generator needs to build the Bible world (see `createArchipelagoWorldV1`): the land reach of each zone
+ * and its tiles. Zones without a land place hold no land of their own. */
+export function islesBibleGeneratorV1(world: Pick<IslesBibleWorldV1, "zones" | "rules">, seed: number, tileMeters = 2): IslesArchipelagoBibleV1 {
+  const reach: Record<string, number> = {};
+  for (const [id, zone] of Object.entries(world.zones)) reach[id] = islesBibleZoneReachV1(zone, tileMeters);
+  const seaLevel = Object.entries(world.zones).filter(([, zone]) => zone.places.some(place => place.sea)).map(([id]) => id);
+  return {reach, seaLevel, tile: (zoneId, u, v, onLand) => islesBibleWorldZoneTileV1(world, zoneId, u, v, seed, onLand, tileMeters)};
 }
 
 /** The place of the Bible world under a world position in metres (for the HUD: its name and sub-zone), or null. */

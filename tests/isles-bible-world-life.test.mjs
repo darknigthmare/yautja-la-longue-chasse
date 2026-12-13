@@ -153,3 +153,14 @@ test('flora: the four missing forms and more, each island draws its own trees', 
   // Every form a place of the Bible world asks for exists.
   for (const zone of Object.values({...bible.zones, ...nihon.zones})) for (const place of zone.places) if (place.flora) assert.ok(forms[place.flora], place.id + ' : ' + place.flora);
 });
+
+test('step B: the living data with the Bible life applied keeps the source intact and knows the new species', () => {
+  const before = JSON.stringify(living);
+  const nihonLiving = {...living, islands: {...living.islands, nihon: nihon.living.island}};
+  const out = F.islesBibleLivingWithLifeV1(nihonLiving, life);
+  assert.equal(JSON.stringify(living), before);
+  for (const [id, island] of Object.entries(out.islands)) assert.deepEqual(island.fauna, decided[id] ?? F.islesBibleFaunaListsV1(life, {[id]: nihonLiving.islands[id].fauna})[id], id);
+  for (const id of nihon.living.island.fauna) assert.ok(out.species[id]?.label, id);
+  for (const id of Object.keys(life.newSpecies)) assert.ok(out.speciesModels.models[id], id);
+  assert.equal(out.speciesModels.models.macaque, living.speciesModels.models[life.newSpecies.macaque.base] ?? life.newSpecies.macaque.base);
+});

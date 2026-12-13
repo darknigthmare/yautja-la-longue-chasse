@@ -121,6 +121,24 @@ try {
     const judged = await bible();
     step('jugement du clan à l’autel de Verdant', {tribunal: judged.tribunal, text: judged.view.tribunal});
   }
+  if (stages.has('grayhaven')) {
+    // Grayhaven, the quarantine: the base of 1985 and its point zero; the gauge rises by zone, the cordon counts its six.
+    await hook(isles => isles.calm?.());
+    await go('1N.3', 'Grayhaven', [20, 20]);
+    await page.locator('[data-isles-grayhaven]').waitFor({timeout: 30000});
+    await page.waitForTimeout(6000);
+    const gray = await hook(isles => { const b = isles.bible(); return {contam: b.contam, hud: b.grayHud, gray: {phase: b.gray.phase, mission: b.gray.mission.id, traces: b.gray.traces}}; });
+    assert.ok(gray.contam.gauge > 0, 'la jauge monte au point zéro');
+    await shot('05-grayhaven-point-zero');
+    step('Grayhaven : contamination par zone au point zéro', gray);
+  }
+  if (stages.has('nihon')) {
+    // Nihon, the new island east of Calder: its port, then its mountain shrine.
+    await go('15.1', 'Nihon');
+    const port = await hook(isles => ({place: document.querySelector('[data-isles-place]')?.textContent, bible: document.querySelector('[data-isles-bible-place]')?.textContent ?? null, actor: isles.actor?.()}));
+    await shot('06-nihon-minato');
+    step('Nihon : le port de Minato', port);
+  }
   if (stages.has('trophies')) {
     // The trophy room aboard: a few trophies brought home, the lair of the falls discovered, the ship called and boarded.
     await go('9.1', 'Verdant', [40, 40]);

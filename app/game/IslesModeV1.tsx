@@ -76,9 +76,14 @@ import freeRulesJson from "./data/islesFreeHuntV1.json";
 import verdantWorldJson from "./data/islesVerdantWorldV1.json";
 import modelsJson from "./data/islesModelsV1.json";
 import {altarFragments, nearbyAltarFragments, recordAltarFragment, recoveredAltarCount} from "./isles/islesAltarFragmentsV211";
-import archipelagoJson from "./data/islesArchipelagoV1.json";
+import archipelagoBaseJson from "./data/islesArchipelagoV1.json";
 import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchipelagoWorldV1, type IslesLivingSourceV1} from "./isles/islesArchipelagoGenV1";
-import livingJson from "./data/islesLivingWorldV1.json";
+import livingBaseJson from "./data/islesLivingWorldV1.json";
+import bibleWorldJson from "./data/islesBibleWorldV1.json";
+import bibleNihonJson from "./data/islesBibleWorldNihonV1.json";
+import bibleLifeJson from "./data/islesBibleWorldLifeV1.json";
+import {islesBibleGeneratorV1, islesBibleLivingWithNihonV1, islesBiblePlaceAtV1, islesBibleSourceWithNihonV1, islesBibleWorldWithNihonV1, type IslesBibleNihonV1, type IslesBibleWorldV1} from "./isles/islesBibleWorldZonesV1";
+import {islesBibleLivingWithLifeV1, type IslesBibleLifeV1} from "./isles/islesBibleWorldLifeV1";
 import type {IslesPropFacingRulesV1} from "./isles/islesPropsV1";
 import livingLookJson from "./data/islesLivingLookV1.json";
 import {createIslesLookCacheV1, type IslesLivingLookRulesV1} from "./isles/islesLivingLookV1";
@@ -131,6 +136,13 @@ import {createIslesRealtimeClientV1, islesRoomChatV1, islesRoomChatViewV1, isles
   islesRoomTrophyShareV1, ISLES_REALTIME_TIMING_V1, ISLES_ROOM_NO_MISSION_V1, ISLES_ROOM_RULES_V1, type IslesRealtimeClientV1,
   type IslesRoomChatLineV1, type IslesSocketV1} from "./isles/islesRealtimeV1";
 import cordonJson from "./data/islesCordonV1.json";
+import grayCordonJson from "./data/islesGrayhavenCordonV1.json";
+import grayContaminationJson from "./data/islesGrayhavenContaminationV1.json";
+import grayCampaignJson from "./data/islesGrayhavenCampaignV1.json";
+import {islesGrayhavenCordonFallenV1, islesGrayhavenCordonMissionDoneV1, islesGrayhavenCordonProgressV1, islesGrayhavenCordonRulesV1, islesGrayhavenCordonTextV1, type IslesGrayhavenCordonRulesV1} from "./isles/islesGrayhavenCordonV1";
+import {islesGrayhavenCloakShowsV1, islesGrayhavenExposureV1, islesGrayhavenGaugeTextV1, stepIslesGrayhavenContaminationV1, type IslesGrayhavenContaminationRulesV1} from "./isles/islesGrayhavenContaminationV1";
+import {islesGrayhavenGiveItemV1, islesGrayhavenReadTraceV1, islesGrayhavenTraceNearV1, stepIslesGrayhavenV1, type IslesGrayhavenRulesV1} from "./isles/islesGrayhavenCampaignV1";
+import {islesContaminationFromSaveV1, islesGrayhavenFromSaveV1, islesGrayhavenToSaveV1} from "./isles/islesBibleSaveV1";
 import siegeJson from "./data/islesSiegeIronhookV1.json";
 import {createIslesCordonSabotageV1, islesCordonClosedV1, islesCordonEnterV1, islesCordonLastStageV1, islesCordonMissionsV1, islesCordonNextTextV1, islesCordonOpenedTextV1,
   islesCordonOpenV1, islesCordonRoomStageV1, islesCordonSabotagePointV1, islesCordonSabotagePropsV1, islesCordonSabotagesOpenV1, islesCordonSaveV1, islesCordonStageV1, stepIslesCordonSabotageV1,
@@ -148,7 +160,7 @@ import IslesBiblePanel, {type IslesBibleHudV1, type IslesBibleCommandV1} from ".
 import storyBibleJson from "./data/islesStoryV2.json";
 import clingJson from "./data/islesHunterClingV1.json";
 import swimGrappleJson from "./data/islesHunterSwimGrappleV1.json";
-import {createIslesBibleRuntimeV1, islesBibleAltarOpenV1, islesBibleAlertCeilingV1, islesBibleBoardShipV1, islesBibleCallShipV1, islesBibleHonorGainV1, islesBibleLairAtV1,
+import {createIslesBibleRuntimeV1, islesBibleAltarOpenV1, islesBibleAlertCeilingV1, islesBibleBoardShipV1, islesBibleCallShipV1, islesBibleFlagsV1, islesBibleHonorGainV1, islesBibleLairAtV1,
   islesBibleRuntimeSaveV1, islesBibleSeasonHonorV1, islesBibleShipDestinationsV1, islesBibleTrophyRoomV1, islesBibleViewV1, stepIslesBibleRuntimeV1,
   type IslesBibleKillV1} from "./isles/islesBibleRuntimeV1";
 import {islesStoryBossRulesV2, islesStoryDecisivePreyBonusV2, islesStoryLegendaryHeldV2, islesStoryMissionRulesV2, type IslesStoryHuntRulesV2} from "./isles/islesStoryHuntV2";
@@ -163,6 +175,13 @@ import IslesVerdantRack from "./IslesVerdantRack";
 import {IslesAlertMarks, IslesHudGlyph, ISLES_HUD_ICONS, isGlyphMapTone, type IslesMapTone} from "./IslesHudGlyph";
 
 type PlayKind = "view" | "reverse" | "free" | "world";
+/** The archipelago and the living world of the Bible (step B): Nihon added east of Calder, the fauna decisions and the
+ * species of Nihon applied. The JSON files stay as they are; the rest of the mode reads these copies. */
+const bibleNihon = bibleNihonJson as unknown as IslesBibleNihonV1;
+const archipelagoJson = islesBibleSourceWithNihonV1(archipelagoBaseJson as unknown as IslesArchipelagoSourceV1, bibleNihon) as unknown as typeof archipelagoBaseJson;
+const livingJson = islesBibleLivingWithLifeV1(islesBibleLivingWithNihonV1(livingBaseJson as unknown as IslesLivingSourceV1 & {relief: {islands: Record<string, unknown>}; islands: Record<string, {fauna?: string[]}>; species: Record<string, unknown>; speciesModels: {models: Record<string, string>}}, bibleNihon),
+  bibleLifeJson as unknown as IslesBibleLifeV1) as unknown as typeof livingBaseJson;
+const bibleWorld = islesBibleWorldWithNihonV1(bibleWorldJson as unknown as IslesBibleWorldV1, bibleNihon);
 const cameraTuning = tuningJson.camera as IslesCameraTuningV1;
 const verdantRules = rulesJson as unknown as ReverseHuntRulesV1;
 // Chasse inversée: the maps of the chooser (islesReverseHuntMapsV1.json) and their tile maps, by `mapData` name.
@@ -189,7 +208,11 @@ const huntSources = islesHuntSourcesV1(freeRules, livingJson as unknown as Param
 const islandNames = new Map<string, string>([...archipelagoJson.islands, archipelagoJson.chain, ...archipelagoJson.islets, archipelagoJson.seaZone, ...archipelagoJson.seaZone.rigs].map(land => [land.id, land.name] as [string, string]));
 const SIM_DT = 1 / 60;
 // The cordon of ARGOS (islesCordonV1) and the siege of Ironhook (islesSiegeIronhookV1).
-const cordonRules = cordonJson as unknown as IslesCordonRulesV1;
+// Step B: the six sabotages of the cordon of Grayhaven (islesGrayhavenCordonV1) joined to the rules of the cordon.
+const grayCordon = grayCordonJson as unknown as IslesGrayhavenCordonRulesV1;
+const cordonRules = islesGrayhavenCordonRulesV1(cordonJson as unknown as IslesCordonRulesV1, grayCordon);
+const grayContamination = grayContaminationJson as unknown as IslesGrayhavenContaminationRulesV1;
+const grayCampaign = grayCampaignJson as unknown as IslesGrayhavenRulesV1;
 const siegeRules = siegeJson as unknown as IslesSiegeRulesV1;
 const islandIds = new Map<string, string>([...islandNames].map(([id, name]) => [name, id] as [string, string]));
 // The Bible (step B, 13 December 2026): the decisive prey of I-MP-02 (Hale's Pride), the named people of the side missions,
@@ -456,7 +479,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let world: FreeHuntWorldV1 | null = null;
     if (kind === "free") world = generateIslesWorldV1(verdantWorldJson as unknown as IslesWorldSourceV1, tuningJson.tileMeters);
     const archipelago: IslesArchipelagoWorldV1 | null = kind === "world" ? createArchipelagoWorldV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, 900, livingJson as unknown as IslesLivingSourceV1,
-      islesUndergroundPlacesV1()) : null;
+      islesUndergroundPlacesV1(), islesBibleGeneratorV1(bibleWorld, archipelagoJson.seed, archipelagoJson.tileMeters)) : null;
     const map = archipelago?.map ?? world?.map ?? parseIslesMapV1((kind === "reverse" ? REVERSE_MAP_SOURCES[reverseDef.mapData] : testMapJson) as unknown as IslesMapSourceV1, tuningJson.tileMeters);
     queueMicrotask(() => setMapExtent({x: map.width * map.tileMeters, z: (archipelago?.surfaceDepth ?? map.depth) * map.tileMeters}));
     const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -807,6 +830,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let worldDirty = false;
     // The systems of the Bible (islesBibleRuntimeV1): scenes, side missions, the clan's judgement, the hunter's standing, season, ship.
     let bible = worldProfile ? createIslesBibleRuntimeV1(worldProfile.bibleV1) : null;
+    // Grayhaven (step B): the campaign I-GH and the gauge of contamination, kept in the sub-document of the Bible.
+    let gray = islesGrayhavenFromSaveV1(bible?.kept.grayhaven), contam = islesContaminationFromSaveV1(bible?.kept.contamination);
+    let grayHud: {gauge: string; near: string | null; tiers: string[]; mission: string | null} | null = null;
     const bibleEvents: IslesStoryEventV2[] = [], bibleKills: IslesBibleKillV1[] = [], bibleFaults: {kind: string; witnesses: number; place: string}[] = [];
     const bibleCommands: IslesBibleCommandV1[] = [];
     let bibleCivil = false, bibleHonorSeen = worldProfile?.honor ?? 0, bibleLairAt = -1, bibleSaved = "", bibleAcc = 0;
@@ -824,8 +850,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     // The cordon of ARGOS: the stage opened (derived from the profile, kept once reached), the island the hunter was on,
     // the sabotage under his hands; the siege: its step, the seconds at it, the helicopters of its waves, the companions' blows.
     const cordonMissionIslands = Object.fromEntries(missionRules.list.map(item => [item.id, item.island]));
-    const cordonProgress = () => worldProfile ? {reputation: islesReputationV1(worldProfile, freeRules.reputation), missions: worldProfile.missions, lairs: worldProfile.lairs,
-      cordon: worldProfile.cordon ?? null, missionIslands: cordonMissionIslands} : null;
+    const cordonProgress = () => worldProfile ? islesGrayhavenCordonProgressV1(grayCordon, {reputation: islesReputationV1(worldProfile, freeRules.reputation), missions: worldProfile.missions, lairs: worldProfile.lairs,
+      cordon: worldProfile.cordon ?? null, missionIslands: cordonMissionIslands}) : null;
     // In a room, the stage followed is the host's (the eldest, who gives the clock): `cordonOwn` is this hunter's own, kept in his profile.
     let cordonStage = 1, cordonOwn = 1, cordonIsland: string | null = null, sabotage = createIslesCordonSabotageV1();
     let roomCordon: {held: {from: string; stage: number} | null; stage: number | null} = {held: null, stage: null};
@@ -1668,6 +1694,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           if (sab?.done) {
             worldProfile.cordon = islesCordonSaveV1(worldProfile.cordon, {sabotage: sab.done}); worldDirty = true;
             note(cordonRules.sabotages[sab.done].done);
+            if (islesGrayhavenCordonFallenV1(grayCordon, cordonProgress()?.cordon?.sabotages ?? [])) {
+              note(grayCordon.fallen.text); worldProfile.cordon = islesCordonSaveV1(worldProfile.cordon, {flags: [grayCordon.fallen.flag]});
+            }
             cordonUpdate(note);
           }
         }
@@ -1880,6 +1909,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             if (event.type === "done") {
               roomMission = {mission: event.mission, step: Math.max(0, (missionSteps[event.mission] ?? 1) - 1), status: "done"};
               realtime?.send({type: "mission", mission: event.mission, step: roomMission.step, status: "done"});
+              // A mission that sabotages the cordon of Grayhaven (I-MP-06, I-SG-01) counts among the six; the sixth brings it down.
+              const grayDone = islesGrayhavenCordonMissionDoneV1(grayCordon, event.mission, cordonProgress()?.cordon?.sabotages ?? []);
+              if (grayDone) {
+                note(grayDone.text);
+                if (grayDone.fallen) { note(grayDone.fallen.text); worldProfile.cordon = islesCordonSaveV1(worldProfile.cordon, {flags: [grayDone.fallen.flag]}); }
+              }
               worldProfile.missions[event.mission] = "done";
               if (!worldProfile.codex.includes(event.codex)) worldProfile.codex.push(event.codex);
               worldProfile.honor += event.honor; living.honor += event.honor; worldDirty = true;
@@ -1978,7 +2013,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         bibleAcc += dt;
         if (bible && worldProfile && (bibleAcc >= 0.2 || bibleKills.length || bibleEvents.length || bibleFaults.length || bibleCommands.length || gFree || (first && pressed.has("Slash")))) {
           const worldSeconds = worldClock.worldSeconds(seconds), hourNow = worldHour() % 24, alertNow = islesPeopleAlertV1(living.people).level;
-          const level = islesReputationV1(worldProfile, freeRules.reputation), commands = bibleCommands.splice(0);
+          const level = islesReputationV1(worldProfile, freeRules.reputation), commands = bibleCommands.splice(0), bibleDt = bibleAcc;
+          const grayKills = bibleKills.filter(kill => kill.kind === "person");
           let choice: {annex: string; choice: string} | null = null;
           for (const command of commands) {
             if (command.type === "choice") choice = {annex: command.annex, choice: command.choice};
@@ -2029,6 +2065,41 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             const lair = inside ? null : islesBibleLairAtV1(actor, zoneAt, peopleRules.lairs.radiusMeters);
             if (lair && !worldProfile.lairs.includes(lair.id)) { worldProfile.lairs.push(lair.id); eventLog("Repaire découvert : " + lair.name + (lair.ship ? " · le vaisseau peut t’y porter." : ".")); worldDirty = true; }
           }
+          // Grayhaven: the gauge rises in the marked areas by zone, the lock of the wall and the water of Agnès lower it; the
+          // missions I-GH run beside the others and the twenty traces of 2003 are read with G.
+          const night = hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo, flags = [...islesBibleFlagsV1(bible), ...gray.flags];
+          const exposed = stepIslesGrayhavenContaminationV1(grayContamination, contam, {exposure: islesGrayhavenExposureV1(grayContamination, {islandId: islandId || null, x: actor.x, z: actor.z, zoneAt}),
+            dt: bibleDt, worn: maskWorn ? ["biomask"] : [], hunter: actor, zoneAt, interact: gFree, interactHeld: held("KeyG") && !living.riding, day: Math.floor(worldHour() / 24), flags});
+          contam = exposed.state;
+          for (const event of exposed.events) eventLog(event.text);
+          if (exposed.healthLoss > 0 && living.deadFor <= 0) { living.health -= exposed.healthLoss; living.hurtAt = seconds; }
+          if (exposed.cloakDown && actor.cloaked) { actor = {...actor, cloaked: false}; }
+          else if (exposed.cloakUnstable && actor.cloaked && islesGrayhavenCloakShowsV1(grayContamination, seconds)) living.people = islesPeopleTrespassV1(living.people, peopleRules, Math.max(1, alertNow), actor.x, actor.z);
+          const grayOut = stepIslesGrayhavenV1(grayCampaign, gray, level, worldProfile.missions, {hunter: {x: actor.x, y: actor.y, z: actor.z}, islandId: islandId || "", night,
+            interact: gFree, interactHeld: held("KeyG") && !living.riding, dt: bibleDt, zoneAt, killed: grayKills.map(kill => ({id: kill.id, type: kill.type})), civilianHurt: grayKills.some(kill => kill.fault),
+            alert: alertNow, reported: false, inside: inside?.placeId ?? null, placeAt: missionPlaceAt, contamination: contam.gauge, dead: living.health <= 0,
+            hurt: grayKills.map(kill => ({type: kill.type, killed: true})), mara: null});
+          gray = grayOut.state;
+          if (grayOut.honor) { worldProfile.honor += grayOut.honor; living.honor += grayOut.honor; }
+          for (const event of grayOut.events) {
+            if ("text" in event && typeof event.text === "string" && event.text) eventLog(event.text);
+            if (event.type === "done") { worldProfile.missions[event.mission] = "done"; if (!worldProfile.codex.includes(event.codex)) worldProfile.codex.push(event.codex); }
+            if (event.type === "reward") for (const item of event.items) gray = islesGrayhavenGiveItemV1(gray, item);
+          }
+          const trace = islesGrayhavenTraceNearV1(grayCampaign, gray, {hunter: actor, zoneAt});
+          if (trace && gFree && !exposed.near) {
+            const read = islesGrayhavenReadTraceV1(grayCampaign, gray, trace.n);
+            gray = read.state; if (read.event && "text" in read.event) eventLog(read.event.text);
+            if (read.honor) { worldProfile.honor += read.honor; living.honor += read.honor; }
+          }
+          const onGray = (islandId || null) === grayContamination.island;
+          grayHud = onGray || contam.gauge > 0 || gray.mission.id ? {gauge: islesGrayhavenGaugeTextV1(grayContamination, contam.gauge),
+            near: exposed.near ? exposed.near.prompt + (exposed.near.progress ? " " + Math.round(exposed.near.progress * 100) + " %" : "") : trace ? "G · " + trace.prompt : null,
+            tiers: grayContamination.tiers.filter(tier => contam.tiers.includes(tier.id)).map(tier => tier.label),
+            mission: gray.mission.id ? (grayCampaign.missions.list.find(item => item.id === gray.mission.id)?.title ?? gray.mission.id) : null} : null;
+          const graySave = islesGrayhavenToSaveV1(gray), grayFresh = JSON.stringify(graySave) === JSON.stringify(islesGrayhavenToSaveV1(islesGrayhavenFromSaveV1(undefined)));
+          bible = {...bible, kept: {...bible.kept, grayhaven: grayFresh ? undefined : graySave,
+            contamination: contam.gauge > 0 || contam.waterDay !== null ? {gauge: contam.gauge, waterDay: contam.waterDay} : undefined}};
           const saved = JSON.stringify(islesBibleRuntimeSaveV1(bible));
           if (saved !== bibleSaved || out.notes.length || e.honor || e.faults) { bibleSaved = saved; worldDirty = true; }
         }
@@ -2435,7 +2506,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             })() : null,
             cordon: worldProfile ? {stage: cordonStage, last: islesCordonLastStageV1(cordonRules), closedHere: !!place && islesCordonClosedV1(cordonRules, cordonStage).includes(place.islandId),
               next: islesCordonNextTextV1(cordonRules, cordonStage, cordonProgress() ?? {reputation: 1, missions: {}}, {island: id => islandNames.get(id) ?? id,
-                mission: id => missionRules.list.find(item => item.id === id)?.title ?? id}),
+                mission: id => missionRules.list.find(item => item.id === id)?.title ?? id}) + " · " + islesGrayhavenCordonTextV1(cordonRules, grayCordon, cordonStage,
+                cordonProgress()?.cordon?.sabotages ?? [], id => islandNames.get(id) ?? id),
               sabotage: sabotageNear ? {prompt: sabotageNear.prompt, progress: sabotageNear.progress} : null} : undefined,
             // The gauge shows on the island of the cold only (Frost Isle); elsewhere it waits, unchanged, for the next visit.
             heat: living && place?.islandId === (bossesJson as unknown as IslesBossesRulesV1).heat.island
@@ -2465,7 +2537,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
                   vehicle: vehicle ? livingJson.transports[vehicle.kind as keyof typeof livingJson.transports]?.label ?? vehicle.kind : ""} : null,
                 swim: actor.swimming || swim.endurance < swimRules.swim.max ? {endurance: swim.endurance / swimRules.swim.max, breath: swim.breath / swimRules.breath.max, tired: swim.tired} : null,
                 grapple: grapple.phase === "ready" ? null : grapple.phase === "flying" ? "Crochet lancé" : grapple.phase === "reeling" ? "Le treuil vous hisse · Espace lâcher" : "Treuil en réarmement",
-                altarOpen: islesBibleAltarOpenV1(bible)};
+                altarOpen: islesBibleAltarOpenV1(bible), grayhaven: grayHud,
+                place: (() => { const at = islesBiblePlaceAtV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, bibleWorld, actor.x, actor.z); return at ? at.place.name + (at.place.sub ? " · " + at.place.sub : "") : null; })()};
             })() : null};
         })() : undefined});
       if (archipelago) {
@@ -2724,7 +2797,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           zones: Object.fromEntries(["I.1", "I.2", "I.3", "I.4"].map(id => [id, zoneAt(id)]))}),
         placeAt: (x: number, z: number) => archipelago?.placeAt(x, z) ?? null,
         // The Bible (islesBibleRuntimeV1): its runtime, an event or a command told to it, a patch of its state (QA recipe scripts/qa-isles-bible-v1.mjs).
-        bible: () => bible && {runtime: bible, view: islesBibleViewV1(bible, {nowMs: Date.now(), worldSeconds: worldClock.worldSeconds(seconds)}), cling, swim, grapple, cable,
+        bible: () => bible && {runtime: bible, gray, contam, grayHud, view: islesBibleViewV1(bible, {nowMs: Date.now(), worldSeconds: worldClock.worldSeconds(seconds)}), cling, swim, grapple, cable,
           cablePose: cableLine ? islesStoryCabinPoseV2(cableRules, cable, cableLine) : null, cableLine},
         bibleEvent: (event: IslesStoryEventV2) => { bibleEvents.push(event); },
         bibleCommand: (command: IslesBibleCommandV1) => { bibleCommands.push(command); },

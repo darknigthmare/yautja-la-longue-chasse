@@ -15,6 +15,10 @@ import annexesJson from "../data/islesStoryAnnexesV2.json";
 import badBloodJson from "../data/islesHunterBadBloodStatusV1.json";
 import reputationJson from "../data/islesHunterReputationV1.json";
 import scenesJson from "../data/islesStoryScenesV2.json";
+import siegeSceneJson from "../data/islesGrayhavenSiegeV1.json";
+import siegeIronhookJson from "../data/islesSiegeIronhookV1.json";
+import {islesGrayhavenSiegeBeatsV1, type IslesGrayhavenSiegeSceneRulesV1} from "./islesGrayhavenSiegeV1";
+import type {IslesSiegeRulesV1} from "./islesSiegeIronhookV1";
 import seasonsJson from "../data/islesSeasonsV1.json";
 import storyJson from "../data/islesStoryV2.json";
 import travelJson from "../data/islesHunterTravelV1.json";
@@ -34,13 +38,21 @@ import {islesSeasonDateLabelV1, islesSeasonHonorV1, islesSeasonKillV1, islesSeas
 import {createIslesStoryAnnexesStateV2, islesStoryAnnexCastV2, islesStoryAnnexViewV2, islesStoryCastOfIdV2, stepIslesStoryAnnexesV2, type IslesStoryAnnexesRulesV2,
   type IslesStoryAnnexesStateV2, type IslesStoryEffectsV2} from "./islesStoryAnnexesV2";
 import {islesStoryAnchorPointV2, islesStoryAtEventsV2, type IslesStoryAnchorV2, type IslesStoryEventV2} from "./islesStoryEventsV2";
-import {createIslesStoryScenesStateV2, islesStorySceneViewV2, stepIslesStoryScenesV2, type IslesStoryScenesRulesV2, type IslesStoryScenesStateV2} from "./islesStoryScenesV2";
+import {createIslesStoryScenesStateV2, islesStorySceneViewV2, stepIslesStoryScenesV2, type IslesStorySceneV2, type IslesStoryScenesRulesV2, type IslesStoryScenesStateV2} from "./islesStoryScenesV2";
 import {createIslesStoryTribunalV2, islesStoryTribunalAltarClosedV2, islesStoryTribunalAnchorsV2, stepIslesStoryTribunalV2, type IslesStoryTribunalRulesV2,
   type IslesStoryTribunalStateV2} from "./islesStoryTribunalV2";
 
 /** Every rule the runtime reads, from the data files of the Bible. */
+/** The scenes with the beats of a scene that names another file (`beatsFrom`) read from it: I-SC-12 has one source, the
+ * scene of the siege (islesGrayhavenSiegeV1.json), played as for one hunter, with Vash'Tar's mark when `flags` hold it. */
+export function islesBibleScenesV1(scenes: IslesStoryScenesRulesV2, flags: readonly string[] = [], hunters = 1): IslesStoryScenesRulesV2 {
+  const siege = siegeSceneJson as unknown as IslesGrayhavenSiegeSceneRulesV1, ironhook = siegeIronhookJson as unknown as IslesSiegeRulesV1;
+  return {...scenes, scenes: scenes.scenes.map(scene => (scene as {beatsFrom?: string}).beatsFrom === "islesGrayhavenSiegeV1.json"
+    ? {...scene, beats: islesGrayhavenSiegeBeatsV1(siege, ironhook, hunters, flags) as IslesStorySceneV2["beats"]} : scene)};
+}
+
 export const ISLES_BIBLE_RULES_V1 = {
-  scenes: scenesJson as unknown as IslesStoryScenesRulesV2,
+  scenes: islesBibleScenesV1(scenesJson as unknown as IslesStoryScenesRulesV2),
   annexes: annexesJson as unknown as IslesStoryAnnexesRulesV2,
   tribunal: storyJson.tribunal as unknown as IslesStoryTribunalRulesV2,
   badBlood: badBloodJson as unknown as IslesHunterBadBloodRulesV1,

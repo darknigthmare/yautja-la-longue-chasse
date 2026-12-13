@@ -128,9 +128,9 @@
 
   {"id": "I-SC-12", "title": "Le siège", "moment": "siège", "durationSeconds": 30, "written": true,
    "trigger": {"type": "siege", "status": "briefing"},
-   "beats": [
-    {"kind": "line", "speaker": "Sœur-de-Pierre", "text": "Ironhook garde des choses qui sont à nous. Des armes de nos morts. Allez les chercher, ensemble.", "seconds": 12}
-   ],
+   "beatsFrom": "islesGrayhavenSiegeV1.json",
+   "beatsNote": "Source unique (étape B) : les temps de I-SC-12 sont ceux de islesGrayhavenSiegeV1.json (islesGrayhavenSiegeBeatsV1, texte seul quand le chasseur est seul) ; islesBibleRuntimeV1 les place ici au chargement.",
+   "beats": [],
    "outcome": {"flags": ["siegeBriefed"], "codex": []}},
 
   {"id": "I-SC-13", "title": "Ouverture de saison", "moment": "début de saison", "durationSeconds": 30, "written": true,

@@ -15,6 +15,10 @@ export interface IslesBibleHudV1 extends IslesBibleViewV1 {
   swim: {endurance: number; breath: number; tired: boolean} | null;
   grapple: string | null;
   altarOpen: boolean;
+  /** Grayhaven: the gauge of contamination, the lock or the trace within reach, the tiers on, the mission I-GH under way. */
+  grayhaven?: {gauge: string; near: string | null; tiers: string[]; mission: string | null} | null;
+  /** The place of the Bible world under the hunter (its name and sub-zone). */
+  place?: string | null;
 }
 
 const SHIP_PHASES: Record<IslesBibleHudV1["ship"]["phase"], string> = {idle: "en veille · Y l’appeler", called: "en approche", landed: "posé", flying: "en vol"};
@@ -56,6 +60,12 @@ export default function IslesBiblePanel({bible, paused, onCommand}: {bible: Isle
       {bible.cling ? <p data-isles-cling>Agrippé à {bible.cling.vehicle} · {bible.cling.anchor} ({bible.cling.pose}) · <kbd>,</kbd> changer de prise · <kbd>G</kbd> lâcher
         <meter min={0} max={1} low={0.25} value={bible.cling.grip} /></p> : null}
       {bible.swim ? <p data-isles-swim>Nage · endurance {Math.round(bible.swim.endurance * 100)} %{bible.swim.tired ? " (épuisé)" : ""} · souffle {Math.round(bible.swim.breath * 100)} %</p> : null}
+      {bible.place ? <p data-isles-bible-place>{bible.place}</p> : null}
+      {bible.grayhaven ? <div data-isles-grayhaven className={styles.gray}>
+        <p>{bible.grayhaven.gauge}{bible.grayhaven.tiers.length ? " · " + bible.grayhaven.tiers.join(" · ") : ""}</p>
+        {bible.grayhaven.mission ? <p>Grayhaven : {bible.grayhaven.mission}</p> : null}
+        {bible.grayhaven.near ? <p>{bible.grayhaven.near}</p> : null}
+      </div> : null}
       <p data-isles-grapple>{bible.grapple ?? <><kbd>.</kbd> grappin</>}</p>
       <p data-isles-ship={bible.ship.phase}>Vaisseau · {SHIP_PHASES[bible.ship.phase]}{bible.ship.phase === "called" || bible.ship.phase === "flying" ? " · " + Math.ceil(bible.ship.seconds) + " s" : ""}
         {bible.ship.phase === "landed" && bible.shipMeters !== null && !bible.shipOpen ? " à " + bible.shipMeters + " m" : ""}</p>

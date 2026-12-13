@@ -33,7 +33,8 @@ export interface IslesArchipelagoSourceV1 {
   chain: {number: string; id: string; name: string; biome: string; islets: {name: string; center: Point; radiusKm: number}[]; zones: IslesArchipelagoZoneV1[]};
   islets: {id: string; name: string; center: Point; radiusKm: number; note: string; zones?: IslesArchipelagoZoneV1[]}[];
   seaZone: {id: string; name: string; rigs: {id: string; name: string; center: Point; kind: string}[]};
-  links: [string, string, string][];
+  /** Two islands, the means, and optionally the two zones the bridge or causeway joins (else the nearest two). */
+  links: ([string, string, string] | [string, string, string, string, string])[];
 }
 
 /** Part of app/game/data/islesLivingWorldV1.json the terrain needs: true-scale relief, road types and transport lines. */
@@ -122,9 +123,20 @@ function polygonDistance(x: number, z: number, polygon: Point[]): number {
   return inside ? Math.sqrt(best) : -Math.sqrt(best);
 }
 
-/** Builds the streamed world. `cacheZones` bounds the memory (a zone is 1 024 tiles). */
+/** The places of the Bible world, handed to the generator (islesBibleWorldZonesV1.ts builds it, the generator does not
+ * import it): `reach` is the radius in tiles held as land around each zone anchor, `tile` the tile of a place at (u, v)
+ * tiles from the anchor, relative to the terrace of the zone, or null. */
+export interface IslesArchipelagoBibleV1 {
+  reach: Record<string, number>;
+  tile(zoneId: string, u: number, v: number, onLand: boolean): IslesWorldTileV1 | null;
+  /** Zones that stand at sea level because one of their places is built over the water (a quay, a pier). */
+  seaLevel?: readonly string[];
+}
+
+/** Builds the streamed world. `cacheZones` bounds the memory (a zone is 1 024 tiles). With `bible`, the zones of the
+ * Bible keep their land out to their furthest place and draw their places (roads still run through them). */
 export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cacheZones = 900, living?: IslesLivingSourceV1,
-  places?: {list: IslesUndergroundPlaceV1[]; slotTiles: number; perRow: number; generators: IslesUndergroundRegistryV1["generators"]}): IslesArchipelagoWorldV1 {
+  places?: {list: IslesUndergroundPlaceV1[]; slotTiles: number; perRow: number; generators: IslesUndergroundRegistryV1["generators"]}, bible?: IslesArchipelagoBibleV1): IslesArchipelagoWorldV1 {
   const tile = source.tileMeters, perKm = source.scale * 1000 / tile, seed = source.seed;
   const width = Math.round(source.sizeKm[0] * perKm), surfaceDepth = Math.round(source.sizeKm[1] * perKm);
   // The places below and inside take a band south of the archipelago (outside the player's map).
@@ -147,7 +159,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       minX: Math.min(...xs) - margin, minZ: Math.min(...zs) - margin, maxX: Math.max(...xs) + margin, maxZ: Math.max(...zs) + margin,
       anchors: zones.map(zone => {
         const [x, z] = toTile(zone.at), r = STAMP_RADIUS[zone.stamp], angle = (zone.angle ?? 0) * Math.PI / 180;
-        const hold = Math.max(18, r * (isIslesFeatureV1(zone.stamp) ? ISLES_FEATURE_HOLD_V1[zone.stamp] ?? 0.55 : 0.55));
+        const hold = Math.max(18, r * (isIslesFeatureV1(zone.stamp) ? ISLES_FEATURE_HOLD_V1[zone.stamp] ?? 0.55 : 0.55), (bible?.reach[zone.id] ?? 0) + 6);
         return {x, z, r, hold, cos: Math.cos(angle), sin: Math.sin(angle), zone};
       })});
     const made = shapes[shapes.length - 1];
@@ -209,10 +221,13 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     for (const [a, b] of (island as {roads?: [string, string][]}).roads ?? []) { const na = allNodes.get(a), nb = allNodes.get(b); if (na && nb) addRoad(na, nb, pick(na, nb)); }
   }
   for (const islet of source.islets) for (const node of nodesOf(islet.id)) if (node.zone) allNodes.set(node.zone, node);
-  for (const [a, b, means] of source.links) {
+  for (const [a, b, means, za, zb] of source.links) {
     if (!/pont|digue|poste|gué|rail/.test(means)) continue;
     let best = Infinity, pair: [RoadNode, RoadNode] | null = null;
-    for (const na of nodesOf(a)) for (const nb of nodesOf(b)) { const d = Math.hypot(na.x - nb.x, na.z - nb.z); if (d < best) { best = d; pair = [na, nb]; } }
+    for (const na of nodesOf(a)) for (const nb of nodesOf(b)) {
+      if ((za && na.zone !== za) || (zb && nb.zone !== zb)) continue;
+      const d = Math.hypot(na.x - nb.x, na.z - nb.z); if (d < best) { best = d; pair = [na, nb]; }
+    }
     if (pair) addRoad(pair[0], pair[1], /gué/.test(means) && !/pont/.test(means) ? "ford" : "bridge");
   }
   /** Sideways wander of a road at a share `t` of its length, in tiles. */
@@ -361,7 +376,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     if (anchor.alt !== undefined) return anchor.alt;
     anchor.alt = 0;
     const shape = anchor.shape;
-    if (!shape || SEA_LEVEL_STAMPS.has(anchor.zone.stamp)) return 0;
+    if (!shape || SEA_LEVEL_STAMPS.has(anchor.zone.stamp) || bible?.seaLevel?.includes(anchor.zone.id)) return 0;
     const n = noiseAt(anchor.x, anchor.z), height = terrace(natural(shape, anchor.x, anchor.z, Math.max(0, field(shape, anchor.x, anchor.z)) * tile, n.ridge, n.detail));
     return anchor.alt = height < 12 ? 0 : height;
   }
@@ -377,6 +392,18 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       if (Math.abs(dx) > anchor.r || Math.abs(dz) > anchor.r) continue;
       const built = islesFeatureTileV1(kind, dx * anchor.cos + dz * anchor.sin, -dx * anchor.sin + dz * anchor.cos, seed + Math.round(anchor.x), onLand);
       if (built) { featureKind = kind; return lift(built, onLand ? altitudeOf(anchor) : 0); }
+    }
+    return null;
+  }
+
+  /** Place of the Bible world at a tile, if any (heights lifted to the terrace of its zone). */
+  function biblePlace(shape: Shape, x: number, z: number, onLand: boolean): IslesWorldTileV1 | null {
+    if (!bible) return null;
+    for (const anchor of shape.anchors) {
+      const reach = bible.reach[anchor.zone.id];
+      if (reach === undefined || Math.abs(x - anchor.x) > reach + 4 || Math.abs(z - anchor.z) > reach + 4) continue;
+      const built = bible.tile(anchor.zone.id, Math.floor(x - anchor.x), Math.floor(z - anchor.z), onLand);
+      if (built) return lift(built, onLand ? altitudeOf(anchor) : 0);
     }
     return null;
   }
@@ -512,7 +539,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
       }
       for (const shape of shapes) {
         if (tx < shape.minX || tx > shape.maxX || tz < shape.minZ || tz > shape.maxZ) continue;
-        const built = feature(shape, tx, tz, false);
+        const built = feature(shape, tx, tz, false) ?? biblePlace(shape, tx, tz, false);
         if (built) return built;
       }
       // Bridges, causeways and rail viaducts cross the straits above the water; a ford is waded.
@@ -531,6 +558,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     // A named place keeps its ground, but a road or a track that serves it runs through its buildings: the station is inside.
     const named = feature(shape, tx, tz, true);
     if (named && !(road && BUILT_KINDS.has(named.kind) && !ROAD_ENDS_AT.has(featureKind))) return named;
+    if (!named && !road) { const placed = biblePlace(shape, tx, tz, true); if (placed) return placed; }
     // Roads and rails keep their way through the city: avenues cut the blocks, buses stay at street level.
     if (biome === "métropole" && !road) {
       const built = city(shape, tx, tz, dM);
@@ -629,6 +657,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     // Roads are graded: the ground is cut or filled down to them and joins the slope again over about 120 m.
     if (edge < ROAD_SHOULDER) relief = roadHeight + (relief - roadHeight) * smooth(edge, 1, ROAD_SHOULDER);
     // A track or a trail over snow land is packed snow, not mud: the snowmobile pistes of Frost Isle stay white (glacier 13.3).
+    // A track that enters a town or an industrial estate runs on its paved streets.
+    if (road && roadSurface === "mud" && !near.ford) { const stampHere = zoneStampAt(shape, tx, tz); if (stampHere === "town" || stampHere === "industrial") return ground("road", roadHeight); }
     if (road) return ground(roadSurface === "mud" && land === "snow" ? "snow" : roadSurface, roadHeight);
     const wall = wallBeyond(shape, tx, tz, terrace(relief));
     if (wall) return wall;

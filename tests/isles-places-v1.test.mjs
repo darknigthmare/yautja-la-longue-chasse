@@ -188,8 +188,9 @@ test('bus shelters, benches and lamp posts of a pavement face the carriageway; s
       assert.ok(Array.from({length: FACING.roadReach}, (_, k) => k + 1).some(k => street(t.x + fx * k, t.z + fz * k)), where + ' tourne le dos à la chaussée');
     }
     for (const t of tiles.filter(item => ['bus-stop', 'hydrant', 'lamp', 'street-tree'].includes(item.prop)))
-      // At the kerb: the next tile is the street (or the pond that took its place at the edge of the town).
-      assert.ok([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => street(t.x + dx, t.z + dz) || map.sample(t.x + dx, t.z + dz).kind === 'water'), t.prop + ' loin de la bordure en ' + t.x + ',' + t.z);
+      // At the kerb: the next tile is the street (or the pond, or the railway, that took its place at the edge of the town:
+      // since the park of Maple Hollow moved on land at step B, the line of Hollowpine runs along a pavement of 2.4).
+      assert.ok([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => street(t.x + dx, t.z + dz) || ['water', 'rail'].includes(map.sample(t.x + dx, t.z + dz).kind)), t.prop + ' loin de la bordure en ' + t.x + ',' + t.z);
     assert.ok(tiles.some(t => t.prop === 'bus-stop'), id + ' a des abribus');
     assert.ok(lost < facing.length / 10, id + ' : ' + lost + ' objets sans chaussée autour');
   }

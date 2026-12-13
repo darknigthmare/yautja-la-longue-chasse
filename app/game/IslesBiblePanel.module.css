@@ -22,4 +22,6 @@
 .ship ul{margin:0;padding:0;list-style:none;display:grid;gap:3px;color:#c3d0c9}
 .ship svg{width:100%;height:auto;background:#101814;border-radius:6px;border:1px solid var(--line)}
 .lairs{display:flex;flex-wrap:wrap;gap:6px}
+.gray{display:grid;gap:2px;padding:5px 7px;border-radius:6px;border:1px solid #7d8a3a;background:rgba(40,44,12,.55)}
+.gray p{color:#e3e8a8!important}
 @media (max-width:640px){.box{bottom:150px;max-height:32vh}.caption{bottom:auto;top:110px}}
