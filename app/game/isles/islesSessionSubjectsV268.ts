@@ -31,8 +31,8 @@ export function collectIslesSubjectsV268(input:{map:IslesMapV1;match?:ReverseHun
         threatening:n.state==="combat",telegraphing:n.state==="combat"&&n.fireTimer<.25,damage:def?.damage??0});}
   } else {
     for(const p of input.people?.people??[]){const def=input.peopleRules?.types[p.type],dog=!!def?.dog;
-      // Children are never subjects: no aim, no lock, no weapon contact can reach them.
-      if(def?.child)continue;
+      // Minors and children are never subjects: no aim, no lock, no weapon contact can reach them.
+      if(def?.minor||def?.child)continue;
       out.push({...p,id:"person:"+p.id,modelId:p.model,speciesId:dog?p.type:"human",kind:dog?"beast":"human",defeated:p.dead,active:true,
         worthy:!dog&&p.armed&&(p.provoked!=="struck"||(input.peopleRules?.code.provokedStruckHonor??0)>0),protectedPrey:!dog&&!p.armed,moving:["walk","search","flee"].includes(p.state),facing:p.yaw,
         threatening:p.state==="combat"&&p.seeing,telegraphing:p.state==="combat"&&p.fireTimer<.25,damage:def?.damage??0});}

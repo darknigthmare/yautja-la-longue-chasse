@@ -1,0 +1,249 @@
+{
+  "story": "ISLES-IA-ANIM",
+  "date": "2026-12-13",
+  "scenes": [
+    {
+      "name": "humains",
+      "labels": [
+        "marche",
+        "fuite",
+        "recroqueville",
+        "recul-effraye",
+        "sursaut",
+        "couvert",
+        "coup-d-oeil",
+        "tir",
+        "esquive",
+        "fouille",
+        "chute",
+        "a-terre"
+      ],
+      "log": null,
+      "minors": null,
+      "stats": 227,
+      "medianFrameMsSwiftShader": 2.5
+    },
+    {
+      "name": "faune",
+      "labels": [
+        "loup-trot",
+        "loup-affut",
+        "loup-bond",
+        "ours-menace",
+        "puma-morsure",
+        "cerf-fuite",
+        "cerf-sursaut",
+        "sanglier-mort",
+        "kost-titube",
+        "hale-rugit"
+      ],
+      "log": null,
+      "minors": null,
+      "stats": 67,
+      "medianFrameMsSwiftShader": 0.7
+    },
+    {
+      "name": "simulation",
+      "labels": [
+        "passant:flee",
+        "ouvrier:flee",
+        "eleve:flee",
+        "agent:combat",
+        "vigile:search"
+      ],
+      "log": [
+        {
+          "t": 1,
+          "people": [
+            {
+              "id": "passant",
+              "state": "idle",
+              "react": null
+            },
+            {
+              "id": "ouvrier",
+              "state": "idle",
+              "react": null
+            },
+            {
+              "id": "eleve",
+              "state": "idle",
+              "react": null
+            },
+            {
+              "id": "agent",
+              "state": "idle",
+              "react": null
+            },
+            {
+              "id": "vigile",
+              "state": "idle",
+              "react": null
+            }
+          ]
+        },
+        {
+          "t": 2,
+          "people": [
+            {
+              "id": "passant",
+              "state": "idle",
+              "react": null
+            },
+            {
+              "id": "ouvrier",
+              "state": "idle",
+              "react": null
+            },
+            {
+              "id": "eleve",
+              "state": "idle",
+              "react": null
+            },
+            {
+              "id": "agent",
+              "state": "idle",
+              "react": null
+            },
+            {
+              "id": "vigile",
+              "state": "idle",
+              "react": null
+            }
+          ]
+        },
+        {
+          "t": 3,
+          "people": [
+            {
+              "id": "passant",
+              "state": "flee",
+              "react": null
+            },
+            {
+              "id": "ouvrier",
+              "state": "flee",
+              "react": null
+            },
+            {
+              "id": "eleve",
+              "state": "flee",
+              "react": null
+            },
+            {
+              "id": "agent",
+              "state": "alert",
+              "react": null
+            },
+            {
+              "id": "vigile",
+              "state": "search",
+              "react": null
+            }
+          ]
+        },
+        {
+          "t": 4,
+          "people": [
+            {
+              "id": "passant",
+              "state": "flee",
+              "react": null
+            },
+            {
+              "id": "ouvrier",
+              "state": "flee",
+              "react": null
+            },
+            {
+              "id": "eleve",
+              "state": "flee",
+              "react": null
+            },
+            {
+              "id": "agent",
+              "state": "combat",
+              "react": "cover"
+            },
+            {
+              "id": "vigile",
+              "state": "search",
+              "react": null
+            }
+          ]
+        },
+        {
+          "t": 5,
+          "people": [
+            {
+              "id": "passant",
+              "state": "flee",
+              "react": null
+            },
+            {
+              "id": "ouvrier",
+              "state": "flee",
+              "react": null
+            },
+            {
+              "id": "eleve",
+              "state": "flee",
+              "react": null
+            },
+            {
+              "id": "agent",
+              "state": "combat",
+              "react": "hide"
+            },
+            {
+              "id": "vigile",
+              "state": "search",
+              "react": null
+            }
+          ]
+        },
+        {
+          "t": 6,
+          "people": [
+            {
+              "id": "passant",
+              "state": "flee",
+              "react": null
+            },
+            {
+              "id": "ouvrier",
+              "state": "flee",
+              "react": null
+            },
+            {
+              "id": "eleve",
+              "state": "flee",
+              "react": null
+            },
+            {
+              "id": "agent",
+              "state": "combat",
+              "react": "peek"
+            },
+            {
+              "id": "vigile",
+              "state": "search",
+              "react": null
+            }
+          ]
+        }
+      ],
+      "minors": [
+        {
+          "id": "eleve",
+          "state": "flee",
+          "dead": false
+        }
+      ],
+      "stats": 92,
+      "medianFrameMsSwiftShader": 0.7
+    }
+  ],
+  "errors": [],
+  "note": "SwiftShader (software) frame times: not player performance."
+}

@@ -340,8 +340,8 @@ try{
   }
   await waitPeer(a);await waitPeer(b);await settle();
   check('real local WS service renders both native owned profiles through the same mode');
-  await focus(a);await key(a,'down','KeyW');await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.pose==='run'));
-  await key(a,'up','KeyW');await key(a,'press','KeyO');await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&!v.maskWorn));
+  await focus(a);await key(a,'down','KeyW');await key(a,'down','ShiftLeft');await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.pose==='run'));
+  await key(a,'up','ShiftLeft');await key(a,'up','KeyW');await key(a,'press','KeyO');await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&!v.maskWorn));
   // Remote detachment precedes the end of the physical removal. A second O
   // during that gesture is refused; lenses remain unavailable until re-equip boots.
   await a.waitForFunction(()=>{const mask=window.__islesV1.biomask()?.mask;return mask?.location==='stowed'&&mask.operation===null;});
