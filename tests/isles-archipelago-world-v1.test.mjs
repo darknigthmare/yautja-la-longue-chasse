@@ -301,8 +301,8 @@ test('props: each island draws from its own set, on open flat ground or a street
       // Parked cars and street furniture may stand on the streets of a town grid, never on a way a transport line runs on.
       assert.ok(!['water', 'ford', 'building', 'roof', 'wall', 'pillar', 'crate', 'rail'].includes(t.kind), t.prop + ' sur ' + t.kind);
       // On the carriageway of a street (marks 3 and 4): parked vehicles and what the roads of the place take; furniture stands on
-      // the pavements, and the props of the place on its paved yard (a road tile without a mark).
-      if (t.kind === 'road' && t.mark >= 3) {
+      // the pavements, and the props of the place on its paved yard (a road tile without a mark, or the car park of mark 5).
+      if (t.kind === 'road' && (t.mark === 3 || t.mark === 4)) {
         const roads = new Set([...(living.props.islands[here].road ?? []), ...(living.props.islands[here].ownOnly ? [] : Object.values(living.props.stamps).flatMap(place => place.road ?? [])), 'lamp']);
         assert.ok(roads.has(t.prop), t.prop + ' sur la chaussée');
       }

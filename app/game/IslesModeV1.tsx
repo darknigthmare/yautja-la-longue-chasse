@@ -2725,7 +2725,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         boss: () => living?.boss ? {...living.boss, defeated: living.bossDefeated.slice(), choice: living.bossChoice} : null,
         heat: () => living ? {...living.heat} : null,
         // The tile under a point of the archipelago (recipe: finding a shore, a wood).
-        ground: (x: number, z: number) => { const t = archipelago?.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)); return t ? {kind: t.kind, height: t.height, prop: t.prop ?? null} : null; },
+        ground: (x: number, z: number) => { const t = archipelago?.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)); return t ? {kind: t.kind, height: t.height, prop: t.prop ?? null, mark: (t as {mark?: number}).mark ?? 0} : null; },
         // The tide of the island under the hunter (recipe).
         tide: () => { const island = archipelago?.placeAt(actor.x, actor.z)?.islandId ?? null;
           return {island, ...islesTerrainTideStateV1(natureJson.tides as unknown as IslesTerrainTideRulesV1, island, worldHour())}; },

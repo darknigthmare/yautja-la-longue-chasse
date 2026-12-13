@@ -1982,15 +1982,22 @@
  "roofsNote": "Signe sur le toit des bâtiments qu’on visite (ISLES-VIE-B), lisible depuis la caméra haute même quand les tours voisines cachent la porte. Même format que facades, mais l’avant part de la porte vers l’intérieur du bâtiment et la hauteur du pied se compte depuis le toit de la case touchée ; une pièce hors du bâtiment est omise.",
  "roofs": {
   "hospital": [
-   [6, 0, 0, 7, 7, 0.2, "#f2f2ee"],
-   [6, 0, 0.2, 1.6, 5, 0.12, "#d8202a"],
-   [6, 0, 0.2, 5, 1.6, 0.12, "#d8202a"]
+   [8, 0, 0, 11, 11, 0.3, "#f4f4f0"],
+   [8, 0, 0.3, 2.6, 8, 0.15, "#d8202a"],
+   [8, 0, 0.3, 8, 2.6, 0.15, "#d8202a"],
+   [3, 4, 0, 0.4, 0.4, 12, "#c9ccd0"],
+   [3, 4, 12, 0.4, 4.2, 4.2, "#f4f4f0"],
+   [2.95, 4, 13.6, 0.45, 3.2, 1, "#d8202a"],
+   [2.95, 4, 12.6, 0.45, 1, 3, "#d8202a"]
   ],
   "police-station": [
-   [3, 0, 0, 1.2, 7, 1.6, "#1f3a7a"],
-   [3, 0, 0.5, 1.3, 6.6, 0.4, "#f2f2ee"],
-   [5, 3, 0, 0.3, 0.3, 9, "#2e3033"],
-   [5, 3, 9, 0.7, 0.7, 0.6, "#2a6ad8"]
+   [7, 0, 0, 10, 10, 0.3, "#1f3a7a"],
+   [7, 0, 0.3, 10.1, 2, 0.12, "#f2f2ee"],
+   [3, -3, 0, 0.4, 0.4, 12, "#2e3033"],
+   [3, -3, 12, 0.5, 5, 1.6, "#1f3a7a"],
+   [2.95, -3, 12.5, 0.55, 4.6, 0.5, "#f2f2ee"],
+   [3, -3, 13.6, 1, 1, 0.8, "#2a6ad8"],
+   [3, 3, 0, 1.2, 7, 1.6, "#1f3a7a"]
   ],
   "fire-station": [
    [4, 2.5, 0, 3, 3, 9, "#b8202a"],

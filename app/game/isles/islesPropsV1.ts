@@ -64,6 +64,8 @@ export interface IslesPropRulesV1 {
   /** Zones where a fence has a reason to stand (a garden, a field, a works, a car park, a fenced site): elsewhere,
    * and on any pavement, the fence drawn is left out (ISLES-VIE-B: fences strewn along the façades of Grayhaven). */
   fenceStamps?: string[];
+  /** Places whose open paved yard is a marked car park (ISLES-VIE-B): bays painted, vehicles parked in it. */
+  carParkStamps?: string[];
   /** Share of the open tiles of a zone that carry a prop, by kind of zone (`default` for the others). */
   zoneDensity: Record<string, number>;
   /** Share of the tiles along a road that carry a roadside prop, by kind of zone (`default` for the others). */
@@ -266,7 +268,7 @@ export function islesPropFacingV1(rules: IslesPropFacingRulesV1 | undefined, sam
   const own = grid ? Math.floor(turn * 4) % 4 * Math.PI / 2 : turn * Math.PI * 2;
   if (!rules) return own;
   if (rules.fixed[prop] !== undefined) return rules.fixed[prop] * Math.PI / 180;
-  const lane = (x: number, z: number): boolean => { const t = sample(x, z); return t.kind === "road" && (t.mark ?? 0) >= 2; };
+  const lane = (x: number, z: number): boolean => { const t = sample(x, z); const mark = t.mark ?? 0; return t.kind === "road" && mark >= 2 && mark <= 4; };
   /** Distance to the first carriageway tile on one side, or 0 when there is none within reach. */
   const reachOf = (dx: number, dz: number): number => { for (let k = 1; k <= rules.roadReach; k++) if (lane(tx + dx * k, tz + dz * k)) return k; return 0; };
   const nearest = (): [number, number] | null => {

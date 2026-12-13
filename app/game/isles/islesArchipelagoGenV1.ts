@@ -11,8 +11,8 @@ import {islesUndergroundAtV1, islesUndergroundBandTilesV1, islesUndergroundTileV
 import {ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
 
 /** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place, 4 carriageway left in the colour of the road (a village lane); the corner of a junction is pavement.
- * A road tile of a place without a mark is its paved yard: a fairground, a quay, a car park. */
-export type IslesTileMarkV1 = 1 | 2 | 3 | 4;
+ * 5 is the marked car park of a town (props `carParkStamps`, ISLES-VIE-B). Any other road tile of a place without a mark is its paved yard: a fairground, a quay. */
+export type IslesTileMarkV1 = 1 | 2 | 3 | 4 | 5;
 const PAVE_MARK: Record<IslesPaveV1, IslesTileMarkV1> = {walk: 1, corner: 1, crossing: 2};
 
 type Point = [number, number];
@@ -507,8 +507,11 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     // A road of the network is a carriageway too (mark 4): what stands beside it turns to it.
     const marked = pave ? {...t, mark: PAVE_MARK[pave]} : t.kind === "road" && (last.lane || last.edge <= 0) ? {...t, mark: (last.lane && last.asphalt ? 3 : 4) as IslesTileMarkV1} : t;
     if (!living?.props || !shape || !ISLES_PROP_GROUND_V1.has(t.kind) || t.height !== t.base) return marked;
-    const prop = islesPropAtV1(living.props, {tx, tz, seed, islandId: baseId(shape.id), stamp: zoneStampAt(shape, tx, tz), roadEdge: last.edge, street: t.kind === "road" && (last.lane || !!pave), pave, spot: last.spot, kerbside: last.kerbside, roadAlong: last.along, roadSide: last.side, kerbAlong: last.kerbAlong, kerbSide: last.kerbSide, ground: t.kind});
-    return prop ? {...marked, prop} : marked;
+    const stamp = zoneStampAt(shape, tx, tz);
+    // The open yard of a town is its car park: painted bays (ISLES-VIE-B).
+    const parked = marked === t && t.kind === "road" && stamp !== null && living.props.carParkStamps?.includes(stamp) ? {...t, mark: 5 as IslesTileMarkV1} : marked;
+    const prop = islesPropAtV1(living.props, {tx, tz, seed, islandId: baseId(shape.id), stamp, roadEdge: last.edge, street: t.kind === "road" && (last.lane || !!pave), pave, spot: last.spot, kerbside: last.kerbside, roadAlong: last.along, roadSide: last.side, kerbAlong: last.kerbAlong, kerbSide: last.kerbSide, ground: t.kind});
+    return prop ? {...parked, prop} : parked;
   }
 
   function compute(tx: number, tz: number): IslesWorldTileV1 {

@@ -142,7 +142,8 @@ test('two drawn props never stand on neighbouring tiles, and a long one keeps tw
 
 // Rules of the street (islesPropFacingV1): directions are read back from the turn, front = (sin, cos), right = (-cos, sin) (y up).
 const FACING = RULES.facing, sampleAt = (x, z) => map.sample(x, z);
-const lane = (x, z) => { const t = map.sample(x, z); return t.kind === 'road' && (t.mark ?? 0) >= 2; };
+// A carriageway: marks 2 to 4 (the car park of a town, mark 5, is a yard beside it).
+const lane = (x, z) => { const t = map.sample(x, z); return t.kind === 'road' && (t.mark ?? 0) >= 2 && t.mark <= 4; };
 // Where a road of the network or the square of a named place cuts the grid, the street is still a street: any road tile but a pavement.
 const street = (x, z) => { const t = map.sample(x, z); return t.kind === 'road' && t.mark !== 1; };
 const turnOf = t => A.islesPropFacingV1(FACING, sampleAt, t.x, t.z, t.prop, 0.37, true);

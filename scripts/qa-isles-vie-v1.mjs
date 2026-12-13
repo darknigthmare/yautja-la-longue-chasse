@@ -180,6 +180,24 @@ async function town() {
     road = await hook(isles => isles.road());
   }
   if (!best) { const v = road.vehicles[0]; await hook((isles, at) => { isles.place(at.x - Math.cos(at.yaw) * 5, at.z + Math.sin(at.yaw) * 5); isles.calm(); }, v); await page.waitForTimeout(600); await cleanShot('ville-01-' + small.id + '-circulation'); }
+  // What stands in the frame: the grounds and props around the hunter, and the vehicles near (parked or driving).
+  const frame = await hook(isles => { const a = isles.actor(), kinds = {}, props = {};
+    for (let dz = -40; dz <= 40; dz += 2) for (let dx = -40; dx <= 40; dx += 2) { const g = isles.ground(a.x + dx, a.z + dz); if (!g) continue; kinds[g.kind] = (kinds[g.kind] ?? 0) + 1; if (g.prop) props[g.prop] = (props[g.prop] ?? 0) + 1; }
+    const near = isles.road().vehicles.filter(v => Math.hypot(v.x - a.x, v.z - a.z) < 40).map(v => ({id: v.id, kind: v.kind, parked: v.parked, speed: Math.round(v.speed), dx: Math.round(v.x - a.x), dz: Math.round(v.z - a.z)}));
+    return {x: a.x, z: a.z, kinds, props, near}; });
+  report.metrics.townFrame = frame;
+  // The open yard of the town is a marked car park (mark 5): the hunter beside the widest one in reach.
+  const yard = await hook(isles => { const a = isles.actor(); let best = null;
+    for (let dz = -80; dz <= 80; dz += 4) for (let dx = -80; dx <= 80; dx += 4) { const g = isles.ground(a.x + dx, a.z + dz); if (g?.mark !== 5) continue;
+      let n = 0; for (let k = -8; k <= 8; k += 2) for (let m = -8; m <= 8; m += 2) if (isles.ground(a.x + dx + k, a.z + dz + m)?.mark === 5) n++;
+      if (!best || n > best.n) best = {x: a.x + dx, z: a.z + dz, n}; }
+    return best; });
+  assert.ok(yard, 'un parking marqué dans la ville');
+  await hook((isles, at) => { isles.place(at.x, at.z); isles.calm(); }, yard);
+  await page.waitForTimeout(1500);
+  await cleanShot('ville-03-' + small.id + '-parking');
+  report.metrics.carPark = yard;
+  step('parking marqué de la ville', yard);
   report.metrics.road = {pairs, keepRight: right, segments: road.segments, oblique: road.oblique, vehicles: road.vehicles.length, signals: road.signals.length,
     lights: road.signals.reduce((count, head) => ({...count, [head.light]: (count[head.light] ?? 0) + 1}), {})};
   step('sens de circulation à l’écran', {paires: pairs, adroite: right});
@@ -306,10 +324,25 @@ async function terrain() {
   step('marées sur la côte', {site: coast.id, shore, tides});
 }
 
+/** Colour of a sign, to find the camera turn that shows it: red cross of a hospital, blue of a police station, stone of a station clock tower. */
+const SIGN_TINTS = {'interieur-hopital-uptown': 'red', 'interieur-commissariat-downtown': 'blue', 'interieur-gare-centrale': 'beige'};
+/** Share of the screen in that colour (screenshot decoded in the page). */
+async function tintShare(tint) {
+  const data = (await page.screenshot()).toString('base64');
+  return page.evaluate(async ({data, tint}) => {
+    const img = new Image(); img.src = 'data:image/png;base64,' + data; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    const px = g.getImageData(0, 0, c.width, c.height).data; let hit = 0;
+    for (let i = 0; i < px.length; i += 16) { const r = px[i], gr = px[i + 1], b = px[i + 2];
+      if (tint === 'red' ? r > 140 && gr < 90 && b < 90 : tint === 'beige' ? r > 150 && r - b > 45 && gr - b > 25 && r - gr < 40 : b > 90 && b > gr * 1.5 && b > r * 2) hit++; }
+    return hit / (px.length / 16);
+  }, {data, tint});
+}
+
 /** Façades : les six lieux de la Bible et leurs signes à la porte (croix, horloge, cheminée…), vus de la rue. */
 async function facades() {
   const doors = await hook(isles => isles.entrances());
-  const roofs = {};
+  const roofs = {}, signTints = {};
   const wanted = option('--facades', 'interieur-hopital-uptown,interieur-commissariat-downtown,interieur-caserne-maple,interieur-gare-centrale,interieur-marche-old-harbor,interieur-usine-steelwater').split(',');
   for (const id of wanted) {
     const door = doors.find(item => item.place === id);
@@ -325,16 +358,34 @@ async function facades() {
     await hook((isles, at) => { isles.place(at.x, at.z); isles.setHour(11); isles.calm(); }, {x: door.x - wall[0] * 4, z: door.z - wall[1] * 4});
     await page.waitForTimeout(1800);
     await cleanShot('facade-' + id.replace('interieur-', ''));
-    // Its roof sign, seen from the high camera: the hunter set on the roof beside it.
+    // Its roof sign, seen from the high camera: the hunter on its roof.
     const signs = (await hook(isles => isles.facades())).filter(part => part.id.startsWith('toit:' + id + ':'));
     assert.ok(signs.length > 0, 'signe sur le toit de ' + id);
     roofs[id] = signs.length;
     const sign = signs[0];
-    await hook((isles, at) => { isles.place(at.x, at.z, at.y); isles.calm(); }, {x: sign.x + wall[1] * 2.5, z: sign.z - wall[0] * 2.5, y: sign.roof});
+    // A roof tile of the same height 7 to 13 m from the sign: the hunter stands on it, and the cut-away around him leaves the sign whole.
+    const stand = await hook((isles, s) => { for (const r of [9, 11, 7, 13]) for (let a = 0; a < 16; a++) { const x = s.x + Math.cos(a * Math.PI / 8) * r, z = s.z + Math.sin(a * Math.PI / 8) * r, g = isles.ground(x, z);
+      if (g && ['building', 'roof'].includes(g.kind) && Math.abs(g.height - s.roof) < 0.5) return {x, z, y: g.height}; }
+      return {x: s.x + s.wall[1] * 2.5, z: s.z - s.wall[0] * 2.5, y: s.roof}; }, {...sign, wall});
+    await hook((isles, at) => { isles.place(at.x, at.z, at.y); isles.calm(); }, stand);
     await page.waitForTimeout(1500);
+    // Among the towers of Downtown and Uptown: the quarter turn of the camera that shows most of the sign's colour.
+    const tint = SIGN_TINTS[id];
+    if (tint) {
+      const seen = [];
+      for (let k = 0; k < 4; k++) {
+        seen.push(await tintShare(tint));
+        await page.keyboard.press('KeyR'); await page.waitForTimeout(700);
+      }
+      const best = seen.indexOf(Math.max(...seen));
+      for (let k = 0; k < best; k++) { await page.keyboard.press('KeyR'); await page.waitForTimeout(300); }
+      await page.waitForTimeout(900);
+      signTints[id] = {perTurn: seen.map(v => Math.round(v * 10000) / 100), chosen: best};
+    }
     await cleanShot('toit-' + id.replace('interieur-', ''));
   }
-  step('façades des lieux', {places: wanted.length, roofs});
+  report.metrics.signTints = signTints;
+  step('façades des lieux', {places: wanted.length, roofs, signTints});
   // Back to the first view for the next recipes.
   for (let turn = 0; turn < 4 && (await hook(isles => isles.rotation())) !== 0; turn++) await page.keyboard.press('KeyR');
 }

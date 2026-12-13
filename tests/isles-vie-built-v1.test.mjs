@@ -67,7 +67,8 @@ test('street furniture of a town grid: no lamp in the turn of a junction, lamps 
     const tiles = around(id);
     const lamps = tiles.filter(t => t.prop === 'lamp');
     assert.ok(lamps.length > 4, id + ' : ' + lamps.length + ' lampadaires');
-    for (const t of lamps) assert.ok(t.kind !== 'road' || (t.mark ?? 0) < 2, id + ' : lampadaire sur la chaussée en ' + t.x + ',' + t.z);
+    // A lamp lights a pavement or a car park (mark 5), never a carriageway.
+    for (const t of lamps) assert.ok(t.kind !== 'road' || (t.mark ?? 0) < 2 || t.mark === 5, id + ' : lampadaire sur la chaussée en ' + t.x + ',' + t.z);
     for (const kind of Object.keys(living.props.spacingTiles)) {
       const list = tiles.filter(t => t.prop === kind);
       // The middle windows of the cells keep two windows apart; two props of one window may still stand closer (a known
@@ -77,7 +78,8 @@ test('street furniture of a town grid: no lamp in the turn of a junction, lamps 
         if (Math.hypot(list[i].x - list[j].x, list[i].z - list[j].z) < living.props.spacingTiles[kind]) close++;
       assert.ok(close <= Math.max(1, list.length / 5), id + ' : ' + close + ' paires de ' + kind + ' trop proches sur ' + list.length);
     }
-    for (const t of tiles.filter(item => item.kind === 'road' && (item.mark ?? 0) >= 2 && item.prop))
+    // The carriageway is marks 2 to 4; the car park of a town (mark 5) is a yard.
+    for (const t of tiles.filter(item => item.kind === 'road' && (item.mark ?? 0) >= 2 && item.mark <= 4 && item.prop))
       assert.ok(['car', 'wreck-car', 'van', 'truck', 'bus', 'school-bus', 'taxi', 'motorbike', 'tractor', 'cart', 'forklift', 'snowmobile', 'cone', 'barrier'].includes(t.prop), id + ' : ' + t.prop + ' sur la chaussée');
   }
   assert.ok(tile === 2);
@@ -132,4 +134,13 @@ test('furniture of the insides: drawn pieces kept by the streamed map with their
     kept++;
   }
   assert.ok(kept > 20, 'pièces gardées : ' + kept);
+});
+
+test('the open yard of a town is a marked car park (mark 5): no traffic lane, vehicles only on paved ground', () => {
+  const tiles = around('1N.4');
+  const park = tiles.filter(t => t.kind === 'road' && t.mark === 5);
+  assert.ok(park.length > 40, '1N.4 : ' + park.length + ' tuiles de parking');
+  assert.ok(living.props.carParkStamps.includes('town'));
+  // A parked car never stands on bare sand, grass or mud.
+  for (const t of tiles.filter(item => ['car', 'taxi', 'van', 'truck', 'bus', 'school-bus', 'motorbike'].includes(item.prop))) assert.equal(t.kind, 'road', t.prop + ' sur ' + t.kind);
 });

@@ -540,7 +540,7 @@ function groundOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKi
 const SEA_BED_V1 = -1.2;
 const LOOK = terrainLook as IslesTerrainLookV1;
 const rgbOf = (hex: string): [number, number, number] => { const c = new Color(hex); return [c.r, c.g, c.b]; };
-const PAVEMENT_RGB = rgbOf("#b3afa5"), CROSSING_RGB = rgbOf("#e2dfd4"), ASPHALT_RGB = rgbOf("#5a5b5e");
+const PAVEMENT_RGB = rgbOf("#b3afa5"), CROSSING_RGB = rgbOf("#e2dfd4"), ASPHALT_RGB = rgbOf("#5a5b5e"), CAR_PARK_RGB = rgbOf("#67686a");
 const KIND_RGB = Object.fromEntries(Object.entries(KIND_COLORS).map(([kind, hex]) => [kind, rgbOf(hex)])) as Record<IslesTileKindV1, [number, number, number]>;
 const BARE_RGB = Object.fromEntries(Object.entries(LOOK.bare).map(([kind, hex]) => [kind, rgbOf(hex)])) as Record<string, [number, number, number]>;
 /** Grounds that dry out in patches (the warm tint of islesTerrainLookV1 `dryTint`). */
@@ -599,7 +599,7 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step: number
     // Pavements and pedestrian crossings of the town grids are paint on the street (near zones only).
     const paint = (px: number, pz: number, kind: IslesTileKindV1): readonly number[] => {
       const mark = step === 1 && kind === "road" && map.sample ? (map.sample(px, pz) as {mark?: number}).mark ?? 0 : 0;
-      return mark === 1 ? PAVEMENT_RGB : mark === 2 ? CROSSING_RGB : mark === 3 ? ASPHALT_RGB : KIND_RGB[kind];
+      return mark === 1 ? PAVEMENT_RGB : mark === 2 ? CROSSING_RGB : mark === 3 ? ASPHALT_RGB : mark === 5 ? CAR_PARK_RGB : KIND_RGB[kind];
     };
     const own = paint(ix, iz, cell.kind);
     spectral = islesTerrainVisionColorsV268(cell.kind, true);
@@ -1138,7 +1138,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       // Paint of the town streets (ISLES-VIE-B): the zebra of a crossing, the dashed middle line of a carriageway two
       // tiles wide or more, and the kerb stone where a pavement meets the carriageway.
       const markOf = (tx: number, tz: number) => { const t = map.sample!(tx, tz) as {kind: string; mark?: number}; return t.kind === "road" ? t.mark ?? 0 : 0; };
-      const lane = (tx: number, tz: number) => markOf(tx, tz) >= 3;
+      const lane = (tx: number, tz: number) => { const mark = markOf(tx, tz); return mark === 3 || mark === 4; };
       const paint: [number, number, number, number, number, number, number, string][] = [];
       const run = (tx: number, tz: number, dx: number, dz: number) => { let k = 0; while (k < 12 && lane(tx + dx * (k + 1), tz + dz * (k + 1))) k++; return k; };
       for (let tz = z0; tz < Math.min(map.depth, z0 + ISLES_ZONE_TILES_V1); tz++) for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx++) {
@@ -1149,6 +1149,13 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
           // The bars run with the traffic, side by side across the way the walkers go.
           const alongX = lane(tx - 1, tz) || lane(tx + 1, tz) || markOf(tx - 1, tz) === 2 || markOf(tx + 1, tz) === 2;
           for (const o of [-0.65, 0, 0.65]) paint.push(alongX ? [cx, y, cz + o * t / 2, t * 0.92, 0.02, t * 0.16, 0, "#f2f0e8"] : [cx + o * t / 2, y, cz, t * 0.16, 0.02, t * 0.92, 0, "#f2f0e8"]);
+          continue;
+        }
+        if (mark === 5) {
+          // A car park: rows of bays two tiles deep, then a tile of aisle; a white line between two bays, one per tile.
+          const row = ((tz % 3) + 3) % 3;
+          if (row < 2) paint.push([tx * t + 0.07, y, cz, 0.12, 0.02, t * 0.96, 0, "#f2f0e8"]);
+          if (row === 1) paint.push([cx, y, (tz + 1) * t - 0.07, t, 0.02, 0.12, 0, "#f2f0e8"]);
           continue;
         }
         if (mark >= 3) {

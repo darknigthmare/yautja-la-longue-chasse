@@ -8,72 +8,127 @@
       "sites": 102
     },
     {
-      "step": "forêt",
-      "site": "2.1",
-      "label": "Forêt de pins",
-      "trees": {
-        "x": 8711,
-        "z": 7845.115427318801,
-        "trees": 28
-      }
-    },
-    {
-      "step": "marées sur la côte",
-      "site": "4.13",
-      "shore": {
-        "x": 32385.693399359203,
-        "z": 27286.885531792544,
-        "kind": "sand",
-        "seaward": [
-          -1,
-          0
-        ]
+      "step": "façades des lieux",
+      "places": 6,
+      "roofs": {
+        "interieur-hopital-uptown": 7,
+        "interieur-commissariat-downtown": 7,
+        "interieur-caserne-maple": 4,
+        "interieur-gare-centrale": 5,
+        "interieur-marche-old-harbor": 5,
+        "interieur-usine-steelwater": 3
       },
-      "tides": [
-        {
-          "phase": "rising",
-          "level": -0.9,
-          "island": "calder"
+      "signTints": {
+        "interieur-hopital-uptown": {
+          "perTurn": [
+            0.05,
+            0.07,
+            0.97,
+            1.44
+          ],
+          "chosen": 3
         },
-        {
-          "phase": "high",
-          "level": 0.81,
-          "island": "calder"
+        "interieur-commissariat-downtown": {
+          "perTurn": [
+            0.12,
+            0.35,
+            0,
+            1.86
+          ],
+          "chosen": 3
+        },
+        "interieur-gare-centrale": {
+          "perTurn": [
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "chosen": 0
         }
-      ]
+      }
     }
   ],
   "captures": [
     {
-      "file": "terrain-01-foret-2.1.png",
-      "sha256": "56186651579c57a9862711de150b0e1ec14c8af492b4319f45b1ea2c29355871"
+      "file": "facade-hopital-uptown.png",
+      "sha256": "265bf63c2df82fb5dee77df60e7670849cca22b05ef14c8ef5d6b4bfc6e0f09c"
     },
     {
-      "file": "terrain-02-cote-maree-basse.png",
-      "sha256": "1e5e28fb255a415e9694e847fbff5277fbe72c0968ba3f0d6166cfc4038a9498"
+      "file": "toit-hopital-uptown.png",
+      "sha256": "47194e84d56896e3567b4fc483ba91eaca9321518b3a00593c6a9a34d81ca32b"
     },
     {
-      "file": "terrain-03-cote-maree-haute.png",
-      "sha256": "80f3e43d068b49f3dc40ed93c7e250b78de791cd8fab7b0fac14dc46d4180bf9"
+      "file": "facade-commissariat-downtown.png",
+      "sha256": "692c4027fc48cb97ab0b0351926c008006c16731615cb02acce0beb6541d59c5"
     },
     {
-      "file": "terrain-04-cote-hud-maree.png",
-      "sha256": "1a2ccef0a0ad99cf19bbd36071589f55a8dea1d58b25b392d4cae2a44e7ca054"
+      "file": "toit-commissariat-downtown.png",
+      "sha256": "86daea64dada411f6f0f4f4a77748fc2dc01a669a4b97f6a7708cc62a360e51d"
+    },
+    {
+      "file": "facade-caserne-maple.png",
+      "sha256": "9516340cea3651bcd49152fbae1c28d474ed19119f8aa60a41e8978f77569f99"
+    },
+    {
+      "file": "toit-caserne-maple.png",
+      "sha256": "722ecf9b7fb93d29a0ea4047e7061a0796dbab7f008841e26e414636cb5e777b"
+    },
+    {
+      "file": "facade-gare-centrale.png",
+      "sha256": "63e9168f5ce83f3a2f30c0a5a20a94ec90d5b8bb4d185842f453fe76c92db832"
+    },
+    {
+      "file": "toit-gare-centrale.png",
+      "sha256": "2b0213229db0cccd57be7e7fdbc4eb8073fa5701e46d870f6f31966cc436f1f5"
+    },
+    {
+      "file": "facade-marche-old-harbor.png",
+      "sha256": "d745d570973691c2581067a362ee7a8618ab3abac1f31d65226afcdadce9c982"
+    },
+    {
+      "file": "toit-marche-old-harbor.png",
+      "sha256": "730547732cbd68ee6a1ef81ce1d9c4cefe38968bcfbb2309323664355b83429d"
+    },
+    {
+      "file": "facade-usine-steelwater.png",
+      "sha256": "5fd9e8abca0c0aaca53c0af83620b2121624ae0fe6fd80eab8c286ef1cb6f19d"
+    },
+    {
+      "file": "toit-usine-steelwater.png",
+      "sha256": "586aec0acdd993766b91c75fcc6e9a8bb0dd7a9ceb4559d5384eb4f7848cb43f"
     }
   ],
   "metrics": {
-    "tides": [
-      {
-        "phase": "rising",
-        "level": -0.9,
-        "island": "calder"
+    "signTints": {
+      "interieur-hopital-uptown": {
+        "perTurn": [
+          0.05,
+          0.07,
+          0.97,
+          1.44
+        ],
+        "chosen": 3
       },
-      {
-        "phase": "high",
-        "level": 0.81,
-        "island": "calder"
+      "interieur-commissariat-downtown": {
+        "perTurn": [
+          0.12,
+          0.35,
+          0,
+          1.86
+        ],
+        "chosen": 3
+      },
+      "interieur-gare-centrale": {
+        "perTurn": [
+          0.05,
+          0.05,
+          0.05,
+          0.05
+        ],
+        "chosen": 0
       }
-    ]
+    }
   },
   "errors": []
 }
