@@ -1,0 +1,426 @@
+{
+  "version": 1,
+  "source": "Mode « Infestation » de The Isles, décisions du propriétaire du 13 décembre 2026 (chantier 3, réponses 1, 15, 20 à 23, 40 et 45) : une forme par espèce d’hôte, générée par le code ; héritage du déplacement, des attaques, des sens, du rythme et du comportement de groupe ; forme née d’un Yautja : boss rare, une seule à la fois ; bestiaire et crâne par forme. Canon visuel : docs/campagne/xeno-prime/README.md, section 2 (chitine noire, cuivre humide, cyan discret, ambre ; calices, membranes, nerfs, couronne ajourée). Créations originales du projet.",
+  "note": "Aucune table par espèce : `planRules` choisit le gabarit (première règle vraie), `featureRules` puis `traitRules` ajoutent les traits (toutes les règles vraies, dans l’ordre). Une règle lit les données de l’hôte (classe, tempérament, habitat, silhouette, modèle, mots de l’identifiant et du libellé). `overrides` : surcharges par hôte, à n’utiliser qu’en dernier recours.",
+  "parasite": {
+    "lengthMeters": 0.6,
+    "smallerFactor": 2,
+    "note": "un hôte dont le corps est `smallerFactor` fois plus petit que le parasite (ici moins de 0,30 m) n’est pas pris"
+  },
+  "exclusions": {
+    "classes": ["insecte", "insectes", "arachnide"],
+    "words": {
+      "insecte": ["insecte", "abeille", "guepe", "frelon", "moustique", "mouche", "papillon", "fourmi", "scarabee", "libellule", "criquet", "luciole", "termite"],
+      "enfant": ["enfant", "ecolier", "collegien", "lyceen", "bebe", "nourrisson", "gamin"]
+    },
+    "flags": ["child", "minor", "enfant", "mineur"],
+    "hosts": {
+      "lyceen": "enfant"
+    },
+    "labels": {
+      "insecte": "les insectes ne sont jamais pris",
+      "enfant": "les enfants et les mineurs ne sont jamais des hôtes",
+      "trop-petit": "trop petit pour porter le parasite",
+      "inconnu": "hôte inconnu"
+    },
+    "note": "`hosts` : hôtes écartés par leur identifiant, avec la raison ; le lycéen est un mineur"
+  },
+  "size": {
+    "formFactor": 1.12,
+    "minFormMeters": 0.4,
+    "modelLength": {"ours-brun": 2.2, "loup": 1.5, "chien": 1, "cerf": 1.9, "jaguar": 1.7, "lion": 2.1, "buffle": 2.7, "sanglier": 1.4, "crocodile": 3.6, "requin": 2.6},
+    "wingspanToBody": 0.45,
+    "personHeight": 1.75,
+    "fallback": {"coef": 0.12, "power": 0.55},
+    "note": "taille de l’hôte : longueur de sa silhouette (un oiseau : envergure × `wingspanToBody`), sinon longueur de son modèle × son échelle, sinon `coef` × santé^`power` ; une personne : `personHeight` × la taille moyenne de son type"
+  },
+  "vary": {
+    "proportion": 0.07,
+    "crown": [3, 9],
+    "ridges": [3, 7],
+    "hostTint": 0.38,
+    "note": "écarts propres à chaque forme, tirés de son identifiant : proportions (± `proportion`), pointes de la couronne, plaques du dos, part de la robe de l’hôte dans le cuivre"
+  },
+  "palette": {
+    "chitin": ["#15161a", "#1a191e", "#131719", "#1c1a18"],
+    "copper": "#8a4f2e",
+    "cyan": "#3fb7c4",
+    "amber": "#d99a2b",
+    "acid": "#b9d43a",
+    "bone": "#cfc6ad",
+    "resin": "#3a2f28",
+    "metal": "#5c6058",
+    "dark": "#26282a",
+    "glow": "#e9b24a"
+  },
+  "planRules": [
+    {"plan": "yautja", "when": {"kind": ["yautja"]}},
+    {"plan": "canine", "when": {"flags": ["dog"]}},
+    {"plan": "biped", "when": {"kind": ["person"]}},
+    {"plan": "pinniped", "when": {"words": ["morse", "phoque", "otarie"]}},
+    {"plan": "avian", "when": {"shape": ["bird"]}},
+    {"plan": "serpent", "when": {"shape": ["serpent"]}},
+    {"plan": "pinniped", "when": {"shape": ["seal"]}},
+    {"plan": "flat", "when": {"shape": ["flat"]}},
+    {"plan": "hoofed", "when": {"shape": ["horse"]}},
+    {"plan": "heavy", "when": {"shape": ["cattle"]}},
+    {"plan": "small", "when": {"shape": ["small"]}},
+    {"plan": "heavy", "when": {"model": ["ours-brun", "buffle"]}},
+    {"plan": "canine", "when": {"model": ["loup", "chien"]}},
+    {"plan": "hoofed", "when": {"model": ["cerf", "sanglier"]}},
+    {"plan": "feline", "when": {"model": ["jaguar", "lion"]}},
+    {"plan": "saurian", "when": {"model": ["crocodile"]}},
+    {"plan": "fish", "when": {"model": ["requin"]}},
+    {"plan": "avian", "when": {"flies": true}},
+    {"plan": "serpent", "when": {"class": ["venimeux"]}},
+    {"plan": "fish", "when": {"waterOnly": true}},
+    {"plan": "small", "when": {"maxHealth": 30}},
+    {"plan": "heavy", "when": {"minHealth": 180}},
+    {"plan": "quadruped"}
+  ],
+  "plans": {
+    "canine": {
+      "builder": "quadruped", "noun": "Traqueur", "skull": "allongé",
+      "body": {"trunk": 0.55, "girth": 0.2, "depth": 0.22, "leg": 0.4, "legThick": 0.05, "neck": 0.14, "neckPitch": 0.5, "head": 0.2, "tail": 0.35},
+      "moves": ["course", "saut"], "attacks": ["morsure"], "senses": ["odorat"],
+      "text": "Elle garde le trot infatigable de son hôte et suit une piste froide au flair."
+    },
+    "feline": {
+      "builder": "quadruped", "noun": "Rôdeur", "skull": "court",
+      "body": {"trunk": 0.58, "girth": 0.19, "depth": 0.2, "leg": 0.34, "legThick": 0.055, "neck": 0.1, "neckPitch": 0.35, "head": 0.18, "tail": 0.5},
+      "moves": ["course", "saut", "escalade"], "attacks": ["griffe", "bond-terrassant"], "senses": ["ouie"],
+      "text": "Elle approche à pas feutrés, grimpe aux arbres et aux façades, puis tombe sur sa proie."
+    },
+    "hoofed": {
+      "builder": "quadruped", "noun": "Coureur", "skull": "allongé",
+      "body": {"trunk": 0.56, "girth": 0.22, "depth": 0.26, "leg": 0.45, "legThick": 0.05, "neck": 0.2, "neckPitch": 0.8, "head": 0.2, "tail": 0.14},
+      "moves": ["course"], "attacks": ["griffe"], "senses": ["ouie"],
+      "text": "Elle a hérité de longues pattes faites pour la fuite et s’en sert pour rattraper ce qui fuit."
+    },
+    "heavy": {
+      "builder": "quadruped", "noun": "Broyeur", "skull": "massif",
+      "body": {"trunk": 0.62, "girth": 0.34, "depth": 0.36, "leg": 0.3, "legThick": 0.09, "neck": 0.1, "neckPitch": 0.2, "head": 0.22, "tail": 0.08, "hump": 0.25},
+      "moves": ["course"], "attacks": ["griffe"], "senses": ["odorat"],
+      "text": "Sa masse est celle de l’hôte : elle enfonce les portes, renverse les véhicules légers et encaisse."
+    },
+    "small": {
+      "builder": "quadruped", "noun": "Fureteur", "skull": "court",
+      "body": {"trunk": 0.55, "girth": 0.26, "depth": 0.26, "leg": 0.18, "legThick": 0.06, "neck": 0.05, "neckPitch": 0.3, "head": 0.22, "tail": 0.45},
+      "moves": ["course"], "attacks": ["griffe"], "senses": ["ouie"],
+      "text": "Petite et vive, elle passe par les conduits, les terriers et les soupiraux où rien d’autre n’entre."
+    },
+    "quadruped": {
+      "builder": "quadruped", "noun": "Arpenteur", "skull": "allongé",
+      "body": {"trunk": 0.56, "girth": 0.24, "depth": 0.25, "leg": 0.34, "legThick": 0.06, "neck": 0.1, "neckPitch": 0.4, "head": 0.2, "tail": 0.3},
+      "moves": ["course"], "attacks": ["griffe"], "senses": ["ouie"],
+      "text": "Elle marche sur quatre pattes comme son hôte, la couronne dressée."
+    },
+    "saurian": {
+      "builder": "quadruped", "noun": "Embusqué", "skull": "long",
+      "body": {"trunk": 0.42, "girth": 0.2, "depth": 0.11, "leg": 0.08, "legThick": 0.06, "neck": 0.04, "neckPitch": 0, "head": 0.24, "tail": 0.4, "splay": 1},
+      "moves": ["course", "nage"], "attacks": ["coup-de-queue"], "senses": [],
+      "text": "Elle attend sous l’eau trouble, immobile, et ne montre que sa couronne."
+    },
+    "avian": {
+      "builder": "avian", "noun": "Planeur", "skull": "bec",
+      "body": {"trunk": 0.62, "girth": 0.24, "depth": 0.24, "leg": 0.22, "legThick": 0.05, "head": 0.22, "tail": 0.3, "wing": 1.1},
+      "moves": ["vol", "course"], "moveFactors": {"course": 0.3}, "attacks": ["bec"], "senses": [],
+      "text": "Ses ailes sont des membranes tendues sur la chitine : elle porte l’infestation d’une île à l’autre."
+    },
+    "serpent": {
+      "builder": "serpent", "noun": "Enrouleur", "skull": "serpentin",
+      "body": {"girth": 0.05, "head": 0.08},
+      "moves": ["reptation", "escalade"], "moveFactors": {"reptation": 1.6}, "attacks": ["morsure"], "senses": ["thermique"],
+      "text": "Sans pattes, elle glisse dans les fissures et sent la chaleur d’un corps à travers les feuilles."
+    },
+    "fish": {
+      "builder": "fish", "noun": "Fendeur", "skull": "long",
+      "body": {"girth": 0.2, "depth": 0.24, "head": 0.24, "tail": 0.2},
+      "moves": ["nage", "reptation"], "attacks": ["morsure"], "senses": ["courants"],
+      "text": "Elle règne dans l’eau ; à terre, elle se traîne sur des moignons de pattes jusqu’au prochain bras de mer."
+    },
+    "pinniped": {
+      "builder": "pinniped", "noun": "Plongeur", "skull": "court",
+      "body": {"girth": 0.3, "depth": 0.26, "head": 0.2, "tail": 0.2},
+      "moves": ["nage", "course"], "moveFactors": {"course": 0.8}, "attacks": ["morsure"], "senses": ["courants"],
+      "text": "Elle chasse sous la glace et les quais, puis se hisse sur la grève pour y traîner sa prise."
+    },
+    "flat": {
+      "builder": "flat", "noun": "Cuirassé", "skull": "plat",
+      "body": {"girth": 0.75, "depth": 0.16, "head": 0.2, "tail": 0.3},
+      "moves": ["course"], "moveFactors": {"course": 0.8}, "attacks": ["griffe"], "senses": [],
+      "text": "Plate et basse, elle se colle au sol ou au fond de l’eau, et on marche dessus avant de la voir."
+    },
+    "biped": {
+      "builder": "biped", "noun": "Marcheur", "skull": "couronné",
+      "body": {"girth": 0.28, "depth": 0.16, "leg": 0.46, "legThick": 0.08, "head": 0.15, "tail": 0.5, "arm": 0.44},
+      "moves": ["course", "escalade", "saut"], "attacks": ["griffe"], "senses": ["ouie"],
+      "text": "Debout comme son hôte, elle ouvre les portes, monte les échelles et connaît les rues."
+    },
+    "yautja": {
+      "builder": "biped", "noun": "Usurpateur", "skull": "mandibules",
+      "body": {"girth": 0.32, "depth": 0.19, "leg": 0.46, "legThick": 0.1, "head": 0.15, "tail": 0.55, "arm": 0.46},
+      "features": ["mandibules", "tresses", "lames-os", "organe-acide"],
+      "moves": ["course", "escalade", "saut"], "attacks": ["lames-os", "trait-acide", "bond-terrassant"], "senses": ["thermique", "ouie", "vision-nuit"],
+      "text": "Née d’un chasseur, elle a volé sa stature, ses mandibules et ses armes : des lames d’os aux avant-bras et un organe d’épaule qui crache l’acide comme un canon. Le clan n’en tolère qu’une à la fois, et sa tête est le plus haut trophée de la chasse."
+    }
+  },
+  "featureRules": [
+    {"add": ["bois"], "when": {"plan": ["hoofed", "quadruped", "heavy"], "words": ["cerf", "elan", "renne", "chevreuil", "daim", "orignal", "caribou"]}},
+    {"add": ["cornes"], "when": {"words": ["buffle", "gnou", "mouflon", "chevre", "antilope", "vache", "taureau", "bison", "bouquetin", "chamois", "gazelle", "belier", "bouc", "yack"]}},
+    {"add": ["cornes"], "when": {"detail": ["short", "curved"]}},
+    {"add": ["corne-nasale"], "when": {"words": ["rhinoceros"]}},
+    {"add": ["defenses"], "when": {"words": ["sanglier", "phacochere", "morse", "elephant", "hippopotame"]}},
+    {"add": ["criniere"], "when": {"words": ["lion", "hyene", "cheval", "chevaux", "poney", "zebre", "ane"]}},
+    {"add": ["rayures"], "when": {"detail": ["stripes"]}},
+    {"add": ["carapace"], "when": {"words": ["tortue", "tatou", "crabe", "homard", "pangolin", "langouste"]}},
+    {"add": ["pinces"], "when": {"words": ["crabe", "homard", "langouste", "scorpion"]}},
+    {"add": ["dard"], "when": {"words": ["raie", "scorpion"]}},
+    {"add": ["dard"], "when": {"noteWords": ["dard"]}},
+    {"add": ["crochets"], "when": {"class": ["venimeux"]}},
+    {"add": ["crochets"], "when": {"noteWords": ["venin"]}},
+    {"add": ["sonnette"], "when": {"words": ["sonnette", "crotale"]}},
+    {"add": ["membranes"], "when": {"words": ["chauve"]}},
+    {"add": ["serres"], "when": {"flies": true, "words": ["aigle", "harpie", "chouette", "hibou", "vautour", "faucon", "buse", "milan", "condor", "rapace"]}},
+    {"add": ["serres"], "when": {"flies": true, "minDamage": 1}},
+    {"add": ["bec-long"], "when": {"flies": true, "words": ["heron", "pelican", "flamant", "toucan", "cigogne", "ibis", "grue"]}},
+    {"add": ["aileron"], "when": {"plan": ["fish"]}},
+    {"add": ["nageoires"], "when": {"plan": ["fish", "pinniped"]}},
+    {"add": ["nageoires"], "when": {"plan": ["flat"], "swims": true}},
+    {"add": ["ailes"], "when": {"plan": ["avian"]}},
+    {"add": ["machoires"], "when": {"plan": ["saurian"]}},
+    {"add": ["machoires"], "when": {"words": ["requin", "barracuda", "crocodile", "alligator", "caiman", "orque"]}},
+    {"add": ["mains"], "when": {"words": ["singe", "ecureuil", "raton", "lemurien", "macaque"]}},
+    {"add": ["pelage-epais"], "when": {"words": ["ours", "polaire", "arctique", "morse", "renne", "mouton"]}},
+    {"add": ["lance-epines"], "when": {"kind": ["person"], "ranged": true}},
+    {"add": ["bras-lame"], "when": {"kind": ["person"], "melee": true}},
+    {"add": ["plaques"], "when": {"kind": ["person"], "flags": ["specialist"]}},
+    {"add": ["plaques"], "when": {"kind": ["person"], "minHealth": 110}},
+    {"add": ["second-bulbe"], "when": {"flags": ["thermal"]}},
+    {"add": ["griffes-longues"], "when": {"temper": ["hunter", "ambush"], "plan": ["feline", "heavy"]}}
+  ],
+  "traitRules": [
+    {"when": {"swims": true, "flies": false}, "moves": ["nage"]},
+    {"when": {"habitat": ["bank", "shore"], "flies": false}, "moves": ["nage"]},
+    {"when": {"words": ["canard", "pelican", "cygne", "oie", "manchot", "cormoran", "macareux"]}, "moves": ["nage"]},
+    {"when": {"kind": ["person"], "words": ["marin", "pecheur", "surfeur", "nageur", "plaisancier", "docker", "contrebandier", "plongeur"]}, "moves": ["nage"]},
+    {"when": {"flies": true}, "moves": ["vol"]},
+    {"when": {"words": ["singe", "ecureuil", "chat", "iguane", "salamandre", "lezard", "rat", "ours", "chevre", "mouflon", "lynx", "tatou"]}, "moves": ["escalade"]},
+    {"when": {"features": ["mains"]}, "moves": ["escalade"]},
+    {"when": {"words": ["lapin", "lievre", "antilope", "gazelle", "chevre", "mouflon", "cerf", "kangourou", "singe", "ecureuil", "chat", "renard", "cheval", "chevaux", "poney", "zebre", "dauphin"]}, "moves": ["saut"]},
+    {"when": {"temper": ["charge-when-hurt"]}, "attacks": ["charge"]},
+    {"when": {"features": ["cornes", "bois", "defenses", "corne-nasale"]}, "attacks": ["charge"]},
+    {"when": {"plan": ["hoofed"], "notFeatures": ["cornes", "bois", "defenses", "corne-nasale"]}, "attacks": ["ruade"]},
+    {"when": {"features": ["serres"]}, "attacks": ["pique"]},
+    {"when": {"features": ["machoires"]}, "attacks": ["morsure-broyeuse"]},
+    {"when": {"features": ["crochets"]}, "attacks": ["morsure-venimeuse"]},
+    {"when": {"plan": ["serpent"], "notFeatures": ["crochets"], "minHealth": 60}, "attacks": ["constriction"]},
+    {"when": {"features": ["dard"]}, "attacks": ["dard"]},
+    {"when": {"features": ["pinces"]}, "attacks": ["pinces"]},
+    {"when": {"features": ["griffes-longues"]}, "attacks": ["griffe"]},
+    {"when": {"plan": ["heavy"], "words": ["ours", "bete"]}, "attacks": ["morsure"]},
+    {"when": {"features": ["lance-epines"]}, "attacks": ["salve-epines"]},
+    {"when": {"features": ["bras-lame"]}, "attacks": ["taillade"]},
+    {"when": {"active": ["nuit", "jour et nuit", "aube et crépuscule"]}, "senses": ["vision-nuit"]},
+    {"when": {"flies": true, "notFeatures": ["membranes"], "active": ["jour", "jour et nuit"]}, "senses": ["vue-percante"]},
+    {"when": {"features": ["membranes"]}, "senses": ["echolocation"]},
+    {"when": {"words": ["chouette", "hibou"]}, "senses": ["ouie"]},
+    {"when": {"flags": ["thermal"]}, "senses": ["thermique"]},
+    {"when": {"flags": ["scent"]}, "senses": ["odorat"]},
+    {"when": {"temper": ["tracker"]}, "senses": ["odorat"]},
+    {"when": {"words": ["requin", "sanglier", "phacochere", "hyene", "vautour", "rat", "renard"]}, "senses": ["odorat"]}
+  ],
+  "casteTraitRules": [
+    {"trait": "yautja", "when": {"kind": ["yautja"]}},
+    {"trait": "humain", "when": {"kind": ["person"]}},
+    {"trait": "grand", "when": {"minLength": 2}},
+    {"trait": "petit", "when": {"maxLength": 0.9}},
+    {"trait": "fort", "when": {"minDamage": 18}},
+    {"trait": "fort", "when": {"minHealth": 150}},
+    {"trait": "rapide", "when": {"minSpeed": 8}},
+    {"trait": "volant", "when": {"flies": true}},
+    {"trait": "marin", "when": {"swims": true}},
+    {"trait": "marin", "when": {"habitat": ["sea", "bank", "shore"]}},
+    {"trait": "grimpeur", "when": {"moves": ["escalade"]}},
+    {"trait": "quadrupede", "when": {"plan": ["canine", "feline", "hoofed", "heavy", "small", "quadruped", "saurian"]}},
+    {"trait": "nocturne", "when": {"active": ["nuit"]}},
+    {"trait": "venimeux", "when": {"features": ["crochets", "dard"]}},
+    {"trait": "reptile", "when": {"plan": ["serpent", "saurian"]}},
+    {"trait": "reptile", "when": {"words": ["iguane", "lezard", "tortue", "salamandre"]}},
+    {"trait": "cuirasse", "when": {"features": ["carapace", "plaques", "pelage-epais"]}},
+    {"trait": "fouisseur", "when": {"words": ["lapin", "tatou", "rat", "ragondin", "renard", "blaireau", "taupe"]}}
+  ],
+  "rarity": {"common": "common", "rare": "rare", "boss": "boss", "rareMinHostHonor": 18, "note": "clés lues par l’honneur d’une mise à mort (islesInfestationKitV1.json, `rarity`) ; une forme est rare quand l’honneur de son hôte atteint `rareMinHostHonor`"},
+  "moves": {
+    "course": {"label": "course", "factor": 1},
+    "nage": {"label": "nage", "factor": 0.9, "waterOnlyFactor": 1.15},
+    "vol": {"label": "vol", "factor": 1.05},
+    "escalade": {"label": "escalade", "factor": 0.55},
+    "saut": {"label": "saut", "perLength": 2.6, "min": 2, "max": 9},
+    "reptation": {"label": "reptation", "factor": 0.35}
+  },
+  "attacks": {
+    "griffe": {"label": "coup de griffes", "damage": 1, "reach": 0.7, "min": 1.2, "cooldown": 1.1},
+    "morsure": {"label": "morsure", "damage": 1.15, "reach": 0.55, "min": 1.1, "cooldown": 1.3},
+    "morsure-broyeuse": {"label": "morsure qui broie", "damage": 1.6, "reach": 0.5, "min": 1.3, "cooldown": 2, "effect": "saignement"},
+    "morsure-venimeuse": {"label": "morsure venimeuse", "damage": 0.8, "reach": 0.6, "min": 1, "cooldown": 1.8, "effect": "poison"},
+    "charge": {"label": "charge", "damage": 1.7, "range": 14, "cooldown": 6, "effect": "renverse"},
+    "ruade": {"label": "ruade", "damage": 1.2, "reach": 0.6, "min": 1.4, "cooldown": 2.2, "effect": "renverse"},
+    "pique": {"label": "piqué", "damage": 1.5, "range": 22, "cooldown": 7, "effect": "saisie"},
+    "bec": {"label": "coup de bec", "damage": 0.8, "reach": 0.5, "min": 0.9, "cooldown": 1},
+    "constriction": {"label": "étreinte", "damage": 0.6, "reach": 0.4, "min": 1.5, "cooldown": 5, "effect": "saisie"},
+    "dard": {"label": "coup de dard", "damage": 1.1, "reach": 0.9, "min": 1.2, "cooldown": 2.5, "effect": "poison"},
+    "pinces": {"label": "pinces", "damage": 1, "reach": 0.8, "min": 0.9, "cooldown": 1.6, "effect": "saisie"},
+    "coup-de-queue": {"label": "coup de queue", "damage": 1.1, "reach": 0.9, "min": 1.6, "cooldown": 2.4, "effect": "renverse"},
+    "bond-terrassant": {"label": "bond qui terrasse", "damage": 1.4, "range": 7, "cooldown": 5, "effect": "renverse"},
+    "salve-epines": {"label": "salve d’épines", "damage": 0.7, "hostRange": 0.6, "min": 8, "cooldown": 2.2, "effect": "acide"},
+    "taillade": {"label": "taillade", "damage": 1.35, "reach": 0.9, "min": 1.8, "cooldown": 1.5, "effect": "saignement"},
+    "lames-os": {"label": "lames d’os", "damage": 1.2, "reach": 1.1, "min": 2.4, "cooldown": 1, "effect": "saignement"},
+    "trait-acide": {"label": "trait d’acide", "damage": 0.9, "hostRange": 0.7, "min": 14, "cooldown": 3.5, "effect": "acide"}
+  },
+  "senses": {
+    "vibrations": {"label": "vibrations du sol", "range": 18},
+    "odorat": {"label": "odorat", "range": 45, "hostField": "scent", "hostFactor": 3},
+    "ouie": {"label": "ouïe fine", "range": 32},
+    "vision-nuit": {"label": "vision de nuit", "range": 30},
+    "vue-percante": {"label": "vue perçante", "range": 80},
+    "thermique": {"label": "sens de la chaleur", "range": 35},
+    "echolocation": {"label": "écholocation", "range": 40},
+    "courants": {"label": "sens des courants", "range": 30}
+  },
+  "baseSenses": ["vibrations"],
+  "activity": {
+    "byHost": {"jour": "diurne", "nuit": "nocturne", "aube et crépuscule": "crepusculaire", "jour et nuit": "permanent"},
+    "personDefault": "jour",
+    "fallback": "permanent",
+    "restFactor": 0.6,
+    "kinds": {
+      "diurne": {"label": "diurne", "hours": [[6, 20]]},
+      "nocturne": {"label": "nocturne", "hours": [[20, 30]]},
+      "crepusculaire": {"label": "crépusculaire", "hours": [[5, 9], [17, 22]]},
+      "permanent": {"label": "active jour et nuit", "hours": [[0, 24]]}
+    },
+    "note": "`hours` : plages d’activité en heures de jeu (30 = 6 h le lendemain) ; hors de ses heures, la forme se tient près du nid et ses vitesses et portées de sens sont multipliées par `restFactor`"
+  },
+  "groupRules": [
+    {"group": "unique", "when": {"kind": ["yautja"]}, "size": [1, 1]},
+    {"group": "meute", "when": {"flags": ["dog"]}, "size": [1, 3]},
+    {"group": "escouade", "when": {"kind": ["person"], "ranged": true}, "size": [2, 4]},
+    {"group": "solitaire", "when": {"kind": ["person"]}, "size": [1, 2]},
+    {"group": "banc", "when": {"waterOnly": true, "minGroup": 3}},
+    {"group": "nuee", "when": {"flies": true, "minGroup": 3}},
+    {"group": "meute", "when": {"temper": ["pack"]}},
+    {"group": "harde", "when": {"minGroup": 5}},
+    {"group": "solitaire"}
+  ],
+  "groups": {
+    "unique": {"label": "seule de son espèce", "sizeFactor": 1, "maxSize": 1},
+    "solitaire": {"label": "solitaire", "sizeFactor": 1, "maxSize": 2},
+    "meute": {"label": "en meute", "sizeFactor": 1, "maxSize": 6},
+    "harde": {"label": "en harde", "sizeFactor": 0.5, "maxSize": 8},
+    "banc": {"label": "en banc", "sizeFactor": 0.8, "maxSize": 8},
+    "nuee": {"label": "en nuée", "sizeFactor": 0.5, "maxSize": 8},
+    "escouade": {"label": "en escouade", "sizeFactor": 1, "maxSize": 4}
+  },
+  "behaviors": {
+    "byTemper": {"hunter": "traque", "pack": "encerclement", "ambush": "embuscade", "charge-when-hurt": "charge", "flee": "harcelement", "tracker": "pistage"},
+    "personRanged": "tir-a-couvert",
+    "person": "rodeur",
+    "boss": "duel",
+    "fallback": "traque",
+    "kinds": {
+      "traque": {"label": "traque sa proie sans relâche"},
+      "encerclement": {"label": "encercle avec les siens"},
+      "embuscade": {"label": "attend à l’affût"},
+      "charge": {"label": "charge dès qu’elle est blessée ou gênée"},
+      "harcelement": {"label": "frappe et se dérobe"},
+      "pistage": {"label": "suit une piste et donne l’alerte à la ruche"},
+      "tir-a-couvert": {"label": "tire depuis un abri"},
+      "rodeur": {"label": "rôde dans les lieux habités"},
+      "duel": {"label": "cherche le chasseur et le défie"}
+    }
+  },
+  "combat": {
+    "health": {"base": 40, "hostFactor": 0.9, "min": 30, "max": 420},
+    "damage": {"base": 8, "hostFactor": 0.8, "min": 8, "max": 60},
+    "speed": {"hostFactor": 1.1, "min": 3, "max": 14, "minMove": 1.5},
+    "honor": {"base": 6, "hostFactor": 0.5, "perHealth": 0.04},
+    "boss": {"health": 2.2, "damage": 1.3, "honor": 4, "maxHealth": 900, "maxDamage": 90},
+    "note": "santé, dégâts et vitesse de la forme = base + valeur de l’hôte × `hostFactor`, bornées ; honneur = base + honneur de l’hôte × `hostFactor` + santé de la forme × `perHealth` ; `boss` multiplie ces valeurs pour la forme née d’un Yautja"
+  },
+  "yautja": {
+    "id": "yautja",
+    "aliases": ["bad-blood", "hunter", "chasseur-yautja"],
+    "label": "Yautja",
+    "name": "L’Usurpateur",
+    "epithet": "yautja",
+    "lengthMeters": 2.3,
+    "speed": 5.2,
+    "active": "jour et nuit",
+    "temper": "hunter",
+    "honorHost": 60,
+    "maxAlive": 1,
+    "chance": 1,
+    "fallbackCaste": "guerrier",
+    "note": "boss rare : il ne naît que d’un Yautja pris (le chasseur ou un Bad Blood) ; `maxAlive` : une seule à la fois ; `chance` : part des hôtes yautjas qui la donnent ; sinon l’hôte donne la caste `fallbackCaste`. Santé et coups de l’hôte : clé `hunter` de islesLivingWorldV1.json"
+  },
+  "people": {
+    "rangedMinMeters": 6,
+    "group": [1, 1]
+  },
+  "names": {
+    "pattern": "{noun} de souche {epithet}",
+    "skull": "Crâne — {name}"
+  },
+  "bestiary": {
+    "intro": "Forme née d’un hôte : {host}.",
+    "lockedName": "Forme inconnue",
+    "lockedText": "Aucune rencontre. Le masque n’a rien enregistré.",
+    "weakness": {
+      "byActivity": {
+        "diurne": "La nuit, elle se replie vers le nid : plus lente, les sens émoussés.",
+        "nocturne": "Le jour, elle se replie vers le nid : plus lente, les sens émoussés.",
+        "crepusculaire": "En plein jour comme en pleine nuit, elle se terre : plus lente, les sens émoussés.",
+        "permanent": "Elle ne dort jamais ; sa couronne dépasse des abris et la trahit au masque."
+      },
+      "waterOnly": "Hors de l’eau, elle se traîne.",
+      "boss": "Seule de son espèce : elle vient au chasseur, qui choisit donc le terrain."
+    },
+    "traitLabels": {"moves": "Déplacement", "attacks": "Attaques", "senses": "Sens", "activity": "Rythme", "group": "Groupe", "features": "Corps hérité", "behavior": "Conduite"},
+    "features": {
+      "bois": "bois", "cornes": "cornes", "corne-nasale": "corne nasale", "defenses": "défenses", "criniere": "crinière d’épines", "rayures": "rayures", "carapace": "carapace",
+      "pinces": "pinces", "dard": "dard", "crochets": "crochets à venin", "sonnette": "sonnette", "membranes": "ailes de membrane", "serres": "serres", "bec-long": "long bec",
+      "aileron": "aileron", "nageoires": "nageoires", "ailes": "ailes", "machoires": "longues mâchoires", "mains": "mains agiles", "pelage-epais": "cuirasse épaisse",
+      "lance-epines": "lance-épines aux avant-bras", "bras-lame": "bras en lame", "plaques": "plaques d’épaules", "second-bulbe": "second bulbe sensible", "griffes-longues": "longues griffes",
+      "mandibules": "mandibules", "tresses": "tresses de filaments", "lames-os": "lames d’os", "organe-acide": "organe d’épaule"
+    }
+  },
+  "skull": {
+    "headFactor": 1,
+    "features": ["bois", "cornes", "corne-nasale", "defenses", "bec-long", "machoires", "crochets", "mandibules", "tresses"],
+    "ranks": [
+      {"id": "commun", "label": "crâne commun", "minHonor": 0},
+      {"id": "digne", "label": "crâne digne", "minHonor": 14},
+      {"id": "rare", "label": "crâne rare", "minHonor": 22},
+      {"id": "legendaire", "label": "crâne de légende", "minHonor": 60}
+    ],
+    "note": "un crâne par forme, pour la salle des trophées du vaisseau ; son rang vient de l’honneur de la forme"
+  },
+  "standard": {
+    "oeuf": {"label": "Calice noir", "role": "œuf", "meters": 0.75, "text": "Un calice de chitine fermé par quatre membranes. Il s’ouvre quand un corps chaud passe à quelques mètres ; le masque le repère avant qu’il ne s’ouvre."},
+    "parasite": {"label": "Greffon", "role": "parasite", "meters": 0.6, "text": "Un voile à huit filaments qui bondit sur un hôte vivant et y dépose une souche. Il ne prend ni les insectes, ni ce qui est bien plus petit que lui."},
+    "larve": {"label": "Fouisseuse", "role": "larve", "meters": 0.5, "text": "La souche sortie de l’hôte : un ver annelé qui fuit la lumière, se cache et mue en une ou deux minutes."},
+    "ouvrier": {"label": "Bâtisseur", "role": "ouvrier", "meters": 1.7, "text": "Il étire la résine et les filaments de la ruche, colle les hôtes aux murs et ne se bat que s’il est acculé."},
+    "guerrier": {"label": "Garde de couronne", "role": "guerrier", "meters": 2.2, "text": "Il défend la ruche et ramène des hôtes. Sa couronne ajourée et ses bras-faux le font reconnaître de loin."},
+    "reine": {"label": "Reine de ruche", "role": "reine", "meters": 5.2, "text": "Une forme qui a mué. Elle pond, et se détache de son berceau pour défendre la ruche : c’est la dernière proie de chaque nid."},
+    "semeur": {"label": "Semeur", "role": "engin semeur", "meters": 4.6, "text": "Engin automatique du clan : il roule sur six galets et dépose les calices sur sa route. Il appartient à la chasse ; on le suit, on ne le touche pas."},
+    "capsule": {"label": "Capsule de largage", "role": "capsule du semeur", "meters": 6, "text": "La capsule qui porte le semeur jusqu’au sol. Ses pétales s’ouvrent à l’impact."}
+  },
+  "mesh": {
+    "maxTriangles": 1400,
+    "serpentLinkMeters": 0.45,
+    "maxLinks": 16,
+    "note": "plafond de triangles d’une forme ; au-delà, les détails (`detail`) sont retirés, les derniers d’abord"
+  },
+  "overrides": {}
+}

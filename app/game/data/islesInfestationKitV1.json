@@ -1,0 +1,191 @@
+{
+ "note": "The Isles · mode Infestation · équipement, sons, récompenses, salle et chronologie (réponses 41, 42, 44, 45, 46 et 48 du chantier 3 ; docs/campagne/ISLES_INFESTATION_20261213.md). Lu par islesInfestationKitV1.ts, islesInfestationAudioV1.ts, islesInfestationRewardsV1.ts, islesInfestationRoomV1.ts et islesInfestationKitChronologyV1.ts. Distances en mètres, durées en secondes, intégrités et gains de 0 à 1. Les identifiants de caste, de forme, de taille (petit, humain, gros, reine) et de difficulté (apprenti, chasseur, ancien) viennent des modules de créatures (islesInfestationV1.json) : toute table a une entrée `default` pour ceux qu'elle ne nomme pas.",
+ "acid": {
+  "note": "sang acide : un coup de lame qui entame une créature ronge la lame (volume de la taille × part du contact × (1 − résistance de l'arme) ; × killBurst quand le coup tue) ; à moins de splashMeters le sang ronge aussi l'armure ; sous breachAt l'acide traverse et blesse. Une lame rongée frappe moins fort (de 1 à minDamageMultiplier), une lame ruinée (≤ ruinedAt) à ruinedDamageMultiplier. Les alliages du rite (lance, disque, fouet) résistent ; les tirs à distance ne touchent pas le sang. La forge du repaire ou du vaisseau répare.",
+  "weaponResistance": {"default": 0.25, "wristblades": 0.35, "combistick": 0.9, "smart-disc": 0.85, "shuriken": 0.7, "whip": 0.95, "polearm": 0.6, "sword": 0.3, "heavy-melee": 0.4, "hook": 0.5, "spear-gun": 0.5, "wrist-gauntlet": 0.3, "articulated-arm": 0.2},
+  "contactShare": {"blade": 1, "throw": 0.5, "projectile": 0, "status": 0},
+  "volume": {"default": 0.05, "petit": 0.02, "humain": 0.05, "gros": 0.08, "reine": 0.15},
+  "killBurst": 2,
+  "blade": {"warnAt": 0.5, "ruinedAt": 0.05, "minDamageMultiplier": 0.55, "ruinedDamageMultiplier": 0.3},
+  "armor": {
+   "share": 0.6, "splashMeters": 2.2, "breachAt": 0.25, "maxExtraDamage": 0.5,
+   "resistance": {"default": 0.3, "scout": 0.2, "hunter": 0.4, "berserker": 0.6},
+   "burnThroughDamage": {"default": 4, "petit": 2, "humain": 4, "gros": 7, "reine": 12}
+  },
+  "repair": {"bladePerSecond": 0.05, "armorPerSecond": 0.03}
+ },
+ "fire": {
+  "note": "lance-braise : outil de feu du rite contre la résine, les œufs et les nids ; un cône court devant le chasseur, du carburant en secondes de flamme, rechargé au repaire. La pluie et une cible mouillée l'affaiblissent. Il ne brûle jamais un hôte ni la résine qui en retient un : il faut d'abord le délivrer.",
+  "label": "Lance-braise",
+  "fuelSeconds": 24, "refuelPerSecond": 4,
+  "rangeMeters": 7, "halfAngleDegrees": 22,
+  "damagePerSecond": {"default": 0, "resin": 30, "egg": 45, "nest": 20, "parasite": 60, "larva": 40, "creature": 14},
+  "rainMultiplier": 0.5, "wetMultiplier": 0.35,
+  "noiseMeters": 18, "lightMeters": 14
+ },
+ "tracker": {
+  "note": "pisteur d'infestation : mode du masque (masque porté, en état, non brouillé). Une impulsion toutes les pulseSeconds coûte energyPerPulse et relève ce qui est à portée : œufs, hôtes pris, pistes de moins de trailSeconds, bord de la résine. Sous terre la portée est réduite. Un œuf à moins de eggDangerMeters est signalé en danger (il s'ouvre vers 6 m).",
+  "label": "Pisteur d’infestation",
+  "pulseSeconds": 2.5, "energyPerPulse": 1.5,
+  "ranges": {"egg": 45, "host": 70, "trail": 35, "resin-edge": 60},
+  "undergroundRangeMultiplier": 0.6,
+  "trailSeconds": 90, "trailPoints": 6,
+  "eggDangerMeters": 6,
+  "maxMarkers": {"egg": 24, "host": 16, "trail": 12, "resin-edge": 64},
+  "labels": {"egg": "Œuf", "egg-danger": "Œuf prêt à s’ouvrir", "egg-spent": "Œuf vide", "host-carried": "Hôte emporté", "host-held": "Hôte pris dans la résine", "host-gestating": "Hôte en gestation", "trail": "Piste", "resin-edge": "Bord de la résine"},
+  "signatures": {
+   "default": {"material": "xenomorph", "heat": 0.04, "life": 0.6},
+   "egg": {"material": "xenomorph", "heat": 0.08, "life": 0.8},
+   "resin": {"material": "xenomorph", "heat": 0.03, "life": 0.2},
+   "trail": {"material": "xenomorph", "heat": 0.02, "life": 0.3},
+   "host": {"material": "human", "heat": 0.7, "life": 0.5}
+  },
+  "messages": {"on": "Pisteur d’infestation actif.", "off": "Pisteur d’infestation coupé.", "no-mask": "Le pisteur demande un masque en état.", "jammed": "Pisteur brouillé.", "no-energy": "Énergie insuffisante pour le pisteur."}
+ },
+ "audio": {
+  "note": "sons produits par le code (Web Audio, aucun fichier). Chaque signal est une recette de tons et de bruits filtrés ; `repeat` répète la recette (cliquetis, alarme) ; `pitchSpread` fait varier la hauteur d'un tirage ; au-delà de audibleMeters rien ne sonne, en deçà de nearShare × audibleMeters le gain est entier. Le signal avant le bond (`leap-warning`) passe toujours : priorité la plus haute, aucun intervalle, gain plancher. `steps` : paliers de gain des boucles.",
+  "steps": 8, "voices": 4, "maxCuesPerStep": 6, "nearShare": 0.2,
+  "cues": {
+   "hiss": {
+    "caption": "[sifflement]", "audibleMeters": 30, "minIntervalSeconds": 0.6, "priority": 1, "pitchSpread": 0.18,
+    "noises": [{"duration": 0.55, "gain": 0.09, "filterType": "bandpass", "filterFrequency": 5200, "endFilterFrequency": 2600}],
+    "tones": [{"frequency": 2900, "endFrequency": 2100, "duration": 0.4, "gain": 0.012, "type": "sawtooth", "filterFrequency": 6000}]
+   },
+   "clicks": {
+    "caption": "[cliquetis]", "audibleMeters": 22, "minIntervalSeconds": 0.9, "priority": 1, "pitchSpread": 0.25,
+    "repeat": {"count": [4, 9], "intervalSeconds": [0.045, 0.09]},
+    "noises": [{"duration": 0.018, "gain": 0.07, "filterType": "highpass", "filterFrequency": 3400}],
+    "tones": [{"frequency": 1500, "endFrequency": 900, "duration": 0.02, "gain": 0.03, "type": "square", "filterFrequency": 4000}]
+   },
+   "leap-warning": {
+    "caption": "[crissement : un parasite va bondir]", "audibleMeters": 14, "minIntervalSeconds": 0, "priority": 3, "pitchSpread": 0.05, "floorGain": 0.6,
+    "repeat": {"count": [3, 3], "intervalSeconds": [0.11, 0.11]},
+    "noises": [{"duration": 0.05, "gain": 0.1, "filterType": "bandpass", "filterFrequency": 3800, "endFilterFrequency": 6200}],
+    "tones": [{"frequency": 1900, "endFrequency": 3300, "duration": 0.09, "gain": 0.05, "type": "triangle", "filterFrequency": 7000}]
+   },
+   "egg-open": {
+    "caption": "[un œuf s’ouvre]", "audibleMeters": 12, "minIntervalSeconds": 0.3, "priority": 2, "pitchSpread": 0.1,
+    "noises": [{"duration": 0.7, "gain": 0.07, "filterType": "lowpass", "filterFrequency": 900, "endFilterFrequency": 260},
+     {"delay": 0.25, "duration": 0.3, "gain": 0.04, "filterType": "bandpass", "filterFrequency": 2400}]
+   },
+   "seeder-alarm": {
+    "caption": "[alarme de l’engin semeur]", "audibleMeters": 160, "minIntervalSeconds": 0, "priority": 2, "pitchSpread": 0,
+    "repeat": {"count": [2, 2], "intervalSeconds": [0.42, 0.42]},
+    "tones": [{"frequency": 233, "endFrequency": 233, "duration": 0.3, "gain": 0.06, "type": "square", "filterFrequency": 900},
+     {"frequency": 349, "endFrequency": 311, "duration": 0.3, "gain": 0.035, "type": "sawtooth", "filterFrequency": 1200}],
+    "noises": [{"duration": 0.06, "gain": 0.03, "filterType": "highpass", "filterFrequency": 2800}]
+   },
+   "hive-drip": {
+    "caption": "[la ruche suinte]", "audibleMeters": 26, "minIntervalSeconds": 0, "priority": 0, "pitchSpread": 0.3,
+    "tones": [{"frequency": 640, "endFrequency": 210, "duration": 0.12, "gain": 0.03, "type": "sine", "filterFrequency": 1400}],
+    "noises": [{"delay": 0.1, "duration": 0.09, "gain": 0.02, "filterType": "lowpass", "filterFrequency": 700}]
+   },
+   "acid-sizzle": {
+    "caption": "[l’acide ronge le métal]", "audibleMeters": 10, "minIntervalSeconds": 0.25, "priority": 1, "pitchSpread": 0.12,
+    "noises": [{"duration": 0.9, "gain": 0.06, "filterType": "highpass", "filterFrequency": 4800, "endFilterFrequency": 7200}]
+   },
+   "tracker-ping": {
+    "caption": "[impulsion du pisteur]", "audibleMeters": 4, "minIntervalSeconds": 0, "priority": 1, "pitchSpread": 0,
+    "tones": [{"frequency": 1180, "endFrequency": 1560, "duration": 0.08, "gain": 0.03, "type": "sine", "filterFrequency": 3000},
+     {"delay": 0.1, "frequency": 1560, "endFrequency": 1560, "duration": 0.05, "gain": 0.02, "type": "sine", "filterFrequency": 3000}]
+   },
+   "queen-shriek": {
+    "caption": "[cri de la reine]", "audibleMeters": 220, "minIntervalSeconds": 4, "priority": 2, "pitchSpread": 0.06,
+    "tones": [{"frequency": 520, "endFrequency": 1700, "duration": 1.1, "gain": 0.07, "type": "sawtooth", "filterFrequency": 3200},
+     {"frequency": 547, "endFrequency": 1620, "duration": 1.1, "gain": 0.05, "type": "square", "filterFrequency": 2600}],
+    "noises": [{"duration": 1.2, "gain": 0.08, "filterType": "bandpass", "filterFrequency": 2100, "endFilterFrequency": 4400}]
+   }
+  },
+  "loops": {
+   "hive": {
+    "caption": "[rumeur de la ruche]", "near": 10, "far": 90, "gain": 0.16, "sizeFloor": 0.35,
+    "noises": [{"gain": 1, "filterType": "lowpass", "filterFrequency": 170}, {"gain": 0.3, "filterType": "bandpass", "filterFrequency": 1150}],
+    "tones": [{"frequency": 49, "gain": 0.35, "type": "sine", "filterFrequency": 220}, {"frequency": 52.5, "gain": 0.35, "type": "sine", "filterFrequency": 220},
+     {"frequency": 147, "gain": 0.06, "type": "triangle", "filterFrequency": 420}]
+   },
+   "fire": {
+    "caption": "[flamme du lance-braise]", "near": 0, "far": 40, "gain": 0.12, "sizeFloor": 1,
+    "noises": [{"gain": 1, "filterType": "bandpass", "filterFrequency": 820}, {"gain": 0.5, "filterType": "lowpass", "filterFrequency": 240}]
+   }
+  },
+  "alarm": {"periodSeconds": 1.6},
+  "hiveDrip": {"minSeconds": 2.5, "maxSeconds": 8}
+ },
+ "rewards": {
+  "note": "honneur selon les faits : mise à mort par caste × rareté de la forme ; reine (moins si elle est prise pendant la mue) ; forme née d'un Yautja ; hôte délivré (achever : aucune perte ni gain ; extraire au médikit : gros honneur selon l'hôte) ; ruche détruite (prime d'autant plus forte qu'elle est jeune : earlyBonus × (1 − âge / earlySeconds)) ; victoire ; le tout × difficulté. Trophées : un crâne par forme pour la salle du vaisseau. Cosmétiques liés au rite, gagnés sur la carrière (une victoire à une difficulté compte pour les difficultés moindres, dans l'ordre de difficultyOrder). Bestiaire : savoir gagné en voyant, pistant, tuant, prenant le crâne (points × nombre de fois, borné par caps).",
+  "honor": {
+   "kill": {
+    "caste": {"default": 15, "parasite": 3, "larva": 5, "builder": 12, "scout": 14, "abductor": 16, "guard": 22},
+    "rarity": {"default": 1, "common": 1, "rare": 2.5, "boss": 6}
+   },
+   "queen": 120, "queenDuringMoult": 80, "bornOfYautja": 200,
+   "egg": 2, "nest": 15,
+   "host": {"mercy": 0, "extraction": {"default": 20, "animal": 20, "human": 40, "yautja": 60}},
+   "hive": {"base": 60, "mother": 150, "earlyBonus": 120, "earlySeconds": 900},
+   "victory": 150,
+   "difficulty": {"default": 1, "apprenti": 0.75, "chasseur": 1, "ancien": 1.6}
+  },
+  "difficultyOrder": ["apprenti", "chasseur", "ancien"],
+  "labels": {"kills": "Créatures abattues", "rare": "Formes rares", "queen": "Reines", "queen-moult": "Reines prises pendant la mue", "born-of-yautja": "Né d’un Yautja", "egg": "Œufs détruits", "nest": "Nids brûlés",
+   "mercy": "Hôtes délivrés par la lame", "extraction": "Hôtes sauvés au médikit", "hive": "Ruches détruites", "hive-early": "Ruches détruites tôt", "victory": "Île purgée", "difficulty": "Difficulté"},
+  "trophy": {"skull": "Crâne — {form}", "queen": "Crête de reine — {form}", "bornOfYautja": "Crâne du sang jumeau — {form}", "kindPrefix": "infestation:", "hall": "Salle des trophées du vaisseau", "queenHonor": 120, "bornOfYautjaHonor": 200},
+  "cosmetics": [
+   {"id": "mark-semis", "slot": "blood-mark", "label": "Marque du Semis", "description": "Coutume du clan jouable : celui qui a purgé une île trace au front le sillon de l’engin semeur.", "unlock": {"stat": "victories", "atLeast": 1}},
+   {"id": "mark-queen", "slot": "blood-mark", "label": "Trait de la Reine tombée", "description": "Un trait d’acide sous l’œil gauche, tracé par le chasseur lui-même après sa première reine.", "unlock": {"stat": "queens", "atLeast": 1}},
+   {"id": "mark-seven-queens", "slot": "blood-mark", "label": "Sceau des Sept Reines", "description": "Sept traits refermés en cercle ; le clan ne le reconnaît que devant sept crêtes exposées.", "unlock": {"stat": "queens", "atLeast": 7}},
+   {"id": "armor-resin-pauldron", "slot": "armor", "label": "Épaulière de résine durcie", "description": "Résine de ruche mère cuite au lance-braise, pour qui a détruit trois ruches avant qu’elles ne s’étendent.", "unlock": {"stat": "hivesEarly", "atLeast": 3}},
+   {"id": "armor-etched-plate", "slot": "armor", "label": "Plastron gravé à l’acide", "description": "Les brûlures de dix formes rares, laissées telles quelles sur le métal.", "unlock": {"stat": "rareForms", "atLeast": 10}},
+   {"id": "armor-deliverer-bracer", "slot": "armor", "label": "Brassard du Délivreur", "description": "Remis de la main à la main par un Ancien à qui a sauvé dix hôtes au médikit.", "unlock": {"stat": "hostsExtracted", "atLeast": 10}},
+   {"id": "mask-follower", "slot": "mask", "label": "Masque du Suiveur", "description": "Masque de celui qui a suivi l’engin jusqu’au bout en difficulté Chasseur.", "unlock": {"stat": "victories", "difficulty": "chasseur", "atLeast": 1}},
+   {"id": "mask-closed-hive", "slot": "mask", "label": "Masque de la Ruche close", "description": "Front lisse, sans marque : la purge en difficulté Ancien se passe de signature.", "unlock": {"stat": "victories", "difficulty": "ancien", "atLeast": 1}},
+   {"id": "mask-twin-blood", "slot": "mask", "label": "Masque au sang jumeau", "description": "Porté par qui a abattu la forme née d’un Yautja ; la mandibule gauche du masque est laissée fendue.", "unlock": {"stat": "bornOfYautja", "atLeast": 1}}
+  ],
+  "bestiary": {
+   "points": {"seen": 1, "tracked": 1, "killed": 2, "trophy": 3},
+   "caps": {"seen": 1, "tracked": 2, "killed": 3, "trophy": 1},
+   "tiers": [
+    {"id": "silhouette", "label": "Silhouette", "at": 1, "reveals": ["label"]},
+    {"id": "lineage", "label": "Lignée", "at": 3, "reveals": ["host", "caste"]},
+    {"id": "habits", "label": "Habitudes", "at": 6, "reveals": ["movement", "attacks", "senses"]},
+    {"id": "mastery", "label": "Maîtrise", "at": 10, "reveals": ["group", "weakness"]}
+   ],
+   "unknown": "Forme inconnue"
+  }
+ },
+ "room": {
+  "note": "salle : coopération (total commun) et rivalité (classement : créatures tuées, reines, hôtes délivrés ; points = somme pondérée, à égalité reines puis hôtes puis créatures). Seul l'hôte de la salle (le plus ancien présent) attribue les faits et accorde le contrôle d'une créature. Camp des créatures : creatureSide.maxPlayers joueurs au plus, au moins minHunters chasseur, la reine si allowQueen. Une intention est acceptée si elle vient du joueur désigné, dans l'ordre, pas plus souvent que intentHz, à portée de déplacement (vitesse × temps écoulé, borné par maxReachSeconds, × speedTolerance + reachSlackMeters) et si l'action est permise à la caste, hors délai et à portée ; une cible protégée (un enfant, toujours) est refusée.",
+  "score": {"kill": 1, "queen": 20, "hostDelivered": 5},
+  "creatureScore": {"hunterDowned": 10, "hostTaken": 3},
+  "maxRows": 8,
+  "creatureSide": {
+   "maxPlayers": 2, "minHunters": 1, "allowQueen": true,
+   "intentHz": 10, "speedTolerance": 1.3, "reachSlackMeters": 0.5, "maxReachSeconds": 1, "claimCooldownSeconds": 5,
+   "actions": {
+    "default": {"bite": {"rangeMeters": 2, "cooldownSeconds": 0.8}, "leap": {"rangeMeters": 4, "cooldownSeconds": 3}, "hiss": {"rangeMeters": 0, "cooldownSeconds": 2}},
+    "queen": {"bite": {"rangeMeters": 3.5, "cooldownSeconds": 1.4}, "lay": {"rangeMeters": 0, "cooldownSeconds": 20}, "call": {"rangeMeters": 0, "cooldownSeconds": 15}, "detach": {"rangeMeters": 0, "cooldownSeconds": 60}}
+   }
+  },
+  "reasons": {"disabled": "Le camp des créatures n’est pas ouvert dans cette salle.", "full": "Le camp des créatures est complet.", "min-hunters": "Il faut au moins un chasseur dans la salle.", "already": "Tu diriges déjà une créature.",
+   "taken": "Cette créature est déjà dirigée.", "unavailable": "Cette créature ne peut pas être dirigée.", "no-queen": "La reine ne peut pas être dirigée.", "too-soon": "Attends avant de redemander.",
+   "dead": "Ta créature est morte.", "released": "Tu as rendu la créature.", "left": "Le joueur a quitté la salle.", "host-changed": "L’hôte de la salle a changé."}
+ },
+ "chronology": {
+  "note": "trois places dans la chronologie (réponse 46) : (a) mode à part lancé depuis le menu, sans effet sur la campagne ; (b) arrivé une seule fois dans la campagne, entrée datée de la Bible (docs/campagne/ISLES_INFESTATION_20261213.md) ; (c) événement rare en chasse libre : au plus un tirage par nuit, chancePerNight, après minWorldDays jours de chasse et cooldownDays depuis le dernier, à partir de minReputation, jamais pendant une mission, un cordon ou en salle, jamais sur une île exclue ; il reste un foyer (une capsule, peu d'œufs, pas de défaite par la résine).",
+  "standalone": {"menuId": "infestation", "label": "Infestation", "summary": "Rite du clan : un engin semeur dépose ses œufs sur une île au choix. Suis-le, purge tout ce qui en naît.", "affectsCampaign": false},
+  "campaign": {
+   "flag": "isles-infestation-rite", "once": true, "bible": "docs/campagne/ISLES_INFESTATION_20261213.md",
+   "date": {"era": "présent fixe (années 2020)", "label": "Nuit du Semis", "month": 12, "day": 13, "year": null},
+   "requires": {"rank": "blooded"}, "rankOrder": ["young-blood", "blooded", "elite", "elder"],
+   "summary": "Le clan a tenu une fois le rite du Semis sur l’archipel. L’île a été purgée ; les humains ont parlé d’une épizootie."
+  },
+  "freeHunt": {
+   "enabled": true, "id": "foyer", "label": "Foyer d’infestation",
+   "chancePerNight": 0.03, "minWorldDays": 20, "cooldownDays": 30, "minReputation": 3,
+   "nightHours": [22, 4],
+   "excludedIslands": ["grayhaven"],
+   "blockedBy": ["mission", "cordon", "room", "boss"],
+   "scale": {"capsules": 1, "eggs": 3, "seederRuns": 1, "resinDefeat": false},
+   "announce": "Un engin du clan a touché terre cette nuit. Quelque chose a éclos."
+  }
+ }
+}
