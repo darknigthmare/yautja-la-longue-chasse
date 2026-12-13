@@ -324,6 +324,78 @@ async function terrain() {
   step('marées sur la côte', {site: coast.id, shore, tides});
 }
 
+/** Nature (point 4) : la flore par étages de Hollowpine, le parcellaire de Harvest Flats, la plongée au large de Calder. */
+async function nature() {
+  // Two slopes of Hollowpine: the hill belt of broadleaves, then the pines of the subalpine belt.
+  const wood = site('2.1');
+  const slope = (from, to) => hook((isles, at) => {
+    for (let r = 100; r < 9000; r += 40) for (let a = 0; a < 48; a++) {
+      const px = at.x + r * Math.cos(a / 48 * 2 * Math.PI), pz = at.z + r * Math.sin(a / 48 * 2 * Math.PI), here = isles.ground(px, pz);
+      if (!here || here.height < at.from || here.height > at.to || ['pine', 'tree'].includes(here.kind)) continue;
+      const count = {tree: 0, pine: 0};
+      for (let dz = -20; dz <= 20; dz += 4) for (let dx = -20; dx <= 20; dx += 4) { const k = isles.ground(px + dx, pz + dz)?.kind; if (k in count) count[k]++; }
+      if (count.tree + count.pine >= 14) return {x: px, z: pz, height: here.height, ...count};
+    }
+    return null;
+  }, {x: wood.x, z: wood.z, from, to});
+  const belts = {};
+  for (const [name, from, to] of [['collineen', 60, 240], ['subalpin', 700, 950]]) {
+    const spot = await slope(from, to);
+    assert.ok(spot, 'une pente boisée entre ' + from + ' et ' + to + ' m');
+    await travel(spot.x, spot.z, 4000);
+    await hook((isles, at) => { isles.place(at.x, at.z); isles.setHour(11); isles.calm(); }, spot);
+    await page.waitForTimeout(2500);
+    await cleanShot('nature-01-flore-' + name);
+    belts[name] = spot;
+  }
+  assert.ok(belts.collineen.tree > belts.collineen.pine && belts.subalpin.pine > belts.subalpin.tree, 'feuillus en bas, pins en haut : ' + JSON.stringify(belts));
+  step('flore par étages', belts);
+  // Harvest Flats: fields, lanes and fences of the sections.
+  const flats = site('2.7');
+  const field = await hook((isles, at) => {
+    for (let r = 0; r < 1200; r += 20) for (let a = 0; a < 24; a++) {
+      const px = at.x + r * Math.cos(a / 24 * 2 * Math.PI), pz = at.z + r * Math.sin(a / 24 * 2 * Math.PI), kinds = {};
+      for (let dz = -30; dz <= 30; dz += 3) for (let dx = -30; dx <= 30; dx += 3) { const k = isles.ground(px + dx, pz + dz)?.kind; kinds[k] = (kinds[k] ?? 0) + 1; }
+      if ((kinds.crop ?? 0) > 60 && (kinds.wall ?? 0) > 3 && (kinds.mud ?? 0) > 40) return {x: px, z: pz, kinds};
+    }
+    return null;
+  }, {x: flats.x, z: flats.z});
+  assert.ok(field, 'des champs clos près de Harvest Flats');
+  await travel(field.x, field.z, 4000);
+  await hook((isles, at) => { isles.place(at.x, at.z); isles.setHour(11); isles.calm(); }, field);
+  await page.waitForTimeout(2500);
+  await cleanShot('nature-02-parcelles-harvest-flats');
+  step('cultures et parcelles', field);
+  // A dive off Calder: out to sea until the bed lies 5 m down or more, then Space held.
+  const calder = site('4.13');
+  const sea = await hook((isles, at) => {
+    for (let r = 200; r < 6000; r += 20) for (let a = 0; a < 32; a++) {
+      const px = at.x + r * Math.cos(a / 32 * 2 * Math.PI), pz = at.z + r * Math.sin(a / 32 * 2 * Math.PI), bed = isles.seabed(px, pz);
+      if (bed?.kind === 'water' && bed.depth > 5 && bed.depth < 9) return {x: px, z: pz, ...bed};
+    }
+    return null;
+  }, {x: calder.x, z: calder.z});
+  assert.ok(sea, 'une eau de 5 à 9 m au large de Calder');
+  await travel(sea.x, sea.z, 4000);
+  await hook((isles, at) => { isles.place(at.x, at.z, 0); isles.setHour(12); isles.calm(); }, sea);
+  await page.waitForTimeout(1500);
+  await cleanShot('nature-03-nage-surface');
+  await page.keyboard.down('Space');
+  await page.waitForTimeout(6000);
+  const dive = await hook(isles => isles.dive());
+  await shot('nature-04-plongee-hud');
+  await cleanShot('nature-05-plongee');
+  await page.keyboard.up('Space');
+  assert.ok(dive.swimming && dive.depth > 2 && dive.reading, 'en plongée : ' + JSON.stringify(dive));
+  const line = await page.locator('[data-isles-dive]').first().textContent().catch(() => '');
+  assert.ok(/Plongée/.test(line ?? ''), 'la plongée sur l’interface : ' + line);
+  await page.waitForTimeout(5000);
+  const back = await hook(isles => isles.dive());
+  assert.ok(back.depth < 0.3, 'remonté : ' + JSON.stringify(back));
+  report.metrics.dive = {sea, dive, back, line};
+  step('plongée', {bed: sea.depth, floor: sea.floor, depth: dive.depth, line});
+}
+
 /** Colour of a sign, to find the camera turn that shows it: red cross of a hospital, blue of a police station, stone of a station clock tower. */
 const SIGN_TINTS = {'interieur-hopital-uptown': 'red', 'interieur-commissariat-downtown': 'blue', 'interieur-gare-centrale': 'beige'};
 /** Share of the screen in that colour (screenshot decoded in the page). */
@@ -408,6 +480,7 @@ try {
   if (wants('dedans')) await inside();
   if (wants('terrain')) await terrain();
   if (wants('facades')) await facades();
+  if (wants('nature')) await nature();
   report.errors = errors;
   assert.deepEqual(errors, [], 'aucune erreur de page');
 } finally {

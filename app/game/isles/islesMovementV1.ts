@@ -6,6 +6,8 @@ export interface IslesMovementTuningV1 {
   walkSpeed: number; runSpeed: number; swimSpeed: number; acceleration: number; gravity: number;
   jumpSpeed: number; stepHeight: number; climbSpeed: number; climbMaxHeight: number; climbPushDot: number;
   radius: number; bodyHeight: number; waterLevel: number; swimDepth: number; climbable: string[];
+  /** Speed of a dive down and back up (metres per second; ISLES-VIE-B). */
+  diveSpeed?: number;
 }
 export interface IslesCloakTuningV1 {
   capacity: number; drainPerSecond: number; runDrainPerSecond: number; regenPerSecond: number;
@@ -30,10 +32,14 @@ export interface IslesActorV1 {
   revealSeconds: number;
   /** Live-only ballistic leap, never part of IslesProfileV1. */
   leapFlight?: {x:number;z:number;speed:number};
+  /** Live-only depth of a dive under the swimming level (metres; ISLES-VIE-B), never part of IslesProfileV1. */
+  diveDepth?: number;
 }
 
 /** World-space movement intent (|move| ≤ 1); `jump` and `cloak` are presses of this step. */
-export interface IslesMoveInputV1 { moveX: number; moveZ: number; run: boolean; jump: boolean; cloak: boolean; leap?: {speed:number;up:number}; dodgeSpeed?:number }
+export interface IslesMoveInputV1 { moveX: number; moveZ: number; run: boolean; jump: boolean; cloak: boolean; leap?: {speed:number;up:number}; dodgeSpeed?:number;
+  /** Held to dive while swimming (Space); released, the hunter rises back. `diveFloor` is the lowest y the dive reaches (the sea bed). */
+  dive?: boolean; diveFloor?: number }
 
 export type IslesMoveEventV1 = "jump" | "land" | "climb-start" | "climb-end" | "swim" | "cloak-on" | "cloak-off" | "revealed";
 
@@ -136,7 +142,14 @@ export function stepIslesActorV1(previous: IslesActorV1, input: IslesMoveInputV1
 
   if (!a.climbing) {
     const print = footprintV1(map, a.x, a.z, m.radius);
-    const floor = print.allDeep ? m.waterLevel - m.swimDepth : print.top;
+    // A dive (ISLES-VIE-B): Space held while swimming goes down towards the bed, released it comes back up.
+    const surface = m.waterLevel - m.swimDepth, diveRate = (m.diveSpeed ?? 1.6) * dt;
+    let dive = a.diveDepth ?? 0;
+    if (!print.allDeep) dive = 0;
+    else if (a.swimming && input.dive && input.diveFloor !== undefined) dive = Math.min(Math.max(0, surface - input.diveFloor), dive + diveRate);
+    else dive = Math.max(0, dive - diveRate * 1.5);
+    if (dive > 0 || a.diveDepth !== undefined) a.diveDepth = dive;
+    const floor = print.allDeep ? surface - dive : print.top;
     if (input.jump && a.grounded && !a.swimming) { a.vy = m.jumpSpeed; a.grounded = false; events.push("jump"); }
     if (a.grounded && floor > a.y && floor <= a.y + m.stepHeight) a.y = floor;
     a.vy -= m.gravity * dt;
@@ -149,7 +162,7 @@ export function stepIslesActorV1(previous: IslesActorV1, input: IslesMoveInputV1
       a.grounded = false;
     }
     const wasSwimming = a.swimming;
-    a.swimming = print.allDeep && a.y <= m.waterLevel - m.swimDepth + 0.05;
+    a.swimming = print.allDeep && a.y <= surface + 0.05;
     a.wading = !a.swimming && isWetV1(print.centerKind) && a.y <= m.waterLevel;
     if (a.swimming && !wasSwimming) events.push("swim");
   }

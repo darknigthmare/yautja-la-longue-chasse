@@ -81,6 +81,8 @@ import {createArchipelagoWorldV1, type IslesArchipelagoSourceV1, type IslesArchi
 import livingJson from "./data/islesLivingWorldV1.json";
 import natureJson from "./data/islesTerrainNatureV1.json";
 import builtInteriorsJson from "./data/islesBuiltInteriorsV1.json";
+import {ISLES_VIE_DIVE_CLEARANCE_V1, islesVieDiveReadingV1, islesVieSeaCellV1} from "./isles/islesVieSeaV1";
+import type {IslesTerrainSeaCellV1, IslesTerrainSeabedRulesV1} from "./isles/islesTerrainSeabedV1";
 import {islesTerrainTideBoundsV1, islesTerrainTideStateV1, type IslesTerrainTideRulesV1} from "./isles/islesTerrainTidesV1";
 import type {IslesPropFacingRulesV1} from "./isles/islesPropsV1";
 import livingLookJson from "./data/islesLivingLookV1.json";
@@ -262,6 +264,8 @@ interface HudV1 {
   aiming:boolean;
   fps: number;
   actor: Pick<IslesActorV1, "cloaked" | "cloakEnergy" | "climbing" | "swimming" | "wading" | "running" | "y">;
+  /** The dive under way (ISLES-VIE-B): depth, bed, floor, light and visibility; null at the surface. */
+  dive?: ReturnType<typeof islesVieDiveReadingV1> | null;
   rotation: number;
   zoom: number;
   thermal: boolean;
@@ -465,7 +469,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     if (!canvas || !labelLayer) return;
     let world: FreeHuntWorldV1 | null = null;
     if (kind === "free") world = generateIslesWorldV1(verdantWorldJson as unknown as IslesWorldSourceV1, tuningJson.tileMeters);
-    const archipelago: IslesArchipelagoWorldV1 | null = kind === "world" ? createArchipelagoWorldV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, 900, livingJson as unknown as IslesLivingSourceV1,
+    const archipelago: IslesArchipelagoWorldV1 | null = kind === "world" ? createArchipelagoWorldV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, 900,
+      // Vegetation belts and field systems of islesTerrainNatureV1.json (ISLES-VIE-B).
+      {...livingJson, floraBelts: natureJson.flora, farmland: natureJson.farmland} as unknown as IslesLivingSourceV1,
       islesUndergroundPlacesV1()) : null;
     const map = archipelago?.map ?? world?.map ?? parseIslesMapV1((kind === "reverse" ? REVERSE_MAP_SOURCES[reverseDef.mapData] : testMapJson) as unknown as IslesMapSourceV1, tuningJson.tileMeters);
     queueMicrotask(() => setMapExtent({x: map.width * map.tileMeters, z: (archipelago?.surfaceDepth ?? map.depth) * map.tileMeters}));
@@ -1135,6 +1141,23 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
 
     const held = (...codes: string[]) => codes.some(code => keys.has(code));
     const once = (code: string) => pressed.has(code);
+    // The sea bed under the hunter (islesVieSeaV1), kept per tile: the dive goes down to it and the HUD reads it.
+    const seabedRules = natureJson.seabed as unknown as IslesTerrainSeabedRulesV1, seaCells = new Map<number, IslesTerrainSeaCellV1>();
+    const seaCellUnder = (x: number, z: number): IslesTerrainSeaCellV1 | null => {
+      if (!archipelago) return null;
+      const [tx, tz] = tileAtV1(map, x, z), key = tz * map.width + tx;
+      let cell = seaCells.get(key);
+      if (!cell) {
+        if (seaCells.size > 4096) seaCells.clear();
+        cell = islesVieSeaCellV1(seabedRules, (a, b) => archipelago.tileAt(a, b), tx, tz, map.tileMeters, (archipelagoJson as {scale: number}).scale);
+        seaCells.set(key, cell);
+      }
+      return cell;
+    };
+    const diveReading = () => {
+      const depth = actor.diveDepth ?? 0, cell = actor.swimming && depth > 0.2 ? seaCellUnder(actor.x, actor.z) : null;
+      return cell ? islesVieDiveReadingV1(seabedRules, cell, Math.max(0, -actor.y), worldHour() % 24) : null;
+    };
     const moveInput = () => {
       const fps=fpsControl.mode!=="isometric";
       const ix = (held("KeyD",...(fps?[]:["ArrowRight"])) ? 1 : 0) - (held("KeyA",...(fps?[]:["ArrowLeft"])) ? 1 : 0);
@@ -1143,7 +1166,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(fps)lookFps(((held("ArrowRight")?1:0)-(held("ArrowLeft")?1:0))*SIM_DT*1.6,((held("ArrowUp")?1:0)-(held("ArrowDown")?1:0))*SIM_DT*1.3);
       const move = fps?islesFirstPersonMoveV1(ix/length,iy/length,fpsControl.yaw):screenToWorldMoveV1(ix / length, iy / length, viewBasisV1(rotation, cameraTuning));
       const fixed=fpsControl.mode==="fps-fixed";
-      return {moveX:fixed?0:move.x,moveZ:fixed?0:move.z,run:!fixed&&held("ShiftLeft", "ShiftRight")&&equipment.stamina>0,jump:!fixed&&once("Space"),cloak:once("KeyC")} as IslesMoveInputV1;
+      // Space held while swimming dives towards the sea bed (ISLES-VIE-B); on land it is the jump alone.
+      const bed=actor.swimming?seaCellUnder(actor.x,actor.z):null;
+      return {moveX:fixed?0:move.x,moveZ:fixed?0:move.z,run:!fixed&&held("ShiftLeft", "ShiftRight")&&equipment.stamina>0,jump:!fixed&&once("Space"),cloak:once("KeyC"),
+        ...(bed?{dive:!fixed&&held("Space"),diveFloor:-bed.depth+ISLES_VIE_DIVE_CLEARANCE_V1}:{})} as IslesMoveInputV1;
     };
 
     const health=()=>match?match.yautja.health:free?free.player.health:living?living.health:armor.maxHealth;
@@ -2407,7 +2433,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       setHud({field:fieldView,support:{hound:support.hound?{id:support.hound.id,name:support.hound.name,health:support.hound.field.health,maxHealth:support.hound.field.maxHealth,
         order:houndOrdersV147(support.hound.field.aptitude).find(order=>order.id===support.hound!.field.order)?.label??"Revenir",dead:support.hound.field.dead,wounded:support.hound.field.wounded}:null,
         companions:support.companions.map(member=>({id:member.id,name:member.name,health:member.health,maxHealth:member.maxHealth,order:member.order,status:member.status})),message:support.message},aiming,fps, actor: {cloaked: actor.cloaked, cloakEnergy: actor.cloakEnergy, climbing: actor.climbing, swimming: actor.swimming,
-        wading: actor.wading, running: actor.running, y: actor.y}, rotation, zoom, thermal,vision,maskWorn,biomask:biomask.item?structuredClone(biomask.item.mask):null,
+        wading: actor.wading, running: actor.running, y: actor.y}, dive: diveReading(), rotation, zoom, thermal,vision,maskWorn,biomask:biomask.item?structuredClone(biomask.item.mask):null,
         biomaskElsewhere:biomask.item?.mask.location==="ground"&&biomask.item.world!==biomask.world,
         biomaskUnavailable:biomask.unavailable?biomask.message:null,stamina:equipment.stamina,maxStamina:equipment.maxStamina,
         weapon:selectedProducedArsenal(hunter.appearance,activeWeapon)?.label??WEAPON_BY_ID[activeWeapon].name,
@@ -2682,6 +2708,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         timing: (reset = false) => { const copy = {...timing}; if (reset) for (const key of Object.keys(timing)) delete timing[key]; return copy; }, rotation: () => rotation,
         archipelago: () => archipelago && {sites: archipelago.sites, cached: archipelago.cachedZones(), width: map.width, depth: archipelago.surfaceDepth},
         travel: (x: number, z: number) => travelRef.current(x, z),
+        // The sea bed under a point and the dive under way (ISLES-VIE-B recipe).
+        seabed: (x: number, z: number) => { const cell = seaCellUnder(x, z); return cell ? {depth: cell.depth, floor: cell.floor, zone: cell.zone, kind: archipelago?.tileAt(...tileAtV1(map, x, z)).kind ?? null} : null; },
+        dive: () => ({depth: actor.diveDepth ?? 0, y: actor.y, swimming: actor.swimming, reading: diveReading()}),
         // The faces and roof signs of the visited buildings (ISLES-VIE-B recipe).
         facades: () => facades.map(part => ({id: part.id, x: part.x, z: part.z, yaw: part.yaw, roof: part.roof})),
         fauna: () => living ? islesFaunaViewV1(living.fauna) : [],
@@ -2887,6 +2916,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       {hud.notice&&<p className={styles.motion} role="status">{hud.notice}</p>}
       <label>Camouflage{hud.actor.cloaked ? " actif" : ""}<meter min={0} max={cloak.capacity} value={hud.actor.cloakEnergy} /></label>
       <p className={styles.motion}>{hud.actor.climbing ? "Escalade" : hud.actor.swimming ? "Nage (camouflage impossible)" : hud.actor.wading ? "Dans l’eau (camouflage impossible)" : hud.actor.running ? "Course" : "Marche"} · hauteur {hud.actor.y.toFixed(1)} m</p>
+      {hud.dive ? <p className={styles.motion} data-isles-dive>Plongée · {hud.dive.depth.toFixed(1)} m sous la surface · fond à {hud.dive.bed.toFixed(1)} m ({hud.dive.zone}, {hud.dive.floor}) · lumière {Math.round(hud.dive.light * 100)} % · visibilité {Math.round(hud.dive.visibilityMeters)} m{hud.dive.wreck ? " · " + hud.dive.wreck : ""}</p> : null}
       {f ? <p className={styles.motion} data-isles-carried={f.carried.length}>Trophées portés : {f.carried.length ? f.carried.join(", ") : "aucun"}{f.lair ? "" : " · repaire à découvrir derrière les chutes"}</p> : null}
       {w ? <p className={styles.motion} data-isles-weather={w.weatherId}>{String(Math.floor(w.hour)).padStart(2, "0")} h {String(Math.floor(w.hour % 1 * 60)).padStart(2, "0")} · {w.night ? "nuit" : "jour"} · {w.weather}{w.tide ? " · " + w.tide : ""} · altitude {Math.round(w.altitude)} m</p> : null}
       {w?.events.length ? <p className={styles.motion} data-isles-events>En cours : {w.events.join(" · ")}</p> : null}
@@ -2991,7 +3021,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
         onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}
         onPointerCancel={()=>commandRef.current(code,false)} onLostPointerCapture={()=>commandRef.current(code,false)}>{label}</button>)}</div>
-      {presentation === "isometric" ? <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> visions · <kbd>O</kbd> masque · <kbd>N</kbd> scan · maintenir <kbd>B</kbd> bond · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> arme · <kbd>K</kbd> viser · <kbd>U</kbd> changer · <kbd>H</kbd> soin · <kbd>9</kbd>/<kbd>0</kbd> équipements · <kbd>P</kbd> parade · <kbd>Alt</kbd> esquive · <kbd>T</kbd> trophée · <kbd>I</kbd> terrain · <kbd>Q</kbd> escouade et techniques</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p> : <p className={styles.keys}>{presentation === "fps-fixed" ? "Poste fixe : flèches ou glissement pour viser ; une esquive quitte le poste." : "WASD : déplacement ; souris verrouillée, glissement ou flèches : regard."} · E : frappe · F : arme · U : changer · X : vision · O : masque · V : optique · Échap : pause</p>}
+      {presentation === "isometric" ? <p className={styles.keys}><kbd>ZQSD</kbd>/<kbd>WASD</kbd> se déplacer · <kbd>Maj</kbd> courir · <kbd>Espace</kbd> sauter (maintenu dans l’eau : plonger) · pousser contre une paroi : grimper · <kbd>C</kbd> camouflage · <kbd>X</kbd> visions · <kbd>O</kbd> masque · <kbd>N</kbd> scan · maintenir <kbd>B</kbd> bond · <kbd>R</kbd> tourner · <kbd>V</kbd>/molette zoom{kind !== "view" ? <> · <kbd>E</kbd> frapper · <kbd>F</kbd> arme · <kbd>K</kbd> viser · <kbd>U</kbd> changer · <kbd>H</kbd> soin · <kbd>9</kbd>/<kbd>0</kbd> équipements · <kbd>P</kbd> parade · <kbd>Alt</kbd> esquive · <kbd>T</kbd> trophée · <kbd>I</kbd> terrain · <kbd>Q</kbd> escouade et techniques</> : null}{kind === "free" ? <> · <kbd>G</kbd> interagir · <kbd>M</kbd> carte</> : null}{kind === "world" ? <> · <kbd>M</kbd> carte et voyage</> : null}</p> : <p className={styles.keys}>{presentation === "fps-fixed" ? "Poste fixe : flèches ou glissement pour viser ; une esquive quitte le poste." : "WASD : déplacement ; souris verrouillée, glissement ou flèches : regard."} · E : frappe · F : arme · U : changer · X : vision · O : masque · V : optique · Échap : pause</p>}
     </footer>
     <div className={styles.mapOverlay} hidden={!mapOpen} role="dialog" aria-label={kind === "world" ? "Carte de l’archipel" : "Carte de Verdant"} data-isles-map={mapOpen ? "open" : "closed"}>
       {kind === "world" ? <p className={styles.mapHint}><IslesHudGlyph icon="den-travel"/> Cliquez sur la carte pour poser le vaisseau au lieu le plus proche.</p> : null}

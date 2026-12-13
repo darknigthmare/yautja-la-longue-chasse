@@ -8,6 +8,8 @@ import {ISLES_FEATURE_HOLD_V1, ISLES_FEATURE_OVER_WATER_V1, ISLES_FEATURE_RADIUS
   type IslesFeatureKindV1, type IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
 export type {IslesWorldTileV1} from "./islesArchipelagoFeaturesV1";
 import {islesUndergroundAtV1, islesUndergroundBandTilesV1, islesUndergroundTileV1, type IslesUndergroundPlaceV1, type IslesUndergroundRegistryV1} from "./islesUndergroundV1";
+import {islesTerrainStratumMixV1, type IslesTerrainBeltV1, type IslesTerrainFloraRulesV1} from "./islesTerrainFloraV1";
+import {islesTerrainFarmPatternV1, islesTerrainParcelAtV1, islesTerrainParcelsV1, type IslesTerrainFarmPlanV1, type IslesTerrainFarmRulesV1} from "./islesTerrainFarmlandV1";
 import {ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
 
 /** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place, 4 carriageway left in the colour of the road (a village lane); the corner of a junction is pavement.
@@ -45,6 +47,10 @@ export interface IslesLivingSourceV1 {
   lines: {id: string; kind: string; loop: boolean; stops: string[]}[];
   /** Small props on open ground (islesPropsV1.ts). */
   props?: IslesPropRulesV1;
+  /** Vegetation belts by altitude (`flora` of islesTerrainNatureV1.json, ISLES-VIE-B): which trees and shrubs grow at a height. */
+  floraBelts?: IslesTerrainFloraRulesV1;
+  /** Field systems of the farm zones (`farmland` of islesTerrainNatureV1.json, ISLES-VIE-B): lanes, hedges, walls, crops. */
+  farmland?: IslesTerrainFarmRulesV1;
 }
 
 export interface IslesArchipelagoWorldV1 {
@@ -298,6 +304,38 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   const ground = (kind: IslesTileKindV1, height = 0): IslesWorldTileV1 => ({kind, height, base: height, ground: kind});
   const tree = (kind: TreeKind, under: IslesTileKindV1, base: number, tall = TREE_HEIGHT[kind]): IslesWorldTileV1 => ({kind, height: base + tall, base, ground: under});
   const step = living?.relief.terraceMeters ?? 3;
+  // Vegetation belts (ISLES-VIE-B): the species of a tree or a shrub slot follows the belt of its altitude.
+  const TREE_TILES = new Set<string>(["tree", "pine", "palm", "cactus", "deadtree"]);
+  const beltPick = (belt: IslesTerrainBeltV1, trees: boolean, roll: number): string | null => {
+    const flora = living?.floraBelts;
+    if (!flora) return null;
+    const entries = Object.entries(belt.plants).filter(([id]) => { const tile = flora.plants[id]?.tile; return tile !== undefined && (trees ? TREE_TILES.has(tile) : tile === "bush"); });
+    const total = entries.reduce((sum, [, weight]) => sum + weight, 0);
+    let left = roll * total;
+    for (const [id, weight] of entries) { left -= weight; if (left < 0) return flora.plants[id].tile; }
+    return entries.length ? flora.plants[entries[entries.length - 1][0]].tile : null;
+  };
+  // Farm zones (ISLES-VIE-B): a square of fields around the anchor, laid out once with the pattern of the zone.
+  const FARM_HALF_TILES = 300;
+  const farmPlans = new Map<string, IslesTerrainFarmPlanV1>();
+  const farmAt = (shape: Shape, tx: number, tz: number): {plan: IslesTerrainFarmPlanV1; lx: number; lz: number} | null => {
+    const rules = living?.farmland;
+    if (!rules) return null;
+    for (const anchor of shape.anchors) {
+      if (!rules.zones[anchor.zone.id]) continue;
+      const half = Math.min(FARM_HALF_TILES, Math.max(120, anchor.r));
+      if (Math.abs(tx - anchor.x) > half || Math.abs(tz - anchor.z) > half) continue;
+      let plan = farmPlans.get(anchor.zone.id);
+      if (!plan) {
+        plan = islesTerrainParcelsV1(rules, islesTerrainFarmPatternV1(rules, anchor.zone.id, shape.biome), 2 * half * tile, 2 * half * tile, Math.floor(hash2(anchor.x, anchor.z, seed + 151) * 1e9));
+        // A fence half a metre wide still takes its tile: the boundaries are drawn one tile wide at least.
+        plan = {...plan, boundaries: plan.boundaries.map(item => ({...item, width: Math.max(item.width, tile)}))};
+        farmPlans.set(anchor.zone.id, plan);
+      }
+      return {plan, lx: (tx - Math.round(anchor.x) + half + 0.5) * tile, lz: (tz - Math.round(anchor.z) + half + 0.5) * tile};
+    }
+    return null;
+  };
   const terrace = (metres: number) => metres < step ? 0 : Math.floor(metres / step) * step;
   const shallow = (base: number): IslesWorldTileV1 => ({kind: "ford", height: base - 0.35, base: base - 0.35, ground: "ford"});
   /** Lifts a built tile onto the terrace of its zone; open water does not exist in altitude, a mountain lake is waded. */
@@ -557,7 +595,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
         if (dM > 500 && fbm(tx / 520, tz / 520, seed + 71, 2) < 0.2 && relief < 6 && !road) return water;
         // Harvest Flats: fields in straight rows on the southern plain.
         const farm = shape.anchors.find(a => a.zone.id === "2.7");
-        if (farm && relief < 6 && Math.hypot(tx - farm.x, tz - farm.z) < 620 && fbm(tx / 70, tz / 70, seed + 101, 2) > 0.42) { trees = 0; bushes = tx % 6 < 4 ? 0.85 : 0; shrub = "crop"; land = "mud"; }
+        if (!living?.farmland && farm && relief < 6 && Math.hypot(tx - farm.x, tz - farm.z) < 620 && fbm(tx / 70, tz / 70, seed + 101, 2) > 0.42) { trees = 0; bushes = tx % 6 < 4 ? 0.85 : 0; shrub = "crop"; land = "mud"; }
         break;
       }
       case "toundra": land = "snow"; treeKind = "pine"; trees = 0.006; break;
@@ -651,8 +689,39 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     const top: IslesTileKindV1 = lines.snowLine !== null && height >= Math.max(lines.snowLine, 0) && (lines.snowLine > 0 || biome === "toundra") ? "snow"
       : lines.treeLine > 0 && height >= lines.treeLine ? "rock"
       : (biome === "désert" && height >= lines.peak * 0.5) || (biome === "savane" && height >= 30) ? "rock" : height >= 300 && biome === "méditerranéen" ? "rock" : land;
+    // Fields of a farm zone: lanes, hedges and walls between them, then the crop of each field.
+    const farmSpot = top === land && land !== "rock" && land !== "snow" ? farmAt(shape, tx, tz) : null;
+    if (farmSpot) {
+      const spot = islesTerrainParcelAtV1(farmSpot.plan, farmSpot.lx, farmSpot.lz);
+      if (spot.kind === "lane") return ground("mud", height);
+      if (spot.kind === "boundary") return spot.boundary === "hedge" ? {kind: "bush", height, base: height, ground: top}
+        : {kind: "wall", height: height + (spot.boundary === "wall" ? 0.9 : 0.6), base: height, ground: top};
+      if (spot.kind === "gate") return ground(top, height);
+      if (spot.kind === "field" && spot.field) {
+        const f = spot.field, rowsAlongX = f.width >= f.depth, row = rowsAlongX ? tz : tx;
+        switch (f.crop) {
+          case "prairie": case "pâture": return ground("grass", height);
+          case "jachère": return ground("savanna", height);
+          case "verger": case "olivier": return tx % 4 === 0 && tz % 4 === 0 ? tree("tree", "grass", height, 4.5) : ground("grass", height);
+          case "vigne": return row % 3 === 0 ? {kind: "bush", height, base: height, ground: "mud"} : ground("mud", height);
+          case "blé": case "avoine": return {kind: "crop", height, base: height, ground: "savanna"};
+          default: return row % 2 === 0 ? {kind: "crop", height, base: height, ground: "mud"} : ground("mud", height);
+        }
+      }
+    }
     if (biome === "tropical" || biome === "jungle") { if (dM < 90 && r < 0.07) return tree("palm", "sand", height); }
     const wooded = top !== "rock" && top !== "lava" && (top !== "snow" || biome === "toundra");
+    // The belt of the altitude chooses the species of the slot; a belt without trees (alpine, heath) gives a shrub or bare ground.
+    if (living?.floraBelts && wooded && r < trees + bushes) {
+      const belt = islesTerrainStratumMixV1(living.floraBelts, biome, height, lines, 40, hash2(tx + 3, tz - 7, seed + 131));
+      const species = beltPick(belt, r < trees, hash2(tz, tx, seed + 137));
+      if (r < trees && species) {
+        const vary = hash2(tz, tx, seed + 109), kind = species as TreeKind;
+        return tree(kind, top, height, vary < giants ? 30 + Math.round(vary / giants * 5) * 3 : Math.round(TREE_HEIGHT[kind] * (0.8 + 0.7 * vary) * 2) / 2);
+      }
+      const shrubby = shrub === "bush" ? beltPick(belt, false, hash2(tz + 5, tx, seed + 139)) : shrub;
+      return shrubby && top !== "snow" ? {kind: shrubby as IslesTileKindV1, height, base: height, ground: top} : ground(top, height);
+    }
     if (wooded && r < trees) {
       // Trees differ in height; a few giants of the canopy stand far above the jungle.
       const vary = hash2(tz, tx, seed + 109);

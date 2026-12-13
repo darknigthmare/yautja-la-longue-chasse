@@ -35,6 +35,10 @@ import undergroundLook from "../data/islesUndergroundLookV1.json";
 import ambientJson from "../data/islesAmbientV1.json";
 import {islesZoneLodV1, type IslesLodRulesV1} from "./islesAmbientV1";
 import terrainLook from "../data/islesTerrainLookV1.json";
+import natureData from "../data/islesTerrainNatureV1.json";
+import archipelagoData from "../data/islesArchipelagoV1.json";
+import {ISLES_VIE_DRAWN_DEPTH_V1, ISLES_VIE_FLOOR_TILE_V1, islesVieSeaCellV1} from "./islesVieSeaV1";
+import type {IslesTerrainSeabedRulesV1} from "./islesTerrainSeabedV1";
 import {islesDoorSidesV1, type IslesDoorRulesV1} from "./islesDoorsV1";
 import {createIslesSurfaceV1, isOpenGroundV1, islesBareShareV1, islesCellHashV1, islesCoverCountV1, islesPatchNoiseV1, islesSteepnessV1, type IslesSurfaceV1, type IslesTerrainLookV1} from "./islesTerrainSurfaceV1";
 
@@ -521,10 +525,27 @@ function foreshoreOfV1(map: IslesMapV1, tx: number, tz: number, rules: NonNullab
   return null;
 }
 
+/** The sea bed under open water (islesVieSeaV1, ISLES-VIE-B): its depth, capped to what the scene draws, and the
+ * tile kind of its floor (sand, rock, mud, seagrass, kelp, reef). One reading per block of 4 × 4 tiles, kept. */
+const SEABED = natureData.seabed as unknown as IslesTerrainSeabedRulesV1, SEA_SCALE = (archipelagoData as {scale: number}).scale;
+const seaBeds = new Map<number, {kind: IslesTileKindV1; top: number}>();
+function seaBedOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKindV1; top: number} {
+  const bx = tx >> 2, bz = tz >> 2, key = bz * 1048576 + bx;
+  let bed = seaBeds.get(key);
+  if (!bed) {
+    if (seaBeds.size > 60000) seaBeds.clear();
+    const cell = islesVieSeaCellV1(SEABED, (x, z) => map.sample!(x, z) as {kind: string}, bx * 4 + 2, bz * 4 + 2, map.tileMeters, SEA_SCALE);
+    bed = {kind: (ISLES_VIE_FLOOR_TILE_V1[cell.floor] ?? "sand") as IslesTileKindV1, top: -Math.min(ISLES_VIE_DRAWN_DEPTH_V1, Math.max(1.2, cell.depth))};
+    seaBeds.set(key, bed);
+  }
+  return bed;
+}
+
 function groundOfV1(map: IslesMapV1, tx: number, tz: number): {kind: IslesTileKindV1; top: number; grounded?: boolean} {
   if (map.sample && tx >= 0 && tz >= 0 && tx < map.width && tz < map.depth) {
     const t = map.sample(tx, tz) as {kind: IslesTileKindV1; height: number; base?: number; ground?: IslesTileKindV1};
     if (t.kind === "water" && LOOK.foreshore) { const shore = foreshoreOfV1(map, tx, tz, LOOK.foreshore); if (shore) return shore; }
+    if (t.kind === "water" && map.id === "isles-archipelago-v1") return seaBedOfV1(map, tx, tz);
     return isTreeKindV1(t.kind) || isShrubKindV1(t.kind) || t.kind === "crate" ? {kind: t.ground ?? "grass", top: t.base ?? 0, grounded: true} : {kind: t.kind, top: t.height};
   }
   const kind = kindAtV1(map, tx, tz);
