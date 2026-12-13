@@ -3,9 +3,9 @@
   "source": "Mode « Infestation » de The Isles, décisions du propriétaire du 13 décembre 2026 (chantier 3, réponses 1, 15, 20 à 23, 40 et 45) : une forme par espèce d’hôte, générée par le code ; héritage du déplacement, des attaques, des sens, du rythme et du comportement de groupe ; forme née d’un Yautja : boss rare, une seule à la fois ; bestiaire et crâne par forme. Canon visuel : docs/campagne/xeno-prime/README.md, section 2 (chitine noire, cuivre humide, cyan discret, ambre ; calices, membranes, nerfs, couronne ajourée). Créations originales du projet.",
   "note": "Aucune table par espèce : `planRules` choisit le gabarit (première règle vraie), `featureRules` puis `traitRules` ajoutent les traits (toutes les règles vraies, dans l’ordre). Une règle lit les données de l’hôte (classe, tempérament, habitat, silhouette, modèle, mots de l’identifiant et du libellé). `overrides` : surcharges par hôte, à n’utiliser qu’en dernier recours.",
   "parasite": {
-    "lengthMeters": 0.6,
+    "lengthMeters": 0.5,
     "smallerFactor": 2,
-    "note": "un hôte dont le corps est `smallerFactor` fois plus petit que le parasite (ici moins de 0,30 m) n’est pas pris"
+    "note": "un hôte dont le corps est `smallerFactor` fois plus petit que le parasite (ici moins de 0,25 m) n’est pas pris"
   },
   "exclusions": {
     "classes": ["insecte", "insectes", "arachnide"],
@@ -408,7 +408,7 @@
   },
   "standard": {
     "oeuf": {"label": "Calice noir", "role": "œuf", "meters": 0.75, "text": "Un calice de chitine fermé par quatre membranes. Il s’ouvre quand un corps chaud passe à quelques mètres ; le masque le repère avant qu’il ne s’ouvre."},
-    "parasite": {"label": "Greffon", "role": "parasite", "meters": 0.6, "text": "Un voile à huit filaments qui bondit sur un hôte vivant et y dépose une souche. Il ne prend ni les insectes, ni ce qui est bien plus petit que lui."},
+    "parasite": {"label": "Greffon", "role": "parasite", "meters": 0.5, "text": "Un voile à huit filaments qui bondit sur un hôte vivant et y dépose une souche. Il ne prend ni les insectes, ni ce qui est bien plus petit que lui."},
     "larve": {"label": "Fouisseuse", "role": "larve", "meters": 0.5, "text": "La souche sortie de l’hôte : un ver annelé qui fuit la lumière, se cache et mue en une ou deux minutes."},
     "ouvrier": {"label": "Bâtisseur", "role": "ouvrier", "meters": 1.7, "text": "Il étire la résine et les filaments de la ruche, colle les hôtes aux murs et ne se bat que s’il est acculé."},
     "guerrier": {"label": "Garde de couronne", "role": "guerrier", "meters": 2.2, "text": "Il défend la ruche et ramène des hôtes. Sa couronne ajourée et ses bras-faux le font reconnaître de loin."},

@@ -63,7 +63,9 @@ test('une forme par hôte éligible, toutes distinctes', () => {
 });
 
 test('les exclusions tiennent : insectes, trop petits, enfants, inconnus', () => {
-  for (const id of ['rat', 'ecureuil', 'crabe', 'pigeon', 'macareux', 'chauve-souris']) {
+  // Parasite 0,5 m : seul un corps de moins de 0,25 m est écarté ; le rat (0,28 m) devient un hôte.
+  for (const id of ['rat', 'ecureuil', 'crabe', 'pigeon', 'macareux']) assert.equal(F.islesInfestationDnaEligibilityV1(id, CONTEXT).eligible, true, id + ' n’est pas deux fois plus petit que le parasite');
+  for (const id of ['chauve-souris']) {
     assert.deepEqual([F.islesInfestationDnaEligibilityV1(id, CONTEXT).reason, F.islesInfestationDnaFormV1(id, CONTEXT)], ['trop-petit', null], id);
     assert.ok(F.islesInfestationDnaHostV1(id, CONTEXT).length < MIN_HOST, id + ' est deux fois plus petit que le parasite');
   }
