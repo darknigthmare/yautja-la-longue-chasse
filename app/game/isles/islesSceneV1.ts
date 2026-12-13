@@ -722,7 +722,15 @@ function buildCreature(uniforms: Uniforms, shape: NonNullable<IslesAnimalLookV1[
   const legs = (wide: number, front: number, back: number, tall: number, thick: number) => {
     for (const x of [-wide, wide]) for (const z of [front, back]) add(thick, tall, thick, x, tall / 2, z);
   };
-  if (shape.kind === "bird") {
+  if (shape.parts?.length) {
+    // A species of the ecosystem: its own boxes, one material per colour.
+    const paints = new Map<string, MeshLambertMaterial>();
+    for (const part of shape.parts) {
+      let paint = paints.get(part.color);
+      if (!paint) { paint = lambert(part.color, uniforms, true); paints.set(part.color, paint); }
+      add(part.size[0], part.size[1], part.size[2], part.at[0], part.at[1], part.at[2], 0, paint);
+    }
+  } else if (shape.kind === "bird") {
     const body = L * 0.3;
     add(L * 0.09, L * 0.08, body, 0, L * 0.08, 0); add(L * 0.06, L * 0.06, L * 0.08, 0, L * 0.11, body * 0.6);
     add(L * 0.46, L * 0.015, L * 0.16, -L * 0.26, L * 0.12, 0, -0.22); add(L * 0.46, L * 0.015, L * 0.16, L * 0.26, L * 0.12, 0, 0.22);
@@ -851,6 +859,8 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   interface ZoneV1 { objects: Mesh[]; triangles: number; instances: number; lod: 0 | 1; loadedTriangles: number; lights: Mesh[]; beams: Mesh[]; resources: IslesResourceScopeV270 }
   // Night: lit windows, lamp heads and lighthouse beams, shown when the night factor passes `lightsOn`.
   const doorMaterial = lambert(DOORS.color, uniforms), doorFrameMaterial = lambert(DOORS.frameColor, uniforms);
+  // Held by the scene: a far travel releases every zone with doors at once, and the next town must find them alive (QA ISLES-VIE-B).
+  sharedResources.material(doorMaterial); sharedResources.material(doorFrameMaterial);
   const windowMaterial = new MeshBasicMaterial({color: NIGHT.windowColor}), lampMaterial = new MeshBasicMaterial({color: NIGHT.lampColor});
   // Soft-edged pool: a radial alpha falloff (generated, no file) on the disc, bright under the lamp and fading to nothing.
   const poolSize = 64, poolPixels = new Uint8Array(poolSize * poolSize * 4);

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "story": "ISLES-VIE-B",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (logiciel)",
+  "steps": [
+    {
+      "step": "archipel ouvert",
+      "sites": 102
+    },
+    {
+      "step": "espèces nouvelles rencontrées",
+      "count": 30,
+      "roles": {
+        "adulte": 289,
+        "mère": 72,
+        "jeune": 106
+      }
+    },
+    {
+      "step": "aucun prédateur en chasse rencontré pendant la tournée"
+    },
+    {
+      "step": "pistes laissées par les animaux",
+      "tracks": 9
+    }
+  ],
+  "captures": [
+    {
+      "file": "faune-01-tallgrass-babouin.png",
+      "sha256": "1dfb9e25b36cd4999b78be3a989e49514b66b92f6adfaa7400d753c0c15f358e"
+    },
+    {
+      "file": "faune-02-tallgrass-girafe.png",
+      "sha256": "a432a36aa5b5328b2ff97ae17f7d328366575f4474dbbeab02e65d4640d783a0"
+    },
+    {
+      "file": "faune-03-tallgrass-souris.png",
+      "sha256": "711e5c6e8bbabc6bcc704b323aa84a42504f870106f913458a48bd2c82ca96f8"
+    },
+    {
+      "file": "faune-04-verdant-lezard.png",
+      "sha256": "70215a499a1ce601de169c6b6e7f78d90e7437e8304d5fb1702aad54a4778160"
+    }
+  ],
+  "metrics": {
+    "fauna": {
+      "newSpeciesSeen": [
+        "babouin",
+        "marabout",
+        "souris",
+        "girafe",
+        "mangouste",
+        "mamba-noir",
+        "lezard",
+        "paresseux",
+        "fer-de-lance",
+        "ocelot",
+        "pecari",
+        "geocoucou",
+        "grand-duc",
+        "cochon",
+        "bison",
+        "cheval",
+        "lagopede",
+        "raton-laveur",
+        "lamantin",
+        "cerf-de-virginie",
+        "boeuf-musque",
+        "harfang",
+        "sterne-arctique",
+        "morue",
+        "ibis",
+        "fregate",
+        "roussette",
+        "requin-tigre",
+        "calmar",
+        "poule"
+      ],
+      "roles": {
+        "adulte": 289,
+        "mère": 72,
+        "jeune": 106
+      }
+    },
+    "tracks": {
+      "count": 9,
+      "days": 23
+    }
+  },
+  "errors": []
+}

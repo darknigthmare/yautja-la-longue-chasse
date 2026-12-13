@@ -40,18 +40,18 @@ test('all reviewed native families have unique, stable Reserve profile identitie
     [source, profiles.filter(profile => profile.source === source).length]));
   assert.deepEqual(counts, { 'hunt-ecology-v8': 207, 'hunt-legacy-v7': 30, 'hunt-base': 7,
     'homeworld-life-v229': 135, 'homeworld-hunt-v242': 40,
-    'isles-fauna-v1': 77, 'isles-people-v1': 62, 'isles-verdant-v1': 10, 'isles-named-v1': 15,
+    'isles-fauna-v1': 162, 'isles-people-v1': 62, 'isles-verdant-v1': 10, 'isles-named-v1': 15,
     'war-unit-v6': 30, 'war-fauna-v239': 1, 'legacy-reserve-v66': 160, 'legacy-reserve-generic-v2': 4,
     'amengi-native-v1': 20 });
-  assert.equal(profiles.length, 798);
+  assert.equal(profiles.length, 883);
   assert.deepEqual(Object.fromEntries(['eligible', 'requires-combat-proof', 'excluded'].map(eligibility =>
     [eligibility, profiles.filter(profile => profile.eligibility === eligibility).length])),
-  { eligible: 516, 'requires-combat-proof': 6, excluded: 276 });
+  { eligible: 601, 'requires-combat-proof': 6, excluded: 276 });
   const selectable = profiles.filter(profile => ['eligible', 'requires-combat-proof'].includes(profile.eligibility));
-  assert.equal(selectable.length, 522);
+  assert.equal(selectable.length, 607);
   assert.deepEqual(Object.fromEntries(['animal', 'flora', 'human', 'synthetic', 'yautja', 'alien'].map(bodyKind =>
     [bodyKind, selectable.filter(profile => profile.bodyKind === bodyKind).length])),
-  { animal: 328, flora: 56, human: 66, synthetic: 17, yautja: 49, alien: 6 });
+  { animal: 413, flora: 56, human: 66, synthetic: 17, yautja: 49, alien: 6 });
   assert.equal(new Set(profiles.map(profile => profile.reserveDefinitionId)).size, profiles.length);
   for (const profile of profiles) {
     assert.match(profile.reserveDefinitionId, /^source-[a-z0-9-]+$/);
@@ -67,8 +67,10 @@ test('all reviewed native families have unique, stable Reserve profile identitie
 });
 
 const nativeJson = name => JSON.parse(fs.readFileSync('app/game/data/' + name, 'utf8'));
-test('all 77 Isles animal types retain their native statistics, including harmless fleeing animals', () => {
-  const living = nativeJson('islesLivingWorldV1.json');
+test('all 162 Isles animal types (77 of the living world, 85 of the ecosystem) retain their native statistics, including harmless fleeing animals', () => {
+  const livingWorld = nativeJson('islesLivingWorldV1.json'), ecosystem = nativeJson('islesEcosystemV1.json');
+  const living = { ...livingWorld, species: { ...ecosystem.species, ...livingWorld.species } };
+  assert.equal(Object.keys(living.species).length, 162);
   const nativeProfile = modules.load('app/game/isles/islesFaunaV1.ts').islesFaunaProfileV1;
   const entries = profiles.filter(row => row.source === 'isles-fauna-v1');
   assert.deepEqual(entries.map(row => row.definitionId).sort(), Object.keys(living.species).sort());
@@ -93,7 +95,7 @@ test('all 77 Isles animal types retain their native statistics, including harmle
     assert.equal(policy({ ...value, unique: true }).admissible, false);
     assert.equal(policy({ ...value, mandatoryDeath: true }).admissible, false);
   }
-  assert.equal(harmless, 34);
+  assert.equal(harmless, 80);
 });
 
 test('Isles civilian, named and quest actors stay closed while authored armed generics and fauna remain eligible', () => {
