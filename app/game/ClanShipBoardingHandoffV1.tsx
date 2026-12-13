@@ -13,15 +13,16 @@ export type ClanShipBoardingHunterV1 = Pick<ShipBoardingV1Props, 'loadout' | 'in
  * enemy hull, or defending one's own ship. Covers the viewport and reports the
  * boarding's issue as a space-encounter outcome, exactly once per boarding.
  */
-export default function ClanShipBoardingHandoffV1({ battle, hunter, onConclude }: {
+export default function ClanShipBoardingHandoffV1({ battle, hunter, suspended, onConclude }: {
   battle: SpaceBattleBoardingResultV1;
+  suspended?: boolean;
   hunter: ClanShipBoardingHunterV1;
   onConclude(outcome: 'victory' | 'defeat' | 'retreat', dishonour: number): void;
 }) {
   const launch = spaceBattleBoardingToShipBoardingV1(battle);
   return <div data-clan-space-boarding={launch.direction}
     style={{ position: 'fixed', inset: 0, zIndex: 2147483000, overflow: 'auto', background: '#05080a' }}>
-    <ShipBoardingV1 {...launch} {...hunter}
+    <ShipBoardingV1 {...launch} {...hunter} suspended={suspended}
       onComplete={result => onConclude(shipBoardingToEncounterOutcomeV1(result), result.dishonour)}
       onExit={() => onConclude('retreat', 0)} />
   </div>;

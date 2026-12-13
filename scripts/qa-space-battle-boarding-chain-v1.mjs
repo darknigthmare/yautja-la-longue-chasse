@@ -13,7 +13,8 @@
  *  - Every input is a real Playwright keyboard event (or a click on a real button). No `pilotAssist`.
  *  - The script "sees" through React state: the battle simulation state and the hunt HUD snapshot
  *    (position, health, objective text, wristcomp contacts, rite glyph) are read from the fiber tree.
- *    It never writes to them. Level geometry comes from the same generators the game calls.
+ *    A read-only HuntCanvas QA observation also tracks physical return to the insertion airlock.
+ *    No actor or outcome is injected. Level geometry comes from the same generators the game calls.
  *  - Difficulty is the player's own setting (`save.settings.difficultyId`), default here: young-blood.
  *    Override with QA_DIFFICULTY=hunter|elite|elder.
  *
@@ -27,10 +28,10 @@ import { existsSync } from "node:fs";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve, sep, extname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRequire } from "node:module";
+import { chromium } from "playwright-core";
 import { build } from "esbuild";
+import { completeBoardingAttack } from "./helpers/clan-space-boarding.mjs";
 
-const { chromium } = createRequire(import.meta.url)("playwright");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicRoot = resolve(root, "public");
 const out = resolve(root, "production/qa/evidence/space-battle-boarding-chain-v1-20261205");
@@ -323,6 +324,7 @@ const huntShots = (shot, prefix) => ({
 async function chainScenario() {
   const { page, report, check, notAttempted, shot, close } = await session("chain");
   try {
+    await page.addInitScript(() => { window.__HUNT_QA_EXPOSE__ = true; });
     await page.goto(`http://127.0.0.1:${port}/?view=chain&kind=interception&seed=${battleSeed}&difficulty=${difficulty}`, { waitUntil: "domcontentloaded" });
     const table = page.locator("main[data-qa-status]");
     const pilot = page.locator('[data-clan-space-mode-choice="pilot"]');
@@ -363,11 +365,30 @@ async function chainScenario() {
     await page.locator('[data-ship-boarding-v1="hunt"] [data-hunt-native-x]').waitFor();
     await page.waitForTimeout(1500);
     const begin = page.getByRole("button", { name: "Commencer la chasse" });
-    if (await begin.isVisible().catch(() => false)) { await shot("08-boarding-opening", "Ouverture de la mission d’abordage"); await begin.click(); }
-    await page.waitForTimeout(1200);
+    const canvas = await handoff.locator("canvas.hunt-canvas").elementHandle();
+    await begin.waitFor({ timeout: 120000 });
+    await shot("08-boarding-opening", "Ouverture de la mission d’abordage");
+    await begin.click();
+    await page.waitForFunction(node => node.__huntQaState?.elapsed > 0, canvas);
+    await handoff.locator("[data-hunt-native-x]").focus();
     await shot("09-boarding-insertion", "Abordage : insertion dans la coque");
-    const hunt = await playHunt(page, level, { maxMs: huntMs, done: async () => (await page.locator('[data-ship-boarding-v1="debrief"]').count()) > 0, ...huntShots(shot, "10-boarding") });
+    // A successful attack pauses for a disposition before the physical return.
+    // Defence settles immediately on the defended hunter's deck.
+    const done = async () => (await handoff.locator('[data-ship-boarding-v1="decision"], [data-ship-boarding-v1="debrief"]').count()) > 0;
+    const hunt = await playHunt(page, level, { maxMs: huntMs, done, ...huntShots(shot, "10-boarding") });
     report.observed.boardingHunt = hunt;
+    if (hunt.ok && direction === "attack" && await handoff.locator('[data-ship-boarding-v1="decision"]').count()) {
+      const unchanged = async () => {
+        assert.equal(await table.getAttribute("data-qa-status"), "active");
+        assert.equal(await table.getAttribute("data-qa-piloting"), "true");
+        assert.equal(await page.evaluate(() => window.__chainQa.commands.length), 0,
+          "No order can be submitted before the boarding report is confirmed");
+      };
+      await shot("10-boarding-decision", "Passerelle tenue, sort de la coque à décider");
+      const { journey } = await completeBoardingAttack({ page, scene: handoff, canvas, unchanged });
+      report.observed.boardingReturn = journey;
+      check("the same canvas reaches the airlock before the report", journey.phases.some(item => item.phase === "return"));
+    } else await canvas.dispose();
     if (!hunt.ok) await shot("11-boarding-stopped", `Abordage arrêté : ${hunt.reason}`);
     const debriefOutcome = hunt.ok ? await page.locator("[data-ship-boarding-v1]").getAttribute("data-outcome") : null;
     const won = debriefOutcome === "captured" || debriefOutcome === "repelled";

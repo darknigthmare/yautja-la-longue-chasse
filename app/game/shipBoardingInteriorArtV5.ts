@@ -1,5 +1,17 @@
 import { SHIP_LEVEL_ART_V22 } from "./shipInteriorV22";
 import type { BoardingFixtureKindV5 } from "./systems/shipInteriorPlanV5";
+import type { TrackSurface, WorldClimbable, WorldPlatform } from "./systems/worldBlueprints";
+
+export type BoardingStructureV22 = TrackSurface | WorldPlatform | WorldClimbable;
+
+/** Preload and painting use the same physical material and support type.
+ * Chains, solid barriers and non-metal surfaces keep their own rendering. */
+export function shipBoardingStructureArtV22(target: BoardingStructureV22) {
+  if ("kind" in target) return target.kind === "ladder" ? SHIP_LEVEL_ART_V22.serviceLadder : null;
+  if (target.material !== "metal") return null;
+  if ("collision" in target) return target.collision === "one-way" ? SHIP_LEVEL_ART_V22.gantry : null;
+  return SHIP_LEVEL_ART_V22.floorEdge;
+}
 
 /**
  * Reuse existing measured ship-room kit (V22), plus original creature skull

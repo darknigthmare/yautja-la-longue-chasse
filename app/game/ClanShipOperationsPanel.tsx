@@ -136,7 +136,7 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
     {label ?? `Rejoindre : ${CLAN_SHIP_INTERIOR_ROOMS[target].label}`}
   </button>;
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.defaultPrevented || suspended) return;
+    if (event.defaultPrevented || suspended || piloting) return;
     if (event.key === 'Escape' && !event.repeat) { event.preventDefault(); event.stopPropagation(); onClose(); return; }
     if (event.key !== 'Tab') return;
     const buttons = Array.from(rootRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],[tabindex="0"]') ?? [])
@@ -146,7 +146,7 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
     else if (!event.shiftKey && document.activeElement === last && first) { event.preventDefault(); first.focus(); }
   };
   useEffect(() => {
-    if (suspended) return;
+    if (suspended || piloting) return;
     const onOrphanEscape = (event: globalThis.KeyboardEvent) => {
       if (event.key !== 'Escape' || event.repeat || event.defaultPrevented ||
           event.target !== document.body && event.target !== document.documentElement) return;
@@ -159,7 +159,7 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
     };
     document.addEventListener('keydown', onOrphanEscape, true);
     return () => document.removeEventListener('keydown', onOrphanEscape, true);
-  }, [onClose, suspended]);
+  }, [onClose, suspended, piloting]);
   const activeSection = activeContract && <article className={styles.activeContract} data-clan-active-contract={activeContract.id}>
     <span className={styles.eyebrow}>ORDRE EN COURS · {KINDS[activeContract.kind]}</span>
     <h3>{activeContract.name}</h3><p>{activeContract.briefing}</p>

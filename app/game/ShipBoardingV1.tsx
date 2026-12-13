@@ -50,6 +50,10 @@ export interface ShipBoardingV1Props {
   /** Compatibility with the authored-space caller; always the player hull. */
   personalShipId?: ShipId | null;
   reducedMotion?: boolean;
+  /** The owning screen may yield input to settings, a system dialog or a pause. */
+  suspended?: boolean;
+  /** A contract can require a prize even when a different departure is possible. */
+  contractBrief?: string;
   /** Only the actual HUNTER ship hull %, when handed off from piloted battle. */
   playerHullPercent?: number;
   /** Only physical, ready hunters confirmed aboard the player's actual ship.
@@ -186,16 +190,16 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   // One original procedural explosion cue synchronized with the CSS space vignette.
   // No extracted sound from films or licensed recordings.
   useEffect(() => {
-    if (phase !== "departure" || result?.shipFate !== "destroyed") return;
+    if (props.suspended || phase !== "departure" || result?.shipFate !== "destroyed") return;
     const timer = window.setTimeout(() => {
       if (!document.hidden) onSound?.("pod-detonate");
     }, 2800);
     return () => window.clearTimeout(timer);
-  }, [phase, result?.shipFate, onSound]);
+  }, [phase, result?.shipFate, onSound, props.suspended]);
 
   // HuntCanvas and the real-time escape own their gamepads; menu navigation
   // must not steal buttons or synthesize an exit during those phases.
-  useMenuGamepad(rootRef, phase !== "hunt" && phase !== "escape",
+  useMenuGamepad(rootRef, !props.suspended && phase !== "hunt" && phase !== "escape",
     "ship-boarding:" + phase + ":" + errors.length,
     () => { if (phase === "briefing" || errors.length > 0) onExit?.(); });
   const controls = useMemo(() => {
@@ -424,18 +428,18 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     setPhase("departure");
   }, [baseResult, effectiveApproach, departureChoice]);
   const report = () => {
-    if (reported.current || !result || nativeResultSaveError) return;
+    if (props.suspended || reported.current || !result || nativeResultSaveError) return;
     reported.current = true;
     onComplete(result);
   };
 
   // The same element path, key and frozen runtime props survive the decision
   // overlay and return HUD. Only an explicit resume mounts a restored instance.
-  const liveView = (overlay?: ReactNode) => <section ref={rootRef} className={styles.shell}
+  const liveView = (overlay?: ReactNode) => <section ref={rootRef} inert={props.suspended || undefined} className={styles.shell}
     data-gamepad-scene-v1="boarding" data-ship-boarding-v1={phase} data-boarding-native-v13={nativeEnabled}
     data-direction={direction} data-level-id={level.id} data-approach={effectiveApproach}>
     <div key="return-hud">{nativeEnabled && phase === "escape" && nativeSession?.escape &&
-      <ShipBoardingNativeHudV13 state={nativeSession.escape} checkpointError={checkpointError} paused={nativePaused} onInput={setNativeInput} />}</div>
+      <ShipBoardingNativeHudV13 state={nativeSession.escape} checkpointError={checkpointError} paused={nativePaused || !!props.suspended} onInput={setNativeInput} />}</div>
     <div key="live-canvas" className={styles.field} inert={phase === "decision" || nativeResumeError ? true : undefined}
       aria-hidden={phase === "decision" || nativeResumeError ? true : undefined}>
       <Suspense fallback={<p className={styles.loading} role="status">Ouverture du sas…</p>}>
@@ -445,7 +449,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           insertionPlan={crewPlanV6} insertionRunId={crewPlanV6?.team === "triad" ?
             nativeResume?.baseResult.boardingCrewWitnessV6?.runId ?? props.boardingRunIdV6 : undefined}
           {...runtime} nativeBoardingV13={nativeEnabled}
-          externallyPaused={nativeEnabled && phase === "decision" || nativeResumeError}
+          externallyPaused={nativeEnabled && phase === "decision" || nativeResumeError || !!props.suspended}
           resumeSnapshot={nativeSnapshot} resumeRetryCheckpoint={null}
           boardingReturnRequestV13={nativeRequest} boardingInputV13={nativeInput}
           onBoardingDecisionV13={nativeDecision} onBoardingStateV13={nativeState}
@@ -467,7 +471,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   </section>;
 
   if (errors.length > 0) {
-    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="invalid" data-direction={direction}>
+    return <section ref={rootRef} inert={props.suspended || undefined} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="invalid" data-direction={direction}>
       <div className={styles.plate}>
         <p className={styles.eyebrow}>Abordage impossible</p>
         <h2 className={styles.title}>Le plan des ponts est illisible</h2>
@@ -483,7 +487,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
 
   if (phase === "escape" && escape) {
     if (nativeEnabled) return liveView();
-    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="escape">
+    return <section ref={rootRef} inert={props.suspended || undefined} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="escape">
       <ShipBoardingEscapeV2 initial={escape} appearance={props.appearance} loadout={props.loadout}
         playerShipId={playerShipId}
         world={level.world} withdrawal={departureChoice === "withdraw"}
@@ -508,6 +512,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         <p className={styles.lead}>{baseResult.outcome === "withdrawn"
           ? "La chasse est interrompue. Retourne au sas depuis ta dernière position dans la coque. Aucun objectif, navire ou trophée de victoire ne sera revendiqué."
           : "Le maître du bord est défait. Les trophées appartiennent à la chasse, mais la coque, les captifs et les ressources restent des responsabilités distinctes. Ton vaisseau attend à son sas d'amarrage."}</p>
+        {props.contractBrief && baseResult.outcome !== "withdrawn" &&
+          <p className={styles.honorWarning} data-boarding-contract>{props.contractBrief}</p>}
         {baseResult.outcome === "withdrawn" && <button type="button"
           className={styles.primary} onClick={() => {
             const planned = prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach,
@@ -533,7 +539,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           </button>
         </div>}
         {baseResult.outcome === "captured" && <>
-        <h3>Sabotage : armer physiquement les machines</h3>
+        <h3>Sabotage à la console du bord</h3>
         <p>Il faut quitter ce sas, traverser jusqu’aux machines ou à la passerelle
           pour programmer le réacteur ou poser les charges sur place. Aucun compte à rebours
           n’est déclenché avant l’armement réel. Une fois la surcharge engagée, regagne
@@ -548,20 +554,20 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           chasse reste dans le rapport, quelle que soit l’approche choisie.</p>
         <div className={styles.actions}>
           <button type="button" className={styles.primary} onClick={sabotage} data-boarding-departure="sabotage">
-            Rejoindre les machines et préparer le sabotage
+            Rejoindre la console et préparer le sabotage
           </button>
         </div>
         </>}
       </div>
     </div>;
-    return nativeEnabled ? liveView(panel) : <section ref={rootRef} className={styles.shell}
+    return nativeEnabled ? liveView(panel) : <section ref={rootRef} inert={props.suspended || undefined} className={styles.shell}
       data-gamepad-scene-v1="boarding" data-ship-boarding-v1="decision" data-approach={effectiveApproach}>{panel}</section>;
   }
 
   if (phase === "departure" && result) {
     const destroyed = result.shipFate === "destroyed";
     const escaped = result.outcome !== "lost";
-    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding"
+    return <section ref={rootRef} inert={props.suspended || undefined} className={styles.shell} data-gamepad-scene-v1="boarding"
       data-ship-boarding-v1="departure" data-reduced-motion={props.reducedMotion === true} data-ship-fate={result.shipFate ?? "unknown"}>
       <div className={styles.plate}>
         <p className={styles.eyebrow}>Vue externe · désamarrage</p>
@@ -604,7 +610,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     const fate = result.shipFate === "destroyed" ? "Détruit" :
       result.shipFate === "spared" ? "Épargné" : result.shipFate === "prize" ? "Prise déclarée" :
       result.shipFate === "undetermined" ? "Non confirmé" : "Non consigné";
-    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding"
+    return <section ref={rootRef} inert={props.suspended || undefined} className={styles.shell} data-gamepad-scene-v1="boarding"
       data-ship-boarding-v1="debrief" data-direction={direction} data-outcome={result.outcome}>
       <div className={styles.plate}>
         <p className={styles.eyebrow}>Rapport de bord · {briefing.shipLabel}</p>
@@ -651,14 +657,14 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         <div className={styles.actions}>
           <button type="button" className={styles.primary} data-ship-boarding-continue onClick={report} autoFocus
             disabled={nativeResultSaveError}>
-            {direction === "defence" ? "Retourner au poste de commandement" : "Regagner la carte spatiale"}
+            {props.contractBrief || direction === "defence" ? "Retourner au poste de commandement" : "Regagner la carte spatiale"}
           </button>
         </div>
       </div>
     </section>;
   }
 
-  return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding"
+  return <section ref={rootRef} inert={props.suspended || undefined} className={styles.shell} data-gamepad-scene-v1="boarding"
     data-ship-boarding-v1="briefing" data-direction={direction} data-level-id={level.id}>
     <div className={styles.plate}>
       <header className={styles.header}>
@@ -667,6 +673,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         <p className={styles.subtitle}>{briefing.subtitle}</p>
       </header>
       <p className={styles.lead}>{briefing.text}</p>
+      {props.contractBrief && <p className={styles.subtitle} data-boarding-contract>{props.contractBrief}</p>}
       {nativeDurableV14 && <p className={styles.subtitle} data-boarding-continuity-v14>
         Cet abordage engage une seule rencontre. Tu peux suspendre le combat après confirmation de la sauvegarde,
         puis reprendre avec le même équipement et les mêmes blessures. Une mort définitive clôt cet abordage.

@@ -159,6 +159,12 @@ test("V16 failed or mismatched textures keep the actor visible, and carried art 
   assert.equal(embarked.calls.length, 0);
 });
 
+test("V16 the captive prompt names the interaction shared by keyboard, gamepad and touch", () => {
+  const recorder = contextRecorder();
+  r.drawBoardingCaptivesV16(recorder.context, scene({ ...actor(), status: "restrained" }), imageBank(), "ground");
+  assert.ok(recorder.calls.some(([method, label]) => method === "fillText" && label === "INTERAGIR POUR LIBÉRER"));
+});
+
 test("V16 console and valve art align with actual reducer approach points and survive disarm", () => {
   const decks = [{ kind: "airlock", startX: 0, width: 701 }, { kind: "engine-room", startX: 701, width: 903 },
     { kind: "exit-airlock", startX: 1604, width: 705 }].map(item => ({ ...item, label: item.kind }));
@@ -170,6 +176,8 @@ test("V16 console and valve art align with actual reducer approach points and su
   assert.equal(initial.find(item => item.kind === "hatch").x, value.insertion.origin.x);
   assert.equal(initial.filter(item => item.kind === "valve").length, 0);
   escape.sabotageArmed = true;
+  assert.equal(r.boardingMechanismsV16(value, decks).find(item => item.kind === "valve").label,
+    "ISOLER · MAINTENIR « INTERAGIR »");
   for (const breach of escape.breaches) {
     assert.ok(r.boardingMechanismsV16(value, decks).some(item => item.kind === "valve" && item.x === escape.distance - breach.from + 24));
   }

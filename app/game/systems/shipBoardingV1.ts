@@ -647,7 +647,24 @@ export function spaceBattleBoardingToShipBoardingV1(result: SpaceBattleBoardingI
   };
 }
 
-/** captured / repelled → "victory", lost → "defeat", withdrawn → "retreat". */
+/** A successful native departure must match the hull fate witnessed on the return leg. */
+export function validBoardingDepartureV1(result: ShipBoardingResultV1): boolean {
+  if (result.outcome === "captured") {
+    // Legacy V1 contacts record only the outcome. A native prize has both fields.
+    if (result.shipFate === undefined && result.returnedToAirlock === undefined) return true;
+    return result.shipFate === "prize" && result.returnedToAirlock === true &&
+      result.sabotageMethod === undefined && !result.reactorDisarmedV5 && !result.aftermathV9;
+  }
+  if (result.outcome !== "extracted" && result.outcome !== "destroyed") return true;
+  if (result.returnedToAirlock !== true || result.aftermathV9) return false;
+  if (result.outcome === "extracted") return result.shipFate === "spared" && result.sabotageMethod === undefined;
+  return result.shipFate === "destroyed" && !result.reactorDisarmedV5 &&
+    (result.sabotageMethod === "overload" || result.sabotageMethod === "charges" || result.sabotageMethod === "delayed") &&
+    Number.isSafeInteger(result.escapeSeconds) && Number(result.escapeSeconds) >= 0 &&
+    Number.isSafeInteger(result.escapeIntegrity) && Number(result.escapeIntegrity) > 0 && Number(result.escapeIntegrity) <= 100;
+}
+
+/** A successful departure or a held deck wins the incident. It does not confer ownership. */
 export function shipBoardingToEncounterOutcomeV1(
   result: ShipBoardingOutcomeIdV1 | Pick<ShipBoardingResultV1, "outcome">,
 ): ShipBoardingEncounterOutcomeV1 {

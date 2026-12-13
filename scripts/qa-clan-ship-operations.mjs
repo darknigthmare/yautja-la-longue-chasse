@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { build } from 'esbuild';
 import { chromium } from 'playwright-core';
 import { createServer } from 'vite';
+import { playClanBoarding } from './helpers/clan-space-boarding.mjs';
 
 // Actual desktop GameClient, physical walking, campaign writer and UI callbacks.
 // The browser may only receive initial disclosed saves and a deliberate storage
@@ -24,7 +25,7 @@ const bundle = await build({
     "export {MISSION_BY_ID} from './app/game/data.ts';",
     "export * from './app/game/systems/clanShipDocking.ts';",
     "export * from './app/game/systems/clanShipOperations.ts';",
-    "export {createSpaceBoardingV216,actSpaceBoardingV216,SPACE_BOARDING_ACTIONS_V216} from './app/game/systems/spaceBoardingV216.ts';",
+    "export {createSpaceBattleStateV1,spaceBattleSeedFromTextV1} from './app/game/systems/clanShipSpaceBattleV1.ts';",
     "export {isClanShipInteriorWalkable} from './app/game/systems/clanShipInterior.ts';",
     "export {inspectCompanionResidence,companionResidenceDefinition,companionResidencePresence,availableClanResidenceCrew} from './app/game/systems/companionResidence.ts';",
   ].join('\n'), resolveDir: root },
@@ -41,32 +42,6 @@ const spacePaths = {
   'space-interception': ['scan', 'manoeuvre', 'fire', 'brace', 'brace', 'fire', 'brace', 'fire'],
   'space-recovery': ['scan', 'scan', 'manoeuvre', 'brace', 'disrupt', 'brace', 'disrupt', 'brace', 'manoeuvre', 'brace', 'board', 'brace', 'extract'],
 };
-
-// Plan against the immutable production rules in Node only. The plan is never
-// installed as browser state: every action below must pass through the real UI.
-function nativeBoardingPath(kind) {
-  const identity = value => [value.x, value.deck, value.turn % 4, value.cloaked, value.alarms, value.taken,
-    value.guards.map(guard => guard.down).join()].join('|');
-  let frontier = [[domain.createSpaceBoardingV216(kind), []]];
-  const seen = new Set();
-  while (frontier.length) {
-    const next = [];
-    for (const [view, route] of frontier) for (const action of domain.SPACE_BOARDING_ACTIONS_V216) {
-      // The visible objective and the initial airlock are on the central deck.
-      // Do not exploit the model's permissive cross-deck pickup/exit conditions.
-      if (action === 'take' && view.deck !== 1) continue;
-      if (action === 'back' && view.taken && view.x === 1 && view.deck !== 1) continue;
-      const after = domain.actSpaceBoardingV216(view, action);
-      if (after.phase === 'success') return [...route, action];
-      if (after.phase !== 'inside' || after === view) continue;
-      const key = identity(after);
-      if (seen.has(key)) continue;
-      seen.add(key); next.push([after, [...route, action]]);
-    }
-    frontier = next;
-  }
-  throw new Error('No admissible native boarding route for ' + kind);
-}
 
 const definition = id => {
   const found = CLAN_SHIP_CONTRACTS.find(contract => contract.id === id);
@@ -145,10 +120,12 @@ function fixtureFullCrew() {
 }
 
 const seed = fixtureAboard('2026-11-05T09:00:00.000Z', 'QA opérations Clan Ship');
+seed.settings.difficultyId = 'young-blood';
+seed.settings.huntAccessibility.ritualTiming = 'unlimited';
 const crewSeed = fixtureFullCrew();
 const fixtures = [
   { id: 'adult-aboard', filename: 'initial-adult-aboard.json', save: seed,
-    disclosure: 'Default adult campaign with boarding prepared by the docking reducer. No operations, rewards, contracts or crew are pre-completed.' },
+    disclosure: 'Adult campaign with docking prepared by the reducer, Young Blood difficulty and untimed trophy cues. No operations, rewards, contracts or crew are pre-completed.' },
   { id: 'six-crew-fixture', filename: 'initial-six-crew-fixture.json', save: crewSeed,
     disclosure: 'Synthetic historical fixture prepared by production reducers: onboarding, four internal contracts, jungle/ice field results and six legacy clan recruits, without a residence ledger. Those field hunts are NOT played by this browser recipe. No spatial victory or circle recognition is seeded.' },
 ];
@@ -175,6 +152,7 @@ const report = { startedAt: new Date().toISOString(), sourceCommit: process.env.
   fixtures: fixtureDisclosures, checks: [], errors: [], missingAssets: [], requestedAssets: [], screenshots: [], commands: [], boardingJourneys: [], residenceActions: [],
   walking: { samples: 0, rooms: [], transitions: [] }, contexts: [] };
 const missing = new Set(), requested = new Set();
+let pinnedArt;
 let server, browser, page, currentLabel = '';
 
 try {
@@ -182,7 +160,28 @@ try {
     assert.equal(checkoutCommit, process.env.CLAN_OPERATIONS_SOURCE_COMMIT, 'Evidence must exercise exactly the requested source commit');
     assert.equal(workingTreeDirty, false, 'Published browser evidence requires a clean source checkout');
   }
-  server = await createServer({ configFile: path.join(root, 'desktop/vite.config.ts'), server: { host: '127.0.0.1', port, strictPort: true } });
+  // The CI checkout includes the council, but a native hunt also requests
+  // class-specific artwork. Serve only committed bytes when sparse, including
+  // for these additional sprites. Do not widen the developer's working tree.
+  const sparse = execFileSync('git', ['config', '--bool', '--default', 'false', '--get', 'core.sparseCheckout'],
+    { cwd: root, encoding: 'utf8' }).trim() === 'true';
+  if (sparse && !workingTreeDirty) {
+    const { createPinnedNativePublicServerV94 } = await import('./qa-native-public-server-v94-20261203.mjs');
+    pinnedArt = createPinnedNativePublicServerV94({ root, sourceCommit: checkoutCommit, publicPrefixes: ['/game/', '/sprites/'] });
+  }
+  server = await createServer({
+    configFile: path.join(root, 'desktop/vite.config.ts'),
+    server: { host: '127.0.0.1', port, strictPort: true },
+    plugins: pinnedArt ? [{
+      name: 'clan-boarding-sparse-artwork',
+      configureServer(vite) {
+        vite.middlewares.use((request, response, next) => {
+          if (!request.url?.startsWith('/game/') && !request.url?.startsWith('/sprites/')) return next();
+          pinnedArt.serve(request, response).then(served => { if (!served) next(); }, next);
+        });
+      },
+    }] : [],
+  });
   await server.listen();
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE || undefined, headless: !headed,
     args: ['--no-sandbox', '--disable-dev-shm-usage'] });
@@ -221,6 +220,7 @@ try {
         } else previous = '';
         requestAnimationFrame(observe);
       };
+      window.__HUNT_QA_EXPOSE__ = true; // Read-only observations of the real boarding.
       window.__clanOperationsQa = api;
       requestAnimationFrame(observe);
     }, { key: SAVE_STORAGE_KEY, save: fixture.save, label: fixture.id });
@@ -230,11 +230,11 @@ try {
     page.on('pageerror', error => report.errors.push({ context: fixture.id, message: error.message }));
     page.on('request', request => {
       const url = new URL(request.url());
-      if (url.pathname.startsWith('/game/')) requested.add('public' + url.pathname);
+      if (url.pathname.startsWith('/game/') || url.pathname.startsWith('/sprites/')) requested.add('public' + url.pathname);
     });
     page.on('response', response => {
       const pathname = new URL(response.url()).pathname;
-      if (pathname.startsWith('/game/') && (response.status() >= 400 ||
+      if ((pathname.startsWith('/game/') || pathname.startsWith('/sprites/')) && (response.status() >= 400 ||
           (response.request().resourceType() === 'image' && response.headers()['content-type']?.includes('text/html')))) missing.add(pathname);
     });
     report.contexts.push({ id: fixture.id, viewport });
@@ -384,76 +384,10 @@ try {
     await page.locator(`[data-clan-active-contract="${id}"]`).waitFor();
   };
   const playSpaceBoarding = async (before, touch) => {
-    const beforeSave = await stored();
-    assert.deepEqual(beforeSave.clanShipOperations, before);
-    const kind = before.spaceEncounter.kind;
-    const board = page.locator('[data-clan-space-order="board"]');
-    assert.equal(await board.isEnabled(), true, 'Boarding must be available at the real tactical turn');
-    if (touch) await board.tap(); else await board.click();
-    const field = page.locator(`[data-space-boarding="${kind}"]`);
-    await field.and(page.locator('[data-space-boarding-phase="inside"][data-space-boarding-paused="false"]')).waitFor();
-    assert.equal(await field.getAttribute('data-space-boarding-turn'), '0');
-    assert.equal(await field.getAttribute('data-space-boarding-x'), '0');
-    assert.equal(await field.getAttribute('data-space-boarding-deck'), '1');
-    assert.deepEqual((await stored()).clanShipOperations, before,
-      'Opening the boarding mission must not persist a tactical order or completion proof');
-
-    const route = nativeBoardingPath(kind);
-    const keys = { forward: 'ArrowRight', back: 'ArrowLeft', up: 'ArrowUp', down: 'ArrowDown',
-      cloak: 'c', strike: 'e', take: 'f', wait: 'Space' };
-    let expected = domain.createSpaceBoardingV216(kind);
-    const steps = [];
-    for (const action of route) {
-      if (action === 'take') {
-        assert.equal(await field.getAttribute('data-space-boarding-x'), '7');
-        assert.equal(await field.getAttribute('data-space-boarding-deck'), '1',
-          'The capsule must be taken on the deck where its visible marker is rendered');
-      }
-      if (touch) await field.locator(`[data-space-boarding-action="${action}"]`).tap();
-      else { await field.focus(); await page.keyboard.press(keys[action]); }
-      expected = domain.actSpaceBoardingV216(expected, action);
-      await page.waitForFunction(({ kind, turn, x, deck, phase }) => {
-        const node = document.querySelector('[data-space-boarding="' + kind + '"]');
-        return node?.getAttribute('data-space-boarding-turn') === String(turn) &&
-          node.getAttribute('data-space-boarding-x') === String(x) &&
-          node.getAttribute('data-space-boarding-deck') === String(deck) &&
-          node.getAttribute('data-space-boarding-phase') === phase;
-      }, { kind, turn: expected.turn, x: expected.x, deck: expected.deck, phase: expected.phase });
-      const observed = {
-        action, input: touch ? 'touch' : 'keyboard',
-        turn: Number(await field.getAttribute('data-space-boarding-turn')),
-        x: Number(await field.getAttribute('data-space-boarding-x')),
-        deck: Number(await field.getAttribute('data-space-boarding-deck')),
-        phase: await field.getAttribute('data-space-boarding-phase'),
-      };
-      assert.equal(observed.turn, expected.turn); assert.equal(observed.x, expected.x);
-      assert.equal(observed.deck, expected.deck); assert.equal(observed.phase, expected.phase);
-      const during = await stored();
-      assert.deepEqual(during.clanShipOperations, before,
-        'Native boarding actions cannot award or persist the tactical board order before the return callback');
-      assert.equal(during.profile.clanMarks, beforeSave.profile.clanMarks,
-        'Crossing the boarded ship must not grant an extraction reward');
-      steps.push(observed);
-    }
-    assert.equal(expected.phase, 'success'); assert.equal(expected.taken, true);
-    assert.equal(expected.x, 0); assert.equal(expected.deck, 1, 'Return through the native initial airlock deck');
-    await field.and(page.locator('[data-space-boarding-phase="success"]')).waitFor();
-    assert.match(await field.innerText(), /objectif en main/u);
-    await field.getByText("Sas refermé. L'équipe rentre avec l'objectif.", { exact: true }).waitFor();
-    await screenshot(`boarding-${currentLabel}-${kind}-${before.revision}-success.png`);
-    const returnControl = field.getByRole('button', { name: 'Retour à la passerelle', exact: true });
-    assert.equal(await returnControl.isEnabled(), true);
-    if (touch) await returnControl.tap(); else await returnControl.click();
-    await waitRevision(before.revision + 1); await field.waitFor({ state: 'detached' }); await frames();
-    const after = await stored();
-    assert.equal(after.clanShipOperations.revision, before.revision + 1);
-    assert.equal(after.profile.clanMarks, beforeSave.profile.clanMarks,
-      'Only the later tactical extraction may award this operation');
-    report.boardingJourneys.push({ context: currentLabel, kind, route, steps, touch,
-      planning: 'Production rules in Node choose a route only; all browser changes use real keyboard/touch controls.',
-      beforeRevision: before.revision, afterRevision: after.clanShipOperations.revision,
-      beforeTurn: before.spaceEncounter.turn, afterTurn: after.clanShipOperations.spaceEncounter.turn,
-      objectiveReturnedThroughNativeCallback: true });
+    const { after, journey } = await playClanBoarding({ page, domain, stored, touch,
+      onDebrief: () => screenshot('boarding-' + currentLabel + '-' + before.spaceEncounter.kind + '-' + before.revision + '-success.png'),
+    });
+    report.boardingJourneys.push({ context: currentLabel, ...journey });
     return after;
   };
   const spaceOrder = async (order, touch = false) => {
@@ -951,6 +885,7 @@ try {
   await check('All requested assets and actual room/crew images load without uncaught browser errors', async () => {
     await page.waitForLoadState('networkidle');
     assert.deepEqual(report.errors, []);
+    pinnedArt?.assertSuccessful();
     assert.deepEqual([...missing], [], 'The checkout must include every image/audio asset requested by these paths');
     assert.equal(report.walking.rooms.length, 7, 'Actual interior routes must reach all seven rooms');
     assert.ok(report.walking.samples > 100, 'Collision assertions must include real movement, not only room titles');
@@ -979,6 +914,7 @@ try {
   process.exitCode = 1;
 } finally {
   report.finishedAt = new Date().toISOString();
+  if (pinnedArt) report.nativeArtwork = pinnedArt.evidence();
   report.missingAssets = [...missing].sort(); report.requestedAssets = [...requested].sort();
   await fs.writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   if (browser) await browser.close();

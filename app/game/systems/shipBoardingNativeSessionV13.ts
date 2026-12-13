@@ -180,10 +180,13 @@ export function commandBoardingNativePassengersV13(
   escape: BoardingEscapeStateV2, actors: BoardingNativeActorsV13, input: BoardingNativeInputV13,
 ): BoardingEscapeStateV2 {
   if (escape.hatchSealed || escape.status !== "running") return projectBoardingNativeEscapeV13(escape, actors);
-  let next = projectBoardingNativeEscapeV13(escape, actors);
   if (input.releaseCaptive && actors.boardingCaptivesV10) {
-    freeBoardingCaptiveV10(actors.boardingCaptivesV10, actors.player, actors.world);
+    const onDeck = actors.boardingCaptivesV10.filter(captive =>
+      !transported(escape.captivesV10?.find(passenger => passenger.id === captive.id)?.status));
+    freeBoardingCaptiveV10(onDeck, actors.player, actors.world, actors.brokenPillarIds);
   }
+  // A simultaneous hatch interaction must observe the release on this tick.
+  let next = projectBoardingNativeEscapeV13(escape, actors);
   if (input.recallCrew) for (const member of actors.insertion.companions) {
     if (member.status === "active") member.order = "follow";
   }

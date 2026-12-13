@@ -205,6 +205,56 @@ test("V13 resume preserves native projectiles, positions, wounds and return meta
   assert.equal(restored.insertion.companions[0].health, state.insertion.companions[0].health);
 });
 
+test("V13 native release needs supported bodies and unbroken sight to the restraints", () => {
+  const state = make();
+  const captive = state.boardingCaptivesV10[0];
+  atPlayer(state, captive, 85);
+  const escape = start(state);
+  const release = () => r.commandBoardingNativePassengersV13(escape, state, { releaseCaptive: true });
+  const floor = state.world.floorY;
+  const barrier = { id: "cargo-panel", x: state.player.x + 78, y: floor - 76,
+    width: 4, height: 44, collision: "solid", protection: 1 };
+  captive.grounded = false;
+  assert.equal(release().captivesV10[0].status, "restrained");
+  captive.grounded = true;
+  captive.y -= 50;
+  assert.equal(release().captivesV10[0].status, "restrained");
+  captive.y += 50;
+  state.player.climbing = true;
+  assert.equal(release().captivesV10[0].status, "restrained");
+  state.player.climbing = false;
+  const world = state.world;
+  state.world = { ...world, platforms: [...world.platforms, barrier] };
+  assert.equal(release().captivesV10[0].status, "restrained");
+  state.world = { ...world, covers: [...world.covers, barrier] };
+  assert.equal(release().captivesV10[0].status, "restrained");
+  state.brokenPillarIds.add(barrier.id);
+  const boarded = r.commandBoardingNativePassengersV13(escape, state, { releaseCaptive: true, interact: true });
+  assert.equal(captive.status, "freed");
+  assert.equal(boarded.captivesV10[0].id, captive.id);
+  assert.equal(boarded.captivesV10[0].status, "embarked");
+});
+
+test("V13 a trailing captive walks inside the hatch even with the hunter at its far edge", () => {
+  const state = make(), captive = state.boardingCaptivesV10[0];
+  const hatch = state.insertion.origin.x;
+  state.player.x = hatch - 90 - state.player.width / 2;
+  captive.status = "freed";
+  captive.x = hatch - 160 - captive.width / 2;
+  const before = captive.x;
+  start(state);
+  assert.equal(r.boardingNativeAtHatchV13(state), true);
+  tick(state);
+  assert.ok(captive.x > before && captive.x - before <= 115 / 60 + .001);
+  assert.equal(state.boardingReturnV13.escape.captivesV10[0].status, "freed");
+  tick(state, input(), 20);
+  assert.ok(Math.abs(captive.x + captive.width / 2 - hatch) <= 145);
+  assert.equal(state.boardingReturnV13.escape.captivesV10[0].status, "freed");
+  tick(state, input(["interact"]));
+  assert.equal(state.boardingCaptivesV10[0], captive);
+  assert.equal(state.boardingReturnV13.escape.captivesV10[0].status, "embarked");
+});
+
 test("V13 native crew and captive share one physical carry slot without healing", () => {
   const state = make({ crew: true });
   const member = state.insertion.companions[0], captive = state.boardingCaptivesV10[0];

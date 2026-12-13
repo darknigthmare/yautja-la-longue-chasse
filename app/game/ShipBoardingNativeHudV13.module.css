@@ -1,0 +1,70 @@
+/* Keep the return instruments in the native HUD slot, above the Canvas.
+   Status colours are paired with text. There are no flashing warnings. */
+.panel.panel {
+  padding: 8px clamp(10px, 1.6vw, 20px);
+  background:
+    linear-gradient(100deg, #183129 0, #101d1b 42%, #141b19 100%);
+  border-block-end: 1px solid #8e8061;
+  box-shadow: inset 3px 0 var(--boarding-amber);
+  line-height: 1.35;
+}
+.panel .compass { min-width: 0; }
+.panel .compass > p { margin: 0; font-size: .75rem; letter-spacing: .11em; }
+.bearing, .panel .readings, .panel .atmosphere, .hold {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  min-width: 0;
+}
+.bearing { gap: 2px 9px; }
+.bearing strong { color: #fff3d7; font-size: 1rem; }
+.bearing span { color: #cae5d5; font-size: .875rem; }
+.bearing [data-bearing] {
+  color: #ffda8f;
+  font: 700 1.25rem/1 system-ui, sans-serif;
+}
+.panel .readings { color: #d3e6d9; }
+.readings [data-boarding-native-clock], .hold {
+  color: #f1d9a5;
+  font-variant-numeric: tabular-nums;
+}
+.panel[data-sabotage-armed="true"] [data-boarding-native-clock],
+.readings [data-boarding-alerts],
+.atmosphere [data-breach-exposed="true"],
+.passengers [data-boarding-left] { color: #ffb396; font-weight: 700; }
+.oxygen { display: inline-flex; align-items: center; gap: 7px; }
+.oxygen meter { width: 5rem; height: .95rem; accent-color: #9cdbad; }
+.panel .atmosphere { margin-top: 5px; padding: 4px 8px; }
+.hold { margin-block-start: 6px; font-size: .85rem; }
+.hold progress { width: min(13rem, 100%); accent-color: #dfbc7b; }
+.panel .passengers { margin-top: 3px; }
+.passengers > summary { padding-block: 6px; }
+.passengers > summary:focus-visible { outline: 2px solid #ffe4a0; outline-offset: 2px; }
+.passengers [data-boarding-carried] { color: #abe3c0; }
+.panel button[data-native-intent="interact"],
+.panel button[data-native-intent="thrust"] {
+  border-color: #b9a074;
+  box-shadow: inset 3px 0 #b9a074;
+}
+@media (max-width: 680px), (max-height: 520px) {
+  .panel.panel { padding: 6px 10px; }
+  .panel > div:first-child { gap: 6px 12px; }
+  .panel .readings { column-gap: 10px; }
+  .panel button[data-native-intent], .panel button[type="button"] { padding: 5px 8px; }
+  .panel > p { margin-block: 5px; }
+}
+@media (max-width: 680px), (max-height: 520px) {
+  /* Keep immediate ship commands in reach on short viewports. */
+  .panel .operations {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding: 5px;
+    scroll-padding-inline: 5px;
+  }
+  .operations button { flex-shrink: 0; }
+  .operations button:not([data-native-intent="interact"], [data-native-intent="disarm"]) {
+    touch-action: pan-x;
+  }
+}

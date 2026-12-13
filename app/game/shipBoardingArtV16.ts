@@ -150,7 +150,7 @@ export function drawBoardingCaptivesV16(
     context.textAlign = "center"; context.fillStyle = "#f1e7d0";
     context.fillText(actor.name, x, labelY, 210);
     context.fillText(status === "carried" ? "PORTÉ" : status === "left-behind" ? "LAISSÉ À BORD"
-      : actor.status === "restrained" ? "LIBÉRER · E" : actor.status === "freed" ? "SUIS LE CHASSEUR"
+      : actor.status === "restrained" ? "INTERAGIR POUR LIBÉRER" : actor.status === "freed" ? "SUIS LE CHASSEUR"
         : actor.status === "downed" ? "BLESSÉ" : "INERTE", x, labelY + 13, 170);
     context.restore();
   }
@@ -186,7 +186,7 @@ export function boardingMechanismsV16(scene: BoardingArtSceneV16, decks: readonl
   if (escape && (escape.sabotageArmed || escape.reactorDisarmedV5)) for (const breach of escape.breaches) {
     const sealed = escape.sealedBreaches.includes(breach.id);
     result.push({ kind: "valve", x: scene.world.width - breach.from + 24, y: scene.world.floorY,
-      active: !sealed, label: sealed ? "VANNE ISOLÉE" : "ISOLER · MAINTENIR E", seal: sealed ? 1 : 0 });
+      active: !sealed, label: sealed ? "VANNE ISOLÉE" : "ISOLER · MAINTENIR « INTERAGIR »", seal: sealed ? 1 : 0 });
   }
   return result;
 }
