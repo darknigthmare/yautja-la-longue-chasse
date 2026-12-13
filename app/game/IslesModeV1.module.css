@@ -184,3 +184,10 @@
 .fieldPanel{position:absolute;z-index:20;right:12px;top:64px;bottom:140px;width:min(470px,calc(100% - 24px));box-sizing:border-box;overflow:auto;padding:16px;border:1px solid #6b826b;border-radius:8px;background:#0c1816f5;color:#e5efdd;box-shadow:0 12px 40px #0008;overscroll-behavior:contain}
 .fieldPanel header{display:flex;align-items:center;justify-content:space-between;gap:12px}.fieldPanel h2{font-size:1.15rem;margin:0}.fieldPanel h3{margin:1rem 0 .4rem;color:#c5dfa9}.fieldPanel p{line-height:1.45}.fieldPanel ul{padding-left:1rem}.fieldPanel li{margin:.4rem 0}.fieldPanel button{padding:.45rem .6rem;font-size:.8rem}.fieldPanel button:disabled{opacity:.42;cursor:not-allowed}.panelButtons{display:flex;flex-wrap:wrap;gap:.35rem}.riteButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.riteButtons div{display:grid;gap:.25rem}.riteButtons small{font-size:.72rem;color:#b9c9b5}.fieldPanel meter{display:block;width:100%;margin:.4rem 0}.fieldPanel details{margin-top:.7rem}.play[data-isles-photo=true] .fieldPanel{display:none}
 @media(max-width:720px){.fieldPanel{top:12px;bottom:12px;right:12px;width:calc(100% - 24px);z-index:30}.fieldPanel button{min-height:40px}.riteButtons{grid-template-columns:1fr 1fr}}
+/* Panneau gauche borné entre la barre du haut et les boutons du bas (bornes mesurées dans IslesModeV1.tsx). */
+@media(min-width:721px){
+.play:not([data-isles-presentation^=fps]) .status{top:var(--isles-hud-top,60px);max-height:calc(100% - var(--isles-hud-top,60px) - var(--isles-hud-bottom,150px));overflow:hidden auto;overscroll-behavior:contain;box-sizing:border-box;align-content:start;grid-template-columns:minmax(0,1fr);scrollbar-width:thin}
+.play:not([data-isles-presentation^=fps]) .team{top:var(--isles-hud-top,60px)}
+}
+.cordonFold>summary{cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cordonFold[open]>summary{white-space:normal}

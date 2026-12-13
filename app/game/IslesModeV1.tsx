@@ -457,6 +457,23 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
   useEffect(()=>{if(paused)resumeRef.current?.focus();},[paused]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fpsFooterRef = useRef<HTMLElement>(null);
+  const playRootRef = useRef<HTMLDivElement>(null), topbarRef = useRef<HTMLElement>(null);
+  /** Bornes du HUD isométrique : le panneau gauche tient entre la barre du haut (qui peut passer sur deux lignes) et la rangée de boutons du bas. */
+  useEffect(() => {
+    const root = playRootRef.current;
+    if (!root) return;
+    const measure = () => {
+      const box = root.getBoundingClientRect(), top = topbarRef.current?.getBoundingClientRect(), foot = fpsFooterRef.current?.getBoundingClientRect();
+      if (top) root.style.setProperty("--isles-hud-top", Math.ceil(top.bottom - box.top + 8) + "px");
+      if (foot && foot.height > 0) root.style.setProperty("--isles-hud-bottom", Math.ceil(box.bottom - foot.top + 8) + "px");
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    if (topbarRef.current) observer.observe(topbarRef.current);
+    if (fpsFooterRef.current) observer.observe(fpsFooterRef.current);
+    measure();
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     const canvas = fpsOverlayRef.current;
     if (!canvas) return;
@@ -2934,7 +2951,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
   const maskPresentation=hud?.biomask?sampleBiomaskPresentationV1(hud.biomask):null;
   const placeLabel=kind==="reverse"?reverseDef.island:kind==="free"?"Verdant en chasse libre":kind==="world"?"Archipel entier":"Île de test";
   const ariaLabel=`${placeLabel}, ${presentation==="isometric"?"vue isométrique":presentation==="fps-fixed"?"vue subjective au poste d’affût":"vue subjective mobile"}`;
-  return <div className={embedded ? `${styles.play} ${styles.embeddedPlay}` : styles.play} data-isles-play-v1={kind} data-isles-presentation={presentation} data-isles-photo={photo} data-isles-thermal={hud?.thermal ? "on" : "off"} data-isles-vision={hud?.vision??"normal"} data-isles-paused={paused?"true":"false"}
+  return <div ref={playRootRef} className={embedded ? `${styles.play} ${styles.embeddedPlay}` : styles.play} data-isles-play-v1={kind} data-isles-presentation={presentation} data-isles-photo={photo} data-isles-thermal={hud?.thermal ? "on" : "off"} data-isles-vision={hud?.vision??"normal"} data-isles-paused={paused?"true":"false"}
     data-isles-biomask-location={hud?.biomask?.location??"absent"} data-isles-biomask-online={hud?.maskWorn??false} data-isles-biomask-condition={hud?.biomask?.condition}>
     <canvas ref={canvasRef} className={styles.canvas} tabIndex={0} aria-label={ariaLabel} />
     <canvas ref={fpsOverlayRef} className={styles.fpsOverlay} data-isles-first-person-overlay aria-hidden="true"/>
@@ -2978,7 +2995,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       <button type="button" onClick={() => {setPhoto(false);pauseRef.current(photoWasPaused.current);canvasRef.current?.focus();}}>Revenir à la chasse</button>
       <span role="status">{photoNotice}</span>
     </div>}
-    <header className={styles.topbar}>
+    <header ref={topbarRef} className={styles.topbar}>
       <button type="button" className={styles.quit} onClick={()=>leaveIslesV3("quit")}>Quitter</button>
       <button type="button" className={styles.quit} data-isles-pause onClick={()=>pauseRef.current(!paused)}>{paused?"Reprendre":"Pause"}</button>
       {hud && !r?.outcome && <button type="button" className={styles.quit} aria-label="Mode photo" onClick={() => {setPhotoNotice("");photoWasPaused.current=paused;pauseRef.current(true);setPhoto(true);}}><IslesHudGlyph icon="photo-frame"/></button>}
@@ -3032,8 +3049,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       {w?.events.length ? <p className={styles.motion} data-isles-events>En cours : {w.events.join(" · ")}</p> : null}
       {w?.mission ? <p className={styles.motion} data-isles-mission>Mission {w.mission}</p> : null}
       {w?.boss ? <p className={styles.motion} data-isles-boss>{w.boss}</p> : null}
-      {w?.cordon ? <p className={styles.motion} data-isles-cordon={w.cordon.stage} data-closed={w.cordon.closedHere ? "1" : "0"}>Cordon d’ARGOS · étape {w.cordon.stage}/{w.cordon.last}
-        {w.cordon.closedHere ? " · île fermée : l’armée répond (alerte 4)" : ""} · {w.cordon.next}</p> : null}
+      {w?.cordon ? <details className={`${styles.motion} ${styles.cordonFold}`} data-isles-cordon={w.cordon.stage} data-closed={w.cordon.closedHere ? "1" : "0"}><summary>Cordon d’ARGOS · étape {w.cordon.stage}/{w.cordon.last}{w.cordon.closedHere ? " · île fermée" : ""}</summary>
+        {w.cordon.closedHere ? "L’armée répond (alerte 4) · " : ""}{w.cordon.next}</details> : null}
       {w?.cordon?.sabotage ? <p className={styles.motion} data-isles-sabotage>{w.cordon.sabotage.prompt} <meter min={0} max={1} value={w.cordon.sabotage.progress} /></p> : null}
       {w?.heat !== null && w?.heat !== undefined ? <p className={styles.motion} data-isles-heat>Chaleur {Math.round(w.heat * 100)} %</p> : null}
       {w?.room && <div className={styles.motion} data-isles-room><IslesHudGlyph icon="room-channel"/> {w.room} · <kbd>1</kbd>–<kbd>8</kbd> phrases

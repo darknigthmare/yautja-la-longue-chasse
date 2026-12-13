@@ -19,6 +19,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const argv = process.argv.slice(2);
 const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
 const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-bible-20261213'));
+const [viewWidth, viewHeight] = option('--viewport', '1280x720').split('x').map(Number);
+const suffix = viewWidth === 1280 && viewHeight === 720 ? '' : '-' + viewWidth + 'x' + viewHeight;
 const stages = new Set((option('--stages', 'menu,scene,cable,tribunal,grayhaven,nihon,reverse,trophies')).split(','));
 await mkdir(out, {recursive: true});
 const entry = `import {createRoot} from "react-dom/client";import CampaignFrontEnd from "./app/game/CampaignFrontEnd";import "./app/globals.css";
@@ -47,12 +49,21 @@ const report = {schema: 1, date: '2026-12-13', story: 'ISLES-BIBLE-B', renderer:
 const browser = await chromium.launch({executablePath: option('--chromium', '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'),
   args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
 const step = (name, data = {}) => { report.steps.push({step: name, ...data}); process.stdout.write('✓ ' + name + '\n'); };
-const page = await (await browser.newContext({viewport: {width: 1280, height: 720}, deviceScaleFactor: 1})).newPage();
+const page = await (await browser.newContext({viewport: {width: viewWidth, height: viewHeight}, deviceScaleFactor: 1})).newPage();
 const errors = [];
 page.on('pageerror', error => errors.push(String(error) + (process.env.QA_STACK ? ' ' + error.stack : '')));
 page.on('console', message => { if (message.type() === 'error' && !/Failed to load resource/.test(message.text())) errors.push(message.text()); });
-const shot = async name => { const buffer = await page.screenshot(); await writeFile(path.join(out, name + '.png'), buffer);
+const shot = async name => { name += suffix; const buffer = await page.screenshot(); await writeFile(path.join(out, name + '.png'), buffer);
   report.captures.push({file: name + '.png', sha256: createHash('sha256').update(buffer).digest('hex')}); };
+/** Overlaps between the left status panel and the rest of the HUD (top bar chips, bottom buttons, Bible panel): must be none. */
+const hudOverlaps = () => page.evaluate(() => {
+  const status = document.querySelector('aside[aria-label="État du chasseur"]')?.getBoundingClientRect();
+  if (!status) return ['panneau absent'];
+  const hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+  const others = [...document.querySelectorAll('header > *'), ...document.querySelectorAll('[data-isles-fps-footer] button, [data-isles-fps-footer] summary, [data-isles-fps-footer] p')]
+    .filter(el => el.getBoundingClientRect().width > 0 && getComputedStyle(el).visibility !== 'hidden');
+  return others.filter(el => hit(status, el.getBoundingClientRect())).map(el => (el.textContent ?? '').trim().slice(0, 40));
+});
 const hook = (body, arg) => page.evaluate(([source, value]) => new Function('isles', 'arg', 'return (' + source + ')(isles, arg)')(window.__islesV1, value), [body.toString(), arg]);
 const openHub = async () => {
   await page.locator('[data-menu-section=modes]').click();
@@ -119,6 +130,8 @@ try {
     const b = await bible();
     const moved = Math.hypot(b.cablePose.x - a.cablePose.x, b.cablePose.z - a.cablePose.z) + Math.abs(b.cable.t - a.cable.t) + Math.abs(b.cable.dwell - a.cable.dwell);
     assert.ok(moved > 0, 'la cabine roule ou attend en gare');
+    const overlapsCable = await hudOverlaps();
+    assert.deepEqual(overlapsCable, [], 'rien ne passe sous le panneau gauche');
     await shot('03-telepherique-mont-hollow');
     step('téléphérique du mont Hollow : la cabine roule sur son câble', {a: a.cable, b: b.cable, pose: b.cablePose});
   }
@@ -143,8 +156,12 @@ try {
     await page.waitForTimeout(6000);
     const gray = await hook(isles => { const b = isles.bible(); return {contam: b.contam, hud: b.grayHud, gray: {phase: b.gray.phase, mission: b.gray.mission.id, traces: b.gray.traces}}; });
     assert.ok(gray.contam.gauge > 0, 'la jauge monte au point zéro');
+    const overlapsGray = await hudOverlaps();
+    assert.deepEqual(overlapsGray, [], 'rien ne passe sous le panneau gauche');
+    const cordon = await page.locator('[data-isles-cordon]').evaluate(el => ({open: el.open, height: el.querySelector('summary').getBoundingClientRect().height}));
+    assert.equal(cordon.open, false, 'cordon replié par défaut');
     await shot('05-grayhaven-point-zero');
-    step('Grayhaven : contamination par zone au point zéro', gray);
+    step('Grayhaven : contamination par zone au point zéro', {...gray, cordon});
   }
   if (stages.has('nihon')) {
     // Nihon, the new island east of Calder: its port, then its mountain shrine.
@@ -180,7 +197,7 @@ try {
   assert.deepEqual(errors, []);
 } finally {
   report.errors = errors;
-  await writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+  await writeFile(path.join(out, 'report' + suffix + '.json'), JSON.stringify(report, null, 2) + '\n');
   await browser.close();
   server.close();
 }
