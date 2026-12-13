@@ -88,6 +88,19 @@ export function probeProductionMemoryV94(env,execArgv=[],spawn=spawnSync) {
   } catch {return null;}
 }
 
+/** The old-space cap of the Next build, from the memory the probe measured.
+ * Effective memory: `totalMemoryMiB`, or `constrainedMemoryMiB` when it is above 0 and smaller (a container limit).
+ * 6144 MiB from 12288 MiB of effective memory (a 16 GiB GitHub runner: the type graph now exceeds 4 GiB),
+ * otherwise 4096 MiB (the budget chosen for an 8 GiB container, which keeps room for the native compiler).
+ * @param {{totalMemoryMiB?:number,constrainedMemoryMiB?:number}|null|undefined} memory a record of probeProductionMemoryV94
+ * @returns {4096|6144} */
+export function nextOldSpaceCapV94(memory) {
+  const total=Number(memory?.totalMemoryMiB),constrained=Number(memory?.constrainedMemoryMiB);
+  const totalMiB=Number.isFinite(total)&&total>0?total:0;
+  const effective=Number.isFinite(constrained)&&constrained>0&&constrained<totalMiB?constrained:totalMiB;
+  return effective>=12288?6144:4096;
+}
+
 function nextMemoryV94(env,execArgv,probeMemory) {
   // Probe explicit CLI memory flags as well as NODE_OPTIONS. Other parent CLI
   // flags (for example the test runner's --test) must not enter the Next CLI.
@@ -102,21 +115,35 @@ function nextMemoryV94(env,execArgv,probeMemory) {
   const explicit=memoryArgs.length>0||heapEnvFlagV94.test(env.NODE_OPTIONS??'');
   const diagnostic={policy:explicit?'explicit-memory-options-preserved':'native-default-preserved',baseline,candidate:null};
   const partition=partitionMemoryOptionsV94(env.NODE_OPTIONS);
+  const cap=baseline?nextOldSpaceCapV94(baseline):4096;
   // The remote explicit heap was 8384 MiB in an 8192 MiB container. Replace
   // conflicting memory options only if a second probe proves a lower heap;
   // 4 GiB old-space leaves room for the native compiler and permits the real
   // TypeScript CLI graph, which exceeded the previous 3 GiB cap in four CI jobs.
   // Smaller native/local defaults and explicit lower budgets remain untouched.
   // This bounds JS heap, not native/buffer RSS or all workers combined.
-  if(baseline?.heapLimitMiB>4096) {
+  // The cap follows the measured machine (nextOldSpaceCapV94): 4096 MiB below 12 GiB, 6144 MiB above.
+  if(baseline?.heapLimitMiB>cap) {
     if(partition!==null) {
-      const candidateEnv={...env,NODE_OPTIONS:[partition.retainedOptions,'--max-old-space-size=4096'].filter(Boolean).join(' ')};
+      const candidateEnv={...env,NODE_OPTIONS:[partition.retainedOptions,`--max-old-space-size=${cap}`].filter(Boolean).join(' ')};
       const candidate=probeMemory(candidateEnv,[]);
       diagnostic.candidate=candidate;
       if(candidate&&candidate.heapLimitMiB<baseline.heapLimitMiB) {
-        diagnostic.policy=explicit?'conditional-old-space-4096-replaced-explicit':'conditional-old-space-4096';
+        diagnostic.policy=explicit?`conditional-old-space-${cap}-replaced-explicit`:`conditional-old-space-${cap}`;
         return {env:candidateEnv,execArgv:[],diagnostic};
       }
+    }
+  }
+  // On a machine of 12 GiB or more, a native heap under the cap (4144 MiB on a 16 GiB runner) no longer holds the
+  // TypeScript graph of `next build`: raise it to the cap without an explicit memory option, and only when a second
+  // probe proves the higher heap. Below 12 GiB the cap is 4096 MiB and the native heap stays as it is.
+  if(!explicit&&baseline&&cap>4096&&baseline.heapLimitMiB<cap&&partition!==null) {
+    const candidateEnv={...env,NODE_OPTIONS:[partition.retainedOptions,`--max-old-space-size=${cap}`].filter(Boolean).join(' ')};
+    const candidate=probeMemory(candidateEnv,[]);
+    diagnostic.candidate=candidate;
+    if(candidate&&candidate.heapLimitMiB>baseline.heapLimitMiB) {
+      diagnostic.policy=`conditional-old-space-${cap}-raised`;
+      return {env:candidateEnv,execArgv:[],diagnostic};
     }
   }
   // Node gives CLI flags priority over NODE_OPTIONS. Next 16.3.5's Worker
