@@ -1162,6 +1162,8 @@ export default function GalaxyMapPanel({
       aria-hidden={suspended || undefined} data-suspended={suspended}
       data-stellar-hud-v1 data-level={state.level}
       data-bottom-open={shownDrawers.bottom !== null}
+      data-side-edge={shownDrawers.side ? STELLAR_DRAWERS_V1.find(({ id }) => id === shownDrawers.side)?.edge : undefined}
+      data-side-wide={shownDrawers.side === "theatres" || undefined}
       style={stellarHudCssVarsV1() as CSSProperties}
       onBlur={(event) => {
         if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) {

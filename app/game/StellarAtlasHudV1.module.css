@@ -9,7 +9,9 @@
   z-index: 0;
   height: 100svh;
   min-height: 0;
-  overflow: hidden;
+  /* clip, not hidden: closed drawers sit off-screen and must never become
+     scrollable overflow (focus or scrollIntoView would shift the whole view). */
+  overflow: clip;
   isolation: isolate;
   color: var(--sah-ink);
   font-size: var(--sah-text-sm);
@@ -23,6 +25,7 @@
   min-height: 0;
   margin: 0;
   padding: 0;
+  overflow: clip;
 }
 
 /* The flight surface is the whole view; HUD layers float above it. */
@@ -192,7 +195,7 @@
 .drawer {
   position: absolute;
   z-index: 50;
-  top: calc(var(--sah-top-band) + 72px);
+  top: calc(var(--sah-top-band) + 88px);
   bottom: var(--sah-space-3);
   display: flex;
   flex-direction: column;
@@ -290,6 +293,9 @@
   border-radius: var(--sah-radius-control);
 }
 
+/* The strategic panel was a two-column page block: one column in a drawer. */
+.drawerBody > section[aria-label] { grid-template-columns: minmax(0, 1fr); padding: var(--sah-space-3); }
+
 .section { display: grid; gap: var(--sah-space-2); }
 .section > h3 {
   margin: 0;
@@ -349,7 +355,20 @@
 .actions button { padding: 0 14px; }
 .actions button[data-primary="true"] { border-color: var(--sah-amber); background: rgba(255, 181, 71, .16); color: var(--sah-objective); }
 
-@keyframes sahRise { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes sahRise { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+/* With a side drawer open the card moves to the free side of the chart. */
+.root[data-side-edge="right"] .contextCard {
+  left: var(--sah-space-3);
+  width: min(460px, calc(100% - var(--sah-side-width) - 36px));
+  transform: none;
+}
+.root[data-side-edge="left"] .contextCard {
+  right: var(--sah-space-3);
+  left: auto;
+  width: min(460px, calc(100% - var(--sah-side-width) - 36px));
+  transform: none;
+}
+.root[data-side-edge="left"][data-side-wide="true"] .contextCard { display: none; }
 
 /* ---- Flight layer: quieter, contextual ---------------------------------- */
 .root :global(.galaxy-v10-flight-controls) {
@@ -378,13 +397,14 @@
   right: var(--sah-space-3);
   bottom: var(--sah-space-4);
   left: auto;
-  max-width: min(420px, 40%);
+  max-width: min(340px, 26%);
   opacity: 0;
   transition: opacity var(--sah-dur-base) var(--sah-ease);
 }
 .root :global(.galaxy-v10-stage):focus-visible :global(.galaxy-v10-control-hint) { opacity: 1; }
+/* Map scale sits under the place panel, clear of the compact card. */
 .root :global(.galaxy-v10-stage) > [aria-label="Échelle de la carte"] {
-  top: calc(var(--sah-top-band) + 72px);
+  top: calc(var(--sah-top-band) + 88px);
   left: var(--sah-space-3);
 }
 
@@ -395,8 +415,18 @@
   .place h1 { max-width: 40vw; }
 }
 @media (max-height: 560px) {
-  .drawer { top: calc(var(--sah-top-band) + 56px); }
-  .contextCard { width: min(380px, calc(100% - 24px)); padding: 6px 10px; }
+  .bar { flex-direction: row; }
+  .place { flex: 1 1 auto; max-width: calc(100% - 300px); padding-block: 2px; }
+  .place p { display: none; }
+  .place h1 { font-size: var(--sah-text-md); }
+  .crumbs { flex-wrap: nowrap; overflow: hidden; }
+  .crumbs button { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rail { flex-wrap: nowrap; }
+  .drawer { top: calc(var(--sah-top-band) + 60px); }
+  .root :global(.galaxy-v10-stage) > [aria-label="Échelle de la carte"] { top: calc(var(--sah-top-band) + 60px); }
+  .contextCard { width: min(360px, calc(100% - 24px)); gap: 4px; padding: 6px 10px; }
+  .contextCard dl { display: none; }
+  .root :global(.galaxy-v10-control-hint) { display: none; }
 }
 @media (max-width: 640px) {
   .bar { flex-direction: column; }
