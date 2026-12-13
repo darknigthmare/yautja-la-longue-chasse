@@ -70,7 +70,7 @@ function mount(kind="world",raw){
   const view={blocked:null,paused:false,quits:0,restart:0};
   const clock={time:2500,now(){return this.time;}};
   const environment={...G,biomaskSessionRef:ref,biomask,biomaskInput:()=>input,fieldcraft,
-    worldProfile:kind==="world"?profile:null,free:kind==="free"?{profile,dirty:true}:null,
+    worldProfile:kind==="world"?profile:null,free:kind==="free"?{profile,dirty:true}:null,infestation:null,
     readProfileStorage:()=>device,performance:clock,saveBeforeExitRef:{current:()=>true},discardExitSaveRef:{current:false},
     setBlockedExitV3:value=>{view.blocked=value;},pauseRef:{current:value=>{view.paused=value;}},
     setRestart:change=>{view.restart=change(view.restart);},onQuit:()=>{view.quits++;}};

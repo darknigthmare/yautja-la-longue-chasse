@@ -25,6 +25,9 @@ import {createIslesNativePoolV269} from "./islesNativePoolV269";
 import {createIslesWeaponEffectMeshV284} from "./islesWeaponEffectMeshV284";
 import type {IslesWeaponEffectV284} from "./islesWeaponFeedbackV284";
 import {createIslesModelCacheV270, createIslesRenderResourcesV270, type IslesResourceScopeV270} from "./islesRenderResourcesV270";
+import {createIslesInfestationMeshKitV1, type IslesInfestationMeshKitV1} from "./islesInfestationDnaMeshV1";
+import {islesInfestationDnaFormV1, ISLES_INFESTATION_DNA_CONTEXT_V1} from "./islesInfestationDnaV1";
+import type {IslesInfestationStandardKindV1} from "./islesInfestationDnaShapeV1";
 
 export type IslesNativeHunterKitV269 = Pick<IslesHunterLoadoutV268,"appearance"|"loadout"> & Partial<Pick<IslesHunterLoadoutV268,"gauntletVariantId"|"heavyWearV146">>;
 import { sampleYautjaCloakV267, normalizeYautjaEffectsPreferences, yautjaCloakStyleForMaskV267, type YautjaCloakStyleV267, type YautjaCloakRupture } from "../biomaskStealthEffectsV267";
@@ -51,8 +54,11 @@ export const ISLES_ZONE_TILES_V1 = 32;
 /** Something drawn on the map this frame. */
 export interface IslesViewEntityV1 {
   id: string;
-  kind: "yautja" | "human" | "prey" | "plane" | "piece" | "beacon" | "npc" | "animal" | "decor" | "marker" | "vehicle" | "projectile" | "equipment-effect" | "biomask";
+  kind: "yautja" | "human" | "prey" | "plane" | "piece" | "beacon" | "npc" | "animal" | "decor" | "marker" | "vehicle" | "projectile" | "equipment-effect" | "biomask" | "infestation";
   weaponEffectV284?: IslesWeaponEffectV284;
+  /** Mode « Infestation » (islesInfestationPlayV1): a body of the mesh kit (islesInfestationDnaMeshV1), a standard kind or the form
+   * inherited from a host (`dna`: DNA id of the host); `host`: a taken host drawn lying down with what it carries. */
+  infestation?: {mesh: IslesInfestationStandardKindV1; dna?: string; host?: {person: boolean}; progress?: number};
   /** Length, width and height in metres of a vehicle (its simple volume until a model loads). */
   size?: [number, number, number];
   /** Runtime model id (app/game/data/islesModelsV1.json); the simple volume stands in until it loads. */
@@ -115,6 +121,8 @@ export interface IslesViewStateV1 {
    * low light, a lamp over the hunter, and every wall above the floor + capAboveFloor (islesUndergroundLookV1.json) cut at
    * that plane with a dark top, like a cut model. Absent or null on the surface. */
   underground?: {kind: "cave" | "lava" | "metro" | "interior"; floor: number} | null;
+  /** Mode « Infestation »: the resin cells around the hunter (centre, side in metres, density 0..1, owner hive). */
+  infestationResin?: {x: number; z: number; size: number; density: number; owner: number}[];
 }
 
 /** Light, fog and cut of one kind of place below or inside (app/game/data/islesUndergroundLookV1.json). */
@@ -1342,6 +1350,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   };
   const make = (entity: IslesViewEntityV1): Slot => {
     if (entity.kind === "biomask") return ownSlot({ id: entity.id, object: new Group(), kind: entity.kind });
+    if (entity.kind === "infestation") return makeInfestation(entity);
     if(entity.kind==="equipment-effect"&&entity.weaponEffectV284){
       const resources=renderResources.scope();
       const effect=createIslesWeaponEffectMeshV284(entity.weaponEffectV284,resources,
@@ -1410,6 +1419,54 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     const box = new Mesh(new BoxGeometry(0.5, 0.35, 0.4), material); box.position.y = 0.4; group.add(box);
     const marker = new Mesh(new ConeGeometry(0.3, 0.6, 4), material); marker.position.y = 1.6; marker.rotation.x = Math.PI; group.add(marker);
     return ownSlot({object: group, kind: entity.kind});
+  };
+
+  /** Mode « Infestation »: the kit's bodies share their geometry and material (one per kind or form); only the host's
+   * own simple volume belongs to the slot. The kit is made at the first body and freed with the scene. */
+  let infestationKit: IslesInfestationMeshKitV1 | null = null;
+  const makeInfestation = (entity: IslesViewEntityV1): Slot => {
+    const spec = entity.infestation ?? {mesh: "oeuf" as const}, group = new Group();
+    infestationKit ??= createIslesInfestationMeshKitV1(ISLES_INFESTATION_DNA_CONTEXT_V1.rules, {
+      material: () => withCutaway(new MeshLambertMaterial({vertexColors: true}), uniforms, false, false, false, false, {material: "xenomorph", heat: 0.05})});
+    let slot: Slot;
+    if (spec.host) {
+      // A taken host lies on its back; the resin holds it and the larva shows on its chest.
+      const body = spec.host.person ? buildHuman(uniforms, "#7a6a58") : buildPrey(uniforms, "#7a6a58");
+      body.rotation.z = Math.PI / 2; body.position.y = 0.35; group.add(body);
+      slot = ownSlot({object: group, kind: entity.kind});
+      const larva = infestationKit.standard("larve"); larva.scale.setScalar(0.5); larva.position.set(0, 0.7, 0); group.add(larva);
+    } else {
+      slot = ownSlot({object: group, kind: entity.kind});
+      const form = spec.dna ? islesInfestationDnaFormV1(spec.dna) : null;
+      group.add(form ? infestationKit.dna(form) : infestationKit.standard(spec.mesh));
+    }
+    return slot;
+  };
+  // The resin of the hive: one instanced flat cell per visible cell of the grid.
+  const RESIN_MAX = 400;
+  let resinMesh: InstancedMesh | null = null;
+  const resinMatrix = new Matrix4(), resinColor = new Color(), resinColors = ["#1c2b2e", "#2a1d33", "#14262a", "#2e2a1a"], resinScale = new Vector3();
+  const drawResin = (cells: IslesViewStateV1["infestationResin"]) => {
+    if (!cells?.length) { if (resinMesh) resinMesh.count = 0; return; }
+    if (!resinMesh) {
+      const material = withCutaway(new MeshLambertMaterial({color: "#ffffff", transparent: true, opacity: 0.86}), uniforms, false, false, false, false, {material: "xenomorph", heat: 0.02});
+      resinMesh = new InstancedMesh(new BoxGeometry(1, 0.22, 1), material, RESIN_MAX); resinMesh.receiveShadow = true; resinMesh.frustumCulled = false;
+      sharedResources.tree(resinMesh); scene.add(resinMesh);
+    }
+    let count = 0;
+    for (const cell of cells) {
+      if (count >= RESIN_MAX) break;
+      const side = cell.size * (0.55 + 0.45 * Math.min(1, Math.max(0, cell.density))), y = groundOfV1(map, Math.floor(cell.x / map.tileMeters), Math.floor(cell.z / map.tileMeters)).top;
+      // A fixed yaw and swell per cell break the grid, so the resin reads as a grown crust rather than paving.
+      const grain = Math.abs(Math.sin(cell.x * 12.9898 + cell.z * 78.233) * 43758.5453) % 1;
+      resinScale.set(side * (0.9 + 0.25 * grain), (1 + cell.density) * (0.8 + 1.4 * grain), side * (1.1 - 0.25 * grain));
+      resinMatrix.makeRotationY(grain * Math.PI).scale(resinScale); resinMatrix.setPosition(cell.x, y + 0.06, cell.z);
+      resinMesh.setMatrixAt(count, resinMatrix);
+      resinMesh.setColorAt(count, resinColor.set(resinColors[Math.abs(cell.owner) % resinColors.length]));
+      count++;
+    }
+    resinMesh.count = count; resinMesh.instanceMatrix.needsUpdate = true;
+    if (resinMesh.instanceColor) resinMesh.instanceColor.needsUpdate = true;
   };
 
   // Every slot releases its private resources and its references to shared GLTF
@@ -1665,6 +1722,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       object.visible = (entity.opacity ?? 1) > 0.02 && !(firstPerson && entity.id === "me");
     }
     for (const [id, slot] of pool) if (!seen.has(id)) { removeSlot(slot); pool.delete(id); }
+    drawResin(state.infestationResin);
     lastSeconds = state.seconds;
     uploadNativeTextures();
     const refracting=vision==="normal"?[...pool.values()].filter(slot=>slot.object.visible&&slot.modular&&(slot.cloak?.uIslesCloak.value??0)>.001):[];
@@ -1733,6 +1791,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
       if(disposed)return;
       disposed = true;
       for(const slot of pool.values())removeSlot(slot);pool.clear();nativePool.dispose();
+      infestationKit?.dispose();infestationKit=null;
       for(const zone of loaded.values())dropZone(zone);loaded.clear();
       modelCache.dispose();modelLoading.abort();modelDimensions.clear();
       renderResources.dispose();propMaterials.clear();scene.clear();

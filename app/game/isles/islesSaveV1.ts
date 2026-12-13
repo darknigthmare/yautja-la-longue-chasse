@@ -74,6 +74,9 @@ export interface IslesProfileV1 {
   /** The cordon of ARGOS (islesCordonV1.ts): the stage reached, the sabotages done and the flags of the world (end of the Hale
    * arc). Absent from the profiles written before it: the stage is then derived from the missions and lairs already held. */
   cordon?: IslesCordonProfileV1;
+  /** The game of the « Infestation » mode under way (islesInfestationPlayV1.islesInfestationSessionSaveV1): a game without
+   * a time limit, played over several sessions. Kept opaque here; absent from older profiles and once the game is over. */
+  infestationV1?: unknown;
 }
 
 /** What the profile keeps of the cordon. */
@@ -176,7 +179,15 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     contracts: {day: Number.isSafeInteger(contracts.day) ? contracts.day as number : -1, accepted: strings(contracts.accepted, 10), done: strings(contracts.done, 10), progress},
     ...(archipelagoHunt ? {archipelagoHunt} : {}),
     ...(cordon ? {cordon} : {}),
+    ...(isInfestationSave(value.infestationV1) ? {infestationV1: value.infestationV1} : {}),
   };
+}
+
+/** A stored game of the « Infestation » mode: an object of version 1 that names its island (the mode checks the rest when it resumes). */
+function isInfestationSave(raw: unknown): boolean {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
+  const value = raw as Record<string, unknown>;
+  return value.version === 1 && typeof value.islandId === "string" && value.islandId.length <= 40 && !!value.game && typeof value.game === "object";
 }
 
 /** Reputation level 1 to 10 from the honor thresholds, less the levels lost to grave faults. */

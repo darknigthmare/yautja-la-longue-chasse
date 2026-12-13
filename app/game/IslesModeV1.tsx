@@ -146,8 +146,22 @@ import IslesProfileAtlas from "./IslesProfileAtlas";
 import IslesSeasonAtlas from "./IslesSeasonAtlas";
 import IslesVerdantRack from "./IslesVerdantRack";
 import {IslesAlertMarks, IslesHudGlyph, ISLES_HUD_ICONS, isGlyphMapTone, type IslesMapTone} from "./IslesHudGlyph";
+import {createIslesInfestationSessionV1, islesInfestationActV1, islesInfestationChildTypeV1, islesInfestationHudV1, islesInfestationHunterDiedV1, islesInfestationIslandsV1,
+  islesInfestationSaveResumableV1, islesInfestationSessionSaveV1, islesInfestationStartV1, islesInfestationStrikeV1, islesInfestationStruggleV1, islesInfestationTargetsV1,
+  islesInfestationViewV1, stepIslesInfestationSessionV1, type IslesInfestationHudV1, type IslesInfestationResinViewV1, type IslesInfestationSessionV1} from "./isles/islesInfestationPlayV1";
+import {IslesInfestationAudioV1, ISLES_INFESTATION_AUDIO_RULES_V1, type InfestationVoiceV1} from "./isles/islesInfestationAudioV1";
+import type {InfestationSettingsV1} from "./isles/islesInfestationCoreV1";
+import {IslesInfestationCardV1, IslesInfestationPanelV1, type IslesInfestationSavedSummaryV1} from "./isles/IslesInfestationPanelsV1";
+import {islesPeopleCellV1} from "./isles/islesPeopleV1";
+import {islesFaunaCellV1, ISLES_FAUNA_TUNING_V1} from "./isles/islesFaunaV1";
 
-type PlayKind = "view" | "reverse" | "free" | "world";
+type PlayKind = "view" | "reverse" | "free" | "world" | "infestation";
+/** Mode « Infestation » (islesInfestationPlayV1): the settings chosen in the menu, and whether the saved game is resumed. */
+interface IslesInfestationPlayV1 { settings: InfestationSettingsV1; resume: boolean }
+/** The islands of the archipelago that the Infestation menu offers. */
+const infestationIslands = islesInfestationIslandsV1(archipelagoJson.islands as unknown as Parameters<typeof islesInfestationIslandsV1>[0]);
+/** The one hunter id of a solo game of Infestation (its lives are saved under it). */
+const INFESTATION_HUNTER_ID = "chasseur";
 const cameraTuning = tuningJson.camera as IslesCameraTuningV1;
 const verdantRules = rulesJson as unknown as ReverseHuntRulesV1;
 // Chasse inversée: the maps of the chooser (islesReverseHuntMapsV1.json) and their tile maps, by `mapData` name.
@@ -262,6 +276,8 @@ interface HudV1 {
     alert: {level: number; name: string} | null;
   };
   free?: FreeHudV1;
+  /** Mode « Infestation »: counter, seeder, grab, gestation, kit, tracker, end of the game (islesInfestationPlayV1). */
+  infestation?: IslesInfestationHudV1 & {captions: string[]; yaw: number};
   world?: {island: string; biome: string; zone: string | null; east: number; south: number; sizeKm: [number, number]; cached: number;
     hour: number; night: boolean; weather: string; weatherId: string;
     /** Events under way on the island of the hunter. */
@@ -338,7 +354,9 @@ function drawLocalTerrain(canvas: HTMLCanvasElement, map: IslesMapV1, centerX: n
 /** A hunt with others: the code of the room and the name of this hunter. */
 interface IslesRoomV1 { code: string; name: string }
 
-function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, embedded, audioSettings, hunter, roomSocket, localRoom}: {
+function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfileStorage, embedded, audioSettings, hunter, roomSocket, localRoom, infestation: infestationPlay}: {
+  /** Mode « Infestation »: the chosen settings (the game runs on the archipelago, on the chosen island). */
+  infestation?: IslesInfestationPlayV1;
   /** Saved volumes of the campaign (save.settings); the defaults of a new save when absent. */
   audioSettings?: IslesAudioMixV1;
   roomSocket?: (url:string)=>IslesSocketV1;
@@ -353,6 +371,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
   readProfileStorage: () => IslesStorageV1 | null;
   embedded: boolean;
 }) {
+  // Infestation runs on the whole archipelago, with its game on top: every "world" path stays the same.
+  const kind: Exclude<PlayKind, "infestation"> = playKind === "infestation" ? "world" : playKind;
+  const infestationChoice = playKind === "infestation" ? infestationPlay ?? null : null;
   const roomCode = room?.code, roomName = room?.name ?? "";
   const armor=useMemo(()=>effectiveArmorStats(hunter.loadout.armorId,hunter.upgrades.armorUpgrades[hunter.loadout.armorId]??0),[hunter]);
   const movement=useMemo(()=>({...tuningJson.movement,walkSpeed:tuningJson.movement.walkSpeed*armor.moveSpeedMultiplier,runSpeed:tuningJson.movement.runSpeed*armor.moveSpeedMultiplier}) as IslesMovementTuningV1,[armor.moveSpeedMultiplier]);
@@ -742,6 +763,37 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let lastSave = performance.now();
     // The whole archipelago shares the Isles profile of the free hunt: honor, faults and reputation are kept.
     const worldProfile = archipelago && loaded ? loaded.profile : null;
+    // Mode « Infestation »: the game on the chosen island; near the hunter its hosts are the living people and animals of the scene.
+    const infestation: IslesInfestationSessionV1 | null = infestationChoice && archipelago && living ? (() => {
+      const cellMeters = livingJson.people.population.cellMeters, faunaCell = ISLES_FAUNA_TUNING_V1.cellMeters, clock = {hour: infestationChoice.settings.hour, day: 0};
+      const faunaMemo = new Map<string, ReturnType<typeof islesFaunaCellV1>>();
+      const cell = (cx: number, cz: number) => {
+        const beings: {id: string; species: string; person: boolean; kind: "civil" | "arme" | "faune"; child?: boolean; x: number; z: number}[] = [];
+        for (const group of islesPeopleCellV1(peopleRules, archipelago, cx, cz, seed, clock)) group.members.forEach((member, i) => beings.push({id: cx + ":" + cz + ":p:" + group.key + ":" + i,
+          species: group.type, person: true, child: islesInfestationChildTypeV1(group.type), kind: group.role === "armed" || peopleRules.types[group.type]?.armed ? "arme" : "civil", x: member.x, z: member.z}));
+        const ratio = faunaCell / cellMeters, fx = Math.floor(cx / ratio), fz = Math.floor(cz / ratio), key = fx + ":" + fz;
+        if (!faunaMemo.has(key)) faunaMemo.set(key, islesFaunaCellV1(faunaRules, archipelago, fx, fz, seed, clock));
+        for (const group of faunaMemo.get(key) ?? []) group.members.forEach((member, i) => {
+          if (Math.floor(member.x / cellMeters) === cx && Math.floor(member.z / cellMeters) === cz)
+            beings.push({id: cx + ":" + cz + ":f:" + group.key + ":" + i, species: group.species, person: false, kind: "faune", x: member.x, z: member.z});
+        });
+        return beings;
+      };
+      const saved = infestationChoice.resume && islesInfestationSaveResumableV1(worldProfile?.infestationV1) ? worldProfile?.infestationV1 : undefined;
+      try {
+        const session = createIslesInfestationSessionV1({settings: infestationChoice.settings, seed, world: archipelago as unknown as Parameters<typeof createIslesInfestationSessionV1>[0]["world"],
+          islands: archipelagoJson.islands as unknown as Parameters<typeof createIslesInfestationSessionV1>[0]["islands"], scale: archipelagoJson.scale, cellMeters, cell,
+          entrances, transport: living.network, saved});
+        const start = islesInfestationStartV1(session, archipelago.sites), to = landing(start.x, start.z);
+        actor = createIslesActorV1(map, to.x, to.z, cloak);
+        return session;
+      } catch { return null; }
+    })() : null;
+    let infestationResinView: IslesInfestationResinViewV1[] = [], infestationMarkers: {id: string; x: number; z: number; tone: string}[] = [];
+    const infestationCaptions: {text: string; at: number}[] = [];
+    let infestationRandom = (seed * 2654435761) >>> 0;
+    const infestationAudio = infestation ? new IslesInfestationAudioV1(ISLES_INFESTATION_AUDIO_RULES_V1, () => audio.createSceneAudio() as unknown as InfestationVoiceV1,
+      () => { infestationRandom = (Math.imul(infestationRandom, 1664525) + 1013904223) >>> 0; return infestationRandom / 4294967296; }) : null;
     const fieldcraft=createIslesFieldcraftV268({runId:String(seed),modeId:kind,kit:hunter.fieldcraft,persisted:loaded?.profile.fieldcraftV268});
     const support=createIslesHunterSupportV268(hunter.support,actor);
     const supportSpeeds=new Map<string,number>();
@@ -810,8 +862,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const own = islesCordonStageV1(cordonRules, progress).stage;
       if (own > (worldProfile.cordon?.stage ?? 1)) { worldProfile.cordon = islesCordonSaveV1(worldProfile.cordon, {stage: own}); worldDirty = true; }
       cordonOwn = own;
-      const next = realtime?.status === "open" && roomCordon.stage !== null ? roomCordon.stage : own;
-      const opened = islesCordonOpenedTextV1(cordonRules, cordonStage, next, id => islandNames.get(id) ?? id);
+      // The rite of Infestation is held on an island the clan chose: ARGOS's cordon does not close it (nothing is saved of it).
+      const next = infestationChoice ? islesCordonLastStageV1(cordonRules) : realtime?.status === "open" && roomCordon.stage !== null ? roomCordon.stage : own;
+      const opened = infestationChoice ? "" : islesCordonOpenedTextV1(cordonRules, cordonStage, next, id => islandNames.get(id) ?? id);
       if (opened && note) note(opened);
       cordonStage = next;
     };
@@ -829,6 +882,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const persist = () => {
       biomaskSessionRef.current=exportIslesBiomasksV1(biomask,biomaskInput());
       const profile=worldProfile??free?.profile;if(profile){profile.fieldcraftV268=exportIslesFieldcraftV268(fieldcraft);profile.biomasksV1=biomaskSessionRef.current;}
+      // Infestation: the game under way is kept for the next session; a finished game is forgotten.
+      if (worldProfile && infestation) {
+        if (infestation.game.core.outcome) delete worldProfile.infestationV1;
+        else worldProfile.infestationV1 = islesInfestationSessionSaveV1(infestation, Date.now());
+      }
       if (worldProfile) { const kept = saveIslesProfileV1(readProfileStorage(), worldProfile); saveNote = kept ? "" : "Progression non enregistrée (stockage local indisponible)."; worldDirty = !kept; lastSave = performance.now(); return kept; }
       if (!free) return true;
       const ok = saveIslesProfileV1(readProfileStorage(), free.profile);
@@ -945,6 +1003,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     ) : null;
     /** QA only (window.__islesV1.forceWeather): a weather type imposed on the surface, null for the natural one. */
     let qaWeather: string | null = null;
+    // Infestation: the hour and the weather chosen in the menu (the weather holds for the game, as the QA hook does).
+    if (infestation) { qaWeather = infestation.settings.weather; seconds += (((infestation.settings.hour - freeRules.clock.startHour) % 24) + 24) % 24 * freeRules.clock.realSecondsPerHour; }
 
     // Network arrivals must not wait for simulation or drawing to try a fresh
     // voice. Rendering shares this exact projection for spatial updates/expiry.
@@ -1112,6 +1172,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       ? {...subject,active:living?.boss?.status==="fighting"}:subject);
     const weaponTargets=():IslesArsenalTargetV268[]=>{
       const targets:IslesArsenalTargetV268[]=arsenalTargets();
+      // Infestation: eggs, parasites, creatures and queens (never the seeder).
+      if(infestation&&!infestation.game.core.outcome)for(const target of islesInfestationTargetsV1(infestation,actor))
+        targets.push({id:target.id,x:target.x,z:target.z,y:groundHeight(target.x,target.z)+target.height*.5,radius:target.kind==="queen"?1.6:target.kind==="creature"?.8:.5,health:target.health});
       if(match?.extraction.phase==="landed"){
         const ext=match.extraction;
         targets.push({id:"reverse-extraction",x:ext.x,z:ext.z,y:(map.bases?groundAtV1(map,...tileAtV1(map,ext.x,ext.z)):0)+(reverseDef.view.extraction.y??0),radius:1.6});
@@ -1418,6 +1481,17 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           if(accepted)confirmWeaponHitV284(hit,before);
         }
       } else if (archipelago && living) {
+        // Infestation: G frees or finishes a taken host (Shift+G: extraction with the medikit; carrying a larva: operate on oneself),
+        // E tears off a parasite that holds the hunter, the comma switches the tracker of the mask.
+        if (infestation && first && !infestation.game.core.outcome && living.deadFor <= 0) {
+          const me = {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z, alive: living.health > 0};
+          const say = (text: string) => { if (text) { living.log.push(text); if (living.log.length > 4) living.log.shift(); } };
+          if (once("KeyE")) for (const event of islesInfestationStruggleV1(infestation, INFESTATION_HUNTER_ID)) say(event.text);
+          const hosts = infestation.game.core.carriers.some(item => !item.hunter && Math.hypot(item.x - actor.x, item.z - actor.z) <= 3)
+            || infestation.game.hive.hives.some(hive => hive.cocoons.some(item => Math.hypot(item.x - actor.x, item.z - actor.z) <= 3))
+            || infestation.game.core.carriers.some(item => item.hunter && item.hostId === INFESTATION_HUNTER_ID);
+          if (hosts && once("KeyG")) { const act = islesInfestationActV1(infestation, me, held("ShiftLeft", "ShiftRight")); say(act.message); pressed.delete("KeyG"); }
+        }
         // Weather of the island under the hunter: it drains the cloak, slows the pace and stops boats and aircraft.
         const place = archipelago.placeAt(actor.x, actor.z), islandId = place?.islandId ?? "";
         // Events of the archipelago (escape, eruption, drives): their people, their weather, their lava bombs.
@@ -1612,6 +1686,18 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           }
         }
         for(const impact of arsenal.hits){
+          if(impact.targetId.startsWith("inf:")){
+            // Infestation: the game owns its bodies; a blade meets the acid blood (islesInfestationKitV1).
+            if(infestation&&impact.amount>0){
+              const target=islesInfestationTargetsV1(infestation,actor).find(item=>item.id===impact.targetId);
+              const struck=islesInfestationStrikeV1(infestation,impact.targetId,impact.amount,{weaponId:impact.weapon,contact:impact.melee?"blade":impact.contact??"projectile",
+                distance:target?Math.hypot(target.x-actor.x,target.z-actor.z):10,armorId:hunter.loadout.armorId});
+              if(struck.hunterDamage>0){living.health-=struck.hunterDamage;living.hurtAt=seconds;}
+              if(struck.message)note(struck.message);
+              confirmWeaponContact(impact,target?.health??0,struck.dealt>0);
+            }
+            continue;
+          }
           const before=subjects().find(target=>target.id===impact.targetId)?.health??NaN;
           if(!impact.status&&impact.contact!=="status")recordFieldDamage(impact);
           if(impact.targetId==="boss"&&living.boss){
@@ -1846,6 +1932,35 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             }
           }
           if (board !== hunt) { hunt = board; worldProfile.archipelagoHunt = board; worldDirty = true; }
+        }
+        if (infestation && !infestation.game.core.outcome) {
+          // Infestation: the living near the hunter, the step of the game, its wounds, sounds and the beings it took.
+          const liveBeings = [
+            ...living.people.people.filter(person => !person.dead && !person.aboard).map(person => ({id: person.id, species: person.type, person: true, armed: person.armed, x: person.x, z: person.z})),
+            ...living.fauna.animals.filter(animal => !animal.dead).map(animal => ({id: animal.id, species: animal.species, person: false, x: animal.x, z: animal.z,
+              ...(animal.airborne ? {altitude: Math.max(0, animal.y - groundHeight(animal.x, animal.z))} : {})})),
+          ];
+          const alive = living.deadFor <= 0 && living.health > 0;
+          const out = stepIslesInfestationSessionV1(infestation, dt, {hunter: {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z, facing: actor.facing, alive, cloaked: actor.cloaked},
+            live: liveBeings, firing: alive && held("KeyY"), raining: !!living.weather && /pluie|orage|tempete/.test(living.weather.type), trackerToggle: first && once("Comma"),
+            maskOnline: maskWorn, energy: actor.cloakEnergy, underground: !!inside});
+          if (out.hunterDamage > 0 && alive) { living.health -= receiveHunterHitV3(out.hunterDamage, undefined); living.hurtAt = seconds; }
+          for (const gone of out.removed) {
+            if (gone.person) living.people = islesPeopleRemoteDeathV1(living.people, gone.id);
+            else living.fauna = islesFaunaRemoteDeathV1(living.fauna, gone.id);
+          }
+          for (const message of out.messages) note(message);
+          infestationMarkers = (infestation.trackerView?.markers ?? []).filter(marker => marker.kind !== "resin-edge").map(marker => ({id: marker.id, x: marker.x, z: marker.z, tone: marker.tone}));
+          if (living.health <= 0 && living.deadFor <= 0) for (const event of islesInfestationHunterDiedV1(infestation, {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z})) note(event.text);
+          const hive = infestation.game.hive.hives.filter(item => item.alive).sort((a, b) => Math.hypot(a.site.x - actor.x, a.site.z - actor.z) - Math.hypot(b.site.x - actor.x, b.site.z - actor.z))[0];
+          const seeder = infestation.game.core.seeder;
+          for (const caption of infestationAudio?.update({seconds, yaw, listener: {x: actor.x, z: actor.z}, events: out.cues,
+            hive: hive ? {x: hive.site.x, z: hive.site.z, size: Math.min(1, (hive.nests.length + 1) / 6)} : null,
+            seeder: ["rolling", "laying", "capsule"].includes(seeder.phase) ? {x: seeder.x, z: seeder.z, alarm: seeder.phase === "laying" || seeder.phase === "capsule"} : null,
+            fire: infestation.fire.burning}) ?? []) { infestationCaptions.push({text: caption, at: seconds}); if (infestationCaptions.length > 6) infestationCaptions.shift(); }
+          // The step may end the game (the check above narrowed the outcome before it).
+          const ended = infestation.game.core.outcome as {result: string} | null;
+          if (ended) { note(ended.result === "victoire" ? "Le rite est accompli." : "Le rite est perdu."); worldDirty = true; }
         }
         if (living.deadFor > 0) {
           living.deadFor -= dt;
@@ -2108,6 +2223,18 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         if(status.bleed)list.push({id:"bleed:"+id,kind:"equipment-effect",x:target.x,y:target.y,z:target.z,facing:target.facing,
           weaponEffectV284:{kind:"bleed",radius:1,progress:1,opacity:1,bleed:status.bleed}});
       }
+      // Infestation: its bodies (kit of meshes), the resin and the marks of the tracker.
+      if (infestation) {
+        const view = islesInfestationViewV1(infestation, actor);
+        infestationResinView = view.resin;
+        for (const body of view.bodies) list.push({id: body.id, kind: "infestation", x: body.x, y: groundHeight(body.x, body.z), z: body.z, facing: body.facing, scale: body.scale,
+          infestation: {mesh: body.mesh, ...(body.dna ? {dna: body.dna} : {}), ...(body.host ? {host: body.host} : {}), ...(body.progress !== undefined ? {progress: body.progress} : {})}});
+        // The clan follows the seeder: a high mark of the mask above it while it rolls.
+        const seederBody = view.bodies.find(body => body.mesh === "semeur");
+        if (seederBody) list.push({id: "inf-mark-semeur", kind: "marker", x: seederBody.x, y: groundHeight(seederBody.x, seederBody.z) + 3.4, z: seederBody.z, facing: 0, color: "#e9b24a"});
+        for (const marker of infestationMarkers) list.push({id: "inf-mark-" + marker.id, kind: "marker", x: marker.x, y: groundHeight(marker.x, marker.z), z: marker.z, facing: 0,
+          color: marker.tone === "danger" || marker.tone === "urgent" ? "#ff5a3c" : marker.tone === "trail" ? "#b9d43a" : "#e9b24a"});
+      } else infestationResinView = [];
       return list;
     };
 
@@ -2268,7 +2395,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             vehicles: living?.vehicles.length ?? 0, people: living ? islesPeopleViewV1(living.people).filter(person => !person.dead).length : 0,
             alert: living ? islesPeopleAlertV1(living.people).level : 0, animals: living ? islesFaunaViewV1(living.fauna).filter(a => !a.dead).length : 0,
             honor: Math.round(worldProfile?.honor ?? living?.honor ?? 0), reputation: worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 0, saved: saveNote, health: living ? Math.max(0, living.health) / armor.maxHealth : 1, log: living?.log.slice() ?? []};
-        })() : undefined});
+        })() : undefined,
+        infestation: infestation ? {...islesInfestationHudV1(infestation, {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z}, hunter.loadout.weaponIds[equipment.selected]),
+          captions: infestationCaptions.filter(item => seconds - item.at < 4).map(item => item.text), yaw} : undefined});
       if (archipelago) {
         const names = new Map<string, {x: number; z: number; n: number}>();
         for (const site of archipelago.sites) { const e = names.get(site.island) ?? {x: 0, z: 0, n: 0}; e.x += site.x; e.z += site.z; e.n++; names.set(site.island, e); }
@@ -2329,7 +2458,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       // Twilights: the night factor of the clock (islesNightFactorV1); the reverse hunt draws day or night whole.
       const nightFactor = match ? (match.night ? 1 : 0) : free ? islesNightFactorV1(freeHuntClockV1(free, freeRules).hour, freeRules.clock) : archipelago ? islesNightFactorV1(hourNow, freeRules.clock) : 0;
       scene.render({target: {x: actor.x + lead.x, y: archipelago ? actor.y : Math.max(0, actor.y) * 0.85, z: actor.z + lead.z}, feet: fpsControl.post??{x: actor.x, y: actor.y, z: actor.z},
-        yaw, zoomHalfHeight: zoomShown, entities: list, thermal, vision, night, nightFactor, seconds,
+        yaw, zoomHalfHeight: zoomShown, entities: list, thermal, vision, night, nightFactor, seconds, infestationResin: infestationResinView,
         firstPerson:fpsControl.mode==="isometric"?undefined:islesFpsViewV1(fpsControl,movement.bodyHeight*.85),
         // Below or inside: dark background, a lamp on the hunter, walls cut 4 m above his floor (islesSceneV1).
         underground: inside ? {kind: inside.kind, floor: heightAtV1(map, ...tileAtV1(map, actor.x, actor.z))} : null});
@@ -2524,6 +2653,36 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         siege: () => ({step: siegeStep, seconds: siegeSeconds, choppers: siegeChoppers.slice(), hunters: siegeHunters(), bossHealth: bossRules.bosses[siegeRules.boss.id]?.health,
           zones: Object.fromEntries(["I.1", "I.2", "I.3", "I.4"].map(id => [id, zoneAt(id)]))}),
         placeAt: (x: number, z: number) => archipelago?.placeAt(x, z) ?? null,
+        // Mode « Infestation » (scripts/qa-isles-infestation-v1.mjs): the game, its HUD, and fast play without drawing.
+        infestation: infestation ? {
+          kind: "infestation",
+          hud: () => islesInfestationHudV1(infestation, {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z}),
+          state: () => ({seeder: {...infestation.game.core.seeder}, eggs: infestation.game.core.eggs.map(egg => ({...egg})), parasites: infestation.game.core.parasites.map(item => ({...item})),
+            creatures: infestation.game.core.creatures.map(item => ({id: item.id, stage: item.stage, x: item.x, z: item.z, hostSpecies: item.hostSpecies, form: infestation.game.forms[item.id]?.form ?? null})),
+            carriers: infestation.game.core.carriers.map(item => ({...item})), hives: infestation.game.hive.hives.map(hive => ({id: hive.id, alive: hive.alive, kind: hive.kind, x: hive.site.x, z: hive.site.z})),
+            outcome: infestation.game.core.outcome, exits: infestation.island.exits.length, time: infestation.game.core.time}),
+          view: () => islesInfestationViewV1(infestation, actor),
+          // Puts the hunter on the dry ground nearest to a point.
+          goto: (x: number, z: number) => { const to = landing(x, z); inside = null; actor = createIslesActorV1(map, to.x, to.z, cloak); return {x: to.x, z: to.z, y: actor.y}; },
+          audio: () => infestationAudio?.report() ?? null,
+          // Runs the game alone for `secondsToRun` (the scene is not stepped): the hunter stays where he is.
+          // `safe`: the hunter is not a host nor a target meanwhile (long runs of the recipe).
+          fast: (secondsToRun: number, step = 0.5, safe = false) => { for (let t = 0; t < secondsToRun && !infestation.game.core.outcome; t += step)
+            stepIslesInfestationSessionV1(infestation, step, {hunter: {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z, facing: actor.facing, alive: !safe}, live: []}); return infestation.game.core.time; },
+          // Frees the hunter (a parasite torn off, no larva) and strikes what is near him, the queens excepted.
+          clearNear: (radius: number) => { const core = infestation.game.core;
+            for (const item of core.parasites) if (item.targetId === INFESTATION_HUNTER_ID) { item.state = "stunned"; item.timer = 2; item.targetId = null; item.targetHunter = false; }
+            core.carriers = core.carriers.filter(item => !(item.hunter && item.hostId === INFESTATION_HUNTER_ID));
+            for (const target of islesInfestationTargetsV1(infestation, actor, radius)) if (target.kind !== "queen")
+              islesInfestationStrikeV1(infestation, target.id, 1e6, {weaponId: "plasma-caster", contact: "projectile", distance: 20}); },
+          spawnEgg: (x: number, z: number) => { infestation.game.core.eggs.push({id: "oeuf-qa-" + infestation.game.core.eggs.length, x, z, health: 30, state: "dormant", timer: 0, lay: 0}); },
+          // Strikes everything of the infestation (QA of the end of a game) and empties the seeder.
+          purge: () => { const core = infestation.game.core; core.seeder.reserve = 0; core.seeder.phase = "gone";
+            for (let i = 0; i < 40; i++) for (const target of islesInfestationTargetsV1(infestation, actor, Infinity)) islesInfestationStrikeV1(infestation, target.id, 1e6, {weaponId: "plasma-caster", contact: "projectile", distance: 50});
+            for (const carrier of [...core.carriers]) if (!carrier.hunter) islesInfestationActV1(infestation, {id: INFESTATION_HUNTER_ID, x: carrier.x, z: carrier.z, alive: true}, false);
+            for (const hive of infestation.game.hive.hives) for (const cocoon of [...hive.cocoons]) islesInfestationActV1(infestation, {id: INFESTATION_HUNTER_ID, x: cocoon.x, z: cocoon.z, alive: true}, false);
+            return islesInfestationHudV1(infestation, {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z}).count.total; },
+        } : null,
       };
     }
     return () => {
@@ -2554,7 +2713,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       delete window.__islesV1;
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the saved volumes are read when the mode opens.
-  }, [kind, seed, restart, readProfileStorage, roomCode, roomName, hunter, reverseDef, rules, movement, cloak, freeRules, roomSocket, localRoom]);
+  }, [kind, seed, restart, readProfileStorage, roomCode, roomName, hunter, reverseDef, rules, movement, cloak, freeRules, roomSocket, localRoom, infestationChoice]);
 
   const r = hud?.reverse, f = hud?.free, w = hud?.world;
   const maskPresentation=hud?.biomask?sampleBiomaskPresentationV1(hud.biomask):null;
@@ -2683,6 +2842,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       {process.env.NODE_ENV==="development"&&kind !== "reverse" ? <details className={styles.tech}><summary>Diagnostic de rendu</summary><p data-isles-stats>{hud.stats.zones} zones chargées · {hud.stats.terrainTriangles} triangles · {hud.stats.instances} objets instanciés · {hud.stats.modelsReady} modèles · {hud.stats.drawCalls} appels · {hud.fps} i/s</p></details> : null}
     </aside> : null}</details>
     {presentation !== "isometric" && hud?.notice && <p className={styles.fpsNotice} role="status">{hud.notice}</p>}
+    {hud?.infestation ? <IslesInfestationPanelV1 hud={hud.infestation} captions={hud.infestation.captions} cameraYaw={hud.infestation.yaw}
+      onQuit={()=>leaveIslesV3("quit")} onRestart={()=>leaveIslesV3("restart")}/> : null}
     {(r || f || w?.hunt) && <details className={presentation === "isometric" ? styles.nativeDetails : styles.fpsObjectiveDetails} open={presentation === "isometric"}><summary>Objectifs et rencontres</summary>{r ? <aside className={styles.team} aria-label="Équipe humaine">
       <h3><IslesHudGlyph icon="hunt-human"/> Équipe ({r.humans.filter(h => h.status === "active" || h.status === "downed").length} en vie)</h3>
       <ul>{r.humans.map(h => <li key={h.id} data-status={h.status}>
@@ -2807,7 +2968,7 @@ const randomSeed = () => 1 + Math.floor(Math.random() * 99999);
 /** Hub of the mode, then the chosen prototype. */
 export default function IslesModeV1({onExit, readProfileStorage = storage, embedded = false, initialSeed, audioSettings, hunter:providedHunter, roomSocket, localRoom}: IslesModeProps) {
   const [hunter]=useState(()=>providedHunter??islesHunterLoadoutV268(defaultSave()));
-  const [play, setPlay] = useState<{kind: PlayKind; seed: number; reverseMap?: string; room?: IslesRoomV1} | null>(null);
+  const [play, setPlay] = useState<{kind: PlayKind; seed: number; reverseMap?: string; room?: IslesRoomV1; infestation?: IslesInfestationPlayV1} | null>(null);
   const [reverseMap, setReverseMap] = useState(reverseMaps.order[0]);
   const reverseChoice = reverseMapDefV1(reverseMaps, reverseMap);
   const [hunterName, setHunterName] = useState("Chasseur");
@@ -2817,10 +2978,15 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
   const [seed, setSeed] = useState(() => initialSeed ?? randomSeed());
   const [summary, setSummary] = useState("");
   const [savedProfile, setSavedProfile] = useState<IslesProfileV1 | null>(null);
+  const [infestationSaved, setInfestationSaved] = useState<IslesInfestationSavedSummaryV1 | null>(null);
   useEffect(() => {
     if (play) return;
     const {profile, warning} = loadIslesProfileV1(readProfileStorage());
     queueMicrotask(() => { setSummary(warning ?? profileSummary(profile)); setSavedProfile(profile); });
+    // The game of Infestation under way, if any, for its card.
+    const saved = islesInfestationSaveResumableV1(profile.infestationV1) ? profile.infestationV1 : null;
+    queueMicrotask(() => setInfestationSaved(saved ? {islandId: saved.islandId, islandName: infestationIslands.find(item => item.id === saved.islandId)?.name ?? saved.islandId,
+      difficulty: saved.settings.difficulty, minutes: Math.floor((Number((saved.game as {core?: {time?: number}}).core?.time) || 0) / 60)} : null));
   }, [play, readProfileStorage]);
   if (play) return <IslesPlayV1 {...play} hunter={hunter} roomSocket={roomSocket} localRoom={localRoom} readProfileStorage={readProfileStorage} embedded={embedded} audioSettings={audioSettings} onQuit={() => {
     setPlay(null);
@@ -2846,6 +3012,8 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
         <p>Les quatorze îles à l’échelle réelle : 48 × 49 km, chargés en continu autour du chasseur. Côtes naturelles, climats du nord polaire au sud tropical, métropole de Calder, volcan d’Ember, atolls des Shallows. Chasse libre sur toutes les îles : contrats du jour gravés à l’autel de Verdant et aux repaires, primes, trophées à rapporter. Carte et voyage en vaisseau avec <kbd>M</kbd>.</p>
         <button type="button" data-isles-start="world" onClick={() => setPlay({kind: "world", seed})}>Explorer l’archipel</button>
       </article>
+      <IslesInfestationCardV1 islands={infestationIslands} saved={infestationSaved}
+        onStart={(settings, resume) => setPlay({kind: "infestation", seed, infestation: {settings: resume && infestationSaved ? {...settings, islandId: infestationSaved.islandId} : settings, resume}})}/>
       <article data-isles-room-card>
         <h3>À plusieurs dans l’archipel</h3>
         <p>De 2 à 6 chasseurs dans le même archipel. Créez une salle et donnez son code à vos compagnons. Le code fixe le monde ; le premier entré donne l’heure. Les morts sont partagées. Honneur et trophées restent à chacun. Pas de tir ami.</p>
