@@ -24,8 +24,8 @@
       "outcome": {
         "won": false,
         "text": "Le délai du contrat est passé : la reine vit encore.",
-        "honor": 20,
-        "time": 1500.2
+        "honor": 0,
+        "time": 1500.1
       }
     },
     {
@@ -64,7 +64,7 @@
         "won": false,
         "text": "Ton équipe est éliminée au rang 5 sur 6.",
         "honor": 60,
-        "time": 483.9
+        "time": 483.7
       }
     },
     {
@@ -86,6 +86,28 @@
         "honor": 0,
         "time": 1800.2
       }
+    },
+    {
+      "step": "événement de chasse libre forcé",
+      "event": {
+        "eggs": 3,
+        "capped": true,
+        "island": "verdant",
+        "seeder": {
+          "phase": "retreating",
+          "x": 30554.989777167113,
+          "z": 42137.01463009607,
+          "heading": 2.1894126166242827,
+          "timer": 29.866666666666674,
+          "reserve": 0,
+          "lays": 1,
+          "interval": 0,
+          "targetX": 30553.54575029839,
+          "targetZ": 42139.04326451874
+        },
+        "eggsOnIsland": 3,
+        "outcome": null
+      }
     }
   ],
   "captures": [
@@ -95,11 +117,11 @@
     },
     {
       "file": "02-infection-control.png",
-      "sha256": "e8aa218f1e71d6aa891c0f3b419d3d5be764ae27aadb4e5391e63dfb807d35fb"
+      "sha256": "0b9c8342dfd9f87bf015cba9d040cb65937fdd610e45b93e037c6fc120829c87"
     },
     {
       "file": "03-xeno-invasion.png",
-      "sha256": "7d71d8f55fe766b8b1f63030212af147596709ab4ad6aa1778be06d7a6457545"
+      "sha256": "2dee7cdaba437ae179c3793beb595de537d4d4448728711720077d6a73eaff9c"
     },
     {
       "file": "04-battle-royale.png",
@@ -112,6 +134,10 @@
     {
       "file": "06-fin-de-partie.png",
       "sha256": "690b4e0271cd9b4055982ead11aaab214c0a4b7b6d35f7f8261de219cb144837"
+    },
+    {
+      "file": "07-evenement-chasse-libre.png",
+      "sha256": "3742ca8a347c0c1e454f5dc44183254cee5fcad2648bd8ca65e6538e0219fa35"
     }
   ],
   "errors": []

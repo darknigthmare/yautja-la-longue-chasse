@@ -153,6 +153,8 @@ import {IslesInfestationAudioV1, ISLES_INFESTATION_AUDIO_RULES_V1, type Infestat
 import type {InfestationSettingsV1} from "./isles/islesInfestationCoreV1";
 import {IslesInfestationCardV1, IslesInfestationPanelV1, type IslesInfestationSavedSummaryV1} from "./isles/IslesInfestationPanelsV1";
 import {IslesNoteModePlayV1, IslesNoteModesCardV1} from "./isles/IslesNoteModesV1";
+import {infestationFreeHuntRollV1, ISLES_INFESTATION_CHRONOLOGY_RULES_V1} from "./isles/islesInfestationKitChronologyV1";
+import {ISLES_INFESTATION_RULES_V1} from "./isles/islesInfestationCoreV1";
 import type {IslesNoteModeSettingsV1, IslesNoteModeSpecV1} from "./isles/islesNoteModePlayV1";
 import {islesPeopleCellV1} from "./isles/islesPeopleV1";
 import {islesFaunaCellV1, ISLES_FAUNA_TUNING_V1} from "./isles/islesFaunaV1";
@@ -776,8 +778,8 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     // The whole archipelago shares the Isles profile of the free hunt: honor, faults and reputation are kept.
     const worldProfile = archipelago && loaded ? loaded.profile : null;
     // Mode « Infestation »: the game on the chosen island; near the hunter its hosts are the living people and animals of the scene.
-    const infestation: IslesInfestationSessionV1 | null = infestationChoice && archipelago && living ? (() => {
-      const cellMeters = livingJson.people.population.cellMeters, faunaCell = ISLES_FAUNA_TUNING_V1.cellMeters, clock = {hour: infestationChoice.settings.hour, day: 0};
+    const makeInfestation = (settings: IslesInfestationPlayV1["settings"], saved: unknown, placeHunter: boolean): IslesInfestationSessionV1 | null => !archipelago || !living ? null : (() => {
+      const cellMeters = livingJson.people.population.cellMeters, faunaCell = ISLES_FAUNA_TUNING_V1.cellMeters, clock = {hour: settings.hour, day: 0};
       const faunaMemo = new Map<string, ReturnType<typeof islesFaunaCellV1>>();
       const cell = (cx: number, cz: number) => {
         const beings: {id: string; species: string; person: boolean; kind: "civil" | "arme" | "faune"; child?: boolean; x: number; z: number}[] = [];
@@ -791,20 +793,23 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
         });
         return beings;
       };
-      const saved = infestationChoice.resume && islesInfestationSaveResumableV1(worldProfile?.infestationV1) ? worldProfile?.infestationV1 : undefined;
       try {
-        const session = createIslesInfestationSessionV1({settings: infestationChoice.settings, seed, world: archipelago as unknown as Parameters<typeof createIslesInfestationSessionV1>[0]["world"],
+        const session = createIslesInfestationSessionV1({settings, seed, world: archipelago as unknown as Parameters<typeof createIslesInfestationSessionV1>[0]["world"],
           islands: archipelagoJson.islands as unknown as Parameters<typeof createIslesInfestationSessionV1>[0]["islands"], scale: archipelagoJson.scale, cellMeters, cell,
           entrances, transport: living.network, saved});
-        const start = islesInfestationStartV1(session, archipelago.sites), to = landing(start.x, start.z);
-        actor = createIslesActorV1(map, to.x, to.z, cloak);
+        if (placeHunter) { const start = islesInfestationStartV1(session, archipelago.sites), to = landing(start.x, start.z); actor = createIslesActorV1(map, to.x, to.z, cloak); }
         return session;
       } catch { return null; }
-    })() : null;
+    })();
+    // The game chosen at the menu; in the free hunt of the archipelago, the rare night event may start one later (see the roll below).
+    let infestation: IslesInfestationSessionV1 | null = infestationChoice
+      ? makeInfestation(infestationChoice.settings, infestationChoice.resume && islesInfestationSaveResumableV1(worldProfile?.infestationV1) ? worldProfile?.infestationV1 : undefined, true) : null;
+    /** The free-hunt event under way: a nest, not the rite (its eggs are capped, its end only closes the event). */
+    let infestationEvent: {eggs: number; capped: boolean} | null = null, infestationRollAt = -Infinity, qaForceInfestationEvent = false;
     let infestationResinView: IslesInfestationResinViewV1[] = [], infestationMarkers: {id: string; x: number; z: number; tone: string}[] = [];
     const infestationCaptions: {text: string; at: number}[] = [];
     let infestationRandom = (seed * 2654435761) >>> 0;
-    const infestationAudio = infestation ? new IslesInfestationAudioV1(ISLES_INFESTATION_AUDIO_RULES_V1, () => audio.createSceneAudio() as unknown as InfestationVoiceV1,
+    let infestationAudio = infestation ? new IslesInfestationAudioV1(ISLES_INFESTATION_AUDIO_RULES_V1, () => audio.createSceneAudio() as unknown as InfestationVoiceV1,
       () => { infestationRandom = (Math.imul(infestationRandom, 1664525) + 1013904223) >>> 0; return infestationRandom / 4294967296; }) : null;
     const fieldcraft=createIslesFieldcraftV268({runId:String(seed),modeId:kind,kit:hunter.fieldcraft,persisted:loaded?.profile.fieldcraftV268});
     const support=createIslesHunterSupportV268(hunter.support,actor);
@@ -895,7 +900,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
       biomaskSessionRef.current=exportIslesBiomasksV1(biomask,biomaskInput());
       const profile=worldProfile??free?.profile;if(profile){profile.fieldcraftV268=exportIslesFieldcraftV268(fieldcraft);profile.biomasksV1=biomaskSessionRef.current;}
       // Infestation: the game under way is kept for the next session; a finished game is forgotten.
-      if (worldProfile && infestation) {
+      if (worldProfile && infestation && !infestationEvent) {
         if (infestation.game.core.outcome) delete worldProfile.infestationV1;
         else worldProfile.infestationV1 = islesInfestationSessionSaveV1(infestation, Date.now());
       }
@@ -1945,6 +1950,36 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
           }
           if (board !== hunt) { hunt = board; worldProfile.archipelagoHunt = board; worldDirty = true; }
         }
+        // Free hunt of the archipelago: one draw a night for the rare infestation event (islesInfestationKitChronologyV1).
+        if (!infestationChoice && !infestation && worldProfile && archipelago && seconds - infestationRollAt > 5) {
+          infestationRollAt = seconds;
+          const hourNow = worldHour(), islandId = archipelago.placeAt(actor.x, actor.z)?.islandId ?? "";
+          const memory = worldProfile.infestationFreeHuntV1 ?? {lastRollNight: null, lastEventNight: null};
+          const roll = infestationFreeHuntRollV1(ISLES_INFESTATION_CHRONOLOGY_RULES_V1, {seed, worldDay: Math.floor(hourNow / 24), hour: hourNow % 24, lastEventNight: memory.lastEventNight,
+            lastRollNight: memory.lastRollNight, reputation: islesReputationV1(worldProfile, freeRules.reputation), islandId,
+            ongoing: [...(living.mission.id ? ["mission"] : []), ...(room ? ["room"] : []), ...(living.boss ? ["boss"] : [])]});
+          if (roll.rolled && roll.night !== null) {
+            worldProfile.infestationFreeHuntV1 = {lastRollNight: roll.night, lastEventNight: roll.trigger ? roll.night : memory.lastEventNight}; worldDirty = true;
+          }
+          // The QA recipe may force the event (only through the webdriver hook below), with the scale of the rules.
+          const forced = qaForceInfestationEvent, scale = roll.scale ?? (forced ? ISLES_INFESTATION_CHRONOLOGY_RULES_V1.freeHunt.scale : null);
+          qaForceInfestationEvent = false;
+          if ((roll.trigger || forced) && scale) {
+            infestation = makeInfestation({islandId, difficulty: ISLES_INFESTATION_RULES_V1.difficulty.default as IslesInfestationPlayV1["settings"]["difficulty"],
+              seederPace: ISLES_INFESTATION_RULES_V1.settings.defaults.seederPace, population: ISLES_INFESTATION_RULES_V1.settings.defaults.population, hour: Math.floor(hourNow % 24),
+              weather: ISLES_INFESTATION_RULES_V1.settings.defaults.weather, season: ISLES_INFESTATION_RULES_V1.settings.defaults.season}, undefined, false);
+            if (infestation) {
+              infestationEvent = {eggs: scale.eggs, capped: false};
+              infestationAudio = new IslesInfestationAudioV1(ISLES_INFESTATION_AUDIO_RULES_V1, () => audio.createSceneAudio() as unknown as InfestationVoiceV1,
+                () => { infestationRandom = (Math.imul(infestationRandom, 1664525) + 1013904223) >>> 0; return infestationRandom / 4294967296; });
+              note(roll.announce || ISLES_INFESTATION_CHRONOLOGY_RULES_V1.freeHunt.announce);
+            }
+          }
+        }
+        // The event lays a nest: once the seeder has landed, its reserve is cut to the eggs of the event.
+        if (infestation && infestationEvent && !infestationEvent.capped && infestation.game.core.seeder.phase !== "orbit") {
+          infestation.game.core.seeder.reserve = Math.min(infestation.game.core.seeder.reserve, infestationEvent.eggs); infestationEvent.capped = true;
+        }
         if (infestation && !infestation.game.core.outcome) {
           // Infestation: the living near the hunter, the step of the game, its wounds, sounds and the beings it took.
           const liveBeings = [
@@ -1963,7 +1998,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
           }
           for (const message of out.messages) note(message);
           infestationMarkers = (infestation.trackerView?.markers ?? []).filter(marker => marker.kind !== "resin-edge").map(marker => ({id: marker.id, x: marker.x, z: marker.z, tone: marker.tone}));
-          if (living.health <= 0 && living.deadFor <= 0) for (const event of islesInfestationHunterDiedV1(infestation, {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z})) note(event.text);
+          if (living.health <= 0 && living.deadFor <= 0 && !infestationEvent) for (const event of islesInfestationHunterDiedV1(infestation, {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z})) note(event.text);
           const hive = infestation.game.hive.hives.filter(item => item.alive).sort((a, b) => Math.hypot(a.site.x - actor.x, a.site.z - actor.z) - Math.hypot(b.site.x - actor.x, b.site.z - actor.z))[0];
           const seeder = infestation.game.core.seeder;
           for (const caption of infestationAudio?.update({seconds, yaw, listener: {x: actor.x, z: actor.z}, events: out.cues,
@@ -1972,7 +2007,12 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
             fire: infestation.fire.burning}) ?? []) { infestationCaptions.push({text: caption, at: seconds}); if (infestationCaptions.length > 6) infestationCaptions.shift(); }
           // The step may end the game (the check above narrowed the outcome before it).
           const ended = infestation.game.core.outcome as {result: string} | null;
-          if (ended) { note(ended.result === "victoire" ? "Le rite est accompli." : "Le rite est perdu."); worldDirty = true; }
+          if (ended && infestationEvent) {
+            // The event ends without ending the free hunt: purged, it pays its honour; lost, the nest withdraws with the night.
+            note(ended.result === "victoire" ? "Le foyer est purgé." : "Le foyer s'éteint avec la nuit.");
+            if (ended.result === "victoire") living.honor += Math.max(0, Math.round(islesInfestationHudV1(infestation, {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z}).honor));
+            infestation = null; infestationEvent = null; infestationResinView = []; infestationMarkers = []; worldDirty = true;
+          } else if (ended) { note(ended.result === "victoire" ? "Le rite est accompli." : "Le rite est perdu."); worldDirty = true; }
         }
         if (living.deadFor > 0) {
           living.deadFor -= dt;
@@ -2666,7 +2706,11 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
           zones: Object.fromEntries(["I.1", "I.2", "I.3", "I.4"].map(id => [id, zoneAt(id)]))}),
         placeAt: (x: number, z: number) => archipelago?.placeAt(x, z) ?? null,
         // Mode « Infestation » (scripts/qa-isles-infestation-v1.mjs): the game, its HUD, and fast play without drawing.
-        infestation: infestation ? {
+        forceInfestationEvent: () => { qaForceInfestationEvent = true; infestationRollAt = -Infinity; },
+        infestationEvent: () => infestation && infestationEvent ? {eggs: infestationEvent.eggs, capped: infestationEvent.capped, island: infestation.settings.islandId,
+          seeder: {...infestation.game.core.seeder}, eggsOnIsland: infestation.game.core.eggs.length, outcome: infestation.game.core.outcome} : null,
+        // The menu game, captured as it was when the hooks were made (the free-hunt event has its own hook above).
+        infestation: infestation ? ((infestation: IslesInfestationSessionV1) => ({
           kind: "infestation",
           hud: () => islesInfestationHudV1(infestation, {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z}),
           state: () => ({seeder: {...infestation.game.core.seeder}, eggs: infestation.game.core.eggs.map(egg => ({...egg})), parasites: infestation.game.core.parasites.map(item => ({...item})),
@@ -2694,7 +2738,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
             for (const carrier of [...core.carriers]) if (!carrier.hunter) islesInfestationActV1(infestation, {id: INFESTATION_HUNTER_ID, x: carrier.x, z: carrier.z, alive: true}, false);
             for (const hive of infestation.game.hive.hives) for (const cocoon of [...hive.cocoons]) islesInfestationActV1(infestation, {id: INFESTATION_HUNTER_ID, x: cocoon.x, z: cocoon.z, alive: true}, false);
             return islesInfestationHudV1(infestation, {id: INFESTATION_HUNTER_ID, x: actor.x, z: actor.z}).count.total; },
-        } : null,
+        }))(infestation) : null,
       };
     }
     return () => {

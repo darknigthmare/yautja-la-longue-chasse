@@ -78,6 +78,19 @@ try {
     if (index === MODES.length - 1) { await settle(500); await shot('06-fin-de-partie'); }
     step('fin : ' + mode, {outcome: end.outcome});
   }
+  // L'événement rare de la chasse libre, forcé par le crochet de recette : un foyer (capsule, Semeur, quelques œufs) sur l'archipel.
+  const scene = (body, arg) => page.evaluate(([source, value]) => new Function('isles', 'arg', 'return (' + source + ')(isles, arg)')(window.__islesV1, value), [body.toString(), arg]);
+  await page.goto(base + '/');
+  await page.locator('[data-isles-start=world]').click();
+  await page.waitForFunction(() => !!window.__islesV1?.forceInfestationEvent, null, {timeout: 120000});
+  await settle(2000);
+  await scene(isles => isles.forceInfestationEvent());
+  let event = null;
+  for (let i = 0; i < 40 && !(event?.capped && event.eggsOnIsland > 0); i++) { await scene(isles => isles.advance(3)); event = await scene(isles => isles.infestationEvent()); }
+  await settle(1500);
+  await shot('07-evenement-chasse-libre');
+  step('événement de chasse libre forcé', {event});
+  assert.ok(event && event.eggsOnIsland > 0 && event.eggsOnIsland <= event.eggs, 'un foyer de quelques œufs');
   report.errors = errors;
   if (errors.length) step('erreurs de la page', {errors: errors.slice(0, 5)});
 } finally {
