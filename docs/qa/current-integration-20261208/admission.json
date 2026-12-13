@@ -1,42 +1,42 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-13T19:11:00Z",
+  "admittedAtUtc": "2026-12-13T20:38:00Z",
   "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "84d70c99cba1c404947c1f9e4fb81e5a73dccd32",
-  "sourceTree": "7a69230c134c3406ac515c427f83ad788504f100",
+  "sourceCommit": "22c5ca1a845ab157f1f1cc5899d119baac138127",
+  "sourceTree": "85d506c207a828dfff55c203d9fa5beddcc1514a",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9141,
-    "entryBytes": 3616826033,
-    "bytes": 1764832,
-    "sha256": "d75f962fae78d03015a330b99278e2ed2f59685ec2ff91cf50162d1e26dd8527",
-    "gitBlob": "e30be6fbbe53134baab33f398e2002c2cc0d4cb2"
+    "files": 9143,
+    "entryBytes": 3616850703,
+    "bytes": 1765175,
+    "sha256": "4641afa8f82ca8b841287daa5b7a00133b97d203b35f3814bb5aa7e22d29d65c",
+    "gitBlob": "dcf939a0b9e6c8c4f7446d9e4c213cb74134a54e"
   },
   "officialProduction": {
-    "workflowRunId": 49150601579,
-    "jobId": 151196464282,
-    "artifactId": 16691484760,
+    "workflowRunId": 49158796808,
+    "jobId": 151222546694,
+    "artifactId": 16696100964,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-84d70c99/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described c8a24834"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-22c5ca1a/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 84d70c99"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "c8a248346645e9b45e5c13370ac7ae375fc0e9d5",
-    "inventoryGitBlob": "4da0b356c642f14d8551b192cc81f7072b98fda4",
-    "changedRows": 1,
-    "unchangedRows": 9140,
-    "added": 0,
+    "admittedSource": "84d70c99cba1c404947c1f9e4fb81e5a73dccd32",
+    "inventoryGitBlob": "e30be6fbbe53134baab33f398e2002c2cc0d4cb2",
+    "changedRows": 9,
+    "unchangedRows": 9132,
+    "added": 2,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-c8a24834/",
-  "sourceChanges": "Multiclient WS recipe holds Shift for the remote run check, since the hunter gait module now separates walking from running. 0 inventory rows are new, 1 change, 0 are removed.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-84d70c99/",
+  "sourceChanges": "IA and animation lot 2: cover, team search sectors, fauna senses and trail, boss telegraph ring and synthesized cue, legged silhouettes for 14 species. 2 inventory rows are new, 9 change, 0 are removed.",
   "targetedGameplayEvidence": {
     "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
-    "note": "Runtime candidate built by the official asset raccords workflow for the recipe fix commit."
+    "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
   },
   "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
   "globalQualification": {
