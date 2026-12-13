@@ -14,7 +14,7 @@ Source : [fiches de Grayhaven](ISLES_GRAYHAVEN_FICHES_20261122.md), sections 2, 
 - **Une fois par année de jeu.** Le joueur assiste à la fête s'il reste 20 s près de la place sans être vu des Restés : il gagne 200 points d'honneur et, la première fois, l'entrée de codex « La fête du port ».
   S'il est vu, le compteur repart à zéro et Agnès réagit. La fête a lieu même si le joueur est absent.
 - **Combat interdit** sur l'île pendant la nuit (Bible). Une attaque **rompt la fête** de l'année : −200 points d'honneur, les lanternes s'éteignent et les Restés descendent aux abris. La fête suivante a lieu l'année d'après.
-- **Lanternes :** une par année depuis 2003 (23 en 2026, plafond de 40), plus **celle de Vash'Tar** si le drapeau `harbourFeastLantern` est posé. Elles restent accrochées toute l'année et ne s'allument que la nuit de la fête.
+- **Lanternes :** une par année depuis 2003 (23 en 2026, plafond de 40), plus **celle de Vash'Tar** si le drapeau `harbourFeastLantern` est posé **et** si le dessin de la trace 20 est revenu chez Agnès (voir § 5). Elles restent accrochées toute l'année et ne s'allument que la nuit de la fête.
 
 ## 2. Aider les Restés (répétable)
 
@@ -54,7 +54,7 @@ Prix en trophées : `max(1, ⌈base × palier d'honneur × 0,75 si Mara a été 
 | Lecture | Effacer son nom | Garder son nom avec la faute |
 | --- | --- | --- |
 | Autel de Verdant | pierre nue, masque brisé (`la-pierre-nue`) | marque de Vash'Tar (`vashtarAltarMark`), masque sur l'autel, gravure `le-nom-et-la-faute` |
-| Lanterne de Vash'Tar | aucune | accrochée, allumée la nuit de la fête (`harbourFeastLantern`) |
+| Lanterne de Vash'Tar | aucune | accrochée après le retour du dessin chez Agnès, allumée la nuit de la fête (`harbourFeastLantern` + `vashtarDrawingReturned`) |
 
 Les drapeaux priment sur la sentence. Une ancienne sauvegarde qui porte les drapeaux sans sentence montre donc quand même la marque.
 
@@ -65,11 +65,27 @@ Les drapeaux priment sur la sentence. Une ancienne sauvegarde qui porte les drap
 - La lanterne de plus est rattachée à **Agnès** et au **dessin d'enfant de 2003** (trace 20, dans sa maison) : « Et celle-là pour celui du dessin. Il était sur la place, lui aussi. » Le geste appartient à Agnès et à son souvenir.
 - **Mara** ne parle de la lanterne que si elle l'a vue (`feastLanternSeen`).
 
-### Question ouverte
+### Cause visible de la lanterne (décision du 13 décembre 2026, 2e série)
 
-La Bible relie la lanterne de plus à la sentence « garder ». Pourtant, rien de ce que les Restés peuvent percevoir n'explique qu'ils l'allument seulement dans ce cas. Pistes pour la phase 2 :
+La Bible relie la lanterne de plus à la sentence « garder ». Les Restés ne peuvent pas percevoir cette sentence. Le lien passe donc par un objet qu'Agnès voit revenir.
 
-- (a) le joueur rapporte à Agnès le dessin de la trace 20 après la sentence ;
-- (b) on assume la coïncidence, sans la commenter.
+1. **Condition :** la sentence a gardé le nom (`harbourFeastLantern`), la trace 20 a été lue (le dessin d'enfant de 2003, dans la maison d'Agnès, 1N.5) et les ruines sont ouvertes.
+2. **Geste :** le chasseur se place à la fenêtre d'Agnès (1N.5, décalage [92, −70], rayon 5 m) et maintient G pendant 2 s **sans être vu**. Si un Resté le perçoit, le geste ne progresse pas et l'invite reste affichée. Pendant ce temps, G pose le dessin et ne remplit pas le seau : les deux emplacements sont voisins. Le geste est impossible la nuit de la fête, car Agnès est alors sur la place.
+3. **Résultat (une seule fois, sauvegardé dans `drawingReturned`) :** +60 points d'honneur, drapeau `vashtarDrawingReturned`, entrée de codex « Le dessin rendu », événement `drawingReturned`, puis la réaction d'Agnès.
+4. **Ensuite seulement**, la lanterne de Vash'Tar est accrochée sur la place. Elle s'allume la nuit de la fête. Mara peut alors la voir, et la réplique de fête d'Agnès devient possible : « Et celle-là pour celui du dessin. Il était sur la place, lui aussi. »
 
-La version actuelle applique (b) : le texte d'Agnès ne prétend rien savoir de la sentence.
+Réaction d'Agnès (`dessin-rendu`) :
+
+> *Agnès trouve le dessin sur le rebord de sa fenêtre. Elle le lisse du plat de la main, longtemps, puis décroche une lanterne de l'étagère.*
+> « Celui de la classe, le lendemain. La silhouette qui lève le bras… Elle aura sa lanterne, sur la place. »
+
+Relecture (fiche `culture-yautja/RELECTURE_DES_CREATIONS.md`) :
+
+- **Ce qu'Agnès perçoit :** un objet de sa classe revenu sur sa fenêtre. Ancienne institutrice, elle reconnaît le dessin d'un élève fait le lendemain de la nuit. Elle a déjà vu une distorsion chez elle (« Tu es comme l'autre… Il ne m'a pas touchée »).
+- **Ce qu'elle ignore :** la sentence, l'autel et le nom de Vash'Tar. Sa réplique ne nomme ni le chasseur ni le jugement.
+- **Ce qui change après le geste :** un objet change de garde, puis une lanterne est accrochée. La conséquence est visible sur la place et lisible sans le texte.
+- **Ce qui reste au chasseur :** il choisit de rendre le dessin. Une sentence qui efface le nom ne permet pas ce geste.
+
+Ancienne sauvegarde : si le drapeau `vashtarDrawingReturned` est déjà présent, la lanterne est accrochée même sans `drawingReturned` dans l'état de la suite. Une sauvegarde qui porte `harbourFeastLantern` sans ce retour attend le geste.
+
+Intégration : passer `story.traces = gray.traces` à chaque appel. Sans ce champ, le dessin n'est jamais prêt. Appliquer `reward.flags` (le drapeau `vashtarDrawingReturned`) aux drapeaux de la campagne.

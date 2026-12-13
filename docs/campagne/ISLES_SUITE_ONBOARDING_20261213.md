@@ -50,6 +50,12 @@ Règles : Normal ↔ Réalisme à tout moment ; Hardcore se choisit seulement à
 En ligne : chasse libre = difficulté de l'**hôte** ; modes compétitifs et Chasse inversée = **Normal fixe**
 (choix, constante `ISLES_FIXED_ONLINE_DIFFICULTY_V1`).
 
+**Joueur Hardcore chez un hôte non Hardcore** (décision du 13 décembre 2026, 2e série) : il joue avec les règles
+de l'hôte pendant toute la session, **y compris à la mort**. C'est la sanction de mort de l'hôte qui s'applique
+dans la session. Sa propre partie Hardcore n'est pas touchée : ni trophée perdu, ni niveau de réputation perdu, ni
+autre écriture. `islesHardcoreSaveAtStakeV1(choix, session)` vaut `true` seulement en solo ou quand il héberge une
+chasse libre. L'intégration n'applique la sanction Hardcore à la sauvegarde du joueur que dans ces cas.
+
 ## 4. Accessibilité
 
 - Sous-titres (activés par défaut) ; taille du texte petit 0,85 / normal 1 / grand 1,25 / très grand 1,5.
@@ -61,9 +67,34 @@ En ligne : chasse libre = difficulté de l'**hôte** ; modes compétitifs et Cha
   Ces couleurs sont fonctionnelles : la direction artistique peut les ajuster en gardant formes et écarts.
 - Moins d'effets : secousses, flashs, flou de 0 à 1 ; préréglage « moins d'effets » = 0 / 0,25 / 0.
 - Fenêtres longues en solo : × 1,5 ; jamais en ligne.
-- Touches : 33 actions réassignables au clavier (2 touches chacune) et à la manette (1 bouton, 0 à 15).
+- Touches : 33 actions réassignables au clavier (2 touches chacune) et à la manette (1 bouton, 0 à 15, plus une
+  combinaison avec modificateur et le menu radial).
   Échap met toujours en pause ; flèches, Tab et touches système réservées. Un conflit se résout par
   **échange** ; deux actions de contextes exclusifs (chasse libre / Chasse inversée) peuvent partager une touche.
+
+### Manette seule (décision du 13 décembre 2026, 2e série)
+
+Les 16 boutons servent déjà à une action chacun. Les 13 actions restantes reçoivent aussi une commande par défaut :
+
+| Couche | Ouverture | Actions |
+| --- | --- | --- |
+| **Modificateur maintenu (combat)** | maintenir LB | LB + A Courir · LB + B Esquive · LB + X Parade · LB + Y Technique lourde · LB + RB Trophée · LB + Croix haut Zoom · LB + Croix droite Tourner la vue |
+| **Menu radial (menus)** | maintenir LB + Select | Carte, Terrain, Escouade, Appeler le vaisseau (chasse libre) ; Accepter le duel, Autodestruction (Chasse inversée) |
+
+- **LB garde le Scan** : un appui bref (0,25 s au plus, sans combinaison) lance le Scan au relâchement. Un maintien
+  ouvre la couche de combat. Pendant la couche, le bouton combiné ne déclenche pas sa propre action.
+- **Menu radial** : les entrées sont rangées dans le sens horaire à partir du haut. Seules celles du contexte
+  s'affichent. Le stick droit (au-delà de 0,5) en désigne une, et relâcher l'ouverture la déclenche. Si aucune
+  entrée n'est désignée, rien ne part. Pendant que le menu est ouvert, Select ne change pas d'arme.
+- Données : `gamepadChords` (une combinaison `{modifier, button}` ou `null` par action) et `radial`
+  (`{open, entries: [{action}]}`) dans les réglages de touches. Une ancienne sauvegarde qui ne contient pas ces champs
+  reçoit les valeurs par défaut. La validation accepte les combinaisons. Elle refuse une combinaison mal formée
+  (modificateur = bouton), en double, ou identique à l'ouverture du menu radial, ainsi qu'une entrée de menu inconnue
+  ou répétée. `islesPadUnreachableActionsV1` liste les actions sans aucune commande à la manette ; la liste est vide
+  par défaut.
+- Boucle : `stepIslesGamepadV1(état, manette, réglages, dt, contexte)` gère l'appui bref, la couche et le menu radial,
+  et renvoie le menu à dessiner. `islesGamepadLogicalCodesV1` reste disponible sans état : il gère les combinaisons,
+  mais pas l'appui bref ni le choix dans le menu.
 
 ## 5. Entraînement à la Chasse inversée
 

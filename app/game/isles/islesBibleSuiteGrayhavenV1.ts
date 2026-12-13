@@ -15,6 +15,9 @@
  *   on the market square; combat is forbidden on the island while it lasts.
  * - The visible judgement: the altar of Verdant (mark, mask, engraving) and the lantern of Vash'Tar, read from the flags
  *   `vashtarAltarMark` and `harbourFeastLantern` and the sentence; and the reactions of the people who can perceive them.
+ * - The cause of the lantern (decision of the 2nd series, 13 December 2026): after the sentence keeps the name, the hunter
+ *   brings the child's drawing of 2003 (trace 20) back to Agnès (hold G at her window, unseen). Agnès finds it; only then
+ *   does she hang the extra lantern on the square. She never learns the sentence: she perceives the drawing come back.
  *
  * Pure and deterministic: the world tells each step what happened (hour of the world, hunter, people brought down, who saw
  * him); the only draws come from the seed. All values of play live in the rules object (ISLES_SUITE_GRAYHAVEN_RULES_V1),
@@ -77,7 +80,21 @@ export interface IslesSuiteGrayhavenRulesV1 {
     attendSeconds: number; honor: number; brokenHonor: number; sinceYear: number; lanternCap: number;
     codex: string; lanternCodex: string; label: string};
   altar: {keepEngraving: string; eraseEngraving: string};
+  /**
+   * The drawing of trace 20 brought back to Agnès: the visible cause of the lantern of Vash'Tar. Optional: rules without it
+   * keep the older reading (the lantern hangs from the flag `harbourFeastLantern` alone).
+   */
+  drawing?: IslesSuiteGrayhavenDrawingRuleV1;
   barks: IslesSuiteGrayhavenBarkV1[];
+}
+
+/** Bringing the drawing back: needs the flag of the sentence `keep`, the trace read; hold G `seconds` at the spot, unseen. */
+export interface IslesSuiteGrayhavenDrawingRuleV1 extends IslesSuiteGrayhavenSpotV1 {
+  /** Number of the trace of 2003 that gives the drawing (islesGrayhavenCampaignV1 traces). */
+  trace: number;
+  /** Flag given to the hunter once the drawing is back; the lantern hangs only with it. */
+  flag: string;
+  seconds: number; honor: number; prompt: string; done: string; codex: string;
 }
 
 /** Days of each month of a common year (the calendar label maps the game year onto it). */
@@ -153,6 +170,10 @@ export const ISLES_SUITE_GRAYHAVEN_RULES_V1: IslesSuiteGrayhavenRulesV1 = {
     codex: "La fête du port", lanternCodex: "Une lanterne de plus", label: "La fête du port : les Restés allument les lanternes sur la place.",
   },
   altar: {keepEngraving: "le-nom-et-la-faute", eraseEngraving: "la-pierre-nue"},
+  // La cause visible de la lanterne : la fenêtre d'Agnès (son jardin est la trace 3, sa maison la trace 20, 1N.5 [96,-66]).
+  drawing: {trace: 20, flag: "vashtarDrawingReturned", zone: "1N.5", offset: [92, -70], radius: 5, seconds: 2, honor: 60,
+    prompt: "Poser le dessin de 2003 sur le rebord de la fenêtre d'Agnès sans être vu (maintenir G)",
+    done: "Le dessin est sur le rebord de la fenêtre. Agnès l'a trouvé.", codex: "Le dessin rendu"},
   barks: [
     // L'autel de Verdant : Sœur-de-Pierre a prononcé la sentence avec le joueur ; elle sait ce qui a été gravé ou brisé.
     {id: "autel-garde-1", situation: "altar", speaker: "Sœur-de-Pierre", gesture: "Sœur-de-Pierre passe le pouce sur la date gravée sous le nom.",
@@ -167,7 +188,7 @@ export const ISLES_SUITE_GRAYHAVEN_RULES_V1: IslesSuiteGrayhavenRulesV1 = {
     {id: "fete-pike", situation: "feast", speaker: "Ruth Pike", text: "Sam, la mèche. Non, l'autre."},
     {id: "fete-pike-2", situation: "feast", speaker: "Samuel Pike", text: "Je sais allumer une lanterne, Ruth."},
     {id: "fete-lanterne", situation: "feast", speaker: "Agnès Holloway", gesture: "Agnès pose une lanterne à l'écart, devant le stand renversé, et la tient un moment avant de l'allumer.",
-      text: "Et celle-là pour celui du dessin. Il était sur la place, lui aussi.", when: {all: ["harbourFeastLantern"]}},
+      text: "Et celle-là pour celui du dessin. Il était sur la place, lui aussi.", when: {all: ["harbourFeastLantern", "vashtarDrawingReturned"]}},
     {id: "fete-mara", situation: "feast", speaker: "Mara la Grise", gesture: "Mara reste au bord de la place, masque à gaz baissé sur la poitrine.",
       text: "J'avais promis de ne jamais revenir pour ça.", when: {all: ["maraSpared"]}},
     {id: "fete-vu", situation: "feastSeen", speaker: "Agnès Holloway", gesture: "Les Restés s'immobilisent, une lanterne encore à la main.",
@@ -181,6 +202,10 @@ export const ISLES_SUITE_GRAYHAVEN_RULES_V1: IslesSuiteGrayhavenRulesV1 = {
       text: "Les néons tiennent depuis hier. Le courant ne revient pas tout seul."},
     {id: "aide-pike", situation: "helpDone:potager-pike", speaker: "Ruth Pike", text: "Leurs tôles sont restées dans la rue. Personne ne les a ramassées."},
     {id: "aide-pike-2", situation: "helpDone:potager-pike", speaker: "Samuel Pike", text: "Alors on ne pose pas de question. On arrose."},
+    // Le dessin rendu : Agnès voit l'objet revenir, pas celui qui l'a posé ; elle l'a déjà reconnu (trace 20, sa classe).
+    {id: "dessin-rendu", situation: "drawingReturned", speaker: "Agnès Holloway",
+      gesture: "Agnès trouve le dessin sur le rebord de sa fenêtre. Elle le lisse du plat de la main, longtemps, puis décroche une lanterne de l'étagère.",
+      text: "Celui de la classe, le lendemain. La silhouette qui lève le bras… Elle aura sa lanterne, sur la place."},
     {id: "aide-vu-agnes", situation: "helpSeen:eau-agnes", speaker: "Agnès Holloway", gesture: "Agnès recule vers sa porte, les chiens contre ses jambes.",
       text: "Qui est là ? Les chiens, ici."},
     {id: "aide-vu-benedict", situation: "helpSeen:station-benedict", speaker: "Benedict Okafor", gesture: "Benedict lève sa lampe vers le quai, sans avancer.",
@@ -224,12 +249,14 @@ export interface IslesSuiteGrayhavenStateV1 {
   watch: number;
   /** Codex entries already given (first readings only). */
   codex: string[];
+  /** The drawing of trace 20 is back with Agnès: she hangs the lantern of Vash'Tar (saved). Optional for older states. */
+  drawingReturned?: boolean;
 }
 
 /** A suite not begun. */
 export function createIslesSuiteGrayhavenV1(): IslesSuiteGrayhavenStateV1 {
   return {helpReadyAt: {}, helpCount: {}, objectsGiven: 0, marketReadyAt: {}, sold: [], camps: {}, encounters: {}, feasts: {},
-    feastLanternSeen: false, announced: null, hold: {id: null, seconds: 0}, watch: 0, codex: []};
+    feastLanternSeen: false, announced: null, hold: {id: null, seconds: 0}, watch: 0, codex: [], drawingReturned: false};
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -251,6 +278,7 @@ export function normalizeIslesSuiteGrayhavenSaveV1(raw: unknown): IslesSuiteGray
   return {...base, helpReadyAt: numbers(raw.helpReadyAt), helpCount: numbers(raw.helpCount), marketReadyAt: numbers(raw.marketReadyAt),
     objectsGiven: typeof raw.objectsGiven === "number" && raw.objectsGiven >= 0 ? Math.floor(raw.objectsGiven) : 0,
     sold: strings(raw.sold), camps, feasts, feastLanternSeen: raw.feastLanternSeen === true, codex: strings(raw.codex),
+    drawingReturned: raw.drawingReturned === true,
     announced: typeof raw.announced === "number" && Number.isFinite(raw.announced) ? raw.announced : null};
 }
 
@@ -270,6 +298,7 @@ export function islesSuiteGrayhavenValidateV1(rules: IslesSuiteGrayhavenRulesV1)
   const {month, day} = rules.feast;
   if (!(month >= 1 && month <= 12 && day >= 1 && day <= MONTH_DAYS[month - 1])) problems.push("date de fête invalide");
   if (!(rules.calendar.yearDays >= 1 && rules.calendar.yearDays <= 365)) problems.push("année de jeu invalide");
+  if (rules.drawing && !rules.barks.some(b => b.situation === "drawingReturned")) problems.push("dessin rendu sans réaction d'Agnès");
   return problems;
 }
 
@@ -319,7 +348,27 @@ export function islesSuiteGrayhavenHoursToFeastV1(rules: IslesSuiteGrayhavenRule
 // ----------------------------------------------------------------- story gates
 
 /** The story as this suite reads it (from islesGrayhavenCampaignV1 state and the hunter). */
-export interface IslesSuiteGrayhavenStoryV1 { done: Record<string, string>; flags: readonly string[]; sentence: "erase" | "keep" | null; honor: number }
+export interface IslesSuiteGrayhavenStoryV1 {
+  done: Record<string, string>; flags: readonly string[]; sentence: "erase" | "keep" | null; honor: number;
+  /** Numbers of the traces of 2003 read (gray.traces). Needed to bring the drawing of trace 20 back to Agnès. */
+  traces?: readonly number[];
+}
+
+/**
+ * Whether the lantern of Vash'Tar hangs on the square: the flag of the sentence `keep`, and (when the rules have a drawing)
+ * the drawing of trace 20 back with Agnès — in the state or as the flag already given to the hunter.
+ */
+export function islesSuiteGrayhavenLanternHungV1(rules: IslesSuiteGrayhavenRulesV1, state: IslesSuiteGrayhavenStateV1, story: IslesSuiteGrayhavenStoryV1): boolean {
+  if (!story.flags.includes(rules.story.feastLantern)) return false;
+  return !rules.drawing || state.drawingReturned === true || story.flags.includes(rules.drawing.flag);
+}
+
+/** Whether the hunter can bring the drawing back now: the ruins open, the sentence kept, trace 20 read, not yet returned. */
+export function islesSuiteGrayhavenDrawingReadyV1(rules: IslesSuiteGrayhavenRulesV1, state: IslesSuiteGrayhavenStateV1, story: IslesSuiteGrayhavenStoryV1): boolean {
+  const d = rules.drawing;
+  if (!d || state.drawingReturned === true || story.flags.includes(d.flag)) return false;
+  return islesSuiteGrayhavenOpenV1(rules, story).ruins && story.flags.includes(rules.story.feastLantern) && (story.traces ?? []).includes(d.trace);
+}
 
 /** What is open: the ruins (helps, camps, festival) after I-GH-01; the market after I-GH-06 with Mara spared and not finished. */
 export function islesSuiteGrayhavenOpenV1(rules: IslesSuiteGrayhavenRulesV1, story: IslesSuiteGrayhavenStoryV1): {ruins: boolean; market: boolean} {
@@ -406,6 +455,7 @@ export type IslesSuiteGrayhavenEventV1 =
   | {type: "feastStart"; year: number; text: string}
   | {type: "feastAttended"; year: number}
   | {type: "feastBroken"; year: number}
+  | {type: "drawingReturned"; text: string}
   | {type: "bark"; situation: string};
 
 export interface IslesSuiteGrayhavenStepV1 {
@@ -442,7 +492,7 @@ export function stepIslesSuiteGrayhavenV1(rules: IslesSuiteGrayhavenRulesV1, sta
   let next = state, gain = reward({});
   const open = islesSuiteGrayhavenOpenV1(rules, input.story), onIsland = input.island === rules.island;
   const feast = islesSuiteGrayhavenFeastWindowV1(rules, input.worldHour), yearKey = String(feast.year);
-  const flags = input.story.flags, lanternLit = flags.includes(rules.story.feastLantern);
+  const flags = input.story.flags, lanternLit = islesSuiteGrayhavenLanternHungV1(rules, state, input.story);
   const feastOn = open.ruins && feast.active && next.feasts[yearKey] !== "broken";
 
   // The festival: Mara (spared) sees the extra lantern; the hunter may watch unseen, or break the night.
@@ -477,8 +527,29 @@ export function stepIslesSuiteGrayhavenV1(rules: IslesSuiteGrayhavenRulesV1, sta
 
   if (!open.ruins || !onIsland) return {state: next, events, reward: gain, combatForbidden};
 
-  // Helps to the Restés (not during the festival: they are on the square).
-  if (!feastOn) {
+  // The drawing of trace 20 brought back to Agnès (any hour but the festival: she is on the square then). While the hunter
+  // stands at her window with the drawing, it takes G before the help of the water (the two spots are side by side).
+  const d = rules.drawing;
+  let drawingHere = false;
+  if (d && !feastOn && islesSuiteGrayhavenDrawingReadyV1(rules, next, input.story) && within(d, input.zoneAt, input.hunter)) {
+    const id = `dessin-${d.trace}`;
+    if (!input.holding || input.seenByRestes) {
+      events.push({type: "prompt", text: d.prompt});
+      if (next.hold.id === id) next = {...next, hold: {id: null, seconds: 0}};
+    } else {
+      const seconds = (next.hold.id === id ? next.hold.seconds : 0) + input.dt;
+      if (seconds >= d.seconds) {
+        const codex = [d.codex].filter(c => !next.codex.includes(c));
+        next = {...next, drawingReturned: true, hold: {id: null, seconds: 0}, codex: addUnique(next.codex, codex)};
+        gain = merge(gain, reward({honor: d.honor, flags: [d.flag], codex}));
+        events.push({type: "drawingReturned", text: d.done}, {type: "bark", situation: "drawingReturned"});
+      } else next = {...next, hold: {id, seconds}};
+    }
+    drawingHere = true;
+  }
+
+  // Helps to the Restés (not during the festival: they are on the square; not while G returns the drawing).
+  if (!feastOn && !drawingHere) {
     for (const help of rules.help.list) {
       const ready = (next.helpReadyAt[help.id] ?? 0) <= input.worldHour, enc = next.encounters[help.id];
       if (help.kind === "hold") {
@@ -602,7 +673,7 @@ export interface IslesSuiteGrayhavenJudgementViewV1 {
  * the ruins are open (one per year since 2003, capped); they are lit only during the festival night, unless it was broken.
  */
 export function islesSuiteGrayhavenJudgementViewV1(rules: IslesSuiteGrayhavenRulesV1, state: IslesSuiteGrayhavenStateV1, story: IslesSuiteGrayhavenStoryV1, worldHour: number): IslesSuiteGrayhavenJudgementViewV1 {
-  const flags = story.flags, mark = flags.includes(rules.story.altarMark), lantern = flags.includes(rules.story.feastLantern);
+  const flags = story.flags, mark = flags.includes(rules.story.altarMark), lantern = islesSuiteGrayhavenLanternHungV1(rules, state, story);
   const mask = story.sentence === "erase" ? "broken" : mark || story.sentence === "keep" ? "onAltar" : "absent";
   const engraving = story.sentence === "erase" ? rules.altar.eraseEngraving : mark || story.sentence === "keep" ? rules.altar.keepEngraving : null;
   const night = islesSuiteGrayhavenFeastWindowV1(rules, worldHour), open = islesSuiteGrayhavenOpenV1(rules, story).ruins;
@@ -617,7 +688,7 @@ export function islesSuiteGrayhavenJudgementViewV1(rules: IslesSuiteGrayhavenRul
 export interface IslesSuiteGrayhavenLineV1 { id: string; speaker: string; text: string; gesture: string | null }
 
 /**
- * The reactions people present can have in a situation (`altar`, `feast`, `feastSeen`, `feastBroken`, `helpDone:<id>`,
+ * The reactions people present can have in a situation (`altar`, `feast`, `feastSeen`, `feastBroken`, `drawingReturned`, `helpDone:<id>`,
  * `helpSeen:<id>`, `market`, `marketLantern`, `campAlert`), gated on the story. `{years}` becomes the years since 2003.
  * `marketLantern` only answers when Mara stood on the square the year the lantern of Vash'Tar was lit.
  */
@@ -625,12 +696,14 @@ export function islesSuiteGrayhavenBarksV1(rules: IslesSuiteGrayhavenRulesV1, st
   story: IslesSuiteGrayhavenStoryV1, worldHour: number): IslesSuiteGrayhavenLineV1[] {
   if (situation === "marketLantern" && !state.feastLanternSeen) return [];
   const years = Math.max(0, islesSuiteGrayhavenDateV1(rules, worldHour).year - rules.feast.sinceYear);
+  // The drawing back with Agnès counts as its flag even before the host copies the reward flag into the story.
+  const flags = rules.drawing && state.drawingReturned === true && !story.flags.includes(rules.drawing.flag) ? [...story.flags, rules.drawing.flag] : story.flags;
   return rules.barks.filter(b => {
     if (b.situation !== situation) return false;
     const w = b.when;
     if (!w) return true;
-    if (w.all && !w.all.every(f => story.flags.includes(f))) return false;
-    if (w.none && w.none.some(f => story.flags.includes(f))) return false;
+    if (w.all && !w.all.every(f => flags.includes(f))) return false;
+    if (w.none && w.none.some(f => flags.includes(f))) return false;
     if (w.sentence && (w.sentence === "none" ? story.sentence !== null : story.sentence !== w.sentence)) return false;
     return true;
   }).map(b => ({id: b.id, speaker: b.speaker, text: b.text.replace("{years}", String(years)), gesture: b.gesture ?? null}));

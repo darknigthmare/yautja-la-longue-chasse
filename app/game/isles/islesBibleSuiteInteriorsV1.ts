@@ -118,7 +118,7 @@ export const ISLES_SUITE_INTERIORS_V1: readonly IslesSuiteInteriorV1[] = [
       P("râtelier des trophées", "crate", [10, 2, 28, 2], -3, [3, 1]), P("wagonnets renversés", "crate", [44, 4, 68, 8], -4, [6, 4])],
     lights: [L("jour", "entree", [40, 42], 5), L("lanterne", "haute", [40, 34], 5), L("lanterne", "repaire", [19, 6], 6), L("lanterne", "wagonnets", [55, 6], 4)],
     encounters: [unclaimed("ours", "repaire", "ours brun", "faune", 1, "hiverne dans la chambre du repaire")],
-    missions: ["lair:hollowpine-mine", "infra : le repaire de `lairs` (islesLivingWorldV1.json) est en 2.2, à accorder sur 2.1"]},
+    missions: ["lair:hollowpine-mine"]},
   {id: "ember-tunnel", label: "Le tunnel de lave fermé", island: "ember", zone: "3.1", source: "lair", lair: "ember-tunnel",
     bible: "grottes et tunnels de lave, repaire", place: "ember-lava-tubes", kind: "lava", entrances: [],
     rooms: [], props: [{name: "râtelier des trophées dans la salle « repaire »", k: "crate"}],
@@ -172,7 +172,16 @@ export const ISLES_SUITE_INTERIORS_V1: readonly IslesSuiteInteriorV1[] = [
     rooms: [R("entree", "porte", [14, 26, 21, 29], 0), R("escalier", "descente", [14, 18, 21, 25], -2.5, {to: -0.5, dir: "s"}), R("repaire", "salle voûtée", [4, 4, 31, 17], -3)],
     props: [P("barils vides", "crate", [6, 6, 12, 15], -2, [2, 3]), P("râtelier des trophées", "crate", [26, 5, 30, 5], -1.5), P("piliers de la voûte", "pillar", [10, 8, 26, 14], 2, [8, 6])],
     lights: [L("lanterne", "entree", [18, 27], 3), L("lanterne", "repaire", [18, 10], 7)],
-    encounters: [], missions: ["lair:nihon-poudriere (à ajouter à islesHunterTravelV1.json)", "G : repaire de Nihon"]},
+    encounters: [], missions: ["lair:nihon-poudriere", "G : repaire de Nihon"]},
+  // Petite Ember : l’abri sous roche du cratère (islesBibleWorldV1.json, PE.1-abri, [-80, 40]), ouvert par SU-PEM-01.
+  {id: "petite-ember-cratere", label: "L’abri sous roche du cratère", island: "little-ember", zone: "PE.1", source: "lair", lair: "petite-ember-cratere",
+    bible: "abri sous roche du cratère, repaire possible de Petite Ember", kind: "cave", size: [32, 24], spawn: [16, 21],
+    entrances: [{zone: "PE.1", offset: [-80, 40], label: "Éboulis de l’abri sous roche"}],
+    rooms: [R("entree", "éboulis", [13, 19, 18, 22], 0), R("abri", "abri sous roche", [4, 10, 27, 18], -0.5), R("repaire", "fond de l’abri", [6, 2, 25, 9], -1)],
+    props: [P("blocs de basalte", "pillar", [6, 12, 25, 16], 1.5, [6, 4]), P("fougères", "crate", [20, 11, 26, 17], 0, [3, 3]), P("râtelier des trophées", "crate", [8, 2, 14, 2], 0)],
+    lights: [L("jour", "entree", [15, 20], 4), L("mousse", "abri", [15, 14], 5), L("feu", "repaire", [15, 5], 6)],
+    encounters: [unclaimed("sanglier", "abri", "sanglier", "faune", 1, "s’abrite sous la roche avant la prise du repaire")],
+    missions: ["lair:petite-ember-cratere", "SU-PEM-01 : dégager l’entrée du vieux repaire"]},
 
   // ---------------------------------------------------------------- places below left `todo`
   {id: "redmesa-argos", label: "Installation souterraine d’ARGOS", island: "redmesa", zone: "1S.6", source: "todo",

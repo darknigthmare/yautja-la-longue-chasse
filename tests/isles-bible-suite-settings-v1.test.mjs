@@ -149,3 +149,90 @@ test('settings normalize and serialize; tampering cannot unlock Hardcore or keep
   assert.deepEqual(broken.bindings, S.defaultIslesBindingsV1());
   assert.deepEqual(S.normalizeIslesSuiteSettingsV1('junk'), S.createIslesSuiteSettingsV1());
 });
+
+const press = (down, axes = [0, 0, 0, 0]) => ({axes, buttons: Array.from({length: 16}, (_, i) => ({pressed: down.includes(i), value: 0}))});
+
+test('gamepad alone: the 13 actions without a button get an LB chord (combat) or a radial entry (menus)', () => {
+  const b = S.defaultIslesBindingsV1();
+  assert.deepEqual(S.islesPadUnreachableActionsV1(b), []);
+  assert.deepEqual(S.validateIslesBindingsV1(b), []);
+  for (const id of ['run', 'parry', 'dodge', 'trophy', 'technique', 'rotateCamera', 'zoom']) {
+    assert.equal(b.gamepad[id], null, id);
+    assert.equal(b.gamepadChords[id].modifier, S.ISLES_PAD_MODIFIER_V1, id);
+  }
+  assert.deepEqual(b.radial.entries.map(e => e.action), ['map', 'field', 'squad', 'callShip', 'acceptDuel', 'selfDestruct']);
+  assert.deepEqual(b.radial.open, {modifier: 4, button: 8});
+  assert.equal(S.islesActionKeyLabelV1(b, 'dodge', 'gamepad'), 'LB + B');
+  assert.equal(S.islesActionKeyLabelV1(b, 'map', 'gamepad'), 'Menu radial (LB + Select)');
+  assert.equal(S.islesActionKeyLabelV1(b, 'jump', 'gamepad'), 'A');
+  assert.deepEqual(S.islesPadRadialEntriesV1(b, 'libre').map(e => e.action), ['map', 'field', 'squad', 'callShip']);
+  assert.deepEqual(S.islesPadRadialEntriesV1(b, 'inversee').map(e => e.action), ['map', 'field', 'squad', 'acceptDuel', 'selfDestruct']);
+  // Without chords in the bindings (older saves), only the 16 buttons reach actions.
+  assert.ok(S.islesPadUnreachableActionsV1({keyboard: b.keyboard, gamepad: b.gamepad}).includes('run'));
+});
+
+test('validation accepts modifier chords and refuses malformed or duplicated ones; rebinding a chord swaps', () => {
+  const b = S.defaultIslesBindingsV1();
+  const dup = {...b, gamepadChords: {...b.gamepadChords, parry: {modifier: 4, button: 1}}};
+  assert.ok(S.validateIslesBindingsV1(dup).some(i => i.kind === 'conflict' && i.actions.includes('parry') && i.actions.includes('dodge')));
+  assert.ok(S.validateIslesBindingsV1({...b, gamepadChords: {...b.gamepadChords, run: {modifier: 4, button: 4}}}).some(i => i.kind === 'invalid'));
+  assert.ok(S.validateIslesBindingsV1({...b, gamepadChords: {...b.gamepadChords, run: {modifier: 4, button: 8}}}).some(i => i.kind === 'conflict'),
+    'the radial opener is not a free chord');
+  assert.ok(S.validateIslesBindingsV1({...b, radial: {open: b.radial.open, entries: [{action: 'map'}, {action: 'map'}]}}).some(i => i.kind === 'invalid'));
+  const r = S.rebindIslesPadChordV1(b, 'parry', {modifier: 4, button: 1});
+  assert.equal(r.ok, true);
+  assert.equal(r.swappedWith, 'dodge');
+  assert.deepEqual(r.bindings.gamepadChords.dodge, {modifier: 4, button: 2});
+  assert.deepEqual(S.validateIslesBindingsV1(r.bindings), []);
+  assert.equal(S.rebindIslesPadChordV1(b, 'run', {modifier: 4, button: 8}).ok, false);
+  assert.equal(S.rebindIslesPadChordV1(b, 'run', {modifier: 2, button: 2}).ok, false);
+  // Chords survive a save; a broken chord set falls back to the defaults.
+  const s = {...S.createIslesSuiteSettingsV1(), bindings: r.bindings};
+  const back = S.normalizeIslesSuiteSettingsV1(JSON.parse(JSON.stringify(S.serializeIslesSuiteSettingsV1(s))));
+  assert.deepEqual(back.bindings.gamepadChords.parry, {modifier: 4, button: 1});
+  assert.deepEqual(S.normalizeIslesBindingsV1({gamepadChords: {run: {modifier: 4, button: 1}}}).gamepadChords, b.gamepadChords);
+  assert.deepEqual(S.normalizeIslesBindingsV1({}).radial, b.radial);
+});
+
+test('the LB layer: chords replace the button, a tap of LB still scans; the radial menu picks with the right stick', () => {
+  const b = S.defaultIslesBindingsV1();
+  // Stateless: LB + B = dodge (AltLeft) instead of interact (KeyG) and without scan (KeyN).
+  assert.deepEqual([...S.islesGamepadLogicalCodesV1(press([4, 1]), b)], ['AltLeft']);
+  assert.deepEqual([...S.islesGamepadLogicalCodesV1(press([1]), b)], ['KeyG']);
+  // Stateful: holding LB sends nothing; a short tap sends Scan once; a long hold or a chord does not.
+  let st = S.createIslesPadLayerStateV1(), out;
+  out = S.stepIslesGamepadV1(st, press([4]), b, 0.1); st = out.state;
+  assert.equal(out.codes.size, 0);
+  out = S.stepIslesGamepadV1(st, press([]), b, 0.1); st = out.state;
+  assert.deepEqual([...out.codes], ['KeyN']);
+  for (let i = 0; i < 4; i++) { out = S.stepIslesGamepadV1(st, press([4]), b, 0.1); st = out.state; }
+  assert.equal(S.stepIslesGamepadV1(st, press([]), b, 0.1).codes.size, 0);
+  st = S.createIslesPadLayerStateV1();
+  out = S.stepIslesGamepadV1(st, press([4, 0]), b, 0.05); st = out.state;
+  assert.deepEqual([...out.codes], ['ShiftLeft']);
+  assert.equal(S.stepIslesGamepadV1(st, press([]), b, 0.05).codes.size, 0);
+  // Radial: LB + Select open; right stick to the right (entry 1 of 4 in free hunt: Terrain); release fires it.
+  st = S.createIslesPadLayerStateV1();
+  out = S.stepIslesGamepadV1(st, press([4, 8]), b, 0.05); st = out.state;
+  assert.equal(out.radial.entries.length, 4);
+  assert.equal(out.codes.has('KeyU'), false, 'Select does not change weapon while the menu is open');
+  out = S.stepIslesGamepadV1(st, press([4, 8], [0, 0, 1, 0]), b, 0.05); st = out.state;
+  assert.equal(out.radial.pick, 1);
+  out = S.stepIslesGamepadV1(st, press([]), b, 0.05);
+  assert.deepEqual([...out.codes], ['KeyI']);
+  assert.equal(out.radial, null);
+  assert.equal(out.state.radialOpen, false);
+});
+
+test('a Hardcore player in a non-Hardcore host session plays the host rules; their own Hardcore save is not at stake', () => {
+  const own = S.createIslesDifficultyChoiceV1('hardcore');
+  const guest = {online: true, mode: 'free', isHost: false, hostDifficulty: 'normal'};
+  assert.equal(S.islesEffectiveDifficultyV1(own, guest).id, 'normal');
+  assert.equal(S.islesEffectiveDifficultyV1(own, guest).death.unexposedTrophiesLost, false);
+  assert.equal(S.islesHardcoreSaveAtStakeV1(own, guest), false);
+  assert.equal(S.islesHardcoreSaveAtStakeV1(own, {online: false, mode: 'free', isHost: true}), true);
+  assert.equal(S.islesHardcoreSaveAtStakeV1(own, {online: true, mode: 'free', isHost: true}), true);
+  assert.equal(S.islesHardcoreSaveAtStakeV1(own, {online: true, mode: 'reverse', isHost: true}), false);
+  assert.equal(S.islesHardcoreSaveAtStakeV1(S.createIslesDifficultyChoiceV1('normal'), {online: false, mode: 'free', isHost: true}), false);
+  assert.equal(own.lockedAtCreation, true);
+});

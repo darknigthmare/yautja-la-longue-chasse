@@ -79,7 +79,17 @@ export interface IslesSuiteIslandsRulesV1 {
   missions: IslesSuiteMissionV1[];
   legendaries: IslesSuiteLegendaryV1[];
   bounties: IslesSuiteBountyV1[];
+  /**
+   * The islets: mission key of the suite → archipelago island id (islesArchipelagoV1.json `islets`) and Bible zone id
+   * (islesBibleWorldV1.json, role `islet`). Optional: rules without it compare ids as they are.
+   */
+  islets?: Readonly<Record<string, IslesSuiteIsletV1>>;
+  /** Place ids of the suite written before the Bible places existed → the Bible place id. */
+  placeAliases?: Readonly<Record<string, string>>;
 }
+
+/** Where an islet of the suite lives in the world data. */
+export interface IslesSuiteIsletV1 { island: string; zone: string }
 
 const SDP: IslesSuiteGiverV1 = {id: "I-PNJ-17", name: "Sœur-de-Pierre", way: "autel"};
 const BARNES: IslesSuiteGiverV1 = {id: "I-PNJ-10", name: "Commissaire Barnes", way: "radio"};
@@ -168,7 +178,7 @@ export const ISLES_SUITE_ISLANDS_RULES_V1: IslesSuiteIslandsRulesV1 = {
     {id: "SU-NAV-01", island: "navigateur", title: "L’ombre sur la statue", giver: BARNES, zone: "navigateur", requires: {night: true},
       brief: "Barnes envoie une patrouille : des touristes ont vu « une silhouette » au sommet de la statue du Navigateur. C’est le meilleur point de vue sur la baie.",
       objectives: [
-        {id: "statue", kind: "reach", zone: "navigateur", place: "navigateur-statue", night: true, text: "Monter au sommet de la statue, de nuit."},
+        {id: "statue", kind: "reach", zone: "navigateur", place: "NV.1-statue", night: true, text: "Monter au sommet de la statue, de nuit."},
         {id: "guet", kind: "hold", zone: "navigateur", seconds: 6, text: "Observer la baie de Calder (maintenir G)."},
         {id: "patrouille", kind: "unseen", text: "Ne pas être vu par la patrouille."},
         {id: "civils", kind: "noCivilHurt", text: "Aucun touriste blessé."}
@@ -280,7 +290,15 @@ export const ISLES_SUITE_ISLANDS_RULES_V1: IslesSuiteIslandsRulesV1 = {
   bounties: [
     {id: "passeur-des-marees", label: "Le Passeur des Marées", island: "nihon", zone: "15.1", place: "15.1-entrepot", type: "contrebandier", nightOnly: true, afterMission: "SU-NIH-01", honor: 320,
       text: "Le chef de la confrérie des Marées ne quitte l’entrepôt que pour la marée de nuit, deux gardes à ses côtés."}
-  ]
+  ],
+  islets: {
+    navigateur: {island: "navigator", zone: "NV.1"},
+    brisants: {island: "breakwater", zone: "BR.1"},
+    mouettes: {island: "gull-rock", zone: "GR.1"},
+    cendres: {island: "cinder-rocks", zone: "CE.1"},
+    "petite-ember": {island: "little-ember", zone: "PE.1"},
+  },
+  placeAliases: {"navigateur-statue": "NV.1-statue"}
 };
 
 /** Whether a person may be targeted at all: children never; the rest is decided by the world's own rules. */
@@ -288,14 +306,43 @@ export function islesSuiteTargetableV1(rules: IslesSuiteIslandsRulesV1, personTy
   return !rules.neverTargets.includes(personType);
 }
 
-/** Whether Nihon is open: the siege won and every other island of the suite opened. */
-export function islesSuiteNihonOpenV1(rules: IslesSuiteIslandsRulesV1, ctx: {flags: readonly string[]; openIslands: readonly string[]}): boolean {
-  return rules.nihon.requiresFlags.every(f => ctx.flags.includes(f)) && rules.nihon.requiresIslands.every(i => ctx.openIslands.includes(i));
+/** The archipelago island id of an island of the suite (an islet key gives its islesArchipelagoV1 id; others are unchanged). */
+export function islesSuiteIslandIdV1(rules: IslesSuiteIslandsRulesV1, island: string): string {
+  return rules.islets?.[island]?.island ?? island;
 }
 
-/** The missions of one island, in the order they are written. */
+/** The suite key of an archipelago island id (`navigator` → `navigateur`); other ids are unchanged. */
+export function islesSuiteIslandKeyV1(rules: IslesSuiteIslandsRulesV1, island: string): string {
+  for (const [key, islet] of Object.entries(rules.islets ?? {})) if (islet.island === island) return key;
+  return island;
+}
+
+/**
+ * The zone id the world knows for a zone of the suite: an islet key gives its Bible zone (`navigateur` → `NV.1`), so that
+ * `zoneAt` can resolve it; any other zone is unchanged.
+ */
+export function islesSuiteZoneIdV1(rules: IslesSuiteIslandsRulesV1, zone: string): string {
+  return rules.islets?.[zone]?.zone ?? zone;
+}
+
+/** Every id that names the same islet as `id` (suite key, archipelago island, Bible zone), or just `id`. */
+function aliasesOf(rules: IslesSuiteIslandsRulesV1, id: string): string[] {
+  for (const [key, islet] of Object.entries(rules.islets ?? {})) if (key === id || islet.island === id || islet.zone === id) return [key, islet.island, islet.zone];
+  return [id];
+}
+const sameZone = (rules: IslesSuiteIslandsRulesV1, a: string, b: string) => a === b || aliasesOf(rules, a).includes(b);
+const samePlace = (rules: IslesSuiteIslandsRulesV1, a: string, b: string | undefined) =>
+  b !== undefined && (a === b || (rules.placeAliases?.[a] ?? a) === (rules.placeAliases?.[b] ?? b));
+const islandOpen = (rules: IslesSuiteIslandsRulesV1, open: readonly string[], island: string) => aliasesOf(rules, island).some(id => open.includes(id));
+
+/** Whether Nihon is open: the siege won and every other island of the suite opened (suite keys or archipelago ids). */
+export function islesSuiteNihonOpenV1(rules: IslesSuiteIslandsRulesV1, ctx: {flags: readonly string[]; openIslands: readonly string[]}): boolean {
+  return rules.nihon.requiresFlags.every(f => ctx.flags.includes(f)) && rules.nihon.requiresIslands.every(i => islandOpen(rules, ctx.openIslands, i));
+}
+
+/** The missions of one island, in the order they are written (the suite key or the archipelago id of an islet). */
 export function islesSuiteMissionsForIslandV1(rules: IslesSuiteIslandsRulesV1, island: string): IslesSuiteMissionV1[] {
-  return rules.missions.filter(m => m.island === island);
+  return rules.missions.filter(m => sameZone(rules, m.island, island));
 }
 
 /** Whether a mission may start now. */
@@ -303,7 +350,7 @@ export function islesSuiteMissionAvailableV1(rules: IslesSuiteIslandsRulesV1, mi
   flags: readonly string[]; night: boolean; reputation: number; openIslands: readonly string[]}): boolean {
   if (ctx.done[mission.id]) return false;
   if (mission.island === rules.nihon.island && !islesSuiteNihonOpenV1(rules, ctx)) return false;
-  if (mission.island !== rules.nihon.island && !ctx.openIslands.includes(mission.island)) return false;
+  if (mission.island !== rules.nihon.island && !islandOpen(rules, ctx.openIslands, mission.island)) return false;
   const r = mission.requires;
   if (r.night && !ctx.night) return false;
   if ((r.reputation ?? 0) > ctx.reputation) return false;
@@ -367,11 +414,12 @@ export function islesSuiteMissionEventV1(rules: IslesSuiteIslandsRulesV1, missio
     const o = steps[p.step];
     if (!o) break;
     let advance = false;
-    if (o.kind === "reach" && e.type === "reach") advance = (!o.zone || e.zone === o.zone) && (!o.place || e.place === o.place) && (!o.night || e.night);
+    // Zones of islets match by any of their names (suite key, archipelago island, Bible zone).
+    if (o.kind === "reach" && e.type === "reach") advance = (!o.zone || sameZone(rules, o.zone, e.zone)) && (!o.place || samePlace(rules, o.place, e.place)) && (!o.night || e.night);
     else if (o.kind === "kill" && e.type === "kill") {
-      if (islesSuiteTargetableV1(rules, e.personType) && (!o.zone || e.zone === o.zone) && (o.targets ?? []).includes(e.personType) && (!o.armedOnly || e.armed)) { p.value++; advance = p.value >= (o.count ?? 1); }
-    } else if (o.kind === "hold" && e.type === "hold") { if (!o.zone || e.zone === o.zone) { p.value += Math.max(0, e.seconds); advance = p.value >= (o.seconds ?? 0); } }
-    else if (o.kind === "interact" && e.type === "interact") { if (!o.zone || e.zone === o.zone) { p.value++; advance = p.value >= (o.count ?? 1); } }
+      if (islesSuiteTargetableV1(rules, e.personType) && (!o.zone || sameZone(rules, o.zone, e.zone)) && (o.targets ?? []).includes(e.personType) && (!o.armedOnly || e.armed)) { p.value++; advance = p.value >= (o.count ?? 1); }
+    } else if (o.kind === "hold" && e.type === "hold") { if (!o.zone || sameZone(rules, o.zone, e.zone)) { p.value += Math.max(0, e.seconds); advance = p.value >= (o.seconds ?? 0); } }
+    else if (o.kind === "interact" && e.type === "interact") { if (!o.zone || sameZone(rules, o.zone, e.zone)) { p.value++; advance = p.value >= (o.count ?? 1); } }
     if (advance) { say("after:" + o.id); p.step++; p.value = 0; if (p.step >= steps.length) { p.status = "done"; say("done"); } }
   }
   return {progress: p, lines, reward: p.status === "done" && progress0.status === "active" ? mission.reward : null};

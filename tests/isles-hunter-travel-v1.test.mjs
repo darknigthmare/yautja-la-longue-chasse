@@ -9,6 +9,8 @@ const V = await import('data:text/javascript;base64,' + Buffer.from(bundled.outp
 const rules = JSON.parse(await readFile('app/game/data/islesHunterTravelV1.json', 'utf8'));
 const source = JSON.parse(await readFile('app/game/data/islesArchipelagoV1.json', 'utf8'));
 const cordon = JSON.parse(await readFile('app/game/data/islesCordonV1.json', 'utf8'));
+const bibleWorld = JSON.parse(await readFile('app/game/data/islesBibleWorldV1.json', 'utf8'));
+const nihon = JSON.parse(await readFile('app/game/data/islesBibleWorldNihonV1.json', 'utf8'));
 const C = rules.call, HOME = 'verdant-chutes', FAR = 'frost-baleiniere';
 const known = [HOME, FAR, 'calder-toit'];
 const here = (more = {}) => ({timeSeconds: 100, x: 50, z: 60, island: 'verdant', openSky: true, alert: 0, busy: false, lairTier: 1, ...more});
@@ -24,6 +26,9 @@ function landed() {
 test('every lair of the data stands in a zone of its island, and the lair already in the game is one of them', () => {
   const zones = new Map();
   for (const island of [...source.islands, source.chain]) for (const zone of island.zones) zones.set(zone.id, island.id);
+  // Zones the archipelago data does not hold yet: the islets and Nihon, anchored by the Bible world data.
+  for (const [id, zone] of Object.entries(bibleWorld.zones)) if (zone.role === 'islet') zones.set(id, zone.island);
+  for (const zone of nihon.island.zones) zones.set(zone.id, nihon.island.id);
   assert.equal(new Set(rules.lairs.map(lair => lair.id)).size, rules.lairs.length);
   for (const lair of rules.lairs) assert.equal(zones.get(lair.zone), lair.island, lair.id);
   for (const id of Object.keys(cordon.lairStages)) assert.ok(rules.lairs.some(lair => lair.id === id), id);

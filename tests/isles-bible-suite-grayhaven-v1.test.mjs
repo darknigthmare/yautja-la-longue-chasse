@@ -169,11 +169,15 @@ test('the visible judgement: altar mark and lantern read from the flags and the 
   assert.deepEqual(before.altar, {mark: false, mask: 'absent', engraving: null});
   assert.equal(before.lanterns.vashtar, 'none');
   const keep = {...OPEN, sentence: 'keep', flags: ['vashtarKept', 'vashtarAltarMark', 'harbourFeastLantern']};
-  const kept = G.islesSuiteGrayhavenJudgementViewV1(R, s, keep, NOON);
-  assert.deepEqual(kept.altar, {mark: true, mask: 'onAltar', engraving: 'le-nom-et-la-faute'});
+  const notYet = G.islesSuiteGrayhavenJudgementViewV1(R, s, keep, NOON);
+  assert.deepEqual(notYet.altar, {mark: true, mask: 'onAltar', engraving: 'le-nom-et-la-faute'});
+  assert.equal(notYet.lanterns.vashtar, 'none', 'the lantern waits for the drawing to come back to Agnès');
+  const back = {...s, drawingReturned: true};
+  const kept = G.islesSuiteGrayhavenJudgementViewV1(R, back, keep, NOON);
   assert.equal(kept.lanterns.vashtar, 'hung');
   assert.equal(kept.lanterns.lit, false);
-  const night = G.islesSuiteGrayhavenJudgementViewV1(R, s, keep, h);
+  assert.equal(G.islesSuiteGrayhavenJudgementViewV1(R, s, {...keep, flags: [...keep.flags, 'vashtarDrawingReturned']}, NOON).lanterns.vashtar, 'hung');
+  const night = G.islesSuiteGrayhavenJudgementViewV1(R, back, keep, h);
   assert.equal(night.lanterns.vashtar, 'lit');
   assert.equal(night.lanterns.count, before.lanterns.count + 1);
   assert.equal(before.lanterns.count, 2026 - 2003);
@@ -184,7 +188,7 @@ test('the visible judgement: altar mark and lantern read from the flags and the 
 });
 
 test('reactions only say what the speaker can perceive; the lantern line needs the flag; Mara\'s needs the night she saw', () => {
-  const s = G.createIslesSuiteGrayhavenV1(), keep = {...MARA, sentence: 'keep', flags: ['maraSpared', 'vashtarAltarMark', 'harbourFeastLantern']};
+  const s = G.createIslesSuiteGrayhavenV1(), keep = {...MARA, sentence: 'keep', flags: ['maraSpared', 'vashtarAltarMark', 'harbourFeastLantern', 'vashtarDrawingReturned']};
   assert.ok(G.islesSuiteGrayhavenBarksV1(R, s, 'altar', keep, NOON).every(l => l.speaker === 'Sœur-de-Pierre'));
   assert.deepEqual(G.islesSuiteGrayhavenBarksV1(R, s, 'altar', OPEN, NOON), []);
   const feastKeep = G.islesSuiteGrayhavenBarksV1(R, s, 'feast', keep, NOON).map(l => l.id);
@@ -213,4 +217,41 @@ test('save: an untouched suite saves nothing; a played one round-trips, transien
   assert.equal(back.announced, 2026);
   assert.deepEqual(back.hold, {id: null, seconds: 0});
   assert.deepEqual(back.encounters, {});
+});
+
+test('the lantern has a visible cause: the drawing of trace 20 brought back to Agnès, unseen, after the sentence keeps the name', () => {
+  const d = R.drawing, door = at(d), h = NOON;
+  const keep = {...OPEN, sentence: 'keep', flags: ['vashtarKept', 'vashtarAltarMark', 'harbourFeastLantern'], traces: [20]};
+  let s = G.createIslesSuiteGrayhavenV1(), out;
+  // No trace 20 read, or the name erased: nothing to bring back.
+  assert.equal(G.islesSuiteGrayhavenDrawingReadyV1(R, s, {...keep, traces: [3]}), false);
+  assert.equal(G.islesSuiteGrayhavenDrawingReadyV1(R, s, {...OPEN, sentence: 'erase', flags: ['vashtarErased'], traces: [20]}), false);
+  assert.equal(G.islesSuiteGrayhavenDrawingReadyV1(R, s, keep), true);
+  out = G.stepIslesSuiteGrayhavenV1(R, s, input({worldHour: h, hunter: door, story: keep}));
+  assert.ok(out.events.some(e => e.type === 'prompt' && e.text === d.prompt));
+  // Seen by a Resté: the gesture does not progress.
+  out = G.stepIslesSuiteGrayhavenV1(R, s, input({worldHour: h, hunter: door, story: keep, holding: true, seenByRestes: true}));
+  assert.equal(out.state.drawingReturned, false);
+  assert.equal(out.state.hold.id, null);
+  for (let i = 0; i < d.seconds; i++) { out = G.stepIslesSuiteGrayhavenV1(R, s, input({worldHour: h, hunter: door, story: keep, holding: true})); s = out.state; }
+  assert.equal(s.drawingReturned, true);
+  assert.ok(out.events.some(e => e.type === 'drawingReturned'));
+  assert.ok(out.events.some(e => e.type === 'bark' && e.situation === 'drawingReturned'));
+  assert.ok(out.reward.flags.includes(d.flag));
+  assert.equal(out.reward.honor, d.honor);
+  assert.equal(out.state.helpCount['eau-agnes'] ?? 0, 0, 'G at the window returns the drawing, not the water');
+  // Agnès speaks of the drawing she finds, never of the sentence or of who brought it.
+  const line = G.islesSuiteGrayhavenBarksV1(R, s, 'drawingReturned', keep, h);
+  assert.equal(line.length, 1);
+  assert.equal(line[0].speaker, 'Agnès Holloway');
+  assert.ok(!/sentence|Verdant|autel|Vash/i.test(line[0].text + line[0].gesture));
+  // Then the lantern hangs, and her festival line comes (state alone is enough before the host copies the flag).
+  assert.equal(G.islesSuiteGrayhavenJudgementViewV1(R, s, keep, h).lanterns.vashtar, 'hung');
+  assert.ok(G.islesSuiteGrayhavenBarksV1(R, s, 'feast', keep, h).some(l => l.id === 'fete-lanterne'));
+  assert.ok(!G.islesSuiteGrayhavenBarksV1(R, G.createIslesSuiteGrayhavenV1(), 'feast', keep, h).some(l => l.id === 'fete-lanterne'));
+  // Once only; saved.
+  assert.equal(G.islesSuiteGrayhavenDrawingReadyV1(R, s, keep), false);
+  const back = G.normalizeIslesSuiteGrayhavenSaveV1(JSON.parse(JSON.stringify(G.islesSuiteGrayhavenToSaveV1(s))));
+  assert.equal(back.drawingReturned, true);
+  assert.deepEqual(G.islesSuiteGrayhavenValidateV1(R), []);
 });

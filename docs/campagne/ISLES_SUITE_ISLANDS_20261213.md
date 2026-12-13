@@ -46,14 +46,28 @@ Les cinq îlots retenus sont ceux de la section 18 des zones, hors Ironhook (le 
 ## 3. Nihon
 
 - **Ouverture** : en dernier, quand le siège est gagné et que les sept autres terres de la suite sont ouvertes.
-- **Étape du cordon** : SU-NIH-02. ARGOS garde un dernier relais au phare du sud ; tant qu’il émet, l’île est surveillée. C’est notre lecture de « l’étape du cordon » des décisions ; à confirmer.
+- **Étape du cordon** : SU-NIH-02 « Le dernier cordon » (**confirmé** par la décision du 13 décembre 2026, 2e série). ARGOS garde un dernier relais au phare du sud ; tant qu’il émet, l’île est surveillée. Consigné dans `ISLES_HUMAINS_20261128.md` (7.17).
 - **Lune-Fendue** : ours à collier (espèce de `islesBibleWorldLifeV1`), 900 PV, futaie de cèdres (15.4), **de nuit seulement**, après SU-NIH-02 ; trophée « Le crâne de Lune-Fendue », 3 000.
 - **Repaire** : la poudrière de Kurojō (15.5), `nihon-poudriere`.
 - **Prime** : « Le Passeur des Marées », chef de la confrérie, entrepôt de Minato (15.1), de nuit, après SU-NIH-01 ; 320 (sous le plafond de 400 du Banni).
 
 ## 4. À valider
 
-1. Lecture de « l’étape du cordon » (SU-NIH-02) ; position de la digue (décalage provisoire).
-2. Le sergent « Malek » (SU-MOU-01) est un nom nouveau, sans fiche dans la Bible.
-3. Nouveaux identifiants de repaire : `petite-ember-cratere`, `nihon-poudriere` (absents de `islesHunterTravelV1.json`).
+1. Position de la digue (décalage provisoire). L'étape du cordon = SU-NIH-02 est confirmée.
+2. Le sergent Malek (SU-MOU-01) est gardé et ajouté à la Bible : I-PNJ-18 (`ISLES_PRODUCTION_COMPLETE_20261121.md` § 6, `ISLES_HUMAINS_20261128.md` 7.17).
+3. Repaires `petite-ember-cratere` (Petite Ember, PE.1, abri sous roche `PE.1-abri`) et `nihon-poudriere` (Nihon, 15.5, `15.5-poudriere`) ajoutés à `islesHunterTravelV1.json`. Un intérieur a été ajouté pour le premier dans `islesBibleSuiteInteriorsV1.ts`.
+
+### Îlots : identifiants
+
+Les missions gardent leurs clés (`navigateur`, `brisants`, `mouettes`, `cendres`, `petite-ember`). `ISLES_SUITE_ISLANDS_RULES_V1.islets` les relie aux îlots de `islesArchipelagoV1.json` et aux zones de la Bible (`islesBibleWorldV1.json`) :
+
+| Clé de la suite | Îlot (archipel) | Zone de la Bible |
+| --- | --- | --- |
+| navigateur | navigator | NV.1 |
+| brisants | breakwater | BR.1 |
+| mouettes | gull-rock | GR.1 |
+| cendres | cinder-rocks | CE.1 |
+| petite-ember | little-ember | PE.1 |
+
+Les îles ouvertes, les zones des événements et les lieux peuvent être donnés sous n'importe lequel de ces noms. `islesSuiteZoneIdV1` donne la zone à passer à `zoneAt`, et `islesSuiteIslandIdV1` / `islesSuiteIslandKeyV1` font la conversion dans les deux sens. Le lieu de la statue est désormais `NV.1-statue` ; `navigateur-statue` reste accepté.
 4. Répliques de Sœur-de-Pierre à relire avec la fiche de relecture culturelle.

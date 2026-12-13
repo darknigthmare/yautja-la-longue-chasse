@@ -137,6 +137,18 @@ export function islesEffectiveDifficultyV1(own: IslesDifficultyChoiceV1, session
   return ISLES_DIFFICULTIES_V1[isIslesDifficultyIdV1(session.hostDifficulty) ? session.hostDifficulty : "normal"];
 }
 
+/**
+ * Whether the hunter's own Hardcore save is at stake in this session (decision of 13 December 2026, 2nd series).
+ * A Hardcore player who joins a non-Hardcore host plays under the host's rules, death included (the host's death
+ * penalty applies inside the session); their own Hardcore world is not touched by anything that happens there.
+ * True only when the hunter's own difficulty is Hardcore and it is the one that applies (solo, or hosting).
+ */
+export function islesHardcoreSaveAtStakeV1(own: IslesDifficultyChoiceV1, session: IslesSessionV1): boolean {
+  if (own.id !== "hardcore") return false;
+  if (!session.online) return true;
+  return session.mode === "free" && session.isHost;
+}
+
 /** Picks the altar contract honour inside the difficulty range; `tier` in [0, 1] (contract weight), clamped. */
 export function islesAltarContractHonourV1(difficulty: IslesDifficultyV1, tier: number): number {
   const t = Number.isFinite(tier) ? Math.min(1, Math.max(0, tier)) : 0;
@@ -280,18 +292,44 @@ export interface IslesActionDefV1 {
   readonly keys: readonly string[];
   /** Default standard-gamepad button (0–15) or null when the pad has no default for it. */
   readonly pad: number | null;
+  /** Default chord (modifier held + button) when `pad` is null: the combat layer of the pad. */
+  readonly padChord?: IslesPadChordV1;
+  /** True when the action is reached through the pad's radial menu (menu actions). */
+  readonly radial?: boolean;
 }
+
+/** A modifier chord on the gamepad: hold `modifier`, then press `button` (two different standard buttons, 0–15). */
+export interface IslesPadChordV1 {readonly modifier: number; readonly button: number}
+
+/** One entry of the radial menu: the action it fires when chosen. Entries are laid clockwise from the top. */
+export interface IslesPadRadialEntryV1 {readonly action: IslesActionIdV1}
+
+/**
+ * The gamepad radial menu, as data: hold `open` (a chord or a single button), point the right stick (axes 2/3) at an
+ * entry, release `open` to fire it. Entries whose action does not belong to the current context are hidden.
+ */
+export interface IslesPadRadialV1 {readonly open: IslesPadChordV1 | number; readonly entries: readonly IslesPadRadialEntryV1[]}
+
+/**
+ * The held modifier of the combat layer: LB. A short tap of LB (released within {@link ISLES_PAD_TAP_SECONDS_V1},
+ * no chord used) still fires LB's own action (Scan) through {@link stepIslesGamepadV1}.
+ */
+export const ISLES_PAD_MODIFIER_V1 = 4;
+/** Longest press of the modifier that still counts as a tap of its own action. */
+export const ISLES_PAD_TAP_SECONDS_V1 = 0.25;
 
 /**
  * Every Isles action with its defaults, taken from islesInputV268.ts and IslesModeV1.tsx.
- * Movement on the gamepad stays on the left stick (axes 0/1) and is not a button.
+ * Movement on the gamepad stays on the left stick (axes 0/1) and is not a button. The 16 buttons are all taken by
+ * one action each; the other actions get a default too (decision of 13 December 2026, 2nd series): the combat ones
+ * on the LB layer (`padChord`, LB held + a button) and the menu ones on the radial menu (`radial`, LB + Select).
  */
 export const ISLES_ACTIONS_V1: readonly IslesActionDefV1[] = Object.freeze([
   {id: "moveUp", label: "Avancer", context: "commun", logical: "KeyW", keys: ["KeyW"], pad: null},
   {id: "moveDown", label: "Reculer", context: "commun", logical: "KeyS", keys: ["KeyS"], pad: null},
   {id: "moveLeft", label: "Gauche", context: "commun", logical: "KeyA", keys: ["KeyA"], pad: null},
   {id: "moveRight", label: "Droite", context: "commun", logical: "KeyD", keys: ["KeyD"], pad: null},
-  {id: "run", label: "Courir", context: "commun", logical: "ShiftLeft", keys: ["ShiftLeft", "ShiftRight"], pad: null},
+  {id: "run", label: "Courir", context: "commun", logical: "ShiftLeft", keys: ["ShiftLeft", "ShiftRight"], pad: null, padChord: {modifier: 4, button: 0}},
   {id: "jump", label: "Saut", context: "commun", logical: "Space", keys: ["Space"], pad: 0},
   {id: "leap", label: "Bond", context: "commun", logical: "KeyB", keys: ["KeyB"], pad: 12},
   {id: "melee", label: "Frappe", context: "commun", logical: "KeyE", keys: ["KeyE", "KeyJ"], pad: 2},
@@ -304,21 +342,21 @@ export const ISLES_ACTIONS_V1: readonly IslesActionDefV1[] = Object.freeze([
   {id: "lens", label: "Éclair des lentilles", context: "commun", logical: "KeyL", keys: ["KeyL"], pad: 15},
   {id: "scan", label: "Scan", context: "commun", logical: "KeyN", keys: ["KeyN"], pad: 4},
   {id: "heal", label: "Soin", context: "commun", logical: "KeyH", keys: ["KeyH"], pad: 5},
-  {id: "parry", label: "Parade", context: "commun", logical: "KeyP", keys: ["KeyP"], pad: null},
-  {id: "dodge", label: "Esquive", context: "commun", logical: "AltLeft", keys: ["AltLeft"], pad: null},
+  {id: "parry", label: "Parade", context: "commun", logical: "KeyP", keys: ["KeyP"], pad: null, padChord: {modifier: 4, button: 2}},
+  {id: "dodge", label: "Esquive", context: "commun", logical: "AltLeft", keys: ["AltLeft"], pad: null, padChord: {modifier: 4, button: 1}},
   {id: "interact", label: "Interagir", context: "commun", logical: "KeyG", keys: ["KeyG"], pad: 1},
-  {id: "trophy", label: "Trophée", context: "commun", logical: "KeyT", keys: ["KeyT"], pad: null},
+  {id: "trophy", label: "Trophée", context: "commun", logical: "KeyT", keys: ["KeyT"], pad: null, padChord: {modifier: 4, button: 5}},
   {id: "gearOne", label: "Équipement 1", context: "commun", logical: "Digit9", keys: ["Digit9"], pad: 10},
   {id: "gearTwo", label: "Équipement 2", context: "commun", logical: "Digit0", keys: ["Digit0"], pad: 11},
-  {id: "technique", label: "Technique lourde", context: "commun", logical: "KeyZ", keys: ["KeyZ"], pad: null},
-  {id: "rotateCamera", label: "Tourner la vue", context: "commun", logical: "KeyR", keys: ["KeyR"], pad: null},
-  {id: "zoom", label: "Zoom", context: "commun", logical: "KeyV", keys: ["KeyV"], pad: null},
-  {id: "map", label: "Carte", context: "commun", logical: "KeyM", keys: ["KeyM"], pad: null},
-  {id: "field", label: "Terrain", context: "commun", logical: "KeyI", keys: ["KeyI"], pad: null},
-  {id: "squad", label: "Escouade", context: "commun", logical: "KeyQ", keys: ["KeyQ"], pad: null},
-  {id: "callShip", label: "Appeler le vaisseau", context: "libre", logical: "KeyY", keys: ["KeyY"], pad: null},
-  {id: "acceptDuel", label: "Accepter le duel", context: "inversee", logical: "KeyY", keys: ["KeyY"], pad: null},
-  {id: "selfDestruct", label: "Autodestruction", context: "inversee", logical: "Enter", keys: ["Enter"], pad: null},
+  {id: "technique", label: "Technique lourde", context: "commun", logical: "KeyZ", keys: ["KeyZ"], pad: null, padChord: {modifier: 4, button: 3}},
+  {id: "rotateCamera", label: "Tourner la vue", context: "commun", logical: "KeyR", keys: ["KeyR"], pad: null, padChord: {modifier: 4, button: 15}},
+  {id: "zoom", label: "Zoom", context: "commun", logical: "KeyV", keys: ["KeyV"], pad: null, padChord: {modifier: 4, button: 12}},
+  {id: "map", label: "Carte", context: "commun", logical: "KeyM", keys: ["KeyM"], pad: null, radial: true},
+  {id: "field", label: "Terrain", context: "commun", logical: "KeyI", keys: ["KeyI"], pad: null, radial: true},
+  {id: "squad", label: "Escouade", context: "commun", logical: "KeyQ", keys: ["KeyQ"], pad: null, radial: true},
+  {id: "callShip", label: "Appeler le vaisseau", context: "libre", logical: "KeyY", keys: ["KeyY"], pad: null, radial: true},
+  {id: "acceptDuel", label: "Accepter le duel", context: "inversee", logical: "KeyY", keys: ["KeyY"], pad: null, radial: true},
+  {id: "selfDestruct", label: "Autodestruction", context: "inversee", logical: "Enter", keys: ["Enter"], pad: null, radial: true},
   {id: "pause", label: "Pause", context: "commun", logical: "Escape", keys: ["Escape"], pad: 9},
 ]);
 
@@ -333,10 +371,20 @@ const REQUIRED_KEYBOARD: readonly string[] = ["moveUp", "moveDown", "moveLeft", 
 /** Highest assignable standard-gamepad button (16 = Home is left to the system). */
 export const ISLES_MAX_PAD_BUTTON_V1 = 15;
 
-/** The player's bindings. Keyboard: up to two codes per action. Gamepad: one button or null. */
+/**
+ * The player's bindings. Keyboard: up to two codes per action. Gamepad: one button or null, plus (optional, absent in
+ * bindings written before the 2nd series) one modifier chord or null per action and the radial menu.
+ */
 export interface IslesBindingsV1 {
   readonly keyboard: Readonly<Record<IslesActionIdV1, readonly string[]>>;
   readonly gamepad: Readonly<Record<IslesActionIdV1, number | null>>;
+  readonly gamepadChords?: Readonly<Record<IslesActionIdV1, IslesPadChordV1 | null>>;
+  readonly radial?: IslesPadRadialV1;
+}
+
+/** The default radial menu: LB + Select opens it; map, field, squad, call ship, then the two Chasse inversée actions. */
+export function defaultIslesPadRadialV1(): IslesPadRadialV1 {
+  return {open: {modifier: ISLES_PAD_MODIFIER_V1, button: 8}, entries: ISLES_ACTIONS_V1.filter(action => action.radial).map(action => ({action: action.id}))};
 }
 
 /** Fresh copy of the default bindings. */
@@ -344,8 +392,19 @@ export function defaultIslesBindingsV1(): IslesBindingsV1 {
   return {
     keyboard: Object.fromEntries(ISLES_ACTIONS_V1.map(action => [action.id, [...action.keys]])),
     gamepad: Object.fromEntries(ISLES_ACTIONS_V1.map(action => [action.id, action.pad])),
+    gamepadChords: Object.fromEntries(ISLES_ACTIONS_V1.map(action => [action.id, action.padChord ? {...action.padChord} : null])),
+    radial: defaultIslesPadRadialV1(),
   };
 }
+
+const isButton = (raw: unknown): raw is number => Number.isInteger(raw) && (raw as number) >= 0 && (raw as number) <= ISLES_MAX_PAD_BUTTON_V1;
+/** True for a well-formed chord: two different buttons in 0–15. */
+export function isIslesPadChordV1(raw: unknown): raw is IslesPadChordV1 {
+  if (!raw || typeof raw !== "object") return false;
+  const chord = raw as Record<string, unknown>;
+  return isButton(chord.modifier) && isButton(chord.button) && chord.modifier !== chord.button;
+}
+const chordKey = (chord: IslesPadChordV1) => `${chord.modifier}+${chord.button}`;
 
 const contextsOverlap = (a: IslesActionContextV1, b: IslesActionContextV1) => a === "commun" || b === "commun" || a === b;
 
@@ -400,9 +459,81 @@ export function validateIslesBindingsV1(bindings: IslesBindingsV1): IslesBinding
         issues.push({kind: "conflict", device, actions: [a.id, b.id], input, message: `« ${a.label} » et « ${b.label} » utilisent la même ${device === "keyboard" ? "touche" : "commande"} (${input}).`});
     }
   };
+  // Modifier chords: well formed, and one chord per action among overlapping contexts.
+  const chordOwners = new Map<string, string[]>();
+  for (const action of ISLES_ACTIONS_V1) {
+    const chord = bindings.gamepadChords?.[action.id];
+    if (chord === null || chord === undefined) continue;
+    if (!isIslesPadChordV1(chord)) {
+      issues.push({kind: "invalid", device: "gamepad", actions: [action.id], message: `Combinaison illisible pour « ${action.label} ».`});
+      continue;
+    }
+    chordOwners.set(chordKey(chord), [...(chordOwners.get(chordKey(chord)) ?? []), action.id]);
+  }
   conflicts(keyOwners, "keyboard");
   conflicts(padOwners, "gamepad");
+  conflicts(chordOwners, "gamepad");
+  // The radial menu: a readable opener that no chord uses, entries of known actions, each once.
+  const radial = bindings.radial;
+  if (radial !== undefined) {
+    const open = radial?.open;
+    if (!(isButton(open) || isIslesPadChordV1(open)))
+      issues.push({kind: "invalid", device: "gamepad", actions: [], message: "Le menu radial n'a pas de commande d'ouverture lisible."});
+    else if (typeof open !== "number" && chordOwners.has(chordKey(open)))
+      issues.push({kind: "conflict", device: "gamepad", actions: chordOwners.get(chordKey(open)) ?? [], input: chordKey(open),
+        message: `Le menu radial et « ${(chordOwners.get(chordKey(open)) ?? []).map(id => ACTION_BY_ID.get(id)?.label ?? id).join(", ")} » utilisent la même combinaison.`});
+    else if (typeof open === "number" && padOwners.has(open))
+      issues.push({kind: "conflict", device: "gamepad", actions: padOwners.get(open) ?? [], input: open, message: `Le menu radial et une action utilisent le bouton ${open}.`});
+    const entries = Array.isArray(radial?.entries) ? radial.entries : null;
+    const seen = new Set<string>();
+    if (!entries || entries.some(entry => !entry || !ACTION_BY_ID.has(entry.action) || seen.has(entry.action) || !seen.add(entry.action)))
+      issues.push({kind: "invalid", device: "gamepad", actions: [], message: "Le menu radial contient une entrée inconnue ou en double."});
+  }
   return issues;
+}
+
+/**
+ * Actions the gamepad cannot reach at all: no button, no chord and no radial entry. Movement (left stick) is never
+ * listed. Empty for the defaults: the game is playable with the gamepad alone.
+ */
+export function islesPadUnreachableActionsV1(bindings: IslesBindingsV1): IslesActionIdV1[] {
+  const radial = new Set((bindings.radial?.entries ?? []).map(entry => entry.action));
+  return ISLES_ACTIONS_V1.filter(action => !action.id.startsWith("move")).filter(action => {
+    const button = bindings.gamepad[action.id], chord = bindings.gamepadChords?.[action.id];
+    return (button === null || button === undefined) && !isIslesPadChordV1(chord) && !radial.has(action.id);
+  }).map(action => action.id);
+}
+
+/**
+ * Assigns a modifier chord (or null to remove it) to an action. An overlapping action holding the same chord swaps
+ * with this one; the radial menu's opener cannot be taken.
+ */
+export function rebindIslesPadChordV1(bindings: IslesBindingsV1, actionId: IslesActionIdV1, chord: IslesPadChordV1 | null): IslesRebindResultV1 {
+  const action = ACTION_BY_ID.get(actionId);
+  if (!action) return {ok: false, bindings, message: "Action inconnue."};
+  if (chord !== null && !isIslesPadChordV1(chord)) return {ok: false, bindings, message: "Combinaison indisponible."};
+  const open = bindings.radial?.open;
+  if (chord && open !== undefined && typeof open !== "number" && chordKey(open) === chordKey(chord))
+    return {ok: false, bindings, message: "Cette combinaison ouvre le menu radial."};
+  const chords: Record<string, IslesPadChordV1 | null> = {...(bindings.gamepadChords ?? {})};
+  const previous = chords[actionId] ?? null;
+  let swappedWith: string | undefined;
+  if (chord) for (const other of ISLES_ACTIONS_V1) {
+    const theirs = chords[other.id];
+    if (other.id === actionId || !theirs || chordKey(theirs) !== chordKey(chord) || !contextsOverlap(action.context, other.context)) continue;
+    chords[other.id] = previous;
+    swappedWith = other.id;
+  }
+  chords[actionId] = chord ? {modifier: chord.modifier, button: chord.button} : null;
+  return {ok: true, bindings: {...bindings, gamepadChords: chords}, swappedWith};
+}
+
+/** The radial entries shown in a context (free hunt or Chasse inversée): actions of that context or common ones. */
+export function islesPadRadialEntriesV1(bindings: IslesBindingsV1, context: Exclude<IslesActionContextV1, "commun"> = "libre"): IslesPadRadialEntryV1[] {
+  return (bindings.radial?.entries ?? []).filter(entry => {
+    const action = ACTION_BY_ID.get(entry.action);
+    return !!action && contextsOverlap(action.context, context);
+  });
 }
 
 /** Result of a rebind: the new bindings, and the action whose input was swapped to keep everything bound. */
@@ -439,13 +570,13 @@ export function rebindIslesKeyV1(bindings: IslesBindingsV1, actionId: IslesActio
   else if (target < own.length) own[target] = code;
   else own.push(code);
   keyboard[actionId] = own.filter(key => typeof key === "string" && key.length > 0).slice(0, 2);
-  return {ok: true, bindings: {keyboard, gamepad: bindings.gamepad}, swappedWith};
+  return {ok: true, bindings: {...bindings, keyboard, gamepad: bindings.gamepad}, swappedWith};
 }
 
 /** Removes the secondary key of an action (the primary is changed with {@link rebindIslesKeyV1}). */
 export function clearIslesSecondaryKeyV1(bindings: IslesBindingsV1, actionId: IslesActionIdV1): IslesBindingsV1 {
   const keys = bindings.keyboard[actionId] ?? [];
-  return {keyboard: {...bindings.keyboard, [actionId]: keys.slice(0, 1)}, gamepad: bindings.gamepad};
+  return {...bindings, keyboard: {...bindings.keyboard, [actionId]: keys.slice(0, 1)}, gamepad: bindings.gamepad};
 }
 
 /** Assigns a gamepad button (or null to unbind); an overlapping action holding the button swaps with this one. */
@@ -464,20 +595,27 @@ export function rebindIslesPadV1(bindings: IslesBindingsV1, actionId: IslesActio
     swappedWith = other.id;
   }
   gamepad[actionId] = button;
-  return {ok: true, bindings: {keyboard: bindings.keyboard, gamepad}, swappedWith};
+  return {ok: true, bindings: {...bindings, keyboard: bindings.keyboard, gamepad}, swappedWith};
 }
 
 /** Short label of the keys bound to an action, for tips and HUD (« G », « Maj », « Bouton 1 »). */
 export function islesActionKeyLabelV1(bindings: IslesBindingsV1, actionId: IslesActionIdV1, device: "keyboard" | "gamepad" = "keyboard"): string {
   if (device === "gamepad") {
     const button = bindings.gamepad[actionId];
-    return button === null || button === undefined ? "non assigné" : PAD_NAMES[button] ?? `Bouton ${button}`;
+    if (button !== null && button !== undefined) return padName(button);
+    const chord = bindings.gamepadChords?.[actionId];
+    if (isIslesPadChordV1(chord)) return `${padName(chord.modifier)} + ${padName(chord.button)}`;
+    const radial = bindings.radial;
+    if (radial && radial.entries.some(entry => entry.action === actionId))
+      return `Menu radial (${typeof radial.open === "number" ? padName(radial.open) : `${padName(radial.open.modifier)} + ${padName(radial.open.button)}`})`;
+    return "non assigné";
   }
   const keys = bindings.keyboard[actionId] ?? [];
   return keys.length ? keys.map(keyName).join(" / ") : "non assigné";
 }
 const PAD_NAMES: Readonly<Record<number, string>> = {0: "A", 1: "B", 2: "X", 3: "Y", 4: "LB", 5: "RB", 6: "LT", 7: "RT", 8: "Select", 9: "Start",
   10: "L3", 11: "R3", 12: "Croix haut", 13: "Croix bas", 14: "Croix gauche", 15: "Croix droite"};
+const padName = (button: number) => PAD_NAMES[button] ?? `Bouton ${button}`;
 function keyName(code: string): string {
   if (/^Key[A-Z]$/.test(code)) return code.slice(3);
   if (/^Digit\d$/.test(code)) return code.slice(5);
@@ -501,22 +639,105 @@ export function islesKeyboardLogicalCodesV1(code: string, bindings: IslesBinding
 /** Minimal standard-gamepad snapshot (Gamepad API shape). */
 export interface IslesPadSnapshotV1 {readonly axes: readonly number[]; readonly buttons: readonly {readonly pressed: boolean; readonly value: number}[]}
 
-/** Logical codes held on the gamepad: left stick to W/A/S/D, then every bound button. */
+const padDown = (pad: IslesPadSnapshotV1, button: number) => { const state = pad.buttons[button]; return !!state && (state.pressed || state.value > 0.5); };
+
+/**
+ * Logical codes held on the gamepad: left stick to W/A/S/D, then every bound button and every chord. While a chord's
+ * modifier is held and its button pressed, the chord's action replaces the button's own action, and the modifier's
+ * own action is not sent. The radial opener held swallows its buttons. Stateless: the tap of the modifier and the
+ * radial choice need {@link stepIslesGamepadV1}; without chords in `bindings`, this is the single-button behaviour.
+ */
 export function islesGamepadLogicalCodesV1(pad: IslesPadSnapshotV1 | null, bindings: IslesBindingsV1, deadZone = 0.25): Set<string> {
-  const codes = new Set<string>();
-  if (!pad) return codes;
+  return padCodes(pad, bindings, deadZone, false).codes;
+}
+
+function padCodes(pad: IslesPadSnapshotV1 | null, bindings: IslesBindingsV1, deadZone: number, layerOwnsModifiers: boolean):
+  {codes: Set<string>; chordUsed: Set<number>; radialHeld: boolean; modifiers: Set<number>} {
+  const codes = new Set<string>(), chordUsed = new Set<number>(), modifiers = new Set<number>();
+  if (!pad) return {codes, chordUsed, radialHeld: false, modifiers};
   const axis = (i: number) => Number.isFinite(pad.axes[i]) ? pad.axes[i] : 0;
   if (axis(0) < -deadZone) codes.add("KeyA");
   if (axis(0) > deadZone) codes.add("KeyD");
   if (axis(1) < -deadZone) codes.add("KeyW");
   if (axis(1) > deadZone) codes.add("KeyS");
+  const consumed = new Set<number>();
+  const open = bindings.radial?.open;
+  const openChord = open !== undefined && typeof open !== "number" && isIslesPadChordV1(open) ? open : null;
+  const radialHeld = open !== undefined && (typeof open === "number" ? isButton(open) && padDown(pad, open) : !!openChord && padDown(pad, openChord.modifier) && padDown(pad, openChord.button));
+  if (radialHeld) { if (typeof open === "number") consumed.add(open); else if (openChord) { consumed.add(openChord.modifier); consumed.add(openChord.button); } }
+  for (const action of ISLES_ACTIONS_V1) {
+    const chord = bindings.gamepadChords?.[action.id];
+    if (!isIslesPadChordV1(chord)) continue;
+    modifiers.add(chord.modifier);
+    if (radialHeld || !padDown(pad, chord.modifier) || !padDown(pad, chord.button)) continue;
+    codes.add(action.logical);
+    consumed.add(chord.button);
+    chordUsed.add(chord.modifier);
+  }
   for (const action of ISLES_ACTIONS_V1) {
     const button = bindings.gamepad[action.id];
-    if (button === null || button === undefined) continue;
-    const state = pad.buttons[button];
-    if (state && (state.pressed || state.value > 0.5)) codes.add(action.logical);
+    if (button === null || button === undefined || consumed.has(button) || chordUsed.has(button)) continue;
+    if (layerOwnsModifiers && modifiers.has(button)) continue;
+    if (padDown(pad, button)) codes.add(action.logical);
   }
-  return codes;
+  return {codes, chordUsed, radialHeld, modifiers};
+}
+
+/** What {@link stepIslesGamepadV1} remembers between frames. */
+export interface IslesPadLayerStateV1 {
+  /** Seconds each modifier has been held, and whether a chord used it during this press. */
+  readonly held: Readonly<Record<string, {readonly seconds: number; readonly chord: boolean}>>;
+  /** The radial menu is open; `pick` is the highlighted entry index (in the context's entries) or null. */
+  readonly radialOpen: boolean;
+  readonly pick: number | null;
+}
+
+/** Nothing held, menu closed. */
+export function createIslesPadLayerStateV1(): IslesPadLayerStateV1 {
+  return {held: {}, radialOpen: false, pick: null};
+}
+
+/** One frame of the gamepad with its layer and radial menu. */
+export interface IslesPadStepV1 {
+  readonly state: IslesPadLayerStateV1;
+  /** Logical codes held this frame (one-frame pulses included: a modifier tap, a radial choice). */
+  readonly codes: Set<string>;
+  /** The radial menu to draw (entries of the context, highlighted index), or null when closed. */
+  readonly radial: {readonly entries: readonly IslesPadRadialEntryV1[]; readonly pick: number | null} | null;
+}
+
+/**
+ * The full gamepad: {@link islesGamepadLogicalCodesV1} plus the tap of a modifier (released within
+ * {@link ISLES_PAD_TAP_SECONDS_V1} with no chord: its own action fires for one frame) and the radial menu (held
+ * opener, right stick past 0.5 picks an entry clockwise from the top, release fires it for one frame).
+ */
+export function stepIslesGamepadV1(state: IslesPadLayerStateV1, pad: IslesPadSnapshotV1 | null, bindings: IslesBindingsV1, dt: number,
+  context: Exclude<IslesActionContextV1, "commun"> = "libre", deadZone = 0.25): IslesPadStepV1 {
+  const out = padCodes(pad, bindings, deadZone, true), codes = out.codes;
+  const held: Record<string, {seconds: number; chord: boolean}> = {};
+  for (const modifier of out.modifiers) {
+    const key = String(modifier), before = state.held[key];
+    if (pad && padDown(pad, modifier)) {
+      held[key] = {seconds: (before?.seconds ?? 0) + dt, chord: (before?.chord ?? false) || out.chordUsed.has(modifier) || out.radialHeld};
+    } else if (before && !before.chord && before.seconds <= ISLES_PAD_TAP_SECONDS_V1) {
+      for (const action of ISLES_ACTIONS_V1) if (bindings.gamepad[action.id] === modifier) codes.add(action.logical);
+    }
+  }
+  const entries = islesPadRadialEntriesV1(bindings, context);
+  if (out.radialHeld) {
+    const x = pad && Number.isFinite(pad.axes[2]) ? pad.axes[2] : 0, y = pad && Number.isFinite(pad.axes[3]) ? pad.axes[3] : 0;
+    let pick = state.radialOpen ? state.pick : null;
+    if (entries.length && Math.hypot(x, y) > 0.5) {
+      const angle = (Math.atan2(x, -y) + Math.PI * 2) % (Math.PI * 2);
+      pick = Math.round(angle / (Math.PI * 2 / entries.length)) % entries.length;
+    }
+    return {state: {held, radialOpen: true, pick}, codes, radial: {entries, pick}};
+  }
+  if (state.radialOpen && state.pick !== null) {
+    const chosen = entries[state.pick], action = chosen && ACTION_BY_ID.get(chosen.action);
+    if (action) codes.add(action.logical);
+  }
+  return {state: {held, radialOpen: false, pick: null}, codes, radial: null};
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -561,11 +782,27 @@ export function normalizeIslesBindingsV1(raw: unknown): IslesBindingsV1 {
     const validButton = button === null || (Number.isInteger(button) && (button as number) >= 0 && (button as number) <= ISLES_MAX_PAD_BUTTON_V1);
     gamepad[action.id] = validButton ? button as number | null : base.gamepad[action.id];
   }
-  const candidate = {keyboard, gamepad};
+  // Chords and radial: absent in older bindings (they take the defaults); a malformed entry takes its default.
+  const chordsRaw = isObject(raw.gamepadChords) ? raw.gamepadChords : null;
+  const gamepadChords: Record<string, IslesPadChordV1 | null> = {};
+  for (const action of ISLES_ACTIONS_V1) {
+    const chord = chordsRaw ? chordsRaw[action.id] : undefined;
+    gamepadChords[action.id] = chord === null ? null : isIslesPadChordV1(chord) ? {modifier: chord.modifier, button: chord.button} : base.gamepadChords?.[action.id] ?? null;
+  }
+  const radialRaw = isObject(raw.radial) ? raw.radial : null;
+  const radialOpen = radialRaw && (isButton(radialRaw.open) || isIslesPadChordV1(radialRaw.open)) ? radialRaw.open : null;
+  const radial: IslesPadRadialV1 = radialRaw && radialOpen !== null && Array.isArray(radialRaw.entries)
+    ? {open: typeof radialOpen === "number" ? radialOpen : {modifier: radialOpen.modifier, button: radialOpen.button},
+      entries: radialRaw.entries.filter(isObject).map(entry => ({action: String(entry.action)}))}
+    : defaultIslesPadRadialV1();
+  const candidate = {keyboard, gamepad, gamepadChords, radial};
   const issues = validateIslesBindingsV1(candidate);
+  const padBroken = issues.some(issue => issue.device === "gamepad");
   return {
     keyboard: issues.some(issue => issue.device === "keyboard") ? base.keyboard : keyboard,
-    gamepad: issues.some(issue => issue.device === "gamepad") ? base.gamepad : gamepad,
+    gamepad: padBroken ? base.gamepad : gamepad,
+    gamepadChords: padBroken ? base.gamepadChords : gamepadChords,
+    radial: padBroken ? base.radial : radial,
   };
 }
 

@@ -183,3 +183,33 @@ test('the islet intel feeds the siege flags', () => {
   const flags = IR.missions.flatMap(m => m.reward.flags ?? []);
   for (const f of Object.keys(R.intel)) assert.ok(flags.includes(f), f);
 });
+
+test('the islets of the suite resolve to the archipelago islets and the Bible zones; their lairs exist in the travel registry', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const arch = JSON.parse(await readFile('app/game/data/islesArchipelagoV1.json', 'utf8'));
+  const bible = JSON.parse(await readFile('app/game/data/islesBibleWorldV1.json', 'utf8'));
+  const travel = JSON.parse(await readFile('app/game/data/islesHunterTravelV1.json', 'utf8'));
+  const zonesOf = obj => { const out = new Map(); (function walk(v) { if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (x && typeof x === 'object' && x.role === 'islet') out.set(k, x); walk(x); } })(obj); return out; };
+  const isletZones = zonesOf(bible);
+  for (const key of ['navigateur', 'brisants', 'mouettes', 'cendres', 'petite-ember']) {
+    const island = I.islesSuiteIslandIdV1(IR, key), zone = I.islesSuiteZoneIdV1(IR, key);
+    assert.ok(arch.islets.some(islet => islet.id === island), key + ' → ' + island);
+    assert.equal(isletZones.get(zone)?.island, island, key + ' → ' + zone);
+    assert.equal(I.islesSuiteIslandKeyV1(IR, island), key);
+    assert.ok(I.islesSuiteMissionsForIslandV1(IR, island).length >= 1, 'missions found by archipelago id ' + island);
+  }
+  // Open islands given with archipelago ids work as well as the suite keys.
+  const archOpen = ['solana', 'highland', 'navigator', 'breakwater', 'gull-rock', 'cinder-rocks', 'little-ember'];
+  assert.equal(I.islesSuiteNihonOpenV1(IR, {flags: ['siege-ironhook-done'], openIslands: archOpen}), true);
+  // Events reported with the Bible zone and place ids advance the mission.
+  const nav = IR.missions.find(m => m.id === 'SU-NAV-01');
+  const {progress} = I.islesSuiteMissionStartV1(nav);
+  const after = I.islesSuiteMissionEventV1(IR, nav, progress, [{type: 'reach', zone: 'NV.1', place: 'NV.1-statue', night: true}]);
+  assert.equal(after.progress.step, 1);
+  const legacy = I.islesSuiteMissionEventV1(IR, nav, progress, [{type: 'reach', zone: 'navigateur', place: 'navigateur-statue', night: true}]);
+  assert.equal(legacy.progress.step, 1);
+  // Every lair a mission opens is in the travel registry.
+  for (const m of IR.missions) if (m.reward.lair) assert.ok(travel.lairs.some(l => l.id === m.reward.lair), m.reward.lair);
+  assert.equal(travel.lairs.find(l => l.id === 'petite-ember-cratere').zone, 'PE.1');
+  assert.equal(travel.lairs.find(l => l.id === 'nihon-poudriere').zone, '15.5');
+});
