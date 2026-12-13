@@ -1320,6 +1320,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       maskWorn=online;bindMask();
       vision=islesBiomaskVisionV1(biomask,selectedVision,hunter.appearance,!!match&&match.yautja.jammedFor>0);
       thermal=online&&vision==="thermal";
+      // The scrambled or blind biomask of Grayhaven holds here too (islesGrayhavenBiomaskViewV1, set at the frame's start).
+      if(online&&(grayScrambled||grayBlind)&&!grayScramble.visionOn){vision="normal";thermal=false;}
       for(const cue of result.sounds)audio.playSfx(cue);
       if(result.events.length){
         const interrupted=result.events.some(event=>event.type==="interrupted");
