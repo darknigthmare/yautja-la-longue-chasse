@@ -1,42 +1,42 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-13T01:20:00Z",
-  "baseCommit": "249ba52f149c2553386f4bc0dd7c98f29aa26395",
-  "sourceCommit": "0997c9aa43817d1c88521ee73ac04290e7580b50",
-  "sourceTree": "e723b53a937b9afd066398e6dea6a21bb634bbd1",
+  "admittedAtUtc": "2026-12-13T09:09:00Z",
+  "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
+  "sourceCommit": "e10c4d483b9729fa98116f2f92fbb67b6c227dd6",
+  "sourceTree": "6e6f019d30f31b8d8f7572fd8ab3dd0e6018335b",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 8998,
-    "entryBytes": 3613926243,
-    "bytes": 1739875,
-    "sha256": "2d90d394fadd8f924b48bc121f625173f1a318e8c8f28e3488b839121dba2fdd",
-    "gitBlob": "5bbaf4906c4537814249e5e33990809992875ed7"
+    "files": 9035,
+    "entryBytes": 3614981116,
+    "bytes": 1746294,
+    "sha256": "c9eadc7c00819f6af0e78759ceed084ea052cc6f7b472309dab36257de76270e",
+    "gitBlob": "1a37aea9f6b0534ce1bf7d170cb826eaefc324e2"
   },
   "officialProduction": {
-    "workflowRunId": 49048972907,
-    "jobId": 150873163352,
-    "artifactId": 16649220513,
+    "workflowRunId": 49089301081,
+    "jobId": 151001930832,
+    "artifactId": 16665638897,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0997c9aa/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described d390021b"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-e10c4d48/generator-receipt.json",
+    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 0997c9aa"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "d390021ba6923c89ca5cb069a3c6564c1e3045ba",
-    "inventoryGitBlob": "e1cfcf4100086728f765f575c145cc0702db2484",
-    "changedRows": 8,
-    "unchangedRows": 8990,
-    "added": 0,
+    "admittedSource": "0997c9aa43817d1c88521ee73ac04290e7580b50",
+    "inventoryGitBlob": "5bbaf4906c4537814249e5e33990809992875ed7",
+    "changedRows": 29,
+    "unchangedRows": 8969,
+    "added": 37,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-d390021b/",
-  "sourceChanges": "On top of d390021b: 249ba52f (admission of the d390021b inventory, QA files only), a250d6c6 (The Isles: the bare tiles of a pedestrian crossing can be walked, first-person aiming tests each target at its drawn height, the native projector test measures the foot in world space, the vocal recipe waits for model downloads before leaving) and 0997c9aa (Reserve capture catalogue aligned on the 77 animals and 62 kinds of people of the archipelago, with its test totals). 8 inventory rows change and none is new.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-0997c9aa/",
+  "sourceChanges": "On top of main a76b61f3 (which holds the 0997c9aa admission): the living world of The Isles (PR #334) — 162 animal species with food chain, reproduction and migration; persistent residents with protected children; traffic driving on the right; street furniture placed by real-world rules; visitable interiors furnished per room type; sewers; tides and foreshore; marked car park; recognisable surface buildings; sea floor and diving; altitude flora belts; farmland plots; the Node heap of the project typecheck raised to 6 GiB and the Next build old-space cap following measured memory. 37 inventory rows are new, 29 change, 0 are removed.",
   "targetedGameplayEvidence": {
-    "status": "NODE_TESTS_RUN_LOCALLY",
-    "note": "Run locally in a sparse checkout of 0997c9aa: every tests/isles-*.mjs file passes except three that read files absent from the sparse checkout; tests/phg-crossbolt-projector-native-v280 and the Reserve capture catalogue, availability and expedition suites pass; the other Reserve suites that fail do so on files absent from the sparse checkout; tsc --noEmit reports only three modules absent from the sparse checkout. No browser run was made for these two commits: first-person aiming on soft ground was not observed. The global CI of the publishing head remains the gate."
+    "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
+    "note": "Run locally in a sparse checkout: tests/isles-* pass (1147) except four files that read files absent from the sparse checkout; tests/production-pipeline-v94 passes (34/34); tsc reports only three modules absent from the sparse checkout. Browser recipes scripts/qa-isles-vie-v1.mjs (fauna, city, port, interiors, terrain, facades, nature) passed with software rendering; screenshots are in production/qa/evidence/isles-vie-20261213/. Frame rate was not measured on real hardware. The global CI of the publishing head remains the gate."
   },
   "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
   "globalQualification": {
