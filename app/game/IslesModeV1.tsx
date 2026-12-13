@@ -187,7 +187,7 @@ import {createIslesBibleRuntimeV1, islesBibleAltarOpenV1, islesBibleAlertCeiling
   type IslesBibleKillV1} from "./isles/islesBibleRuntimeV1";
 // The Bible suite (phase 2b): rewards, trials, events, radio, rival hunters, Thar-Kesh, world infra, Grayhaven ruins,
 // settings, onboarding, siege of Ironhook and island missions, behind one host (islesBibleSuiteHostV1.ts).
-import {createIslesBibleSuiteV1, islesBibleSuiteFilterOldSiegeV1, islesBibleSuiteSaveV1, islesBibleSuiteTargetableV1, islesBibleSuiteZonesV1,
+import {ISLES_BIBLE_SUITE_HOST_V1, createIslesBibleSuiteV1, islesBibleSuiteFilterOldSiegeV1, islesBibleSuiteSaveV1, islesBibleSuiteTargetableV1, islesBibleSuiteZonesV1,
   prepareIslesBibleSuiteWorldV1, startIslesBibleSuiteSiegeV1, stepIslesBibleSuiteV1, type IslesBibleSuiteKillV1, type IslesBibleSuiteOutV1,
   type IslesBibleSuiteStateV1, type IslesBibleSuiteWorldV1} from "./isles/islesBibleSuiteHostV1";
 import {ISLES_BIBLE_SUITE_UI_V1, islesSuiteCacheLootV1, islesSuiteMarkerColorV1, islesSuiteOutlineV1, islesSuiteTradeableTrophyV1} from "./isles/islesBibleSuiteUiV1";
@@ -1916,7 +1916,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             if (released?.damage) { living.health -= released.damage; living.hurtAt = seconds; rideNote("Saut du véhicule en marche : − " + released.damage); }
           } else if (!passDoorway()) {
             // A doorway (4 m) comes before a vehicle (reached from its whole length): an entrance often stands by a stop.
-            const near = living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16);
+            // At the start of a trial of the Bible suite (its G hint shown last frame), G starts the trial: a passing vehicle does not take it.
+            const trialStart = !!suiteOut?.render.trialRings.some(trial => trial.start && trial.rings.length > 0
+              && Math.hypot(trial.rings[0].x - actor.x, trial.rings[0].z - actor.z) <= ISLES_BIBLE_SUITE_HOST_V1.trialStartMeters);
+            const near = trialStart ? undefined : living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16);
             if (near) {
               // A Yautja does not sit in a vehicle: he clings to its roof, its flank or its underside, from the nearest point of its body.
               const sin = Math.sin(near.yaw), cos = Math.cos(near.yaw), dx = actor.x - near.x, dz = actor.z - near.z;

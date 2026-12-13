@@ -1,0 +1,1254 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-BIBLE-SUITE",
+  "viewport": "1280x720",
+  "deviceScaleFactor": 1,
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "id": "load",
+      "label": "1. Suite présente au chargement, bande HUD",
+      "ok": true,
+      "seconds": 0.825,
+      "world": {
+        "routes": 59,
+        "points": 134,
+        "underground": [
+          "highland-crypt",
+          "solana-cistern",
+          "grayhaven-cellar",
+          "redmesa-bunker",
+          "verdant-chutes",
+          "shallows-meridian",
+          "tallgrass-lodge-cave",
+          "saltmarsh-cabane",
+          "hollowpine-mine",
+          "calder-toit",
+          "steelwater-cale",
+          "eastbank-roue",
+          "frost-baleiniere",
+          "nihon-poudriere",
+          "petite-ember-cratere",
+          "redmesa-argos",
+          "calder-egouts",
+          "calder-banque",
+          "calder-ring",
+          "ashgrove-metro",
+          "grayhaven-argos-parking",
+          "hollowpine-egouts",
+          "hollowpine-commissariat",
+          "eastbank-egouts",
+          "highland-grotte-marine",
+          "solana-calanques",
+          "frost-grotte-bleue"
+        ]
+      },
+      "strip": {
+        "objective": "Objectif · Tourner la vue et changer le zoom",
+        "subtitle": "Sœur-de-Pierre : Sœur-de-Pierre attend au sommet de la pyramide. Glyphe : « Terrain commun. Viens à la pierre. »",
+        "radio": null
+      }
+    },
+    {
+      "id": "panel",
+      "label": "2. Panneau Bible : les cinq onglets",
+      "ok": true,
+      "seconds": 17.045,
+      "openedByGAtMara": true,
+      "maraDiag": null,
+      "tabs": {
+        "repaires": "Rejoignez un repaire découvert pour ses services et ses améliorations.",
+        "epreuves": "Les toits de Calder · Calder · verrouillée\nDu toit de la bourse à la tour Hale, sans toucher la rue.\nor 2:12 · argent 3:02 · bronze 4:08\nLes canyons · Redmesa · verrouillée\nPar les arches et les corniches, d'une source à l'autre.\nor 2:18 · argent 3:10 · bronze 4:19\nLe téléphérique · Hollowpine · verrouillée\nSur le câble et les pylônes, de la gare basse au sommet.\nor 3:03 · argent 4:12 · bronze 5:4",
+        "missions": "Île : Verdant",
+        "reglages": "DIFFICULTÉ\nNormal\nvue des humains ×1 · alerte ×1 · retombe en 30 s · contamination lente · marques automatiques\nRéalisme\nvue des humains ×1.25 · alerte ×1.25 · retombe en 60 s · contamination moyenne · scan pour marquer\nHardcore\nvue des humains ×1.25 · alerte ×1.5 · retombe en 90 s · contamination rapide · scan pour marquer · la mort coûte un niveau de réputation · fixé à la création\nHardcore se c",
+        "marche": "Le marché noir de Mara n’est pas ouvert."
+      }
+    },
+    {
+      "id": "a11y",
+      "label": "4. Accessibilité : taille du texte grand, flashs",
+      "ok": true,
+      "seconds": 10.049,
+      "before": {
+        "which": "objective",
+        "px": 12
+      },
+      "after": {
+        "which": "objective",
+        "px": 15
+      },
+      "textScale": 1.25,
+      "flashes": 0.25,
+      "cssFlash": "0.25",
+      "subtitlesSetting": true
+    },
+    {
+      "id": "quality",
+      "label": "3. Qualité basse / moyenne / haute : comptes du monde, temps de frame",
+      "ok": true,
+      "seconds": 41.556,
+      "counts": {
+        "low": {
+          "lamps": 0,
+          "lights": 0,
+          "stacks": 3
+        },
+        "medium": {
+          "lamps": 0,
+          "lights": 8,
+          "stacks": 3
+        },
+        "high": {
+          "lamps": 0,
+          "lights": 13,
+          "stacks": 3
+        }
+      },
+      "perf": {
+        "low": {
+          "frames": 30,
+          "medianMs": 333.3,
+          "p95Ms": 383.3,
+          "fps": 3
+        },
+        "high": {
+          "frames": 31,
+          "medianMs": 316.7,
+          "p95Ms": 383.4,
+          "fps": 3.2
+        }
+      }
+    },
+    {
+      "id": "trial",
+      "label": "5. Épreuve : G au départ, chrono, anneaux, médaille",
+      "ok": false,
+      "seconds": 50.273,
+      "error": "aucune course finissable : anneaux à hauteur absolue sous le sol ou dans les tours — Calder [{\"i\":1,\"ringY\":52,\"ground\":310,\"kind\":\"building\"},{\"i\":2,\"ringY\":60,\"ground\":252,\"kind\":\"building\"},{\"i\":4,\"ringY\":72,\"ground\":153,\"kind\":\"building\"},{\"i\":6,\"ringY\":96,\"ground\":108,\"kind\":\"building\"},{\"i\":7,\"ringY\":110,\"ground\":174,\"kind\":\"building\"}] ; Solana [{\"i\":0,\"ringY\":4,\"ground\":78,\"kind\":\"sand\"},{\"i\":1,\"ringY\":10,\"ground\":78,\"kind\":\"sand\"},{\"i\":2,\"ringY\":16,\"ground\":79.5,\"kind\":\"ruin\"},{\"i\":3,\"ringY\":14,\"ground\":82.5,\"kind\":\"ruin\"},{\"i\":4,\"ringY\":12,\"ground\":84,\"kind\":\"ruin\"},{\"i\":5,\"ringY\":18,\"ground\":87,\"kind\":\"savanna\"},{\"i\":6,\"ringY\":22,\"ground\":89,\"kind\":\"road\"}]\n+ actual - expected\n\n+ 'running'\n- 'finished'\n"
+    },
+    {
+      "id": "siege",
+      "label": "6. Siège d’Ironhook : étape 1 à la digue, G maintenu coupe un projecteur",
+      "ok": true,
+      "seconds": 10.656,
+      "digueTile": {
+        "kind": "building",
+        "height": 15
+      },
+      "before": {
+        "status": "running",
+        "stage": 0,
+        "lightsCut": [],
+        "holds": {}
+      },
+      "after": {
+        "status": "running",
+        "stage": 0,
+        "lightsCut": [
+          "projecteur-1"
+        ],
+        "holds": {
+          "projecteur-1": 3.016666666666661,
+          "projecteur-2": 0.3333333333333333
+        }
+      },
+      "island": "Ironhook",
+      "hud": {
+        "objective": null,
+        "hint": null,
+        "subtitle": {
+          "speaker": "Radio de la garnison",
+          "text": "Contact sur la digue ! Tous les postes, alerte trois !",
+          "gesture": null
+        },
+        "radio": null,
+        "textScale": 1,
+        "effects": {
+          "shake": 0,
+          "flashes": 0.25,
+          "blur": 0
+        },
+        "trial": null
+      },
+      "actor": {
+        "x": 42701,
+        "y": 15,
+        "z": 16561,
+        "grounded": true
+      }
+    },
+    {
+      "id": "save",
+      "label": "7. Sauvegarde : persister, recharger, bibleSuiteV1 restauré",
+      "ok": true,
+      "seconds": 14.926,
+      "saved": {
+        "v": 1,
+        "trials": {
+          "unlocked": [
+            "toits-de-calder",
+            "ruines-de-solana"
+          ],
+          "best": {},
+          "medals": {}
+        },
+        "rivals": {
+          "seed": 48948,
+          "rng": 1880403358,
+          "rivals": [
+            {
+              "id": "ishaan",
+              "island": "nihon",
+              "x": 45949.93929807142,
+              "z": 22307.993467170912,
+              "takes": 0
+            },
+            {
+              "id": "ruuk-taal",
+              "island": "gull-rock",
+              "x": 40865.039258757875,
+              "z": 37206.10775801139,
+              "takes": 0
+            },
+            {
+              "id": "sadhren",
+              "island": "highland",
+              "x": 38028.964798097746,
+              "z": 8248.849013095649,
+              "takes": 0
+            }
+          ]
+        },
+        "settings": {
+          "version": 1,
+          "difficulty": {
+            "id": "normal",
+            "lockedAtCreation": false
+          },
+          "accessibility": {
+            "subtitles": true,
+            "textSize": "normal",
+            "colorMode": "standard",
+            "effects": {
+              "shake": 0,
+              "flashes": 0.25,
+              "blur": 0
+            },
+            "strongOutlines": false,
+            "autoRotateCamera": false,
+            "longWindowsSolo": false
+          },
+          "onboarding": {
+            "guidedHunt": true,
+            "tips": true
+          },
+          "bindings": {
+            "keyboard": {
+              "moveUp": [
+                "KeyW"
+              ],
+              "moveDown": [
+                "KeyS"
+              ],
+              "moveLeft": [
+                "KeyA"
+              ],
+              "moveRight": [
+                "KeyD"
+              ],
+              "run": [
+                "ShiftLeft",
+                "ShiftRight"
+              ],
+              "jump": [
+                "Space"
+              ],
+              "leap": [
+                "KeyB"
+              ],
+              "melee": [
+                "KeyE",
+                "KeyJ"
+              ],
+              "weapon": [
+                "KeyF"
+              ],
+              "aim": [
+                "KeyK"
+              ],
+              "nextWeapon": [
+                "KeyU"
+              ],
+              "cloak": [
+                "KeyC"
+              ],
+              "vision": [
+                "KeyX"
+              ],
+              "mask": [
+                "KeyO"
+              ],
+              "lens": [
+                "KeyL"
+              ],
+              "scan": [
+                "KeyN"
+              ],
+              "heal": [
+                "KeyH"
+              ],
+              "parry": [
+                "KeyP"
+              ],
+              "dodge": [
+                "AltLeft"
+              ],
+              "interact": [
+                "KeyG"
+              ],
+              "trophy": [
+                "KeyT"
+              ],
+              "gearOne": [
+                "Digit9"
+              ],
+              "gearTwo": [
+                "Digit0"
+              ],
+              "technique": [
+                "KeyZ"
+              ],
+              "rotateCamera": [
+                "KeyR"
+              ],
+              "zoom": [
+                "KeyV"
+              ],
+              "map": [
+                "KeyM"
+              ],
+              "field": [
+                "KeyI"
+              ],
+              "squad": [
+                "KeyQ"
+              ],
+              "callShip": [
+                "KeyY"
+              ],
+              "acceptDuel": [
+                "KeyY"
+              ],
+              "selfDestruct": [
+                "Enter"
+              ],
+              "pause": [
+                "Escape"
+              ]
+            },
+            "gamepad": {
+              "moveUp": null,
+              "moveDown": null,
+              "moveLeft": null,
+              "moveRight": null,
+              "run": null,
+              "jump": 0,
+              "leap": 12,
+              "melee": 2,
+              "weapon": 7,
+              "aim": 6,
+              "nextWeapon": 8,
+              "cloak": 3,
+              "vision": 13,
+              "mask": 14,
+              "lens": 15,
+              "scan": 4,
+              "heal": 5,
+              "parry": null,
+              "dodge": null,
+              "interact": 1,
+              "trophy": null,
+              "gearOne": 10,
+              "gearTwo": 11,
+              "technique": null,
+              "rotateCamera": null,
+              "zoom": null,
+              "map": null,
+              "field": null,
+              "squad": null,
+              "callShip": null,
+              "acceptDuel": null,
+              "selfDestruct": null,
+              "pause": 9
+            },
+            "gamepadChords": {
+              "moveUp": null,
+              "moveDown": null,
+              "moveLeft": null,
+              "moveRight": null,
+              "run": {
+                "modifier": 4,
+                "button": 0
+              },
+              "jump": null,
+              "leap": null,
+              "melee": null,
+              "weapon": null,
+              "aim": null,
+              "nextWeapon": null,
+              "cloak": null,
+              "vision": null,
+              "mask": null,
+              "lens": null,
+              "scan": null,
+              "heal": null,
+              "parry": {
+                "modifier": 4,
+                "button": 2
+              },
+              "dodge": {
+                "modifier": 4,
+                "button": 1
+              },
+              "interact": null,
+              "trophy": {
+                "modifier": 4,
+                "button": 5
+              },
+              "gearOne": null,
+              "gearTwo": null,
+              "technique": {
+                "modifier": 4,
+                "button": 3
+              },
+              "rotateCamera": {
+                "modifier": 4,
+                "button": 15
+              },
+              "zoom": {
+                "modifier": 4,
+                "button": 12
+              },
+              "map": null,
+              "field": null,
+              "squad": null,
+              "callShip": null,
+              "acceptDuel": null,
+              "selfDestruct": null,
+              "pause": null
+            },
+            "radial": {
+              "open": {
+                "modifier": 4,
+                "button": 8
+              },
+              "entries": [
+                {
+                  "action": "map"
+                },
+                {
+                  "action": "field"
+                },
+                {
+                  "action": "squad"
+                },
+                {
+                  "action": "callShip"
+                },
+                {
+                  "action": "acceptDuel"
+                },
+                {
+                  "action": "selfDestruct"
+                }
+              ]
+            }
+          }
+        },
+        "onboarding": {
+          "version": 1,
+          "guided": {
+            "status": "active",
+            "step": 1,
+            "stepSeconds": 13.150000000000233,
+            "nudged": false,
+            "tally": {
+              "islandDiscovered": 4,
+              "islandDiscovered:grayhaven": 1,
+              "islandDiscovered:calder": 1,
+              "alertLost": 7,
+              "radioHeard": 2,
+              "death": 4,
+              "moved": 19.79898987322333,
+              "islandDiscovered:solana": 1,
+              "lairOpened": 1,
+              "contractAccepted": 1,
+              "islandDiscovered:ironhook": 1
+            }
+          },
+          "tipsShown": [
+            "alerte",
+            "non-combattant",
+            "soin",
+            "nuit",
+            "nouvelle-ile"
+          ],
+          "tipCooldown": 30.216666666667223,
+          "faultShown": false,
+          "reverse": {
+            "humain": {
+              "status": "pending",
+              "step": 0,
+              "stepSeconds": 0,
+              "nudged": false,
+              "tally": {}
+            },
+            "yautja": {
+              "status": "pending",
+              "step": 0,
+              "stepSeconds": 0,
+              "nudged": false,
+              "tally": {}
+            }
+          }
+        },
+        "siege": {
+          "stage": 0,
+          "won": false,
+          "relics": [],
+          "caporalTaken": false,
+          "spotted": true
+        }
+      },
+      "restored": {
+        "v": 1,
+        "trials": {
+          "unlocked": [
+            "toits-de-calder",
+            "ruines-de-solana"
+          ],
+          "best": {},
+          "medals": {}
+        },
+        "rivals": {
+          "seed": 48948,
+          "rng": 1184626491,
+          "rivals": [
+            {
+              "id": "ishaan",
+              "island": "nihon",
+              "x": 45948.037625637706,
+              "z": 22319.78780845814,
+              "takes": 0
+            },
+            {
+              "id": "ruuk-taal",
+              "island": "gull-rock",
+              "x": 40865.55723524295,
+              "z": 37199.300770561866,
+              "takes": 0
+            },
+            {
+              "id": "sadhren",
+              "island": "highland",
+              "x": 38018.88928082191,
+              "z": 8250.677004239886,
+              "takes": 0
+            }
+          ]
+        },
+        "settings": {
+          "version": 1,
+          "difficulty": {
+            "id": "normal",
+            "lockedAtCreation": false
+          },
+          "accessibility": {
+            "subtitles": true,
+            "textSize": "normal",
+            "colorMode": "standard",
+            "effects": {
+              "shake": 0,
+              "flashes": 0.25,
+              "blur": 0
+            },
+            "strongOutlines": false,
+            "autoRotateCamera": false,
+            "longWindowsSolo": false
+          },
+          "onboarding": {
+            "guidedHunt": true,
+            "tips": true
+          },
+          "bindings": {
+            "keyboard": {
+              "moveUp": [
+                "KeyW"
+              ],
+              "moveDown": [
+                "KeyS"
+              ],
+              "moveLeft": [
+                "KeyA"
+              ],
+              "moveRight": [
+                "KeyD"
+              ],
+              "run": [
+                "ShiftLeft",
+                "ShiftRight"
+              ],
+              "jump": [
+                "Space"
+              ],
+              "leap": [
+                "KeyB"
+              ],
+              "melee": [
+                "KeyE",
+                "KeyJ"
+              ],
+              "weapon": [
+                "KeyF"
+              ],
+              "aim": [
+                "KeyK"
+              ],
+              "nextWeapon": [
+                "KeyU"
+              ],
+              "cloak": [
+                "KeyC"
+              ],
+              "vision": [
+                "KeyX"
+              ],
+              "mask": [
+                "KeyO"
+              ],
+              "lens": [
+                "KeyL"
+              ],
+              "scan": [
+                "KeyN"
+              ],
+              "heal": [
+                "KeyH"
+              ],
+              "parry": [
+                "KeyP"
+              ],
+              "dodge": [
+                "AltLeft"
+              ],
+              "interact": [
+                "KeyG"
+              ],
+              "trophy": [
+                "KeyT"
+              ],
+              "gearOne": [
+                "Digit9"
+              ],
+              "gearTwo": [
+                "Digit0"
+              ],
+              "technique": [
+                "KeyZ"
+              ],
+              "rotateCamera": [
+                "KeyR"
+              ],
+              "zoom": [
+                "KeyV"
+              ],
+              "map": [
+                "KeyM"
+              ],
+              "field": [
+                "KeyI"
+              ],
+              "squad": [
+                "KeyQ"
+              ],
+              "callShip": [
+                "KeyY"
+              ],
+              "acceptDuel": [
+                "KeyY"
+              ],
+              "selfDestruct": [
+                "Enter"
+              ],
+              "pause": [
+                "Escape"
+              ]
+            },
+            "gamepad": {
+              "moveUp": null,
+              "moveDown": null,
+              "moveLeft": null,
+              "moveRight": null,
+              "run": null,
+              "jump": 0,
+              "leap": 12,
+              "melee": 2,
+              "weapon": 7,
+              "aim": 6,
+              "nextWeapon": 8,
+              "cloak": 3,
+              "vision": 13,
+              "mask": 14,
+              "lens": 15,
+              "scan": 4,
+              "heal": 5,
+              "parry": null,
+              "dodge": null,
+              "interact": 1,
+              "trophy": null,
+              "gearOne": 10,
+              "gearTwo": 11,
+              "technique": null,
+              "rotateCamera": null,
+              "zoom": null,
+              "map": null,
+              "field": null,
+              "squad": null,
+              "callShip": null,
+              "acceptDuel": null,
+              "selfDestruct": null,
+              "pause": 9
+            },
+            "gamepadChords": {
+              "moveUp": null,
+              "moveDown": null,
+              "moveLeft": null,
+              "moveRight": null,
+              "run": {
+                "modifier": 4,
+                "button": 0
+              },
+              "jump": null,
+              "leap": null,
+              "melee": null,
+              "weapon": null,
+              "aim": null,
+              "nextWeapon": null,
+              "cloak": null,
+              "vision": null,
+              "mask": null,
+              "lens": null,
+              "scan": null,
+              "heal": null,
+              "parry": {
+                "modifier": 4,
+                "button": 2
+              },
+              "dodge": {
+                "modifier": 4,
+                "button": 1
+              },
+              "interact": null,
+              "trophy": {
+                "modifier": 4,
+                "button": 5
+              },
+              "gearOne": null,
+              "gearTwo": null,
+              "technique": {
+                "modifier": 4,
+                "button": 3
+              },
+              "rotateCamera": {
+                "modifier": 4,
+                "button": 15
+              },
+              "zoom": {
+                "modifier": 4,
+                "button": 12
+              },
+              "map": null,
+              "field": null,
+              "squad": null,
+              "callShip": null,
+              "acceptDuel": null,
+              "selfDestruct": null,
+              "pause": null
+            },
+            "radial": {
+              "open": {
+                "modifier": 4,
+                "button": 8
+              },
+              "entries": [
+                {
+                  "action": "map"
+                },
+                {
+                  "action": "field"
+                },
+                {
+                  "action": "squad"
+                },
+                {
+                  "action": "callShip"
+                },
+                {
+                  "action": "acceptDuel"
+                },
+                {
+                  "action": "selfDestruct"
+                }
+              ]
+            }
+          }
+        },
+        "onboarding": {
+          "version": 1,
+          "guided": {
+            "status": "active",
+            "step": 1,
+            "stepSeconds": 17.466666666666956,
+            "nudged": false,
+            "tally": {
+              "islandDiscovered": 4,
+              "islandDiscovered:grayhaven": 1,
+              "islandDiscovered:calder": 1,
+              "alertLost": 7,
+              "radioHeard": 2,
+              "death": 4,
+              "moved": 19.79898987322333,
+              "islandDiscovered:solana": 1,
+              "lairOpened": 1,
+              "contractAccepted": 1,
+              "islandDiscovered:ironhook": 1
+            }
+          },
+          "tipsShown": [
+            "alerte",
+            "non-combattant",
+            "soin",
+            "nuit",
+            "nouvelle-ile"
+          ],
+          "tipCooldown": 25.9000000000008,
+          "faultShown": false,
+          "reverse": {
+            "humain": {
+              "status": "pending",
+              "step": 0,
+              "stepSeconds": 0,
+              "nudged": false,
+              "tally": {}
+            },
+            "yautja": {
+              "status": "pending",
+              "step": 0,
+              "stepSeconds": 0,
+              "nudged": false,
+              "tally": {}
+            }
+          }
+        },
+        "siege": {
+          "stage": 0,
+          "won": false,
+          "relics": [],
+          "caporalTaken": false,
+          "spotted": true
+        }
+      }
+    },
+    {
+      "id": "children",
+      "label": "8b. Enfants jamais ciblables",
+      "ok": true,
+      "spawnsSeen": 0,
+      "childSpawns": 0,
+      "targetableChildren": [],
+      "childTargetsInSubjects": []
+    },
+    {
+      "id": "errors",
+      "label": "8a. Aucune erreur de page ni de console",
+      "ok": true,
+      "count": 0
+    }
+  ],
+  "failures": [
+    "trial"
+  ],
+  "captures": [
+    {
+      "file": "01-chargement-bande-hud.png",
+      "sha256": "d9c64e26787d15f28cef1f9516604ec23fa2372995e65d112d891d5038918d06"
+    },
+    {
+      "file": "02-panneau-repaires.png",
+      "sha256": "2070e121cdf4ad6cc4c9a7862861c27a3dde9f91b38b8bf0b3d3bbd2394f77b2"
+    },
+    {
+      "file": "03-panneau-epreuves.png",
+      "sha256": "4e56363decb1e73343fad7efef95f8c75d5d356e790197d673ae0d1dad77b8a1"
+    },
+    {
+      "file": "04-panneau-missions-des-iles.png",
+      "sha256": "6d0123f2e3af81fe836dced52b9287b2fd365e8da451c254bbd28cca1d931f2a"
+    },
+    {
+      "file": "05-panneau-reglages.png",
+      "sha256": "bd37dfe1f0071e9d53390e5426eba0659db7d18d99038086d88431e3cb2d4442"
+    },
+    {
+      "file": "06-panneau-marche-de-mara-a-l-etal.png",
+      "sha256": "f3b00570ba6cc3708e5d67fc2bb400bab77ff7430238de3682a16dde59de50cf"
+    },
+    {
+      "file": "07-accessibilite-texte-grand.png",
+      "sha256": "4a2ba30554477a6b8ca4c6f951bcddcc3d227a8a359a263d8a71d8c1a9e7dace"
+    },
+    {
+      "file": "08-qualite-haute-calder-nuit.png",
+      "sha256": "3b1dfe24a83a1d2f58e4571c1e034616f2ec991004f5a362fef197d6046d0f81"
+    },
+    {
+      "file": "09-qualite-basse-calder-nuit.png",
+      "sha256": "9ed005518cb6df101a2f8bf029b33151b37fe987079dd5c7b5b7f14b18226a21"
+    },
+    {
+      "file": "10-epreuve-chrono-toits-de-calder.png",
+      "sha256": "49725b5526eb9a20aff0908d104b83b9f36567dcef3007f6e9d50add6785afce",
+      "note": "recapturée par une reprise de l’étape trial (même script, --stages trial) : chrono maintenu à l’anneau 0"
+    },
+    {
+      "file": "echec-trial.png",
+      "sha256": "6d0a55e8e302e4c2ed6571372c2d0883301dba43ff04f2a7c1610acab5b7a4b7"
+    },
+    {
+      "file": "12-siege-digue-projecteur-coupe.png",
+      "sha256": "a5c6763c274f1568f42d2a23bfd1c8336edd1efb4d808d48ba58b93c34df7024"
+    },
+    {
+      "file": "13-apres-rechargement-epreuves.png",
+      "sha256": "888da343d11a79eecb1740c59e89a873f719d96f6684720bed3b7b0df11efc29"
+    }
+  ],
+  "perf": {
+    "place": "Calder 4.1, 22 h, temps clair",
+    "seconds": 10,
+    "low": {
+      "frames": 30,
+      "medianMs": 333.3,
+      "p95Ms": 383.3,
+      "fps": 3
+    },
+    "high": {
+      "frames": 31,
+      "medianMs": 316.7,
+      "p95Ms": 383.4,
+      "fps": 3.2
+    },
+    "caveat": "Chromium headless, WebGL via SwiftShader (logiciel), CPU partagé du conteneur : ordres de grandeur relatifs seulement, pas des fps de joueur."
+  },
+  "trialCalder": {
+    "id": "toits-de-calder",
+    "startRing": {
+      "x": 35205,
+      "y": 48,
+      "z": 21957
+    },
+    "hint": "G : commencer l’épreuve « Les toits de Calder » — Du toit de la bourse à la tour Hale, sans toucher la rue.",
+    "ring0": true,
+    "chrono": "Les toits de Calder · 0:00 · anneau 2/8 · or 2:12 · argent 3:02 · bronze 4:08",
+    "ringsUnder": [
+      {
+        "y": 48,
+        "ground": 0,
+        "kind": "rail"
+      },
+      {
+        "y": 52,
+        "ground": 310,
+        "kind": "building"
+      },
+      {
+        "y": 60,
+        "ground": 252,
+        "kind": "building"
+      },
+      {
+        "y": 64,
+        "ground": 0,
+        "kind": "road"
+      },
+      {
+        "y": 72,
+        "ground": 153,
+        "kind": "building"
+      },
+      {
+        "y": 80,
+        "ground": 0,
+        "kind": "road"
+      },
+      {
+        "y": 96,
+        "ground": 108,
+        "kind": "building"
+      },
+      {
+        "y": 110,
+        "ground": 174,
+        "kind": "building"
+      }
+    ],
+    "blocked": [
+      {
+        "i": 1,
+        "ringY": 52,
+        "ground": 310,
+        "kind": "building"
+      },
+      {
+        "i": 2,
+        "ringY": 60,
+        "ground": 252,
+        "kind": "building"
+      },
+      {
+        "i": 4,
+        "ringY": 72,
+        "ground": 153,
+        "kind": "building"
+      },
+      {
+        "i": 6,
+        "ringY": 96,
+        "ground": 108,
+        "kind": "building"
+      },
+      {
+        "i": 7,
+        "ringY": 110,
+        "ground": 174,
+        "kind": "building"
+      }
+    ],
+    "reached": [
+      {
+        "i": 1,
+        "ok": true,
+        "actorY": 310
+      },
+      {
+        "i": 2,
+        "ok": true,
+        "actorY": 252
+      },
+      {
+        "i": 3,
+        "ok": true,
+        "actorY": 57.6
+      },
+      {
+        "i": 4,
+        "ok": true,
+        "actorY": 153
+      },
+      {
+        "i": 5,
+        "ok": true,
+        "actorY": 73.6
+      },
+      {
+        "i": 6,
+        "ok": true,
+        "actorY": 108
+      },
+      {
+        "i": 7,
+        "ok": true,
+        "actorY": 174
+      }
+    ],
+    "run": {
+      "phase": "failed",
+      "trialId": "toits-de-calder",
+      "next": 1,
+      "startedAt": 3843.7500000000477,
+      "seconds": null,
+      "medal": null,
+      "reason": "chute"
+    },
+    "trials": {
+      "unlocked": [
+        "toits-de-calder"
+      ],
+      "best": {},
+      "medals": {}
+    }
+  },
+  "trialSolana": {
+    "id": "ruines-de-solana",
+    "startRing": {
+      "x": 20873,
+      "y": 4,
+      "z": 23965
+    },
+    "hint": "G : commencer l’épreuve « Les ruines antiques » — Des gradins du théâtre aux colonnes du temple, sans poser pied dans l'arène.",
+    "ring0": false,
+    "chrono": "Les ruines antiques · 0:00 · anneau 1/7 · or 1:25 · argent 1:57 · bronze 2:40",
+    "ringsUnder": [
+      {
+        "y": 4,
+        "ground": 78,
+        "kind": "sand"
+      },
+      {
+        "y": 10,
+        "ground": 78,
+        "kind": "sand"
+      },
+      {
+        "y": 16,
+        "ground": 79.5,
+        "kind": "ruin"
+      },
+      {
+        "y": 14,
+        "ground": 82.5,
+        "kind": "ruin"
+      },
+      {
+        "y": 12,
+        "ground": 84,
+        "kind": "ruin"
+      },
+      {
+        "y": 18,
+        "ground": 87,
+        "kind": "savanna"
+      },
+      {
+        "y": 22,
+        "ground": 89,
+        "kind": "road"
+      }
+    ],
+    "blocked": [
+      {
+        "i": 0,
+        "ringY": 4,
+        "ground": 78,
+        "kind": "sand"
+      },
+      {
+        "i": 1,
+        "ringY": 10,
+        "ground": 78,
+        "kind": "sand"
+      },
+      {
+        "i": 2,
+        "ringY": 16,
+        "ground": 79.5,
+        "kind": "ruin"
+      },
+      {
+        "i": 3,
+        "ringY": 14,
+        "ground": 82.5,
+        "kind": "ruin"
+      },
+      {
+        "i": 4,
+        "ringY": 12,
+        "ground": 84,
+        "kind": "ruin"
+      },
+      {
+        "i": 5,
+        "ringY": 18,
+        "ground": 87,
+        "kind": "savanna"
+      },
+      {
+        "i": 6,
+        "ringY": 22,
+        "ground": 89,
+        "kind": "road"
+      }
+    ],
+    "reached": [
+      {
+        "i": 0,
+        "ok": false,
+        "actorY": 78
+      }
+    ],
+    "run": {
+      "phase": "running",
+      "trialId": "ruines-de-solana",
+      "next": 0,
+      "startedAt": null,
+      "seconds": null,
+      "medal": null,
+      "reason": null
+    },
+    "trials": {
+      "unlocked": [
+        "toits-de-calder",
+        "ruines-de-solana"
+      ],
+      "best": {},
+      "medals": {}
+    }
+  },
+  "errors": [],
+  "trialCalderRerun": {
+    "ring0": true,
+    "chrono": "Les toits de Calder · 0:01 · anneau 2/8 · or 2:12 · argent 3:02 · bronze 4:08",
+    "blocked": [
+      {
+        "i": 1,
+        "ringY": 52,
+        "ground": 310,
+        "kind": "building"
+      },
+      {
+        "i": 2,
+        "ringY": 60,
+        "ground": 252,
+        "kind": "building"
+      },
+      {
+        "i": 4,
+        "ringY": 72,
+        "ground": 153,
+        "kind": "building"
+      },
+      {
+        "i": 6,
+        "ringY": 96,
+        "ground": 108,
+        "kind": "building"
+      },
+      {
+        "i": 7,
+        "ringY": 110,
+        "ground": 174,
+        "kind": "building"
+      }
+    ],
+    "run": {
+      "phase": "failed",
+      "trialId": "toits-de-calder",
+      "next": 1,
+      "startedAt": 963.4999999999969,
+      "seconds": null,
+      "medal": null,
+      "reason": "chute"
+    }
+  }
+}
