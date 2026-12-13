@@ -25,13 +25,14 @@ export type IslesStoryValueV2 = string | number | boolean | null | undefined;
  * - `choice`: a choice was made: `boss` or `annex`, and `choice`;
  * - `radio`: the radio spoke of `topic`; `season`: the season `season` opens; `session`: a session starts (`first`);
  * - `cordon`: the ship was turned back from a closed island (`status`: "refused"); `siege`: the siege is at `status`;
+ * - `travel`: the hunter made a journey (by the map) and lands in the zone `zone`;
  * - `time`: nothing but time (the `dt` of the step carries it); `skip`: the player passes a line.
  */
 export interface IslesStoryEventV2 { type: string; [field: string]: IslesStoryValueV2 }
 
 /** Every event type the data may wait for. */
 export const ISLES_STORY_EVENT_TYPES_V2 = ["at", "near", "killed", "hurt", "interact", "destroyed", "escaped", "seen", "damage", "fell",
-  "alert", "flag", "mission", "choice", "radio", "season", "session", "cordon", "siege", "time", "skip"] as const;
+  "alert", "flag", "mission", "choice", "radio", "season", "session", "cordon", "siege", "travel", "time", "skip"] as const;
 
 /**
  * What the data waits for: an event of `type` whose fields equal the ones of the pattern (a list means « one of »). Four
@@ -122,7 +123,7 @@ export function islesStoryAtEventsV2(anchors: Record<string, IslesStoryAnchorV2>
 }
 
 /** Every pattern found anywhere in a piece of data (objects with a string `type` under the keys the story uses for patterns). */
-export function islesStoryPatternsOfV2(data: unknown, keys: readonly string[] = ["until", "trigger", "abandon", "while", "lostOn", "failOn"]): IslesStoryPatternV2[] {
+export function islesStoryPatternsOfV2(data: unknown, keys: readonly string[] = ["until", "trigger", "abandon", "release", "while", "lostOn", "failOn"]): IslesStoryPatternV2[] {
   const found: IslesStoryPatternV2[] = [];
   const visit = (value: unknown, isPattern: boolean) => {
     if (Array.isArray(value)) { for (const item of value) visit(item, isPattern); return; }

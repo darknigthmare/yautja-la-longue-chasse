@@ -596,6 +596,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       // A journey by the map lets go of the vehicle the hunter clung to (he does not ride it across the archipelago).
       if (living) living.riding = null;
       cling = null;
+      // The story hears of the journey: an arrival scene does not follow the hunter to another island (islesStoryScenesV2 `release`).
+      bibleEvents.push({type: "travel", zone: site.id});
       setMapOpen(false);
     };
     // Places below and inside (islesUndergroundV1): their entrances on the surface, and the place the hunter is in.

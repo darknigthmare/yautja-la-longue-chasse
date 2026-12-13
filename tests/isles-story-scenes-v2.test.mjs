@@ -123,6 +123,32 @@ test('I-SC-01 is played in the world: the image, the way to the altar, then the 
   assert.deepEqual(play(fresh(), [{type: 'session', first: false}]).shown, [], 'pas à la deuxième partie');
 });
 
+test('I-SC-01 does not follow the hunter to another island: a journey elsewhere ends it, a journey to Verdant does not', () => {
+  // Waiting for the altar, the hunter goes by the map to Grayhaven: the arrival is played, its lines left unsaid.
+  let {state, shown} = play(fresh(), [{type: 'session', first: true}]);
+  ({state, shown} = play(state, [{type: 'travel', zone: '1N.3'}]));
+  assert.deepEqual(shown.map(event => [event.type, event.released ?? null]), [['sceneEnded', true]]);
+  assert.deepEqual(shown[0].flags, ['islesWelcomed']);
+  assert.equal(S.islesStorySceneStatusV2(state, 'I-SC-01'), 'done');
+  assert.equal(S.islesStorySceneViewV2(rules, state), null, 'plus rien à l’écran');
+  // A journey to Verdant, where the scene sends him, keeps it; at the altar the lines play.
+  ({state, shown} = play(fresh(), [{type: 'session', first: true}]));
+  ({state, shown} = play(state, [{type: 'travel', zone: rules.anchors.autel.zone}]));
+  assert.deepEqual(shown, []);
+  assert.equal(S.islesStorySceneStatusV2(state, 'I-SC-01'), 'playing');
+  // Then leaving Verdant while Sister-of-Stone speaks: the rest is not said across the sea.
+  let out = S.stepIslesStoryScenesV2(rules, state, [{type: 'at', anchor: 'autel', meters: 40}], 0);
+  out = S.stepIslesStoryScenesV2(rules, out.state, [], 2);
+  assert.equal(S.islesStorySceneViewV2(rules, out.state).beat.kind, 'line');
+  out = S.stepIslesStoryScenesV2(rules, out.state, [{type: 'travel', zone: '2.6'}], 0.5);
+  assert.deepEqual(out.events.map(event => event.type), ['sceneEnded']);
+  assert.equal(S.islesStorySceneViewV2(rules, out.state), null);
+  // A scene with no `release` is not touched by a journey.
+  const fight = play(fresh(), [{type: 'mission', mission: 'I-MP-03', status: 'started'}]);
+  assert.equal(S.islesStorySceneStatusV2(fight.state, 'I-SC-04'), 'playing');
+  assert.equal(S.islesStorySceneStatusV2(play(fight.state, [{type: 'travel', zone: '1N.3'}]).state, 'I-SC-04'), 'playing');
+});
+
 test('timed beats follow the clock exactly, and a skip passes one of them', () => {
   const scene = sceneOf('I-SC-07');
   let out = S.stepIslesStoryScenesV2(rules, fresh(), [{type: 'mission', mission: 'I-MP-06', status: 'step', step: 2}], 5);

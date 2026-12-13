@@ -13,6 +13,7 @@
  "scenes": [
   {"id": "I-SC-01", "title": "Arrivée aux Îles", "moment": "première partie", "durationSeconds": 90, "written": true,
    "trigger": {"type": "session", "first": true},
+   "release": {"type": "travel"}, "releaseNote": "un voyage par la carte vers une autre île achève l'arrivée (comptée jouée, sans ses répliques restantes) ; un voyage vers Verdant, où l'objectif l'envoie, ne l'achève pas",
    "beats": [
     {"kind": "image", "text": "Le vaisseau survole l'archipel au lever du jour : le volcan fume, la ville brille, les îles s'étirent vers le nord blanc.", "seconds": 12},
     {"kind": "await", "text": "Rejoindre l'autel de Verdant.", "until": {"type": "at", "anchor": "autel", "withinMeters": 60}},

@@ -9,7 +9,7 @@
  * hunter does (reach the altar, press G) — and ends with its outcome (flags of the world, entries of the codex). One scene
  * plays at a time; the others wait in a queue. Driven by the abstract events of islesStoryEventsV2. Pure and deterministic.
  */
-import {islesStoryFindV2, type IslesStoryAnchorV2, type IslesStoryEventV2, type IslesStoryPatternV2} from "./islesStoryEventsV2";
+import {islesStoryFindV2, islesStoryMatchesV2, type IslesStoryAnchorV2, type IslesStoryEventV2, type IslesStoryPatternV2} from "./islesStoryEventsV2";
 
 /** One beat of a scene. `image` and `line` last `seconds`; `await` lasts until `until` happens (or `timeoutSeconds`). */
 export type IslesStoryBeatV2 =
@@ -37,6 +37,12 @@ export interface IslesStorySceneV2 {
   requires?: IslesStorySceneRequiresV2;
   /** While it plays, this event sends the scene back to waiting (the hunter left): it will play again from its start. */
   abandon?: IslesStoryPatternV2;
+  /**
+   * While it plays, this event ends the scene at once, counted as played (its outcome given, its remaining beats left unsaid):
+   * an arrival does not follow the hunter to another island. A journey into the zone of the anchor its current wait names
+   * (the place it sends him to) does not release it.
+   */
+  release?: IslesStoryPatternV2;
   beats?: IslesStoryBeatV2[];
   /** Field of the triggering event that names the variant played (the three ends of Hale, the six seasons). */
   variantKey?: string;
@@ -75,7 +81,7 @@ export type IslesStorySceneEventV2 =
   | {type: "line"; scene: string; speaker: string; text: string; seconds: number}
   | {type: "objective"; scene: string; text: string}
   | {type: "sceneAbandoned"; scene: string}
-  | {type: "sceneEnded"; scene: string; variant: string | null; flags: string[]; codex: string[]};
+  | {type: "sceneEnded"; scene: string; variant: string | null; flags: string[]; codex: string[]; released?: boolean};
 
 const texts = (value: unknown, limit: number): string[] =>
   Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === "string" && item.length <= 80))].slice(0, limit) : [];
@@ -160,6 +166,17 @@ export function stepIslesStoryScenesV2(rules: IslesStoryScenesRulesV2, state: Is
     const scene = sceneOf(s.active.scene);
     if (!scene) s.active = null;
     else if (scene.abandon && islesStoryFindV2(scene.abandon, events)) { out.push({type: "sceneAbandoned", scene: scene.id}); s.active = null; }
+    else if (scene.release) {
+      const script = islesStorySceneScriptV2(scene, s.active.variant), beat = script.beats[s.active.beat];
+      const sentTo = beat?.kind === "await" && beat.until.type === "at" && typeof beat.until.anchor === "string" ? rules.anchors[beat.until.anchor]?.zone ?? null : null;
+      const leaving = events.find(event => islesStoryMatchesV2(scene.release!, event) && !(sentTo !== null && event.zone === sentTo));
+      if (leaving) {
+        s.done.push(islesStorySceneKeyV2(scene.id, s.active.variant));
+        for (const flag of script.outcome.flags) if (!s.flags.includes(flag)) s.flags.push(flag);
+        out.push({type: "sceneEnded", scene: scene.id, variant: s.active.variant, flags: [...script.outcome.flags], codex: [...script.outcome.codex], released: true});
+        s.active = null;
+      }
+    }
   }
   let left = Math.max(0, dt), skip = events.some(event => event.type === "skip"), started = false;
   for (let guard = 0; guard < 200; guard++) {

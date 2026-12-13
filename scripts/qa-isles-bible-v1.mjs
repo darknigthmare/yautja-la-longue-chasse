@@ -169,12 +169,16 @@ try {
     await page.waitForTimeout(6000);
     const gray = await hook(isles => { const b = isles.bible(); return {contam: b.contam, hud: b.grayHud, gray: {phase: b.gray.phase, mission: b.gray.mission.id, traces: b.gray.traces}}; });
     assert.ok(gray.contam.gauge > 0, 'la jauge monte au point zéro');
+    // The arrival does not follow the hunter here: the journey by the map ended I-SC-01 (islesStoryScenesV2 `release`).
+    const sceneHere = (await bible()).view.scene?.id ?? null;
+    assert.notEqual(sceneHere, 'I-SC-01', 'la scène d’arrivée ne reste pas active à Grayhaven');
+    assert.ok((await bible()).flags.includes('islesWelcomed'));
     const overlapsGray = await hudOverlaps();
     assert.deepEqual(overlapsGray, [], 'rien ne passe sous le panneau gauche');
     const cordon = await page.locator('[data-isles-cordon]').evaluate(el => ({open: el.open, height: el.querySelector('summary').getBoundingClientRect().height}));
     assert.equal(cordon.open, false, 'cordon replié par défaut');
     await shot('05-grayhaven-point-zero');
-    step('Grayhaven : contamination par zone au point zéro', {...gray, cordon});
+    step('Grayhaven : contamination par zone au point zéro', {...gray, cordon, sceneHere});
   }
   if (stages.has('nihon')) {
     // Nihon, the new island east of Calder: its port, then its mountain shrine.
