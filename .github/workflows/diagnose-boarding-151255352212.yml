@@ -1,0 +1,31 @@
+name: Inspect the failed boarding check
+on:
+  push:
+    branches: ['codex/diagnose-boarding-151255352212']
+permissions:
+  actions: read
+jobs:
+  observation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Read only the published docking QA failure diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api /repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16702476414/zip > "$RUNNER_TEMP/qa.zip"
+          python3 - <<'PY'
+          import json, os, zipfile
+          with zipfile.ZipFile(os.environ['RUNNER_TEMP']+'/qa.zip') as z:
+              for path in z.namelist():
+                  if path.endswith('failure-page.txt'):
+                      txt=z.read(path).decode('utf8','replace')
+                      print('VISIBLE',json.dumps(txt[-1600:],ensure_ascii=False))
+                  if path.endswith('report.json'):
+                      doc=json.loads(z.read(path))
+                      if not isinstance(doc,dict) or 'lastScene' not in doc:continue
+                      sc=doc.get('lastScene') or {}
+                      print('FOCUS',json.dumps({k:sc.get(k) for k in ['documentFocused','hidden','focused']},ensure_ascii=False)[:700])
+                      print('ERRORS',json.dumps([str(o.get('message'))[:160] for o in (doc.get('errors') or [])[:5] if isinstance(o,dict)],ensure_ascii=False))
+                      print('ASSETS',json.dumps((doc.get('missingAssets') or [])[:6])[:600])
+          PY
