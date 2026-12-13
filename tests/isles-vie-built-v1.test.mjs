@@ -6,6 +6,7 @@ import test from 'node:test';
 import {build} from 'esbuild';
 
 const bundled = await build({stdin: {contents: `export {islesUndergroundPlacesV1} from "./app/game/isles/islesUndergroundRegistryV1";
+export {islesBuiltSewersTileV1} from "./app/game/isles/islesBuiltSewersV1";
 export {islesBuiltInteriorV1, islesBuiltInteriorIssuesV1} from "./app/game/isles/islesBuiltInteriorsV1";
 export {islesBuiltBuildingV1} from "./app/game/isles/islesBuiltVolumesV1";
 export {createArchipelagoWorldV1} from "./app/game/isles/islesArchipelagoGenV1";
@@ -79,4 +80,25 @@ test('street furniture of a town grid: no lamp in the turn of a junction, lamps 
       assert.ok(['car', 'wreck-car', 'van', 'truck', 'bus', 'school-bus', 'taxi', 'motorbike', 'tractor', 'cart', 'forklift', 'snowmobile', 'cone', 'barrier'].includes(t.prop), id + ' : ' + t.prop + ' sur la chaussée');
   }
   assert.ok(tile === 2);
+});
+
+test('sewers: galleries under the streets of Downtown and Maple Hollow, entered by manholes on the carriageway', async () => {
+  const sewers = await json('islesBuiltSewersV1.json'), places = V.islesUndergroundPlacesV1().list;
+  for (const site of sewers.sites) {
+    const place = places.find(item => item.id === site.id);
+    assert.ok(place && place.layout.type === 'sewer', site.id);
+    assert.ok(place.entrances.length >= 2, site.id + ' a des plaques');
+    // The landing under the first manhole is open; a gallery tile has its channel (a ford) and its walls.
+    const kinds = new Map();
+    for (let v = 0; v < place.size[1]; v++) for (let u = 0; u < place.size[0]; u++) { const t = V.islesBuiltSewersTileV1(place, u, v, 1); if (t) kinds.set(t.kind, (kinds.get(t.kind) ?? 0) + 1); }
+    assert.ok(V.islesBuiltSewersTileV1(place, place.spawn[0], place.spawn[1], 1), site.id + ' : arrivée ouverte');
+    for (const kind of ['road', 'ford', 'wall']) assert.ok(kinds.get(kind) > 20, site.id + ' : ' + kind);
+    // Every manhole opens on a street of the real map.
+    const zone = world.sites.find(item => item.id === site.zone);
+    for (const door of place.entrances) {
+      const [tx, tz] = V.tileAtV1(world.map, zone.x + door.offset[0], zone.z + door.offset[1]);
+      const near = [-1, 0, 1].flatMap(dx => [-1, 0, 1].map(dz => world.tileAt(tx + dx, tz + dz).kind));
+      assert.ok(near.includes('road'), site.id + ' : plaque hors de la rue en ' + door.offset);
+    }
+  }
 });

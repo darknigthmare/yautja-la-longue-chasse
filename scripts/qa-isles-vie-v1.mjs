@@ -218,6 +218,38 @@ async function harbour() {
   await cleanShot('port-01-calder-old-harbor');
 }
 
+/** Dedans : on entre par la porte d'un bâtiment ou par une plaque d'égout (G), on regarde, on ressort. */
+async function inside() {
+  const doors = await hook(isles => isles.entrances());
+  const wanted = option('--places', 'interieur-lycee-hollowpine,interieur-maison-richou,interieur-commissariat-downtown,interieur-marche-old-harbor,egouts-downtown').split(',');
+  const seen = [];
+  for (const id of wanted) {
+    const door = doors.find(item => item.place === id);
+    assert.ok(door, 'entrée de ' + id);
+    await travel(door.x + 3, door.z + 3, 3000);
+    await hook((isles, d) => { isles.place(d.x, d.z); isles.calm(); }, door);
+    const passed = await hook(isles => isles.doorway());
+    await page.waitForTimeout(2500);
+    const where = await hook(isles => ({inside: isles.inside(), actor: isles.actor()}));
+    assert.ok(passed && where.inside?.placeId === id, 'entré dans ' + id);
+    // A few steps in from the door (the front wall hides the doorstep from the camera), then back to the door to go out.
+    const spawn = where.actor;
+    if (!id.startsWith('egouts')) await hook((isles, at) => isles.place(at.x, at.z - 8, at.y), spawn);
+    await hook(isles => { isles.setHour(11); isles.calm(); });
+    await page.waitForTimeout(1200);
+    await cleanShot('dedans-' + id);
+    await hook((isles, at) => isles.place(at.x, at.z, at.y), spawn);
+    // The way out is where one arrived.
+    const out = await hook(isles => isles.doorway());
+    await page.waitForTimeout(1500);
+    const back = await hook(isles => isles.inside());
+    assert.ok(out && !back, 'ressorti de ' + id);
+    seen.push({place: id, label: door.label});
+  }
+  report.metrics.inside = seen;
+  step('entré et ressorti', {places: seen.length});
+}
+
 try {
   await page.goto(base + '/');
   await page.locator('[data-menu-section=modes]').click();
@@ -233,6 +265,7 @@ try {
   if (wants('faune')) await fauna();
   if (wants('ville')) await town();
   if (wants('port')) await harbour();
+  if (wants('dedans')) await inside();
   report.errors = errors;
   assert.deepEqual(errors, [], 'aucune erreur de page');
 } finally {

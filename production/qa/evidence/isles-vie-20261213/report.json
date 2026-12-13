@@ -8,84 +8,55 @@
       "sites": 102
     },
     {
-      "step": "espèces nouvelles rencontrées",
-      "count": 30,
-      "roles": {
-        "adulte": 289,
-        "mère": 72,
-        "jeune": 106
-      }
-    },
-    {
-      "step": "aucun prédateur en chasse rencontré pendant la tournée"
-    },
-    {
-      "step": "pistes laissées par les animaux",
-      "tracks": 9
+      "step": "entré et ressorti",
+      "places": 5
     }
   ],
   "captures": [
     {
-      "file": "faune-01-tallgrass-babouin.png",
-      "sha256": "1dfb9e25b36cd4999b78be3a989e49514b66b92f6adfaa7400d753c0c15f358e"
+      "file": "dedans-interieur-lycee-hollowpine.png",
+      "sha256": "fe170d11fad0d3ee6e4c4079b1f119ae65bed4c11509af7e829bcb9617b87cda"
     },
     {
-      "file": "faune-02-tallgrass-girafe.png",
-      "sha256": "a432a36aa5b5328b2ff97ae17f7d328366575f4474dbbeab02e65d4640d783a0"
+      "file": "dedans-interieur-maison-richou.png",
+      "sha256": "63bafe314945586a64dd059bcf8588b3a5ddd88baca2b70fc039b18b988ed027"
     },
     {
-      "file": "faune-03-tallgrass-souris.png",
-      "sha256": "711e5c6e8bbabc6bcc704b323aa84a42504f870106f913458a48bd2c82ca96f8"
+      "file": "dedans-interieur-commissariat-downtown.png",
+      "sha256": "6144998ba872d9a7265575db59d20e40012d26d5d90ef88b9cdbd5aacd45d8ca"
     },
     {
-      "file": "faune-04-verdant-lezard.png",
-      "sha256": "70215a499a1ce601de169c6b6e7f78d90e7437e8304d5fb1702aad54a4778160"
+      "file": "dedans-interieur-marche-old-harbor.png",
+      "sha256": "d96b5e6105664aee9392c12675362cdb7efa1205429c034119c60675a21b4cc6"
+    },
+    {
+      "file": "dedans-egouts-downtown.png",
+      "sha256": "57a931829f2554bcbf51a872d8cc7f4fb283b2172a2f173c43de2850307ead52"
     }
   ],
   "metrics": {
-    "fauna": {
-      "newSpeciesSeen": [
-        "babouin",
-        "marabout",
-        "souris",
-        "girafe",
-        "mangouste",
-        "mamba-noir",
-        "lezard",
-        "paresseux",
-        "fer-de-lance",
-        "ocelot",
-        "pecari",
-        "geocoucou",
-        "grand-duc",
-        "cochon",
-        "bison",
-        "cheval",
-        "lagopede",
-        "raton-laveur",
-        "lamantin",
-        "cerf-de-virginie",
-        "boeuf-musque",
-        "harfang",
-        "sterne-arctique",
-        "morue",
-        "ibis",
-        "fregate",
-        "roussette",
-        "requin-tigre",
-        "calmar",
-        "poule"
-      ],
-      "roles": {
-        "adulte": 289,
-        "mère": 72,
-        "jeune": 106
+    "inside": [
+      {
+        "place": "interieur-lycee-hollowpine",
+        "label": "Porte · école"
+      },
+      {
+        "place": "interieur-maison-richou",
+        "label": "Porte · maison"
+      },
+      {
+        "place": "interieur-commissariat-downtown",
+        "label": "Porte · poste de police"
+      },
+      {
+        "place": "interieur-marche-old-harbor",
+        "label": "Porte · halle de marché"
+      },
+      {
+        "place": "egouts-downtown",
+        "label": "Plaque d'égout"
       }
-    },
-    "tracks": {
-      "count": 9,
-      "days": 23
-    }
+    ]
   },
   "errors": []
 }

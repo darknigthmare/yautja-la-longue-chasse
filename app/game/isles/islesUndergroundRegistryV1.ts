@@ -9,11 +9,13 @@ import interiors from "../data/islesUndergroundInteriorsV1.json";
 import {islesUndergroundCavesTileV1} from "./islesUndergroundCavesV1";
 import {islesUndergroundInteriorsTileV1} from "./islesUndergroundInteriorsV1";
 import {islesUndergroundMetroTileV1} from "./islesUndergroundMetroV1";
-import type {IslesUndergroundPlaceV1, IslesUndergroundRegistryV1} from "./islesUndergroundV1";
+import type {IslesUndergroundPlaceV1, IslesUndergroundRegistryV1, IslesUndergroundTileFnV1} from "./islesUndergroundV1";
 import builtInteriors from "../data/islesBuiltInteriorsV1.json";
 import builtVolumes from "../data/islesBuiltVolumesV1.json";
 import {islesBuiltInteriorPlaceV1, type IslesBuiltInteriorRulesV1} from "./islesBuiltInteriorsV1";
 import {islesBuiltBuildingV1, type IslesBuiltVolumeRulesV1} from "./islesBuiltVolumesV1";
+import builtSewers from "../data/islesBuiltSewersV1.json";
+import {islesBuiltSewerNetworkV1, islesBuiltSewerPlaceV1, islesBuiltSewersTileV1, type IslesBuiltSewerRulesV1} from "./islesBuiltSewersV1";
 
 /** The buildings one can walk into (islesBuiltInteriorsV1.json `sites`): their volume drawn from the type and the seed,
  * their floors, rooms and stairs from the interiors rules (ISLES-VIE-B). */
@@ -23,11 +25,24 @@ function builtPlaces(): IslesUndergroundPlaceV1[] {
     {id: site.id, label: site.label, island: site.island, zone: site.zone, offset: site.offset}));
 }
 
+/** The sewers one can walk in (islesBuiltSewersV1.json `sites`): galleries under the streets of the zone, entered by
+ * its manholes (ISLES-VIE-B). The streets are in metres from the centre of the zone, so is the network. */
+function sewerPlaces(): IslesUndergroundPlaceV1[] {
+  const rules = builtSewers as unknown as IslesBuiltSewerRulesV1 & {sites?: {id: string; label: string; island: string; zone: string; roads: number[][]}[]};
+  return (rules.sites ?? []).map(site => islesBuiltSewerPlaceV1(rules, islesBuiltSewerNetworkV1(rules,
+    site.roads.map(([x1, z1, x2, z2, width], index) => ({id: site.id + "-" + index, points: [[x1, z1], [x2, z2]] as [number, number][], width}))),
+  {id: site.id, label: site.label, island: site.island, zone: site.zone, zoneCentre: {x: 0, z: 0}}));
+}
+
+/** Tiles of a place of kind "interior": the sewers have their own generator, the rest the interiors one. */
+const interiorTile: IslesUndergroundTileFnV1 = (place, u, v, seed) =>
+  place.layout?.type === "sewer" ? islesBuiltSewersTileV1(place, u, v, seed) : islesUndergroundInteriorsTileV1(place, u, v, seed);
+
 /** Every place, in a fixed order (caves, metro, interiors, then the buildings one walks into), with the generator of each kind. */
 export function islesUndergroundPlacesV1(): {list: IslesUndergroundPlaceV1[]; slotTiles: number; perRow: number; generators: IslesUndergroundRegistryV1["generators"]} {
-  const list = [...[caves.places, metro.places, interiors.places].flat() as unknown as IslesUndergroundPlaceV1[], ...builtPlaces()];
+  const list = [...[caves.places, metro.places, interiors.places].flat() as unknown as IslesUndergroundPlaceV1[], ...builtPlaces(), ...sewerPlaces()];
   return {list, slotTiles: config.slotTiles, perRow: config.perRow,
-    generators: {cave: islesUndergroundCavesTileV1, lava: islesUndergroundCavesTileV1, metro: islesUndergroundMetroTileV1, interior: islesUndergroundInteriorsTileV1}};
+    generators: {cave: islesUndergroundCavesTileV1, lava: islesUndergroundCavesTileV1, metro: islesUndergroundMetroTileV1, interior: interiorTile}};
 }
 
 /** Metres within which G enters by an entrance, or goes out at the way back. */
