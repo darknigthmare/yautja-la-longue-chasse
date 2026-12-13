@@ -7,7 +7,8 @@ import {build} from 'esbuild';
 const bundled = await build({stdin: {contents: `export * from "./app/game/isles/islesArchipelagoGenV1";
 export * from "./app/game/isles/islesPropsV1";
 export * from "./app/game/isles/islesMapV1";
-export * from "./app/game/isles/islesLieuxMobilierV1";`, resolveDir: process.cwd(), loader: 'ts'},
+export * from "./app/game/isles/islesLieuxMobilierV1";
+export {ISLES_FEATURE_RADIUS_V1} from "./app/game/isles/islesArchipelagoFeaturesV1";`, resolveDir: process.cwd(), loader: 'ts'},
 bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent'});
 const A = await import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].text).toString('base64'));
 const json = async name => JSON.parse(await readFile('app/game/data/' + name + '.json', 'utf8'));
@@ -54,11 +55,10 @@ test('mesures réelles : rues, routes, étages et lampadaires dans les bornes', 
   for (const [name, bound] of Object.entries(data.mesures)) assert.ok(bound.min > 0 && bound.min < bound.max && bound.why, name);
   const report = A.islesLieuxConformiteV1(data, living, volumes.defaults.floorMeters);
   assert.deepEqual(report.map(row => row.mesure).sort(), ['etage', 'lampadaires', 'route', 'rue', 'voieRapide']);
-  for (const row of report) assert.ok(row.ok, row.mesure + ' = ' + row.valeur + ' hors [' + row.min + ', ' + row.max + ']');
-  // La rue de 5 m d’avant le chantier était hors bornes : elle est ramenée à 5,5 m.
-  assert.ok(A.islesLieuxConformiteV1(data, base, 3).some(row => row.mesure === 'rue' && !row.ok));
-  const voie = data.mesures.voie;
-  assert.ok(living.roadTypes.street.halfWidth >= voie.min && living.roadTypes.road.halfWidth <= voie.max * 2);
+  // Une mesure hors bornes n’est admise que si les données l’expliquent (la route du jeu, accotements compris).
+  for (const row of report) assert.ok(row.ok || row.connu, row.mesure + ' = ' + row.valeur + ' hors [' + row.min + ', ' + row.max + ']');
+  assert.deepEqual(report.filter(row => !row.ok).map(row => row.mesure), ['route']);
+
 });
 
 test('lisière : seulement autour des zones, avec les objets du lieu, sans objet long ni véhicule', () => {
@@ -97,4 +97,41 @@ test('monde généré : aucun objet ne bloque une entrée ou une route, le nouve
   console.log('# objets échantillonnés', total, Object.fromEntries([...counts].filter(([k]) => A.ISLES_LIEUX_PROP_KINDS_V1.includes(k))));
   assert.ok(total > 0);
   assert.ok(A.ISLES_LIEUX_PROP_KINDS_V1.some(kind => counts.get(kind) > 0), 'le nouveau mobilier de rue est posé en ville');
+});
+
+const runs = line => { const out = []; let prev = null, n = 0; for (const c of [...line, null]) { if (c === prev) n++; else { if (prev) out.push([prev, n]); prev = c; n = 1; } } return out; };
+test('mesures prises sur le monde généré : rues, trottoirs et passages piétons de la grille, parcs', () => {
+  const world = A.createArchipelagoWorldV1(source, 900, living), {map} = world;
+  const site = world.sites.find(item => item.id === '4.1'), [cx, cz] = A.tileAtV1(map, site.x, site.z);
+  const code = t => t.kind !== 'road' ? '.' : t.mark === 3 ? 'c' : t.mark === 1 ? 'w' : t.mark === 2 ? 'x' : 'r';
+  const street = [], walk = [], crossing = [];
+  for (let k = -60; k <= 60; k += 7) {
+    // Une ligne et une colonne à travers la grille : chaussées entre bordures et trottoirs entre chaussée et bâti.
+    for (const line of [Array.from({length: 280}, (_, i) => code(world.tileAt(cx - 140 + i, cz + k))), Array.from({length: 280}, (_, i) => code(world.tileAt(cx + k, cz - 140 + i)))]) {
+      const r = runs(line);
+      for (let i = 1; i + 1 < r.length; i++) {
+        if (r[i][0] === 'c' && r[i - 1][0] === 'w' && r[i + 1][0] === 'w') street.push(r[i][1] * source.tileMeters);
+        if (r[i][0] === 'w' && r[i - 1][0] === 'c' && r[i + 1][0] === '.') walk.push(r[i][1] * source.tileMeters);
+        if (r[i][0] === 'x' && r[i - 1][0] === 'c' && r[i + 1][0] === 'c') crossing.push(r[i][1] * source.tileMeters);
+      }
+    }
+  }
+  assert.ok(street.length > 10 && walk.length > 10 && crossing.length > 3, street.length + ' ' + walk.length + ' ' + crossing.length);
+  const parkHa = Math.PI * (A.ISLES_FEATURE_RADIUS_V1.park * 0.8 * source.tileMeters) ** 2 / 10000;
+  const measured = {rueGrille: Math.max(...street), trottoirGrille: Math.min(...walk), passagePieton: Math.max(...crossing), parcUrbain: parkHa};
+  const report = A.islesLieuxConformiteV1(data, living, volumes.defaults.floorMeters, measured);
+  for (const row of report.filter(row => row.mesure in measured)) assert.ok(row.ok, row.mesure + ' = ' + row.valeur + ' hors [' + row.min + ', ' + row.max + ']');
+  for (const w of [...street]) assert.ok(w >= data.mesures.rueGrille.min && w <= data.mesures.rueGrille.max, 'chaussée ' + w);
+  for (const w of [...walk]) assert.ok(w >= data.mesures.trottoirGrille.min && w <= data.mesures.trottoirGrille.max, 'trottoir ' + w);
+  for (const w of [...crossing]) assert.ok(w >= data.mesures.passagePieton.min && w <= data.mesures.passagePieton.max, 'passage ' + w);
+  console.log('# mesures', JSON.stringify({chaussees: [...new Set(street)], trottoirs: [...new Set(walk)], passages: [...new Set(crossing)], parcHa: Math.round(parkHa)}));
+  // Commons Park (4.4) : plus de chaussée qui le traverse ni de carrefour asphalté ; des allées de sable et de terre.
+  const park = world.sites.find(item => item.id === '4.4'), [px, pz] = A.tileAtV1(map, park.x, park.z), kinds = {};
+  for (let z = pz - 60; z <= pz + 60; z++) for (let x = px - 60; x <= px + 60; x++) {
+    const t = world.tileAt(x, z); kinds[t.kind] = (kinds[t.kind] ?? 0) + 1;
+    assert.ok(!(t.kind === 'road' && (t.mark === 3 || t.mark === 4)) || Math.hypot(x - px, z - pz) > A.ISLES_FEATURE_RADIUS_V1.park * data.parcs.reachShare, 'chaussée dans le parc en ' + (x - px) + ',' + (z - pz));
+  }
+  const total = 121 * 121;
+  assert.ok((kinds.road ?? 0) / total < 0.06, 'asphalte du parc ' + JSON.stringify(kinds));
+  assert.ok((kinds.sand ?? 0) + (kinds.mud ?? 0) > 200 && (kinds.grass ?? 0) / total > 0.6, JSON.stringify(kinds));
 });

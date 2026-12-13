@@ -11,7 +11,7 @@ import {islesUndergroundAtV1, islesUndergroundBandTilesV1, islesUndergroundTileV
 import {islesTerrainStratumMixV1, type IslesTerrainBeltV1, type IslesTerrainFloraRulesV1} from "./islesTerrainFloraV1";
 import {islesTerrainFarmPatternV1, islesTerrainParcelAtV1, islesTerrainParcelsV1, type IslesTerrainFarmPlanV1, type IslesTerrainFarmRulesV1} from "./islesTerrainFarmlandV1";
 import {ISLES_CAR_PARK_ROWS_V1 as CAR_PARK_ROWS, ISLES_PROP_GROUND_V1, ISLES_STORED_PROP_KINDS_V1, islesPropAtV1, islesPropIndexV1, type IslesLaneSpotV1, type IslesPaveV1, type IslesPropKindV1, type IslesPropRulesV1} from "./islesPropsV1";
-import {islesLieuxLisierePropV1} from "./islesLieuxMobilierV1";
+import {islesLieuxLisierePropV1, type IslesLieuxParkPathsV1} from "./islesLieuxMobilierV1";
 
 /** Paint of a street tile, as the scene colours it: 1 pavement, 2 pedestrian crossing, 3 asphalt carriageway of a paved place, 4 carriageway left in the colour of the road (a village lane); the corner of a junction is pavement.
  * 5 is the marked car park of a town (props `carParkStamps`, ISLES-VIE-B). Any other road tile of a place without a mark is its paved yard: a fairground, a quay. */
@@ -53,6 +53,8 @@ export interface IslesLivingSourceV1 {
   floraBelts?: IslesTerrainFloraRulesV1;
   /** Field systems of the farm zones (`farmland` of islesTerrainNatureV1.json, ISLES-VIE-B): lanes, hedges, walls, crops. */
   farmland?: IslesTerrainFarmRulesV1;
+  /** Roads that end at a park become its allées inside it (islesLieuxMobilierV1.json `parcs`, ISLES-LIEUX-MOBILIER). */
+  parkPaths?: IslesLieuxParkPathsV1;
 }
 
 export interface IslesArchipelagoWorldV1 {
@@ -83,7 +85,9 @@ interface Shape {
 interface Anchor { x: number; z: number; r: number; hold: number; cos: number; sin: number; zone: IslesArchipelagoZoneV1; shape?: Shape; alt?: number }
 interface RoadNode { x: number; z: number; zone?: string; anchor?: Anchor }
 interface Road {
-  a: RoadNode; b: RoadNode; len: number; amp: number; half: number; surface: IslesTileKindV1; ford: boolean; phase: number;
+  a: RoadNode; b: RoadNode; len: number; amp: number; half: number;
+  /** Tiles from each end that are an allée of a park, not a carriageway. */
+  pathA: number; pathB: number; surface: IslesTileKindV1; ford: boolean; phase: number;
   minX: number; minZ: number; maxX: number; maxZ: number; ha?: number; hb?: number;
 }
 
@@ -203,6 +207,8 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     const anchors = list.flatMap(shape => shape.anchors.map(anchor => ({x: anchor.x, z: anchor.z, zone: anchor.zone.id, anchor})));
     return anchors.length ? anchors : list.map(shape => ({x: shape.cx, z: shape.cz}));
   };
+  /** Tiles of a road, from its end at this node, inside a park: an allée there (ISLES-LIEUX-MOBILIER). */
+  const parkPathOf = (node: RoadNode): number => node.anchor && living?.parkPaths?.stamps.includes(node.anchor.zone.stamp) ? node.anchor.r * living.parkPaths.reachShare : 0;
   const addRoad = (a: RoadNode, b: RoadNode, type: string, straight = false): Road | null => {
     const len = Math.hypot(b.x - a.x, b.z - a.z);
     if (len < 8) return null;
@@ -210,7 +216,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     const known = roadKeys.get(key) ?? roadKeys.get(back);
     if (known) return known;
     const {halfWidth, surface} = typeOf(type), amp = straight ? 0 : Math.min(90, len * 0.08), pad = amp + halfWidth + ROAD_SHOULDER + 2;
-    const road: Road = {a, b, len, amp, half: halfWidth, surface: (surface === "rail" ? "rail" : surface === "mud" || surface === "ford" ? "mud" : "road"), ford: type === "ford",
+    const road: Road = {a, b, len, amp, half: halfWidth, pathA: parkPathOf(a), pathB: parkPathOf(b), surface: (surface === "rail" ? "rail" : surface === "mud" || surface === "ford" ? "mud" : "road"), ford: type === "ford",
       // The bend comes from the two ends alone: a zone added on one island does not move the roads of the others.
       phase: (hash2(Math.round(a.x) + Math.round(b.x), Math.round(a.z) + Math.round(b.z), seed + 263) * 1000 + Math.abs(Math.round(a.x - b.x)) * 0.013) % 1000,
       minX: Math.min(a.x, b.x) - pad, minZ: Math.min(a.z, b.z) - pad, maxX: Math.max(a.x, b.x) + pad, maxZ: Math.max(a.z, b.z) + pad};
@@ -269,17 +275,26 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
   /** Nearest road at a tile: distance to its edge in tiles (0 or less on the road, 99 beyond the shoulder), with its
    * height there and its surface. */
   const near = {edge: 99, height: 0, surface: "road" as IslesTileKindV1, ford: false, along: 0, side: 1};
+  /** Centres and reaches of the parks, where every road is an allée (ISLES-LIEUX-MOBILIER), built at the first call. */
+  let parkReaches: [number, number, number][] | null = null;
+  const inParkAt = (x: number, z: number): boolean => {
+    if (!living?.parkPaths) return false;
+    parkReaches ??= shapes.flatMap(shape => shape.anchors.filter(a => living.parkPaths!.stamps.includes(a.zone.stamp)).map(a => [a.x, a.z, a.r * living.parkPaths!.reachShare] as [number, number, number]));
+    return parkReaches.some(([px, pz, r]) => Math.abs(x - px) < r && Math.abs(z - pz) < r && Math.hypot(x - px, z - pz) < r);
+  };
   const roadNear = (x: number, z: number): number => {
     near.edge = 99;
+    const inPark = inParkAt(x, z);
     for (const road of roads) {
       if (x < road.minX || x > road.maxX || z < road.minZ || z > road.maxZ) continue;
       const dx = (road.b.x - road.a.x) / road.len, dz = (road.b.z - road.a.z) / road.len, t = ((x - road.a.x) * dx + (z - road.a.z) * dz) / road.len;
       if (t < 0 || t > 1) continue;
-      const across = (x - road.a.x) * dz - (z - road.a.z) * dx - bendOf(road, t), edge = Math.abs(across) - road.half;
+      const fromA = t * road.len, allee = road.surface !== "rail" && (inPark || fromA < road.pathA || road.len - fromA < road.pathB);
+      const across = (x - road.a.x) * dz - (z - road.a.z) * dx - bendOf(road, t), edge = Math.abs(across) - (allee ? living!.parkPaths!.halfTiles : road.half);
       // Rails keep their bed where a road runs over them: the train never leaves its track.
       if ((edge < near.edge || (edge <= 0 && road.surface === "rail" && near.surface !== "rail")) && edge <= ROAD_SHOULDER && !(near.edge <= 0 && near.surface === "rail")) {
         if (road.ha === undefined) { road.ha = road.a.anchor ? altitudeOf(road.a.anchor) : 0; road.hb = road.b.anchor ? altitudeOf(road.b.anchor) : 0; }
-        near.edge = edge; near.ford = road.ford; near.surface = road.surface;
+        near.edge = edge; near.ford = road.ford; near.surface = allee ? living!.parkPaths!.surface as IslesTileKindV1 : road.surface;
         // Where the tile stands along the road and on which side: lamp posts keep one line and a steady step.
         near.along = t * road.len; near.side = across < 0 ? -1 : 1;
         // A road climbs at a steady grade between its two ends, in half-metre steps a walker takes without climbing.
@@ -600,7 +615,7 @@ export function createArchipelagoWorldV1(source: IslesArchipelagoSourceV1, cache
     const t = compute(tx, tz);
     const shape = last.shape as Shape | null, pave = t.kind === "road" ? last.pave as IslesPaveV1 | undefined : undefined;
     // A road of the network is a carriageway too (mark 4): what stands beside it turns to it.
-    const marked = pave ? {...t, mark: PAVE_MARK[pave]} : t.kind === "road" && (last.lane || last.edge <= 0) ? {...t, mark: (last.lane && last.asphalt ? 3 : 4) as IslesTileMarkV1} : t;
+    const marked = pave ? {...t, mark: PAVE_MARK[pave]} : t.kind === "road" && (last.lane || (last.edge <= 0 && !inParkAt(tx, tz))) ? {...t, mark: (last.lane && last.asphalt ? 3 : 4) as IslesTileMarkV1} : t;
     // A prop the ground itself carries (the fences of the fields) is kept as it is.
     if (!living?.props || !shape || !ISLES_PROP_GROUND_V1.has(t.kind) || t.height !== t.base || (t as {prop?: string}).prop) return marked;
     const stamp = zoneStampAt(shape, tx, tz);

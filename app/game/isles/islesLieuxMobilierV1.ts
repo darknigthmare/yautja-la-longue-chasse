@@ -27,14 +27,20 @@ export interface IslesLieuxLisiereV1 {
 export interface IslesLieuxMobilierV1 {
   tileMeters: number;
   mesures: Record<string, IslesLieuxMesureV1>;
-  /** Least half-width of the carriageway of a road type, in metres. */
+  /** Least half-width of the carriageway of a road type, in tiles (as `roadTypes`). */
   routes: Record<string, number>;
+  /** Measures of the game knowingly out of the real bounds, with the reason. */
+  ecartsConnus: Record<string, string>;
+  /** Roads that end at a park become its allées inside it. */
+  parcs: {stamps: string[]; reachShare: number; halfWidthMeters: number; surface: string};
   nouveaux: {/** Appended to the pavement furniture of the places that have no `walk` list of their own. */ walkCommon: IslesPropKindV1[]; kerbOnly: IslesPropKindV1[]; toRoad: IslesPropKindV1[]; toWater: IslesPropKindV1[]; spacingTiles: Record<string, number>};
   ajouts: Record<string, {zone?: IslesPropKindV1[]; road?: IslesPropKindV1[]; walk?: IslesPropKindV1[]}>;
   lisiere: IslesLieuxLisiereV1;
 }
 /** What `islesLieuxLivingV1` reads and changes of the living world. */
 interface LivingPartV1 { props?: IslesPropRulesV1; roadTypes?: Record<string, {halfWidth: number}> }
+/** The allées of the parks as the generator reads them (`parkPaths` of the living world). */
+export interface IslesLieuxParkPathsV1 { stamps: string[]; reachShare: number; halfTiles: number; surface: string }
 
 /**
  * The living world with the places of the data laid over it (a copy; the source is left untouched). Furniture is
@@ -56,7 +62,8 @@ export function islesLieuxLivingV1<T>(living: T, data: IslesLieuxMobilierV1): T 
   if (props.facing) props.facing = {...props.facing, toRoad: [...props.facing.toRoad, ...data.nouveaux.toRoad], toWater: [...props.facing.toWater, ...data.nouveaux.toWater]};
   const roadTypes = source.roadTypes && Object.fromEntries(Object.entries(source.roadTypes).map(([name, type]) =>
     [name, data.routes[name] !== undefined && type.halfWidth < data.routes[name] ? {...type, halfWidth: data.routes[name]} : type]));
-  return {...living, props, ...(roadTypes ? {roadTypes} : {})} as T;
+  const parkPaths: IslesLieuxParkPathsV1 = {stamps: data.parcs.stamps, reachShare: data.parcs.reachShare, halfTiles: data.parcs.halfWidthMeters / data.tileMeters, surface: data.parcs.surface};
+  return {...living, props, parkPaths, ...(roadTypes ? {roadTypes} : {})} as T;
 }
 
 function hash(x: number, z: number, seed: number): number {
@@ -79,22 +86,25 @@ export function islesLieuxLisierePropV1(fringe: IslesLieuxLisiereV1 | undefined,
 }
 
 /** One measure of the generators against its real bounds. */
-export interface IslesLieuxEcartV1 { mesure: string; valeur: number; min: number; max: number; ok: boolean }
+export interface IslesLieuxEcartV1 { mesure: string; valeur: number; min: number; max: number; ok: boolean; connu?: string }
 /**
- * The measures of the generators (carriageways from the half-widths of the road types, storey height of the built
- * volumes, step of the lamp posts) set against the real bounds of the data.
+ * The measures of the generators (carriageways from the half-widths of the road types, in tiles, storey height of the
+ * built volumes, step of the lamp posts, and any measure taken on the generated world in `measured`) set against the
+ * real bounds of the data. A measure out of bounds that the data knows carries its reason in `connu`.
  */
-export function islesLieuxConformiteV1(data: IslesLieuxMobilierV1, living: LivingPartV1, floorMeters: number): IslesLieuxEcartV1[] {
+export function islesLieuxConformiteV1(data: IslesLieuxMobilierV1, living: LivingPartV1, floorMeters: number, measured: Record<string, number> = {}): IslesLieuxEcartV1[] {
   const out: IslesLieuxEcartV1[] = [];
   const check = (mesure: string, valeur: number) => {
     const bound = data.mesures[mesure];
-    if (bound) out.push({mesure, valeur, min: bound.min, max: bound.max, ok: valeur >= bound.min && valeur <= bound.max});
+    if (bound) out.push({mesure, valeur, min: bound.min, max: bound.max, ok: valeur >= bound.min && valeur <= bound.max,
+      ...(data.ecartsConnus?.[mesure] ? {connu: data.ecartsConnus[mesure]} : {})});
   };
   const road = (name: string) => living.roadTypes?.[name]?.halfWidth;
   for (const [name, mesure] of [["street", "rue"], ["road", "route"], ["highway", "voieRapide"]] as const) {
-    const half = road(name); if (half !== undefined) check(mesure, half * 2);
+    const half = road(name); if (half !== undefined) check(mesure, half * 2 * data.tileMeters);
   }
   check("etage", floorMeters);
   if (living.props) check("lampadaires", living.props.lampEvery * data.tileMeters);
+  for (const [mesure, valeur] of Object.entries(measured)) check(mesure, valeur);
   return out;
 }

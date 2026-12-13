@@ -1,93 +1,476 @@
 {
-  "note": "Lieux et mobilier des Isles (islesLieuxMobilierV1.ts ; story ISLES-LIEUX-MOBILIER, 13 décembre 2026). `mesures` : bornes réelles, en mètres (ou m²), contre lesquelles les générateurs sont vérifiés et, pour les rues, ramenés ; `routes` : demi-largeur minimale des chaussées par type de route ; `ajouts` : mobilier ajouté aux listes de chaque type de lieu (islesLivingWorldV1.json, props.stamps), seulement aux listes déjà présentes (un lieu sans liste `walk` prend le mobilier commun des trottoirs, complété par `nouveaux.walkCommon`) ; `nouveaux` : réglages des objets créés par ce chantier ; `lisiere` : objets semés dans la bande sauvage qui borde une zone, pour adoucir la transition ville/forêt, quai/ville. Tuiles de 2 m.",
+  "note": "Lieux et mobilier des Isles (islesLieuxMobilierV1.ts ; story ISLES-LIEUX-MOBILIER, 13 décembre 2026). `mesures` : bornes réelles, en mètres (ou m²), contre lesquelles les générateurs sont vérifiés et, pour les rues, ramenés ; `routes` : demi-largeur minimale des chaussées par type de route, en tuiles comme `roadTypes` (vide : les largeurs actuelles sont gardées) ; `ecartsConnus` : mesures du jeu hors bornes réelles, assumées et expliquées ; `parcs` : les routes qui aboutissent à un parc y deviennent des allées ; `ajouts` : mobilier ajouté aux listes de chaque type de lieu (islesLivingWorldV1.json, props.stamps), seulement aux listes déjà présentes (un lieu sans liste `walk` prend le mobilier commun des trottoirs, complété par `nouveaux.walkCommon`) ; `nouveaux` : réglages des objets créés par ce chantier ; `lisiere` : objets semés dans la bande sauvage qui borde une zone, pour adoucir la transition ville/forêt, quai/ville. Tuiles de 2 m.",
   "tileMeters": 2,
   "mesures": {
-    "voie": {"min": 2.75, "max": 3.5, "why": "largeur d'une voie de circulation urbaine (2,75 à 3,5 m selon la vitesse)"},
-    "rue": {"min": 5.5, "max": 7.5, "why": "chaussée d'une rue à double sens : deux voies de 2,75 à 3,5 m"},
-    "route": {"min": 6, "max": 8, "why": "route bidirectionnelle hors agglomération"},
-    "voieRapide": {"min": 12, "max": 16, "why": "deux fois deux voies de 3,5 m, terre-plein compris"},
-    "trottoir": {"min": 1.8, "max": 4.5, "why": "1,40 m de cheminement libre minimum, 1,80 à 4,5 m en centre-ville"},
-    "etage": {"min": 2.7, "max": 3.3, "why": "hauteur d'étage d'un logement ou d'un bureau, dalle comprise"},
-    "lampadaires": {"min": 25, "max": 35, "why": "espacement des mâts d'éclairage le long d'une rue"},
-    "parcQuartier": {"min": 2000, "max": 40000, "why": "square ou parc de quartier : 0,2 à 4 ha"},
-    "passagePieton": {"min": 2, "max": 6, "why": "largeur d'un passage piéton (2,5 m usuels, 4 à 6 m en centre-ville)"}
+    "voie": {
+      "min": 2.75,
+      "max": 3.5,
+      "why": "largeur d'une voie de circulation urbaine (2,75 à 3,5 m selon la vitesse)"
+    },
+    "rue": {
+      "min": 9,
+      "max": 12,
+      "why": "chaussée de rue avec stationnement des deux côtés : deux voies de 2,75 à 3 m et deux bandes de 2 à 2,5 m"
+    },
+    "route": {
+      "min": 6,
+      "max": 8,
+      "why": "route bidirectionnelle hors agglomération"
+    },
+    "voieRapide": {
+      "min": 20,
+      "max": 30,
+      "why": "deux fois deux voies de 3,5 m, bandes d'arrêt et terre-plein central"
+    },
+    "etage": {
+      "min": 2.7,
+      "max": 3.3,
+      "why": "hauteur d'étage d'un logement ou d'un bureau, dalle comprise"
+    },
+    "lampadaires": {
+      "min": 25,
+      "max": 35,
+      "why": "espacement des mâts d'éclairage le long d'une rue"
+    },
+    "parcQuartier": {
+      "min": 2000,
+      "max": 40000,
+      "why": "square ou parc de quartier : 0,2 à 4 ha"
+    },
+    "passagePieton": {
+      "min": 2,
+      "max": 6,
+      "why": "largeur de la bande peinte d'un passage piéton, mesurée le long de la rue (2 à 6 m)"
+    },
+    "rueGrille": {
+      "min": 9,
+      "max": 20,
+      "why": "chaussée entre bordures d'une grille de centre-ville, stationnement compris ; avenue jusqu'à 2×2 voies et stationnement"
+    },
+    "allee": {
+      "min": 2,
+      "max": 5,
+      "why": "allée piétonne d'un parc (3 m usuels, passage d'un véhicule d'entretien)"
+    },
+    "parcUrbain": {
+      "min": 5,
+      "max": 150,
+      "why": "grand parc urbain en hectares, aire dans sa promenade (Boston Common 20 ha, Hyde Park 142 ha)"
+    },
+    "trottoirGrille": {
+      "min": 1.8,
+      "max": 4.5,
+      "why": "trottoir d'une grille de ville : 1,40 m libre minimum, 1,80 à 4,5 m en centre-ville"
+    }
   },
-  "routes": {"street": 2.75, "road": 3, "highway": 6},
+  "routes": {},
   "nouveaux": {
-    "walkCommon": ["manhole", "recycling-bin"],
-    "kerbOnly": ["manhole", "bike-rack", "ev-charger", "recycling-bin"],
-    "toRoad": ["ev-charger", "recycling-bin", "metro-entrance"],
-    "toWater": ["lifeguard-tower"],
-    "spacingTiles": {"metro-entrance": 100, "lifeguard-tower": 40, "ev-charger": 20, "recycling-bin": 50, "manhole": 15, "bike-rack": 25}
+    "walkCommon": [
+      "manhole",
+      "recycling-bin"
+    ],
+    "kerbOnly": [
+      "manhole",
+      "bike-rack",
+      "ev-charger",
+      "recycling-bin"
+    ],
+    "toRoad": [
+      "ev-charger",
+      "recycling-bin",
+      "metro-entrance"
+    ],
+    "toWater": [
+      "lifeguard-tower"
+    ],
+    "spacingTiles": {
+      "metro-entrance": 100,
+      "lifeguard-tower": 40,
+      "ev-charger": 20,
+      "recycling-bin": 50,
+      "manhole": 15,
+      "bike-rack": 25
+    }
   },
   "ajouts": {
-    "city": {"walk": ["manhole", "manhole", "metro-entrance", "bike-rack", "recycling-bin", "ev-charger"], "zone": ["bike-rack"]},
-    "town": {"walk": ["manhole", "bike-rack", "recycling-bin"], "zone": ["fountain", "market-stall"]},
-    "suburb": {"zone": ["playground"]},
-    "school": {"zone": ["bike-rack"]},
-    "park": {"zone": ["kiosk", "picnic-table", "bike-rack"]},
-    "beach": {"zone": ["lifeguard-tower", "picnic-table", "playground"]},
-    "harbor": {"zone": ["market-stall"]},
-    "marina": {"zone": ["kiosk", "flagpole"]},
-    "pier": {"zone": ["buoy", "flagpole"]},
-    "port": {"zone": ["dumpster"]},
-    "mall": {"zone": ["dumpster", "flagpole"]},
-    "parking": {"zone": ["ev-charger", "cone", "tire-stack"]},
-    "airport": {"zone": ["container"]},
-    "waterpark": {"zone": ["flagpole", "lifeguard-tower"]},
-    "lake": {"zone": ["deckchair"]},
-    "zoo": {"zone": ["picnic-table", "playground", "fountain"]},
-    "farm": {"zone": ["trellis", "barrel", "tank", "flower-bed"]},
-    "ranch": {"zone": ["barrel", "tank", "scarecrow"]},
-    "village": {"zone": ["hay", "trough"]},
-    "manor": {"zone": ["well", "trellis"]},
-    "croft": {"zone": ["rock-pile"]},
-    "camp": {"zone": ["canoe"]},
-    "lodge": {"zone": ["trap", "barrel", "canoe"]},
-    "sawmill": {"zone": ["fallen-log", "dumpster"]},
-    "construction": {"zone": ["container"]},
-    "dig": {"zone": ["pallet"]},
-    "fair": {"zone": ["cable-reel"]},
-    "geothermal": {"zone": ["barrel", "cable-reel"]},
-    "lighthouse": {"zone": ["antenna", "tank"]},
-    "military-base": {"zone": ["container", "cone"]},
-    "motel": {"zone": ["dumpster", "deckchair"]},
-    "observatory": {"zone": ["tank"]},
-    "polar-station": {"zone": ["container"]},
-    "prison": {"zone": ["goal"]},
-    "pyramid": {"zone": ["amphora"]},
-    "quarantine-wall": {"zone": ["container"]},
-    "racetrack": {"zone": ["barrel"]},
-    "refinery": {"zone": ["container"]},
-    "stilt-village": {"zone": ["crate-stack"]},
-    "wreck": {"zone": ["net-rack", "campfire", "tent"]},
-    "church": {"zone": ["statue"]},
-    "argos-camp": {"zone": ["tank", "barrier"]},
-    "airfield": {"zone": ["tire-stack"]},
-    "fire-tower": {"zone": ["antenna"]}
+    "city": {
+      "walk": [
+        "manhole",
+        "manhole",
+        "metro-entrance",
+        "bike-rack",
+        "recycling-bin",
+        "ev-charger"
+      ],
+      "zone": [
+        "bike-rack"
+      ]
+    },
+    "town": {
+      "walk": [
+        "manhole",
+        "bike-rack",
+        "recycling-bin"
+      ],
+      "zone": [
+        "fountain",
+        "market-stall"
+      ]
+    },
+    "suburb": {
+      "zone": [
+        "playground"
+      ]
+    },
+    "school": {
+      "zone": [
+        "bike-rack"
+      ]
+    },
+    "park": {
+      "zone": [
+        "kiosk",
+        "picnic-table",
+        "bike-rack"
+      ]
+    },
+    "beach": {
+      "zone": [
+        "lifeguard-tower",
+        "picnic-table",
+        "playground"
+      ]
+    },
+    "harbor": {
+      "zone": [
+        "market-stall"
+      ]
+    },
+    "marina": {
+      "zone": [
+        "kiosk",
+        "flagpole"
+      ]
+    },
+    "pier": {
+      "zone": [
+        "buoy",
+        "flagpole"
+      ]
+    },
+    "port": {
+      "zone": [
+        "dumpster"
+      ]
+    },
+    "mall": {
+      "zone": [
+        "dumpster",
+        "flagpole"
+      ]
+    },
+    "parking": {
+      "zone": [
+        "ev-charger",
+        "cone",
+        "tire-stack"
+      ]
+    },
+    "airport": {
+      "zone": [
+        "container"
+      ]
+    },
+    "waterpark": {
+      "zone": [
+        "flagpole",
+        "lifeguard-tower"
+      ]
+    },
+    "lake": {
+      "zone": [
+        "deckchair"
+      ]
+    },
+    "zoo": {
+      "zone": [
+        "picnic-table",
+        "playground",
+        "fountain"
+      ]
+    },
+    "farm": {
+      "zone": [
+        "trellis",
+        "barrel",
+        "tank",
+        "flower-bed"
+      ]
+    },
+    "ranch": {
+      "zone": [
+        "barrel",
+        "tank",
+        "scarecrow"
+      ]
+    },
+    "village": {
+      "zone": [
+        "hay",
+        "trough"
+      ]
+    },
+    "manor": {
+      "zone": [
+        "well",
+        "trellis"
+      ]
+    },
+    "croft": {
+      "zone": [
+        "rock-pile"
+      ]
+    },
+    "camp": {
+      "zone": [
+        "canoe"
+      ]
+    },
+    "lodge": {
+      "zone": [
+        "trap",
+        "barrel",
+        "canoe"
+      ]
+    },
+    "sawmill": {
+      "zone": [
+        "fallen-log",
+        "dumpster"
+      ]
+    },
+    "construction": {
+      "zone": [
+        "container"
+      ]
+    },
+    "dig": {
+      "zone": [
+        "pallet"
+      ]
+    },
+    "fair": {
+      "zone": [
+        "cable-reel"
+      ]
+    },
+    "geothermal": {
+      "zone": [
+        "barrel",
+        "cable-reel"
+      ]
+    },
+    "lighthouse": {
+      "zone": [
+        "antenna",
+        "tank"
+      ]
+    },
+    "military-base": {
+      "zone": [
+        "container",
+        "cone"
+      ]
+    },
+    "motel": {
+      "zone": [
+        "dumpster",
+        "deckchair"
+      ]
+    },
+    "observatory": {
+      "zone": [
+        "tank"
+      ]
+    },
+    "polar-station": {
+      "zone": [
+        "container"
+      ]
+    },
+    "prison": {
+      "zone": [
+        "goal"
+      ]
+    },
+    "pyramid": {
+      "zone": [
+        "amphora"
+      ]
+    },
+    "quarantine-wall": {
+      "zone": [
+        "container"
+      ]
+    },
+    "racetrack": {
+      "zone": [
+        "barrel"
+      ]
+    },
+    "refinery": {
+      "zone": [
+        "container"
+      ]
+    },
+    "stilt-village": {
+      "zone": [
+        "crate-stack"
+      ]
+    },
+    "wreck": {
+      "zone": [
+        "net-rack",
+        "campfire",
+        "tent"
+      ]
+    },
+    "church": {
+      "zone": [
+        "statue"
+      ]
+    },
+    "argos-camp": {
+      "zone": [
+        "tank",
+        "barrier"
+      ]
+    },
+    "airfield": {
+      "zone": [
+        "tire-stack"
+      ]
+    },
+    "fire-tower": {
+      "zone": [
+        "antenna"
+      ]
+    }
   },
   "lisiere": {
     "bandTiles": 5,
     "density": 0.05,
     "byStamp": {
-      "city": ["street-tree", "hedge", "bench", "bin", "sign"],
-      "town": ["street-tree", "hedge", "bench", "flower-bed", "bin"],
-      "suburb": ["hedge", "street-tree", "bench", "mailbox"],
-      "school": ["hedge", "bench", "sign"],
-      "park": ["hedge", "bench", "flower-bed", "street-tree"],
-      "port": ["bollard", "crate-stack", "pallet", "barrel"],
-      "harbor": ["bollard", "crate-stack", "net-rack", "barrel"],
-      "marina": ["bollard", "buoy", "net-rack"],
-      "pier": ["bollard", "crate-stack", "buoy"],
-      "industrial": ["cable-reel", "pallet", "barrel", "tire-stack", "sign"],
-      "refinery": ["cable-reel", "barrel", "sign"],
-      "construction": ["cone", "pallet", "cable-reel"],
-      "farm": ["hay", "trough", "logs"],
-      "ranch": ["hay", "trough", "logs"],
-      "croft": ["rock-pile", "hay"],
-      "village": ["logs", "hay", "bench"],
-      "beach": ["umbrella", "deckchair"]
+      "city": [
+        "street-tree",
+        "hedge",
+        "bench",
+        "bin",
+        "sign"
+      ],
+      "town": [
+        "street-tree",
+        "hedge",
+        "bench",
+        "flower-bed",
+        "bin"
+      ],
+      "suburb": [
+        "hedge",
+        "street-tree",
+        "bench",
+        "mailbox"
+      ],
+      "school": [
+        "hedge",
+        "bench",
+        "sign"
+      ],
+      "park": [
+        "hedge",
+        "bench",
+        "flower-bed",
+        "street-tree"
+      ],
+      "port": [
+        "bollard",
+        "crate-stack",
+        "pallet",
+        "barrel"
+      ],
+      "harbor": [
+        "bollard",
+        "crate-stack",
+        "net-rack",
+        "barrel"
+      ],
+      "marina": [
+        "bollard",
+        "buoy",
+        "net-rack"
+      ],
+      "pier": [
+        "bollard",
+        "crate-stack",
+        "buoy"
+      ],
+      "industrial": [
+        "cable-reel",
+        "pallet",
+        "barrel",
+        "tire-stack",
+        "sign"
+      ],
+      "refinery": [
+        "cable-reel",
+        "barrel",
+        "sign"
+      ],
+      "construction": [
+        "cone",
+        "pallet",
+        "cable-reel"
+      ],
+      "farm": [
+        "hay",
+        "trough",
+        "logs"
+      ],
+      "ranch": [
+        "hay",
+        "trough",
+        "logs"
+      ],
+      "croft": [
+        "rock-pile",
+        "hay"
+      ],
+      "village": [
+        "logs",
+        "hay",
+        "bench"
+      ],
+      "beach": [
+        "umbrella",
+        "deckchair"
+      ]
     },
-    "fallback": ["sign", "rock-pile", "logs"]
+    "fallback": [
+      "sign",
+      "rock-pile",
+      "logs"
+    ]
+  },
+  "ecartsConnus": {
+    "route": "chaussée de 14 m (demi-largeur 3,5 tuiles) contre 6 à 8 m réels : la route du jeu inclut ses accotements et doit laisser croiser les véhicules du trafic ; la réduire touche tout le réseau et le trafic, hors de ce chantier."
+  },
+  "parcs": {
+    "stamps": [
+      "park"
+    ],
+    "reachShare": 1,
+    "halfWidthMeters": 1.5,
+    "surface": "mud",
+    "why": "une route qui aboutit au centre d'un parc s'y arrête à sa lisière : au-delà, une allée en terre battue de 3 m (Commons Park 4.4 était un carrefour asphalté de 50 m)."
   }
 }
