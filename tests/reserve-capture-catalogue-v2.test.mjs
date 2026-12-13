@@ -40,13 +40,13 @@ test('all reviewed native families have unique, stable Reserve profile identitie
     [source, profiles.filter(profile => profile.source === source).length]));
   assert.deepEqual(counts, { 'hunt-ecology-v8': 207, 'hunt-legacy-v7': 30, 'hunt-base': 7,
     'homeworld-life-v229': 135, 'homeworld-hunt-v242': 40,
-    'isles-fauna-v1': 162, 'isles-people-v1': 62, 'isles-verdant-v1': 10, 'isles-named-v1': 15,
+    'isles-fauna-v1': 162, 'isles-people-v1': 63, 'isles-verdant-v1': 10, 'isles-named-v1': 15,
     'war-unit-v6': 30, 'war-fauna-v239': 1, 'legacy-reserve-v66': 160, 'legacy-reserve-generic-v2': 4,
     'amengi-native-v1': 20 });
-  assert.equal(profiles.length, 883);
+  assert.equal(profiles.length, 884);
   assert.deepEqual(Object.fromEntries(['eligible', 'requires-combat-proof', 'excluded'].map(eligibility =>
     [eligibility, profiles.filter(profile => profile.eligibility === eligibility).length])),
-  { eligible: 601, 'requires-combat-proof': 6, excluded: 276 });
+  { eligible: 601, 'requires-combat-proof': 6, excluded: 277 });
   const selectable = profiles.filter(profile => ['eligible', 'requires-combat-proof'].includes(profile.eligibility));
   assert.equal(selectable.length, 607);
   assert.deepEqual(Object.fromEntries(['animal', 'flora', 'human', 'synthetic', 'yautja', 'alien'].map(bodyKind =>
@@ -100,7 +100,7 @@ test('all 162 Isles animal types (77 of the living world, 85 of the ecosystem) r
 
 test('Isles civilian, named and quest actors stay closed while authored armed generics and fauna remain eligible', () => {
   const living = nativeJson('islesLivingWorldV1.json');
-  assert.equal(Object.keys(living.people.types).length, 62);
+  assert.equal(Object.keys(living.people.types).length, 63);
   for (const [id, native] of Object.entries(living.people.types)) {
     const profile = lookup('isles-people-v1', id);
     assert.equal(profile.sourcePhysical.maxHealth, native.health);

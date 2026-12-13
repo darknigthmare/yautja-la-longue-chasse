@@ -446,7 +446,8 @@
    "marin": {"label": "marin", "armed": false, "health": 60, "speed": 3.4},
    "villageois": {"label": "villageois", "armed": false, "health": 60, "speed": 3.4},
    "chercheur": {"label": "chercheur", "armed": false, "health": 60, "speed": 3.4},
-   "lyceen": {"label": "lycéen", "armed": false, "health": 60, "speed": 3.8},
+   "lyceen": {"label": "lycéen", "armed": false, "health": 60, "speed": 3.8, "child": true},
+   "enfant": {"label": "enfant", "armed": false, "health": 60, "speed": 3, "child": true},
    "forain": {"label": "forain", "armed": false, "health": 60, "speed": 3.4},
    "randonneur": {"label": "randonneur", "armed": false, "health": 60, "speed": 3.4},
    "sans-abri": {"label": "sans-abri", "armed": false, "health": 60, "speed": 3},
@@ -540,7 +541,7 @@
     "perCell": 0.7
    },
    "village": {
-    "day": {"villageois": 4, "facteur": 1, "commercant": 1},
+    "day": {"villageois": 4, "facteur": 1, "commercant": 1, "enfant": 1},
     "night": {"villageois": 1},
     "perCell": 0.6
    },
@@ -580,7 +581,7 @@
     "perCell": 0.8
    },
    "waterpark": {
-    "day": {"touriste": 5, "vigile": 1, "maitre-nageur": 1},
+    "day": {"touriste": 5, "vigile": 1, "maitre-nageur": 1, "enfant": 3},
     "night": {"vigile": 1},
     "perCell": 0.7
    },
@@ -620,12 +621,12 @@
     "perCell": 0.7
    },
    "beach": {
-    "day": {"touriste": 5, "policier": 1, "surfeur": 2, "maitre-nageur": 1},
+    "day": {"touriste": 5, "policier": 1, "surfeur": 2, "maitre-nageur": 1, "enfant": 2},
     "night": {},
     "perCell": 0.7
    },
    "park": {
-    "day": {"citadin": 3, "policier": 1, "joggeur": 2, "jardinier": 1, "musicien": 1},
+    "day": {"citadin": 3, "policier": 1, "joggeur": 2, "jardinier": 1, "musicien": 1, "enfant": 2},
     "night": {"sans-abri": 1},
     "perCell": 0.5
    },

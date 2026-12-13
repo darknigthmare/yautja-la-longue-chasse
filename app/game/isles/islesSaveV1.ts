@@ -3,6 +3,7 @@
 
 import {altarCodexEntry, altarFragments} from "./islesAltarFragmentsV211.ts";
 import {migrateIslesViePopulationV1, type IslesViePopulationSaveV1} from "./islesVieFaunaV1";
+import {migrateIslesVieResidentsV1, type IslesVieResidentsSaveV1} from "./islesVieResidentsV1";
 import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "./islesFieldcraftV268";
 import {ISLES_BIOMASK_UNAVAILABLE_V1, normalizeIslesBiomasksV1} from "./islesBiomaskV1";
 
@@ -78,6 +79,8 @@ export interface IslesProfileV1 {
   /** Populations of the ecosystem of the archipelago (islesVieFaunaV1): absent from the profiles written before them,
    * the balance of every island is then used. */
   ecosystemV1?: IslesViePopulationSaveV1;
+  /** What each island knows of the hunter and the residents dead by him (islesVieResidentsV1): absent from older profiles. */
+  residentsV1?: IslesVieResidentsSaveV1;
 }
 
 /** What the profile keeps of the cordon. */
@@ -161,6 +164,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     for (const [key, state] of Object.entries(value.missions as Record<string, unknown>)) if (state === "done" && key.length <= 40) missions[key] = "done";
   }
   const ecosystem = migrateIslesViePopulationV1(value.ecosystemV1);
+  const residents = migrateIslesVieResidentsV1(value.residentsV1);
   const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
   const biomasks=normalizeIslesBiomasksV1(value.biomasksV1);
   return {
@@ -182,6 +186,7 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     ...(archipelagoHunt ? {archipelagoHunt} : {}),
     ...(cordon ? {cordon} : {}),
     ...(ecosystem ? {ecosystemV1: ecosystem} : {}),
+    ...(residents ? {residentsV1: residents} : {}),
   };
 }
 

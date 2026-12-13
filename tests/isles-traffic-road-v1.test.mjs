@@ -72,10 +72,10 @@ test('graph: one lane each way on the right of the street, stop lines before the
     assert.ok(e.stopLine < e.length && e.stopLine > e.entry, e.id);
     assert.equal(graph.edges[e.reverse].reverse, e.index);
     for (const c of e.crossings) assert.ok(c.line < c.at - CROSS && c.line >= 0, e.id);
-    // The same right as islesTransportV1: x + cos(yaw), z - sin(yaw).
+    // The right of a driver, y up, as islesTransportV1 keeps it: x - cos(yaw), z + sin(yaw) (keepSide -1 of the data).
     const yaw = Math.atan2(e.dx, e.dz), kerb = R.islesTrafficKerbPointV1(graph, e.id, 50);
     const dx = kerb.x - (e.ax + e.dx * 50), dz = kerb.z - (e.az + e.dz * 50);
-    assert.ok(Math.abs(dx - Math.cos(yaw) * e.width / 2) < 1e-9 && Math.abs(dz + Math.sin(yaw) * e.width / 2) < 1e-9, e.id);
+    assert.ok(Math.abs(dx + Math.cos(yaw) * e.width / 2) < 1e-9 && Math.abs(dz - Math.sin(yaw) * e.width / 2) < 1e-9, e.id);
   }
   for (const p of graph.places) {
     const e = graph.edges[p.edge];
@@ -83,7 +83,7 @@ test('graph: one lane each way on the right of the street, stop lines before the
     for (const c of e.crossings) assert.ok(Math.abs(c.at - p.at) >= CROSS + calm.parking.noParkingNearCrossingMeters, p.id);
   }
   // A mirrored side puts every kerb on the other hand.
-  const mirrored = compile(source, {...calm, keepSide: -1}), e = graph.edges[0], m = mirrored.edges[0];
+  const mirrored = compile(source, {...calm, keepSide: -calm.keepSide}), e = graph.edges[0], m = mirrored.edges[0];
   assert.ok(Math.abs(R.islesTrafficKerbPointV1(graph, e.id, 50).z + R.islesTrafficKerbPointV1(mirrored, m.id, 50).z - 2 * e.az) < 1e-9);
   assert.throws(() => compile({nodes: [{id: 'a', x: 0, z: 0}], segments: [{id: 's', a: 'a', b: 'z'}]}), /carrefours/);
 });

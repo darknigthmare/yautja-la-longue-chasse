@@ -109,6 +109,79 @@ async function fauna() {
   step('pistes laissées par les animaux', {tracks: vie.tracks});
 }
 
+/** Ville : les voitures de Calder roulent à droite (vérifié sur l'écran), les feux, les habitants nommés, les bateaux. */
+async function town() {
+  // Une petite ville aux immeubles bas (Calder 4.1 a des tours qui cachent la rue), puis Calder pour les chiffres.
+  const small = size.sites.find(item => item.stamp === 'town') ?? site('4.1');
+  await travel(small.x, small.z, 4000);
+  await hook(isles => isles.setHour(17));
+  await hook(isles => { isles.calm(); isles.advance(25); });
+  await page.waitForTimeout(800);
+  let road = await hook(isles => isles.road());
+  step('fenêtre de rues lue autour du chasseur', {site: small.id, segments: road.segments, oblique: road.oblique, vehicles: road.vehicles.length, signals: road.signals.length});
+  assert.ok(road.segments > 0 && road.vehicles.length > 0, 'des voitures en ville');
+  // Sur l'écran : pour deux voitures qui se croisent dans la même rue, celle d'en face passe à gauche de chacune.
+  let pairs = 0, right = 0, best = null;
+  for (let attempt = 0; attempt < 12 && pairs < 3; attempt++) {
+    const moving = road.vehicles.filter(v => v.speed > 1 && !v.parked);
+    for (const a of moving) for (const b of moving) {
+      if (a.id >= b.id || Math.cos(a.yaw - b.yaw) > -0.95) continue;
+      const ax = Math.sin(a.yaw), az = Math.cos(a.yaw), along = (b.x - a.x) * ax + (b.z - a.z) * az, across = Math.abs((b.x - a.x) * az - (b.z - a.z) * ax);
+      if (across > 9 || across < 1.5 || Math.abs(along) > 30) continue;
+      // Le chasseur se pose sur le trottoir, à côté de la paire, pour qu'elle soit dans le champ.
+      await hook((isles, v) => { isles.place(v.x - Math.cos(v.yaw) * 5, v.z + Math.sin(v.yaw) * 5); isles.calm(); }, a);
+      await page.waitForTimeout(250);
+      const screen = await hook((isles, arg) => [isles.project(arg.a.x, arg.a.y + 0.8, arg.a.z), isles.project(arg.a.x + Math.sin(arg.a.yaw) * 3, arg.a.y + 0.8, arg.a.z + Math.cos(arg.a.yaw) * 3),
+        isles.project(arg.b.x, arg.b.y + 0.8, arg.b.z)], {a, b});
+      if (!screen.every(point => point.visible)) continue;
+      const fx = screen[1].x - screen[0].x, fy = screen[1].y - screen[0].y, ox = screen[2].x - screen[0].x, oy = screen[2].y - screen[0].y;
+      pairs++; if (ox * -fy + oy * fx < 0) right++; // l'autre à gauche à l'écran (y vers le bas) : on roule à droite
+      if (!best) { best = {a, b}; await cleanShot('ville-01-' + small.id + '-circulation'); }
+      break;
+    }
+    if (pairs >= 3) break;
+    await hook(isles => isles.advance(4));
+    road = await hook(isles => isles.road());
+  }
+  if (!best) { const v = road.vehicles[0]; await hook((isles, at) => { isles.place(at.x - Math.cos(at.yaw) * 5, at.z + Math.sin(at.yaw) * 5); isles.calm(); }, v); await page.waitForTimeout(600); await cleanShot('ville-01-' + small.id + '-circulation'); }
+  report.metrics.road = {pairs, keepRight: right, segments: road.segments, oblique: road.oblique, vehicles: road.vehicles.length, signals: road.signals.length,
+    lights: road.signals.reduce((count, head) => ({...count, [head.light]: (count[head.light] ?? 0) + 1}), {})};
+  step('sens de circulation à l’écran', {paires: pairs, adroite: right});
+  if (pairs) assert.equal(right, pairs, 'chaque voiture croise l’autre sur sa gauche');
+  // Calder : la grande grille, ses feux et ses routes en biais, le soir.
+  const downtown = site('4.1');
+  await travel(downtown.x, downtown.z, 4000);
+  await hook(isles => { isles.calm(); isles.advance(25); });
+  road = await hook(isles => isles.road());
+  report.metrics.calder = {segments: road.segments, oblique: road.oblique, vehicles: road.vehicles.length, signals: road.signals.length,
+    lights: road.signals.reduce((count, head) => ({...count, [head.light]: (count[head.light] ?? 0) + 1}), {}), bound: road.residents, lines: road.lines};
+  step('Calder', report.metrics.calder);
+  await hook(isles => isles.calm());
+  await page.waitForTimeout(400);
+  await shot('ville-02-calder-hud-habitants');
+  report.metrics.calderLog = await hook(isles => isles.living().log);
+}
+
+/** Port : les bateaux du port de Calder (4.2) à l'heure de la pêche. */
+async function harbour() {
+  const port = site('4.2');
+  await travel(port.x, port.z, 4000);
+  await hook(isles => { isles.setHour(9); isles.calm(); isles.advance(5); });
+  await page.waitForTimeout(600);
+  const road = await hook(isles => isles.road());
+  report.metrics.boats = road.boats.length;
+  step('bateaux à moins de 6 km du port', {boats: road.boats.length, ids: road.boats.map(boat => boat.id)});
+  assert.ok(road.boats.length > 0, 'des bateaux autour du port de Calder');
+  // Le chasseur va au quai, à côté du premier bateau.
+  const boat = road.boats[0];
+  await travel(boat.x + 18, boat.z + 18, 3000);
+  await hook((isles, b) => { isles.place(b.x + 6, b.z + 6); isles.calm(); }, boat);
+  await page.waitForTimeout(1500);
+  const seen = await hook((isles, b) => ({actor: isles.actor(), boat: b, screen: isles.project(b.x, 0.5, b.z), stats: isles.stats()}), boat);
+  step('bateau à l’écran', {boat: boat.id, kind: boat.kind, x: Math.round(boat.x), z: Math.round(boat.z), screen: seen.screen});
+  await cleanShot('port-01-calder-old-harbor');
+}
+
 try {
   await page.goto(base + '/');
   await page.locator('[data-menu-section=modes]').click();
@@ -120,6 +193,8 @@ try {
   size = await hook(isles => isles.archipelago());
   step('archipel ouvert', {sites: size.sites.length});
   if (wants('faune')) await fauna();
+  if (wants('ville')) await town();
+  if (wants('port')) await harbour();
   report.errors = errors;
   assert.deepEqual(errors, [], 'aucune erreur de page');
 } finally {

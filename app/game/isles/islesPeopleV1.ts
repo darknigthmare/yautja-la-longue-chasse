@@ -43,6 +43,13 @@ export interface IslesPeopleTypeV1 {
    * `followMeters` of the master and runs after one who walks away; when the master fights or searches, it runs to where
    * the master last saw the hunter. Without a master, it keeps to its own place. */
   follows?: string[]; followRadius?: number; followMeters?: number;
+  /** A child or a pupil (`lyceen`, `enfant`): never a target, never wounded, never a host (owner's limit, answer 12). */
+  child?: boolean;
+}
+
+/** Whether a person of this type is a child the code protects: no damage, no aim, no honour, no fault to collect. */
+export function islesPeopleChildV1(rules: {types: Record<string, IslesPeopleTypeV1 | undefined>}, type: string): boolean {
+  return !!rules.types[type]?.child;
 }
 
 /** Who rides one kind of transport (or one line): the driver, and the most passengers of each type by half of the day. */
@@ -971,6 +978,8 @@ export function damageIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopl
   {state: IslesPeopleStateV1; killed: boolean; honor: number; fault: boolean; type: string | null; label: string | null} {
   const target = state.people.find(person => person.id === personId);
   if (!target || target.dead) return {state, killed: false, honor: 0, fault: false, type: target?.type ?? null, label: target?.label ?? null};
+  // A child is never wounded, whatever reaches it.
+  if (islesPeopleChildV1(rules, target.type)) return {state, killed: false, honor: 0, fault: false, type: target.type, label: target.label};
   const t = tuningOf(rules), health = Math.max(0, target.health - Math.max(0, amount)), killed = health <= 0;
   if (!killed) {
     const hit: IslesPersonV1 = {...target, health, struck: true};

@@ -85,6 +85,12 @@ import ecosystemJson from "./data/islesEcosystemV1.json";
 import {createIslesVieFaunaV1, createIslesVieRulesV1, exportIslesViePopulationV1, islesVieFaunaRulesV1, islesVieFormPartsV1, islesVieKillV1, islesVieLabelV1, islesVieMemberV1,
   islesVieNearestTrackV1, stepIslesVieFaunaV1} from "./isles/islesVieFaunaV1";
 import type {IslesEcosystemDataV1, IslesEcosystemLivingV1} from "./isles/islesEcosystemV1";
+import trafficVieJson from "./data/islesTrafficV1.json";
+import residentsVieJson from "./data/islesResidentsV1.json";
+import {createIslesVieRoadV1, createIslesVieSeaV1, islesVieBoatsV1, islesVieRoadSignalsV1, islesVieRoadViewV1, stepIslesVieRoadV1, type IslesVieRoadRulesV1} from "./isles/islesVieTrafficV1";
+import type {IslesSeaRulesV1, IslesSeaV1} from "./isles/islesTrafficSeaV1";
+import {createIslesVieResidentsV1, exportIslesVieResidentsV1, islesVieBindV1, islesVieCardV1, islesVieChildWitnessV1, islesVieNotorietyTextV1, islesVieOutfitV1,
+  islesViePeopleRulesV1, islesVieResidentDiedV1, islesVieServicesTextV1, islesVieSitesV1, islesVieWitnessV1, stepIslesVieResidentsV1, type IslesVieResidentsDataV1} from "./isles/islesVieResidentsV1";
 import {createIslesLookCacheV1, type IslesLivingLookRulesV1} from "./isles/islesLivingLookV1";
 import {islesLightningAtV1, islesWeatherAtV1, islesWeatherStopsV1, type IslesWeatherRulesV1, type IslesWeatherV1} from "./isles/islesWeatherV1";
 import {clearDeliveredIslesBossSpoilsV1, openExpiredIslesBossSpoilsV1, registerIslesBossSpoilKillsV1, rememberIslesBossSpoilV1, restoreIslesBossSpoilsV1, visibleIslesBossSpoilsV1} from "./isles/islesBossSpoilsV1";
@@ -164,6 +170,13 @@ const reversePeople = livingJson.people as unknown as IslesPeopleRulesV1;
 // The ecosystem of the archipelago (islesVieFaunaV1): 162 species, their populations, families and tracks; their looks too.
 const vieRules = createIslesVieRulesV1(livingJson as unknown as IslesEcosystemLivingV1, ecosystemJson as unknown as IslesEcosystemDataV1, livingLookJson as IslesLivingLookRulesV1);
 const livingLooks = createIslesLookCacheV1(vieRules.look);
+// Road traffic of the streets around the hunter, boats at sea, residents and what each island knows (islesVieTrafficV1, islesVieResidentsV1).
+const vieRoadRules = trafficVieJson.road as unknown as IslesVieRoadRulesV1;
+const vieSeaRules = trafficVieJson.sea as unknown as IslesSeaRulesV1;
+const vieResidents = residentsVieJson as unknown as IslesVieResidentsDataV1;
+/** Colours of the private cars, by the hash of their id. */
+const VIE_CAR_COLORS = ["#b8bcc2", "#2c3440", "#8a1f22", "#e8e6e0", "#1f4f7a", "#5a5f48", "#c9a227", "#3d3d3d"];
+const VIE_LIGHT_COLORS: Record<string, string> = {vert: "#3ee06a", orange: "#ffb02e", rouge: "#ff3b30"};
 const freeRules = freeRulesJson as unknown as FreeHuntRulesV1;
 const defaultFreeRulesV1 = freeRules;
 // Helicopter variants, traffic by hour, night and the mode's sounds (app/game/data/islesAmbientV1.json, decisions of 6 December 2026).
@@ -296,7 +309,9 @@ interface HudV1 {
     hunt: (IslesHuntViewV1 & {boardName: string; bountyMeters: number | null; canRead: boolean}) | null;
     animals: number; people: number; alert: number; carried: number; kept: number; taking: number | null; trophyHere: boolean; honor: number; reputation: number; saved: string; health: number; log: string[];
     /** The nearest track read in words (islesVieFaunaV1), when the hunter stands on one. */
-    track?: string | null};
+    track?: string | null;
+    /** The scan of the nearest resident, the shops of the zone and what the island knows of the hunter (islesVieResidentsV1). */
+    vieLines?: string[]};
 }
 
 declare global {
@@ -613,7 +628,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       }
       return {mission: createIslesMissionStateV1(), events: [] as IslesActiveEventV1[], eventsKey: "", forcedEvents: {} as Record<string, number>, eventPeopleRules: peopleRules, network, vehicles: [] as IslesVehicleV1[], delays: {} as Record<string, IslesVehicleDelayV1>, reacting: {} as Record<string, string>, riding: null as string | null, weather: null as IslesWeatherV1 | null,
         bossDefeated: [] as string[], bossChoice: null as string | null, boss: null as IslesBossStateV1 | null,
-        heat: createIslesHeatV1((bossesJson as unknown as IslesBossesRulesV1).heat), fauna: createIslesFaunaV1(seed), vie: createIslesVieFaunaV1(vieRules), trackText: null as string | null, people: createIslesPeopleV1(seed), trophies: createIslesTrophyStateV1(), honor: 0, health: armor.maxHealth, hurtAt: -99, plasmaAt: -99, deadFor: 0, log: [] as string[]};
+        heat: createIslesHeatV1((bossesJson as unknown as IslesBossesRulesV1).heat), fauna: createIslesFaunaV1(seed), vie: createIslesVieFaunaV1(vieRules), trackText: null as string | null,
+        road: createIslesVieRoadV1(), sea: null as IslesSeaV1 | null, residents: createIslesVieResidentsV1(), bindAt: -99, childSeen: new Set<string>(),
+        vieLines: [] as string[], people: createIslesPeopleV1(seed), trophies: createIslesTrophyStateV1(), honor: 0, health: armor.maxHealth, hurtAt: -99, plasmaAt: -99, deadFor: 0, log: [] as string[]};
     })() : null;
     // The room of the hunt with others: the same world (its seed comes from the code), the other hunters, the shared deaths and clock.
     // A synchronous transport seam may notify while its client is being built.
@@ -759,6 +776,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const worldProfile = archipelago && loaded ? loaded.profile : null;
     // The populations kept by the profile: the hunts of the earlier games still weigh on the islands.
     if (living && worldProfile?.ecosystemV1) living.vie = createIslesVieFaunaV1(vieRules, worldProfile.ecosystemV1);
+    // What the islands know of the hunter, and the residents who died, from the earlier games.
+    if (living && worldProfile?.residentsV1) living.residents = createIslesVieResidentsV1(worldProfile.residentsV1);
     const fieldcraft=createIslesFieldcraftV268({runId:String(seed),modeId:kind,kit:hunter.fieldcraft,persisted:loaded?.profile.fieldcraftV268});
     const support=createIslesHunterSupportV268(hunter.support,actor);
     const supportSpeeds=new Map<string,number>();
@@ -1482,6 +1501,17 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         living.vehicles = islesVehiclesAtV1(living.network, worldClock.worldSeconds(seconds + dt), {x: actor.x, z: actor.z, radius: 420}, {delays: living.delays})
           // Aircraft keep clear of the relief between two stops, whatever their cruise altitude.
           .map(v => v.cls === "air" && !v.stopped ? {...v, y: Math.max(v.y, Math.min(v.y + AIR_CLEARANCE, archipelago.tileAt(Math.floor(v.x / map.tileMeters), Math.floor(v.z / map.tileMeters)).height + AIR_CLEARANCE * Math.min(1, v.speed / 20)))} : v);
+        // The streets around the hunter: cars on their lanes, keeping to their side, stopping at the lights and the crossings.
+        {
+          const hour = worldHour() % 24;
+          const stepped = stepIslesVieRoadV1(living.road, vieRoadRules, map, actor, {seed, hour, dt, weather: w.type,
+            pedestrians: living.people.people.filter(person => !person.dead && Math.hypot(person.x - actor.x, person.z - actor.z) < 160).map(person => ({x: person.x, z: person.z})),
+            obstacles: living.vehicles.filter(v => v.cls === "route").map(v => ({id: v.id, x: v.x, z: v.z, yaw: v.yaw, length: v.length, speed: v.speed}))});
+          living.road = stepped.road;
+          for (const event of stepped.events) if (event.type === "accident" || event.type === "secours-sur-place" || event.type === "bouchon") { living.log.push(event.text); if (living.log.length > 4) living.log.shift(); }
+          // The sea is built once, the first time the hunter is in the world; the boats are a function of the clock.
+          if (!living.sea) living.sea = createIslesVieSeaV1(vieSeaRules, id => zoneAt(id), seed, (x, z) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters)).kind === "water");
+        }
         spent("vehicles", vehiclesFrom);
         const mine = living.riding ? living.vehicles.find(v => v.id === living.riding) : undefined;
         const was = living.riding ? before.find(v => v.id === living.riding) : undefined;
@@ -1563,20 +1593,54 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           if (worldProfile && living.vie.pop.days !== daysBefore) worldProfile.ecosystemV1 = exportIslesViePopulationV1(living.vie);
         }
         // People of the island: unarmed ones are forbidden prey, armed ones report, shoot and call their reinforcements.
-        const lived = stepIslesPeopleV1(living.people, living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
+        // The island that knows the hunter gives its alarms faster and lets its alert fall slower (islesVieResidentsV1).
+        living.residents = stepIslesVieResidentsV1(living.residents, vieResidents, worldHour() / 24);
+        const lived = stepIslesPeopleV1(living.people, islandId ? islesViePeopleRulesV1(living.residents, vieResidents, islandId, living.eventPeopleRules) : living.eventPeopleRules, archipelago, {x: actor.x, y: actor.y, z: actor.z, cloaked: actor.cloaked, moving: Math.hypot(actor.vx, actor.vz) > 0.5, shotTargetV3:islesShotTargetV3(actor),
           noise: arsenal.noise||undefined, decoys,supportTargetsV268:supportTargets(), riding: living.riding}, {hour: worldHour() % 24, day: Math.floor(worldHour() / 24)}, {humanSight: w.humanSight, noiseCover: w.noiseCover, cloakSight, thermalContrast: w.thermalContrast*fieldcraft.mud.thermalVisibility}, dt,
           living.vehicles);
         living.people = lived.state;
         spent("people", peopleFrom);
         for (const event of lived.events) {
           if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else{living.health -= receiveHunterHitV3(event.damage,"person:"+event.by,event.contactV3); living.hurtAt = seconds;} }
-          if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true; }
+          if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true;
+            if (islandId) living.residents = islesVieWitnessV1(living.residents, vieResidents, islandId, "appel", worldHour() * 60, peopleRules.alert.max).state; }
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
+          if (event.type === "panic" && islandId) living.residents = islesVieWitnessV1(living.residents, vieResidents, islandId, actor.cloaked ? "apercu-camoufle" : "apercu", worldHour() * 60, peopleRules.alert.max).state;
           if (event.type === "lost") note("Ils ont perdu votre trace.");
           if (event.type === "armed") {
             const who = living.people.people.find(person => person.id === event.by);
             note((who?.label ?? "Quelqu’un") + (who?.aboard ? " (à bord)" : "") + " prend son arme" + (event.provoked === "struck" ? " pour se défendre" : " : c’est une proie"));
           }
+        }
+        // Children (owner's limit, answer 12): never a target; a child who newly sees the hunter out of his cloak costs honour
+        // (once per cooldown, islesResidentsNotorietyV1), and brings panic and the highest alert.
+        {
+          const seeing = new Set(living.people.people.filter(person => !person.dead && person.seeing && peopleRules.types[person.type]?.child).map(person => person.id));
+          const fresh = [...seeing].some(id => !living.childSeen.has(id));
+          living.childSeen = seeing;
+          const scared = fresh && !actor.cloaked && islandId ? islesVieChildWitnessV1(vieResidents, living.people.people, peopleRules.types, {kind: "chasseur-vu", x: actor.x, z: actor.z}, peopleRules.alert.max) : null;
+          if (scared) {
+            const told = islesVieWitnessV1(living.residents, vieResidents, islandId, "enfant-effraye", worldHour() * 60, peopleRules.alert.max);
+            living.residents = told.state;
+            living.people = islesPeopleTrespassV1(living.people, peopleRules, scared.alertLevel, actor.x, actor.z);
+            if (told.outcome.honor) { living.honor += told.outcome.honor; if (worldProfile) { worldProfile.honor = Math.max(0, worldProfile.honor + told.outcome.honor); worldDirty = true; } }
+            note(scared.label + (told.outcome.honor ? " · honneur " + told.outcome.honor : "") + " · alerte " + islesPeopleAlertV1(living.people).level);
+          }
+        }
+        // The residents of the zone: the people near get a name, a home and clothes of their own (every 2 s of play).
+        if (seconds - living.bindAt > 2) {
+          living.bindAt = seconds;
+          const zone = archipelago.sites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < 260), sites = islesVieSitesV1(archipelago), hour = worldHour();
+          if (zone) living.residents = islesVieBindV1(living.residents, vieResidents, sites, zone.id, seed, {hour: hour % 24, day: hour / 24},
+            living.people.people.filter(person => !person.dead && Math.hypot(person.x - actor.x, person.z - actor.z) < 140).map(person => ({id: person.id, type: person.type})),
+            {alertLevel: islesPeopleAlertV1(living.people).level, rain: w.type === "pluie" || w.type === "orage"});
+          const near = living.people.people.filter(person => !person.dead && living.residents.bound[person.id]).sort((a, b) => Math.hypot(a.x - actor.x, a.z - actor.z) - Math.hypot(b.x - actor.x, b.z - actor.z))[0];
+          const card = near && Math.hypot(near.x - actor.x, near.z - actor.z) < 8 ? islesVieCardV1(living.residents, vieResidents, near.id) : null;
+          const services = zone ? islesVieServicesTextV1(vieResidents, zone.stamp, {hour: hour % 24, day: hour / 24}, islesPeopleAlertV1(living.people).level) : null;
+          // The scan of a resident takes the place of the shops' line: the left panel stays short.
+          living.vieLines = [card ? "Scan : " + card.split("\n").join(" · ") : services ?? "",
+            islandId ? islandNames.get(islandId) + " te connaît : " + islesVieNotorietyTextV1(living.residents, vieResidents, islandId, islandNames.get(islandId) ?? islandId, hour / 24) : ""].filter(Boolean);
+          if (worldProfile) worldProfile.residentsV1 = exportIslesVieResidentsV1(living.residents);
         }
         // Restricted zones raise the alert at once, the first time the hunter crosses into them.
         const restricted = living.deadFor <= 0 ? restrictedSites.find(site => Math.hypot(site.x - actor.x, site.z - actor.z) < peopleRules.restricted.radiusMeters) : undefined;
@@ -1664,6 +1728,22 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             if (victim && !victim.armed && !peopleRules.types[victim.type]?.dog) missionCivilianHurt = true;
             if (hit.killed) missionKills.push({id: human.id, type: hit.type ?? ""});
             if (hit.killed) realtime?.send({type: "kill", target: human.id, kind: "person"});
+            if (hit.killed && victim) {
+              // The island learns of the kill; an adult killed before a child costs honour and brings the highest alert.
+              const killIsland = archipelago.placeAt(victim.x, victim.z)?.islandId;
+              if (killIsland) {
+                living.residents = islesVieWitnessV1(living.residents, vieResidents, killIsland, victim.armed ? "arme-tue" : "civil-tue", worldHour() * 60, peopleRules.alert.max).state;
+                const before = islesVieChildWitnessV1(vieResidents, living.people.people, peopleRules.types, {kind: "tue-devant", x: victim.x, z: victim.z}, peopleRules.alert.max);
+                if (before) {
+                  const told = islesVieWitnessV1(living.residents, vieResidents, killIsland, "adulte-tue-devant-enfant", worldHour() * 60, peopleRules.alert.max);
+                  living.residents = told.state;
+                  living.people = islesPeopleTrespassV1(living.people, peopleRules, before.alertLevel, victim.x, victim.z);
+                  if (told.outcome.honor) { living.honor += told.outcome.honor; if (worldProfile) { worldProfile.honor = Math.max(0, worldProfile.honor + told.outcome.honor); worldDirty = true; } }
+                  note(before.label + (told.outcome.honor ? " · honneur " + told.outcome.honor : ""));
+                }
+              }
+              living.residents = islesVieResidentDiedV1(living.residents, human.id, worldHour() / 24);
+            }
             if (hit.killed) {
               const gained = shareKill(human.id, "person", hit.honor, !!hit.fault);
               living.honor += gained;
@@ -2089,10 +2169,25 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if (living) for (const v of living.vehicles) if (islesTrafficShowsV1(v, worldHour() % 24, trafficRules, living.riding)) list.push({id: v.id, kind: "vehicle",
         model: v.kind === "helicoptere" ? islesHelicopterModelV1(heliRules, {line: v.lineId}) : livingJson.transports[v.kind as keyof typeof livingJson.transports]?.model, x: v.x, y: v.y, z: v.z,
         facing: v.yaw, moving: !v.stopped && v.speed > 0, size: [v.length, v.width, v.height], color: VEHICLE_COLORS[v.cls] ?? "#8d949c"});
+      // The cars of the streets around the hunter (islesVieTrafficV1), their light heads, and the boats at sea.
+      if (living) {
+        for (const v of islesVieRoadViewV1(living.road, vieRoadRules, actor, (x, z) => standY(x, z))) {
+          let hash = 0; for (let i = 0; i < v.id.length; i++) hash = (hash * 31 + v.id.charCodeAt(i)) | 0;
+          list.push({id: "road:" + v.id, kind: "vehicle", model: models[v.kind] ? v.kind : undefined, x: v.x, y: v.y, z: v.z, facing: v.yaw, moving: v.speed > 0.2,
+            size: [v.length, v.width, v.height], color: v.siren ? "#e8e8f0" : VIE_CAR_COLORS[Math.abs(hash) % VIE_CAR_COLORS.length]});
+        }
+        for (const head of islesVieRoadSignalsV1(living.road, vieRoadRules, actor)) list.push({id: "feu:" + head.node + ":" + head.edge, kind: "decor", x: head.x, y: standY(head.x, head.z), z: head.z,
+          facing: head.yaw, size: [0.35, 0.35, 3], color: VIE_LIGHT_COLORS[head.light] ?? "#555555"});
+        if (living.sea) for (const boat of islesVieBoatsV1(living.sea, {weatherAt: () => living.weather?.type ?? "clair"}, worldHour(), actor, 420)) list.push({id: "mer:" + boat.id, kind: "vehicle",
+          model: models[boat.kind] ? boat.kind : undefined, x: boat.x, y: 0, z: boat.z, facing: boat.yaw, moving: !boat.stopped, size: [boat.length, boat.width, boat.height], color: boat.family === "garde-cotes" ? "#d8dde4" : "#7b5a3c"});
+      }
       if (living) for (const person of islesPeopleViewV1(living.people)) {
         if (Math.hypot(person.x - actor.x, person.z - actor.z) > 140) continue;
         // A bounty wears the clothes of the type it is made from (a hunter of big game, a smuggler, a Bad Blood).
-        const worn = livingLooks.person(islesHuntKillTargetV1(huntRules, person.type), person.id, person.armed);
+        const anonymous = livingLooks.person(islesHuntKillTargetV1(huntRules, person.type), person.id, person.armed);
+        // A resident wears its own clothes for the moment of its day (islesVieResidentsV1).
+        const outfit = islesVieOutfitV1(living.residents, vieResidents, person.id, {hour: worldHour() % 24, day: worldHour() / 24}, {rain: living.weather?.type === "pluie"});
+        const worn = outfit ? {...anonymous, coat: outfit.coat, legs: outfit.legs ?? anonymous.legs, ...(outfit.hat ? {hat: outfit.hat} : {})} : anonymous;
         list.push({id: person.id, kind: "npc", model: person.model ?? undefined, x: person.x, y: person.y, z: person.z, facing: person.yaw,
           person: worn, scale: worn.scale, color: worn.coat, downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
           running: person.state === "flee" || person.state === "combat"});
@@ -2316,7 +2411,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             vehicles: living?.vehicles.length ?? 0, people: living ? islesPeopleViewV1(living.people).filter(person => !person.dead).length : 0,
             alert: living ? islesPeopleAlertV1(living.people).level : 0, animals: living ? islesFaunaViewV1(living.fauna).filter(a => !a.dead).length : 0,
             honor: Math.round(worldProfile?.honor ?? living?.honor ?? 0), reputation: worldProfile ? islesReputationV1(worldProfile, freeRules.reputation) : 0, saved: saveNote, health: living ? Math.max(0, living.health) / armor.maxHealth : 1, log: living?.log.slice() ?? [],
-            track: living?.trackText ?? null};
+            track: living?.trackText ?? null, vieLines: living?.vieLines.slice() ?? []};
         })() : undefined});
       if (archipelago) {
         const names = new Map<string, {x: number; z: number; n: number}>();
@@ -2516,6 +2611,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         travel: (x: number, z: number) => travelRef.current(x, z),
         fauna: () => living ? islesFaunaViewV1(living.fauna) : [],
         // The ecosystem (islesVieFaunaV1): the game day of the populations, the tracks, and the family part of every animal near (recipe).
+        road: () => living ? {vehicles: islesVieRoadViewV1(living.road, vieRoadRules, actor), signals: islesVieRoadSignalsV1(living.road, vieRoadRules, actor),
+          segments: living.road.graph?.edges.length ?? 0, oblique: living.road.graph?.edges.filter(e => e.street.startsWith("route-oblique")).length ?? 0,
+          boats: living.sea ? islesVieBoatsV1(living.sea, {weatherAt: () => living.weather?.type ?? "clair"}, worldHour(), actor, 6000)
+            .map(boat => ({id: boat.id, kind: boat.kind, x: boat.x, z: boat.z, yaw: boat.yaw, stopped: boat.stopped})) : [],
+          residents: Object.keys(living.residents.bound).length, lines: living.vieLines.slice(), notoriety: living.residents.notoriety} : null,
         vie: () => { if (!living) return null; const sizes = faunaGroupSizes(living.fauna), day = worldHour() / 24;
           return {days: living.vie.pop.days, tracks: living.vie.tracks.tracks.length, track: living.trackText,
             animals: living.fauna.animals.map(a => ({id: a.id, species: a.species, state: a.state, x: a.x, z: a.z, dead: a.dead, prey: a.prey ?? null,
@@ -2727,6 +2827,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       {w?.chat.length ? <ul className={styles.motion} data-isles-chat>{w.chat.map((line, i) => <li key={i}><b>{line.name}</b> : {line.text}</li>)}</ul> : null}
       {w ? <p className={styles.motion} data-isles-hunt>Vie {Math.round(w.health * 100)} % · honneur {w.honor} · réputation {w.reputation} · {w.people} personnes · {w.animals} animaux · {w.vehicles} véhicules{w.log.length ? " · " + w.log[w.log.length - 1] : ""}</p> : null}
       {w?.track ? <p className={styles.motion} data-isles-track>Piste : {w.track}</p> : null}
+      {w?.vieLines?.map((line, i) => <p key={i} className={styles.motion} data-isles-vie>{line}</p>)}
       {w && (w.carried || w.kept || w.taking !== null || w.trophyHere) ? <p className={styles.motion} data-isles-trophies={w.carried}>Trophées portés : {w.carried} · gardés : {w.kept}
         {w.taking !== null ? " · prise " + Math.round(w.taking * 100) + " %" : w.trophyHere ? " · maintenir T : prendre le trophée" : ""}</p> : null}
       {w?.riding ? <p className={styles.motion} data-isles-riding>À bord : {w.riding} · <kbd>G</kbd> descendre</p>

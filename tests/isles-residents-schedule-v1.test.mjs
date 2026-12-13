@@ -86,7 +86,9 @@ test('les logements, les lieux et les noms des données sont cohérents', () => 
   assert.equal(new Set(R.names.given).size, R.names.given.length, 'prénoms sans doublon');
   assert.equal(new Set(R.names.family).size, R.names.family.length, 'noms sans doublon');
   for (const name of R.names.reserved) assert.ok(!R.names.family.includes(name), name + ' est réservé à un personnage nommé');
-  assert.ok(!people.types[R.children.peopleType], 'le type des enfants reste à ajouter par l’intégrateur');
+  // Ajouté par l’intégration (ISLES-VIE-B) : le type proposé, marqué enfant (jamais blessé ni ciblé).
+  assert.deepEqual((({label, armed, health, speed}) => ({label, armed, health, speed}))(people.types[R.children.peopleType]), R.children.proposedType);
+  assert.equal(people.types[R.children.peopleType].child, true);
   assert.equal(R.children.proposedType.armed, false);
 });
 

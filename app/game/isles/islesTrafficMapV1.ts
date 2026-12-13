@@ -6,7 +6,8 @@
  *    priority to the right elsewhere; a node at each end of a street, which is a gate when the street leaves the window;
  *  - a segment per stretch of street between two nodes, with its width, its speed limit, its pedestrian crossings and, on a
  *    street wide enough to keep its kerb lanes for parking, a parallel place every few metres where no prop already stands.
- * Read once per window (it samples every tile of it), never per frame. Roads that run on a slant are not read. */
+ * Read once per window (it samples every tile of it), never per frame. Roads that run on a slant are read as runs of tiles
+ * no straight street covers, from end to end (bent once where they curve), and tied to the nearest junction. */
 import type {IslesMapV1} from "./islesMapV1";
 import type {IslesTrafficControlV1, IslesTrafficGraphSourceV1, IslesTrafficNodeSourceV1, IslesTrafficPlaceSourceV1, IslesTrafficSegmentSourceV1} from "./islesTrafficRoadV1";
 
@@ -133,6 +134,97 @@ export function islesTrafficGraphFromMapV1(map: Pick<IslesMapV1, "tileMeters" | 
         width, speedLimit: speedOf(width), major: band.major, kerbParking, crossings, places});
     }
   }
+  slanted(rows, columns);
   const used = new Set(segments.flatMap(segment => [segment.a, segment.b]));
   return {nodes: [...nodes.values()].filter(node => used.has(node.id)), segments};
+
+  /** Roads on a slant (story ISLES-VIE-B): the carriageway tiles no straight street covers, grouped by connected run; each
+   * long and narrow run is read as one street from end to end, bent once where it curves, and tied to the nearest node
+   * (a junction of the straight streets, or the end of another run) within reach. Too wide a run is a square: left out. */
+  function slanted(straightRows: Band[], straightColumns: Band[]): void {
+    const covered = new Uint8Array(wide * deep);
+    for (const band of straightRows) for (let c = band.lo; c < band.hi; c++) for (let a = Math.max(0, band.from); a < Math.min(wide, band.to); a++) covered[c * wide + a] = 1;
+    for (const band of straightColumns) for (let c = band.lo; c < band.hi; c++) for (let a = Math.max(0, band.from); a < Math.min(deep, band.to); a++) covered[a * wide + c] = 1;
+    const seen = new Uint8Array(wide * deep), reach = M.maxWidthTiles + 3;
+    const ends = new Map<string, {tx: number; tz: number}>();
+    for (const node of nodes.values()) ends.set(node.id, {tx: node.x / tile - window.tx0, tz: node.z / tile - window.tz0});
+    const endAt = (tx: number, tz: number): string => {
+      const id = "s" + (window.tx0 + Math.round(tx)) + ":" + (window.tz0 + Math.round(tz));
+      const gate = tx <= M.gateMarginTiles || tz <= M.gateMarginTiles || wide - tx <= M.gateMarginTiles || deep - tz <= M.gateMarginTiles;
+      nodes.set(id, {id, x: (window.tx0 + tx + 0.5) * tile, z: (window.tz0 + tz + 0.5) * tile, ...(gate ? {gate: true} : {})});
+      ends.set(id, {tx, tz});
+      return id;
+    };
+    for (let start = 0; start < wide * deep; start++) {
+      if (seen[start] || covered[start] || !drive(start % wide, Math.floor(start / wide))) continue;
+      const run: number[] = [start], queue = [start];
+      seen[start] = 1;
+      while (queue.length) {
+        const at = queue.pop()!, x = at % wide, z = Math.floor(at / wide);
+        for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx, nz = z + dz, next = nz * wide + nx;
+          if ((dx || dz) && nx >= 0 && nz >= 0 && nx < wide && nz < deep && !seen[next] && !covered[next] && drive(nx, nz)) { seen[next] = 1; run.push(next); queue.push(next); }
+        }
+      }
+      if (run.length < 2 * M.minRunTiles) continue;
+      const xy = (i: number) => [i % wide, Math.floor(i / wide)] as const;
+      const farthest = (from: number) => { const [fx, fz] = xy(from); let best = from, bestD = -1; for (const i of run) { const [x, z] = xy(i), d = Math.hypot(x - fx, z - fz); if (d > bestD) { best = i; bestD = d; } } return best; };
+      const A = farthest(run[0]), B = farthest(A), [ax, az] = xy(A), [bx, bz] = xy(B), length = Math.hypot(bx - ax, bz - az);
+      // A straight run along x or z is a stretch the band reader left out on purpose (too short, a square): not a slant.
+      if (length < M.minRunTiles || Math.abs(bx - ax) < 2 || Math.abs(bz - az) < 2) continue;
+      const widthTiles = run.length / length;
+      if (widthTiles > M.maxWidthTiles) continue;
+      // Bend: the tile farthest from the chord, when it strays further than the width of the road.
+      let bend = -1, bendD = Math.max(2, widthTiles);
+      for (const i of run) { const [x, z] = xy(i), d = Math.abs((bx - ax) * (az - z) - (ax - x) * (bz - az)) / length; if (d > bendD) { bend = i; bendD = d; } }
+      // The middle line of the road: the principal axis of its tiles (the extreme tiles are corners, not the middle),
+      // fitted on the whole run, or on each side of the bend; its ends drawn in by half a width.
+      const axisOf = (tiles: readonly number[]): [[number, number], [number, number]] => {
+        let cx = 0, cz = 0;
+        for (const i of tiles) { const [x, z] = xy(i); cx += x; cz += z; }
+        cx /= tiles.length; cz /= tiles.length;
+        let sxx = 0, szz = 0, sxz = 0;
+        for (const i of tiles) { const [x, z] = xy(i); sxx += (x - cx) ** 2; szz += (z - cz) ** 2; sxz += (x - cx) * (z - cz); }
+        const angle = 0.5 * Math.atan2(2 * sxz, sxx - szz), ux = Math.cos(angle), uz = Math.sin(angle);
+        let lo = Infinity, hi = -Infinity;
+        for (const i of tiles) { const [x, z] = xy(i), t = (x - cx) * ux + (z - cz) * uz; lo = Math.min(lo, t); hi = Math.max(hi, t); }
+        lo += widthTiles / 2; hi -= widthTiles / 2;
+        return [[cx + ux * lo, cz + uz * lo], [cx + ux * hi, cz + uz * hi]];
+      };
+      let points: [number, number][];
+      if (bend < 0) points = axisOf(run);
+      else {
+        const [kx, kz] = xy(bend), toA = (i: number) => { const [x, z] = xy(i); return Math.hypot(x - ax, z - az) < Math.hypot(kx - ax, kz - az); };
+        const first = axisOf(run.filter(toA)), second = axisOf(run.filter(i => !toA(i)));
+        const near = (p: [number, number]) => Math.hypot(p[0] - kx, p[1] - kz);
+        const [a0, a1] = near(first[0]) < near(first[1]) ? [first[1], first[0]] : first, [b0, b1] = near(second[0]) < near(second[1]) ? second : [second[1], second[0]];
+        points = [a0, [(a1[0] + b0[0]) / 2, (a1[1] + b0[1]) / 2], b1];
+      }
+      const width = Math.max(1, Math.round(widthTiles)) * tile, half = width / tile / 4;
+      // Both lanes must stay on the carriageway all along: a run the chord does not fit is left out.
+      const fitsLine = (p: readonly [number, number], q: readonly [number, number]) => {
+        const len = Math.hypot(q[0] - p[0], q[1] - p[1]), ux = (q[0] - p[0]) / (len || 1), uz = (q[1] - p[1]) / (len || 1);
+        for (let t = 0; t <= len; t += 0.5) for (const side of [-half, half]) {
+          if (!drive(Math.floor(p[0] + ux * t - uz * side + 0.5), Math.floor(p[1] + uz * t + ux * side + 0.5))) return false;
+        }
+        return true;
+      };
+      if (!points.every((p, i) => !points[i + 1] || fitsLine(p, points[i + 1]))) continue;
+      // An end is tied to a node already there (a junction of the straight streets) only when the way to it stays on the road.
+      const ids = points.map((p, i) => {
+        const other = points[i === 0 ? 1 : i - 1];
+        let best: string | null = null, bestD = reach;
+        for (const [id, at] of ends) {
+          const d = Math.hypot(at.tx - p[0], at.tz - p[1]);
+          if (d < bestD && (i === 0 || i === points.length - 1) && fitsLine([at.tx, at.tz], other)) { best = id; bestD = d; }
+        }
+        return best ?? endAt(p[0], p[1]);
+      });
+      for (let i = 0; i + 1 < ids.length; i++) {
+        if (ids[i] === ids[i + 1]) continue;
+        segments.push({id: ids[i] + "-" + ids[i + 1], a: ids[i], b: ids[i + 1], street: "route-oblique" + (window.tx0 + Math.round(points[i][0])) + ":" + (window.tz0 + Math.round(points[i][1])),
+          width, speedLimit: speedOf(width), major: false, kerbParking: false, crossings: [], places: []});
+      }
+    }
+  }
 }

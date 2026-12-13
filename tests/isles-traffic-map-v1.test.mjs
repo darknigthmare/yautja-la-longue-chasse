@@ -66,7 +66,7 @@ test('the reader finds the streets, the junctions and their rule, the crossings 
   }
   assert.ok(through.size > 20, 'véhicules passés : ' + through.size);
   // Mirrored side: the places change kerb.
-  const mirrored = F.islesTrafficGraphFromMapV1({tileMeters: TILE, sample: drawn}, WINDOW, {...rules, keepSide: -1}).segments.find(s => s.id === middle.id);
+  const mirrored = F.islesTrafficGraphFromMapV1({tileMeters: TILE, sample: drawn}, WINDOW, {...rules, keepSide: -rules.keepSide}).segments.find(s => s.id === middle.id);
   assert.equal(mirrored.places.filter(p => p.side === north).length, middle.places.filter(p => p.side !== north).length);
   assert.deepEqual(F.islesTrafficGraphFromMapV1({tileMeters: TILE}, WINDOW, rules), {nodes: [], segments: []}, 'une carte sans tuiles à la demande ne donne rien');
 });
@@ -104,4 +104,31 @@ test('on the real archipelago the reader finds the grid of Calder and a small to
     for (let i = 0; i < 1200; i++) { state = F.stepIslesTrafficV1(state, graph, calm, DT, {target}).state; for (const v of state.vehicles) moved += v.v * DT; }
     assert.ok(state.vehicles.length >= 6 && moved > 3000, name + ' : ' + state.vehicles.length + ' véhicules, ' + Math.round(moved) + ' m parcourus');
   }
+});
+
+test('a road on a slant is read from end to end and tied to the junction of the straight streets (ISLES-VIE-B)', () => {
+  // The drawn town, plus a road of 4 tiles wide running at 45° from the avenue down to the corner of the window.
+  const slanted = (tx, tz) => {
+    const along = tx - tz - 20, below = tz >= AVENUE[1] && tz < 80 && tx >= 60;
+    if (below && along >= 30 && along < 34) return {kind: 'road', height: 0, mark: 3};
+    return drawn(tx, tz);
+  };
+  const before = F.islesTrafficGraphFromMapV1({tileMeters: TILE, sample: drawn}, WINDOW, rules);
+  const source = F.islesTrafficGraphFromMapV1({tileMeters: TILE, sample: slanted}, WINDOW, rules);
+  const oblique = source.segments.filter(s => s.street.startsWith('route-oblique'));
+  assert.ok(oblique.length >= 1, 'la route oblique est lue');
+  assert.equal(source.segments.length - oblique.length, before.segments.length, 'les rues droites ne changent pas');
+  for (const segment of oblique) {
+    const a = source.nodes.find(n => n.id === segment.a), b = source.nodes.find(n => n.id === segment.b);
+    assert.ok(a && b, 'ses deux bouts sont des nœuds');
+    assert.ok(Math.abs(a.x - b.x) > 20 && Math.abs(a.z - b.z) > 20, 'elle court en biais');
+    assert.ok(segment.width >= 4 && segment.width <= 12);
+  }
+  // It reaches the edge of the window (a gate), and the road graph compiles and drives vehicles on it.
+  assert.ok(oblique.some(s => [s.a, s.b].some(id => source.nodes.find(n => n.id === id)?.gate)));
+  const graph = F.createIslesTrafficGraphV1(source, calm);
+  let state = F.createIslesTrafficStateV1(graph, calm, 7, {vehicles: 12});
+  for (let i = 0; i < 600; i++) state = F.stepIslesTrafficV1(state, graph, calm, DT, {target: 12}).state;
+  const lanes = new Set(graph.edges.filter(e => e.street.startsWith('route-oblique')).map(e => e.index));
+  assert.ok(lanes.size >= 2, 'deux voies sur la route oblique');
 });

@@ -50,12 +50,12 @@ test('a campaign access failure does not conceal why a unique, neutral, quest or
   }
 });
 
-test('the 883 current profiles form disjoint contextual counts without mutating their availability or campaign', () => {
+test('the 884 current profiles form disjoint contextual counts without mutating their availability or campaign', () => {
   const before = JSON.stringify({ fresh, blocked });
   const result = filter(blocked.profiles, all);
-  assert.equal(result.total, 883);
-  assert.equal(result.profiles.length, 883);
-  assert.deepEqual(result.counts, { available: 0, conditional: 0, blocked: 607, excluded: 276, unclassified: 0 });
+  assert.equal(result.total, 884);
+  assert.equal(result.profiles.length, 884);
+  assert.deepEqual(result.counts, { available: 0, conditional: 0, blocked: 607, excluded: 277, unclassified: 0 });
   assert.equal(Object.values(result.counts).reduce((sum, count) => sum + count, 0), result.total);
   assert.equal(result.profiles[0], blocked.profiles[0], 'the view keeps original readout objects');
   for (const status of Object.keys(result.counts)) {
@@ -70,7 +70,7 @@ test('actual unlocked preparation separates 601 ordinary approaches and six requ
   const { save, readout } = readyReadout(), before = JSON.stringify(save);
   assert.equal(readout.issue, null);
   const result = filter(readout.profiles, all);
-  assert.deepEqual(result.counts, { available: 601, conditional: 6, blocked: 0, excluded: 276, unclassified: 0 });
+  assert.deepEqual(result.counts, { available: 601, conditional: 6, blocked: 0, excluded: 277, unclassified: 0 });
   const conditional = filter(readout.profiles, { ...all, availability: 'conditional' });
   for (const row of conditional.profiles) {
     assert.equal(row.eligibility, 'requires-combat-proof');
@@ -125,7 +125,7 @@ test('the rendered picker labels its state filter, exposes result changes and ke
   const html = render(fresh, blocked);
   assert.ok(html.includes('État de la piste'));
   assert.ok(html.includes('data-capture-availability-filter="true"'));
-  assert.ok(html.includes('Captures exclues (276)'));
+  assert.ok(html.includes('Captures exclues (277)'));
   assert.ok(html.includes('Départs indisponibles (607)'));
   assert.ok(html.includes('aria-live="polite"'));
   assert.ok(html.includes('aria-describedby='));

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "story": "ISLES-VIE-B",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (logiciel)",
+  "steps": [
+    {
+      "step": "archipel ouvert",
+      "sites": 102
+    },
+    {
+      "step": "fenêtre de rues lue autour du chasseur",
+      "site": "1N.4",
+      "segments": 346,
+      "oblique": 0,
+      "vehicles": 64,
+      "signals": 0
+    },
+    {
+      "step": "sens de circulation à l’écran",
+      "paires": 9,
+      "adroite": 9
+    },
+    {
+      "step": "Calder",
+      "segments": 182,
+      "oblique": 10,
+      "vehicles": 115,
+      "signals": 27,
+      "lights": {
+        "rouge": 15,
+        "vert": 9,
+        "orange": 3
+      },
+      "bound": 24,
+      "lines": [
+        "Scan : Ida Grimaldi, 40 ans, parent au foyer · Foyer : couple · Vit avec Alba",
+        "Calder te connaît : Inconnu · « Rien d’inhabituel sur Calder. Les nuits sont calmes. »"
+      ]
+    },
+    {
+      "step": "bateaux à moins de 6 km du port",
+      "boats": 2,
+      "ids": [
+        "promenade-gull-pier#1",
+        "garde-cotes-calder#1"
+      ]
+    },
+    {
+      "step": "bateau à l’écran",
+      "boat": "promenade-gull-pier#1",
+      "kind": "bateau",
+      "x": 33675,
+      "z": 32925,
+      "screen": {
+        "x": 640.0000000000935,
+        "y": 201.14740998158857,
+        "visible": true
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "ville-01-1N.4-circulation.png",
+      "sha256": "398110d0693c100ab9650f216d959d298f3e6d7c2145dd7e2eef18f0a67e4f1d"
+    },
+    {
+      "file": "ville-02-calder-hud-habitants.png",
+      "sha256": "40e2435fb119b6caa0f37678ca0444e2c91174eb253ad2585567c3b879898218"
+    },
+    {
+      "file": "port-01-calder-old-harbor.png",
+      "sha256": "d3e89d2c0f8b35b8115005e0414d098f3660184e7427910cd2dcb878f84cf29a"
+    }
+  ],
+  "metrics": {
+    "road": {
+      "pairs": 9,
+      "keepRight": 9,
+      "segments": 346,
+      "oblique": 0,
+      "vehicles": 64,
+      "signals": 0,
+      "lights": {}
+    },
+    "calder": {
+      "segments": 182,
+      "oblique": 10,
+      "vehicles": 115,
+      "signals": 27,
+      "lights": {
+        "rouge": 15,
+        "vert": 9,
+        "orange": 3
+      },
+      "bound": 24,
+      "lines": [
+        "Scan : Ida Grimaldi, 40 ans, parent au foyer · Foyer : couple · Vit avec Alba",
+        "Calder te connaît : Inconnu · « Rien d’inhabituel sur Calder. Les nuits sont calmes. »"
+      ]
+    },
+    "calderLog": [
+      "Signalé : alerte 1",
+      "Renforts : 3 (armee)",
+      "Signalé : alerte 2",
+      "Renforts : 5 (armee)"
+    ],
+    "boats": 2
+  },
+  "errors": []
+}
