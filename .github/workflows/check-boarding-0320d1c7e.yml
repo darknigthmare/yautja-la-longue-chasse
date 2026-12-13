@@ -1,0 +1,269 @@
+name: Boarding checks 0320d1c7e
+on:
+  push:
+    branches: ['codex/check-boarding-0320d1c7e']
+    paths: ['.github/workflows/check-boarding-0320d1c7e.yml']
+permissions:
+  contents: read
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: '0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+jobs:
+  runtime-candidate:
+    name: Official inventory for 0320d1c7e
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout the exact source head and bounded current inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a
+          persist-credentials: false
+          fetch-depth: 3
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /desktop/
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/interface/v200/
+            /app/
+            /dlc/predator-badlands/runtime/new-backdrops.json
+            /dlc/predator-badlands/runtime/tests/test_codex_player.py
+            /dlc/predator-badlands/runtime/tests/test_player.py
+            /docs/BADLANDS_PRODUCTION_20261209.json
+            /docs/BADLANDS_REFERENCES_20261209.md
+            /public/game/badlands-codex-20261209/amber-cave.png
+            /tests/
+            /scripts/
+            /build/
+            /worker/
+            /.openai/
+            /.github/workflows/
+            /docs/
+            /public/**/manifest.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /public/game/the-pit/campaign-rivals/
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
+            /production/RUNTIME_REPLACEMENTS_20261203.json
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Materialize exact official paths and preserve historical public bytes
+        run: node scripts/materialize-bible-runtime-20261203.mjs
+      - name: Verify and materialize the declared regular HEAD source inputs
+        run: |
+          set -o pipefail
+          node --test tests/materialize-declared-runtime-inputs-v113.test.mjs
+          mkdir -p outputs/qa-asset-raccords-20261120
+          node scripts/materialize-declared-runtime-inputs-v113.mjs | tee outputs/qa-asset-raccords-20261120/declared-source-materialization.json
+      - name: Install the unchanged dependency lock without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check bounded candidate receipts and input scope before production
+        run: node --test tests/runtime-candidate-receipt-20261208.test.mjs tests/runtime-fingerprint-bounds-v113.test.mjs
+      - name: Check merged optics, voices, carcass transport and physical signatures
+        env:
+          NODE_OPTIONS: --max-old-space-size=1024
+        run: |
+          set -o pipefail
+          mkdir -p outputs/qa-asset-raccords-20261120
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
+            tests/runtime-audio-mimicry-20261209.test.mjs \
+            tests/isles-optics-clock-v272.test.mjs \
+            tests/isles-vocal-onset-v272.test.mjs \
+            tests/isles-remote-audio-dispatch-v272.test.mjs \
+            tests/isles-vision-render-v272.test.mjs \
+            tests/isles-presentation-v269.test.mjs \
+            tests/isles-remote-hunter-v269.test.mjs \
+            tests/isles-shadow-reuse-v274.test.mjs \
+            tests/hunt-carcass-transport-v277.test.mjs \
+            tests/hunt-ritual-visibility-v277.test.mjs \
+            tests/hunt-blood-motion-preference-v277.test.mjs \
+            tests/hunt-physical-signatures-integration-v1.test.mjs \
+            2>&1 | tee outputs/qa-asset-raccords-20261120/consolidation-regressions.log
+      - name: Hydrate the exact current V19 pairs and original batch before the official snapshot
+        run: node scripts/materialize-current-prop-catalogue-20261203.mjs
+      - name: Generate the candidate only through the official V113 program
+        id: candidate
+        run: node scripts/materialize-asset-raccords-20261120.mjs candidate
+      - name: Reproduce the candidate and fingerprint the exact current source
+        shell: bash
+        run: |
+          node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json 2>&1 | tee outputs/qa-asset-raccords-20261120/runtime-reproduction.log
+          node scripts/check-hunt-integration-source-v112.mjs --current 2>&1 | tee outputs/qa-asset-raccords-20261120/current-source-check.log
+          git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json docs/qa/current-integration-20261208/
+      - name: Emit only the validated bounded public inventory metadata delta
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test tests/runtime-inventory-delta-v113.test.mjs
+          node scripts/emit-runtime-inventory-delta-v113.mjs docs/qa/current-integration-20261208/runtime-inputs.json outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json outputs/qa-asset-raccords-20261120/runtime-inventory-delta.json | tee outputs/qa-asset-raccords-20261120/runtime-inventory-delta.jsonl
+      - name: State the generation-only qualification boundary
+        if: ${{ env.RUNTIME_CANDIDATE_ONLY == 'true' }}
+        run: >-
+          echo 'CANDIDATE ONLY: the official inventory was generated and reproduced on this exact commit.
+          Its artifact still requires independent review and admission. No browser, build, gameplay, artistic or global PR qualification is claimed.'
+      - name: Preserve the official bytes, generator receipt and materialization pins
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: asset-raccords-runtime-0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a
+          path: |
+            outputs/qa-asset-raccords-20261120/
+            outputs/qa-bible-final-20261203/runtime-materialization.json
+            outputs/qa-bible-final-20261203/audio-composition-transition-20261210.json
+            outputs/qa-bible-final-20261203/audio-slot-source-transition-v281.json
+          if-no-files-found: error
+          retention-days: 30
+  boarding:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=4096'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /types/
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /scripts/game-build-identity.ts
+            /scripts/qa-bible-dev-20261203.mjs
+            /scripts/helpers/clan-space-boarding.mjs
+            /scripts/native-asset-origin-v1.mjs
+            /scripts/qa-ship-boarding-v15.mjs
+            /scripts/qa-ship-boarding-v16.mjs
+            /scripts/qa-ship-boarding-v17.mjs
+            /scripts/qa-skinning-canopy-durable-browser-20261109.mjs
+            /scripts/qa-hunt-lifecycle-browser-v112.mjs
+            /scripts/fixtures/ship-boarding-v12.tsx
+            /scripts/fixtures/ship-boarding-v13.tsx
+            /scripts/fixtures/ship-boarding-v14.tsx
+            /scripts/fixtures/ship-boarding-v15.tsx
+            /scripts/fixtures/ship-boarding-v16.tsx
+            /scripts/fixtures/ship-boarding-v17.tsx
+            /scripts/fixtures/ship-boarding-campaign-v15.ts
+            /content/the-pit/les-masques-brises/
+            /public/game/ship-interior/
+            /public/game/ships/v12/
+            /public/game/ships/v13/
+            /public/game/ships/v14/
+            /public/game/ships/boarding-v16/
+            /public/game/ships/boarding-v17/
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run deterministic boarding and stellar handoff tests
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=1
+          tests/ship-boarding-v1.test.mjs
+          tests/ship-boarding-resolution-v2.test.mjs
+          tests/ship-boarding-journal-v2.test.mjs
+          tests/ship-boarding-resume-v4.test.mjs
+          tests/ship-boarding-crew-v6.test.mjs
+          tests/ship-boarding-crew-physics-v8.test.mjs
+          tests/ship-boarding-captives-v10.test.mjs
+          tests/ship-boarding-captives-v11.test.mjs
+          tests/ship-boarding-captive-combat-v12.test.mjs
+          tests/ship-boarding-rescue-physics-v12.test.mjs
+          tests/ship-boarding-return-physics-v7.test.mjs
+          tests/ship-boarding-native-systems-v13.test.mjs
+          tests/ship-boarding-native-session-v13.test.mjs
+          tests/ship-boarding-native-hud-v13.test.mjs
+          tests/ship-boarding-structures-v22.test.mjs
+          tests/space-boarding-v216.test.mjs
+          tests/space-route-incident-battle-v1.test.mjs
+          tests/clan-ship-space-battle-v1.test.mjs
+          tests/dev-travel-boarding-realtime.test.mjs
+          tests/ship-boarding-native-resume-v13.test.mjs
+          tests/ship-boarding-native-lifecycle-v14.test.mjs
+          tests/ship-boarding-native-resume-v14.test.mjs
+          tests/ship-boarding-campaign-settlement-v15.test.mjs
+          tests/ship-boarding-campaign-owner-v15.test.mjs
+          tests/ship-boarding-deck-navigation-v16.test.mjs
+          tests/ship-boarding-art-v16.test.mjs
+          tests/ship-boarding-atmosphere-v17.test.mjs
+          tests/ship-boarding-protection-v17.test.mjs
+          tests/ship-boarding-hazard-resume-v17.test.mjs
+          tests/hunt-physical-signatures-integration-v1.test.mjs
+          tests/platform-collision.test.mjs
+          tests/space-travel-boarding-v1.test.mjs
+      - name: Verify that planetary retreat and enemy-hull retreat never mix
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/hunt-physical-retreat-v1.test.mjs
+      - name: Verify actual gauntlet, exploration and resume fixture bindings
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=1
+          tests/gauntlet-mission-v141.test.mjs
+          tests/hunt-exploration-save-runtime.test.mjs
+          tests/hunt-jump-assist-runtime.test.mjs
+      - name: Verify native canopy terminal observer for success and retreat
+        run: node scripts/qa-skinning-canopy-durable-browser-20261109.mjs --check-instrumentation
+      - name: Lint changed boarding campaign sources and QA
+        run: >-
+          node node_modules/eslint/bin/eslint.js
+          app/game/GameClient.tsx
+          app/game/HuntCanvas.tsx
+          app/game/ShipBoardingV1.tsx
+          app/game/SpaceBoardingV216.tsx
+          app/game/ClanShipSpaceEncounter.tsx
+          app/game/systems/clanShipDirectBoardingV1.ts
+          app/dev/boarding-exercise.tsx
+          app/game/shipBoardingArtV16.ts
+          app/game/shipBoardingArtV17.ts
+          app/game/ShipBoardingNativeHudV13.tsx
+          app/game/systems/shipBoardingAtmosphereV17.ts
+          app/game/systems/shipBoardingProtectionV17.ts
+          app/game/systems/shipBoardingDeckNavigationV16.ts
+          app/game/systems/shipBoardingFollowerNavigationV12.ts
+          app/game/systems/shipBoardingCaptivesV10.ts
+          app/game/systems/huntInsertion.ts
+          app/game/systems/shipBoardingCampaignSettlementV15.ts
+          scripts/fixtures/ship-boarding-campaign-v15.ts
+          scripts/fixtures/ship-boarding-v15.tsx
+          scripts/qa-ship-boarding-v15.mjs
+          scripts/qa-ship-boarding-v16.mjs
+          scripts/fixtures/ship-boarding-v16.tsx
+          scripts/qa-ship-boarding-v17.mjs
+          scripts/fixtures/ship-boarding-v17.tsx
+          scripts/qa-skinning-canopy-durable-browser-20261109.mjs
+          scripts/qa-hunt-lifecycle-browser-v112.mjs
+          tests/ship-boarding-campaign-settlement-v15.test.mjs
+          tests/ship-boarding-campaign-owner-v15.test.mjs
+          tests/ship-boarding-deck-navigation-v16.test.mjs
+          tests/ship-boarding-art-v16.test.mjs
+          tests/ship-boarding-atmosphere-v17.test.mjs
+          tests/ship-boarding-protection-v17.test.mjs
+          tests/ship-boarding-hazard-resume-v17.test.mjs
+          tests/gauntlet-mission-v141.test.mjs
+          tests/hunt-exploration-save-runtime.test.mjs
+          tests/hunt-jump-assist-runtime.test.mjs
+          tests/conservation-persistence-ui-v112.test.mjs
+      - name: Typecheck full game integration
+        run: npm run typecheck
