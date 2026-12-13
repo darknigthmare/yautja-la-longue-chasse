@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-INFESTATION-B",
+  "island": "halcyon-cay",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "carte du menu des modes des notes"
+    },
+    {
+      "step": "partie solo : infection-control",
+      "title": "Contrôle de l'infection · Halcyon Cay",
+      "objective": "Fouiller les abris pour trouver la ruche",
+      "lines": [
+        "Reste 24 min 13 s",
+        "Couvée 0 / 6",
+        "Nids détruits 0 / 4"
+      ],
+      "hunter": "Vie 100 / 100 · vies illimitées · honneur 0 · prises 0"
+    },
+    {
+      "step": "fin : infection-control",
+      "outcome": {
+        "won": false,
+        "text": "Le délai du contrat est passé : la reine vit encore.",
+        "honor": 20,
+        "time": 1500.2
+      }
+    },
+    {
+      "step": "partie solo : xeno-invasion",
+      "title": "Invasion · Halcyon Cay",
+      "objective": "Tuer le cœur d'un foyer avant les escouades",
+      "lines": [
+        "Reste 19 min 13 s",
+        "Clan 0 · humains 0",
+        "Foyers actifs 5 · escouades 1"
+      ],
+      "hunter": "Vie 100 / 100 · vies illimitées · honneur 0 · prises 0"
+    },
+    {
+      "step": "fin : xeno-invasion",
+      "outcome": {
+        "won": false,
+        "text": "Le temps est écoulé sans avance du clan.",
+        "honor": 0,
+        "time": 1200.1
+      }
+    },
+    {
+      "step": "partie solo : battle-royale",
+      "title": "Bataille royale · Halcyon Cay",
+      "objective": "Rester dans l'anneau ; être la dernière équipe debout",
+      "lines": [
+        "Équipes en lice 5",
+        "Anneau 667 m · étape 1 / 4"
+      ],
+      "hunter": "Vie 100 / 100 · vies 1 · honneur 0 · prises 0"
+    },
+    {
+      "step": "fin : battle-royale",
+      "outcome": {
+        "won": false,
+        "text": "Ton équipe est éliminée au rang 5 sur 6.",
+        "honor": 60,
+        "time": 483.9
+      }
+    },
+    {
+      "step": "partie solo : reserve-hunt",
+      "title": "Chasse de la Réserve · Halcyon Cay",
+      "objective": "Rapporter la pièce maîtresse et le quota",
+      "lines": [
+        "Reste 28 min 48 s",
+        "Quota 0 / 306 · proies libres 6",
+        "Pièce maîtresse : libre"
+      ],
+      "hunter": "Vie 100 / 100 · vies illimitées · honneur 0 · prises 0"
+    },
+    {
+      "step": "fin : reserve-hunt",
+      "outcome": {
+        "won": false,
+        "text": "Le temps de la Réserve est écoulé : le lot n'est pas rapporté.",
+        "honor": 0,
+        "time": 1800.2
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-menu-modes-des-notes.png",
+      "sha256": "cdbc8c45ca2fdccf4377bef29d853d778d7908315abaf2d8afe2f78a0d4219d4"
+    },
+    {
+      "file": "02-infection-control.png",
+      "sha256": "e8aa218f1e71d6aa891c0f3b419d3d5be764ae27aadb4e5391e63dfb807d35fb"
+    },
+    {
+      "file": "03-xeno-invasion.png",
+      "sha256": "7d71d8f55fe766b8b1f63030212af147596709ab4ad6aa1778be06d7a6457545"
+    },
+    {
+      "file": "04-battle-royale.png",
+      "sha256": "30d44aa8c205ae215ca3089ce8ab9175b784ea2de4e8454dbca23e26f946e558"
+    },
+    {
+      "file": "05-reserve-hunt.png",
+      "sha256": "d867615c885759ba4b7ed488821a6cfddea551f24656d2c4e0815c268863b0e5"
+    },
+    {
+      "file": "06-fin-de-partie.png",
+      "sha256": "690b4e0271cd9b4055982ead11aaab214c0a4b7b6d35f7f8261de219cb144837"
+    }
+  ],
+  "errors": []
+}

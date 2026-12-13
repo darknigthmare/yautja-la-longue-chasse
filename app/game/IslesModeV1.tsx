@@ -152,6 +152,8 @@ import {createIslesInfestationSessionV1, islesInfestationActV1, islesInfestation
 import {IslesInfestationAudioV1, ISLES_INFESTATION_AUDIO_RULES_V1, type InfestationVoiceV1} from "./isles/islesInfestationAudioV1";
 import type {InfestationSettingsV1} from "./isles/islesInfestationCoreV1";
 import {IslesInfestationCardV1, IslesInfestationPanelV1, type IslesInfestationSavedSummaryV1} from "./isles/IslesInfestationPanelsV1";
+import {IslesNoteModePlayV1, IslesNoteModesCardV1} from "./isles/IslesNoteModesV1";
+import type {IslesNoteModeSettingsV1, IslesNoteModeSpecV1} from "./isles/islesNoteModePlayV1";
 import {islesPeopleCellV1} from "./isles/islesPeopleV1";
 import {islesFaunaCellV1, ISLES_FAUNA_TUNING_V1} from "./isles/islesFaunaV1";
 
@@ -160,6 +162,16 @@ type PlayKind = "view" | "reverse" | "free" | "world" | "infestation";
 interface IslesInfestationPlayV1 { settings: InfestationSettingsV1; resume: boolean }
 /** The islands of the archipelago that the Infestation menu offers. */
 const infestationIslands = islesInfestationIslandsV1(archipelagoJson.islands as unknown as Parameters<typeof islesInfestationIslandsV1>[0]);
+/** The real archipelago for the solo games of the four note modes: built once, on the first game, then kept. */
+let noteModeWorld: Omit<IslesNoteModeSpecV1, "settings" | "seed"> | null = null;
+const noteModeWorldV1 = (): Omit<IslesNoteModeSpecV1, "settings" | "seed"> => {
+  if (noteModeWorld) return noteModeWorld;
+  const built = createArchipelagoWorldV1(archipelagoJson as unknown as IslesArchipelagoSourceV1, 900, livingJson as unknown as IslesLivingSourceV1, islesUndergroundPlacesV1());
+  const zoneCentre = (zoneId: string) => { const site = built.sites.find(item => item.id === zoneId); return site ? {x: site.x, z: site.z} : null; };
+  noteModeWorld = {world: built as unknown as IslesNoteModeSpecV1["world"], islands: archipelagoJson.islands as unknown as IslesNoteModeSpecV1["islands"], scale: archipelagoJson.scale,
+    entrances: built.underground ? islesUndergroundEntrancesV1(built.underground, zoneCentre) : []};
+  return noteModeWorld;
+};
 /** The one hunter id of a solo game of Infestation (its lives are saved under it). */
 const INFESTATION_HUNTER_ID = "chasseur";
 const cameraTuning = tuningJson.camera as IslesCameraTuningV1;
@@ -2979,6 +2991,7 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
   const [summary, setSummary] = useState("");
   const [savedProfile, setSavedProfile] = useState<IslesProfileV1 | null>(null);
   const [infestationSaved, setInfestationSaved] = useState<IslesInfestationSavedSummaryV1 | null>(null);
+  const [noteMode, setNoteMode] = useState<IslesNoteModeSettingsV1 | null>(null);
   useEffect(() => {
     if (play) return;
     const {profile, warning} = loadIslesProfileV1(readProfileStorage());
@@ -2988,6 +3001,7 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
     queueMicrotask(() => setInfestationSaved(saved ? {islandId: saved.islandId, islandName: infestationIslands.find(item => item.id === saved.islandId)?.name ?? saved.islandId,
       difficulty: saved.settings.difficulty, minutes: Math.floor((Number((saved.game as {core?: {time?: number}}).core?.time) || 0) / 60)} : null));
   }, [play, readProfileStorage]);
+  if (noteMode) return <IslesNoteModePlayV1 settings={noteMode} seed={seed} world={noteModeWorldV1} onQuit={() => { setNoteMode(null); if (initialSeed === undefined) setSeed(randomSeed()); }}/>;
   if (play) return <IslesPlayV1 {...play} hunter={hunter} roomSocket={roomSocket} localRoom={localRoom} readProfileStorage={readProfileStorage} embedded={embedded} audioSettings={audioSettings} onQuit={() => {
     setPlay(null);
     if (initialSeed === undefined) setSeed(randomSeed());
@@ -3014,6 +3028,7 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
       </article>
       <IslesInfestationCardV1 islands={infestationIslands} saved={infestationSaved}
         onStart={(settings, resume) => setPlay({kind: "infestation", seed, infestation: {settings: resume && infestationSaved ? {...settings, islandId: infestationSaved.islandId} : settings, resume}})}/>
+      <IslesNoteModesCardV1 islands={infestationIslands} onStart={settings => setNoteMode({...settings, name: hunterName})}/>
       <article data-isles-room-card>
         <h3>À plusieurs dans l’archipel</h3>
         <p>De 2 à 6 chasseurs dans le même archipel. Créez une salle et donnez son code à vos compagnons. Le code fixe le monde ; le premier entré donne l’heure. Les morts sont partagées. Honneur et trophées restent à chacun. Pas de tir ami.</p>
