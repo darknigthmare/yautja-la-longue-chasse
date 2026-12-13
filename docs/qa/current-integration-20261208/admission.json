@@ -1,44 +1,39 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-13T20:13:00Z",
-  "baseCommit": "a76b61f33eb72138b10fd2fea96adca1ccc424a8",
-  "sourceCommit": "3ffa3e145bc8a074a785652b0d44e32b5ed9e066",
-  "sourceTree": "a1e82a11b6666f3d49f71a82c33a3ffd3cb8c912",
+  "admittedAtUtc": "2026-12-13T21:54:08Z",
+  "baseCommit": "21b9dd018d5cc66ad6f1d2b5c580429e87647bf7",
+  "sourceCommit": "0320d1c7e08d18aaf60f58ddd0cfb3dcac78350a",
+  "sourceTree": "7739f5d5cd4a4f2a4b7cbcf12ee21e1a23d4b3f2",
   "inventory": {
     "path": "runtime-inputs.json",
-    "files": 9152,
-    "entryBytes": 3616897596,
-    "bytes": 1766760,
-    "sha256": "1eb74210a862b16c90dc47feaa218cc895303008d070b79f87bb6556b88a88b2",
-    "gitBlob": "d2a76363ad535f2e59a71e29eda2d4a6a5f130bd"
+    "files": 9173,
+    "entryBytes": 3617253649,
+    "bytes": 1770418,
+    "sha256": "24d4813f244e6721f05665c851f3f5e0ac13b868d5e4176ca54fef4c1e64ed17",
+    "gitBlob": "47a6b550059cd3e4d17d6bf09ef59f549ceeb4c3"
   },
   "officialProduction": {
-    "workflowRunId": 49157496514,
-    "jobId": 151218336692,
-    "artifactId": 16695060965,
+    "workflowRunId": 49167816973,
+    "jobId": 151251350024,
+    "artifactId": 16699465778,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-3ffa3e14/generator-receipt.json",
-    "currentCommittedInventoryAdmissionStep": "failed as expected on the source commit: the committed inventory still described 84d70c99"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-0320d1c7/generator-receipt.json"
   },
   "independentReview": "root-review.json",
   "incrementalBase": {
-    "admittedSource": "84d70c99cba1c404947c1f9e4fb81e5a73dccd32",
-    "inventoryGitBlob": "e30be6fbbe53134baab33f398e2002c2cc0d4cb2",
-    "changedRows": 2,
-    "unchangedRows": 9139,
-    "added": 11,
+    "admittedSource": "3ffa3e145bc8a074a785652b0d44e32b5ed9e066",
+    "inventoryGitBlob": "d2a76363ad535f2e59a71e29eda2d4a6a5f130bd",
+    "changedRows": 29,
+    "unchangedRows": 9123,
+    "added": 21,
     "removed": 0
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-84d70c99/",
-  "sourceChanges": "Merge of main after the IA and animation PR #337 into the HUD and interface branch. Runtime inputs now combine the HUD feed with the actor gait, pose and tactics modules. 11 inventory rows are new, 2 change, 0 are removed.",
-  "targetedGameplayEvidence": {
-    "status": "NODE_TESTS_AND_BROWSER_RECIPES_RUN_LOCALLY",
-    "note": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint."
-  },
-  "publicationChanges": "QA evidence and archive only. All runtime input bytes remain unchanged. The PR must run its own current-source fingerprint.",
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-3ffa3e14/",
+  "sourceChanges": "Direct and pilot boarding, native passenger return, deck HUD, ship structures, route outcomes, temporary dev exercises and regression coverage.",
+  "publicationChanges": "Workbook, review and inventory only. No change to the reviewed inputs.",
   "globalQualification": {
     "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
     "allOpenPullRequestsIntegrated": false,

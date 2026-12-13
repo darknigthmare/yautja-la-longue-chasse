@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 9152,
-  "bytes": 3616897596,
+  "files": 9173,
+  "bytes": 3617253649,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -290,8 +290,8 @@
     },
     {
       "path": ".github/workflows/ship-boarding-v2.yml",
-      "bytes": 9038,
-      "sha256": "3af7308401a016fd98ad2c7aab1c88e28a3a249ad7d6b4ebc4340b0de0fc058d"
+      "bytes": 10077,
+      "sha256": "61145b77a170490440a87f428caf1b70d2e7a55548d8bcaa119839468b0c5ddd"
     },
     {
       "path": ".github/workflows/ship-interior-25d.yml",
@@ -499,9 +499,14 @@
       "sha256": "d56c7680aa7cc0e345d23db88ec8a12ade62c2f32f72d32d7cc8f96759f05fbd"
     },
     {
+      "path": "app/dev/boarding-exercise.tsx",
+      "bytes": 4447,
+      "sha256": "59e3ef367acbe73bcd87c5e90d9b5df361a156a48dd43f14ccef292d6de8929c"
+    },
+    {
       "path": "app/dev/campaign-exercise.tsx",
-      "bytes": 25865,
-      "sha256": "017b64e2656c5490224b4888146dc55d7941eb6459e6c333626d1e5ddb46af88"
+      "bytes": 24052,
+      "sha256": "1f01160471b165e6bc8c4eec215ecf7164e240c40ed407127c96f82bbf071f18"
     },
     {
       "path": "app/dev/client.tsx",
@@ -540,8 +545,8 @@
     },
     {
       "path": "app/dev/exercise.tsx",
-      "bytes": 13633,
-      "sha256": "d45dd6c91aa32a92adddb3d871c27a6623dc31e58478b1dc40616d464ccfc8bd"
+      "bytes": 13817,
+      "sha256": "ba5da01ab127c00e31043f785217bf9943c333c252c7da7a63f4978769bb3d7c"
     },
     {
       "path": "app/dev/face-fx/lab.tsx",
@@ -590,8 +595,8 @@
     },
     {
       "path": "app/dev/recent-additions.ts",
-      "bytes": 68556,
-      "sha256": "3dbe2549628b8b91b4999c8ebc55ca9fa8fde7158966ae932514cd855a190c0a"
+      "bytes": 68909,
+      "sha256": "9b0b0fdc97104a66bc8311daed2c3bd440eef518d6fc0dc55920f870fa43417f"
     },
     {
       "path": "app/dev/reference-parts-exercise.module.css",
@@ -655,8 +660,8 @@
     },
     {
       "path": "app/dev/updates.ts",
-      "bytes": 28539,
-      "sha256": "8c7565b1967e77e03179fd6a7e324d5d5173b459928b9d9e6ea24e332de4272b"
+      "bytes": 28838,
+      "sha256": "ebcab0f6555687acadd46247440f80cdf01c0061ad31bd2cb219bdb72086bf29"
     },
     {
       "path": "app/dev/vision/page.tsx",
@@ -1070,8 +1075,8 @@
     },
     {
       "path": "app/game/ClanShipBoardingHandoffV1.tsx",
-      "bytes": 1535,
-      "sha256": "5b35d973f7279bf01c2d5ff5ca169bbcdc1149ed25560eee547e129bf40d5cbf"
+      "bytes": 1591,
+      "sha256": "91a7dfce8b440f2ece1e29befb914b96d06f56b0f73890f6655337e72b68c093"
     },
     {
       "path": "app/game/ClanShipCharterV209.module.css",
@@ -1140,8 +1145,8 @@
     },
     {
       "path": "app/game/ClanShipOperationsPanel.tsx",
-      "bytes": 41574,
-      "sha256": "3dc84ef15feaf0e7e07946962a7e4721eb5018968c1750b5944a587b26de4dec"
+      "bytes": 41633,
+      "sha256": "489c6c5a892d825fc83e0483e89b9a30159337f9bbfdef3f03e05f4fd4374409"
     },
     {
       "path": "app/game/ClanShipReturnEscortScene.module.css",
@@ -1170,8 +1175,8 @@
     },
     {
       "path": "app/game/ClanShipSpaceEncounter.tsx",
-      "bytes": 24379,
-      "sha256": "ccdfa518921253bbcb4cdbf65558f4f271955a1f228f97906b5c8b1da565a0fd"
+      "bytes": 28827,
+      "sha256": "9a4577d656ddc851c505f62f08c39a1f7a693f82a38a6886a8c3c07538f0d495"
     },
     {
       "path": "app/game/ClanShipTrophyTelemetry.module.css",
@@ -3135,8 +3140,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1253394,
-      "sha256": "57540cbb6016ad07b6c0434cc78f1782590a30a895dbee9cd8b081cfba66e3e7"
+      "bytes": 1254958,
+      "sha256": "f5d82d8774bd45072258d50fb5a70ee0d7895281a78ca2d46fde250253ca98d2"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -4589,9 +4594,14 @@
       "sha256": "1e729b00db659059a1cdb31cc4ac3836b02f0ca8abc5b82220378e4030a06f24"
     },
     {
+      "path": "app/game/ShipBoardingNativeHudV13.module.css",
+      "bytes": 2676,
+      "sha256": "0ae7e9120ed0d7ec1f0ddeb7a17c0a3e536dc6343629f45e164ce34cf2fb5d47"
+    },
+    {
       "path": "app/game/ShipBoardingNativeHudV13.tsx",
-      "bytes": 12525,
-      "sha256": "cc9d679b9b16403e73b7c54b99884c70c77b594c1c7a984bcb652b9189b2138a"
+      "bytes": 17235,
+      "sha256": "c0821fd120880b015ce9d64aab61ddf340cae303ba41e7d2fadb4ff29b2fe01c"
     },
     {
       "path": "app/game/ShipBoardingV1.module.css",
@@ -4600,8 +4610,8 @@
     },
     {
       "path": "app/game/ShipBoardingV1.tsx",
-      "bytes": 47899,
-      "sha256": "b5028440ee147ed00127b88e4d2a1128eb5d9e11c3f48e57c3b1fb5a2fa41536"
+      "bytes": 48806,
+      "sha256": "e02267acade554800d916bde44dc41f188bbdb83b1baf2951b83b3ae2e40846b"
     },
     {
       "path": "app/game/ShipFlightDrillV87.module.css",
@@ -4700,8 +4710,8 @@
     },
     {
       "path": "app/game/SpaceBoardingV216.tsx",
-      "bytes": 5610,
-      "sha256": "9fe6ede682ca442b5d14d622fbbba59c82e5e17177f1570eff9e3b4294dc1fd7"
+      "bytes": 1599,
+      "sha256": "e91ed9ef01eea496f96441a431eb4293533febdd8d9c7dba1949f6e0c498cb64"
     },
     {
       "path": "app/game/SpaceHuntBoardV4.module.css",
@@ -4805,8 +4815,8 @@
     },
     {
       "path": "app/game/SpaceRouteIncidentBattleHandoffV1.tsx",
-      "bytes": 4289,
-      "sha256": "8ef68aedb6973a54b33ac9344cd9c57e185edb1154b7858ebd2941e0ac119b95"
+      "bytes": 4311,
+      "sha256": "5c1addb56172fd1ddbd55185d118aff5ca32d4856db1d1e21242d954e34550cf"
     },
     {
       "path": "app/game/SpaceRouteIncidentPilotV1.module.css",
@@ -10105,8 +10115,8 @@
     },
     {
       "path": "app/game/shipBoardingArtV16.ts",
-      "bytes": 12225,
-      "sha256": "840c0351812aabec04c5e410244a80fbf59633e792ec85e96bb160a8ca81a236"
+      "bytes": 12249,
+      "sha256": "536374f5c93f0707a29587bd23f9c724a74b43e39abd0a47217fca14554c03f0"
     },
     {
       "path": "app/game/shipBoardingArtV17.ts",
@@ -10115,13 +10125,13 @@
     },
     {
       "path": "app/game/shipBoardingInteriorArtV5.ts",
-      "bytes": 1353,
-      "sha256": "db284ede4dd1c2031fa6b08cfc71fb44861143f173fa226e50c48c1467cd96d3"
+      "bytes": 2050,
+      "sha256": "647897853ff37919bf650a51cb37d3db13775bfa9fb60aadb13343e6462e65bc"
     },
     {
       "path": "app/game/shipBoardingInteriorDrawV5.ts",
-      "bytes": 11229,
-      "sha256": "5eee41b8e022889c1347638b4204fe637c1c3f66cab86f7e211efd82a0403e28"
+      "bytes": 13395,
+      "sha256": "76f8d630316502c3164e478bd6b5d4f145617f157bb595cb98d9cc9c9ee0a17e"
     },
     {
       "path": "app/game/shipCatalogue.ts",
@@ -10717,6 +10727,11 @@
       "path": "app/game/systems/clanShipDialogue.ts",
       "bytes": 15129,
       "sha256": "fb0886b2296065458bf047d2c80df0ea028595a43a42ca757eb8d93d0a2dbcf6"
+    },
+    {
+      "path": "app/game/systems/clanShipDirectBoardingV1.ts",
+      "bytes": 2043,
+      "sha256": "5cb1bfea0368332c6abafb51461e8c0135c2b6df66351069e7e2e2bb24ae3eba"
     },
     {
       "path": "app/game/systems/clanShipDocking.ts",
@@ -15565,8 +15580,8 @@
     },
     {
       "path": "app/game/systems/shipBoardingCaptivesV10.ts",
-      "bytes": 17395,
-      "sha256": "8445b16f332e4ff66330b5c1e95fdb181eec883b1cb64dd80b79bc7d0813d7aa"
+      "bytes": 18218,
+      "sha256": "c7ec3a77d88fd2392cc68a63ac72b29cd7dd5747c4804a45091c2190081e7e26"
     },
     {
       "path": "app/game/systems/shipBoardingContinuityV12.ts",
@@ -15625,8 +15640,8 @@
     },
     {
       "path": "app/game/systems/shipBoardingNativeResumeV13.ts",
-      "bytes": 25003,
-      "sha256": "874780bcf9130a9dded3e854708d6fbc0820344095c383e06b34f4008aaf35b0"
+      "bytes": 25150,
+      "sha256": "9320f8bb141ca7136d86a153f231d7d659a7cb3b6b67a7dfa4ee604126304943"
     },
     {
       "path": "app/game/systems/shipBoardingNativeResumeV14.ts",
@@ -15635,23 +15650,23 @@
     },
     {
       "path": "app/game/systems/shipBoardingNativeSessionV13.ts",
-      "bytes": 12768,
-      "sha256": "766c80d7c24229fc6930a6b48b9e61467922aeb6edf7bcb4d9d763fc16c685a1"
+      "bytes": 13010,
+      "sha256": "fbe6234e08215235d51a07200ac38aa04a71d8fa64681dfd2612a9ef11e67929"
     },
     {
       "path": "app/game/systems/shipBoardingNativeSystemsV13.ts",
-      "bytes": 9572,
-      "sha256": "c21b8ac81f6835c8fa6737d15dc28b7fe1c08d2788c646a2d3c9115258056115"
+      "bytes": 9557,
+      "sha256": "8e3d2c65badd5a0225496a85b49d70c71270f1bb4246575f87b61ea2706e0170"
     },
     {
       "path": "app/game/systems/shipBoardingProtectionV17.ts",
-      "bytes": 10853,
-      "sha256": "22aafc788b1a16dfbe3453e9fa347a253d7388968708fa26660f642664f70b79"
+      "bytes": 10961,
+      "sha256": "3f3181d538cf09c1e51d00aa428836cdb2e02918e1da08a4dd2d7a366551be79"
     },
     {
       "path": "app/game/systems/shipBoardingResolutionV2.ts",
-      "bytes": 52679,
-      "sha256": "c7f0784c2c77b9b1b75cd8d397944e06932cb3a76ab2fcc664354102bcc0fb9a"
+      "bytes": 52668,
+      "sha256": "2ced371e3ba98d27d69636c778e3c509e6b11ce33ed1f9cadd6c8307edc53a12"
     },
     {
       "path": "app/game/systems/shipBoardingResumeShapeV13.ts",
@@ -15675,8 +15690,8 @@
     },
     {
       "path": "app/game/systems/shipBoardingV1.ts",
-      "bytes": 37145,
-      "sha256": "1dfc38439fa362358670289d50efbb479faeddfc2e7936dd9b99b19b7ca4329d"
+      "bytes": 38412,
+      "sha256": "d1487f5d725d42f8da5db03746d24418879eb62591639b791f63afe60a9e0dec"
     },
     {
       "path": "app/game/systems/shipCampaignOperationsV87.ts",
@@ -15905,8 +15920,8 @@
     },
     {
       "path": "app/game/systems/spaceRouteIncidentBattleV1.ts",
-      "bytes": 19816,
-      "sha256": "bee9277a474772d97bc1d69b05c1f51ebb38b70bd8e12e5f39d2485c26ec5ec0"
+      "bytes": 19980,
+      "sha256": "f807972ff2a700cf6231f835a3cf5ea2d4113b07bd78edfe07072c62ae16dfd9"
     },
     {
       "path": "app/game/systems/spaceRoutesV159.ts",
@@ -15930,8 +15945,8 @@
     },
     {
       "path": "app/game/systems/spaceTravelBoardingV1.ts",
-      "bytes": 26581,
-      "sha256": "6169ec673654906ca7b4a3fbd2aa4ad7d4ced43105bf44b1d42d2143cb73e4a9"
+      "bytes": 26056,
+      "sha256": "4492ccee314db35ea09f252a04a4074ab885706bf9300e98a1232c2ddb54ddc8"
     },
     {
       "path": "app/game/systems/stationInteriorTraversalV7.ts",
@@ -22945,8 +22960,8 @@
     },
     {
       "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv",
-      "bytes": 67896,
-      "sha256": "e5d4a1dd2c42c551927d8269f07f08c62679d82aebd5483fe8dc9e372f88d496"
+      "bytes": 67938,
+      "sha256": "ee3df04f94c0c6b62355e848e68f7462e9bd821e56ddbafcca451b760c06d3f0"
     },
     {
       "path": "docs/campagne/approfondissement-systemique-20261207/SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md",
@@ -23227,6 +23242,11 @@
       "path": "docs/qa/v110-homeworld/k17-02-native-carried-plaque.png",
       "bytes": 1098580,
       "sha256": "b3eba0c4b95353c98569c68c549ae0d6b292df734ef74aa2e4bee88b0700df79"
+    },
+    {
+      "path": "docs/ship-boarding-realtime-20261213.md",
+      "bytes": 2589,
+      "sha256": "a7bb04fe3e6ad4445d6c7d5cce72e8fa9ce31913a4ea2517d62e3a653200c2ca"
     },
     {
       "path": "docs/suivi-production/v109-homeworld-plaque/receipt.json",
@@ -39314,6 +39334,11 @@
       "sha256": "d418c35f1e3f69c7e6409671fd3d972c74c685d79685b18e1173734e39c251ae"
     },
     {
+      "path": "scripts/helpers/clan-space-boarding.mjs",
+      "bytes": 15899,
+      "sha256": "a6aae141de3a82f42956394b58b3d7da1d5abd92fd2ef96eca735518bf5d8e0f"
+    },
+    {
       "path": "scripts/helpers/npc-medical-fixture-v115.mjs",
       "bytes": 3344,
       "sha256": "6204830dae87216141e83197df844b08ab4cd41f0121d374235a075a8e7936fd"
@@ -39694,6 +39719,11 @@
       "sha256": "bcfd863b4c828501c23bf75d0ef6be9cdf595503112179ea0a711e921c9e7968"
     },
     {
+      "path": "scripts/qa-bible-dev-20261203.mjs",
+      "bytes": 57084,
+      "sha256": "0853e70aac948a6cc78ca8801d038613f254d002a4ae502fac17b2ad3c1217d6"
+    },
+    {
       "path": "scripts/qa-biomask-facial-heads-v2.mjs",
       "bytes": 16940,
       "sha256": "827c8ec5e77e9f63b4d79cd9f53ef2d08f0ff4a5e89954b337de152e97615646"
@@ -39894,9 +39924,14 @@
       "sha256": "f8be56a11438f5427b49763698dc7845ae955e4d3f954a8129e943adb9f7e2a9"
     },
     {
+      "path": "scripts/qa-clan-ship-operations.mjs",
+      "bytes": 60773,
+      "sha256": "5a2e17a9c927560bdc65bc9e8841e7123569110b85de3c2e43104e891ac3e025"
+    },
+    {
       "path": "scripts/qa-clan-ship-p0p1-20261109.mjs",
-      "bytes": 35597,
-      "sha256": "6af42a5b8d7b1427d4401691ad667cac31570d807690edbf3df1e2f140dfc1c0"
+      "bytes": 36257,
+      "sha256": "d4e5038a8292a488b32c7e3e64ab9841eaed9e4faee7308bf0ee3cf678c9982e"
     },
     {
       "path": "scripts/qa-clan-supply-route-v109.mjs",
@@ -40874,6 +40909,11 @@
       "sha256": "394e24351bbc5a6d755939bb38bcfcc97623b44ef257cc08b40287f2249bf87e"
     },
     {
+      "path": "scripts/qa-ship-boarding-v1.mjs",
+      "bytes": 7404,
+      "sha256": "d04dc1eb2263ad953a30d8143b2cafc4ebdef2d6aad2e1864b88b03198c568cb"
+    },
+    {
       "path": "scripts/qa-ship-interior-25d.mjs",
       "bytes": 40112,
       "sha256": "7b9138cb42dd3ad35f51e8aa650edff4d8241516a7cfce4cb18ed1b7d1bae1da"
@@ -40882,6 +40922,11 @@
       "path": "scripts/qa-skinning-canopy-durable-browser-20261109.mjs",
       "bytes": 64061,
       "sha256": "6455226d6c0894b7c1b54a23740f42ce429568379f869975c7cbebf18e29e5e5"
+    },
+    {
+      "path": "scripts/qa-space-battle-boarding-chain-v1.mjs",
+      "bytes": 41207,
+      "sha256": "e340a657a2aa4c426d71e27a4da27c89f7f73074a058afe10b208d28b18c8e5c"
     },
     {
       "path": "scripts/qa-space-itinerary-v159.mjs",
@@ -40895,8 +40940,8 @@
     },
     {
       "path": "scripts/qa-space-travel-boarding-v1.mjs",
-      "bytes": 13696,
-      "sha256": "5ae2a5d73c041f1749eac6a970d23aac2d19dc5d272580fdecc815e99a5d9a37"
+      "bytes": 12374,
+      "sha256": "694ae70bbdd7b006edba7e91121f74642982c49f26a1f4f34098d061b0229246"
     },
     {
       "path": "scripts/qa-spiderman-skinner-clinical-v1.mjs",
@@ -40999,6 +41044,16 @@
       "sha256": "89315383afaf84d8ed361607ed30f95039a525458bcd62af8d9ec3fa034d3fb0"
     },
     {
+      "path": "scripts/qa-victories-lib-v1.mjs",
+      "bytes": 14780,
+      "sha256": "34e5ff2c3d2dfe47eae36a1cd1aa0ffd87b2d30e86c306924bb4ae3faac510fd"
+    },
+    {
+      "path": "scripts/qa-victories-space-v1.mjs",
+      "bytes": 13887,
+      "sha256": "b7f24d896a656d990d1d087d4be995c330228d461af5f7a291cee64702eac955"
+    },
+    {
       "path": "scripts/qa-w3-s09-campaign-route-20261128.mjs",
       "bytes": 8797,
       "sha256": "56b3f5bdf8a98bb7fb56985775e34804f5f993f5c14c4d3a31f4e9823f59bcae"
@@ -41074,6 +41129,11 @@
       "sha256": "f4ac9aeaddbbeb94a8544537b9a0866f8d32b2ede82427e2c073a079acb7f5a5"
     },
     {
+      "path": "scripts/render-boarding-v216.mjs",
+      "bytes": 921,
+      "sha256": "27872beec7fa3f82f87908e524649c11787b0f1a8be4e03c391c8e7d7f6f9f91"
+    },
+    {
       "path": "scripts/render-existing-cadet-cendre-portrait-v2.mjs",
       "bytes": 8049,
       "sha256": "bb9681e6b0d9f38b3664e85f556799a520cf81e63c08e7c1e5d8b8d901bbe182"
@@ -41095,8 +41155,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 389826,
-      "sha256": "d7f33494ccb263bb2e259ba0ad6f8b55325bc5b5cfe3e35d60814bf1c7d4614b"
+      "bytes": 390732,
+      "sha256": "fa113a736b822e3e5cc471e896bd7daf7fe92a2ca8d99248dd0bb2215f1930c9"
     },
     {
       "path": "scripts/serve-isles-room-v1.mjs",
@@ -42189,6 +42249,11 @@
       "sha256": "6f459a7fc2149500d7f6c778ce3b89b022d9bb5148afa5aca05f07874436723f"
     },
     {
+      "path": "tests/clan-ship-space-battle-v1.test.mjs",
+      "bytes": 21780,
+      "sha256": "723dda24dcfd4b55bd080a7175459990a5fcfdecb7e6c47190326569ec3f80b7"
+    },
+    {
       "path": "tests/clan-war-climate-place-tokens.test.mjs",
       "bytes": 2013,
       "sha256": "875ab39260aee3a5ddc1fa010e21b6bbdb7f01bb623b32c2b1364f058deed29a"
@@ -42297,6 +42362,11 @@
       "path": "tests/decal-placement-parity-v139.test.mjs",
       "bytes": 3816,
       "sha256": "51719536258cf7b14c59691119fc5d4917e789e5903a0fecd238a68f3c9c9a51"
+    },
+    {
+      "path": "tests/dev-travel-boarding-realtime.test.mjs",
+      "bytes": 2893,
+      "sha256": "eaaac56c6238f94cd5815c4c3de6afb9a8c3a0fdc1ebd1a755fa95181ea65de9"
     },
     {
       "path": "tests/dev-travel-recent-additions-20261210.test.mjs",
@@ -45429,6 +45499,11 @@
       "sha256": "2f56d56e8b2829999f99925564ba0bb5bd6cac2771656057769fb076a08663a0"
     },
     {
+      "path": "tests/ship-boarding-art-v16.test.mjs",
+      "bytes": 12938,
+      "sha256": "3f1c11179eba3b334964047938f9d4b63f817539502463d042d64b9335394960"
+    },
+    {
       "path": "tests/ship-boarding-campaign-owner-v15.test.mjs",
       "bytes": 15709,
       "sha256": "12458fbef4d4393368c1da8a729f7de2ac3e841af27bfdead3b1dd2cb1762850"
@@ -45439,9 +45514,24 @@
       "sha256": "0b2837daadc0162e3a0418953d5e2c444d066c6e19466b5fc33ac0103893f2c7"
     },
     {
+      "path": "tests/ship-boarding-native-hud-v13.test.mjs",
+      "bytes": 6200,
+      "sha256": "a55176c02d1ab1ee7964683a0d034be3456533d413bc8662af3540331f22bd3c"
+    },
+    {
+      "path": "tests/ship-boarding-native-resume-v13.test.mjs",
+      "bytes": 22592,
+      "sha256": "360ead077f24d915b8a21bc1dfa61f35609def0b53b9dba7fa6cdaf2d6dc23f6"
+    },
+    {
       "path": "tests/ship-boarding-native-resume-v14.test.mjs",
       "bytes": 35816,
       "sha256": "392b023aacd825a4d4a46a20e16d3fdbf07b4fdce266f2409da5c6762eec387a"
+    },
+    {
+      "path": "tests/ship-boarding-native-session-v13.test.mjs",
+      "bytes": 21067,
+      "sha256": "61026941c5602a1246fbde32f88129b314c5c2d33c810973eca8e8a76a42b9f4"
     },
     {
       "path": "tests/ship-boarding-native-supports-v14.test.mjs",
@@ -45449,14 +45539,29 @@
       "sha256": "81dd47cd4f96fa92848b32b813bfa759504bce4e2d7a0b3ece5986b1f79792e8"
     },
     {
+      "path": "tests/ship-boarding-structures-v22.test.mjs",
+      "bytes": 3888,
+      "sha256": "e2a65608729e006f66137b17d1f9f05da6d852f49f27a95c2ea42bfdefa2a48f"
+    },
+    {
       "path": "tests/skinner-trophy-presentation-v1.test.mjs",
       "bytes": 13940,
       "sha256": "66ab859f8b7de80a2147d88dc6f1d0e27c35dfd12f6dc6b432795fa2a92a01fc"
     },
     {
+      "path": "tests/space-boarding-v216.test.mjs",
+      "bytes": 8953,
+      "sha256": "a6d09f0c7ba0a70ee9f244e576ab110872b72560b67ff3f2f76a8928db419b27"
+    },
+    {
       "path": "tests/space-itineraries-v3.test.mjs",
       "bytes": 3536,
       "sha256": "69ee47d58098c48e1aa2e6c6b590442a76546ec55e5f310e9c9da2ed7d9d7cda"
+    },
+    {
+      "path": "tests/space-route-incident-battle-v1.test.mjs",
+      "bytes": 18842,
+      "sha256": "cf6927e9c19cfa1dd647618fa9158a900466a8278e8004cbbfd9dfe41b29291c"
     },
     {
       "path": "tests/space-route-return-sys02.test.mjs",
