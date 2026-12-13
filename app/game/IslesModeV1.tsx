@@ -87,7 +87,7 @@ import {createIslesVieFaunaV1, createIslesVieRulesV1, exportIslesViePopulationV1
 import type {IslesEcosystemDataV1, IslesEcosystemLivingV1} from "./isles/islesEcosystemV1";
 import trafficVieJson from "./data/islesTrafficV1.json";
 import residentsVieJson from "./data/islesResidentsV1.json";
-import {createIslesVieRoadV1, createIslesVieSeaV1, islesVieBoatsV1, islesVieRoadSignalsV1, islesVieRoadViewV1, stepIslesVieRoadV1, type IslesVieRoadRulesV1} from "./isles/islesVieTrafficV1";
+import {createIslesVieRoadV1, islesVieRoadSignsV1, createIslesVieSeaV1, islesVieBoatsV1, islesVieRoadSignalsV1, islesVieRoadViewV1, stepIslesVieRoadV1, type IslesVieRoadRulesV1} from "./isles/islesVieTrafficV1";
 import type {IslesSeaRulesV1, IslesSeaV1} from "./isles/islesTrafficSeaV1";
 import {createIslesVieResidentsV1, exportIslesVieResidentsV1, islesVieBindV1, islesVieCardV1, islesVieChildWitnessV1, islesVieNotorietyTextV1, islesVieOutfitV1,
   islesViePeopleRulesV1, islesVieResidentDiedV1, islesVieServicesTextV1, islesVieSitesV1, islesVieWitnessV1, stepIslesVieResidentsV1, type IslesVieResidentsDataV1} from "./isles/islesVieResidentsV1";
@@ -981,6 +981,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     ) : null;
     /** QA only (window.__islesV1.forceWeather): a weather type imposed on the surface, null for the natural one. */
     let qaWeather: string | null = null;
+    // Recipe and measure only (ISLES-VIE-B): the cordon of ARGOS stays quiet, so that the army does not end the hunter.
+    let qaQuietCordon = false;
 
     // Network arrivals must not wait for simulation or drawing to try a fresh
     // voice. Rendering shares this exact projection for spatial updates/expiry.
@@ -1669,7 +1671,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         trespassing = restricted?.id ?? null;
         // The cordon of ARGOS (islesCordonV1): entering a closed island sets the alert to 4 (the army answers); during the
         // siege, on Ironhook, the alert never falls under its floor (islesSiegeIronhookV1).
-        if (worldProfile) {
+        if (worldProfile && !qaQuietCordon) {
           cordonUpdate(note);
           const entered = living.deadFor <= 0 ? islesCordonEnterV1(cordonRules, cordonStage, cordonIsland, islandId) : null;
           if (entered) {
@@ -2196,6 +2198,13 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         }
         for (const head of islesVieRoadSignalsV1(living.road, vieRoadRules, actor)) list.push({id: "feu:" + head.node + ":" + head.edge, kind: "decor", x: head.x, y: standY(head.x, head.z), z: head.z,
           facing: head.yaw, size: [0.35, 0.35, 3], color: VIE_LIGHT_COLORS[head.light] ?? "#555555"});
+        // Road signs (islesVieTrafficV1): a grey post and its panel, red and white for give way, white for a limit.
+        for (const sign of islesVieRoadSignsV1(living.road, vieRoadRules, actor)) {
+          const y = standY(sign.x, sign.z);
+          list.push({id: "panneau:" + sign.id, kind: "decor", x: sign.x, y, z: sign.z, facing: sign.yaw, size: [0.1, 0.1, 2.2], color: "#6b6f74"});
+          list.push({id: "panneau-face:" + sign.id, kind: "decor", x: sign.x, y: y + 1.9, z: sign.z, facing: sign.yaw, size: [0.06, 0.75, 0.7],
+            color: sign.kind === "cedez" ? "#c8202a" : sign.kind === "priorite-a-droite" ? "#e8e4dc" : "#f2f2ee"});
+        }
         if (living.sea) for (const boat of islesVieBoatsV1(living.sea, {weatherAt: () => living.weather?.type ?? "clair"}, worldHour(), actor, 420)) list.push({id: "mer:" + boat.id, kind: "vehicle",
           model: models[boat.kind] ? boat.kind : undefined, x: boat.x, y: 0, z: boat.z, facing: boat.yaw, moving: !boat.stopped, size: [boat.length, boat.width, boat.height], color: boat.family === "garde-cotes" ? "#d8dde4" : "#7b5a3c"});
       }
@@ -2623,6 +2632,16 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         audio: () => sound.report(), setLod: (on: boolean) => scene.setLod(on),
         // Forward only: jumps the clock of the world to the next `hour` (the night captures of scripts/qa-isles-helicopter-audio-night-v1.mjs).
         forceWeather: (type: string | null) => { qaWeather = type; return type; },
+        quietCordon: (on: boolean) => { qaQuietCordon = on; return on; },
+        // A predator near the hunter starts its chase of the nearest prey it hunts (recipe: the chase is rare to meet).
+        forceChase: (radius = 160) => {
+          const p = faunaRules.predation; if (!living || !p) return null;
+          const alive = living.fauna.animals.filter(a => !a.dead && Math.hypot(a.x - actor.x, a.z - actor.z) < radius);
+          for (const a of alive) { const list = p.preys[a.species]; if (!list?.length || a.legendary) continue;
+            const prey = alive.filter(o => o !== a && !o.airborne && list.includes(o.species)).sort((m, n) => Math.hypot(m.x - a.x, m.z - a.z) - Math.hypot(n.x - a.x, n.z - a.z))[0];
+            if (prey) { a.prey = prey.id; a.timer = p.giveUpSeconds; return {predator: a.id, species: a.species, prey: prey.id, preySpecies: prey.species}; } }
+          return null;
+        },
         setHour: (hour: number) => { seconds += (((hour - worldHour()) % 24) + 24) % 24 * freeRules.clock.realSecondsPerHour; return worldHour() % 24; },
         timing: (reset = false) => { const copy = {...timing}; if (reset) for (const key of Object.keys(timing)) delete timing[key]; return copy; }, rotation: () => rotation,
         archipelago: () => archipelago && {sites: archipelago.sites, cached: archipelago.cachedZones(), width: map.width, depth: archipelago.surfaceDepth},

@@ -5,7 +5,7 @@
  * are a function of the game time: they are only looked up around the hunter.
  * Pure apart from the window it keeps; deterministic: the same seed and the same steps give the same traffic. */
 import {islesTrafficGraphFromMapV1, type IslesTrafficMapRulesV1} from "./islesTrafficMapV1";
-import {createIslesTrafficGraphV1, createIslesTrafficStateV1, islesTrafficSignalsV1, islesTrafficTargetV1, islesTrafficViewV1, stepIslesTrafficV1,
+import {createIslesTrafficGraphV1, createIslesTrafficStateV1, islesTrafficKerbPointV1, islesTrafficSignalsV1, islesTrafficTargetV1, islesTrafficViewV1, stepIslesTrafficV1,
   type IslesTrafficEventV1, type IslesTrafficExternalV1, type IslesTrafficGraphV1, type IslesTrafficRoadRulesV1, type IslesTrafficSignalHeadV1,
   type IslesTrafficStateV1, type IslesTrafficViewV1} from "./islesTrafficRoadV1";
 import {createIslesSeaV1, islesSeaBoatsAtV1, type IslesSeaBoatV1, type IslesSeaEnvV1, type IslesSeaFloatsV1, type IslesSeaRulesV1, type IslesSeaV1} from "./islesTrafficSeaV1";
@@ -69,4 +69,40 @@ export function createIslesVieSeaV1(rules: IslesSeaRulesV1, place: (id: string) 
 /** The boats within `radius` metres of the hunter at a game time (hours). */
 export function islesVieBoatsV1(sea: IslesSeaV1, env: IslesSeaEnvV1, hours: number, at: {x: number; z: number}, radius: number): IslesSeaBoatV1[] {
   return islesSeaBoatsAtV1(sea, env, hours, {x: at.x, z: at.z, radius});
+}
+
+/** A road sign of the streets read around the hunter: give way, priority to the right ahead, speed limit. */
+export interface IslesVieRoadSignV1 { id: string; kind: "cedez" | "priorite-a-droite" | "limite"; label: string; x: number; z: number; yaw: number; speedKmh?: number }
+
+/** The signs of the window within `window.drawMeters` of the hunter (ISLES-VIE-B), as in life: a give-way sign on the
+ * kerb at the stop line of every minor approach of a give-way junction, a "priority to the right" triangle 30 m before
+ * an unruled junction, and the speed limit 10 m after a junction on every lane of 300 m or more, each facing the drivers
+ * of its lane on the kerb to their right, half a metre beyond the carriageway. */
+export function islesVieRoadSignsV1(road: IslesVieRoadV1, rules: IslesVieRoadRulesV1, at: {x: number; z: number}): IslesVieRoadSignV1[] {
+  const graph = road.graph;
+  if (!graph) return [];
+  let all = signsCache.get(graph);
+  if (!all) { all = signsOf(graph); signsCache.set(graph, all); }
+  return all.filter(sign => Math.hypot(sign.x - at.x, sign.z - at.z) <= rules.window.drawMeters);
+}
+
+/** The signs of a graph, found once (the graph of a window does not change). */
+const signsCache = new WeakMap<IslesTrafficGraphV1, IslesVieRoadSignV1[]>();
+function signsOf(graph: IslesTrafficGraphV1): IslesVieRoadSignV1[] {
+  const out: IslesVieRoadSignV1[] = [], byId = new Map(graph.edges.map(e => [e.id, e]));
+  const put = (edgeId: string, along: number, sign: Omit<IslesVieRoadSignV1, "x" | "z" | "yaw">) => {
+    const e = byId.get(edgeId)!, kerb = islesTrafficKerbPointV1(graph, edgeId, Math.max(0, Math.min(e.length, along)));
+    // Half a metre beyond the kerb, away from the middle of the street; the face of the sign looks back at the drivers.
+    const out1 = Math.hypot(kerb.x - (e.ax + e.dx * along), kerb.z - (e.az + e.dz * along)) || 1;
+    const x = kerb.x + (kerb.x - (e.ax + e.dx * along)) / out1 * 0.5, z = kerb.z + (kerb.z - (e.az + e.dz * along)) / out1 * 0.5;
+    out.push({...sign, x, z, yaw: kerb.yaw + Math.PI});
+  };
+  for (const e of graph.edges) {
+    const node = graph.nodes[e.to];
+    if (node.gate) continue;
+    if (node.control === "cedez" && !e.major) put(e.id, e.stopLine, {id: "cedez:" + e.id, kind: "cedez", label: "Cédez le passage"});
+    if (node.control === "droite" && e.stopLine > 40) put(e.id, e.stopLine - 30, {id: "droite:" + e.id, kind: "priorite-a-droite", label: "Intersection, priorité à droite"});
+    if (e.length >= 300) { const kmh = Math.round(e.speed * 3.6 / 10) * 10; put(e.id, e.entry + 10, {id: "limite:" + e.id, kind: "limite", label: "Limite " + kmh + " km/h", speedKmh: kmh}); }
+  }
+  return out;
 }

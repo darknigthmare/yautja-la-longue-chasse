@@ -57,7 +57,10 @@ test('a street of a town grid: nothing on a crossing, a signal at the corners of
   assert.deepEqual(draws({street: true, pave: 'crossing'}), {});
   assert.deepEqual(Object.keys(draws({street: true, pave: 'corner'})), ['traffic-light']);
   assert.deepEqual(draws({street: true, pave: 'corner', stamp: 'industrial', islandId: 'steelwater'}), {}, 'ni feu ni lampadaire au coin des entrepôts, qui ne sont pas éclairés');
-  assert.deepEqual(Object.keys(draws({street: true, pave: 'corner', stamp: 'port', islandId: 'steelwater'})), ['lamp'], 'un lampadaire au coin d’un lieu éclairé sans feux');
+  // ISLES-VIE-B : plus de lampadaire dans le virage d'un carrefour ; ceux du trottoir partent à pas fixe du coin.
+  assert.deepEqual(draws({street: true, pave: 'corner', stamp: 'port', islandId: 'steelwater'}), {}, 'pas de lampadaire au coin d’un lieu éclairé sans feux');
+  assert.deepEqual(draws({street: true, pave: 'walk', kerbside: true, kerbAlong: 4 + 14, kerbSide: 1, stamp: 'port', islandId: 'steelwater'}, 50).lamp, 50, 'lampadaire au pas du trottoir');
+  assert.equal(draws({street: true, pave: 'walk', kerbside: true, kerbAlong: 4 + 7, kerbSide: 1, stamp: 'port', islandId: 'steelwater'}, 50).lamp, undefined, 'pas entre deux pas');
   const walk = draws({street: true, pave: 'walk'}), furniture = new Set([...RULES.stamps.city.walk, 'lamp']);
   for (const prop of Object.keys(walk)) assert.ok(furniture.has(prop), prop + ' sur un trottoir');
   for (const prop of ['street-tree', 'hydrant', 'bench', 'lamp']) assert.ok(walk[prop] > 0, prop + ' sur les trottoirs');

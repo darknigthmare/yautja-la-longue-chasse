@@ -61,7 +61,23 @@ const travel = async (x, z, wait = 4000) => { await hook((isles, at) => isles.tr
 const site = id => { const found = size.sites.find(item => item.id === id); assert.ok(found, 'site ' + id); return found; };
 /** Sites of an island by its name ("Frost Isle"). */
 /** A capture of the world alone: the interface is hidden for the shot. */
-const cleanShot = async name => { const veil = await page.addStyleTag({content: 'body *:not(canvas):not(:has(canvas)){visibility:hidden!important}'}); await shot(name); await veil.evaluate(node => node.remove()); };
+// Only the largest canvas (the world) stays: the panels that hold a small canvas (the minimap) used to leave their dark
+// box on the capture, empty, since their text was hidden but not their background.
+const cleanShot = async name => {
+  await page.evaluate(() => {
+    const world = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0];
+    const keep = new Set(); for (let node = world; node; node = node.parentElement) keep.add(node);
+    for (const node of document.body.querySelectorAll('*')) {
+      if (keep.has(node)) { if (node !== world) { node.dataset.qaVeil = node.style.cssText; node.style.background = 'transparent'; node.style.boxShadow = 'none'; node.style.borderColor = 'transparent'; } }
+      else if (!node.closest('[data-qa-hidden]') && node.parentElement && keep.has(node.parentElement)) { node.dataset.qaHidden = node.style.visibility; node.style.visibility = 'hidden'; }
+    }
+  });
+  await shot(name);
+  await page.evaluate(() => {
+    for (const node of document.querySelectorAll('[data-qa-veil]')) { node.style.cssText = node.dataset.qaVeil; delete node.dataset.qaVeil; }
+    for (const node of document.querySelectorAll('[data-qa-hidden]')) { node.style.visibility = node.dataset.qaHidden; delete node.dataset.qaHidden; }
+  });
+};
 /** Sets the hunter down beside an animal (by id), calm, and returns where the animal is. */
 const besideAnimal = (id, dx = -4, dz = 5) => hook((isles, arg) => { const a = isles.fauna().find(item => item.id === arg.id);
   if (a) { isles.place(a.x + arg.dx, a.z + arg.dz); isles.calm(); } return a ?? null; }, {id, dx, dz});
@@ -103,7 +119,27 @@ async function fauna() {
   report.metrics.fauna = {newSpeciesSeen: [...seen.keys()], roles};
   step('espèces nouvelles rencontrées', {count: seen.size, roles});
   assert.ok(seen.size >= 8, 'au moins huit espèces nouvelles à l’écran : ' + seen.size);
-  if (!hunting) step('aucun prédateur en chasse rencontré pendant la tournée');
+  if (!hunting) {
+    // Rare to meet: the chase is started by the QA hook beside the hunter, then seen from afar.
+    for (const island of islands) {
+      for (const spot of sitesOf(island).slice(0, 3)) {
+        await travel(spot.x, spot.z, 2500);
+        await hook(isles => { isles.setHour(10); isles.calm(); isles.advance(5); });
+        const forced = await hook(isles => isles.forceChase(220));
+        if (!forced) continue;
+        await hook(isles => isles.advance(0.5));
+        await besideAnimal(forced.predator, -12, 12);
+        await page.waitForTimeout(400);
+        const now = await hook((isles, id) => isles.vie().animals.find(a => a.id === id), forced.predator);
+        hunting = {island, ...forced, prey: now?.prey ?? null, forced: true};
+        await cleanShot('faune-chasse-' + island.toLowerCase().replace(/\W+/g, '-') + '-' + forced.species);
+        step('un prédateur en chasse (forcée par crochet QA)', hunting);
+        break;
+      }
+      if (hunting) break;
+    }
+    if (!hunting) step('aucun prédateur en chasse, même forcée');
+  }
   const vie = await hook(isles => isles.vie());
   report.metrics.tracks = {count: vie.tracks, days: vie.days};
   step('pistes laissées par les animaux', {tracks: vie.tracks});
@@ -190,6 +226,8 @@ try {
   await page.waitForFunction(() => window.__islesV1?.kind === 'world', null, {timeout: 60000});
   await page.locator('[data-isles-place]').waitFor({timeout: 60000});
   await page.waitForTimeout(2500);
+  // The army of the cordon of ARGOS stays quiet: the recipe looks at the world, not at a dead hunter.
+  await hook(isles => isles.quietCordon(true));
   size = await hook(isles => isles.archipelago());
   step('archipel ouvert', {sites: size.sites.length});
   if (wants('faune')) await fauna();

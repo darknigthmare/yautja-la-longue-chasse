@@ -28,7 +28,17 @@ const wanted = option('--sites', '') ? option('--sites', '').split(',') : null;
 const sites = world.sites.filter(site => wanted ? wanted.includes(site.id) : TOWN.has(site.stamp));
 
 /** The ground under a prop, in the words of the rulebook. */
-const supportOf = t => t.kind === 'road' ? ((t.mark ?? 0) >= 2 ? 'carriageway' : t.mark === 1 ? 'walk' : 'square') : (rulebook.supports.includes(t.kind) ? t.kind : 'yard');
+// The map has no quay nor yard tiles: a harbour's hard ground (rock, paving) is its quay, the paving of a works zone its
+// yard, a parking zone's paving its car park. Written here once, so that the rulebook keeps the words of real life.
+const QUAYS = new Set(['port', 'harbor', 'marina', 'pier']), YARDS = new Set(['industrial', 'refinery', 'military-base', 'geothermal', 'polar-station']);
+const supportOf = (t, stamp) => {
+  if (t.kind === 'road' && (t.mark ?? 0) >= 2) return 'carriageway';
+  if (QUAYS.has(stamp) && (t.kind === 'rock' || t.kind === 'road')) return 'quay';
+  if (YARDS.has(stamp) && t.kind === 'road') return 'yard';
+  if (stamp === 'parking' && t.kind === 'road') return 'parking';
+  if (t.kind === 'road') return t.mark === 1 ? 'walk' : 'square';
+  return rulebook.supports.includes(t.kind) ? t.kind : 'yard';
+};
 const hash = (x, z) => { let h = Math.imul(x, 73856093) ^ Math.imul(z, 19349663); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 
 const total = {}, examples = {}, perSite = [];
@@ -38,7 +48,7 @@ for (const site of sites) {
     const t = world.tileAt(x, z);
     if (!t.prop || !rulebook.objects[t.prop]) continue;
     const yaw = F.islesPropFacingV1(living.props.facing, (tx, tz) => world.tileAt(tx, tz), x, z, t.prop, hash(x, z), true);
-    placements.push({...F.islesBuiltTilePlacementV1(t.prop, x, z, yaw, tile, supportOf(t)), place: site.stamp});
+    placements.push({...F.islesBuiltTilePlacementV1(t.prop, x, z, yaw, tile, supportOf(t, site.stamp)), place: site.stamp});
   }
   const graph = F.islesTrafficGraphFromMapV1({tileMeters: tile, sample: (x, z) => world.tileAt(x, z)}, {tx0: cx - half, tz0: cz - half, tx1: cx + half, tz1: cz + half}, traffic.road);
   const node = new Map(graph.nodes.map(n => [n.id, n]));

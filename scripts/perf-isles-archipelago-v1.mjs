@@ -120,6 +120,8 @@ try {
   await page.waitForFunction(() => window.__islesV1?.kind === 'world', null, {timeout: 60000});
   await page.locator('[data-isles-place]').waitFor({timeout: 60000});
   await page.waitForTimeout(2500);
+  // --quiet-cordon: the army of the cordon of ARGOS does not end the hunter during the measure (QA hook).
+  if (argv.includes('--quiet-cordon')) await hook(isles => isles.quietCordon?.(true));
   size = await hook(isles => isles.archipelago());
   if (argv.includes('--review')) {
     // --review [--sites 9.1,4.3] [--shift 16,24] [--zoom 1] [--person prime-le-banni] [--animal zebre,renne] [--board]: one daylight capture per site, hunter calm, interface hidden.

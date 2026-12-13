@@ -29,6 +29,8 @@
 .chip b{font-size:15px}
 .status,.team{position:absolute;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);display:grid;gap:6px}
 .status{top:60px;left:12px;width:min(260px,calc(100vw - 24px))}
+/* The state of the hunter never runs under the action buttons: limited height, its own scroll (ISLES-VIE-B). */
+.nativeDetails>.status{max-height:calc(100% - 250px);overflow-y:auto;overscroll-behavior:contain;align-content:start}
 .status label{display:grid;gap:2px}
 .status meter,.prompts meter{width:100%;height:8px}
 .motion,.tech{margin:0;color:#a9bab1}

@@ -1,109 +1,43 @@
 {
   "sites": 32,
-  "placements": 8065,
-  "issues": 6175,
+  "placements": 7273,
+  "issues": 1935,
   "byRule": {
-    "support": 2360,
-    "kerb": 691,
-    "facing": 216,
-    "spacing": 2340,
-    "clearance": 264,
-    "rhythm": 81,
-    "align": 7,
-    "junction": 126,
-    "away": 25,
-    "needs": 65
+    "support": 646,
+    "facing": 129,
+    "kerb": 469,
+    "spacing": 293,
+    "clearance": 186,
+    "rhythm": 73,
+    "junction": 103,
+    "away": 26,
+    "needs": 8,
+    "align": 2
   },
   "top": [
     {
       "key": "spacing:lamp",
       "site": "1N.4",
-      "count": 1158,
-      "message": "deux lampadaire à 8,5 m l'un de l'autre, 14 m au moins"
-    },
-    {
-      "key": "spacing:playground",
-      "site": "2.5",
-      "count": 365,
-      "message": "deux aire de jeux à 20 m l'un de l'autre, 120 m au moins"
-    },
-    {
-      "key": "support:pallet",
-      "site": "5.1",
-      "count": 304,
-      "message": "palette posé sur « walk » ; sols admis : yard, quay, parking"
-    },
-    {
-      "key": "support:wreck-car",
-      "site": "1N.4",
-      "count": 269,
-      "message": "épave de voiture posé sur « walk » ; sols admis : carriageway, parking, yard"
+      "count": 201,
+      "message": "deux lampadaire à 11,3 m l'un de l'autre, 14 m au moins"
     },
     {
       "key": "kerb:sign",
       "site": "1N.4",
-      "count": 230,
+      "count": 194,
       "message": "panneau trop loin de la chaussée (2,5 m au plus)"
-    },
-    {
-      "key": "spacing:mailbox",
-      "site": "1S.3",
-      "count": 229,
-      "message": "deux boîte aux lettres à 17,1 m l'un de l'autre, 80 m au moins"
     },
     {
       "key": "support:car",
       "site": "1S.3",
-      "count": 198,
+      "count": 171,
       "message": "voiture garée posé sur « square » ; sols admis : carriageway, parking, yard"
-    },
-    {
-      "key": "support:buoy",
-      "site": "3.3",
-      "count": 189,
-      "message": "bouée posé sur « rock » ; sols admis : sand, quay"
-    },
-    {
-      "key": "spacing:bus-stop",
-      "site": "1S.3",
-      "count": 166,
-      "message": "deux arrêt de bus à 100,3 m l'un de l'autre, 150 m au moins"
-    },
-    {
-      "key": "support:net-rack",
-      "site": "3.3",
-      "count": 161,
-      "message": "séchoir à filets posé sur « rock » ; sols admis : sand, quay"
-    },
-    {
-      "key": "support:crate-stack",
-      "site": "3.3",
-      "count": 154,
-      "message": "pile de caisses posé sur « rock » ; sols admis : yard, quay, parking, grass"
     },
     {
       "key": "kerb:lamp",
       "site": "1N.4",
-      "count": 145,
+      "count": 157,
       "message": "lampadaire trop loin de la chaussée (2 m au plus)"
-    },
-    {
-      "key": "spacing:hydrant",
-      "site": "1S.3",
-      "count": 132,
-      "message": "deux bouche d'incendie à 16 m l'un de l'autre, 60 m au moins"
-    },
-    {
-      "key": "support:bike",
-      "site": "2.3",
-      "count": 120,
-      "message": "vélo à l'arceau posé sur « grass » ; sols admis : walk, verge, quay, square, yard"
-    },
-    {
-      "key": "spacing:well",
-      "site": "2.3",
-      "count": 116,
-      "message": "deux puits à 24,3 m l'un de l'autre, 60 m au moins"
     },
     {
       "key": "junction:traffic-light",
@@ -112,73 +46,139 @@
       "message": "feu tricolore à 39,1 m d'un carrefour, 12 m au plus"
     },
     {
+      "key": "support:wreck-car",
+      "site": "1N.4",
+      "count": 90,
+      "message": "épave de voiture posé sur « square » ; sols admis : carriageway, parking, yard"
+    },
+    {
       "key": "clearance:lamp",
       "site": "1N.4",
-      "count": 93,
+      "count": 72,
       "message": "lampadaire trop près de épave de voiture (0,9 m de vide pour 1 m)"
     },
     {
-      "key": "support:forklift",
-      "site": "5.1",
-      "count": 90,
-      "message": "chariot élévateur posé sur « square » ; sols admis : yard, quay, parking"
-    },
-    {
-      "key": "support:container",
-      "site": "5.1",
-      "count": 80,
-      "message": "conteneur posé sur « square » ; sols admis : yard, quay, parking"
-    },
-    {
-      "key": "support:boat",
-      "site": "3.3",
-      "count": 78,
-      "message": "bateau à sec posé sur « rock » ; sols admis : sand, quay, yard"
-    },
-    {
-      "key": "spacing:trap",
-      "site": "3.3",
-      "count": 78,
-      "message": "deux piège à 8,5 m l'un de l'autre, 30 m au moins"
-    },
-    {
-      "key": "support:cable-reel",
-      "site": "5.1",
-      "count": 69,
-      "message": "touret de câble posé sur « square » ; sols admis : yard, verge, parking"
-    },
-    {
-      "key": "needs:bus-stop",
+      "key": "facing:traffic-light",
       "site": "1S.3",
-      "count": 65,
-      "message": "arrêt de bus sans banc à moins de 3 m"
+      "count": 54,
+      "message": "feu tricolore mal tourné : doit faire face aux conducteurs de la voie proche"
+    },
+    {
+      "key": "rhythm:lamp",
+      "site": "1N.5",
+      "count": 51,
+      "message": "route « j3547:11087-j3563:11087 » : aucun lampadaire sur 32 m"
+    },
+    {
+      "key": "kerb:street-tree",
+      "site": "1S.3",
+      "count": 40,
+      "message": "arbre d'alignement trop loin de la chaussée (3 m au plus)"
+    },
+    {
+      "key": "kerb:bollard",
+      "site": "4.1",
+      "count": 35,
+      "message": "potelet trop loin de la chaussée (0,8 m au plus)"
+    },
+    {
+      "key": "spacing:bin",
+      "site": "1S.3",
+      "count": 33,
+      "message": "deux poubelle à 6,3 m l'un de l'autre, 12 m au moins"
+    },
+    {
+      "key": "support:cart",
+      "site": "10.1",
+      "count": 32,
+      "message": "charrette posé sur « sand » ; sols admis : yard, grass, square, carriageway, quay"
+    },
+    {
+      "key": "facing:sign",
+      "site": "1N.4",
+      "count": 31,
+      "message": "panneau mal tourné : doit faire face aux conducteurs de la voie proche"
+    },
+    {
+      "key": "support:bike",
+      "site": "10.1",
+      "count": 28,
+      "message": "vélo à l'arceau posé sur « sand » ; sols admis : walk, verge, quay, square, yard, grass"
+    },
+    {
+      "key": "clearance:car",
+      "site": "2.4",
+      "count": 25,
+      "message": "voiture garée trop près de lampadaire (0,8 m de vide pour 1 m)"
+    },
+    {
+      "key": "support:tent",
+      "site": "1N.4",
+      "count": 24,
+      "message": "tente posé sur « square » ; sols admis : grass, sand, savanna, snow, mud"
+    },
+    {
+      "key": "support:net-rack",
+      "site": "13.1",
+      "count": 23,
+      "message": "séchoir à filets posé sur « snow » ; sols admis : sand, quay"
+    },
+    {
+      "key": "rhythm:street-tree",
+      "site": "1S.3",
+      "count": 22,
+      "message": "route « j4475:17603-j4475:17621 » : il manque 3 arbre d'alignement entre 0 m et 27 m (un tous les 10 m)"
+    },
+    {
+      "key": "support:buoy",
+      "site": "13.1",
+      "count": 22,
+      "message": "bouée posé sur « snow » ; sols admis : sand, quay"
+    },
+    {
+      "key": "support:pallet",
+      "site": "13.1",
+      "count": 22,
+      "message": "palette posé sur « snow » ; sols admis : yard, quay, parking, grass"
     },
     {
       "key": "support:market-stall",
-      "site": "2.3",
-      "count": 65,
-      "message": "étal de marché posé sur « grass » ; sols admis : square, walk, quay, yard"
+      "site": "10.1",
+      "count": 19,
+      "message": "étal de marché posé sur « sand » ; sols admis : square, walk, quay, yard, grass"
     },
     {
-      "key": "support:drying-rack",
-      "site": "3.3",
-      "count": 65,
-      "message": "séchoir posé sur « rock » ; sols admis : sand, yard, grass, quay"
+      "key": "support:flower-bed",
+      "site": "10.1",
+      "count": 19,
+      "message": "massif de fleurs posé sur « sand » ; sols admis : grass, yard, square"
+    },
+    {
+      "key": "spacing:sign",
+      "site": "1N.4",
+      "count": 16,
+      "message": "deux panneau à 6,3 m l'un de l'autre, 8 m au moins"
+    },
+    {
+      "key": "support:van",
+      "site": "2.4",
+      "count": 16,
+      "message": "fourgon posé sur « square » ; sols admis : carriageway, parking, yard"
     }
   ],
   "perSite": [
     {
       "site": "1N.4",
       "stamp": "town",
-      "placements": 566,
+      "placements": 437,
       "roads": 107,
-      "issues": 768,
+      "issues": 109,
       "byRule": {
-        "support": 131,
-        "kerb": 37,
-        "facing": 3,
-        "spacing": 557,
-        "clearance": 40
+        "support": 27,
+        "facing": 2,
+        "kerb": 14,
+        "spacing": 39,
+        "clearance": 27
       }
     },
     {
@@ -186,10 +186,10 @@
       "stamp": "village",
       "placements": 252,
       "roads": 124,
-      "issues": 136,
+      "issues": 114,
       "byRule": {
-        "support": 61,
-        "kerb": 36,
+        "kerb": 25,
+        "support": 50,
         "facing": 8,
         "spacing": 3,
         "clearance": 2,
@@ -199,236 +199,227 @@
     {
       "site": "1N.6",
       "stamp": "town",
-      "placements": 552,
+      "placements": 430,
       "roads": 115,
-      "issues": 761,
+      "issues": 147,
       "byRule": {
-        "support": 151,
-        "kerb": 47,
-        "facing": 51,
-        "clearance": 58,
-        "spacing": 449,
-        "align": 3,
+        "support": 36,
+        "facing": 13,
+        "kerb": 30,
+        "clearance": 26,
+        "spacing": 40,
         "rhythm": 2
       }
     },
     {
       "site": "1S.3",
       "stamp": "town",
-      "placements": 514,
+      "placements": 475,
       "roads": 120,
-      "issues": 319,
+      "issues": 145,
       "byRule": {
-        "junction": 30,
-        "kerb": 32,
-        "support": 9,
-        "facing": 26,
-        "spacing": 187,
-        "clearance": 14,
+        "kerb": 28,
+        "junction": 21,
+        "support": 8,
+        "facing": 21,
+        "clearance": 16,
+        "spacing": 42,
         "away": 4,
-        "needs": 14,
-        "rhythm": 2,
-        "align": 1
+        "needs": 2,
+        "rhythm": 3
       }
     },
     {
       "site": "2.3",
       "stamp": "village",
-      "placements": 213,
+      "placements": 193,
       "roads": 66,
-      "issues": 86,
+      "issues": 37,
       "byRule": {
-        "support": 47,
-        "kerb": 11,
+        "support": 19,
+        "kerb": 9,
         "facing": 6,
         "junction": 1,
-        "spacing": 20,
-        "clearance": 1
+        "clearance": 1,
+        "spacing": 1
       }
     },
     {
       "site": "2.4",
       "stamp": "town",
-      "placements": 530,
+      "placements": 488,
       "roads": 111,
-      "issues": 303,
+      "issues": 102,
       "byRule": {
-        "support": 11,
-        "kerb": 17,
-        "junction": 11,
-        "facing": 14,
-        "spacing": 216,
-        "clearance": 14,
-        "away": 7,
-        "needs": 12,
-        "rhythm": 1
+        "facing": 12,
+        "kerb": 13,
+        "support": 5,
+        "junction": 2,
+        "clearance": 13,
+        "spacing": 45,
+        "away": 10,
+        "rhythm": 2
       }
     },
     {
       "site": "2.5",
       "stamp": "school",
-      "placements": 400,
+      "placements": 365,
       "roads": 5,
-      "issues": 560,
+      "issues": 112,
       "byRule": {
-        "support": 86,
-        "kerb": 38,
-        "facing": 4,
-        "clearance": 49,
-        "spacing": 379,
-        "needs": 4
+        "support": 54,
+        "kerb": 34,
+        "facing": 2,
+        "clearance": 5,
+        "spacing": 15,
+        "needs": 2
       }
     },
     {
       "site": "3.3",
       "stamp": "harbor",
-      "placements": 274,
+      "placements": 243,
       "roads": 0,
-      "issues": 232,
+      "issues": 42,
       "byRule": {
         "kerb": 20,
-        "support": 168,
-        "spacing": 43,
+        "support": 18,
+        "spacing": 3,
         "clearance": 1
       }
     },
     {
       "site": "4.1",
       "stamp": "city",
-      "placements": 150,
+      "placements": 136,
       "roads": 67,
-      "issues": 64,
+      "issues": 28,
       "byRule": {
-        "kerb": 14,
-        "support": 6,
-        "facing": 8,
-        "junction": 6,
-        "clearance": 10,
-        "spacing": 15,
-        "away": 1,
-        "needs": 4
+        "kerb": 8,
+        "junction": 4,
+        "facing": 4,
+        "clearance": 6,
+        "spacing": 6
       }
     },
     {
       "site": "4.2",
       "stamp": "city",
-      "placements": 172,
+      "placements": 163,
       "roads": 18,
-      "issues": 89,
+      "issues": 67,
       "byRule": {
-        "kerb": 35,
-        "support": 6,
-        "facing": 10,
+        "kerb": 29,
         "junction": 12,
-        "clearance": 4,
-        "spacing": 13,
-        "away": 1,
-        "needs": 4,
-        "rhythm": 4
+        "facing": 6,
+        "support": 1,
+        "clearance": 7,
+        "spacing": 8,
+        "away": 2,
+        "align": 1,
+        "rhythm": 1
       }
     },
     {
       "site": "4.3",
       "stamp": "city",
-      "placements": 230,
+      "placements": 212,
       "roads": 27,
-      "issues": 166,
+      "issues": 88,
       "byRule": {
-        "kerb": 29,
-        "facing": 20,
-        "junction": 22,
-        "support": 11,
-        "spacing": 52,
-        "clearance": 13,
-        "away": 5,
-        "needs": 9,
-        "align": 1,
+        "kerb": 21,
+        "facing": 13,
+        "junction": 21,
+        "support": 1,
+        "spacing": 9,
+        "clearance": 15,
+        "away": 2,
+        "needs": 2,
         "rhythm": 4
       }
     },
     {
       "site": "4.5",
       "stamp": "city",
-      "placements": 204,
+      "placements": 186,
       "roads": 38,
-      "issues": 113,
+      "issues": 67,
       "byRule": {
-        "kerb": 32,
-        "support": 23,
-        "facing": 10,
-        "junction": 6,
-        "spacing": 13,
-        "clearance": 11,
-        "away": 5,
-        "needs": 5,
-        "rhythm": 8
+        "kerb": 17,
+        "facing": 7,
+        "junction": 5,
+        "support": 11,
+        "away": 3,
+        "clearance": 14,
+        "spacing": 4,
+        "needs": 1,
+        "rhythm": 5
       }
     },
     {
       "site": "4.6",
       "stamp": "city",
-      "placements": 199,
+      "placements": 174,
       "roads": 26,
-      "issues": 81,
+      "issues": 50,
       "byRule": {
-        "facing": 5,
-        "kerb": 28,
-        "junction": 6,
-        "support": 10,
-        "spacing": 11,
-        "clearance": 12,
-        "needs": 2,
-        "rhythm": 7
+        "facing": 3,
+        "kerb": 21,
+        "junction": 5,
+        "support": 3,
+        "clearance": 11,
+        "spacing": 3,
+        "rhythm": 4
       }
     },
     {
       "site": "4.7",
       "stamp": "city",
-      "placements": 181,
+      "placements": 170,
       "roads": 38,
-      "issues": 88,
+      "issues": 63,
       "byRule": {
-        "kerb": 21,
         "junction": 15,
-        "support": 7,
-        "facing": 12,
-        "clearance": 8,
-        "spacing": 16,
-        "needs": 6,
-        "align": 1,
+        "facing": 8,
+        "kerb": 11,
+        "support": 1,
+        "spacing": 11,
+        "clearance": 13,
+        "away": 1,
+        "needs": 1,
         "rhythm": 2
       }
     },
     {
       "site": "4.8",
       "stamp": "city",
-      "placements": 224,
+      "placements": 215,
       "roads": 53,
-      "issues": 138,
+      "issues": 92,
       "byRule": {
-        "kerb": 54,
-        "facing": 16,
+        "kerb": 39,
         "junction": 13,
-        "support": 10,
-        "clearance": 11,
-        "spacing": 22,
-        "away": 2,
-        "needs": 5,
-        "rhythm": 4,
-        "align": 1
+        "facing": 9,
+        "support": 1,
+        "away": 4,
+        "spacing": 10,
+        "clearance": 12,
+        "align": 1,
+        "rhythm": 3
       }
     },
     {
       "site": "4.11",
       "stamp": "suburb",
-      "placements": 298,
+      "placements": 271,
       "roads": 3,
-      "issues": 290,
+      "issues": 108,
       "byRule": {
-        "support": 84,
-        "kerb": 69,
+        "support": 51,
+        "kerb": 43,
         "facing": 1,
-        "spacing": 134,
+        "spacing": 11,
         "clearance": 2
       }
     },
@@ -437,9 +428,9 @@
       "stamp": "marina",
       "placements": 356,
       "roads": 1,
-      "issues": 220,
+      "issues": 70,
       "byRule": {
-        "support": 180,
+        "support": 30,
         "kerb": 29,
         "facing": 1,
         "spacing": 10
@@ -448,14 +439,14 @@
     {
       "site": "5.1",
       "stamp": "industrial",
-      "placements": 166,
+      "placements": 154,
       "roads": 62,
-      "issues": 98,
+      "issues": 33,
       "byRule": {
-        "support": 69,
-        "kerb": 11,
-        "facing": 2,
-        "spacing": 10,
+        "facing": 3,
+        "support": 7,
+        "kerb": 10,
+        "spacing": 7,
         "clearance": 1,
         "rhythm": 5
       }
@@ -465,9 +456,9 @@
       "stamp": "port",
       "placements": 264,
       "roads": 61,
-      "issues": 203,
+      "issues": 30,
       "byRule": {
-        "support": 197,
+        "support": 24,
         "kerb": 4,
         "facing": 1,
         "clearance": 1
@@ -476,29 +467,27 @@
     {
       "site": "5.3",
       "stamp": "industrial",
-      "placements": 107,
+      "placements": 91,
       "roads": 20,
-      "issues": 30,
+      "issues": 12,
       "byRule": {
-        "support": 21,
-        "kerb": 6,
-        "facing": 1,
+        "kerb": 7,
+        "support": 1,
         "clearance": 1,
-        "spacing": 1
+        "spacing": 3
       }
     },
     {
       "site": "5.4",
       "stamp": "industrial",
-      "placements": 130,
+      "placements": 100,
       "roads": 24,
-      "issues": 81,
+      "issues": 35,
       "byRule": {
-        "support": 31,
-        "kerb": 17,
-        "facing": 1,
+        "support": 8,
+        "kerb": 12,
         "clearance": 4,
-        "spacing": 28
+        "spacing": 11
       }
     },
     {
@@ -506,9 +495,9 @@
       "stamp": "port",
       "placements": 229,
       "roads": 28,
-      "issues": 185,
+      "issues": 29,
       "byRule": {
-        "support": 178,
+        "support": 22,
         "kerb": 4,
         "facing": 1,
         "clearance": 2
@@ -517,14 +506,14 @@
     {
       "site": "5.10",
       "stamp": "industrial",
-      "placements": 213,
+      "placements": 181,
       "roads": 8,
-      "issues": 101,
+      "issues": 23,
       "byRule": {
+        "support": 3,
+        "facing": 2,
         "kerb": 12,
-        "support": 78,
-        "facing": 1,
-        "spacing": 6,
+        "spacing": 2,
         "clearance": 4
       }
     },
@@ -541,10 +530,10 @@
       "stamp": "parking",
       "placements": 62,
       "roads": 43,
-      "issues": 30,
+      "issues": 38,
       "byRule": {
+        "support": 31,
         "kerb": 5,
-        "support": 23,
         "spacing": 1,
         "clearance": 1
       }
@@ -552,69 +541,64 @@
     {
       "site": "9.7",
       "stamp": "village",
-      "placements": 220,
+      "placements": 197,
       "roads": 104,
-      "issues": 101,
+      "issues": 7,
       "byRule": {
-        "kerb": 15,
-        "support": 68,
-        "facing": 3,
-        "spacing": 15
+        "support": 4,
+        "kerb": 2,
+        "facing": 1
       }
     },
     {
       "site": "11.1",
       "stamp": "village",
-      "placements": 223,
+      "placements": 198,
       "roads": 112,
-      "issues": 130,
+      "issues": 35,
       "byRule": {
-        "support": 54,
-        "kerb": 25,
-        "facing": 5,
+        "support": 9,
+        "kerb": 4,
+        "facing": 2,
         "junction": 3,
-        "spacing": 27,
+        "clearance": 1,
         "rhythm": 16
       }
     },
     {
       "site": "12.3",
       "stamp": "industrial",
-      "placements": 107,
+      "placements": 89,
       "roads": 10,
-      "issues": 57,
+      "issues": 1,
       "byRule": {
-        "support": 44,
-        "facing": 1,
-        "kerb": 5,
-        "spacing": 7
+        "spacing": 1
       }
     },
     {
       "site": "13.1",
       "stamp": "harbor",
-      "placements": 304,
+      "placements": 277,
       "roads": 1,
-      "issues": 243,
+      "issues": 104,
       "byRule": {
-        "support": 198,
-        "kerb": 14,
+        "support": 88,
+        "kerb": 13,
         "facing": 1,
-        "spacing": 30
+        "spacing": 2
       }
     },
     {
       "site": "10.1",
       "stamp": "village",
-      "placements": 270,
+      "placements": 235,
       "roads": 112,
-      "issues": 233,
+      "issues": 120,
       "byRule": {
-        "support": 145,
-        "kerb": 19,
-        "facing": 2,
+        "support": 114,
+        "kerb": 1,
         "junction": 1,
-        "spacing": 66
+        "spacing": 4
       }
     },
     {
@@ -622,22 +606,22 @@
       "stamp": "port",
       "placements": 256,
       "roads": 0,
-      "issues": 187,
+      "issues": 15,
       "byRule": {
-        "support": 187
+        "support": 15
       }
     },
     {
       "site": "I.3",
       "stamp": "industrial",
-      "placements": 187,
+      "placements": 162,
       "roads": 25,
-      "issues": 82,
+      "issues": 12,
       "byRule": {
-        "support": 66,
-        "kerb": 5,
+        "kerb": 4,
         "facing": 2,
-        "spacing": 9
+        "support": 4,
+        "spacing": 2
       }
     }
   ],

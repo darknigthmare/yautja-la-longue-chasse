@@ -277,12 +277,24 @@ export function islesBuiltValidateV1(rules: IslesBuiltRulebookV1, placements: Is
     grid.get(key)!.push(index);
     byKind.get(p.kind)!.push(index);
   });
-  const told = new Set<string>();
+  const told = new Set<string>(), sides = new Map<number, IslesBuiltRoadSpotV1 | null>();
+  /** The nearest road of a placement and its side, kept once found. */
+  const sideSpot = (index: number): IslesBuiltRoadSpotV1 | null => {
+    if (!sides.has(index)) sides.set(index, roads.map(road => islesBuiltRoadSpotV1(road, placements[index].x, placements[index].z))
+      .filter((spot): spot is IslesBuiltRoadSpotV1 => spot !== null).sort((m, n) => m.edge - n.edge)[0] ?? null);
+    return sides.get(index)!;
+  };
   const pair = (i: number, j: number) => {
     const key = i + ":" + j;
     if (told.has(key)) return;
     told.add(key);
-    const a = placements[i], b = placements[j], fault = pairFault(rules, a, b, sameMinOf(rules, a.kind, places[i], places[j]));
+    const a = placements[i], b = placements[j];
+    // Objects set in lines along the roads (lamp posts): the two kerbs of a street are two lines, never neighbours.
+    if (a.kind === b.kind && rules.objects[a.kind]?.rhythm && roads.length) {
+      const sa = sideSpot(i), sb = sideSpot(j);
+      if (sa && sb && sa.road === sb.road && sa.side !== sb.side) return;
+    }
+    const fault = pairFault(rules, a, b, sameMinOf(rules, a.kind, places[i], places[j]));
     if (!fault) return;
     const la = rules.objects[a.kind].label, lb = rules.objects[b.kind].label;
     const message = fault.rule === "clearance"
