@@ -29,6 +29,10 @@ import { mitigateIslesBiomaskHitV3 } from "./isles/islesBiomaskCombatV3";
 import { islesShotTargetV3, type IslesShotContactV3 } from "./isles/islesShotContactV3";
 import { freshPredatorLeapState, stepPredatorLeap, suspendPredatorLeap } from "./systems/predatorLeap";
 import { solvePredatorLeapRig } from "./hunterLeapPose";
+import {islesPeopleWithReactionsV1} from "./isles/islesPeopleTacticsV1";
+import {islesFaunaWithBehaviourV1} from "./isles/islesFaunaTacticsV1";
+import {islesBossFightPoseV1, islesBossRulesWithTacticsV1} from "./isles/islesBossTacticsV1";
+import {createIslesHunterMotionV1, islesHunterRigFrameV1, stepIslesHunterMotionV1} from "./isles/islesHunterMotionV1";
 import { sampleYautjaCloakV267, normalizeYautjaEffectsPreferences, yautjaCloakStyleForMaskV267, yautjaMaskHasLensesV267, type YautjaCloakRupture } from "./biomaskStealthEffectsV267";
 import { islesHunterLoadoutV268, type IslesHunterLoadoutV268 } from "./isles/islesHunterLoadoutV268";
 import { createIslesEquipmentV268, stepIslesEquipmentV268, suspendIslesEquipmentV268, confirmIslesWeaponHitV268,
@@ -214,6 +218,9 @@ import type {IslesStoryEventV2} from "./isles/islesStoryEventsV2";
 import {createIslesStoryCableCarV2, islesStoryCabinPoseV2, islesStoryCableLineV2, islesStoryCableSpansV2, stepIslesStoryCableCarV2, type IslesStoryCableCarRulesV2} from "./isles/islesStoryCableCarV2";
 import IslesVerdantRack from "./IslesVerdantRack";
 import {IslesAlertMarks, IslesHudGlyph, ISLES_HUD_ICONS, isGlyphMapTone, type IslesMapTone} from "./IslesHudGlyph";
+import {IslesBiomaskHudV1} from "./isles/hud/IslesBiomaskHudV1";
+import {IslesHudSettingsV1} from "./isles/hud/IslesHudSettingsV1";
+import {createIslesHudFeedV1,islesEnemyStateMarksV1,islesHudFeedSnapshotV1,recordIslesIncomingHitV1,recordIslesOutgoingHitV1,type IslesHudFeedSnapshotV1} from "./isles/hud/islesHudFeedV1";
 import {createIslesInfestationSessionV1, islesInfestationActV1, islesInfestationChildTypeV1, islesInfestationHudV1, islesInfestationHunterDiedV1, islesInfestationIslandsV1,
   islesInfestationSaveResumableV1, islesInfestationSessionSaveV1, islesInfestationStartV1, islesInfestationStrikeV1, islesInfestationStruggleV1, islesInfestationTargetsV1,
   islesInfestationViewV1, stepIslesInfestationSessionV1, ISLES_INFESTATION_PLAY_RULES_V1, type IslesInfestationHudV1, type IslesInfestationResinViewV1, type IslesInfestationSessionV1} from "./isles/islesInfestationPlayV1";
@@ -404,6 +411,8 @@ interface HudV1 {
     alert: {level: number; name: string} | null;
   };
   free?: FreeHudV1;
+  /** ISLES-HUD-AAA combat feed: heading, received hits with direction, confirmed contacts, engaged bodies. */
+  feedV1?: IslesHudFeedSnapshotV1;
   /** Mode « Infestation »: counter, seeder, grab, gestation, kit, tracker, end of the game (islesInfestationPlayV1). */
   infestation?: IslesInfestationHudV1 & {captions: string[]; yaw: number};
   world?: {island: string; biome: string; zone: string | null; east: number; south: number; sizeKm: [number, number]; cached: number;
@@ -625,6 +634,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
     }}><h2>Chasse en pause</h2><p>{room?"Pause locale. Les autres chasseurs poursuivent la salle.":"La chasse et le son sont suspendus."}</p>
       <div className={styles.presentationControls} aria-label="Point de vue">{([["isometric","Vue isométrique"],["fps-mobile","FPS mobile"],["fps-fixed","Poste d’affût"]] as const).map(([mode,label])=><button type="button" key={mode} aria-pressed={presentation===mode} disabled={mode==="fps-fixed"&&!!room} onClick={()=>presentationRef.current(mode)}>{label}</button>)}</div>
       {hud?.notice&&<p role="status">{hud.notice}</p>}
+      <IslesHudSettingsV1/>
       <button type="button" ref={resumeRef} onClick={()=>{setBlockedExitV3(null);pauseRef.current(false);}}>Reprendre la chasse</button><button type="button" onClick={()=>leaveIslesV3("quit")}>Retour aux Îles</button>
       {blockedExitV3&&<div role="alert" data-isles-save-blocked><p>L’enregistrement n’a pas été confirmé. L’état actuel de la chasse et du biomask est conservé ici.</p>
         <button type="button" onClick={()=>leaveIslesV3(blockedExitV3)}>Réessayer et {blockedExitV3==="restart"?"rejouer":"quitter"}</button>
@@ -642,6 +652,7 @@ function IslesPlayV1({kind: playKind, seed, reverseMap, room, onQuit, readProfil
         onBlur={()=>commandRef.current(code,false,false)}>{label.replace("Regarder ","")}</button>)}
       <span>{presentation==="fps-fixed"?"Poste d’affût · visée libre":"WASD : déplacement · glisser : regard"} · V : zoom du biomask</span>
     </div>}
+    {hud&&!photo&&<IslesBiomaskHudV1 hud={hud} presentation={presentation} cloakMax={cloak.capacity} accessibility={hunter.settings.huntAccessibility}/>}
     {fieldOpen&&hud&&<IslesFieldPanelV268 value={hud.field} paused={paused} onCommand={command=>fieldCommandRef.current(command)} onClose={()=>setFieldOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
     {supportOpen&&hud&&<IslesSupportPanelV268 value={hud.support} paused={paused} onCommand={command=>supportCommandRef.current(command)} onClose={()=>setSupportOpen(false)} onPointerAction={()=>canvasRef.current?.focus({preventScroll:true})}/>}
     {hud?.world ? <div className={styles.weather} data-weather={hud.world.weatherId} data-night={hud.world.night ? "1" : "0"} data-flash={hud.world.flash ? "1" : "0"} aria-hidden="true"
@@ -939,6 +950,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const weaponStatuses=createIslesWeaponStatusesV284(),weaponFeedback=createIslesWeaponFeedbackV284();
     const weaponContacts:{targetId:string;weapon:string;modelId?:string;contact?:string;before:number;after:number;installed:boolean;at:number}[]=[];
     const shieldContacts:{attackerId?:string;before:number;after:number;at:number;energySpent:number}[]=[];
+    const hudFeedV1=createIslesHudFeedV1();
     let bossStatusIncarnation=0;
     let lastWeaponShotAt=-100;
     let lastWeaponShotId:(typeof hunter.loadout.weaponIds)[number]|null=null;
@@ -1063,7 +1075,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     const climates = new Map<string, string>(archipelagoJson.islands.map(island => [island.id, island.climate]));
     // Every species of the ecosystem; the groups show up as the populations of their island allow (set at each step).
     // On Grayhaven the beast of the quarantine is played by islesGrayhavenBeastV1 (dens, night, charge), not by the common fauna.
-    const withoutGrayBeast = (rules: unknown) => islesGrayhavenFaunaWithoutBeastV1(rules as {islands: Record<string, {fauna?: string[]}>}, grayBeastRules, grayContamination.island) as unknown as IslesFaunaRulesV1;
+    const withoutGrayBeast = (rules: unknown) => islesFaunaWithBehaviourV1(islesGrayhavenFaunaWithoutBeastV1(rules as {islands: Record<string, {fauna?: string[]}>}, grayBeastRules, grayContamination.island) as unknown as IslesFaunaRulesV1);
     let faunaRules = withoutGrayBeast(vieRules.fauna);
     // Trophies of the archipelago follow the rules of the free hunt of Verdant.
     const trophyRules = {...freeRules.trophy, deliveredBonus: freeRules.honor.deliveredBonus};
@@ -1088,8 +1100,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     /** The centre of a tile of a place below or inside, in metres (the missions played in a place). */
     const missionPlaceAt = (placeId: string, u: number, v: number) => placePoint(placeId, [u, v]);
     // The bounties of the free hunt are people types of their own (islesHuntPeopleRulesV1).
-    const peopleRules = islesStoryPeopleRulesV2(islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
-      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntRules), annexBibleJson as unknown as IslesStoryAnnexesRulesV2);
+    const peopleRules = islesPeopleWithReactionsV1(islesStoryPeopleRulesV2(islesHuntPeopleRulesV1(livingJson.people as unknown as IslesPeopleRulesV1 & {lairs: {radiusMeters: number; zones: Record<string, string>; places?: Record<string, {tile: [number, number]; text: string}>};
+      restricted: {radiusMeters: number; zones: Record<string, number>}}, huntRules), annexBibleJson as unknown as IslesStoryAnnexesRulesV2));
     const restrictedSites = archipelago ? Object.entries(peopleRules.restricted.zones).flatMap(([id, level]) => {
       const site = archipelago.sites.find(item => item.id === id);
       return site ? [{id, label: site.label, level, x: site.x, z: site.z}] : [];
@@ -1393,7 +1405,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
     // Mara la Grise joins the bosses (islesGrayhavenBossRulesV1): the engine of islesBossV1 draws and hits her like the others.
     // The Enforcer of the clan too (islesHunterEnforcerBossRulesV1), sent after a Bad Blood.
     const badBloodRules = badBloodJson as unknown as IslesHunterBadBloodRulesV1, enforcerSpec = badBloodRules.effects.enforcer;
-    let bossRules = islesHunterEnforcerBossRulesV1(islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, 1), storyHuntRules), grayCampaign), badBloodRules);
+    let bossRules = islesBossRulesWithTacticsV1(islesHunterEnforcerBossRulesV1(islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, 1), storyHuntRules), grayCampaign), badBloodRules));
     const bossPoint = (wanted: {zone: string; place?: string; tile?: [number, number]; offset?: [number, number]}) => {
       const {zone, place, tile, offset = [0, 0]} = wanted;
       const center = zoneAt(zone);
@@ -1904,8 +1916,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       }
       return result.healthDamage;
     };
-    if(match)match.mitigateDamageV268=(amount,id,contact)=>receiveHunterHitV3(amount,id,contact,match.yautja.actor);
-    if(free)free.mitigateDamageV268=(amount,id,contact)=>receiveHunterHitV3(amount,id,contact,free.player.actor);
+    /** ISLES-HUD-AAA: keeps a received hit and the position of its source for the HUD; returns the damage unchanged. */
+    const hudHitV1=(dealt:number,id:string|undefined,at:{x:number;z:number}=actor)=>{
+      if(dealt>0)recordIslesIncomingHitV1(hudFeedV1,{at:seconds,amount:dealt,from:id?subjects().find(subject=>subject.id===id):null,to:at});return dealt;};
+    if(match)match.mitigateDamageV268=(amount,id,contact)=>hudHitV1(receiveHunterHitV3(amount,id,contact,match.yautja.actor),id,match.yautja.actor);
+    if(free)free.mitigateDamageV268=(amount,id,contact)=>hudHitV1(receiveHunterHitV3(amount,id,contact,free.player.actor),id,free.player.actor);
     const runBiomaskCommand=(command:BiomaskCommandV1)=>{
       const ground=islesGroundBiomaskV1(biomask);
       const accepted=biomaskResult(commandIslesBiomaskV1(biomask,command,biomaskInput()));
@@ -1963,6 +1978,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const after=nativeTarget(hit.targetId);
       confirmIslesWeaponHitV268(equipment,hit,{accepted,healthBefore,healthAfter:after?.health??0,
         active:!!after,dead:!after||after.health<=0});
+      if(accepted&&hit.amount>0&&(!hit.source||hit.source==="hunter"))recordIslesOutgoingHitV1(hudFeedV1,{at:seconds,kill:healthBefore>0&&(!after||after.health<=0),melee:hit.melee});
     };
     const recordFieldDamage=(hit:{targetId:string;amount:number;melee:boolean;knockback?:number;verticalKnockback?:number;hitStun?:number;breaksGuard?:boolean})=>{const target=subjects().find(s=>s.id===hit.targetId);if(!target||target.dead)return;
       if(match?.yautja.duel.phase==="active"&&(!hit.melee||hit.targetId!==match.yautja.duel.humanId))return;
@@ -2389,7 +2405,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         spent("fauna", faunaFrom);
         const peopleFrom = nowMs();
         for (const event of stepped.events) {
-          if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else if(!living.riding){living.health -= receiveHunterHitV3(event.damage,"animal:"+event.animalId); living.hurtAt = seconds;} }
+          if (event.type === "attack" && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else if(!living.riding){living.health -= hudHitV1(receiveHunterHitV3(event.damage,"animal:"+event.animalId),"animal:"+event.animalId); living.hurtAt = seconds;} }
           if (event.type === "flushed") note("Envol : " + islesVieLabelV1(vieRules, event.species));
           if (event.type === "preyKilled") note("Un " + islesVieLabelV1(vieRules, event.predator) + " abat un " + islesVieLabelV1(vieRules, event.prey) + ".");
         }
@@ -2414,7 +2430,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         living.people = lived.state;
         spent("people", peopleFrom);
         for (const event of lived.events) {
-          if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else{living.health -= receiveHunterHitV3(event.damage,"person:"+event.by,event.contactV3); living.hurtAt = seconds;} }
+          if (event.type === "shot" && event.hit && living.deadFor <= 0) { if(event.targetId)damageSecondaryTargetV284(event.targetId,event.damage);else{living.health -= hudHitV1(receiveHunterHitV3(event.damage,"person:"+event.by,event.contactV3),"person:"+event.by); living.hurtAt = seconds;} }
           if (event.type === "report") { note("Signalé : alerte " + event.level); missionReported = true;
             if (islandId) living.residents = islesVieWitnessV1(living.residents, vieResidents, islandId, "appel", worldHour() * 60, peopleRules.alert.max).state; }
           if (event.type === "reinforcements" && event.count) note("Renforts : " + event.count + " (" + event.service + ")");
@@ -2564,7 +2580,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             const hit = damageIslesPeopleV1(living.people, peopleRules, human.id, impact.amount, {blade: impact.melee&&(!impact.source||impact.source==="hunter")});
             living.people = hit.state;
             confirmWeaponContact(impact,healthBefore,true);
-            if (victim && !victim.armed && !peopleRules.types[victim.type]?.dog) { missionCivilianHurt = true; bibleCivil = true; }
+            if (victim && !victim.armed && !peopleRules.types[victim.type]?.dog && !peopleRules.types[victim.type]?.minor && !peopleRules.types[victim.type]?.child) { missionCivilianHurt = true; bibleCivil = true; }
             if (hit.killed) missionKills.push({id: human.id, type: hit.type ?? ""});
             if (hit.killed && victim) bibleKills.push({id: human.id, kind: "person", type: hit.type ?? "", x: victim.x, z: victim.z, blade: impact.melee, armed: victim.armed,
               honor: hit.honor, label: hit.label ?? "", fault: !!hit.fault, seen: seenByOthers});
@@ -2675,7 +2691,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
                   }
                   grayMara = createIslesGrayhavenMaraV1(bossRules, grayCampaign, roof, hash); living.boss = grayMara.boss; bossStatusIncarnation++;
                 }
-                else if (wanted.boss === siegeRules.boss.id) bossRules = islesHunterEnforcerBossRulesV1(islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters()), storyHuntRules), grayCampaign), badBloodRules);
+                else if (wanted.boss === siegeRules.boss.id) bossRules = islesBossRulesWithTacticsV1(islesHunterEnforcerBossRulesV1(islesGrayhavenBossRulesV1(islesStoryBossRulesV2(islesSiegeBossRulesV1(bossesJson as unknown as IslesBossesRulesV1, siegeRules, siegeHunters()), storyHuntRules), grayCampaign), badBloodRules));
                 if (wanted.boss !== grayCampaign.mara.boss.id) { living.boss = createIslesBossV1(bossRules, wanted.boss, point, hash); bossStatusIncarnation++; }
               }
             }
@@ -2745,7 +2761,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
               const out = stepIslesBossV1(bossRules, b, {hunter: {x: actor.x, y: actor.y, z: actor.z}, cloaked: actor.cloaked, moving, hits: [...(sameBoss?bossHits:[]), ...remote.hits, ...qaBossHits.splice(0)],
                 lineOfSight: lineOfSightFreeV1(map, {x: b.x, y: b.y + 1.7, z: b.z}, {x: actor.x, y: actor.y + 1.6, z: actor.z}, freeRules.perception.bushCover),
                 canStand: roams ? (x, z) => isWalkableV1(map, ...tileAtV1(map, x, z)) && Math.abs(groundAt(x, z) - groundAt(b.x, b.z)) <= (enforcerSpec.leapMeters ?? 6)
-                  : (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5}, dt);
+                  : (x, z) => Math.abs(heightAtV1(map, ...tileAtV1(map, x, z)) - b.origin.y) <= 1.5, threatened: fired}, dt);
               if (roams) {
                 // Unseen, the Enforcer follows the trail (islesHunterEnforcerTrailV1) until he sees the hunter, close if need be.
                 const phase = bossRules.bosses[b.boss]?.phases[out.state.phase], trail = out.state.status === "fighting" && !out.state.sees && phase
@@ -2761,7 +2777,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
                 }}
               if (out.hunterDamage > 0) {
                 const directed=out.events.reduce((sum,event)=>sum+(event.type==="attack"&&event.hit?event.damage:0),0);
-                living.health-=receiveHunterHitV3(directed,"boss")+receiveHunterHitV3(Math.max(0,out.hunterDamage-directed),undefined);
+                living.health-=hudHitV1(receiveHunterHitV3(directed,"boss"),"boss")+hudHitV1(receiveHunterHitV3(Math.max(0,out.hunterDamage-directed),undefined),undefined);
                 living.hurtAt = seconds;
               }
               for (const event of out.events) {
@@ -3312,8 +3328,15 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
 
     // Chasse inversée: flat maps keep every body at sea level; a map with its own grounds (islesMapV1 `bases`) gives the level under it.
     const standY = (x: number, z: number) => map.bases ? groundAtV1(map, ...tileAtV1(map, x, z)) : 0;
+    // Gait, landing, blade attacks and wound recoil of the local billboard (islesHunterMotionV1); live only, never saved.
+    let hunterMotion=createIslesHunterMotionV1(),hunterMotionAt=-1,hunterMotionHurt=-99;
     const localHunterFrame=():ModularHunterCanvasFrame=>{
       bindMask();
+      const motionInput={speed:Math.hypot(actor.vx,actor.vz),vy:actor.vy,grounded:actor.grounded,climbing:actor.climbing,
+        melee:{phase:equipment.melee.phase,remaining:equipment.melee.phaseRemainingSeconds,combo:equipment.melee.comboIndex},
+        dodging:equipment.melee.defensePhase==="dodge",hurt:(living?.hurtAt??-99)>hunterMotionHurt};
+      hunterMotionHurt=living?.hurtAt??-99;
+      hunterMotion=stepIslesHunterMotionV1(hunterMotion,motionInput,hunterMotionAt<0?0:seconds-hunterMotionAt);hunterMotionAt=seconds;
       const front=Math.sin(actor.facing-yaw)>=0?1:-1, speed=Math.hypot(actor.vx,actor.vz)*40;
       const faceTime=faceCue?.receipt?.time();
       const activeFace=faceCue&&faceCue.cue!=="breath"&&faceTime!==null?{cue:faceCue.cue,at:faceCue.at}:undefined;
@@ -3323,7 +3346,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
       const activeWeapon=hunter.loadout.weaponIds[equipment.selected];
       const weaponHeat=islesWeaponHeatV283(equipment,activeWeapon).heat/(islesWeaponModelIdV283(equipment,activeWeapon)?100:freeRules.player.plasmaOverheat);
       const plasmaHeat=islesWeaponHeatV283(equipment,"plasma-caster").heat/(islesWeaponModelIdV283(equipment,"plasma-caster")?100:freeRules.player.plasmaOverheat);
-      return {seconds,paused:pausedNow,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,weaponHeat),plasmaHeat:Math.min(1,plasmaHeat),pose:actor.climbing?"climb":!actor.grounded?(actor.vy>0?"jump":"fall"):speed>12?"run":"idle",
+      return {seconds,paused:pausedNow,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,weaponHeat),plasmaHeat:Math.min(1,plasmaHeat),pose:hunterMotion.pose,phase:hunterMotion.phase,
         weaponMechanismPoseV284:{shieldModelId:equipment.weaponMechanics?.shieldModelId??null,
           shieldRemainingSeconds:health()>0?(equipment.weaponMechanics?.shieldRemainingSeconds??0):0,
           gauntletOpen:weaponFeedback.activations.some(activation=>(activation.kind==="sonic"||activation.kind==="targeting")&&seconds-activation.at<.65)?1:0},
@@ -3333,7 +3356,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         biomaskV1:islesBiomaskCanvasStateV1(biomask,actor,yaw),drawGroundBiomaskV1:false,weaponSlot:equipment.selected,
         bladeExtension:equipment.melee.phase!=="idle"?1:0,aiming:aim,aimAngle,faceCue:activeFace,vocalReceipt:faceTime!==null?faceCue?.receipt:undefined,maskFlashAt,
         faceIntent:{gaze:aim?{x:Math.cos(aimAngle)*.7,y:Math.sin(aimAngle)*.7,weight:1}:null,exertion:Math.min(1,Math.max(speed/400,Math.abs(actor.vy*40)/700))},
-        rigFrame:leap.phase!=="idle"?solvePredatorLeapRig({pose:"idle",worldX:64,worldY:70,scale:1,facing:front,verticalVelocity:-actor.vy*40},leap):undefined};
+        rigFrame:leap.phase!=="idle"?solvePredatorLeapRig({pose:"idle",worldX:64,worldY:70,scale:1,facing:front,verticalVelocity:-actor.vy*40},leap)
+          :islesHunterRigFrameV1(hunterMotion,{facing:front,speed,verticalVelocity:-actor.vy*40,...(aim?{aimAngle}:{})},motionInput)};
     };
 
     const entities = (): IslesViewEntityV1[] => {
@@ -3383,7 +3407,8 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const enforcer = b.boss === ISLES_HUNTER_ENFORCER_BOSS_V1;
         list.push({id: "boss:" + b.boss, kind: enforcer ? "yautja" : "human", x: b.x, y: b.y, z: b.z, facing: Math.atan2(actor.x - b.x, actor.z - b.z),
           color: enforcer ? enforcerSpec.color ?? "#2e3238" : b.boss === "hale" ? "#c9b27a" : "#7a2630", scale: enforcer ? enforcerSpec.scale ?? 1.1 : b.boss === "hale" && b.phase < 2 ? 1.25 : 1, downed: b.status !== "fighting" || (b.boss === grayCampaign.mara.boss.id && !!grayMara && grayMara.status !== "fighting"),
-          alive:b.health>0, moving: b.status === "fighting" && !(b.boss === grayCampaign.mara.boss.id && grayMara?.status !== "fighting")});
+          alive:b.health>0, moving: b.status === "fighting" && !(b.boss === grayCampaign.mara.boss.id && grayMara?.status !== "fighting"),
+          pose: islesBossFightPoseV1(b)});
       }
       if (worldProfile) for (const f of visibleFragments(90)) {
         list.push({id: "altar-" + f.id, kind: "piece", x: f.x, z: f.z,
@@ -3437,11 +3462,11 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
             moving: herd.fleeing > 0, running: herd.fleeing > 0});
         }
         // People of a city map (rules.city): civilians, gangs, and the reinforcements of the alert.
-        if (match.city) for (const person of islesPeopleViewV1(match.city.people)) {
+        if (match.city) for (const person of islesPeopleViewV1(match.city.people, {poses: true})) {
           const worn = livingLooks.person(person.type, person.id, person.armed);
           list.push({id: "city:" + person.id, kind: "npc", model: person.model ?? undefined, x: person.x, y: person.y, z: person.z, facing: person.yaw,
             person: worn, scale: worn.scale, color: worn.coat, downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
-            running: person.state === "flee" || person.state === "combat"});
+            running: person.state === "flee" || person.state === "combat", pose: person.pose});
         }
       }
       // The animals, vehicles and things of the side missions (islesBibleAnnexActorsV1).
@@ -3494,7 +3519,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         if (living.sea) for (const boat of islesVieBoatsV1(living.sea, {weatherAt: () => living.weather?.type ?? "clair"}, worldHour(), actor, 420)) list.push({id: "mer:" + boat.id, kind: "vehicle",
           model: models[boat.kind] ? boat.kind : undefined, x: boat.x, y: 0, z: boat.z, facing: boat.yaw, moving: !boat.stopped, size: [boat.length, boat.width, boat.height], color: boat.family === "garde-cotes" ? "#d8dde4" : "#7b5a3c"});
       }
-      if (living) for (const person of islesPeopleViewV1(living.people)) {
+      if (living) for (const person of islesPeopleViewV1(living.people, {poses: true})) {
         if (Math.hypot(person.x - actor.x, person.z - actor.z) > 140) continue;
         // A bounty wears the clothes of the type it is made from (a hunter of big game, a smuggler, a Bad Blood).
         const anonymous = livingLooks.person(islesHuntKillTargetV1(huntRules, person.type), person.id, person.armed);
@@ -3503,13 +3528,13 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const worn = outfit ? {...anonymous, coat: outfit.coat, legs: outfit.legs ?? anonymous.legs, ...(outfit.hat ? {hat: outfit.hat} : {})} : anonymous;
         list.push({id: person.id, kind: "npc", model: person.model ?? undefined, x: person.x, y: person.y, z: person.z, facing: person.yaw,
           person: worn, scale: worn.scale, color: worn.coat, downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
-          running: person.state === "flee" || person.state === "combat"});
+          running: person.state === "flee" || person.state === "combat", pose: person.pose});
       }
       const groupSizes = living ? faunaGroupSizes(living.fauna) : new Map<string, number>();
       // The animals by id, read once per frame (a search of the whole list for every animal drawn, otherwise).
       const rawAnimals = new Map<string, NonNullable<typeof living>["fauna"]["animals"][number]>();
       for (const item of living?.fauna.animals ?? []) if (!rawAnimals.has(item.id)) rawAnimals.set(item.id, item);
-      if (living) for (const animal of islesFaunaViewV1(living.fauna)) {
+      if (living) for (const animal of islesFaunaViewV1(living.fauna, {poses: true})) {
         if (Math.hypot(animal.x - actor.x, animal.z - actor.z) > 140) continue;
         const models = livingJson.speciesModels, coat = livingLooks.animal(animal.species, animal.id);
         // A young of the year is drawn smaller; a species of the ecosystem has its own boxes.
@@ -3517,7 +3542,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const parts = islesVieFormPartsV1(vieRules, animal.species), shape = parts && coat.shape ? {...coat.shape, parts} : coat.shape;
         list.push({id: animal.id, kind: "animal", model: shape ? undefined : models.models[animal.species as keyof typeof models.models], x: animal.x, y: animal.y, z: animal.z, facing: animal.yaw,
           tint: coat.tint, shape, scale: coat.scale * (member?.scale ?? 1), downed: animal.dead, moving: animal.state !== "rest" && animal.state !== "idle" && !animal.dead,
-          running: animal.state === "flee" || animal.state === "hunt" || animal.state === "charge"});
+          running: animal.state === "flee" || animal.state === "hunt" || animal.state === "charge", pose: animal.pose});
       }
       if (free) {
         list.push(...fixed);
@@ -3618,6 +3643,9 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         const at = scene.project(person.x, person.y + 2.6, person.z);
         if (at.visible) wanted.push({id: person.id, text: person.label, x: at.x, y: at.y, tone: "human"});
       }
+      // ISLES-HUD-AAA: behaviour the online biomask reads on nearby bodies (engaged, searching, wounded).
+      for(const mark of islesEnemyStateMarksV1(subjects(),actor,{maskOnline:maskWorn})){const at=scene.project(mark.x,(mark.y??standY(mark.x,mark.z))+2.9,mark.z);
+        if(at.visible)wanted.push({id:"state:"+mark.id,text:mark.text,x:at.x,y:at.y,tone:"state-"+mark.state});}
       // Names never cover each other nor slide under the top bar.
       const bar = labelLayer.parentElement?.querySelector("header")?.getBoundingClientRect(), layer = labelLayer.getBoundingClientRect();
       const placed = spreadLabelsV1(wanted, {top: (bar ? bar.bottom - layer.top : 0) + 22, height: 24, charWidth: 6.2, padding: 16, gap: 2, maxShift: 140});
@@ -3691,7 +3719,7 @@ function runIslesPlayEffectV1(env: IslesPlayEffectEnvV1) {
         stabilizerSeconds:islesWeaponAssistanceV284(equipment).remainingSeconds,
         plasmaLockProgress:plasmaLock?.progress??null,
         medicomps:equipment.medicomps,healing:equipment.healRemaining,gear:hunter.loadout.gearIds.map(id=>({label:GEAR_BY_ID[id].name,charges:equipment.charges[id]??0})),
-        leap:leap.phase,leapCharge:leap.charge,leapValid:leapPreview.valid,notice:equipment.message,scan:Math.max(0,fieldcraft.scanReadyAt-seconds),paused:pausedNow,heat:activeHeat.heat/(activeModel?100:freeRules.player.plasmaOverheat),overheated:activeHeat.overheated,stats: scene.stats(), reverse, free: freeHud,
+        leap:leap.phase,leapCharge:leap.charge,leapValid:leapPreview.valid,notice:equipment.message,scan:Math.max(0,fieldcraft.scanReadyAt-seconds),paused:pausedNow,heat:activeHeat.heat/(activeModel?100:freeRules.player.plasmaOverheat),overheated:activeHeat.overheated,stats: scene.stats(), reverse, free: freeHud,feedV1:islesHudFeedSnapshotV1(hudFeedV1,{at:seconds,yaw,position:actor,subjects:subjects()}),
         world: archipelago ? (() => {
           const place = archipelago.placeAt(actor.x, actor.z);
           const hour = worldHour() % 24, w = living?.weather, stop = living ? islesNearestStopV1(living.network, actor.x, actor.z, worldClock.worldSeconds(seconds)) : null;

@@ -5,6 +5,8 @@
  * Pure and deterministic: no engine, no clock of the machine, no Math.random. Same state, same input, same result. */
 import {visibleIslesCompanionTargetV268,islesCompanionLineOfSightV268,type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 import {heightAtV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
+import {islesAnimalPoseV1, type IslesBodyPoseV1} from "./islesActorPoseV1";
+import {islesFlankPointV1, islesHerdFleeDirectionV1, islesMemberRankV1, type IslesFaunaBehaviourV1} from "./islesFaunaTacticsV1";
 
 /** One species, as written in the data (`temper` and `active` are read as plain strings: an unknown value is harmless). */
 export interface IslesFaunaSpeciesV1 {
@@ -95,6 +97,9 @@ export interface IslesFaunaRulesV1 {
   predation?: IslesFaunaPredationV1;
   /** Herds whose grazing centre turns on a circle over the days. */
   migration?: {hoursPerRound: number; meters: Record<string, number>};
+  /** Behaviour of Story ISLES-IA-ANIM (stalk, pounce, threat, territory, herd flight, pack flanking); off when absent
+   * (islesFaunaWithBehaviourV1 of islesFaunaTacticsV1 switches it on). */
+  behaviourV1?: IslesFaunaBehaviourV1;
   /** Whether a group of a cell shows up (the populations of islesVieFaunaV1); every group when absent. */
   presentV1?: (group: IslesFaunaGroupV1) => boolean;
 }
@@ -191,6 +196,15 @@ export interface IslesFaunaAnimalV1 {
   migrate?: number; bornHours?: number;
   /** Id of the legendary it is, if it is one. */
   legendary?: string;
+  /** Behaviour only (all optional, older states stay valid). `act`: what the body shows during this step (stalk, pounce,
+   * threat, flinch, return). */
+  act?: string;
+  /** Seconds left of a flinch, a threat display, a pounce; before the next pounce; deaf to the hunter after giving up a chase. */
+  flinch?: number; threat?: number; pounce?: number; pounceReady?: number; calm?: number;
+  /** It already threatened the hunter since it last calmed down; it creeps on its prey unseen. */
+  threatened?: boolean; stalking?: boolean;
+  /** Clock of the state (`seconds`) at its last bite and at its death. */
+  bitAt?: number; diedAt?: number;
 }
 
 /** Everything the fauna remembers. Plain data: it can be saved or sent as it is. */
@@ -208,6 +222,8 @@ export interface IslesFaunaStateV1 {
   /** Animal id → game minute of its death. */
   killed: Record<string, number>;
   animals: IslesFaunaAnimalV1[];
+  /** Seconds of steps since the state was created (poses: the age of a bite or of a death). Optional for older states. */
+  seconds?: number;
 }
 
 export type IslesFaunaEventV1 =
@@ -223,6 +239,8 @@ export interface IslesFaunaViewV1 {
   id: string; species: string; label: string; model: string;
   x: number; y: number; z: number; yaw: number;
   state: IslesFaunaMoodV1; airborne: boolean; dead: boolean; health01: number;
+  /** Act shown by the body, and the pose to draw (islesActorPoseV1). */
+  act?: string; pose?: IslesBodyPoseV1;
 }
 
 /** The escaped big cat of the zoo: never drawn unless `rules.zooOpen`, and only on its island. */
@@ -454,6 +472,8 @@ interface StepContext {
   told: Set<string>;
   predation: IslesFaunaPredationV1 | null;
   migration: {hoursPerRound: number; meters: Record<string, number>} | null;
+  /** Behaviour of Story ISLES-IA-ANIM (null when off), clock of the state, centre of each group on the ground. */
+  bx: IslesFaunaBehaviourV1 | null; now: number; centres: Map<string, {x: number; z: number}>;
 }
 
 /** Game hours since the start of the clock. */
@@ -504,6 +524,7 @@ function predate(c: StepContext, a: IslesFaunaAnimalV1): boolean {
   const dx = target.x - a.x, dz = target.z - a.z, d = Math.hypot(dx, dz);
   if (d <= c.t.contactMeters) {
     target.dead = true; target.health = 0; target.state = "dead"; target.alarm = 0;
+    if (c.bx) { target.diedAt = c.now; a.bitAt = c.now; a.stalking = false; }
     c.events.push({type: "preyKilled", predator: a.species, prey: target.species, x: target.x, z: target.z});
     for (const hunter of c.animals) if (hunter.prey === target.id) { hunter.prey = null; hunter.state = "feed"; hunter.timer = p.feedSeconds; }
     return true;
@@ -511,6 +532,9 @@ function predate(c: StepContext, a: IslesFaunaAnimalV1): boolean {
   a.timer -= c.dt;
   if (a.timer <= 0) { a.prey = null; a.state = "idle"; a.timer = 2; return true; }
   a.state = "hunt";
+  // Behaviour: it creeps on its prey, unseen, until close enough to rush it.
+  if (c.bx && d > c.bx.stalkMeters) { a.stalking = true; a.act = "stalk"; walk(c, a, dx, dz, a.speed * c.bx.stalkFactor); return true; }
+  a.stalking = false;
   walk(c, a, dx, dz, a.speed);
   return true;
 }
@@ -520,7 +544,8 @@ function hunterOf(c: StepContext, a: IslesFaunaAnimalV1): IslesFaunaAnimalV1 | n
   if (!c.predation) return null;
   let found: IslesFaunaAnimalV1 | null = null, best = c.predation.fleeMeters;
   for (const other of c.animals) {
-    if (other.dead || other.prey !== a.id) continue;
+    // A predator still creeping unseen does not frighten its prey yet.
+    if (other.dead || other.prey !== a.id || other.stalking) continue;
     const d = Math.hypot(other.x - a.x, other.z - a.z);
     if (d < best) { best = d; found = other; }
   }
@@ -619,13 +644,19 @@ function flee(c: StepContext, a: IslesFaunaAnimalV1, dx: number, dz: number, d: 
     if (!c.told.has(a.group)) { c.told.add(a.group); c.events.push({type: "spooked", species: a.species}); }
   }
   if (d >= safe) { a.state = "idle"; a.alarm = 0; a.timer = 2 + c.random() * 4; a.homeX = a.x; a.homeZ = a.z; a.bornHours = hoursOf(c.clock); return; }
+  // Behaviour: a herd runs together, away from the threat and toward its own.
+  if (c.bx && d > 0.01) {
+    const way = islesHerdFleeDirectionV1(a, {x: a.x + dx, z: a.z + dz}, c.centres.get(a.group) ?? null, c.bx.herdCohesion, c.bx.herdSpread);
+    walk(c, a, way.x, way.z, a.speed);
+    return;
+  }
   if (d > 0.01) walk(c, a, -dx, -dz, a.speed); else walk(c, a, Math.sin(a.yaw), Math.cos(a.yaw), a.speed);
 }
 
 /** Bites when the cooldown allows, the hunter is within `range` and at about the same height. */
 function strike(c: StepContext, a: IslesFaunaAnimalV1, d: number, range: number): boolean {
   if (d > range || Math.abs(c.player.y - a.y) > c.t.reachHeight) return false;
-  if (a.attackTimer <= 0) { a.attackTimer = c.t.attackSeconds; c.events.push({type: "attack", animalId: a.id, damage: a.damage,...(c.targetId?{targetId:c.targetId}:{})}); }
+  if (a.attackTimer <= 0) { a.attackTimer = c.t.attackSeconds; if (c.bx) a.bitAt = c.now; c.events.push({type: "attack", animalId: a.id, damage: a.damage,...(c.targetId?{targetId:c.targetId}:{})}); }
   return true;
 }
 
@@ -636,13 +667,56 @@ function chase(c: StepContext, a: IslesFaunaAnimalV1, dx: number, dz: number, d:
   if (d > c.t.contactMeters * 0.8) walk(c, a, dx, dz, a.speed); else a.yaw = Math.atan2(dx, dz);
 }
 
+/** A predator after the hunter (behaviour only): gives up past its territory, threatens first when alone, creeps while seen
+ * and far, pounces when close, closes in from the sides with its pack, bites at contact. */
+function pursue(c: StepContext, a: IslesFaunaAnimalV1, dx: number, dz: number, d: number, sees: boolean): void {
+  const b = c.bx!, t = c.t;
+  if (!a.hurt && Math.hypot(a.x - a.homeX, a.z - a.homeZ) > b.leashMeters) {
+    a.calm = b.calmSeconds; a.alarm = 0; a.prey = null; a.threat = 0; a.pounce = 0;
+    a.state = "wander"; a.goalX = a.homeX; a.goalZ = a.homeZ; a.timer = 20; a.act = "return";
+    walk(c, a, a.homeX - a.x, a.homeZ - a.z, a.speed * t.walkFactor * 2);
+    return;
+  }
+  const face = () => { if (d > 0.01) a.yaw = Math.atan2(dx, dz); };
+  if (a.temper !== "pack" && !a.hurt && !a.threatened && sees && d > t.contactMeters * 2) { a.threatened = true; a.threat = b.threatSeconds; }
+  if ((a.threat ?? 0) > 0) {
+    a.threat = Math.max(0, (a.threat ?? 0) - c.dt);
+    // Too close for a warning: it attacks at once.
+    if (d > t.contactMeters * 2) { a.state = "alert"; a.act = "threat"; face(); return; }
+    a.threat = 0;
+  }
+  a.state = "hunt";
+  if ((a.pounce ?? 0) > 0) {
+    a.pounce = Math.max(0, (a.pounce ?? 0) - c.dt); a.act = "pounce";
+    if (strike(c, a, d, t.contactMeters)) { face(); a.pounce = 0; return; }
+    walk(c, a, dx, dz, a.speed * b.pounceFactor);
+    return;
+  }
+  if (d <= b.pounceMeters && d > t.contactMeters && (a.pounceReady ?? 0) <= 0 && Math.abs(c.player.y - a.y) <= t.reachHeight) {
+    a.pounce = b.pounceSeconds; a.pounceReady = b.pounceCooldown; a.act = "pounce";
+    walk(c, a, dx, dz, a.speed * b.pounceFactor);
+    return;
+  }
+  const aim = a.temper === "pack" ? islesFlankPointV1(a, c.player, islesMemberRankV1(a.id), b.flankMeters) : c.player;
+  if (sees && d > b.stalkMeters && !a.hurt) { a.act = "stalk"; walk(c, a, aim.x - a.x, aim.z - a.z, a.speed * b.stalkFactor); return; }
+  if (strike(c, a, d, t.contactMeters)) { face(); return; }
+  if (d > t.contactMeters * 0.8) walk(c, a, aim.x - a.x, aim.z - a.z, a.speed); else face();
+}
+
 /** One animal, one step: perception, then the behaviour of its temper. */
 function think(c: StepContext, a: IslesFaunaAnimalV1): void {
   const {t, player} = c, dx = player.x - a.x, dz = player.z - a.z, d = Math.hypot(dx, dz);
   a.attackTimer = Math.max(0, a.attackTimer - c.dt);
   a.alarm = Math.max(0, a.alarm - c.dt);
-  if (a.struck) { a.struck = false; a.alarm = t.alarmSeconds; }
+  const bx = c.bx, struck = a.struck;
+  if (bx) { delete a.act; a.calm = Math.max(0, (a.calm ?? 0) - c.dt); a.pounceReady = Math.max(0, (a.pounceReady ?? 0) - c.dt); }
+  if (a.struck) { a.struck = false; a.alarm = t.alarmSeconds; if (bx) { a.flinch = bx.flinchSeconds; a.calm = 0; } }
   if (a.airborne) { fly(c, a, dx, dz, d); return; }
+  // Behaviour: reeling from a blow, it does nothing else for an instant.
+  if (bx && !struck && (a.flinch ?? 0) > 0) {
+    a.flinch = Math.max(0, (a.flinch ?? 0) - c.dt);
+    if (a.flinch > 0) { a.act = "flinch"; return; }
+  }
   const heard = (player.noise ?? 0) * (1 - Math.min(1, Math.max(0, c.weather.noiseCover)));
   if (heard > 0 && d <= heard) a.alarm = t.alarmSeconds;
   const resting = !islesFaunaActiveV1(a.active, c.clock.hour) && a.alarm <= 0;
@@ -666,12 +740,21 @@ function think(c: StepContext, a: IslesFaunaAnimalV1): void {
     }
     if ((aware && d < safe) || a.state === "flee") flee(c, a, dx, dz, d, sees, safe); else graze(c, a, resting);
   } else if (temper === "hunter") {
-    if (!aware && !resting && predate(c, a)) return;
-    if (aware) { a.prey = null; if (sees && a.state !== "hunt" && a.temper === "pack") warnGroup(c, a); chase(c, a, dx, dz, d, "hunt"); }
-    else graze(c, a, resting);
+    // Behaviour: back from a chase given up, it ignores the hunter for a while and walks home.
+    const calmed = !!bx && (a.calm ?? 0) > 0 && !a.hurt;
+    if ((!aware || calmed) && !resting && predate(c, a)) return;
+    if (aware && !calmed) {
+      a.prey = null; a.stalking = false;
+      if (sees && a.state !== "hunt" && a.temper === "pack") warnGroup(c, a);
+      if (bx) pursue(c, a, dx, dz, d, sees); else chase(c, a, dx, dz, d, "hunt");
+    } else {
+      if (bx && !calmed) a.threatened = false;
+      if (calmed && Math.hypot(a.homeX - a.x, a.homeZ - a.z) > 2) { a.state = "wander"; a.act = "return"; walk(c, a, a.homeX - a.x, a.homeZ - a.z, a.speed * t.walkFactor * 2); }
+      else graze(c, a, resting);
+    }
   } else if (temper === "charge-when-hurt") {
     if (a.hurt && aware) chase(c, a, dx, dz, d, "charge");
-    else if (sees) { a.state = "alert"; a.yaw = Math.atan2(dx, dz); }
+    else if (sees) { a.state = "alert"; a.yaw = Math.atan2(dx, dz); if (bx) a.act = "threat"; }
     else graze(c, a, resting);
   } else if (temper === "ambush") {
     // Never moves: it waits for the hunter to come within reach.
@@ -744,8 +827,19 @@ export function stepIslesFaunaV1(state: IslesFaunaStateV1, rules: IslesFaunaRule
 
   const holder = {rng: next.rng}, events: IslesFaunaEventV1[] = [], alive = new Map<string, number>();
   for (const animal of next.animals) if (!animal.dead) alive.set(animal.group, (alive.get(animal.group) ?? 0) + 1);
+  const bx = rules.behaviourV1 ?? null, stepNow = (state.seconds ?? 0) + seconds, centres = new Map<string, {x: number; z: number}>();
+  next.seconds = stepNow;
+  if (bx) {
+    const sums = new Map<string, {x: number; z: number; n: number}>();
+    for (const animal of next.animals) {
+      if (animal.dead || animal.airborne) continue;
+      const sum = sums.get(animal.group) ?? {x: 0, z: 0, n: 0};
+      sum.x += animal.x; sum.z += animal.z; sum.n++; sums.set(animal.group, sum);
+    }
+    for (const [group, sum] of sums) if (sum.n > 1) centres.set(group, {x: sum.x / sum.n, z: sum.z / sum.n});
+  }
   const context: StepContext = {t, map: world.map, player, clock, weather, dt: seconds, random: () => draw(holder), events, animals: next.animals, alive, told: new Set(),
-    predation: rules.predation ?? null, migration: rules.migration ?? null};
+    predation: rules.predation ?? null, migration: rules.migration ?? null, bx, now: stepNow, centres};
   const deadBefore = new Set(next.animals.filter(animal => animal.dead).map(animal => animal.id));
   const tile = world.map.tileMeters;
   for (const animal of next.animals) {
@@ -784,7 +878,7 @@ export function damageIslesFaunaV1(state: IslesFaunaStateV1, animalId: string, a
   if (!target || target.dead) return {state, killed: false, honor: 0, species: target?.species ?? null};
   const health = Math.max(0, target.health - Math.max(0, amount)), killed = health <= 0;
   const hit: IslesFaunaAnimalV1 = killed
-    ? {...target, health, hurt: true, dead: true, state: "dead", airborne: false, alarm: 0}
+    ? {...target, health, hurt: true, dead: true, state: "dead", airborne: false, alarm: 0, diedAt: state.seconds ?? 0}
     : {...target, health, hurt: true, struck: true};
   return {
     state: {...state, animals: state.animals.map(animal => animal === target ? hit : animal), killed: killed ? {...state.killed, [animalId]: state.minutes} : state.killed},
@@ -820,7 +914,11 @@ export function islesFaunaSpawnLegendaryV1(state: IslesFaunaStateV1, rules: Isle
 }
 
 /** Animals for the renderer, the map and the thermal view. */
-export function islesFaunaViewV1(state: IslesFaunaStateV1): IslesFaunaViewV1[] {
+/** `options.poses` adds the act and the body pose of each animal (islesActorPoseV1). */
+export function islesFaunaViewV1(state: IslesFaunaStateV1, options: {poses?: boolean} = {}): IslesFaunaViewV1[] {
+  const now = state.seconds ?? 0;
   return state.animals.map(a => ({id: a.id, species: a.species, label: a.label, model: a.species, x: a.x, y: a.y, z: a.z, yaw: a.yaw,
-    state: a.state, airborne: a.airborne, dead: a.dead, health01: a.maxHealth > 0 ? Math.max(0, Math.min(1, a.health / a.maxHealth)) : 0}));
+    state: a.state, airborne: a.airborne, dead: a.dead, health01: a.maxHealth > 0 ? Math.max(0, Math.min(1, a.health / a.maxHealth)) : 0,
+    ...(options.poses ? {...(a.act ? {act: a.act} : {}), pose: islesAnimalPoseV1({state: a.state, dead: a.dead, airborne: a.airborne, act: a.act,
+      biteAgo: a.bitAt === undefined ? undefined : now - a.bitAt, diedAgo: a.diedAt === undefined ? undefined : now - a.diedAt})} : {})}));
 }

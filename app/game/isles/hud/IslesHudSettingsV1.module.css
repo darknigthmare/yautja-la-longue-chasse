@@ -1,0 +1,17 @@
+/* HUD settings of the pause menu (ISLES-HUD-AAA). Tokens: --ih-* on .play. */
+.settings{margin:0;padding:var(--ih-space-3) var(--ih-space-4) var(--ih-space-4);border:1px solid var(--ih-line);border-radius:var(--ih-radius-menu);display:grid;gap:var(--ih-space-3);text-align:left;width:min(440px,100%);box-sizing:border-box;background:var(--ih-menu-raised)}
+.settings legend{padding:0 6px;font:600 var(--ih-text-xs)/1 var(--ih-font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--ih-ink-dim)}
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.option{position:relative;display:block;cursor:pointer}
+.option input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.option span{display:grid;gap:2px;padding:8px 10px;border:1px solid var(--ih-line);border-radius:var(--ih-radius-control);transition:border-color var(--ih-dur-fast) var(--ih-ease),background var(--ih-dur-fast) var(--ih-ease)}
+.option b{font-size:var(--ih-text-sm)}
+.option small{font-size:var(--ih-text-xs);color:var(--ih-ink-dim)}
+.option input:checked+span{border-color:var(--ih-menu-accent);background:var(--ih-menu-selected);box-shadow:inset 3px 0 0 var(--ih-menu-accent)}
+.option input:focus-visible+span{outline:2px solid var(--ih-focus);outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:var(--ih-space-3);font-size:var(--ih-text-sm)}
+.row select{min-height:36px;padding:4px 8px;border-radius:var(--ih-radius-control);border:1px solid var(--ih-line);background:var(--ih-menu-field);color:var(--ih-ink);font:inherit}
+.row select:focus-visible,.check input:focus-visible{outline:2px solid var(--ih-focus);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:var(--ih-text-sm);color:var(--ih-ink)}
+.check input{margin-top:2px;accent-color:var(--ih-menu-accent);inline-size:18px;block-size:18px}
+@media(max-width:480px){.segmented{grid-template-columns:1fr}}

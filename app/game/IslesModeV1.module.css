@@ -1,4 +1,28 @@
 /* The Isles V1 · palette of the isometric prototype (docs/prototypes/ISLES_PROTOTYPE_ISOMETRIQUE_20261122.html). */
+/* ISLES-HUD-AAA · shared visual language of the Isles HUD and menus: every --ih-* token lives in this block.
+   Type scale in rem (follows the browser text size), spacing on a 4 px grid, motion durations, colours chosen
+   for contrast on the scene and paired with shapes so no state is told by colour alone. */
+.hub,.play{
+  --ih-font-ui:var(--font-body,system-ui,sans-serif);--ih-font-display:var(--font-display,"Arial Narrow",sans-serif);
+  --ih-font-mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Menlo,Consolas,monospace;
+  --ih-text-xs:.6875rem;--ih-text-sm:.8125rem;--ih-text-md:.9375rem;--ih-text-lg:1.125rem;--ih-text-xl:1.625rem;--ih-text-2xl:clamp(2rem,5vw,3.4rem);
+  --ih-space-1:4px;--ih-space-2:8px;--ih-space-3:12px;--ih-space-4:16px;--ih-space-6:24px;--ih-space-8:32px;
+  --ih-radius-control:6px;--ih-radius-menu:12px;
+  --ih-dur-fast:120ms;--ih-dur-base:220ms;--ih-dur-slow:480ms;--ih-dur-fade:900ms;--ih-dur-hit:450ms;--ih-dur-banner:5s;--ih-ease:cubic-bezier(.2,.7,.2,1);
+  --ih-ink:#eef4ef;--ih-ink-dim:#b7c6bd;--ih-ink-faint:#7f8f87;
+  --ih-surface:rgba(6,11,9,.74);--ih-surface-soft:rgba(6,11,9,.42);--ih-surface-strong:rgba(5,9,8,.9);
+  --ih-line:rgba(238,244,239,.14);--ih-line-strong:rgba(238,244,239,.32);--ih-track:rgba(238,244,239,.13);
+  --ih-accent:#ff6a3d;--ih-cyan:#7fe3ff;--ih-amber:#ffb547;--ih-objective:#ffd36a;--ih-health:#f2f6f0;--ih-stamina:#d9cfa2;
+  --ih-danger:#ff5a47;--ih-danger-text:#ff9a8a;--ih-danger-fill:rgba(150,24,12,.72);--ih-danger-veil:rgba(190,24,10,.5);--ih-danger-line:rgba(255,90,71,.55);
+  --ih-gold:#f2c94c;--ih-silver:#d5dde2;--ih-bronze:#d08a54;
+  --ih-lens-edge:rgba(2,6,5,.58);--ih-lens-glare:rgba(255,120,80,.05);--ih-scanline:rgba(0,0,0,.07);--ih-scanline-jam:rgba(255,90,60,.12);--ih-sweep:rgba(255,140,90,.05);
+  --ih-tint-thermal:rgba(255,80,20,.07);--ih-tint-em:rgba(90,170,255,.07);--ih-tint-uv:rgba(170,110,255,.07);
+  --ih-text-shadow:0 1px 2px rgba(0,0,0,.85);--ih-dim:.38;--ih-focus:#ffd36a;
+  --ih-menu-bg:#0a100e;--ih-menu-raised:rgba(255,255,255,.035);--ih-menu-field:#121a17;--ih-menu-accent:#d1e9ab;--ih-menu-selected:rgba(209,233,171,.09);
+  --ih-top-band:54px;--ih-bottom-band:12px;--ih-weapon-width:200px;--ih-fps-bottom:120px;--ih-fps-look-band:58px;
+}
+@media(prefers-reduced-motion:reduce){.hub,.play{--ih-dur-fast:1ms;--ih-dur-base:1ms;--ih-dur-slow:1ms;--ih-dur-fade:1ms;--ih-dur-hit:1ms}}
+@media(prefers-contrast:more){.hub,.play{--ih-surface:rgba(3,6,5,.92);--ih-surface-soft:rgba(3,6,5,.8);--ih-ink-dim:#d6e0da;--ih-line:rgba(238,244,239,.4);--ih-dim:.75}}
 .hub{--glyph:#ff5a3c;--cloak:#7fe3ff;--panel:rgba(10,16,13,.82);--line:rgba(231,239,233,.16);position:fixed;inset:0;z-index:40;overflow:auto;padding:clamp(16px,4vw,48px) 16px;background:radial-gradient(ellipse at 30% 20%,rgba(64,110,80,.35),transparent 60%),#0b100d;color:#e7efe9}
 .hub header{max-width:1040px;margin:0 auto 24px;display:grid;gap:8px}
 .hub h2{margin:0;font-family:var(--font-display);font-size:clamp(2.6rem,9vw,5rem);line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
@@ -186,6 +210,102 @@
 .fieldPanel{position:absolute;z-index:20;right:12px;top:64px;bottom:140px;width:min(470px,calc(100% - 24px));box-sizing:border-box;overflow:auto;padding:16px;border:1px solid #6b826b;border-radius:8px;background:#0c1816f5;color:#e5efdd;box-shadow:0 12px 40px #0008;overscroll-behavior:contain}
 .fieldPanel header{display:flex;align-items:center;justify-content:space-between;gap:12px}.fieldPanel h2{font-size:1.15rem;margin:0}.fieldPanel h3{margin:1rem 0 .4rem;color:#c5dfa9}.fieldPanel p{line-height:1.45}.fieldPanel ul{padding-left:1rem}.fieldPanel li{margin:.4rem 0}.fieldPanel button{padding:.45rem .6rem;font-size:.8rem}.fieldPanel button:disabled{opacity:.42;cursor:not-allowed}.panelButtons{display:flex;flex-wrap:wrap;gap:.35rem}.riteButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.riteButtons div{display:grid;gap:.25rem}.riteButtons small{font-size:.72rem;color:#b9c9b5}.fieldPanel meter{display:block;width:100%;margin:.4rem 0}.fieldPanel details{margin-top:.7rem}.play[data-isles-photo=true] .fieldPanel{display:none}
 @media(max-width:720px){.fieldPanel{top:12px;bottom:12px;right:12px;width:calc(100% - 24px);z-index:30}.fieldPanel button{min-height:40px}.riteButtons{grid-template-columns:1fr 1fr}}
+
+/* ===== ISLES-HUD-AAA · restyle of the existing play chrome, menus and panels (markup and data-* hooks unchanged) ===== */
+.play{font-family:var(--ih-font-ui)}
+.topbar{gap:6px}
+.chip{border:0;border-left:2px solid var(--ih-line-strong);border-radius:0;background:var(--ih-surface);padding:5px 10px;font-size:var(--ih-text-xs);letter-spacing:.03em;text-shadow:var(--ih-text-shadow)}
+.chip b{font-family:var(--ih-font-mono);font-size:var(--ih-text-sm);font-variant-numeric:tabular-nums}
+.chip[data-isles-alert]:not([data-isles-alert="0"]),.chip[data-isles-reverse-alert]{border-left-color:var(--ih-accent)}
+.quit{border-radius:var(--ih-radius-control)!important;background:var(--ih-surface)!important;border-color:var(--ih-line)!important;font-size:var(--ih-text-xs)!important;letter-spacing:.06em;text-transform:uppercase}
+.status,.team{border:0;border-radius:0;background:linear-gradient(90deg,var(--ih-surface),var(--ih-surface-soft));font-size:var(--ih-text-xs);line-height:1.35;text-shadow:var(--ih-text-shadow);
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:opacity var(--ih-dur-fade) var(--ih-ease)}
+.team{background:linear-gradient(270deg,var(--ih-surface),var(--ih-surface-soft))}
+.team h3{font-size:var(--ih-text-xs);letter-spacing:.16em;color:var(--ih-objective)}
+.status meter,.prompts meter{height:6px}
+/* Contextual fading reaches the dense readouts too; focus or pointer brings them back. */
+.play:has([data-isles-hud-vitals=dimmed]) .status,.play:has([data-isles-hud-nav=dimmed]) .team{opacity:var(--ih-dim)}
+.play .status:is(:hover,:focus-within),.play .team:is(:hover,:focus-within){opacity:1}
+/* In isometric view the biomask gauges carry health, energy and stamina: the native meters stay for assistive technology. */
+.play[data-isles-presentation=isometric]:has([data-isles-hud-v1]) .status>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.prompts p{border-radius:0;border-left-width:2px;background:var(--ih-surface);font-size:var(--ih-text-sm);text-shadow:var(--ih-text-shadow)}
+.log li{border-radius:0;background:var(--ih-surface-soft);font-size:var(--ih-text-xs);border-left:1px solid var(--ih-line-strong);text-shadow:var(--ih-text-shadow)}
+.log li:not(:last-child){opacity:.72}
+.keys{font-size:var(--ih-text-xs);color:var(--ih-ink-dim);max-width:calc(100% - 470px);text-shadow:var(--ih-text-shadow)}
+.fieldControls{max-width:min(760px,calc(100% - 470px))}
+.fieldControls button,.fieldControls summary{border-color:var(--ih-line);background:var(--ih-surface);color:var(--ih-ink);border-radius:var(--ih-radius-control);letter-spacing:.02em;transition:border-color var(--ih-dur-fast) var(--ih-ease),background var(--ih-dur-fast) var(--ih-ease)}
+.fieldControls button:hover:not(:disabled),.fieldControls summary:hover{border-color:var(--ih-menu-accent)}
+.fieldControls button:focus-visible,.fieldControls summary:focus-visible,.touchMove button:focus-visible{outline-color:var(--ih-focus)}
+.play[data-isles-presentation^=fps] .fieldControls{max-width:min(760px,68vw)}
+/* Enemy states read by the biomask sensors (labels layer): a distinct mark precedes each word. */
+.labels span[data-tone^=state-]{border:0;border-radius:0;background:var(--ih-surface);font:600 var(--ih-text-xs)/1.3 var(--ih-font-ui);letter-spacing:.1em;text-transform:uppercase;padding:2px 7px 2px 6px;text-shadow:var(--ih-text-shadow)}
+.labels span[data-tone=state-alerted]{color:#ffd0c8;box-shadow:inset 2px 0 0 var(--ih-danger)}
+.labels span[data-tone=state-alerted]::before{content:"▲ ";color:var(--ih-danger)}
+.labels span[data-tone=state-searching]{color:#ffe2a8;box-shadow:inset 2px 0 0 var(--ih-amber)}
+.labels span[data-tone=state-searching]::before{content:"◆ ";color:var(--ih-amber)}
+.labels span[data-tone=state-hurt]{color:var(--ih-ink);box-shadow:inset 2px 0 0 var(--ih-ink-dim)}
+.labels span[data-tone=state-hurt]::before{content:"✚ ";color:var(--ih-ink-dim)}
+
+/* The full map and the outcome screen replace the in-play readouts while they are open. */
+.play:has([data-isles-map=open],[data-isles-outcome]) [data-isles-hud-v1]{display:none}
+
+/* Pause: a clean, minimal menu over a blurred scene. */
+.pauseOverlay{background:rgba(5,9,8,.72);backdrop-filter:blur(10px) saturate(.7);gap:var(--ih-space-3);align-items:center;justify-content:center;overflow:auto}
+.pauseOverlay h2{font-family:var(--ih-font-display);font-size:var(--ih-text-2xl);letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.pauseOverlay>p{margin:0;max-width:44ch;color:var(--ih-ink-dim);font-size:var(--ih-text-md)}
+.pauseOverlay>button{width:min(440px,100%);padding:.8rem 1.2rem;border-radius:var(--ih-radius-control);font-weight:600;letter-spacing:.02em;transition:transform var(--ih-dur-fast) var(--ih-ease),background var(--ih-dur-fast) var(--ih-ease)}
+.pauseOverlay>button+button{background:transparent;color:var(--ih-ink);border-color:var(--ih-line-strong)}
+.pauseOverlay>button:hover{transform:translateY(-1px)}
+.pauseOverlay button:focus-visible{outline:2px solid var(--ih-focus);outline-offset:3px}
+.presentationControls{width:min(440px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1px solid var(--ih-line);border-radius:var(--ih-radius-control);box-sizing:border-box}
+.presentationControls button{padding:.5rem .4rem!important;background:transparent!important;color:var(--ih-ink)!important;border:0!important;font-size:var(--ih-text-sm)!important}
+.presentationControls button[aria-pressed=true]{outline:0;background:var(--ih-menu-selected)!important;box-shadow:inset 0 -2px 0 var(--ih-menu-accent)}
+.presentationControls button:disabled{opacity:.42}
+.pauseOverlay [data-isles-save-blocked]{width:min(440px,100%);padding:var(--ih-space-3);border:1px solid var(--ih-danger-line);border-radius:var(--ih-radius-control);display:grid;gap:var(--ih-space-2)}
+
+/* Map: full-bleed dark glass, framed chart, crisp marks. */
+.mapOverlay{background:rgba(5,9,8,.86);backdrop-filter:blur(8px)}
+.mapFrame{box-shadow:0 0 0 1px var(--ih-line-strong),0 24px 60px rgba(0,0,0,.6)}
+.mapCanvas{border:0;border-radius:2px}
+.mapMark{border-radius:0;background:var(--ih-surface-strong);font:600 var(--ih-text-xs)/1.3 var(--ih-font-ui);letter-spacing:.03em;text-shadow:var(--ih-text-shadow)}
+.mapHint{color:var(--ih-ink-dim);font-size:var(--ih-text-sm)}
+.mapOverlay>button{justify-self:center;border-radius:var(--ih-radius-control)}
+
+/* Transition screens: loading, failure and the outcome of a reverse hunt. */
+.loading{display:grid;justify-items:center;gap:var(--ih-space-3);inset:auto 16px 46% 16px;font-size:var(--ih-text-lg);letter-spacing:.24em;color:var(--ih-ink)}
+.loading::after{content:"";width:min(280px,60vw);height:2px;background:linear-gradient(90deg,transparent,var(--ih-accent),transparent) 0 0/40% 100% no-repeat,var(--ih-track);animation:ihLoad 1.6s var(--ih-ease) infinite}
+@keyframes ihLoad{from{background-position:-60% 0,0 0}to{background-position:160% 0,0 0}}
+.failure{border:0;border-left:3px solid var(--ih-danger);border-radius:0;background:var(--ih-surface-strong);font-size:var(--ih-text-md)}
+.outcome{background:radial-gradient(ellipse at 50% 40%,rgba(10,16,13,.7),rgba(3,5,4,.94));backdrop-filter:blur(6px);gap:var(--ih-space-4)}
+.outcome h2{font-size:var(--ih-text-2xl);letter-spacing:.03em;line-height:1;display:flex;align-items:center;justify-content:center;gap:12px}
+.outcome p{color:var(--ih-ink-dim);font-size:var(--ih-text-md)}
+.outcome p+p{font-family:var(--ih-font-mono);font-size:var(--ih-text-sm);letter-spacing:.04em;color:var(--ih-ink);padding:var(--ih-space-2) var(--ih-space-4);border-top:1px solid var(--ih-line);border-bottom:1px solid var(--ih-line)}
+.outcome div button{min-width:180px;border-radius:var(--ih-radius-control)}
+.outcome div button:first-child{background:var(--ih-menu-accent);color:#162219;border-color:transparent}
+.outcome button:focus-visible{outline:2px solid var(--ih-focus);outline-offset:3px}
+
+/* Panels (wristcomp and terrain, squad): modern side sheet with sticky header. */
+.fieldPanel{border:1px solid var(--ih-line);border-radius:var(--ih-radius-menu);background:rgba(8,14,12,.95);backdrop-filter:blur(8px);padding:0 var(--ih-space-4) var(--ih-space-4);font-size:var(--ih-text-sm)}
+.fieldPanel header{position:sticky;top:0;z-index:1;margin:0 calc(-1 * var(--ih-space-4));padding:var(--ih-space-3) var(--ih-space-4);background:rgba(8,14,12,.97);border-bottom:1px solid var(--ih-line)}
+.fieldPanel h2{font-family:var(--ih-font-display);font-size:var(--ih-text-lg);letter-spacing:.06em;text-transform:uppercase}
+.fieldPanel h3{font-size:var(--ih-text-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--ih-objective);margin:var(--ih-space-4) 0 var(--ih-space-2);padding-top:var(--ih-space-3);border-top:1px solid var(--ih-line)}
+.fieldPanel button{border-radius:var(--ih-radius-control);border:1px solid var(--ih-line-strong);background:var(--ih-menu-field);color:var(--ih-ink)}
+.fieldPanel button:hover:not(:disabled){border-color:var(--ih-menu-accent)}
+.fieldPanel button:focus-visible{outline:2px solid var(--ih-focus);outline-offset:2px}
+.fieldPanel ul{list-style:none;padding:0}
+.fieldPanel li{padding:6px 8px;background:var(--ih-menu-raised);border-left:2px solid var(--ih-line-strong)}
+
+/* Hub (outside play): clean menu cards. */
+.hub{background:radial-gradient(ellipse at 30% 10%,rgba(64,110,80,.28),transparent 60%),var(--ih-menu-bg)}
+.cards article{border-radius:var(--ih-radius-menu);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));transition:border-color var(--ih-dur-base) var(--ih-ease),transform var(--ih-dur-base) var(--ih-ease)}
+.cards article:hover,.cards article:focus-within{border-color:var(--ih-line-strong);transform:translateY(-2px)}
+.cards h3{font-size:var(--ih-text-lg);text-transform:uppercase;letter-spacing:.06em}
+.hub button{border-radius:var(--ih-radius-control);transition:border-color var(--ih-dur-fast) var(--ih-ease),background var(--ih-dur-fast) var(--ih-ease)}
+.cards article>button{background:var(--ih-menu-accent);color:#162219;border-color:transparent}
+.cards article>button:hover:not(:disabled){background:#e3f1cd}
+.hub button:focus-visible,.cards input:focus-visible{outline-color:var(--ih-focus)}
+@media(prefers-reduced-motion:reduce){.loading::after{animation:none;background:var(--ih-track)}.cards article:hover,.cards article:focus-within,.pauseOverlay>button:hover{transform:none}}
+@media(max-width:720px){.keys{max-width:none}.fieldControls{max-width:100%}}
 /* Panneau gauche borné entre la barre du haut et les boutons du bas (bornes mesurées dans IslesModeV1.tsx). */
 @media(min-width:721px){
 .play:not([data-isles-presentation^=fps]) .status{top:var(--isles-hud-top,60px);max-height:calc(100% - var(--isles-hud-top,60px) - var(--isles-hud-bottom,150px));overflow:hidden auto;overscroll-behavior:contain;box-sizing:border-box;align-content:start;grid-template-columns:minmax(0,1fr);scrollbar-width:thin}
