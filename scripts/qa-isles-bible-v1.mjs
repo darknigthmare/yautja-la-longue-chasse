@@ -21,7 +21,7 @@ const option = (name, fallback) => { const i = argv.indexOf(name); return i >= 0
 const out = path.resolve(root, option('--output', 'production/qa/evidence/isles-bible-20261213'));
 const [viewWidth, viewHeight] = option('--viewport', '1280x720').split('x').map(Number);
 const suffix = viewWidth === 1280 && viewHeight === 720 ? '' : '-' + viewWidth + 'x' + viewHeight;
-const stages = new Set((option('--stages', 'menu,scene,cable,tribunal,grayhaven,nihon,reverse,trophies,mara,judgement,beast,scramble,enforcer,dive')).split(','));
+const stages = new Set((option('--stages', 'menu,scene,cable,tribunal,grayhaven,nihon,reverse,trophies,mara,judgement,beast,scramble,enforcer,dive,annex')).split(','));
 await mkdir(out, {recursive: true});
 const entry = `import {createRoot} from "react-dom/client";import CampaignFrontEnd from "./app/game/CampaignFrontEnd";import "./app/globals.css";
 createRoot(document.getElementById("root")).render(<CampaignFrontEnd SessionComponent={() => null}/>);`;
@@ -353,6 +353,53 @@ try {
     await page.keyboard.up('KeyB');
     await page.waitForFunction(() => !window.__islesV1.bible().swim.submerged, null, {timeout: 5000});
     step('Plongée : B maintenu dans l’eau, le chasseur passe sous la surface et retient son souffle', {water, under});
+  }
+  if (stages.has('annex')) {
+    // The bodies of the side missions: the cages of the poachers' camp (I-AN-01), the plane of the hidden runway (I-AN-03,
+    // started by the radio of Verdant), the sharks of the passes at night (I-AN-05).
+    const actors = () => hook(isles => isles.annexActors());
+    const annexState = () => hook(isles => { const a = isles.bible().runtime.annexes; return {active: a.active, done: a.done}; });
+    await hook(isles => { isles.calm?.(); isles.setHour?.(10); isles.forceWeather?.('clair'); });
+    await go('9.4', 'Verdant');
+    await page.waitForFunction(() => window.__islesV1.annexActors().filter(item => item.type === 'cage').length >= 5, null, {timeout: 30000});
+    const cages = (await actors()).filter(item => item.type === 'cage');
+    await hook((isles, at) => isles.place(at.x + 2.5, at.z, isles.actor().y), cages[0]);
+    await page.waitForTimeout(800);
+    await page.keyboard.press('KeyG');
+    await page.waitForFunction(() => window.__islesV1.annexActors().some(item => item.type === 'cage' && item.used), null, {timeout: 5000});
+    await hook(isles => isles.calm?.());
+    await shot('17-annexe-les-cages');
+    const camp = {cages: (await actors()).filter(item => item.type === 'cage').map(item => ({x: Math.round(item.x), z: Math.round(item.z), used: item.used})), annexes: await annexState()};
+    // The radio of Verdant opens the hidden runway: its plane runs back and forth.
+    await page.waitForFunction(() => window.__islesV1.annexActors().some(item => item.type === 'avion-brousse'), null, {timeout: 90000, polling: 500});
+    const plane0 = (await actors()).find(item => item.type === 'avion-brousse');
+    await hook((isles, at) => isles.place(at.home.x + 14, at.home.z + 60, isles.actor().y), plane0);
+    await page.waitForTimeout(3000);
+    // Beside the plane, where it will be in a second (14 m/s along its heading), a little to its right.
+    await hook((isles, id) => { const at = isles.annexActors().find(item => item.id === id); isles.calm?.(); isles.place(at.x + 9, at.z + Math.cos(at.facing) * 14, isles.actor().y); }, plane0.id);
+    await page.waitForTimeout(400);
+    await shot('18-annexe-la-piste-avion');
+    const moving = (await actors()).find(item => item.id === plane0.id);
+    assert.ok(Math.hypot(moving.x - plane0.x, moving.z - plane0.z) > 5, 'l’avion roule');
+    await page.waitForFunction(() => { const a = window.__islesV1.bible().runtime.annexes.active['I-AN-03']; return a && (a.step ?? a.index ?? 1) >= 1; }, null, {timeout: 20000}).catch(() => {});
+    await hook((isles, id) => isles.annexHit(id, 400), plane0.id);
+    await page.waitForFunction(() => window.__islesV1.annexActors().every(item => item.type !== 'avion-brousse' || item.destroyed), null, {timeout: 5000}).catch(() => {});
+    await page.waitForFunction(() => !!window.__islesV1.bible().runtime.annexes.done['I-AN-03'], null, {timeout: 20000});
+    // Night on the passes of the shallows: the sharks circle; one bites a swimmer.
+    await hook(isles => { isles.calm?.(); isles.setHour?.(23); });
+    await go('10.2', null);
+    await page.waitForFunction(() => window.__islesV1.annexActors().filter(item => item.type === 'requin').length >= 3, null, {timeout: 30000});
+    const shark = (await actors()).find(item => item.type === 'requin');
+    // On its round, 1.5 s ahead of it (islesBibleAnnexActorsV1.json: requin, 3 m/s on 12 m).
+    const water = await hook((isles, id) => { const at = isles.annexActors().find(item => item.id === id), g = isles.grayhaven();
+      const angle = Math.atan2(at.z - at.home.z, at.x - at.home.x) + 3 * 1.5 / 12, x = at.home.x + Math.cos(angle) * 12, z = at.home.z + Math.sin(angle) * 12;
+      isles.place(x, z, 0); return {kind: g.tileAt(x, z)?.kind, at}; }, shark.id);
+    assert.ok(['water', 'ford'].includes(water.kind), 'les requins tournent dans l’eau des passes');
+    await page.keyboard.press('KeyX');
+    await page.waitForFunction(() => window.__islesV1.living().log.some(line => line.startsWith('Un requin mord')), null, {timeout: 30000, polling: 50});
+    await shot('19-annexe-les-requins');
+    const sharks = {swimming: (await hook(isles => isles.actor())).swimming, log: (await hook(isles => isles.living().log))};
+    step('Annexes I-AN : cages ouvertes au camp, avion détruit sur la piste (mission accomplie), requins qui mordent un nageur', {camp, done: (await annexState()).done, sharks});
   }
   if (stages.has('scramble')) {
     // The point zero, gauge high: the visions of the biomask drop by moments and the HUD troubles; full, the mask is blind.

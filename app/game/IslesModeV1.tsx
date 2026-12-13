@@ -153,6 +153,8 @@ import {createIslesHunterPvpV1, islesHunterRoomCombatLabelV1, normalizeIslesHunt
 import grayContaminationJson from "./data/islesGrayhavenContaminationV1.json";
 import grayCampaignJson from "./data/islesGrayhavenCampaignV1.json";
 import badBloodJson from "./data/islesHunterBadBloodStatusV1.json";
+import annexActorsJson from "./data/islesBibleAnnexActorsV1.json";
+import {createIslesAnnexActorsV1, islesAnnexActorsActiveV1, islesAnnexActorsToWaterV1, stepIslesAnnexActorsV1, type IslesAnnexActorRulesV1, type IslesAnnexActorV1} from "./isles/islesBibleAnnexActorsV1";
 import {ISLES_HUNTER_ENFORCER_BOSS_V1, islesHunterEnforcerBossRulesV1, islesHunterEnforcerGoesV1, islesHunterEnforcerSpawnPointV1, islesHunterEnforcerTrailV1, stepIslesHunterEnforcerV1,
   type IslesHunterBadBloodRulesV1} from "./isles/islesHunterBadBloodStatusV1";
 import {islesGrayhavenCordonFallenV1, islesGrayhavenCordonMissionDoneV1, islesGrayhavenCordonProgressV1, islesGrayhavenCordonRulesV1, islesGrayhavenCordonTextV1, type IslesGrayhavenCordonRulesV1} from "./isles/islesGrayhavenCordonV1";
@@ -931,6 +933,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     const grayBeastHits: {id: string; damage: number; blade: boolean}[] = [], qaMaraHits: {damage: number; weapon: "blade" | "plasma"; target?: string}[] = [];
     // Blows given to the boss of the moment by the QA hook bossHit (the Enforcer, Hale, Kost).
     const qaBossHits: {damage: number; weapon: "blade" | "plasma"; target: string}[] = [];
+    // The animals, vehicles and things of the side missions (islesBibleAnnexActorsV1), and the blows given to them.
+    const annexActorRules = annexActorsJson as unknown as IslesAnnexActorRulesV1;
+    let annexActors: IslesAnnexActorV1[] = [];
+    const annexHits: {id: string; damage: number; blade: boolean}[] = [];
     let grayScrambled = false, grayBlind = false, grayScramble = {visionOn: true, glitch: 0, minimap: true};
     const bibleEvents: IslesStoryEventV2[] = [], bibleKills: IslesBibleKillV1[] = [], bibleFaults: {kind: string; witnesses: number; place: string}[] = [];
     const bibleCommands: IslesBibleCommandV1[] = [];
@@ -1263,6 +1269,10 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         modelId:(livingJson.speciesModels.models as Record<string, string>)[grayBeastRules.species],speciesId:grayBeastRules.species,label:grayBeastRules.label,kind:"beast",health:beast.health,maxHealth:grayBeastRules.health,
         defeated:beast.mode==="dead",active:true,worthy:true,protectedPrey:false,moving:!["den","dead","rest"].includes(beast.mode),facing:Math.atan2(beast.dx,beast.dz),
         threatening:["stalk","windup","charge","maul"].includes(beast.mode),telegraphing:beast.mode==="windup",damage:grayBeastRules.damage});
+      // The targets of the side missions (a 4×4, a plane, a crate, a shark): aimed at and struck like a beast, without honour.
+      for(const item of annexActors){const type=annexActorRules.types[item.type];if(!type?.target||Math.hypot(item.x-actor.x,item.z-actor.z)>140)continue;
+        entries.push({id:"annex:"+item.id,x:item.x,y:heightAtV1(map,...tileAtV1(map,item.x,item.z))+(type.depth??0),z:item.z,modelId:type.model,speciesId:item.type,label:type.label??item.type,kind:"beast",
+          health:item.health,maxHealth:type.health??1,defeated:item.destroyed,active:true,worthy:true,protectedPrey:false,moving:type.motion!=="static",facing:item.facing,threatening:false,telegraphing:false,damage:type.bite?.damage??0});}
       if(match?.city)entries.push(...collectIslesSubjectsV268({map,reverseRules:rules,freeRules,people:match.city.people,peopleRules:reversePeople})
         .filter(subject=>!match.city!.people.people.find(person=>"person:"+person.id===subject.id)?.aboard));
       return entries.map(s=>{
@@ -1911,6 +1921,12 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
                 : hit.honor > 0 ? hit.label + " abattu · honneur + " + gained
                 : peopleRules.types[hit.type ?? ""]?.dog ? hit.label + " abattu · ni honneur ni faute" : hit.label + " abattu : il se défendait, aucun honneur");
             } else note(hit.label + " touché");
+          }else if(impact.targetId.startsWith("annex:")){
+            // A target of a side mission: destroyed at the step of islesBibleAnnexActorsV1, it counts for its side mission.
+            const item=annexActors.find(entry=>"annex:"+entry.id===impact.targetId);
+            if(!item||impact.amount<=0||item.destroyed)continue;
+            annexHits.push({id:item.id,damage:impact.amount,blade:impact.melee});
+            confirmWeaponContact(impact,item.health,true);
           }else if(impact.targetId.startsWith("graybeast:")){
             // A beast of the quarantine: its blows are resolved by islesGrayhavenBeastV1 at its step.
             const beast=grayBeasts.find(item=>"graybeast:"+item.id===impact.targetId);
@@ -2080,6 +2096,18 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
               }
             }
           }
+        }
+        // The animals, vehicles and things of the side missions under way: they move, a shark bites a swimmer; destroyed or
+        // killed, they count for their side mission (the runtime reads the events at its next step).
+        if (bible && annexActors.length) {
+          annexActors = islesAnnexActorsActiveV1(annexActors, bible.annexes.active);
+          const moved = stepIslesAnnexActorsV1(annexActors, annexActorRules, {dt, hunter: {x: actor.x, z: actor.z, swimming: actor.swimming || actor.wading}, hits: annexHits.splice(0), use: gFree && living.deadFor <= 0});
+          annexActors = moved.actors;
+          for (const event of moved.events) {
+            if (event.type === "bite") note("Un requin mord · − " + event.damage);
+            else bibleEvents.push(event);
+          }
+          if (moved.hunterDamage > 0 && living.deadFor <= 0) { living.health -= receiveHunterHitV3(moved.hunterDamage, undefined); living.hurtAt = seconds; }
         }
         // The beasts of the quarantine (islesGrayhavenBeastV1): those of the day, from their dens; at night they prowl, smell a
         // contaminated hunter through his camouflage, stalk, charge and maul; at dawn they go back. Never the Restés.
@@ -2272,7 +2300,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
           const out = stepIslesBibleRuntimeV1(bible, {dt: bibleAcc, nowMs: Date.now(), worldSeconds, day: Math.floor(worldHour() / 24), hour: hourNow, hunter: {x: actor.x, z: actor.z},
             zoneAt, placeAt: missionPlaceAt, inside: inside?.placeId ?? null, island: islandId || null, night: hourNow >= freeRules.clock.nightFrom || hourNow < freeRules.clock.nightTo,
             weather: living.weather?.type ?? null, reputation: level, faults: worldProfile.faults, missionsDone: worldProfile.missions, alert: alertNow, closedIsland: closed,
-            cast: living.people.people.filter(person => person.id.startsWith("an:")).map(person => ({id: person.id, x: person.x, z: person.z, dead: person.dead, fleeing: person.state === "flee"})),
+            cast: [...living.people.people.filter(person => person.id.startsWith("an:")).map(person => ({id: person.id, x: person.x, z: person.z, dead: person.dead, fleeing: person.state === "flee"})),
+              ...annexActors.map(item => ({id: item.id, x: item.x, z: item.z, dead: item.destroyed, fleeing: false}))],
             kills: bibleKills.splice(0), civilHurt: bibleCivil, faultsDone: bibleFaults.splice(0), interact: gFree, skip: first && pressed.has("Slash"), choice, events: bibleEvents.splice(0)});
           bibleAcc = 0; bibleCivil = false;
           bible = out.runtime;
@@ -2293,6 +2322,9 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             if (target > 0) living.people = islesPeopleTrespassV1(living.people, peopleRules, target, actor.x, actor.z);
           }
           for (const spawn of out.spawns) if (spawn.kind === "person") living.people = islesPeopleSpawnNamedV1(living.people, living.eventPeopleRules, archipelago, spawn);
+          annexActors = [...annexActors, ...islesAnnexActorsToWaterV1(createIslesAnnexActorsV1(annexActorRules, out.spawns), annexActorRules,
+            // The archipelago itself (the streamed map may not hold that ground yet); the passes of the shallows are fords.
+            (x, z) => ["water", "ford"].includes((archipelago ? archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters))?.kind : kindAtV1(map, ...tileAtV1(map, x, z))) ?? ""))];
           if (e.arrived) {
             const centre = zoneAt(e.arrived.zone);
             if (centre) { inside = null; const to = landing(centre.x, centre.z); actor = createIslesActorV1(map, to.x, to.z, cloak); living.riding = null; cling = null; }
@@ -2602,6 +2634,18 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
             person: worn, scale: worn.scale, color: worn.coat, downed: person.dead, surrendered: !person.armed, moving: person.state === "walk" || person.state === "flee" || person.state === "search",
             running: person.state === "flee" || person.state === "combat"});
         }
+      }
+      // The animals, vehicles and things of the side missions (islesBibleAnnexActorsV1).
+      for (const item of annexActors) {
+        if (Math.hypot(item.x - actor.x, item.z - actor.z) > 220) continue;
+        const type = annexActorRules.types[item.type];
+        if (!type) continue;
+        const y = heightAtV1(map, ...tileAtV1(map, item.x, item.z)) + (type.depth ?? 0);
+        if (type.kind === "animal") list.push({id: "annex:" + item.id, kind: "animal", model: type.model, tint: type.tint, x: item.x, y, z: item.z, facing: item.facing,
+          moving: !item.destroyed && type.motion !== "static", running: !item.destroyed && type.motion === "graze" && Math.hypot(item.x - actor.x, item.z - actor.z) < (type.fleeMeters ?? 0), downed: item.destroyed, alive: !item.destroyed});
+        else if (type.kind === "vehicle") list.push({id: "annex:" + item.id, kind: "vehicle", model: type.model, x: item.x, y, z: item.z, facing: item.facing, color: item.destroyed ? "#2a2a2a" : undefined});
+        else if (!(item.destroyed && item.type === "pellicule")) list.push({id: "annex:" + item.id, kind: "decor", x: item.x, y, z: item.z, facing: item.facing,
+          size: type.size ?? [1, 1, 1], color: item.destroyed ? "#2a2a2a" : item.used ? type.usedColor ?? type.color ?? "#777" : type.color ?? "#777"});
       }
       // The beasts of the quarantine out of their dens: an altered brown bear, in the coat of the species (islesLivingWorldV1 tints).
       for (const beast of grayBeasts) if (beast.mode !== "den" && Math.hypot(beast.x - actor.x, beast.z - actor.z) < 160) list.push({id: "graybeast:" + beast.id, kind: "animal",
@@ -3138,6 +3182,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         },
         biblePatch: (patch: Partial<NonNullable<typeof bible>>) => { if (bible) bible = {...bible, ...patch}; },
         bossHit: (damage: number, weapon: "blade" | "plasma" = "blade") => { qaBossHits.push({damage, weapon, target: "body"}); },
+        annexActors: () => annexActors.map(item => ({...item})),
+        annexHit: (id: string, damage: number, blade = false) => { annexHits.push({id, damage, blade}); },
         profilePatch: (patch: Partial<IslesProfileV1>) => { if (worldProfile) Object.assign(worldProfile, patch); },
       };
     }

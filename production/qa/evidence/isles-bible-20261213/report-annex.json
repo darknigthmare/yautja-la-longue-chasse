@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "story": "ISLES-BIBLE-B",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "steps": [
+    {
+      "step": "Annexes I-AN : cages ouvertes au camp, avion détruit sur la piste (mission accomplie), requins qui mordent un nageur",
+      "camp": {
+        "cages": [
+          {
+            "x": 30777,
+            "z": 43533,
+            "used": true
+          },
+          {
+            "x": 30772,
+            "z": 43538,
+            "used": false
+          },
+          {
+            "x": 30778,
+            "z": 43523,
+            "used": false
+          },
+          {
+            "x": 30784,
+            "z": 43543,
+            "used": false
+          },
+          {
+            "x": 30763,
+            "z": 43531,
+            "used": false
+          }
+        ],
+        "annexes": {
+          "active": {
+            "I-AN-01": {
+              "step": 0,
+              "count": 1,
+              "seconds": 0,
+              "elapsed": 6.066666666666668,
+              "lost": false
+            }
+          },
+          "done": {}
+        }
+      },
+      "done": {
+        "I-AN-03": {
+          "kept": true
+        }
+      },
+      "sharks": {
+        "swimming": false,
+        "log": [
+          "Tallgrass : la battue est finie.",
+          "Mission annexe · Les requins — De nuit, les passes des Shallows appartiennent aux requins.",
+          "Les requins · Traverser la première passe à la nage.",
+          "Un requin mord · − 14"
+        ]
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "17-annexe-les-cages.png",
+      "sha256": "0fb155a536c27f1edef91e7136e88ae0271766414d41aabc2c582239b802d061"
+    },
+    {
+      "file": "18-annexe-la-piste-avion.png",
+      "sha256": "f9d22beffc655d1416dfe4d47b32ea830308130103bc7d6a769475c8ed1a1f73"
+    },
+    {
+      "file": "19-annexe-les-requins.png",
+      "sha256": "044bb2835a8e4419492fe1e36e7e37338ad3d233f27af2da9774c361e9be2e11"
+    }
+  ],
+  "errors": []
+}
